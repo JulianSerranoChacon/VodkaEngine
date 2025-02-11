@@ -7,21 +7,26 @@ El motor se compone de varios módulos (*dll implicitas*), el motor carga la *.d
 ## Estructura de la solución
 
 - raiz
-  - bin
+  - bats
+  - build
     - assets
-  - src
-    - (Nombre de cada módulo)
-  - include
-    - (Nombre de cada módulo)
-  - projects
-    - (Nombre de cada módulo)
   - dependencies
     - (Nombre de la libreria)
       - (Carpeta al repositorio del codigo fuente)
+  - lib 
+    - (Nombre de cada módulo)
+  - projects
+    - (Nombre de cada módulo) 
+  - src
+    - include
+      - (Nombre de cada módulo)
+    - cpp
+      - (Nombre de cada módulo)
   - tmp
     - (Nombre de cada módulo)
       - (Plataforma)
         - (Configuraición)
+ 
 
 Cada punto representa un directorio, si está entre parentesis se debe interpretar como una macro ya que siguen un patrón.
 
