@@ -7,10 +7,10 @@
 namespace vdk_UI {
 
 
-	void helloUI() {
+void helloUI() {
 
-		std::cout << "Hello from UI module !!!" << '\n';
-	}
+	std::cout << "Hello from UI module !!!" << '\n';
+}
 
 }
 

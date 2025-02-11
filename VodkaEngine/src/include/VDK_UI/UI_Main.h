@@ -16,7 +16,7 @@
 namespace vdk_UI {
 
 
-	VDK_API void helloUI();
+VDK_API void helloUI();
 
 }
 
