@@ -13,7 +13,13 @@
 #endif
 
 
+namespace vdk_input {
+
+
 VDK_API void helloInput();
+
+}
+
 
 
 
