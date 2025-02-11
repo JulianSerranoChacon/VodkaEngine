@@ -3,7 +3,7 @@
 #include "VDK_Input/InputMain.h"
 #include "VDK_UI/UI_Main.h"
 #include "VDK_Render/RenderMain.h"
-
+#include "VDK_Physics/PhysicsMain.h"
 
 int main(int argc, char** argv) {
 
@@ -15,6 +15,8 @@ int main(int argc, char** argv) {
 	vdk_UI::helloUI();
 
 	vdk_render::helloRender();
+
+	vdk_physics::helloPhysics();
 
 
 	return 0;
