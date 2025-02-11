@@ -1,4 +1,4 @@
-**Pipeline de generación de contenido**
+# **Pipeline de generación de contenido**
 
 _Tabla resumen del pipeline para juegos, organizado por tipo de contenido y fase_
 
@@ -23,25 +23,25 @@ _Tabla resumen del pipeline para el motor, organizado por tipo de contenido y fa
 | **Resultados** | \- Arquitectura inicial del motor con módulos definidos. | \- Equipos organizados y trabajo distribuido eficientemente. | \- Estructura de directorios clara y automatizada. | \- Documentación técnica actualizada y accesible en línea. |
 | **Notas adicionales** | \- La arquitectura está sujeta a cambios durante el desarrollo. | \- Cada equipo es responsable de documentar su código y explicar avances en reuniones. | \- Los directorios Bin y Libs contienen ejecutables y bibliotecas necesarias para el motor. | \- La documentación debe ser clara y mantenerse actualizada durante todo el desarrollo. |
 
-**1-Motor**
+## **1-Motor**
 
-**1.1-Preproducción:**
+### **1.1-Preproducción:**
 
 - **Diseño de arquitectura**
 
 Antes de comenzar el desarrollo se hará un diseño de la arquitectura del propio motor, dividiendo los módulos necesarios y planteando distintos componentes y wrappers necesarios para el funcionamiento del motor, todo ello estando abierto al cambio una vez iniciado el desarrollo.
 
-**1.2-Organización del grupo**
+### **1.2-Organización del grupo**
 
 - **División en equipos**
 
 En el grupo se harán equipos de entre 2 y 4 personas los cuales desarrollarán e implementarán los distintos módulos, wrappers y componentes relacionados a cada apartado del motor (Render, Física, UI, Interfaz, Sonido, Scripting, EC).
 
-Cabe destacar que no todos estos elementos se desarrollarán al mismo tiempo, ni tampoco tendrán el mismo peso, por lo que un equipo puede que desarrolle dos de ellos en distintas fechas.
+Cabe destacar que no todos estos elementos se desarrollarán al mismo tiempo, ni tampoco tendrán el mismo peso, por lo que un equipo puede que desarrolle dos de ellos en distintas fechas. Estos grupos iran cambiando de integrantes en fución de las necesidades del equipo y de los módulos.
 
 - **Weekly meetings y división de trabajo dentro del equipo**
 
-Cada equipo deberá repartir el trabajo entre sus miembros durante sprints. Está división del trabajo es individual en cada equipo y externa al resto de equipos.
+Cada equipo deberá repartir el trabajo entre sus miembros durante sprints. Está división del trabajo es individual en cada equipo y externa al resto de equipos. Se define la unidad del sprint en 1 semana por sprint.
 
 No obstante un día a la semana los equipos deberán explicar al resto de integrantes del grupo las implementaciones que hayan realizado durante esa semana, tanto diciendo que han desarrollado como explicando su funcionamiento por encima si fuese necesario para la comprensión del resto del equipo. A esto le acompañará una correcta documentación del código que deberá ser observada por los integrantes del equipo.
 
@@ -51,7 +51,7 @@ Se utilizará GitHub como sistema de control de versiones, dividiendo el trabajo
 
 Por otro lado se usará github actions para automatizar algunos controles sobre la subida de código en todas las ramas, como por ejemplo verificar la compilación exitosa en todas las configuraciones
 
-**1.3-Organización del proyecto**
+### **1.3-Organización del proyecto**
 
 - **Directorios**
 
@@ -66,15 +66,15 @@ Para el motor se crearán distintos Directorios con objetivos específicos. Dich
 - Bats: directorio que contiene todos los .bat de compilación automática tanto de dependencias como del motor.
 - **Automatización**
 
-Si es posible se usará un script automatizado para la organización de carpetas del juego, incluyendo en la carpeta correspondiente los .h que sean necesarios del motor, así como los .lib, y generando una carpeta con el ejecutable del motor,las dll del motor y la dll del juego para poder ejecutar correctamente el juego.
+Más adelante se usará un script automatizado para la organización de carpetas del juego, incluyendo en la carpeta correspondiente los .h que sean necesarios del motor, así como los .lib, y generando una carpeta con el ejecutable del motor,las dll del motor y la dll del juego para poder ejecutar correctamente el juego.
 
-**1.4-Documentación del código**
+### **1.4-Documentación del código**
 
 Para la documentación del código, se usará **doxygen**, una herramienta mediante la cual siguiendo unos criterios en los comentarios se puede obtener una documentación de calidad y automática del motor al mismo tiempo que se van desarrollando los elementos del mismo. Es posible que también se vincule la documentación a una página web para poder consultar la documentación desde internet.
 
-**2-Juegos**
+## **2-Juegos**
 
-**2.1-Preproducción:**
+### **2.1-Preproducción:**
 
 - **Diseño de juego**
 
@@ -86,7 +86,7 @@ Creación de bocetos de la estructura de los niveles sobre cómo el jugador los 
 
 <https://app.dungeonscrawl.com/>
 
-**2.2-Organización:**
+### **2.2-Organización:**
 
 El **equipo se dividirá en dos grupos**, cada uno de ellos **encargado** de desarrollar **uno de los juegos**.
 
@@ -94,7 +94,7 @@ El **equipo se dividirá en dos grupos**, cada uno de ellos **encargado** de des
 
 (Quizá hacer esto?)A pesar de esto se intentará enfocar cada miembro del equipo en implementar en el juego características haciendo uso de los módulos y componentes que no haya hecho el mismo, esto sirviendo como un test final para el motor.
 
-**2.2-Creación de Assets:**
+### **2.2-Creación de Assets:**
 
 - **Modelos 3D**
 
@@ -120,35 +120,35 @@ Internet/ sonidos propios que se exportan en formato **_.mp3, .ogg_** y los carg
 
 <https://sketchfab.com/feed>
 
-**2.3-Integración con el motor:**
+### **2.3-Integración con el motor:**
 
 - **Importación de assets**
 
 Dependiendo del módulo del motor a usar (renderizado, sonido, etc), los assets se importarán al formato que el módulo pueda usar, una vez esté el módulo del motor terminado.
 
-**2.4-Programación de gameplay:**
+### **2.4-Programación de gameplay:**
 
 - **Scripting**
 
 Se crean los script en cualquier IDE que soporte lua, serán procesados por el módulo de scripting y traducidos a código en c++
 
-**2.5-Edición/Creación de escenas:**
+### **2.5-Edición/Creación de escenas:**
 
 Las escenas del juego se editaran usando el editor de unity (versión por definir) colocando objetos 3D con un componente que guardará la información que nos interese para el motor (componentes, datos de dichos componentes…), luego un script se ocupará de parsear la información para adaptarla a un formato propio, a partir del cual el propio motor ya será capaz de cargar la escena.
 
-**6-Creación de build/instalador:**
+### **6-Creación de build/instalador:**
 
 - **Debug y Release:**
 
 Tendremos dos carpetas para almacenar las build de debug y release, y dentro de cada una la versión 32 bits y 64 bits.
 
-**7-Otros apuntes**
+### **7-Otros apuntes**
 
 El motor estará preparado para poder usar carga en “caliente” de los juegos, evitando la carga innecesaria de las .dll del motor entre varias ejecuciones del juego, recompilando solo el código del juego.
 
 Para la compilación automática , se subirán todos los archivos de código fuente tanto del motor como de las dependencias del motor al repositorio. El script se encargará de compilar primero todas las dependencias y después los módulos del motor, en sus correspondientes carpetas para dejar la configuración lista para el programador.
 
-**3-Deployment**
+## **3-Deployment**
 
 Platform-Specific Builds: Windows.
 
