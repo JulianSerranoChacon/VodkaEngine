@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 
 #include "VDK_Input/InputMain.h"
 #include "VDK_UI/UI_Main.h"
@@ -23,6 +24,19 @@ int main(int argc, char** argv) {
 	vdk_sound::helloSound();
 
 	vdk_scripting::helloScripting();
+
+
+	std::ifstream file("Assets/fichero.txt");
+
+	
+	if (file.is_open()) {
+		std::cout << "file open successfully" << '\n';
+
+		file.close();
+	}
+	else {
+		std::cout << "cant open file" << '\n';
+	}
 
 	return 0;
 }
