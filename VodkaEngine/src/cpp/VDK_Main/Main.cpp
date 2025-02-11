@@ -4,6 +4,7 @@
 #include "VDK_UI/UI_Main.h"
 #include "VDK_Render/RenderMain.h"
 #include "VDK_Physics/PhysicsMain.h"
+#include "VDK_Sound/SoundMain.h"
 
 int main(int argc, char** argv) {
 
@@ -17,6 +18,8 @@ int main(int argc, char** argv) {
 	vdk_render::helloRender();
 
 	vdk_physics::helloPhysics();
+
+	vdk_sound::helloSound();
 
 
 	return 0;

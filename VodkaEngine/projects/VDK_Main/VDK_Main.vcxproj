@@ -167,6 +167,9 @@
     <ProjectReference Include="..\VDK_Render\VDK_Render.vcxproj">
       <Project>{4b177e12-0fba-4727-965d-b98a506078c0}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Sound\VDK_Sound.vcxproj">
+      <Project>{3cddbc0e-f926-4172-a96d-f4a85627f604}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_UI\VDK_UI.vcxproj">
       <Project>{91195aee-b8cb-4912-a6ed-4d8e06aa179c}</Project>
     </ProjectReference>
