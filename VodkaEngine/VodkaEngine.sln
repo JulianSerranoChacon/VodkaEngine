@@ -7,6 +7,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_Main", "projects\VDK_Ma
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_Input", "projects\VDK_Input\VDK_Input.vcxproj", "{166C49B1-7B66-4B08-8739-50C25EFB771A}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_UI", "projects\VDK_UI\VDK_UI.vcxproj", "{91195AEE-B8CB-4912-A6ED-4D8E06AA179C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -31,6 +33,14 @@ Global
 		{166C49B1-7B66-4B08-8739-50C25EFB771A}.Release|x64.Build.0 = Release|x64
 		{166C49B1-7B66-4B08-8739-50C25EFB771A}.Release|x86.ActiveCfg = Release|Win32
 		{166C49B1-7B66-4B08-8739-50C25EFB771A}.Release|x86.Build.0 = Release|Win32
+		{91195AEE-B8CB-4912-A6ED-4D8E06AA179C}.Debug|x64.ActiveCfg = Debug|x64
+		{91195AEE-B8CB-4912-A6ED-4D8E06AA179C}.Debug|x64.Build.0 = Debug|x64
+		{91195AEE-B8CB-4912-A6ED-4D8E06AA179C}.Debug|x86.ActiveCfg = Debug|Win32
+		{91195AEE-B8CB-4912-A6ED-4D8E06AA179C}.Debug|x86.Build.0 = Debug|Win32
+		{91195AEE-B8CB-4912-A6ED-4D8E06AA179C}.Release|x64.ActiveCfg = Release|x64
+		{91195AEE-B8CB-4912-A6ED-4D8E06AA179C}.Release|x64.Build.0 = Release|x64
+		{91195AEE-B8CB-4912-A6ED-4D8E06AA179C}.Release|x86.ActiveCfg = Release|Win32
+		{91195AEE-B8CB-4912-A6ED-4D8E06AA179C}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
