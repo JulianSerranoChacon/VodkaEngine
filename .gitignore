@@ -4,7 +4,7 @@
 
 #Directorios de archivos temporales (propios)
 tmp/
-libs/
+lib/
 
 #para ficheros propios del usuario, como .vcxproj.user
 *.user
