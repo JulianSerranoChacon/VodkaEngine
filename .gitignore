@@ -12,5 +12,8 @@ lib/
 #archivos generables que van dentro de la carpeta build
 *.exe
 *.dll
+*.lib
 *.pdb   
 
+#Directorios de build de dependencias
+/SDL/build/
