@@ -13,7 +13,8 @@ lib/
 *.exe
 *.dll
 *.lib
-*.pdb   
+*.pdb  
+*.exp 
 
 #Directorios de build de dependencias
 /SDL/build/
