@@ -1,7 +1,7 @@
 #include <fstream>
 #include <iostream>
 
-#include "VDK_Input/Input.h"
+#include "VDK_Input/InputManager.h"
 #include "VDK_Input/InputMain.h"
 #include "VDK_Physics/PhysicsMain.h"
 #include "VDK_Render/RenderMain.h"
@@ -11,7 +11,7 @@
 
 int main(int argc, char **argv)
 {
-    vdk_input::Input input;
+    vdk_input::InputManager input;
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 

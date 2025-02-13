@@ -74,28 +74,28 @@
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)Dependencies\SDL\SDL\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Dependencies\SDL\SDL\include\;$(SolutionDir)src\include\VDK_Input\;$(IncludePath)</IncludePath>
     <LibraryPath>$(SolutionDir)lib\SDL;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)Dependencies\SDL\SDL\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Dependencies\SDL\SDL\include\;$(SolutionDir)src\include\VDK_Input\;$(IncludePath)</IncludePath>
     <LibraryPath>$(SolutionDir)lib\SDL;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)Dependencies\SDL\SDL\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Dependencies\SDL\SDL\include\;$(SolutionDir)src\include\VDK_Input\;$(IncludePath)</IncludePath>
     <LibraryPath>$(SolutionDir)lib\SDL;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)Dependencies\SDL\SDL\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Dependencies\SDL\SDL\include\;$(SolutionDir)src\include\VDK_Input\;$(IncludePath)</IncludePath>
     <LibraryPath>$(SolutionDir)lib\SDL;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -175,12 +175,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\src\include\VDK_Input\Input.h" />
     <ClInclude Include="..\..\src\include\VDK_Input\InputMain.h" />
+    <ClInclude Include="..\..\src\include\VDK_Input\InputManager.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\src\cpp\VDK_Input\Input.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Input\InputMain.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_Input\InputManager.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
