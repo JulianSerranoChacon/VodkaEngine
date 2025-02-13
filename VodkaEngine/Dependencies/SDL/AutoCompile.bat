@@ -1,12 +1,12 @@
 @echo off
 
 ::Configuraciones de compilacion
-set CONFIG=Release
+set CONFIG=Debug
 set PLATFORM=x64
 
 ::Si queremos hacer esto super segure se puede comprobar si Visual studio 2022 está instalado
 set MSBUILD_PATH="%ProgramFiles%\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe"
-set DEST_DIR=%~dp0\build\
+set DEST_DIR=%~dp0\build\%PLATFORM%\%CONFIG%\
 set PROJECT_PATH=%~dp0\SDL\VisualC\SDL\SDL.vcxproj
 set LIB_DEST=%~dp0\..\..\lib\SDL\
 set BIN_DEST=%~dp0\..\..\build\
