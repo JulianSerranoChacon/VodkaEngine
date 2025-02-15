@@ -30,6 +30,8 @@ namespace vdk_sound {
 			printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
 			exit(-1);
 		}
+
+		system->release();
 	}
 
 }
