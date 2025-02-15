@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include <SDL.h>
+#include <SDL_events.h>
 
 #include "InputManager.h"
 
@@ -15,10 +16,23 @@ vdk_input::InputManager::~InputManager()
 void vdk_input::InputManager::init()
 {
     std::cout << "Inicializando Modulo de Input\n";
-    if(SDL_InitSubSystem(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
+    // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hará una
+    // ventana temporal para poder hacer pruebas luego se delegará este trabajo en Ogre
+    if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
     {
         std::cerr << SDL_GetError();
     }
+    SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
+
+    //Comprobacion y conexion de los mandos conectados al ordenador
+    //std::cout << "Number of gamepads: "<< SDL_NumJoysticks() << "\n";
+    //if(SDL_NumJoysticks() > 0)
+    //{
+    //    for(int i = 0; i < SDL_NumJoysticks(); i++)
+    //    {
+    //        SDL_GameControllerOpen(i);
+    //    }
+    //}
 }
 
 void vdk_input::InputManager::update()
@@ -26,12 +40,48 @@ void vdk_input::InputManager::update()
     SDL_Event ev;
     while(SDL_PollEvent(&ev))
     {
-        std::cout << ev.type << "\n";
+        switch(ev.type)
+        {
+            case SDL_KEYDOWN:
+            case SDL_KEYUP:
+                std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
+                break;
+
+            case SDL_MOUSEBUTTONUP:
+            case SDL_MOUSEBUTTONDOWN:
+                std::cout << "mouse button" << ev.button.button << " " << ev.button.type << "\n";
+                break;
+
+            case SDL_CONTROLLERBUTTONDOWN:
+            case SDL_CONTROLLERBUTTONUP:
+                std::cout << "Controller "
+                          << SDL_GameControllerName(
+                                 SDL_GameControllerFromInstanceID(ev.cbutton.which))
+                          << " button " << ev.cbutton.button << " " << ev.cbutton.type << "\n";
+                break;
+
+            case SDL_JOYBUTTONDOWN:
+            case SDL_JOYBUTTONUP:
+                std::cout << "Controller "
+                          << SDL_JoystickName(
+                                 SDL_JoystickFromInstanceID(ev.jbutton.which))
+                          << " button " << ev.jbutton.button << " " << ev.jbutton.type << "\n";
+                break;
+            default:
+                //std::cout << "Undefined event type " << ev.type << "\n";
+                break;
+        }
     }
 }
 
 void vdk_input::InputManager::free()
 {
-    SDL_QuitSubSystem(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
+    /*
+        TODO:
+        desconectar los mandos que esten conectados al sistema
+    */
+    SDL_QuitSubSystem(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK |
+                      SDL_INIT_GAMECONTROLLER);
     std::cout << "Modulo de Input cerrado\n";
+    SDL_Quit();
 }
