@@ -10,12 +10,16 @@
 
 namespace vdk_render {
 
-
+/** 
+* 
+* @brief resumen
+* 
+*/
 void helloRender() {
     try {
         std::cout << "Hello from render module !!!" << '\n';
 
-        Ogre::Root* root = Ogre::Root::getSingletonPtr();
+        Ogre::Root* root = Ogre::Root::getSingletonPtr(); /**< Root de Ogre */
         root = new Ogre::Root("plugins.cfg");
         root->loadPlugin("RenderSystem_Direct3D11");
 
