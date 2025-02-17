@@ -7,6 +7,7 @@
 
 vdk_input::InputManager::InputManager()
 {
+    
 }
 
 vdk_input::InputManager::~InputManager()
@@ -34,6 +35,7 @@ void vdk_input::InputManager::init()
 void vdk_input::InputManager::update()
 {
     SDL_Event ev;
+    //Extraemos de la poll los eventos de input detectados por SDL
     while(SDL_PollEvent(&ev))
     {
         switch(ev.type)
@@ -45,7 +47,11 @@ void vdk_input::InputManager::update()
 
             case SDL_MOUSEBUTTONUP:
             case SDL_MOUSEBUTTONDOWN:
-                std::cout << "mouse button" << ev.button.button << " " << ev.button.type << "\n";
+                std::cout << "mouse button " << ev.button.button << " " << ev.button.type << "\n";
+                break;
+
+            case SDL_MOUSEMOTION:
+                std::cout << "mouse motion " << ev.motion.xrel << " " << ev.motion.yrel << "\n";
                 break;
 
             case SDL_CONTROLLERBUTTONDOWN:
@@ -53,27 +59,28 @@ void vdk_input::InputManager::update()
                 std::cout << "Controller "
                           << SDL_GameControllerName(
                                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
-                          << " button " << ev.cbutton.button << " " << ev.cbutton.type << "\n";
+                          << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type << "\n";
                 break;
             case SDL_CONTROLLERAXISMOTION:
                 std::cout << "Controller "
                           << SDL_GameControllerName(
                                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
-                          << " button " << ev.caxis.axis << " " << ev.caxis.value << "\n";
+                          << " axis " << (int)ev.caxis.axis << " " << ev.caxis.value << "\n";
                 break;
 
-            case SDL_JOYBUTTONDOWN:
-            case SDL_JOYBUTTONUP:
-                std::cout << "Controller "
-                          << SDL_JoystickName(
-                                 SDL_JoystickFromInstanceID(ev.jbutton.which))
-                          << " button " << ev.jbutton.button << " " << ev.jbutton.type << "\n";
-                break;
+            //case SDL_JOYBUTTONDOWN:
+            //case SDL_JOYBUTTONUP:
+            //    std::cout << "Controller "
+            //              << SDL_JoystickName(
+            //                     SDL_JoystickFromInstanceID(ev.jbutton.which))
+            //              << " button " << ev.jbutton.button << " " << ev.jbutton.type << "\n";
+            //    break;
             default:
                 //std::cout << "Undefined event type " << ev.type << "\n";
                 break;
         }
     }
+    //process Input
 }
 
 void vdk_input::InputManager::free()

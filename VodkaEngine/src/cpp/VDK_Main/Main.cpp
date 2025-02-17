@@ -29,6 +29,10 @@ int main(int argc, char **argv)
     vdk_scripting::helloScripting();
 
     std::ifstream file("Assets/fichero.txt");
+    while(true)
+    {
+        input.update();
+    }
 
     if(file.is_open())
     {

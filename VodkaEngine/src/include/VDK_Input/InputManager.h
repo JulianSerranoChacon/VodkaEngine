@@ -12,6 +12,8 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include<SDL_gamecontroller.h>
+
 namespace vdk_input
 {
 /**
@@ -31,7 +33,7 @@ private:
     // Keyboard
     // Mouse
     // Controler
-    SDL_GameController * _gamePad= NULL;
+    SDL_GameController *_gamePad = nullptr;
 };
 
 } // namespace vdk_input
