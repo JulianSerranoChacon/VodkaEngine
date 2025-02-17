@@ -175,6 +175,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_Input\Action.h" />
     <ClInclude Include="..\..\src\include\VDK_Input\InputMain.h" />
     <ClInclude Include="..\..\src\include\VDK_Input\InputManager.h" />
   </ItemGroup>

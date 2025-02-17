@@ -25,14 +25,10 @@ void vdk_input::InputManager::init()
     SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
 
     //Comprobacion y conexion de los mandos conectados al ordenador
-    //std::cout << "Number of gamepads: "<< SDL_NumJoysticks() << "\n";
-    //if(SDL_NumJoysticks() > 0)
-    //{
-    //    for(int i = 0; i < SDL_NumJoysticks(); i++)
-    //    {
-    //        SDL_GameControllerOpen(i);
-    //    }
-    //}
+    if(SDL_NumJoysticks() > 0)
+    {
+        _gamePad = SDL_GameControllerOpen(0);
+    }
 }
 
 void vdk_input::InputManager::update()
@@ -59,6 +55,12 @@ void vdk_input::InputManager::update()
                                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
                           << " button " << ev.cbutton.button << " " << ev.cbutton.type << "\n";
                 break;
+            case SDL_CONTROLLERAXISMOTION:
+                std::cout << "Controller "
+                          << SDL_GameControllerName(
+                                 SDL_GameControllerFromInstanceID(ev.cbutton.which))
+                          << " button " << ev.caxis.axis << " " << ev.caxis.value << "\n";
+                break;
 
             case SDL_JOYBUTTONDOWN:
             case SDL_JOYBUTTONUP:
@@ -76,10 +78,10 @@ void vdk_input::InputManager::update()
 
 void vdk_input::InputManager::free()
 {
-    /*
-        TODO:
-        desconectar los mandos que esten conectados al sistema
-    */
+    if(_gamePad != nullptr)
+    {
+        SDL_GameControllerClose(_gamePad);
+    }
     SDL_QuitSubSystem(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK |
                       SDL_INIT_GAMECONTROLLER);
     std::cout << "Modulo de Input cerrado\n";

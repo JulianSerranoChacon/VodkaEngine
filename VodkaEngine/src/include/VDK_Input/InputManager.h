@@ -14,7 +14,9 @@
 
 namespace vdk_input
 {
-
+/**
+ * @brief Clase encargada de gestionar los eventos del input 
+ */
 VDK_API class InputManager
 {
 public:
@@ -29,6 +31,7 @@ private:
     // Keyboard
     // Mouse
     // Controler
+    SDL_GameController * _gamePad= NULL;
 };
 
 } // namespace vdk_input
