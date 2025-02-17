@@ -55,6 +55,7 @@ cmake --build "%OGRE_BUILD_DIR%" --config %CONFIGURATION% --target install
 :: Copiar dlls al bin
 echo Copiando dlls al bin...
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\OgreMain.dll" "%BIN_DIR%"
+copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_GL3Plus.dll" "%BIN_DIR%"
 
 echo ==============================================
 echo OGRE Compilado y Listo
