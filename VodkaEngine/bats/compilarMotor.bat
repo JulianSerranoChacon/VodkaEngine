@@ -18,10 +18,11 @@ set BASE_DIR=%~dp0
 set PROJECT_PATH=%BASE_DIR%..\projects\VDK_Main\VDK_Main.vcxproj
 
 :: Buscar MSBuild en Visual Studio
-set MSBUILD_PATH="%ProgramFiles%\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe"
+set MSBUILD_PATH=MSBuild
 
 :: Compilar el proyecto usando la configuracion del .vcxproj
 ::IMPORTANTE SI SE USA UN .vcxproj, en lugar de un .sln, hay que indicar el SolutionDir para que genere bien las rutas que dependan de dicha macro
+::IMPORTANTE, Todas las rutas son absolutas
 %MSBUILD_PATH% %PROJECT_PATH% /p:Configuration=%CONFIG% /p:Platform=%PLATFORM% /p:SolutionDIr=%BASE_DIR%..\ 
 
 if %ERRORLEVEL% NEQ 0 (
