@@ -5,7 +5,7 @@ set CONFIG=Debug
 set PLATFORM=x64
 
 ::Si queremos hacer esto super segure se puede comprobar si Visual studio 2022 está instalado
-set MSBUILD_PATH="%ProgramFiles%\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe"
+set MSBUILD_PATH= MSBuild
 set DEST_DIR=%~dp0\build\%PLATFORM%\%CONFIG%\
 set PROJECT_PATH=%~dp0\SDL\VisualC\SDL\SDL.vcxproj
 set LIB_DEST=%~dp0\..\..\lib\SDL\
@@ -16,10 +16,12 @@ if not "%2"=="" set PLATFORM=%2
 
 echo comenzando a compliar SDL...
 
-%MSBUILD_PATH% /v:q -p:Configuration=%CONFIG% -p:Platform=%PLATFORM% -p:OutDir=%DEST_DIR% %PROJECT_PATH% 
-
+::Dejamos aqui las dos opciones para decidir si queremos tener mas o menos informacion en la compilacion
+::%MSBUILD_PATH% /v:q -p:Configuration=%CONFIG% -p:Platform=%PLATFORM% -p:OutDir=%DEST_DIR% %PROJECT_PATH% 
+%MSBUILD_PATH% -p:Configuration=%CONFIG% -p:Platform=%PLATFORM% -p:OutDir=%DEST_DIR% %PROJECT_PATH% 
 if %ERRORLEVEL% NEQ 0 (
     echo Error: La compilacion de SDL fallo.
+    echo Num Error: %ERRORLEVEL%
     exit /b 1
 ) else (
     echo SDL compilado!!
