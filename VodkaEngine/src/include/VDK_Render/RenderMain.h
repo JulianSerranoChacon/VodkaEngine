@@ -13,11 +13,33 @@
 #endif
 
 
+#include <OgreCommon.h>
+
+namespace Ogre {
+    class Root;
+    class RenderSystem;
+    class RenderWindow;
+}
+
+
 namespace vdk_render {
+    VDK_API void helloRender();
 
+    class renderModule
+    {
 
-VDK_API void helloRender();
+    public:
+        VDK_API void initRender();
+        VDK_API void renderFrame();
+        VDK_API Ogre::RenderWindow* getWindow();
+        ~renderModule();
 
+    private:
+        Ogre::Root* root;  /**< Root de Ogre */
+        Ogre::RenderSystem* rs;
+        Ogre::NameValuePairList params;
+        Ogre::RenderWindow* window;
+    };
 }
 
 
