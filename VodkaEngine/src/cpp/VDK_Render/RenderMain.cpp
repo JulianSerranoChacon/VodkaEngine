@@ -1,13 +1,13 @@
-﻿#include "RenderMain.h"
-
-#include <filesystem>
-#include <iostream>
-
-#include <OgreRoot.h>
+﻿#include <OgreRoot.h>
 #include <OgreRenderSystem.h>
 #include <OgreRenderWindow.h>
 #include <OgreConfigFile.h>
+#include <OgreCommon.h>
 
+#include "RenderMain.h"
+
+#include <filesystem>
+#include <iostream>
 
 namespace vdk_render {
 
@@ -50,11 +50,11 @@ namespace vdk_render {
         root->setRenderSystem(rs);
         root->initialise(false);
 
+        
+        (*params)["FSAA"] = "4"; // Anti-aliasing
+        (*params)["vsync"] = "true"; // Sincronización vertical
 
-        params["FSAA"] = "4"; // Anti-aliasing
-        params["vsync"] = "true"; // Sincronización vertical
-
-        window = root->createRenderWindow("Mi Juego", 1280, 720, false, &params);
+        window = root->createRenderWindow("Mi Juego", 1280, 720, false, params);
         if (!window) {
             std::cerr << "Error: No se pudo crear la ventana" << std::endl;
         }

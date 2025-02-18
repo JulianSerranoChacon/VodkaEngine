@@ -13,12 +13,22 @@
 #endif
 
 
-#include <OgreCommon.h>
+//#include <OgreCommon.h>
+
+//este archivo no es detectado por el vdk_main
+//no es necesario incluirlo si tuvieramos ogre bien metido
+//entonces la cosa está en añadirlo a cosas del proyecto etcetc
+#include <OgrePrerequisites.h>
 
 namespace Ogre {
+
+    OGRE_DEBUG_NS_BEGIN
     class Root;
     class RenderSystem;
     class RenderWindow;
+    class NameValuePairList;
+    OGRE_DEBUG_NS_END
+    
 }
 
 
@@ -37,7 +47,7 @@ namespace vdk_render {
     private:
         Ogre::Root* root;  /**< Root de Ogre */
         Ogre::RenderSystem* rs;
-        Ogre::NameValuePairList params;
+        Ogre::NameValuePairList* params;
         Ogre::RenderWindow* window;
     };
 }
