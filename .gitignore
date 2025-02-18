@@ -5,6 +5,7 @@
 #Directorios de archivos temporales (propios)
 tmp/
 lib/
+!**/fmod_core/lib/
 
 #para ficheros propios del usuario, como .vcxproj.user
 *.user
