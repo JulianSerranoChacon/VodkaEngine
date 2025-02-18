@@ -4,31 +4,94 @@ vdk_input::Action::Action(ActionType type)
 {
     _toUpdate = false;
     _status.type;
-    _status.presed = false;
+    _status.pressed = false;
 }
 
 vdk_input::Action::~Action()
 {
 }
 
-void vdk_input::Action::proccesEvent(const SDL_Event &ev)
+void vdk_input::Action::processEvent(const SDL_Event &ev)
 {
-
 }
 
 void vdk_input::Action::updateCalls()
 {
-    for (auto& call : _suscribedFunctions) {
+    for(auto &call : _suscribedFunctions)
+    {
         call(_status);
     }
 }
 
-void vdk_input::Action::suscribe(const ActionCall &call)
+vdk_input::Action::ActionList::iterator vdk_input::Action::suscribe(const ActionCall &call)
 {
     _suscribedFunctions.push_back(call);
+    return --_suscribedFunctions.end();
 }
 
-void vdk_input::Action::unsuscribe(const ActionCall &call)
+void vdk_input::Action::unsuscribe(vdk_input::Action::ActionList::iterator it)
 {
-    _suscribedFunctions.remove(call);
+    _suscribedFunctions.erase(it);
+}
+
+void vdk_input::Action::processKeyboardEv(SDL_KeyboardEvent &ev)
+{
+    /*
+    Aparentemente todos los process* son el mismo codigo 
+    pero hace falta diferenciar cada miembro de la union que es Keyboard event
+    */
+    switch(_type)
+    {
+        case vdk_input::Action::ActionType::BUTTON:
+            _status.pressed = ev.type == SDL_PRESSED;
+            break;
+        case vdk_input::Action::ActionType::VALUE:
+            if(ev.state == SDL_PRESSED)
+            {
+                _status.value = 1.0f;
+            } else
+            {
+                _status.value = 0.0f;
+            }
+            break;
+        default:
+            break;
+    }
+}
+
+void vdk_input::Action::processMouseButtonEv(SDL_MouseButtonEvent &ev)
+{
+    switch(_type)
+    {
+        case vdk_input::Action::ActionType::BUTTON:
+            _status.pressed = ev.type == SDL_PRESSED;
+            break;
+        case vdk_input::Action::ActionType::VALUE:
+            if(ev.type == SDL_PRESSED)
+            {
+                _status.value = 1.0f;
+            } else
+            {
+                _status.value = 0.0f;
+            }
+            break;
+        default:
+            break;
+    }
+}
+
+void vdk_input::Action::processMouseMotion(SDL_MouseMotionEvent &ev)
+{
+    //TODO establecer un criterio de que hacer con cada tipo de evento y el movimiento del raton tal vez se pueda ver que hace unity
+    switch(_type) 
+    {
+        case vdk_input::Action::ActionType::BUTTON:
+            
+            break;
+        case vdk_input::Action::ActionType::VALUE:
+            break;
+        default:
+            break;
+    }
+
 }

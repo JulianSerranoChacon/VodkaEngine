@@ -4,6 +4,7 @@
 #include <SDL_events.h>
 #include <functional>
 #include <list>
+#include <variant>
 
 namespace vdk_input
 {
@@ -17,22 +18,29 @@ class Action
 {
 
 public:
-    enum class ActionType { BUTTTON, VALUE };
+    /**
+     * @brief Forma en la que se procesaran los eventos pasados por SDL
+     */
+    enum class ActionType { BUTTON, VALUE };
+
+    struct MouseData
+    {
+        //position
+
+        //delta
+    };
+
 
     struct ActionContext
     {
-        ActionType type;
-
-        union
-        {
-            bool presed;
-            float value;
-            /*Vector2?? si tenemos soporte igual puede llegar a ser interesnate aunque no tengo muy
-             * clara la gestion de ejes*/
-        };
+        ActionType type = ActionType::BUTTON;
+        
+        std::variant<bool, float> pressed, value;
     };
 
     using ActionCall = std::function<void(const ActionContext &)>;
+    using ActionList = std::list<ActionCall>;
+
 
     Action(ActionType type);
 
@@ -42,7 +50,7 @@ public:
      * @brief procesara los valores del sdl event limitando lo que sea necesario
      * @param ev SDL event that will be procesed
      */
-    void proccesEvent(const SDL_Event &ev);
+    void processEvent(const SDL_Event &ev);
 
     /**
      * @brief actualiza los callbacks suscritos a esta escena
@@ -51,22 +59,36 @@ public:
 
     /**
      * @brief aniade una funcion a la lista de callbacks
-     * @param call 
+     * @param iterador a la lista de funciones asociadas se recomienda conservar iterador para liberar la funcion asociada a la accion
      */
-    void suscribe(const ActionCall &call);
+    ActionList::iterator suscribe(const ActionCall &call);
 
     /**
      * @brief libera la funcion a la lista de callbacks
      * @param call 
      */
-    void unsuscribe(const ActionCall &call);
+    void unsuscribe(vdk_input::Action::ActionList::iterator);
 
 private:
+
+    void processKeyboardEv(SDL_KeyboardEvent& ev);
+
+    void processMouseButtonEv(SDL_MouseButtonEvent &ev);
+
+    void processMouseMotion(SDL_MouseMotionEvent &ev);
+
+
+
+    /**
+     * @brief inica si debe actualizar sus callbacks este frame
+     */
     bool _toUpdate;
     /**
      * @brief funciones asociadas a la actualizacion de esta accion
      */
-    std::list<ActionCall> _suscribedFunctions;
+    ActionList _suscribedFunctions;
+
+    ActionType _type;
 
     /**
      * @brief estado actual de la accion
