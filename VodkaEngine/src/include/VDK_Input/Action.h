@@ -1,10 +1,9 @@
 #pragma once
 #ifndef ACTION_H
 #define ACTION_H
+#include <SDL_events.h>
 #include <functional>
 #include <list>
-#include <variant>
-#include <SDL_events.h>
 
 namespace vdk_input
 {
@@ -35,7 +34,7 @@ public:
 
     using ActionCall = std::function<void(const ActionContext &)>;
 
-    Action();
+    Action(ActionType type);
 
     ~Action();
 
@@ -43,19 +42,36 @@ public:
      * @brief procesara los valores del sdl event limitando lo que sea necesario
      * @param ev SDL event that will be procesed
      */
-    void proccesEvent(const SDL_Event& ev);
+    void proccesEvent(const SDL_Event &ev);
+
+    /**
+     * @brief actualiza los callbacks suscritos a esta escena
+     */
+    void updateCalls();
+
+    /**
+     * @brief aniade una funcion a la lista de callbacks
+     * @param call 
+     */
+    void suscribe(const ActionCall &call);
+
+    /**
+     * @brief libera la funcion a la lista de callbacks
+     * @param call 
+     */
+    void unsuscribe(const ActionCall &call);
 
 private:
-
-    bool toUpdate;
+    bool _toUpdate;
     /**
      * @brief funciones asociadas a la actualizacion de esta accion
      */
     std::list<ActionCall> _suscribedFunctions;
+
     /**
      * @brief estado actual de la accion
      */
-    ActionContext status;
+    ActionContext _status;
 };
 } // namespace vdk_input
 

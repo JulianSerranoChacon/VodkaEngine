@@ -6,7 +6,7 @@ set PLATFORM=x64
 
 ::Si queremos hacer esto super segure se puede comprobar si Visual studio 2022 está instalado
 set MSBUILD_PATH= MSBuild
-set DEST_DIR=%~dp0\build\%PLATFORM%\%CONFIG%\
+set DEST_DIR=%~dp0\out\%PLATFORM%\%CONFIG%\
 set PROJECT_PATH=%~dp0\SDL\VisualC\SDL\SDL.vcxproj
 set LIB_DEST=%~dp0\..\..\lib\SDL\
 set BIN_DEST=%~dp0\..\..\build\

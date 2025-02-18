@@ -32,5 +32,8 @@
     <ClCompile Include="..\..\src\cpp\VDK_Input\InputManager.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\cpp\VDK_Input\Action.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
