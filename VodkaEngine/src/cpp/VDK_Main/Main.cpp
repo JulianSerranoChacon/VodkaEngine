@@ -8,6 +8,8 @@
 #include "VDK_Scripting/ScriptingMain.h"
 #include "VDK_Sound/SoundMain.h"
 #include "VDK_UI/UI_Main.h"
+#include "VDK_Debug/DebugMain.h"
+
 
 int main(int argc, char **argv)
 {
@@ -27,6 +29,9 @@ int main(int argc, char **argv)
     vdk_sound::helloSound();
 
     vdk_scripting::helloScripting();
+
+    vdk_debug::helloDebug();
+
 
     std::ifstream file("Assets/fichero.txt");
     while(true)
