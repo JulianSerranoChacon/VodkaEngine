@@ -15,7 +15,7 @@ lib/
 *.lib
 *.pdb  
 *.exp 
-*.lik
+*.ilk
 
 #Directorios de build de dependencias
-SDL/build/
+out/
