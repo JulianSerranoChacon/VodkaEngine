@@ -4,10 +4,12 @@
 #include <SDL_events.h>
 #include <functional>
 #include <list>
+#include <string>
 #include <variant>
 
 namespace vdk_input
 {
+class ActionMap;
 
 /**
  * @brief Clase que almacena el concepto accion
@@ -16,6 +18,7 @@ namespace vdk_input
  */
 class Action
 {
+    friend ActionMap;
 
 public:
     /**
@@ -25,24 +28,36 @@ public:
 
     struct MouseData
     {
-        //position
+        // position
 
-        //delta
+        // delta
     };
-
 
     struct ActionContext
     {
         ActionType type = ActionType::BUTTON;
-        
+
         std::variant<bool, float> pressed, value;
     };
 
+#pragma region cuestiones para uso de hashmap
+
+    bool operator==(const Action &action) const { return _actionName == action._actionName; }
+
+    struct HashFunction
+    {
+        size_t operator()(const Action &action) const
+        {
+            size_t hashName = std::hash<std::string>()(action._actionName);
+            return hashName;
+        }
+    };
+
+#pragma endregion
     using ActionCall = std::function<void(const ActionContext &)>;
     using ActionList = std::list<ActionCall>;
 
-
-    Action(ActionType type);
+    Action(ActionType type, std::string actionName);
 
     ~Action();
 
@@ -53,44 +68,54 @@ public:
     void processEvent(const SDL_Event &ev);
 
     /**
-     * @brief actualiza los callbacks suscritos a esta escena
+     * @brief actualiza los callbacks suscritos a esta escena si es necesario
      */
     void updateCalls();
 
     /**
      * @brief aniade una funcion a la lista de callbacks
-     * @param iterador a la lista de funciones asociadas se recomienda conservar iterador para liberar la funcion asociada a la accion
+     * @param iterador a la lista de funciones asociadas se recomienda conservar iterador para
+     * liberar la funcion asociada a la accion
      */
     ActionList::iterator suscribe(const ActionCall &call);
 
     /**
      * @brief libera la funcion a la lista de callbacks
-     * @param call 
+     * @param call
      */
     void unsuscribe(vdk_input::Action::ActionList::iterator);
 
 private:
-
-    void processKeyboardEv(SDL_KeyboardEvent& ev);
+    void processKeyboardEv(SDL_KeyboardEvent &ev);
 
     void processMouseButtonEv(SDL_MouseButtonEvent &ev);
 
     void processMouseMotion(SDL_MouseMotionEvent &ev);
 
-    void processControllerButton(SDL_ControllerButtonEvent & ev);
+    void processControllerButton(SDL_ControllerButtonEvent &ev);
 
-    void processControllerAxis(SDL_ControllerAxisEvent& ev);
+    void processControllerAxis(SDL_ControllerAxisEvent &ev);
 
     /**
      * @brief inica si debe actualizar sus callbacks este frame
      */
     bool _toUpdate;
+
+    /**
+     * @brief indica si la accion especificada esta activa o no
+     */
+    bool _active;
+
     /**
      * @brief funciones asociadas a la actualizacion de esta accion
      */
     ActionList _suscribedFunctions;
 
+    std::string _actionName;
+
     ActionType _type;
+
+    Sint16 _deadzone = 3000;
 
     /**
      * @brief estado actual de la accion
