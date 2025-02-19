@@ -184,6 +184,11 @@
     <ClCompile Include="..\..\src\cpp\VDK_Input\InputMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Input\InputManager.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
+      <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
