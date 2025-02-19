@@ -1,7 +1,21 @@
 #pragma once
 
+
 #ifndef RENDER_MAIN_H
 #define RENDER_MAIN_H
+
+
+
+//definimos la macro OGRE_DEBUG_NS_BEGIN/END para que al enlazar con VDK_Main no se queje
+//importante usar solo punteros para no tener que incluir mas .h aqui (ya que entonces hay que incluirlos en el VDK_Main tambien)
+#if defined(_MSC_VER) && defined(_DEBUG)
+#define OGRE_DEBUG_NS_BEGIN namespace DEBUG_BUILD_REQUIRED {
+#define OGRE_DEBUG_NS_END }
+namespace Ogre { namespace DEBUG_BUILD_REQUIRED {} using namespace DEBUG_BUILD_REQUIRED; }
+#else
+#define OGRE_DEBUG_NS_BEGIN
+#define OGRE_DEBUG_NS_END
+#endif
 
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
@@ -11,6 +25,8 @@
 #else // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
+
+
 
 //este archivo no es detectado por el vdk_main
 //no es necesario incluirlo si tuvieramos ogre bien metido
@@ -39,7 +55,6 @@ namespace vdk_render {
     private:
         Ogre::Root* root;  /**< Root de Ogre */
         Ogre::RenderSystem* rs;
-        Ogre::NameValuePairList params;
         Ogre::RenderWindow* window;
     };
 }

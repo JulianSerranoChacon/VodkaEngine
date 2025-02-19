@@ -38,6 +38,9 @@ namespace vdk_render {
     */
     VDK_API void renderModule ::initRender()
     {
+        Ogre::NameValuePairList params;
+
+
         root = Ogre::Root::getSingletonPtr();
         root = new Ogre::Root("plugins.cfg");
         root->loadPlugin("RenderSystem_Direct3D11");
