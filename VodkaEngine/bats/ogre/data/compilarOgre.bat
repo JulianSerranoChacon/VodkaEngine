@@ -9,19 +9,14 @@ set CONFIGURATION="%1"
 set PLATFORM=%2
 
 :: Configurar paths
-cd ../..
+cd ../../../
 set SOLUTION_DIR=%CD%
-set BAT_DIR=%CD%\bats\ogre
+set BAT_DIR=%CD%\bats\ogre\data
 set BIN_DIR=%CD%\build
-set OGRE_DIR=%CD%\dependencies\ogre\
+set OGRE_DIR=%CD%\dependencies\ogre
 set OGRE_SOURCE_DIR=%OGRE_DIR%\src
 set OGRE_BUILD_DIR=%OGRE_DIR%\build\%PLATFORM%
-cd %CD%\bats\ogre
-
-:: Mostrar mensaje de inicio
-echo ==============================================
-echo Compilando OGRE en Windows
-echo ==============================================
+cd %SOLUTION_DIR%\bats\ogre\data
 
 :: Si no existe la configuracion
 if not exist "%OGRE_BUILD_DIR%" (
@@ -55,12 +50,20 @@ cmake --build "%OGRE_BUILD_DIR%" --config %CONFIGURATION% --target install
 :: Copiar dlls al bin
 echo Copiando dlls al bin...
 set SUFFIX=""
-if "%1"=="Debug" (
-    SUFFIX="_d"
+if %1=="Debug" (
+    set SUFFIX="_d"
 )
+
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\OgreMain%SUFFIX%.dll" "%BIN_DIR%"
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_GL3Plus%SUFFIX%.dll" "%BIN_DIR%"
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_Direct3D11%SUFFIX%.dll" "%BIN_DIR%"
+
+
+:: Mostrar mensaje de inicio
+echo ==============================================
+echo Compilando OGRE en Windows
+echo ==============================================
+
 
 echo ==============================================
 echo OGRE Compilado y Listo
