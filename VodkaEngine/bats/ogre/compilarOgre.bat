@@ -60,7 +60,7 @@ if "%1"=="Debug" (
 )
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\OgreMain%SUFFIX%.dll" "%BIN_DIR%"
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_GL3Plus%SUFFIX%.dll" "%BIN_DIR%"
-copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_Direct3D11%SUFFIX.dll" "%BIN_DIR%"
+copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_Direct3D11%SUFFIX%.dll" "%BIN_DIR%"
 
 echo ==============================================
 echo OGRE Compilado y Listo

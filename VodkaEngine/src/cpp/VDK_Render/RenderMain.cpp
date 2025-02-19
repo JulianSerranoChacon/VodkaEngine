@@ -51,10 +51,10 @@ namespace vdk_render {
         root->initialise(false);
 
         
-        (*params)["FSAA"] = "4"; // Anti-aliasing
-        (*params)["vsync"] = "true"; // Sincronización vertical
+        params["FSAA"] = "4"; // Anti-aliasing
+        params["vsync"] = "true"; // Sincronización vertical
 
-        window = root->createRenderWindow("Mi Juego", 1280, 720, false, params);
+        window = root->createRenderWindow("Mi Juego", 1280, 720, false, &params);
         if (!window) {
             std::cerr << "Error: No se pudo crear la ventana" << std::endl;
         }

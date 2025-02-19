@@ -1,3 +1,3 @@
 @echo off
 
-call compilarOgre.bat "Release" "x64"
+call compilarOgre.bat "Release" x64
