@@ -77,7 +77,9 @@ private:
 
     void processMouseMotion(SDL_MouseMotionEvent &ev);
 
+    void processControllerButton(SDL_ControllerButtonEvent & ev);
 
+    void processControllerAxis(SDL_ControllerAxisEvent& ev);
 
     /**
      * @brief inica si debe actualizar sus callbacks este frame

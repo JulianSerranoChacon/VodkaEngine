@@ -95,3 +95,38 @@ void vdk_input::Action::processMouseMotion(SDL_MouseMotionEvent &ev)
     }
 
 }
+
+void vdk_input::Action::processControllerButton(SDL_ControllerButtonEvent &ev)
+{
+    switch(_type)
+    {
+        case vdk_input::Action::ActionType::BUTTON:
+            _status.pressed = ev.type == SDL_CONTROLLERBUTTONDOWN;
+            break;
+        case vdk_input::Action::ActionType::VALUE:
+            if(ev.type == SDL_CONTROLLERBUTTONDOWN)
+            {
+                _status.value = 1.0f;
+            } else
+            {
+                _status.value = 0.0f;
+            }
+            break;
+        default:
+            break;
+    }
+}
+
+void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
+{
+    //TODO determinar la politica de gestion de los ejes
+    switch(_type)
+    {
+        case vdk_input::Action::ActionType::BUTTON:
+            break;
+        case vdk_input::Action::ActionType::VALUE:
+            break;
+        default:
+            break;
+    }
+}
