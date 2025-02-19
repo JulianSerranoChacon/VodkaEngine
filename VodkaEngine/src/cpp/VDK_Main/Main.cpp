@@ -1,42 +1,49 @@
-#include <iostream>
 #include <fstream>
+#include <iostream>
 
+#include "VDK_Input/InputManager.h"
 #include "VDK_Input/InputMain.h"
-#include "VDK_UI/UI_Main.h"
-#include "VDK_Render/RenderMain.h"
 #include "VDK_Physics/PhysicsMain.h"
-#include "VDK_Sound/SoundMain.h"
+#include "VDK_Render/RenderMain.h"
 #include "VDK_Scripting/ScriptingMain.h"
+#include "VDK_Sound/SoundMain.h"
+#include "VDK_UI/UI_Main.h"
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv)
+{
+    vdk_input::InputManager input;
 
+    std::cout << "Hello world from main module (executable)!!!" << '\n';
 
-	std::cout << "Hello world from main module (executable)!!!" << '\n';
+    vdk_input::helloInput();
+    input.init();
 
-	vdk_input::helloInput();
+    vdk_UI::helloUI();
 
-	vdk_UI::helloUI();
+    vdk_render::helloRender();
 
-	vdk_render::helloRender();
+    vdk_physics::helloPhysics();
 
-	vdk_physics::helloPhysics();
+    vdk_sound::helloSound();
 
-	vdk_sound::helloSound();
+    vdk_scripting::helloScripting();
 
-	vdk_scripting::helloScripting();
+    std::ifstream file("Assets/fichero.txt");
+    while(true)
+    {
+        input.update();
+    }
 
+    if(file.is_open())
+    {
+        std::cout << "file open successfully" << '\n';
 
-	std::ifstream file("Assets/fichero.txt");
+        file.close();
+    } else
+    {
+        std::cout << "cant open file" << '\n';
+    }
 
-	
-	if (file.is_open()) {
-		std::cout << "file open successfully" << '\n';
-
-		file.close();
-	}
-	else {
-		std::cout << "cant open file" << '\n';
-	}
-
-	return 0;
+    input.free();
+    return 0;
 }
