@@ -17,6 +17,7 @@ namespace Ogre { namespace DEBUG_BUILD_REQUIRED {} using namespace DEBUG_BUILD_R
 #define OGRE_DEBUG_NS_END
 #endif
 
+#include <vector>   //SUPER TEMPORAL LO PROMETO
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
 
@@ -27,17 +28,14 @@ namespace Ogre { namespace DEBUG_BUILD_REQUIRED {} using namespace DEBUG_BUILD_R
 #endif
 
 
-
-//este archivo no es detectado por el vdk_main
-//no es necesario incluirlo si tuvieramos ogre bien metido
-//entonces la cosa está en añadirlo a cosas del proyecto etcetc
-
 namespace Ogre {
     OGRE_DEBUG_NS_BEGIN
     class Root;
     OGRE_DEBUG_NS_END
     class RenderSystem;
     class RenderWindow;
+    class SceneManager;
+    class SceneNode;
 }
 
 namespace vdk_render {
@@ -48,6 +46,7 @@ namespace vdk_render {
 
     public:
         VDK_API void initRender();
+        VDK_API void setUpMockScene();
         VDK_API void renderFrame();
         VDK_API Ogre::RenderWindow* getWindow();
         ~renderModule();
@@ -56,6 +55,9 @@ namespace vdk_render {
         Ogre::Root* root;  /**< Root de Ogre */
         Ogre::RenderSystem* rs;
         Ogre::RenderWindow* window;
+        Ogre::SceneManager* sManager; /**< SceneManger de Ogre */
+        Ogre::SceneNode* camNode;
+        //podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
     };
 }
 
