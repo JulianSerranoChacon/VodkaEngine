@@ -1,42 +1,60 @@
-#include <iostream>
 #include <fstream>
+#include <iostream>
 
+#include "VDK_Input/InputManager.h"
 #include "VDK_Input/InputMain.h"
-#include "VDK_UI/UI_Main.h"
-#include "VDK_Render/RenderMain.h"
 #include "VDK_Physics/PhysicsMain.h"
-#include "VDK_Sound/SoundMain.h"
+#include "VDK_Render/RenderMain.h"
 #include "VDK_Scripting/ScriptingMain.h"
-
-int main(int argc, char** argv) {
-
-
-	std::cout << "Hello world from main module (executable)!!!" << '\n';
-
-	vdk_input::helloInput();
-
-	vdk_UI::helloUI();
-
-	vdk_render::helloRender();
-
-	vdk_physics::helloPhysics();
-
-	vdk_sound::helloSound();
-
-	vdk_scripting::helloScripting();
+#include "VDK_Sound/SoundMain.h"
+#include "VDK_UI/UI_Main.h"
+#include "VDK_Debug/DebugMain.h"
+#include "VDK_SceneLoader/SceneLoaderMain.h"
+#include "VDK_EC/EC_Main.h"
 
 
-	std::ifstream file("Assets/fichero.txt");
+int main(int argc, char **argv)
+{
+    vdk_input::InputManager input;
 
-	
-	if (file.is_open()) {
-		std::cout << "file open successfully" << '\n';
+    std::cout << "Hello world from main module (executable)!!!" << '\n';
 
-		file.close();
-	}
-	else {
-		std::cout << "cant open file" << '\n';
-	}
+    vdk_input::helloInput();
+    input.init();
 
-	return 0;
+    vdk_UI::helloUI();
+
+    vdk_render::helloRender();
+
+    vdk_physics::helloPhysics();
+
+    vdk_sound::helloSound();
+
+    vdk_scripting::helloScripting();
+
+    vdk_debug::helloDebug();
+
+    vdk_scene_loader::helloSceneLoader();
+
+    vdk_EC::helloEC();
+
+
+    std::ifstream file("Assets/fichero.txt");
+    while(true)
+    {
+        input.update();
+    }
+
+    if(file.is_open())
+    {
+        std::cout << "file open successfully" << '\n';
+
+        file.close();
+    } else
+    {
+        std::cout << "cant open file" << '\n';
+    }
+
+    input.free();
+    return 0;
 }

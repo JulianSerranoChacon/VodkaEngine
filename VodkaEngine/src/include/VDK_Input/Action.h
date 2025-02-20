@@ -1,0 +1,100 @@
+#pragma once
+#ifndef ACTION_H
+#define ACTION_H
+#include <SDL_events.h>
+#include <functional>
+#include <list>
+#include <variant>
+
+namespace vdk_input
+{
+
+/**
+ * @brief Clase que almacena el concepto accion
+ * Una accion relaciona una serie de inputs (Esto se hara mediante uno o varios hashmaps) con una
+ * serie de callbacks
+ */
+class Action
+{
+
+public:
+    /**
+     * @brief Forma en la que se procesaran los eventos pasados por SDL
+     */
+    enum class ActionType { BUTTON, VALUE };
+
+    struct MouseData
+    {
+        //position
+
+        //delta
+    };
+
+
+    struct ActionContext
+    {
+        ActionType type = ActionType::BUTTON;
+        
+        std::variant<bool, float> pressed, value;
+    };
+
+    using ActionCall = std::function<void(const ActionContext &)>;
+    using ActionList = std::list<ActionCall>;
+
+
+    Action(ActionType type);
+
+    ~Action();
+
+    /**
+     * @brief procesara los valores del sdl event limitando lo que sea necesario
+     * @param ev SDL event that will be procesed
+     */
+    void processEvent(const SDL_Event &ev);
+
+    /**
+     * @brief actualiza los callbacks suscritos a esta escena
+     */
+    void updateCalls();
+
+    /**
+     * @brief aniade una funcion a la lista de callbacks
+     * @param iterador a la lista de funciones asociadas se recomienda conservar iterador para liberar la funcion asociada a la accion
+     */
+    ActionList::iterator suscribe(const ActionCall &call);
+
+    /**
+     * @brief libera la funcion a la lista de callbacks
+     * @param call 
+     */
+    void unsuscribe(vdk_input::Action::ActionList::iterator);
+
+private:
+
+    void processKeyboardEv(SDL_KeyboardEvent& ev);
+
+    void processMouseButtonEv(SDL_MouseButtonEvent &ev);
+
+    void processMouseMotion(SDL_MouseMotionEvent &ev);
+
+
+
+    /**
+     * @brief inica si debe actualizar sus callbacks este frame
+     */
+    bool _toUpdate;
+    /**
+     * @brief funciones asociadas a la actualizacion de esta accion
+     */
+    ActionList _suscribedFunctions;
+
+    ActionType _type;
+
+    /**
+     * @brief estado actual de la accion
+     */
+    ActionContext _status;
+};
+} // namespace vdk_input
+
+#endif
