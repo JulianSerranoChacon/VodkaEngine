@@ -21,17 +21,6 @@ cd %SOLUTION_DIR%\bats\ogre\data
 :: Si no existe la configuracion
 if not exist "%OGRE_BUILD_DIR%" (
 
-    :: Si no hay carpeta de ogre
-    if not exist "%OGRE_DIR%" (
-        mkdir "%OGRE_DIR%"
-    )
-
-    :: Clonar OGRE si no esta
-    if not exist "%OGRE_SOURCE_DIR%" (
-        echo Descargando OGRE...
-        git clone https://github.com/OGRECave/ogre.git "%OGRE_SOURCE_DIR%"
-    )
-
     :: Crear carpeta de build
     mkdir "%OGRE_BUILD_DIR%"
 
@@ -68,7 +57,5 @@ echo ==============================================
 echo ==============================================
 echo OGRE Compilado y Listo
 echo ==============================================
-
-pause
 
 endlocal
