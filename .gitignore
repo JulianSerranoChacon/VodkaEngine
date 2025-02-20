@@ -12,4 +12,10 @@ lib/
 #archivos generables que van dentro de la carpeta build
 *.exe
 *.dll
-*.pdb   
+*.lib
+*.pdb  
+*.exp 
+*.ilk
+
+#Directorios de build de dependencias
+out/
