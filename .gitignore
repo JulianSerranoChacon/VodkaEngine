@@ -20,3 +20,6 @@ lib/
 #Directorios de build de dependencias
 out/
 
+#Ficheros generados
+#No nos interesa ir subiendo el ogre log de cada uno
+Ogre.log 
