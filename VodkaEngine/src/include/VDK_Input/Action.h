@@ -54,8 +54,9 @@ public:
     };
 
 #pragma endregion
+
     using ActionCall = std::function<void(const ActionContext &)>;
-    using ActionList = std::list<ActionCall>;
+    using ActionCallList = std::list<ActionCall>;
 
     Action(ActionType type, std::string actionName);
 
@@ -77,13 +78,13 @@ public:
      * @param iterador a la lista de funciones asociadas se recomienda conservar iterador para
      * liberar la funcion asociada a la accion
      */
-    ActionList::iterator suscribe(const ActionCall &call);
+    ActionCallList::iterator suscribe(ActionCall call);
 
     /**
      * @brief libera la funcion a la lista de callbacks
      * @param call
      */
-    void unsuscribe(vdk_input::Action::ActionList::iterator);
+    void unsuscribe(vdk_input::Action::ActionCallList::iterator);
 
 private:
     void processKeyboardEv(SDL_KeyboardEvent &ev);
@@ -109,7 +110,7 @@ private:
     /**
      * @brief funciones asociadas a la actualizacion de esta accion
      */
-    ActionList _suscribedFunctions;
+    ActionCallList _suscribedFunctions;
 
     std::string _actionName;
 

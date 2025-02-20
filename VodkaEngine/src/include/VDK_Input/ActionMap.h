@@ -15,8 +15,16 @@ namespace vdk_input
 
 class ActionMap
 {
-    using ActionList = std::unordered_set<Action,Action::HashFunction>;
-    using ActionItList = std::unordered_set<ActionList::iterator>;
+    using ActionList = std::unordered_map<std::string,Action>;
+
+    struct HashIt
+    {
+        std::size_t operator()(const ActionList::iterator& it) const noexcept {
+            return std::hash<std::string>()((*it).second._actionName);
+        }
+    };
+
+    using ActionItList = std::unordered_set<ActionList::iterator,HashIt>;
 
 public:
     ActionMap();
@@ -27,11 +35,15 @@ public:
      * @param key tecla a pulsar para desencadenar la accion
      * @param action accion a vincular
      */
-    void bindAction(SDL_Scancode key,Action& action);
-    void bindAction(SDL_GameControllerButton button,Action& action);
-    void bindAction(uint8_t key,Action& action);
+    void bindAction(SDL_Scancode key,Action&& action);
+    void bindAction(SDL_GameControllerButton button,Action&& action);
+    void bindAction(uint8_t key,Action&& action);
 
     void removeAction(const std::string& name);
+
+    void updateKey(SDL_Event& ev);
+
+    void updateActions();
 
 private:
 

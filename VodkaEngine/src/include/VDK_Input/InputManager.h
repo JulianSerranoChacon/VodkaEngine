@@ -14,8 +14,13 @@
 
 #include<SDL_gamecontroller.h>
 
+#include "ActionMap.h"
+
 namespace vdk_input
 {
+
+struct Action::ActionContext;
+
 /**
  * @brief Clase encargada de gestionar los eventos del input 
  */
@@ -29,11 +34,14 @@ public:
     VDK_API void update();
     VDK_API void free();
 
+    void hello(const Action::ActionContext &);
+
 private:
     // Keyboard
     // Mouse
     // Controler
     SDL_GameController *_gamePad = nullptr;
+    ActionMap _actionMap;
 };
 
 } // namespace vdk_input

@@ -25,13 +25,13 @@ void vdk_input::Action::updateCalls()
     _toUpdate = false;
 }
 
-vdk_input::Action::ActionList::iterator vdk_input::Action::suscribe(const ActionCall &call)
+vdk_input::Action::ActionCallList::iterator vdk_input::Action::suscribe(ActionCall call)
 {
     _suscribedFunctions.push_back(call);
     return --_suscribedFunctions.end();
 }
 
-void vdk_input::Action::unsuscribe(vdk_input::Action::ActionList::iterator it)
+void vdk_input::Action::unsuscribe(vdk_input::Action::ActionCallList::iterator it)
 {
     _suscribedFunctions.erase(it);
 }
@@ -45,7 +45,7 @@ void vdk_input::Action::processKeyboardEv(SDL_KeyboardEvent &ev)
     switch(_type)
     {
         case vdk_input::Action::ActionType::BUTTON:
-            _status.pressed = ev.type == SDL_PRESSED;
+            _status.pressed = ev.state == SDL_PRESSED;
             break;
         case vdk_input::Action::ActionType::VALUE:
             if(ev.state == SDL_PRESSED)

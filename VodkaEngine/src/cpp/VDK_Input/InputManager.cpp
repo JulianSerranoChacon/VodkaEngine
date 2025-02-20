@@ -1,9 +1,11 @@
 #include <iostream>
+#include <functional>
 
 #include <SDL.h>
 #include <SDL_events.h>
 
 #include "InputManager.h"
+#include "Action.h"
 
 vdk_input::InputManager::InputManager()
 {
@@ -30,6 +32,11 @@ void vdk_input::InputManager::init()
     {
         _gamePad = SDL_GameControllerOpen(0);
     }
+
+    Action saluda = Action(Action::ActionType::BUTTON, "Saludo");
+    saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
+
+    _actionMap.bindAction(SDL_Scancode::SDL_SCANCODE_H,std::move( saluda));
 }
 
 void vdk_input::InputManager::update()
@@ -43,6 +50,7 @@ void vdk_input::InputManager::update()
             case SDL_KEYDOWN:
             case SDL_KEYUP:
                 std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
+                _actionMap.updateKey(ev);
                 break;
 
             case SDL_MOUSEBUTTONUP:
@@ -81,6 +89,7 @@ void vdk_input::InputManager::update()
         }
     }
     //process Input
+    _actionMap.updateActions();
 }
 
 void vdk_input::InputManager::free()
@@ -93,4 +102,12 @@ void vdk_input::InputManager::free()
                       SDL_INIT_GAMECONTROLLER);
     std::cout << "Modulo de Input cerrado\n";
     SDL_Quit();
+}
+
+void vdk_input::InputManager::hello(const Action::ActionContext & ac)
+{
+    if(std::get<bool>(ac.pressed))
+    {
+        std::cout << "Hola desde input callback\n";
+    }
 }
