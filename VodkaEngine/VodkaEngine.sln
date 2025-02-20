@@ -21,6 +21,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_Debug", "projects\VDK_D
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_SceneLoader", "projects\VDK_SceneLoader\VDK_SceneLoader.vcxproj", "{B150288D-0D4E-4CE9-815A-653584ADC9F3}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_EC", "projects\VDK_EC\VDK_EC.vcxproj", "{3E17C880-2CB5-4CBF-8D83-F51B86F4B22C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -101,6 +103,14 @@ Global
 		{B150288D-0D4E-4CE9-815A-653584ADC9F3}.Release|x64.Build.0 = Release|x64
 		{B150288D-0D4E-4CE9-815A-653584ADC9F3}.Release|x86.ActiveCfg = Release|Win32
 		{B150288D-0D4E-4CE9-815A-653584ADC9F3}.Release|x86.Build.0 = Release|Win32
+		{3E17C880-2CB5-4CBF-8D83-F51B86F4B22C}.Debug|x64.ActiveCfg = Debug|x64
+		{3E17C880-2CB5-4CBF-8D83-F51B86F4B22C}.Debug|x64.Build.0 = Debug|x64
+		{3E17C880-2CB5-4CBF-8D83-F51B86F4B22C}.Debug|x86.ActiveCfg = Debug|Win32
+		{3E17C880-2CB5-4CBF-8D83-F51B86F4B22C}.Debug|x86.Build.0 = Debug|Win32
+		{3E17C880-2CB5-4CBF-8D83-F51B86F4B22C}.Release|x64.ActiveCfg = Release|x64
+		{3E17C880-2CB5-4CBF-8D83-F51B86F4B22C}.Release|x64.Build.0 = Release|x64
+		{3E17C880-2CB5-4CBF-8D83-F51B86F4B22C}.Release|x86.ActiveCfg = Release|Win32
+		{3E17C880-2CB5-4CBF-8D83-F51B86F4B22C}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
