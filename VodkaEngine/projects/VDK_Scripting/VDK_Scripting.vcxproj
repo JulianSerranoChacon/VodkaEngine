@@ -176,6 +176,11 @@
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Scripting\ScriptingMain.h" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
+      <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

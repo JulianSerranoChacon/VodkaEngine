@@ -166,6 +166,12 @@
     <ClCompile Include="..\..\src\cpp\VDK_Main\Main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
+      <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
+      <Project>{3e17c880-2cb5-4cbf-8d83-f51b86f4b22c}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_Input\VDK_Input.vcxproj">
       <Project>{166c49b1-7b66-4b08-8739-50c25efb771a}</Project>
     </ProjectReference>
@@ -174,6 +180,9 @@
     </ProjectReference>
     <ProjectReference Include="..\VDK_Render\VDK_Render.vcxproj">
       <Project>{4b177e12-0fba-4727-965d-b98a506078c0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_SceneLoader\VDK_SceneLoader.vcxproj">
+      <Project>{b150288d-0d4e-4ce9-815a-653584adc9f3}</Project>
     </ProjectReference>
     <ProjectReference Include="..\VDK_Scripting\VDK_Scripting.vcxproj">
       <Project>{1eb555f6-2ad1-44d3-b3d6-70c515c972f0}</Project>
