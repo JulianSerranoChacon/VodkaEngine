@@ -9,7 +9,7 @@
 #include "VDK_Sound/SoundMain.h"
 #include "VDK_UI/UI_Main.h"
 #include "VDK_Debug/DebugMain.h"
-
+#include "VDK_SceneLoader/SceneLoaderMain.h"
 
 int main(int argc, char **argv)
 {
@@ -31,6 +31,8 @@ int main(int argc, char **argv)
     vdk_scripting::helloScripting();
 
     vdk_debug::helloDebug();
+
+    vdk_scene_loader::helloSceneLoader();
 
 
     std::ifstream file("Assets/fichero.txt");
