@@ -33,6 +33,8 @@ void vdk_input::InputManager::init()
         _gamePad = SDL_GameControllerOpen(0);
     }
 
+
+    //EJEMPLO de Action
     Action saluda = Action(Action::ActionType::BUTTON, "Saludo");
     saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
 
