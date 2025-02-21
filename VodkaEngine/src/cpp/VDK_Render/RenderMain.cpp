@@ -109,7 +109,13 @@ namespace vdk_render {
 
         //ugly as hell, just to be able to add the fucking ogrehead
         Ogre::ResourceGroupManager::getSingleton().addResourceLocation(
-            "C:/Users/pelus/Desktop/2425-Grupo03-VodkaEngine/VodkaEngine/dependencies/ogre/Samples/Media/models",
+            "../../dependencies/ogre/Samples/Media/models",
+            "FileSystem", "General");
+        Ogre::ResourceGroupManager::getSingleton().addResourceLocation(
+            "../../dependencies/ogre/Samples/Media/materials/textures",
+            "FileSystem", "General");
+        Ogre::ResourceGroupManager::getSingleton().addResourceLocation(
+            "../../dependencies/ogre/Samples/Media/materials/scripts",
             "FileSystem", "General");
 
         Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
