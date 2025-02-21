@@ -1,0 +1,96 @@
+#include <iostream>
+
+#include <SDL.h>
+#include <SDL_events.h>
+
+#include "InputManager.h"
+
+vdk_input::InputManager::InputManager()
+{
+    
+}
+
+vdk_input::InputManager::~InputManager()
+{
+}
+
+void vdk_input::InputManager::init()
+{
+    std::cout << "Inicializando Modulo de Input\n";
+    // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hará una
+    // ventana temporal para poder hacer pruebas luego se delegará este trabajo en Ogre
+    if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
+    {
+        std::cerr << SDL_GetError();
+    }
+    SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
+
+    //Comprobacion y conexion de los mandos conectados al ordenador
+    if(SDL_NumJoysticks() > 0)
+    {
+        _gamePad = SDL_GameControllerOpen(0);
+    }
+}
+
+void vdk_input::InputManager::update()
+{
+    SDL_Event ev;
+    //Extraemos de la poll los eventos de input detectados por SDL
+    while(SDL_PollEvent(&ev))
+    {
+        switch(ev.type)
+        {
+            case SDL_KEYDOWN:
+            case SDL_KEYUP:
+                std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
+                break;
+
+            case SDL_MOUSEBUTTONUP:
+            case SDL_MOUSEBUTTONDOWN:
+                std::cout << "mouse button " << ev.button.button << " " << ev.button.type << "\n";
+                break;
+
+            case SDL_MOUSEMOTION:
+                std::cout << "mouse motion " << ev.motion.xrel << " " << ev.motion.yrel << "\n";
+                break;
+
+            case SDL_CONTROLLERBUTTONDOWN:
+            case SDL_CONTROLLERBUTTONUP:
+                std::cout << "Controller "
+                          << SDL_GameControllerName(
+                                 SDL_GameControllerFromInstanceID(ev.cbutton.which))
+                          << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type << "\n";
+                break;
+            case SDL_CONTROLLERAXISMOTION:
+                std::cout << "Controller "
+                          << SDL_GameControllerName(
+                                 SDL_GameControllerFromInstanceID(ev.cbutton.which))
+                          << " axis " << (int)ev.caxis.axis << " " << ev.caxis.value << "\n";
+                break;
+
+            //case SDL_JOYBUTTONDOWN:
+            //case SDL_JOYBUTTONUP:
+            //    std::cout << "Controller "
+            //              << SDL_JoystickName(
+            //                     SDL_JoystickFromInstanceID(ev.jbutton.which))
+            //              << " button " << ev.jbutton.button << " " << ev.jbutton.type << "\n";
+            //    break;
+            default:
+                //std::cout << "Undefined event type " << ev.type << "\n";
+                break;
+        }
+    }
+    //process Input
+}
+
+void vdk_input::InputManager::free()
+{
+    if(_gamePad != nullptr)
+    {
+        SDL_GameControllerClose(_gamePad);
+    }
+    SDL_QuitSubSystem(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK |
+                      SDL_INIT_GAMECONTROLLER);
+    std::cout << "Modulo de Input cerrado\n";
+    SDL_Quit();
+}
