@@ -3,9 +3,9 @@ name: AutoVodkaDoc
 
 on:
   push:
-    branches: ["main","develeop"]
+    branches: ["main","develop"]
   pull_request:
-    branches: ["main","develeop"]
+    branches: ["main","develop"]
 
 jobs:
   deploy:
