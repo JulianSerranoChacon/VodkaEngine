@@ -25,18 +25,23 @@ public:
      * @brief Forma en la que se procesaran los eventos pasados por SDL
      * Button: solo detecta el estado pulsado o no pulsado
      * Value: asocia un valor numerico entre 0 y 1 en funcion de la funcion entrante
+     * Axis: acutializa la informacion segun ejes
      */
-    enum class ActionType { BUTTON, VALUE };
+    enum class ActionType { BUTTON, VALUE,AXIS };
 
     /**
      * @brief Scruct que contiene datos pertinentes de la informacion del raton
      */ 
     struct MouseStatus
     {
-        // position en la ventana
+        /**
+         * @brief Posicion del raton en la ventana
+         */
         float x;
 
-        // delta movimiento del raton por la ventana
+        /**
+         * @brief Movimiento del raton en la ventana
+         */
         float relX;
     };
 
@@ -45,12 +50,20 @@ public:
      */
     struct ActionContext
     {
-        //tipo de procesado que va a tener
+
+        /**
+         * @brief Procesado que va a tener la accion
+         */
         ActionType type = ActionType::BUTTON;
 
-
+        /**
+         * @brief datos del estado de la accion dependiedo del procesado que va a tener
+         */
         std::variant<bool, float> pressed, value;
 
+        /**
+         * @brief datos del estado actual del raton
+         */
         MouseStatus mouse;
     };
 
@@ -126,8 +139,14 @@ private:
      */
     ActionCallList _suscribedFunctions;
 
+    /**
+     * @brief Nombre que identifia a la accion
+     */
     std::string _actionName;
 
+    /**
+     * @brief margen a partir del cual se comienza a detectar el movimiento de un stick
+     */
     Sint16 _deadzone = 3000;
 
     /**

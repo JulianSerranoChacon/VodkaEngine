@@ -10,11 +10,22 @@
 
 #include "Action.h"
 
+
 namespace vdk_input
 {
 
+/**
+ * @brief Relaciona entradas de input con acciones
+ * 
+ * Un Action map se encarga de relacionar los botones recibidos con una serie de acciones que
+ * desencadenaran la llamada a funciones del juego, los datos de las acciones se corresponderan
+ * con los ultimos eventos de cada boton
+ * 
+ */
 class ActionMap
 {
+    // TODO gestionar ejes
+
     using ActionList = std::unordered_map<std::string, Action>;
 
     struct HashIt
@@ -65,17 +76,35 @@ public:
     void updateKey(SDL_Event &ev);
 
     /**
-     * @brief  
+     * @brief  Recorre la lista de acciones y envia el estado de
+     * cada una de ellas si estan marcadas como pendientes de 
+     * actualizar
      */
     void updateActions();
 
 private:
+
+    /**
+     * @brief Estructura que relaciona las teclas del teclado
+     * con una lista de iteradores a acciones
+     */
     std::unordered_map<SDL_Scancode, ActionItList> _keyboard;
+
+    /**
+     * @brief Estructura que relaciona los botones de un mando
+     * con una lista de iteradores a acciones
+     */
     std::unordered_map<SDL_GameControllerButton, ActionItList> _gamepadButtons;
+
+    /**
+     * @brief Estructura que relaciona los botones del raton
+     * con una lista de iteradores a acciones
+     */
     std::unordered_map<uint8_t, ActionItList> _mouseButtons;
 
-    // TODO gestionar ejes
-
+    /**
+     * @brief Lista de acciones de Input
+     */
     ActionList _actionList;
 };
 

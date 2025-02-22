@@ -11,12 +11,15 @@ vdk_input::ActionMap::~ActionMap()
 
 void vdk_input::ActionMap::bindAction(SDL_Scancode key, Action &&action)
 {
+    //anyade la accion a la lista de acciones
     auto ref = _actionList.insert(std::pair<std::string,Action>(action._actionName,std::move(action)));
+    //busca la entrada de la tecla en el diccionario
     auto it = _keyboard.find(key);
     //si no esta la clave se crea una entrada con una lista vacia
     if (it == _keyboard.end()) {
        it = _keyboard.insert({key, ActionItList()}).first;
     }
+    //anyade la accion a la lista
     (*it).second.insert(ref.first);
 }
 
@@ -33,7 +36,8 @@ void vdk_input::ActionMap::removeAction(const std::string &name)
     if(_actionList.count(name)>0)
     {
         auto it = _actionList.find(name);
-        // elimino la referencia a la accion que pueda haber en alguno de los mapas
+        // elimina la referencia a la accion que pueda haber en alguno de los mapas
+
         for(auto &k : _keyboard)
         {
             k.second.erase(it);
@@ -49,13 +53,14 @@ void vdk_input::ActionMap::removeAction(const std::string &name)
             b.second.erase(it);
         }
 
-        // eliminamos la accion de la lista de acciones
+        // elimina la accion de la lista de acciones
         _actionList.erase(it);
     }
 }
 
 void vdk_input::ActionMap::updateKey(SDL_Event &ev)
 {
+    //Si la tecla tiene alguna accion relacionada
     if(_keyboard.find(ev.key.keysym.scancode) != _keyboard.end())
     {
         for (auto a : _keyboard.at(ev.key.keysym.scancode)){
