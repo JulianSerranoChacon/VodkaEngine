@@ -20,3 +20,5 @@ lib/
 #Directorios de build de dependencias
 out/
 
+#Ficheros de generables de informacion
+*.log
