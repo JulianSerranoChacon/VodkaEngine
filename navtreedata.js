@@ -28,13 +28,23 @@ var NAVTREE =
     [ "Miembros del Namespace ", "namespacemembers.html", [
       [ "Todo", "namespacemembers.html", null ],
       [ "Funciones", "namespacemembers_func.html", null ]
+    ] ],
+    [ "Clases", "annotated.html", [
+      [ "Lista de clases", "annotated.html", "annotated_dup" ],
+      [ "Miembros de las clases", "functions.html", [
+        [ "Todo", "functions.html", null ],
+        [ "Funciones", "functions_func.html", null ],
+        [ "Variables", "functions_vars.html", null ],
+        [ "typedefs", "functions_type.html", null ],
+        [ "Enumeraciones", "functions_enum.html", null ]
+      ] ]
     ] ]
   ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"index.html"
+"annotated.html"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';

@@ -1,21 +1,36 @@
 var indexSectionsWithContent =
 {
-  0: "hv",
-  1: "v",
-  2: "h"
+  0: "abfghimoprstuv~",
+  1: "aimr",
+  2: "ov",
+  3: "afghiprsu~",
+  4: "ptv",
+  5: "a",
+  6: "a",
+  7: "bv"
 };
 
 var indexSectionNames =
 {
   0: "all",
-  1: "namespaces",
-  2: "functions"
+  1: "classes",
+  2: "namespaces",
+  3: "functions",
+  4: "variables",
+  5: "typedefs",
+  6: "enums",
+  7: "enumvalues"
 };
 
 var indexSectionLabels =
 {
   0: "Todo",
-  1: "Namespaces",
-  2: "Funciones"
+  1: "Clases",
+  2: "Namespaces",
+  3: "Funciones",
+  4: "Variables",
+  5: "typedefs",
+  6: "Enumeraciones",
+  7: "Valores de enumeraciones"
 };
 

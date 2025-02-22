@@ -23,4 +23,12 @@
  @licend  The above is the entire license notice for the JavaScript code in this file
 */
 var menudata={children:[
-{text:"Página principal",url:"index.html"}]}
+{text:"Página principal",url:"index.html"},
+{text:"Clases",url:"annotated.html",children:[
+{text:"Lista de clases",url:"annotated.html"},
+{text:"Miembros de las clases",url:"functions.html",children:[
+{text:"Todo",url:"functions.html"},
+{text:"Funciones",url:"functions_func.html"},
+{text:"Variables",url:"functions_vars.html"},
+{text:"typedefs",url:"functions_type.html"},
+{text:"Enumeraciones",url:"functions_enum.html"}]}]}]}
