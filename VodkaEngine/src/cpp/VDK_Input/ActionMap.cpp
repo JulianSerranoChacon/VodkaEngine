@@ -24,7 +24,7 @@ void vdk_input::ActionMap::bindAction(SDL_GameControllerButton button, Action &&
 {
 }
 
-void vdk_input::ActionMap::bindAction(uint8_t key, Action &&action)
+void vdk_input::ActionMap::bindAction(uint8_t button, Action &&action)
 {
 }
 

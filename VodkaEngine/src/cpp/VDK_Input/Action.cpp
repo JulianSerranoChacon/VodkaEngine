@@ -42,7 +42,7 @@ void vdk_input::Action::processKeyboardEv(SDL_KeyboardEvent &ev)
     Aparentemente todos los process* son el mismo codigo
     pero hace falta diferenciar cada miembro de la union que es Keyboard event
     */
-    switch(_type)
+    switch(_status.type)
     {
         case vdk_input::Action::ActionType::BUTTON:
             _status.pressed = ev.state == SDL_PRESSED;
@@ -63,10 +63,13 @@ void vdk_input::Action::processKeyboardEv(SDL_KeyboardEvent &ev)
 
 void vdk_input::Action::processMouseButtonEv(SDL_MouseButtonEvent &ev)
 {
-    switch(_type)
+    switch(_status.type)
     {
         case vdk_input::Action::ActionType::BUTTON:
             _status.pressed = ev.state == SDL_PRESSED;
+            _status.mouse.x = ev.x;
+            _status.mouse.relX = 0;
+            //_status.pressed = ev.state == SDL_PRESSED;
             break;
         case vdk_input::Action::ActionType::VALUE:
             if(ev.state == SDL_PRESSED)
@@ -76,6 +79,8 @@ void vdk_input::Action::processMouseButtonEv(SDL_MouseButtonEvent &ev)
             {
                 _status.value = 0.0f;
             }
+            _status.mouse.x = ev.x;
+            _status.mouse.relX = 0;
             break;
         default:
             break;
@@ -84,11 +89,11 @@ void vdk_input::Action::processMouseButtonEv(SDL_MouseButtonEvent &ev)
 
 void vdk_input::Action::processMouseMotion(SDL_MouseMotionEvent &ev)
 {
-    // TODO establecer un criterio de que hacer con cada tipo de evento y el movimiento del raton
-    // tal vez se pueda ver que hace unity
-    switch(_type)
+    switch(_status.type)
     {
         case vdk_input::Action::ActionType::VALUE:
+            _status.mouse.x = ev.x;
+            _status.mouse.relX = ev.xrel;
             break;
         default:
             break;
@@ -97,7 +102,7 @@ void vdk_input::Action::processMouseMotion(SDL_MouseMotionEvent &ev)
 
 void vdk_input::Action::processControllerButton(SDL_ControllerButtonEvent &ev)
 {
-    switch(_type)
+    switch(_status.type)
     {
         case vdk_input::Action::ActionType::BUTTON:
             _status.pressed = ev.state == SDL_PRESSED;
@@ -119,7 +124,7 @@ void vdk_input::Action::processControllerButton(SDL_ControllerButtonEvent &ev)
 void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
 {
     // TODO determinar la politica de gestion de los ejes
-    switch(_type)
+    switch(_status.type)
     {
         case vdk_input::Action::ActionType::BUTTON:
             _status.pressed = abs(ev.value) > _deadzone;

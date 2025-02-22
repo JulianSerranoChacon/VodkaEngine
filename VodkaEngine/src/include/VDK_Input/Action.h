@@ -23,21 +23,35 @@ class Action
 public:
     /**
      * @brief Forma en la que se procesaran los eventos pasados por SDL
+     * Button: solo detecta el estado pulsado o no pulsado
+     * Value: asocia un valor numerico entre 0 y 1 en funcion de la funcion entrante
      */
     enum class ActionType { BUTTON, VALUE };
 
-    struct MouseData
+    /**
+     * @brief Scruct que contiene datos pertinentes de la informacion del raton
+     */ 
+    struct MouseStatus
     {
-        // position
+        // position en la ventana
+        float x;
 
-        // delta
+        // delta movimiento del raton por la ventana
+        float relX;
     };
 
+    /**
+     * @brief Contiene la informacion que se le pasara a las funciones que esten asociadas a la accion
+     */
     struct ActionContext
     {
+        //tipo de procesado que va a tener
         ActionType type = ActionType::BUTTON;
 
+
         std::variant<bool, float> pressed, value;
+
+        MouseStatus mouse;
     };
 
 #pragma region cuestiones para uso de hashmap
@@ -113,8 +127,6 @@ private:
     ActionCallList _suscribedFunctions;
 
     std::string _actionName;
-
-    ActionType _type;
 
     Sint16 _deadzone = 3000;
 
