@@ -19,13 +19,16 @@ int main(int argc, char **argv)
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
+    /*
     vdk_input::helloInput();
     input.init();
 
     vdk_UI::helloUI();
+    */ 
 
     vdk_render::helloRender();
 
+    /*
     vdk_physics::helloPhysics();
 
     vdk_sound::helloSound();
@@ -35,6 +38,7 @@ int main(int argc, char **argv)
     vdk_debug::helloDebug();
 
     vdk_scene_loader::helloSceneLoader();
+    */
 
     vdk_EC::helloEC();
 

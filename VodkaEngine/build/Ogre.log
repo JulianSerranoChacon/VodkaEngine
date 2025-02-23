@@ -1,26 +1,452 @@
-22:02:17: Creating resource group General
-22:02:17: Creating resource group OgreInternal
-22:02:17: Creating resource group OgreAutodetect
-22:02:17: SceneManagerFactory for type 'DefaultSceneManager' registered.
-22:02:17: Registering ResourceManager for type Material
-22:02:17: Registering ResourceManager for type Mesh
-22:02:17: Registering ResourceManager for type Skeleton
-22:02:17: MovableObjectFactory for type 'ParticleSystem' registered.
-22:02:17: ArchiveFactory for type 'FileSystem' registered
-22:02:17: ArchiveFactory for type 'Zip' registered
-22:02:17: ArchiveFactory for type 'EmbeddedZip' registered
-22:02:17: DDS codec registering
-22:02:17: ETC codec registering
-22:02:17: ASTC codec registering
-22:02:17: Registering ResourceManager for type GpuProgram
-22:02:17: Registering ResourceManager for type Compositor
-22:02:17: MovableObjectFactory for type 'Entity' registered.
-22:02:17: MovableObjectFactory for type 'Light' registered.
-22:02:17: MovableObjectFactory for type 'BillboardSet' registered.
-22:02:17: MovableObjectFactory for type 'ManualObject' registered.
-22:02:17: MovableObjectFactory for type 'BillboardChain' registered.
-22:02:17: MovableObjectFactory for type 'RibbonTrail' registered.
-22:02:17: MovableObjectFactory for type 'StaticGeometry' registered.
-22:02:17: MovableObjectFactory for type 'Rectangle2D' registered.
-22:02:17: *-*-* OGRE Initialising
-22:02:17: *-*-* Version 14.4.0 (Tsathoggua)
+16:27:19: Creating resource group General
+16:27:19: Creating resource group OgreInternal
+16:27:19: Creating resource group OgreAutodetect
+16:27:19: SceneManagerFactory for type 'DefaultSceneManager' registered.
+16:27:19: Registering ResourceManager for type Material
+16:27:19: Registering ResourceManager for type Mesh
+16:27:19: Registering ResourceManager for type Skeleton
+16:27:19: MovableObjectFactory for type 'ParticleSystem' registered.
+16:27:19: ArchiveFactory for type 'FileSystem' registered
+16:27:19: ArchiveFactory for type 'Zip' registered
+16:27:19: ArchiveFactory for type 'EmbeddedZip' registered
+16:27:19: DDS codec registering
+16:27:19: ETC codec registering
+16:27:19: ASTC codec registering
+16:27:19: Registering ResourceManager for type GpuProgram
+16:27:19: Registering ResourceManager for type Compositor
+16:27:19: MovableObjectFactory for type 'Entity' registered.
+16:27:19: MovableObjectFactory for type 'Light' registered.
+16:27:19: MovableObjectFactory for type 'BillboardSet' registered.
+16:27:19: MovableObjectFactory for type 'ManualObject' registered.
+16:27:19: MovableObjectFactory for type 'BillboardChain' registered.
+16:27:19: MovableObjectFactory for type 'RibbonTrail' registered.
+16:27:19: MovableObjectFactory for type 'StaticGeometry' registered.
+16:27:19: MovableObjectFactory for type 'Rectangle2D' registered.
+16:27:19: *-*-* OGRE Initialising
+16:27:19: *-*-* Version 14.4.0 (Tsathoggua)
+16:27:19: Loading library RenderSystem_Direct3D11_d.dll
+16:27:19: Installing plugin: D3D11 RenderSystem
+16:27:19: D3D11: Direct3D11 Rendering Subsystem created.
+16:27:19: D3D11: Driver Detection Starts
+16:27:19: D3D11: "AMD Radeon(TM) Graphics"
+16:27:19: D3D11: "Radeon RX 5500M"
+16:27:19: D3D11: "AMD Radeon(TM) Graphics (2)"
+16:27:19: D3D11: "Microsoft Basic Render Driver (software)"
+16:27:19: D3D11: Driver Detection Ends
+16:27:19: Plugin successfully installed
+16:27:19: CPU Identifier & Features
+16:27:19: -------------------------
+16:27:19:  *   CPU ID: AuthenticAMD: AMD Ryzen 7 5800H with Radeon Graphics
+16:27:19:  *          SSE: yes
+16:27:19:  *         SSE2: yes
+16:27:19:  *         SSE3: yes
+16:27:19:  *        SSE41: no
+16:27:19:  *        SSE42: no
+16:27:19:  *          MMX: yes
+16:27:19:  *       MMXEXT: yes
+16:27:19:  *        3DNOW: no
+16:27:19:  *     3DNOWEXT: no
+16:27:19:  *         CMOV: yes
+16:27:19:  *          TSC: yes
+16:27:19:  *INVARIANT TSC: yes
+16:27:19:  *          FPU: yes
+16:27:19:  *          PRO: yes
+16:27:19:  *           HT: no
+16:27:19: -------------------------
+16:27:19: D3D11: Subsystem Initialising
+16:27:19: D3D11: Driver Detection Starts
+16:27:19: D3D11: "AMD Radeon(TM) Graphics"
+16:27:19: D3D11: "Radeon RX 5500M"
+16:27:19: D3D11: "AMD Radeon(TM) Graphics (2)"
+16:27:19: D3D11: "Microsoft Basic Render Driver (software)"
+16:27:19: D3D11: Driver Detection Ends
+16:27:19: D3D11: Requested "(default)", selected "AMD Radeon(TM) Graphics"
+16:27:19: D3D11: Device Feature Level 11.1
+16:27:19: ***************************************
+16:27:19: *** D3D11: Subsystem Initialized OK ***
+16:27:19: ***************************************
+16:27:19: RenderSystem::_createRenderWindow "Mi Juego", 1280x720 windowed  miscParams: FSAA=4 vsync=true 
+16:27:19: D3D11: Created D3D11 Rendering Window 'Mi Juego' : 1280x720
+16:27:19: Registering ResourceManager for type Texture
+16:27:19: RenderSystem capabilities
+16:27:19: -------------------------
+16:27:19: RenderSystem Name: Direct3D11 Rendering Subsystem
+16:27:19: GPU Vendor: amd
+16:27:19: Device Name: AMD Radeon(TM) Graphics
+16:27:19: Driver Version: 31.0.21921.1000
+16:27:19:  * Fixed function pipeline: no
+16:27:19:  * 32-bit index buffers: yes
+16:27:19:  * Hardware stencil buffer: yes
+16:27:19:    - Two sided stencil support: yes
+16:27:19:    - Wrap stencil values: yes
+16:27:19:  * Gpu programs: yes
+16:27:19:    - Vertex constant 4-vectors: 4096
+16:27:19:    - Fragment constant 4-vectors: 4096
+16:27:19:  * Geometry programs: yes
+16:27:19:    - Number of constant 4-vectors: 4096
+16:27:19:  * Tessellation programs: yes
+16:27:19:    - Hull program constant 4-vectors: 4096
+16:27:19:    - Domain program constant 4-vectors: 4096
+16:27:19:  * Mesh programs: no
+16:27:19:  * Compute programs: yes
+16:27:19:    - Number of constant 4-vectors: 4096
+16:27:19:  * Supported Shader Profiles: cs_4_0 cs_4_1 cs_5_0 ds_5_0 gs_4_0 gs_4_1 gs_5_0 hlsl hs_5_0 ps_2_0 ps_2_a ps_2_b ps_3_0 ps_4_0 ps_4_0_level_9_1 ps_4_0_level_9_3 ps_4_1 ps_5_0 vs_2_0 vs_2_a vs_3_0 vs_4_0 vs_4_0_level_9_1 vs_4_0_level_9_3 vs_4_1 vs_5_0
+16:27:19:  * Read-back compiled shader: yes
+16:27:19:  * Number of vertex attributes: 32
+16:27:19:  * Textures
+16:27:19:    - Number of texture units: 16
+16:27:19:    - Number of vertex textures: 4
+16:27:19:    - Floating point: yes
+16:27:19:    - Non-power-of-two: yes
+16:27:19:    - 1D textures: yes
+16:27:19:    - 2D array textures: yes
+16:27:19:    - 3D textures: yes
+16:27:19:    - Anisotropic filtering: yes
+16:27:19:  * Texture Compression: yes
+16:27:19:    - DXT: yes
+16:27:19:    - VTC: no
+16:27:19:    - PVRTC: no
+16:27:19:    - ATC: no
+16:27:19:    - ETC1: no
+16:27:19:    - ETC2: no
+16:27:19:    - BC4/BC5: no
+16:27:19:    - BC6H/BC7: yes
+16:27:19:    - ASTC: no
+16:27:19:    - Automatic mipmap generation: no
+16:27:19:  * Vertex Buffers
+16:27:19:    - Render to Vertex Buffer: yes
+16:27:19:    - Instance Data: yes
+16:27:19:    - Primitive Restart: yes
+16:27:19:    - INT_10_10_10_2_NORM element type: no
+16:27:19:    - 16x3 element types: no
+16:27:19:  * Read/Write Buffers: no
+16:27:19:  * Hardware Occlusion Query: yes
+16:27:19:  * User clip planes: yes
+16:27:19:  * Depth clamping: yes
+16:27:19:  * Hardware render-to-texture: yes
+16:27:19:    - Multiple Render Targets: 8
+16:27:19:  * Point Sprites: no
+16:27:19:  * Wide Lines: no
+16:27:19:  * Hardware Gamma: no
+16:27:19: DefaultWorkQueue('Root') initialising on thread 7436.
+16:27:19: DefaultWorkQueue('Root')::WorkerFunc - thread 25312 starting.
+16:27:19: DefaultWorkQueue('Root')::WorkerFunc - thread 9600 starting.
+16:27:19: Particle Renderer Type 'billboard' registered
+16:27:19: Added resource location '../dependencies/ogre/src/Samples/Media/materials/textures' of type 'FileSystem' to resource group 'General'
+16:27:19: Added resource location '../dependencies/ogre/src/Samples/Media/materials/scripts' of type 'FileSystem' to resource group 'General'
+16:27:19: Added resource location '../dependencies/ogre/src/Samples/Media/models' of type 'FileSystem' to resource group 'General'
+16:27:19: Parsing scripts for resource group General
+16:27:19: Parsing script Examples.program
+16:27:19: Program 'Ogre/BasicVertexPrograms/AmbientOneTextureHLSL' is not supported: Cannot locate resource Example_Basic.cg in resource group General.
+16:27:19: Program 'Ogre/HardwareMorphAnimationHLSL' is not supported: Cannot locate resource Example_Basic.cg in resource group General.
+16:27:19: Program 'Ogre/HardwarePoseAnimationHLSL' is not supported: Cannot locate resource Example_Basic.cg in resource group General.
+16:27:19: Program 'Ogre/HardwareMorphAnimationWithNormalsHLSL' is not supported: Cannot locate resource Example_Basic.cg in resource group General.
+16:27:19: Program 'Ogre/HardwarePoseAnimationWithNormalsHLSL' is not supported: Cannot locate resource Example_Basic.cg in resource group General.
+16:27:19: Parsing script Instancing.program
+16:27:19: Program 'Ogre/Instancing/shadow_caster_hlsl_ps' is not supported: Cannot locate resource pssm.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing_hlsl_ps' is not supported: Cannot locate resource Instancing_ps.cg in resource group General.
+16:27:19: Parsing script StdQuad_vp.program
+16:27:19: Program 'Ogre/Compositor/StdQuad_Tex2_vp' is not supported: Cannot locate resource StdQuad_Tex2_vp.glsl in resource group General.
+16:27:19: Program 'Ogre/Compositor/StdQuad_HLSL_vp' is not supported: Cannot locate resource StdQuad_vp.cg in resource group General.
+16:27:19: Program 'Ogre/Compositor/StdQuad_Tex2a_HLSL_vp' is not supported: Cannot locate resource StdQuad_vp.cg in resource group General.
+16:27:19: Program 'Ogre/Compositor/StdQuad_Tex3_HLSL_vp' is not supported: Cannot locate resource StdQuad_vp.cg in resource group General.
+16:27:19: Program 'Ogre/Compositor/StdQuad_Tex4_HLSL_vp' is not supported: Cannot locate resource StdQuad_vp.cg in resource group General.
+16:27:19: Parsing script AdaptivePNTrianglesTessellation.material
+16:27:19: Program 'Ogre/AmbientNoTessellation_vs' is not supported: Cannot locate resource NoTessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/AmbientNoTessellation_ps' is not supported: Cannot locate resource NoTessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PerLightNoTessellation_vs' is not supported: Cannot locate resource NoTessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PerLightNoTessellation_ps' is not supported: Cannot locate resource NoTessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PNTrianglesTessellation/simple_tessellation_vs' is not supported: Cannot locate resource simple_tessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PNTrianglesTessellation/simple_tessellation_hs' is not supported: Cannot locate resource simple_tessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PNTrianglesTessellation/simple_tessellation_ds' is not supported: Cannot locate resource simple_tessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PNTrianglesTessellation/simple_tessellation_ps' is not supported: Cannot locate resource simple_tessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PNTrianglesTessellation/adaptive_tessellation_hs' is not supported: Cannot locate resource adaptive_tessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_vs' is not supported: Cannot locate resource adaptivePNTriangles_tessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_hs' is not supported: Cannot locate resource adaptivePNTriangles_tessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ds' is not supported: Cannot locate resource adaptivePNTriangles_tessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ps' is not supported: Cannot locate resource adaptivePNTriangles_tessellation.hlsl in resource group General.
+16:27:19: Parsing script AdvancedGLSL.material
+16:27:19: Parsing script ASCII.material
+16:27:19: Program 'Ogre/Compositor/ASCIIFPCg' is not supported: Cannot locate resource ASCIIFP.cg in resource group General.
+16:27:19: Parsing script BlackAndWhite.material
+16:27:19: Program 'Ogre/Compositor/B&W_FP' is not supported: Cannot locate resource GrayScale.glsl in resource group General.
+16:27:19: Parsing script Bloom2.material
+16:27:19: Program 'BlurH_ps20_hlsl' is not supported: Cannot locate resource BlurH_ps20.cg in resource group General.
+16:27:19: Program 'Blur_vs11_hlsl' is not supported: Cannot locate resource Blur_vs11.cg in resource group General.
+16:27:19: Program 'BlurV_ps20_hlsl' is not supported: Cannot locate resource BlurV_ps20.cg in resource group General.
+16:27:19: Program 'Bloom2_ps20_hlsl' is not supported: Cannot locate resource Bloom2_ps20.cg in resource group General.
+16:27:19: Program 'BrightBloom2_ps20_hlsl' is not supported: Cannot locate resource BrightBloom2_ps20.cg in resource group General.
+16:27:19: Parsing script Compute.material
+16:27:19: Program 'Compute/CS_HLSL' is not supported: Cannot locate resource ComputeCS.hlsl in resource group General.
+16:27:19: Parsing script DamagedHelmet.material
+16:27:19: Error: ScriptCompiler - unexpected token in DamagedHelmet.material(49): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - reference to a non existing object in DamagedHelmet.material(1): glTF2_PBR.material
+16:27:19: Error: ScriptCompiler - reference to a non existing object in DamagedHelmet.material(2): filament.material
+16:27:19: Error: ScriptCompiler - base object not found in DamagedHelmet.material(4): glTF2/PBR
+16:27:19: Error: ScriptCompiler - base object not found in DamagedHelmet.material(15): Filament
+16:27:19: Error: ScriptCompiler - unexpected token in DamagedHelmet.material(49): token "rtshader_system" is not recognized
+16:27:19: Parsing script DepthShadowmap.material
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(9): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(30): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(44): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(60): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(74): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(9): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(30): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(44): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(60): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(74): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in DepthShadowmap.material(44): token "rtshader_system" is not recognized
+16:27:19: Parsing script Dither.material
+16:27:19: Program 'Ogre/Compositor/Dither_Cg_FP' is not supported: Cannot locate resource DitherFP.cg in resource group General.
+16:27:19: Parsing script DOF.material
+16:27:19: Program 'DOF_Blur_ps' is not supported: Cannot locate resource DoF_Gaussian3x3.frag in resource group General.
+16:27:19: Program 'DOF_Blend_ps' is not supported: Cannot locate resource DoF_Blend.frag in resource group General.
+16:27:19: Parsing script Embossed.material
+16:27:19: Program 'Ogre/Compositor/Embossed_Cg_FP' is not supported: Cannot locate resource GrayScale.cg in resource group General.
+16:27:19: Parsing script Examples-Advanced.material
+16:27:19: Error: ScriptCompiler - unexpected token in Examples-Advanced.material(372): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in Examples-Advanced.material(394): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Program 'Ogre/CelShadingVPhlsl' is not supported: Cannot locate resource Example_CelShading.cg in resource group General.
+16:27:19: Program 'Ogre/CelShadingFPhlsl' is not supported: Cannot locate resource Example_CelShading.cg in resource group General.
+16:27:19: Program 'Examples/BumpMapVPHLSL' is not supported: Cannot locate resource Example_BumpMapping.cg in resource group General.
+16:27:19: Program 'Examples/BumpMapFPHLSL' is not supported: Cannot locate resource Example_BumpMapping.cg in resource group General.
+16:27:19: Error: ScriptCompiler - unexpected token in Examples-Advanced.material(372): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in Examples-Advanced.material(394): token "rtshader_system" is not recognized
+16:27:19: Program 'Examples/FresnelRefractReflectFP' is not supported: Cannot locate resource Example_FresnelFp.glsl in resource group General.
+16:27:19: Program 'Examples/FresnelRefractReflectVP' is not supported: Cannot locate resource Example_FresnelVp.glsl in resource group General.
+16:27:19: Error: ScriptCompiler - unexpected token in Examples-Advanced.material(372): token "rtshader_system" is not recognized
+16:27:19: Program 'Examples/TextureArrayVS' is not supported: Cannot locate resource Example_TextureArrayVS.glsl in resource group General.
+16:27:19: Program 'Examples/TextureArrayPShlsl4' is not supported: Cannot locate resource Example_TextureArrayPS.glsl in resource group General.
+16:27:19: Parsing script Examples-DynTex.material
+16:27:19: Parsing script Examples-Water.material
+16:27:19: Parsing script Examples.material
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(192): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(466): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(963): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(1233): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(1248): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(192): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(466): token "rtshader_system" is not recognized
+16:27:19: Program 'Examples/GrassWaverFpCg' is not supported: Cannot locate resource Grass.cg in resource group General.
+16:27:19: Program 'Examples/GrassWaverVpCg' is not supported: Cannot locate resource Grass.cg in resource group General.
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(963): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(1233): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in Examples.material(1248): token "rtshader_system" is not recognized
+16:27:19: Parsing script facial.material
+16:27:19: Parsing script FluidSim.material
+16:27:19: Parsing script gaussiansplat.material
+16:27:19: Parsing script Glass.material
+16:27:19: Program 'Ogre/Compositor/GlassFP_cg' is not supported: Cannot locate resource GlassFP.cg in resource group General.
+16:27:19: Parsing script Hair.material
+16:27:19: Parsing script Halftone.material
+16:27:19: Program 'Ogre/Compositor/HalftoneFPCg' is not supported: Cannot locate resource HalftoneFP.cg in resource group General.
+16:27:19: Parsing script HardwareSkinningShadow.material
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(13): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(30): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(47): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(64): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(80): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(97): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(114): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(131): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(147): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(164): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(181): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(198): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(13): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(30): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(47): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(64): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(80): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(97): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(114): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(131): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(147): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(164): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(181): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HardwareSkinningShadow.material(198): token "rtshader_system" is not recognized
+16:27:19: Parsing script hdr.material
+16:27:19: Program 'Ogre/Compositor/HDR/downscale2x2LuminenceHLSL_fp4' is not supported: Cannot locate resource hdrfp4.hlsl in resource group General.
+16:27:19: Program 'Ogre/Compositor/HDR/downscale3x3HLSL_fp4' is not supported: Cannot locate resource hdrfp4.hlsl in resource group General.
+16:27:19: Program 'Ogre/Compositor/HDR/downscale3x3brightpassHLSL_fp4' is not supported: Cannot locate resource hdrfp4.hlsl in resource group General.
+16:27:19: Program 'Ogre/Compositor/HDR/bloomHLSL_fp4' is not supported: Cannot locate resource hdrfp4.hlsl in resource group General.
+16:27:19: Program 'Ogre/Compositor/HDR/finaltonemappingHLSL_fp4' is not supported: Cannot locate resource hdrfp4.hlsl in resource group General.
+16:27:19: Parsing script HeatVision.material
+16:27:19: Program 'Fury/HeatVision/HeatCaster_HLSL_vp' is not supported: Cannot locate resource HeatVision.hlsl in resource group General.
+16:27:19: Program 'Fury/HeatVision/HeatCaster_HLSL_fp' is not supported: Cannot locate resource HeatVision.hlsl in resource group General.
+16:27:19: Program 'Fury/HeatVision/ColdCaster_HLSL_vp' is not supported: Cannot locate resource HeatVision.hlsl in resource group General.
+16:27:19: Program 'Fury/HeatVision/ColdCaster_HLSL_fp' is not supported: Cannot locate resource HeatVision.hlsl in resource group General.
+16:27:19: Program 'Fury/HeatVision/LightToHeat_HLSL_fp' is not supported: Cannot locate resource HeatVision.hlsl in resource group General.
+16:27:19: Program 'Fury/HeatVision/Blur_HLSL_fp' is not supported: Cannot locate resource HeatVision.hlsl in resource group General.
+16:27:19: Parsing script HWInstancing.material
+16:27:19: Error: ScriptCompiler - unexpected token in HWInstancing.material(12): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HWInstancing.material(36): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HWInstancing.material(61): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in HWInstancing.material(12): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HWInstancing.material(36): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in HWInstancing.material(61): token "rtshader_system" is not recognized
+16:27:19: Parsing script HW_VTFInstancing.material
+16:27:19: Program 'Ogre/Instancing/HW_VTF_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/VTF/HW/shadow_caster_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/HW_VTF_dq_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/VTF/HW/shadow_caster_dq_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/HW_VTF_dq_two_weights_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/VTF/HW/shadow_caster_dq_two_weights_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Parsing script HW_VTF_LUTInstancing.material
+16:27:19: Program 'Ogre/Instancing/HW_VTF_LUT_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/VTF/HW/LUT/shadow_caster_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/HW_VTF_LUT_dq_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/VTF/HW/LUT/shadow_caster_dq_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/HW_VTF_LUT_dq_two_weights_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Program 'Ogre/Instancing/VTF/HW/LUT/shadow_caster_dq_two_weights_hlsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.cg in resource group General.
+16:27:19: Parsing script Invert.material
+16:27:19: Program 'Ogre/Compositor/Invert_Cg_FP' is not supported: Cannot locate resource InvertFP.cg in resource group General.
+16:27:19: Parsing script Island.material
+16:27:19: Program 'Ogre/Island/FullScreenQuadVS' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/RefractionDepthManualResolvePS1' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/RefractionDepthManualResolvePS2' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/RefractionDepthManualResolvePS4' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/MainToBackBufferPS' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/WaterNormalmapCombineVS' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/WaterNormalmapCombinePS' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/PassThroughVS' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/PatchHS' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/HeightFieldPatchDS' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/HeightFieldPatchPS' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/ColorPS' is not supported: Cannot locate resource IslandCommon.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/WaterPatchDS' is not supported: Cannot locate resource Island.hlsl in resource group General.
+16:27:19: Program 'Ogre/Island/WaterPatchPS' is not supported: Cannot locate resource IslandCommon.hlsl in resource group General.
+16:27:19: Parsing script IsoSurf.material
+16:27:19: Program 'Ogre/Isosurf/TessellateTetrahedraGS_HLSL' is not supported: Cannot locate resource isosurf.hlsl in resource group General.
+16:27:19: Program 'Ogre/Isosurf/SampleFieldVS_GLSL' is not supported: Cannot locate resource IsosurfVS.glsl in resource group General.
+16:27:19: Program 'Ogre/Isosurf/MetaballPS_GLSL' is not supported: Cannot locate resource IsosurfFS.glsl in resource group General.
+16:27:19: Parsing script Laplace.material
+16:27:19: Program 'Ogre/Compositor/Laplace_Cg_FP' is not supported: Cannot locate resource LaplaceFP.cg in resource group General.
+16:27:19: Parsing script LigthShafts.material
+16:27:19: Program 'LightShafts_VP' is not supported: Cannot locate resource LightShafts.vert in resource group General.
+16:27:19: Program 'LightShafts_FP' is not supported: Cannot locate resource LightShafts.frag in resource group General.
+16:27:19: Parsing script MotionBlur.material
+16:27:19: Program 'Ogre/Compositor/Combine_HLSL_fp' is not supported: Cannot locate resource Combine_fp.cg in resource group General.
+16:27:19: Parsing script NightVision.material
+16:27:19: Parsing script Ocean.material
+16:27:19: Program 'HLSL4/OceanVS' is not supported: Cannot locate resource oceanHLSL_Cg.vert in resource group General.
+16:27:19: Program 'HLSL4/OceanFS' is not supported: Cannot locate resource oceanHLSL_Cg.frag in resource group General.
+16:27:19: Program 'HLSL4/Ocean2VS' is not supported: Cannot locate resource Ocean2HLSL_Cg.vert in resource group General.
+16:27:19: Program 'HLSL4/Ocean2FS' is not supported: Cannot locate resource Ocean2HLSL_Cg.frag in resource group General.
+16:27:19: Parsing script OffsetMapping.material
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(19): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(46): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(78): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(94): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(102): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(19): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(46): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(78): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(94): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in OffsetMapping.material(102): token "rtshader_system" is not recognized
+16:27:19: Parsing script Ogre.material
+16:27:19: Parsing script OldMovie.material
+16:27:19: Program 'Ogre/Compositor/OldMovie_HLSL_FP' is not supported: Cannot locate resource OldMovieFP.cg in resource group General.
+16:27:19: Parsing script OldTV.material
+16:27:19: Program 'Ogre/Compositor/OldTV_FPHLSL' is not supported: Cannot locate resource OldTV.hlsl in resource group General.
+16:27:19: Parsing script ParticleGS.material
+16:27:19: Program 'Ogre/ParticleGS/GenerateVShlsl4' is not supported: Cannot locate resource ParticleGS.hlsl in resource group General.
+16:27:19: Program 'Ogre/ParticleGS/GenerateGShlsl4' is not supported: Cannot locate resource ParticleGS.hlsl in resource group General.
+16:27:19: Program 'Ogre/ParticleGS/DisplayVShlsl4' is not supported: Cannot locate resource ParticleGS.hlsl in resource group General.
+16:27:19: Program 'Ogre/ParticleGS/DisplayGShlsl4' is not supported: Cannot locate resource ParticleGS.hlsl in resource group General.
+16:27:19: Program 'Ogre/ParticleGS/DisplayPShlsl4' is not supported: Cannot locate resource ParticleGS.hlsl in resource group General.
+16:27:19: Parsing script Posterize.material
+16:27:19: Program 'Ogre/Compositor/Posterize_Cg_FP' is not supported: Cannot locate resource PosterizeFP.cg in resource group General.
+16:27:19: Parsing script pssm.material
+16:27:19: Error: ScriptCompiler - unexpected token in pssm.material(11): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in pssm.material(11): token "rtshader_system" is not recognized
+16:27:19: Parsing script RadialBlur.material
+16:27:19: Program 'Radial_Blur_Cg_ps' is not supported: Cannot locate resource Radial_Blur_FP.cg in resource group General.
+16:27:19: Parsing script RTShaderSystem.material
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(24): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(65): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(92): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(125): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(165): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(186): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(236): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(255): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(24): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(65): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(92): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(125): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(165): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(92): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(186): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(92): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(125): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(236): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in RTShaderSystem.material(255): token "rtshader_system" is not recognized
+16:27:19: Parsing script ShaderInstancing.material
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(12): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(27): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(42): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(66): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(89): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(113): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(12): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(27): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(42): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(66): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(89): token "rtshader_system" is not recognized
+16:27:19: Error: ScriptCompiler - unexpected token in ShaderInstancing.material(113): token "rtshader_system" is not recognized
+16:27:19: Parsing script SharpenEdges.material
+16:27:19: Program 'Ogre/Compositor/SharpenEdgesFP_hlsl' is not supported: Cannot locate resource SharpenEdgesFP.cg in resource group General.
+16:27:19: Parsing script ShowVertexAttributes.material
+16:27:19: Error: ScriptCompiler - unexpected token in ShowVertexAttributes.material(114): 'rtshader_system'. If this is a legacy script you must prepend the type (e.g. font, overlay).
+16:27:19: Program 'Examples/ShowTangents_vHLSL' is not supported: Cannot locate resource Example_Basic.cg in resource group General.
+16:27:19: Program 'Examples/ShowUV_pHLSL' is not supported: Cannot locate resource Example_Basic.cg in resource group General.
+16:27:19: Program 'Examples/ShowUVdir3D_pHLSL' is not supported: Cannot locate resource Example_Basic.cg in resource group General.
+16:27:19: Error: ScriptCompiler - unexpected token in ShowVertexAttributes.material(114): token "rtshader_system" is not recognized
+16:27:19: Parsing script sibenik.material
+16:27:19: Parsing script smoke.material
+16:27:19: Parsing script TerrainTessellation.material
+16:27:19: Program 'Ogre/TerrainTessellation/InitializationVS' is not supported: Cannot locate resource TerrainTessellationDeformation.hlsl in resource group General.
+16:27:19: Program 'Ogre/TerrainTessellation/InitializationPS' is not supported: Cannot locate resource TerrainTessellationDeformation.hlsl in resource group General.
+16:27:19: Program 'Ogre/TerrainTessellation/GradientPS' is not supported: Cannot locate resource TerrainTessellationDeformation.hlsl in resource group General.
+16:27:19: Program 'Ogre/TerrainTessellation/HwTessellationPassThruVS' is not supported: Cannot locate resource TerrainTessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/TerrainTessellation/VTFDisplacementVS' is not supported: Cannot locate resource TerrainTessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/TerrainTessellation/TerrainScreenspaceLODHS' is not supported: Cannot locate resource TerrainTessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/TerrainTessellation/TerrainDisplaceDS' is not supported: Cannot locate resource TerrainTessellation.hlsl in resource group General.
+16:27:19: Program 'Ogre/TerrainTessellation/SmoothShadePS' is not supported: Cannot locate resource TerrainTessellation.hlsl in resource group General.
+16:27:19: Parsing script Tessellation.material
+16:27:20: Program 'Ogre/Tessellation/TessellationHullProgramHLSL' is not supported: Cannot locate resource Tessellation.hlsl in resource group General.
+16:27:20: Program 'Ogre/Tessellation/TessellationDomainProgramHLSL' is not supported: Cannot locate resource Tessellation.hlsl in resource group General.
+16:27:20: Program 'Ogre/Tessellation/VertexProgramHLSL' is not supported: Cannot locate resource Tessellation.hlsl in resource group General.
+16:27:20: Program 'Ogre/Tessellation/FragmentProgramHLSL' is not supported: Cannot locate resource Tessellation.hlsl in resource group General.
+16:27:20: Parsing script Tiling.material
+16:27:20: Program 'Ogre/Compositor/Tiling_Cg_FP' is not supported: Cannot locate resource TilingFP.cg in resource group General.
+16:27:20: Parsing script VTFInstancing.material
+16:27:20: Program 'Ogre/Instancing/VTF_hlsl_vs' is not supported: Cannot locate resource VTFInstancing.cg in resource group General.
+16:27:20: Program 'Ogre/Instancing/VTF/shadow_caster_hlsl_vs' is not supported: Cannot locate resource VTFInstancing.cg in resource group General.
+16:27:20: Program 'Ogre/Instancing/VTF_dq_hlsl_vs' is not supported: Cannot locate resource VTFInstancing.cg in resource group General.
+16:27:20: Program 'Ogre/Instancing/VTF/shadow_caster_dq_hlsl_vs' is not supported: Cannot locate resource VTFInstancing.cg in resource group General.
+16:27:20: Program 'Ogre/Instancing/VTF_dq_two_weights_hlsl_vs' is not supported: Cannot locate resource VTFInstancing.cg in resource group General.
+16:27:20: Program 'Ogre/Instancing/VTF/shadow_caster_dq_two_weights_hlsl_vs' is not supported: Cannot locate resource VTFInstancing.cg in resource group General.
+16:27:20: Parsing script WBOIT.material
+16:27:20: Program 'Compositor/wboitFP' is not supported: Cannot locate resource wboit.frag in resource group General.
+16:27:20: Parsing script Examples.compositor
+16:27:20: Finished parsing scripts for resource group General
+16:27:20: Creating resources for group General
+16:27:20: All done
+16:27:20: Parsing scripts for resource group OgreAutodetect
+16:27:20: Finished parsing scripts for resource group OgreAutodetect
+16:27:20: Creating resources for group OgreAutodetect
+16:27:20: All done
+16:27:20: Parsing scripts for resource group OgreInternal
+16:27:20: Finished parsing scripts for resource group OgreInternal
+16:27:20: Creating resources for group OgreInternal
+16:27:20: All done
+16:27:20: Mesh: Loading ogrehead.mesh.
+16:27:20: Error: preparing texture 'GreenSkin.jpg'. Texture layer will be blank: Can not find codec for 'jpg' format.
+Supported formats are: astc dds ktx mesh pkm.
+16:27:20: Error: preparing texture 'spheremap.png'. Texture layer will be blank: Can not find codec for 'png' format.
+Supported formats are: astc dds ktx mesh pkm.
+16:27:20: Error: preparing texture 'tusk.jpg'. Texture layer will be blank: Can not find codec for 'jpg' format.
+Supported formats are: astc dds ktx mesh pkm.

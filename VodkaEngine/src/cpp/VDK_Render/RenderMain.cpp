@@ -42,13 +42,13 @@ namespace vdk_render {
     * @brief inicializaliza el modulo de renderizado, asignando todos los atributos
     * y creando el sceneManager
     */
-    VDK_API void renderModule ::initRender()
+    VDK_API void renderModule::initRender()
     {
         Ogre::NameValuePairList params;
 
 
         root = Ogre::Root::getSingletonPtr();
-        root = new Ogre::Root("plugins.cfg");
+        root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
         root->loadPlugin("RenderSystem_Direct3D11");
 
         rs = root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
@@ -71,8 +71,10 @@ namespace vdk_render {
         sManager = root->createSceneManager();
 
         //shaders
-        /*Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
-        shadergen->addSceneManager(sManager);*/
+        //Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
+        //shadergen->addSceneManager(sManager);
+
+        initResourceGroups();
     }
 
     /**
@@ -83,8 +85,6 @@ namespace vdk_render {
         //la mayoria de esto esta documentado desde la pagina de tutoriales de ogree
         // https://ogrecave.github.io/ogre/api/latest/setup.html
         // muy recomendable
-        
-
 
         //crear luz, movible a su propio metodo crearLuz
         Ogre::Light* light = sManager->createLight("MainLight");
@@ -103,22 +103,12 @@ namespace vdk_render {
         cam->setNearClipDistance(5);
         cam->setAutoAspectRatio(true);
         camNode->attachObject(cam);
-        //notificamos a la ventana al vez
+
+        //notificamos a la ventana para que renderize la camara
         window->addViewport(cam);
 
 
-        //ugly as hell, just to be able to add the fucking ogrehead
-        Ogre::ResourceGroupManager::getSingleton().addResourceLocation(
-            "../../dependencies/ogre/Samples/Media/models",
-            "FileSystem", "General");
-        Ogre::ResourceGroupManager::getSingleton().addResourceLocation(
-            "../../dependencies/ogre/Samples/Media/materials/textures",
-            "FileSystem", "General");
-        Ogre::ResourceGroupManager::getSingleton().addResourceLocation(
-            "../../dependencies/ogre/Samples/Media/materials/scripts",
-            "FileSystem", "General");
-
-        Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
+        
         //finally, a silly simbad, altamente movible a un script completamente diferente
         Ogre::Entity* ent = sManager->createEntity("ogrehead.mesh");
         Ogre::SceneNode* node = sManager->getRootSceneNode()->createChildSceneNode();
@@ -146,7 +136,35 @@ namespace vdk_render {
         delete root;
     }
 
-    
 
+    /**
+     * .
+     * @brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg
+     *  situado en la carpeta dependencies/ogre
+     */
+    VDK_API void renderModule::initResourceGroups()
+    {
+        //std::cout << "RUTA: " << std::filesystem::current_path() << "\n";
+
+        Ogre::ConfigFile cf;
+        cf.load("../dependencies/ogre/resources.cfg");
+
+        Ogre::String section, type, route;
+        for (const auto& secIt : cf.getSettingsBySection())
+        {
+            section = secIt.first;
+
+            for(auto &setting : secIt.second)
+            {
+                type = setting.first;  // FileSystem o Zip
+                route = setting.second; // Ruta de la carpeta o archivo .zip
+
+                Ogre::ResourceGroupManager::getSingleton().addResourceLocation(route, type, section);
+            }
+        }
+
+        // Inicializar los recursos
+        Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
+    }
 
 }

@@ -52,6 +52,8 @@ namespace vdk_render {
         ~renderModule();
 
     private:
+        VDK_API void initResourceGroups();
+
         Ogre::Root* root;  /**< Root de Ogre */
         Ogre::RenderSystem* rs;
         Ogre::RenderWindow* window;
