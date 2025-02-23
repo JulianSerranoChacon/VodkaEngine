@@ -17,6 +17,8 @@ int main(int argc, char **argv)
 {
     vdk_input::InputManager input;
 
+    vdk_debug::log("Hola Mundo");
+
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
     vdk_input::helloInput();
