@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['x_0',['x',['../d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html#acf4fc030a70b107aaa6f99892a79077b',1,'vdk_input::Action::MouseStatus']]]
+  ['type_0',['type',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#aa686bc48eae660d89b37b6b98418a03d',1,'vdk_input::Action::ActionContext']]]
 ];
