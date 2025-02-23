@@ -6,7 +6,7 @@
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
 #include <OgreEntity.h>
-//#include <OgreRTShaderSystem.h>
+#include <OgreShaderGenerator.h>
 
 #include "RenderMain.h"
 
@@ -49,9 +49,14 @@ namespace vdk_render {
 
         root = Ogre::Root::getSingletonPtr();
         root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
-        root->loadPlugin("RenderSystem_Direct3D11");
 
-        rs = root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
+        // DIRECT3D11
+        //root->loadPlugin("RenderSystem_Direct3D11");
+        //rs = root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
+
+        // OPENGL3
+        root->loadPlugin("RenderSystem_GL3Plus");
+        rs = root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
 
         if (!rs) {
             std::cerr << "Error: Render System no encontrado" << std::endl;
@@ -59,6 +64,7 @@ namespace vdk_render {
         root->setRenderSystem(rs);
         root->initialise(false);
 
+        root->loadPlugin("Codec_STBI");
         
         params["FSAA"] = "4"; // Anti-aliasing
         params["vsync"] = "true"; // Sincronizacion vertical
@@ -70,9 +76,11 @@ namespace vdk_render {
 
         sManager = root->createSceneManager();
 
+
         //shaders
-        //Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
-        //shadergen->addSceneManager(sManager);
+        Ogre::RTShader::ShaderGenerator::initialize();
+        Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
+        shadergen->addSceneManager(sManager);
 
         initResourceGroups();
     }
