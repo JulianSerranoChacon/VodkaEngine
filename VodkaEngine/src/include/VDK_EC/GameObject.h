@@ -1,0 +1,97 @@
+#pragma once
+
+#ifndef GAME_OBJECT_H
+#define GAME_OBJECT_H
+
+//incluir macros de exportacion/importacion
+#include "Defs.h"
+
+//necesarios para la lista de componentes
+#include <unordered_map>
+#include <string>
+
+
+
+namespace vdk_EC {
+
+
+//forward declaration
+class Scene;
+class Component;
+
+
+//importante: final, ya que no queremos que se herede de esta clase
+VDK_API class GameObject final {
+
+public:
+
+	//TEMPLATES PARA COMPONENTES
+	//Se declaran en el scene.h ya que ahi se gestiona las listas de componentes
+	//se declaran inline ya que son bastante sencillo
+
+	template<typename T, typename ...Ts>
+	inline T* addComponent(Ts &&... args);
+
+	template<typename T>
+	inline void removeComponent();
+
+	template<typename T>
+	inline T* getComponent();
+
+	template<typename T>
+	inline bool hasComponent() const;
+
+
+
+	
+
+	/// LIFE
+	inline void setAlive(bool b) {_alive = b;}
+	inline bool isAlive() const { return _alive; }
+
+	/// ACTIVE
+	inline void setActive(bool b)	{ _active = b; }
+	inline bool isActive() const { return _active; }
+
+private:
+
+	//constructor y destructor privados para que solo el scene los pueda crear y destruir
+	GameObject();
+	virtual ~GameObject();
+
+	//lista de componentes del GameObject
+	//usamos hash map, porque no importa el orden, tenemos accesos O(1) y recorridos O(n)
+	//string es el nombre del componente 
+	std::unordered_map<std::string, Component*> _components;
+
+	//escena a la que pertenece el objeto
+	Scene* _scene = nullptr;
+
+	//identificador unico, para busquedas rapidas en la escena
+	uid_t _uid;
+
+	//alive para eliminar el objeto, active solo lo desactiva en la escena
+	//por defecto los inicializamos con true
+	bool _alive = true;
+	bool _active = true;
+
+public:
+
+	//solo scene puede acceder a sus metodos y atributos privados
+	friend Scene;
+
+};
+
+
+
+
+}
+
+
+
+
+
+
+#endif // !GAME_OBJECT_H
+
+

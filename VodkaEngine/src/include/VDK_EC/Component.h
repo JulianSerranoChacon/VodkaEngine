@@ -1,0 +1,93 @@
+#pragma once
+
+#ifndef COMPONENT_H
+#define COMPONENT_H
+
+//incluir macros de exportacion/importacion
+#include "Defs.h"
+
+
+namespace vdk_EC {
+
+
+//forward declaration
+class GameObject;
+class Scene;
+
+
+//clase principal de la que heredaran todos los componentes
+VDK_API class Component {
+
+public:
+
+	//se llama 1 sola vez al crear el componente, en el instante en el que se crea 
+	virtual void awake();
+
+	//se llama 1 sola vez al meter al componente en el bucle de juego, en el inicio del frame siguiente al que se ha creado
+	virtual void start();
+
+	//se llama todos los frames
+	virtual void update();
+
+	//se llama todos los frames, garantizando que se hayan ejecutado todos los update
+	virtual void lateUpdate();
+	
+	//se llama cada un intervalo fijo de tiempo FIXED_DELTA_TIME, al inicio del frame, despues de start y antes que update
+	virtual void fixedUpdate();
+
+
+	//se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)
+	//la primera vez se llama ANTES que start , despues de awake
+	virtual void OnEnable();
+
+	//se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)
+	virtual void OnDisable();
+
+	//se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen
+	virtual void OnDestroy();
+
+	
+	GameObject* getGameObject() { return _gameObject; }
+
+
+	//ENABLED 
+	//se declara en el cpp ya que se puede llamar a OnEnable/OnDisable
+	void setEnabled(bool b);
+	inline bool isEnabled() const { return _enabled; }
+
+
+protected:
+
+	//constructor protected, para no poder hacer new component,
+	// pero para que las hijas puedan llamar correctamente al constructor y destructor
+	Component();
+	virtual ~Component();
+
+
+
+	//puntero a la entidad a la que pertenece el componente
+	GameObject* _gameObject;
+
+	//identificador unico, para busquedas rapidas en la escena
+	uid_t _uid;
+
+
+	//por defecto a habilitado
+	bool _enabled = true;
+
+
+public:
+
+	//para que scene pueda acceder a atributos de la clase
+	friend Scene;
+
+};
+
+
+
+
+
+}
+
+
+#endif // !COMPONENT_H

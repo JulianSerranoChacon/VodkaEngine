@@ -90,7 +90,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_EC\Component.h" />
+    <ClInclude Include="..\..\src\include\VDK_EC\Defs.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\EC_Main.h" />
+    <ClInclude Include="..\..\src\include\VDK_EC\GameObject.h" />
+    <ClInclude Include="..\..\src\include\VDK_EC\Scene.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_EC\EC_Main.cpp" />

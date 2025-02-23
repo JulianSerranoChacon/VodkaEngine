@@ -15,6 +15,11 @@
 
 int main(int argc, char **argv)
 {
+
+    vdk_EC::helloEC();
+    return 0;
+
+
     vdk_input::InputManager input;
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
