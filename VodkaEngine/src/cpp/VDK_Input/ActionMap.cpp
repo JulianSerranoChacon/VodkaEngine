@@ -55,8 +55,6 @@ void vdk_input::ActionMap::bindAction(uint8_t button, Action &&action)
 
 void vdk_input::ActionMap::bindAction(SDL_GameControllerAxis axis, Action &&action)
 {
-    //TODO definir bien que criterio se va a seguir para vincular un eje a una accion
-
     // anyade la accion a la lista de acciones
     auto ref = addAction(std::move(action));
     //busca la entrada del eje en el diccionario

@@ -129,8 +129,6 @@ void vdk_input::Action::processControllerButton(SDL_ControllerButtonEvent &ev)
 
 void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
 {
-    // TODO determinar la politica de gestion de los ejes
-
     switch(_status.type)
     {
         case vdk_input::Action::eActionType::BUTTON:
