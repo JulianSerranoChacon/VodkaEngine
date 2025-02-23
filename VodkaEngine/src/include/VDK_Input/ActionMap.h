@@ -10,17 +10,16 @@
 
 #include "Action.h"
 
-
 namespace vdk_input
 {
 
 /**
  * @brief Relaciona entradas de input con acciones
- * 
+ *
  * Un Action map se encarga de relacionar los botones recibidos con una serie de acciones que
  * desencadenaran la llamada a funciones del juego, los datos de las acciones se corresponderan
  * con los ultimos eventos de cada boton
- * 
+ *
  */
 class ActionMap
 {
@@ -64,6 +63,13 @@ public:
     void bindAction(uint8_t button, Action &&action);
 
     /**
+     * @brief enlaza la accion indicada con el movimiento del raton (emplear constructora de
+     * movimiento)
+     * @param action accion a vincular
+     */
+    void bindAction(Action &&action);
+
+    /**
      * @brief elimina la accion indicada por name del mapa de acciones
      * @param name nombre de la accion
      */
@@ -76,13 +82,31 @@ public:
     void updateKey(SDL_Event &ev);
 
     /**
+     * @brief recibe el evento de SDL y procesa la informacion
+     * @param ev evento de SDL
+     */
+    void updateButton(SDL_Event &ev);
+
+    /**
+     * @brief recibe el evento de SDL y procesa la informacion
+     * @param ev evento de SDL
+     */
+    void updateMouseMotion(SDL_Event &ev);
+
+    /**
      * @brief  Recorre la lista de acciones y envia el estado de
-     * cada una de ellas si estan marcadas como pendientes de 
+     * cada una de ellas si estan marcadas como pendientes de
      * actualizar
      */
     void updateActions();
 
 private:
+    /**
+     * @brief anyade la accion a la lista de acciones
+     * @param action accion a anyadir
+     * @return iterador a la lista de acciones
+     */
+    std::pair<ActionList::iterator, bool> addAction(Action &&action);
 
     /**
      * @brief Estructura que relaciona las teclas del teclado
@@ -101,6 +125,12 @@ private:
      * con una lista de iteradores a acciones
      */
     std::unordered_map<uint8_t, ActionItList> _mouseButtons;
+
+    /**
+     * @brief Lista de iteradores a acciones que dependan de
+     * un movimiento de raton
+     */
+    ActionItList _mouseMotion;
 
     /**
      * @brief Lista de acciones de Input

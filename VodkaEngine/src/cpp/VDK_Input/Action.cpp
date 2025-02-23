@@ -4,7 +4,7 @@ vdk_input::Action::Action(ActionType type, std::string actionName)
 {
     _actionName = actionName;
     _toUpdate = false;
-    _status.type;
+    _status.type = type;
     _status.pressed = false;
 }
 

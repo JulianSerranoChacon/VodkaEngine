@@ -23,11 +23,21 @@ class Action
 public:
     /**
      * @brief Forma en la que se procesaran los eventos pasados por SDL
-     * Button: solo detecta el estado pulsado o no pulsado
-     * Value: asocia un valor numerico entre 0 y 1 en funcion de la funcion entrante
-     * Axis: acutializa la informacion segun ejes
+     * 
      */
-    enum class ActionType { BUTTON, VALUE,AXIS };
+    enum class ActionType {
+        /**
+         * @brief  solo detecta el estado pulsado o no pulsado
+         */
+        BUTTON, 
+        /**
+         * @brief asocia un valor numerico entre 0 y 1 en funcion de la funcion entrante
+         */
+        VALUE,
+        /**
+         * @brief acutializa la informacion segun ejes
+         */
+        AXIS };
 
     /**
      * @brief Scruct que contiene datos pertinentes de la informacion del raton
