@@ -1,11 +1,17 @@
 #include "Action.h"
 
-vdk_input::Action::Action(ActionType type, std::string actionName)
+vdk_input::Action::Action(eActionType type, std::string actionName)
 {
     _actionName = actionName;
     _toUpdate = false;
     _status.type = type;
-    _status.pressed = false;
+    if(type != eActionType::AXIS)
+    {
+        _status.pressed = false;
+    } else
+    {
+        _status.stick = StickStatus();
+    }
 }
 
 vdk_input::Action::~Action()
@@ -44,10 +50,10 @@ void vdk_input::Action::processKeyboardEv(SDL_KeyboardEvent &ev)
     */
     switch(_status.type)
     {
-        case vdk_input::Action::ActionType::BUTTON:
+        case vdk_input::Action::eActionType::BUTTON:
             _status.pressed = ev.state == SDL_PRESSED;
             break;
-        case vdk_input::Action::ActionType::VALUE:
+        case vdk_input::Action::eActionType::VALUE:
             if(ev.state == SDL_PRESSED)
             {
                 _status.value = 1.0f;
@@ -65,13 +71,13 @@ void vdk_input::Action::processMouseButtonEv(SDL_MouseButtonEvent &ev)
 {
     switch(_status.type)
     {
-        case vdk_input::Action::ActionType::BUTTON:
+        case vdk_input::Action::eActionType::BUTTON:
             _status.pressed = ev.state == SDL_PRESSED;
             _status.mouse.x = ev.x;
             _status.mouse.relX = 0;
             //_status.pressed = ev.state == SDL_PRESSED;
             break;
-        case vdk_input::Action::ActionType::VALUE:
+        case vdk_input::Action::eActionType::VALUE:
             if(ev.state == SDL_PRESSED)
             {
                 _status.value = 1.0f;
@@ -91,7 +97,7 @@ void vdk_input::Action::processMouseMotion(SDL_MouseMotionEvent &ev)
 {
     switch(_status.type)
     {
-        case vdk_input::Action::ActionType::VALUE:
+        case vdk_input::Action::eActionType::VALUE:
             _status.mouse.x = ev.x;
             _status.mouse.relX = ev.xrel;
             break;
@@ -104,10 +110,10 @@ void vdk_input::Action::processControllerButton(SDL_ControllerButtonEvent &ev)
 {
     switch(_status.type)
     {
-        case vdk_input::Action::ActionType::BUTTON:
+        case vdk_input::Action::eActionType::BUTTON:
             _status.pressed = ev.state == SDL_PRESSED;
             break;
-        case vdk_input::Action::ActionType::VALUE:
+        case vdk_input::Action::eActionType::VALUE:
             if(ev.state == SDL_PRESSED)
             {
                 _status.value = 1.0f;
@@ -124,24 +130,42 @@ void vdk_input::Action::processControllerButton(SDL_ControllerButtonEvent &ev)
 void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
 {
     // TODO determinar la politica de gestion de los ejes
+
     switch(_status.type)
     {
-        case vdk_input::Action::ActionType::BUTTON:
+        case vdk_input::Action::eActionType::BUTTON:
             _status.pressed = abs(ev.value) > _deadzone;
             break;
-        case vdk_input::Action::ActionType::VALUE:
+        case vdk_input::Action::eActionType::VALUE:
             if(ev.value > _deadzone)
             {
                 _status.value = (float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
             } else if(ev.value < -_deadzone)
             {
-                _status.value = (float)(ev.value + _deadzone) / (SDL_JOYSTICK_AXIS_MIN + _deadzone);
+                _status.value = -(float)(ev.value + _deadzone) / (SDL_JOYSTICK_AXIS_MIN + _deadzone);
             } else
             {
                 _status.value = 0.0f;
             }
 
             break;
+        case vdk_input::Action::eActionType::AXIS:
+        {
+            //en funcion de la paridad se actualiza el eje x o el eje y
+            float &stick = ev.axis % 2 == 0 ? std::get<Action::StickStatus>(_status.stick).x
+                                            : std::get<Action::StickStatus>(_status.stick).y;
+            if(ev.value > _deadzone)
+            {
+                stick = (float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
+            } else if(ev.value < -_deadzone)
+            {
+                stick = -(float)(ev.value + _deadzone) / (SDL_JOYSTICK_AXIS_MIN + _deadzone);
+            } else
+            {
+                stick = 0.0f;
+            }
+        }
+        break;
         default:
             break;
     }

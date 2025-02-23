@@ -13,6 +13,7 @@ class ActionMap;
 
 /**
  * @brief Clase que almacena el concepto accion
+ * 
  * Una accion relaciona una serie de inputs (Esto se hara mediante uno o varios hashmaps) con una
  * serie de callbacks
  */
@@ -23,25 +24,26 @@ class Action
 public:
     /**
      * @brief Forma en la que se procesaran los eventos pasados por SDL
-     * 
+     *
      */
-    enum class ActionType {
+    enum class eActionType {
         /**
          * @brief  solo detecta el estado pulsado o no pulsado
          */
-        BUTTON, 
+        BUTTON,
         /**
-         * @brief asocia un valor numerico entre 0 y 1 en funcion de la funcion entrante
+         * @brief asocia un valor numerico entre 0 y 1 en funcion del input entrante
          */
         VALUE,
         /**
-         * @brief acutializa la informacion segun ejes
+         * @brief acutializa la informacion segun ejes x e y
          */
-        AXIS };
+        AXIS
+    };
 
     /**
      * @brief Scruct que contiene datos pertinentes de la informacion del raton
-     */ 
+     */
     struct MouseStatus
     {
         /**
@@ -56,20 +58,39 @@ public:
     };
 
     /**
-     * @brief Contiene la informacion que se le pasara a las funciones que esten asociadas a la accion
+     * @brief Struct que representa el estado de un joystick
+     */
+    struct StickStatus
+    {
+        float x=0.0f;
+        float y=0.0f;
+    };
+
+    /**
+     * @brief Contiene la informacion que se le pasara a las funciones que esten asociadas a la
+     * accion
      */
     struct ActionContext
     {
 
         /**
-         * @brief Procesado que va a tener la accion
+         * @brief Tipo de procesado que va a tener la accion
          */
-        ActionType type = ActionType::BUTTON;
+        eActionType type = eActionType::BUTTON;
 
-        /**
-         * @brief datos del estado de la accion dependiedo del procesado que va a tener
-         */
-        std::variant<bool, float> pressed, value;
+        std::variant<bool, float, StickStatus>
+            /**
+             * @brief indica el estado presionado de la accion
+             */
+            pressed,
+            /**
+             * @brief indica un valor entre 0 y 1
+             */
+            value, 
+            /**
+             * @brief indica los datos de un stick
+             */
+            stick;
 
         /**
          * @brief datos del estado actual del raton
@@ -79,8 +100,16 @@ public:
 
 #pragma region cuestiones para uso de hashmap
 
+    /**
+     * @brief operador de igualdad
+     * 
+     * Se entiende que dos acciones son iguales si tienen el mismo nombre
+     */
     bool operator==(const Action &action) const { return _actionName == action._actionName; }
 
+    /**
+     * @brief Estructura necesaria para poder emplear tipos como el diccionario con la clase Action
+     */
     struct HashFunction
     {
         size_t operator()(const Action &action) const
@@ -91,11 +120,16 @@ public:
     };
 
 #pragma endregion
-
+    /**
+     * @brief Tipo de funciones que se llamaran al actualizar la accion precisan de un ActionContext
+     */
     using ActionCall = std::function<void(const ActionContext &)>;
+    /**
+     * @brief Lista de ActionCall
+     */
     using ActionCallList = std::list<ActionCall>;
 
-    Action(ActionType type, std::string actionName);
+    Action(eActionType type, std::string actionName);
 
     ~Action();
 
@@ -119,7 +153,7 @@ public:
 
     /**
      * @brief libera la funcion a la lista de callbacks
-     * @param call
+     * @param it Iterador a la lista de funciones de la accion
      */
     void unsuscribe(vdk_input::Action::ActionCallList::iterator);
 
@@ -157,7 +191,7 @@ private:
     /**
      * @brief margen a partir del cual se comienza a detectar el movimiento de un stick
      */
-    Sint16 _deadzone = 3000;
+    Sint16 _deadzone = 8000;
 
     /**
      * @brief estado actual de la accion

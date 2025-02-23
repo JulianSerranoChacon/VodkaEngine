@@ -1,17 +1,19 @@
-#include <iostream>
 #include <functional>
+#include <iostream>
 
 #include <SDL.h>
 #include <SDL_events.h>
 
-#include "InputManager.h"
 #include "Action.h"
-#include "RenderMain.h"
 #include "DebugMain.h"
+#include "InputManager.h"
+#include "RenderMain.h"
+
+// atajo para vincular una accion a una funcion
+#define bindFunc(Act, func) Act.suscribe(std::bind(func, this, std::placeholders::_1))
 
 vdk_input::InputManager::InputManager()
 {
-    
 }
 
 vdk_input::InputManager::~InputManager()
@@ -27,81 +29,96 @@ void vdk_input::InputManager::init()
     {
         std::cerr << SDL_GetError();
     }
-    //SDL_CreateWindowFrom(win);
+    // SDL_CreateWindowFrom(win);
     SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
 
-    //Comprobacion y conexion de los mandos conectados al ordenador
+    // Comprobacion y conexion de los mandos conectados al ordenador
     if(SDL_NumJoysticks() > 0)
     {
         _gamePad = SDL_GameControllerOpen(0);
     }
 
-
-    //EJEMPLO de Action
-    Action saluda = Action(Action::ActionType::VALUE, "Saludo");
+    /*Creacion y asignacion de acciones con sus respectivas funciones*/
+    Action saluda = Action(Action::eActionType::BUTTON, "Saludo");
     saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
+    bindFunc(saluda, &InputManager::hello);
+    Action stick = Action(Action::eActionType::AXIS, "LefStick");
+    bindFunc(stick, &InputManager::stickTest);
+    Action mouse = Action(Action::eActionType::BUTTON, "Raton");
+    // mouse.suscribe(std::bind(&InputManager::mouseTest, this, std::placeholders::_1));
+    bindFunc(mouse, &InputManager::mouseTest);
+    Action jump = Action(Action::eActionType::BUTTON, "Jump");
+    bindFunc(jump, &InputManager::controllerButtonTest);
 
-    _actionMap.bindAction(std::move( saluda));
+    /*Asociacion de acciones con inputs*/
+    _actionMap.bindAction(SDL_SCANCODE_H, std::move(saluda));
+    _actionMap.bindAction(1, std::move(mouse));
+    _actionMap.bindAction(SDL_CONTROLLER_BUTTON_A, std::move(jump));
+    _actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, std::move(stick));
+    _actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, std::move(stick));
 }
 
 void vdk_input::InputManager::update()
 {
     SDL_Event ev;
-    //Extraemos de la poll los eventos de input detectados por SDL
+    // Extraemos de la poll los eventos de input detectados por SDL
     while(SDL_PollEvent(&ev))
     {
         switch(ev.type)
         {
-            //caso de teclado
+            // caso de teclado
             case SDL_KEYDOWN:
             case SDL_KEYUP:
                 std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
                 _actionMap.updateKey(ev);
                 break;
 
-            //caso de los botones del raton
+            // caso de los botones del raton
             case SDL_MOUSEBUTTONUP:
             case SDL_MOUSEBUTTONDOWN:
-                std::cout << "mouse button " <<(int) ev.button.button << " " << ev.button.type << "\n";
+                std::cout << "mouse button " << (int)ev.button.button << " " << ev.button.type
+                          << "\n";
                 _actionMap.updateButton(ev);
                 break;
 
-            //caso del movimiento del raton
+            // caso del movimiento del raton
             case SDL_MOUSEMOTION:
                 std::cout << "mouse motion " << ev.motion.x << " " << ev.motion.y << "\n";
                 _actionMap.updateMouseMotion(ev);
                 break;
 
-            //caso de los botones del raton
+            // caso de los botones del raton
             case SDL_CONTROLLERBUTTONDOWN:
             case SDL_CONTROLLERBUTTONUP:
                 std::cout << "Controller "
                           << SDL_GameControllerName(
                                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
                           << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type << "\n";
+                _actionMap.updateControllerButton(ev);
                 break;
 
-            //caso de los sticks y los gatillos del mando
+            // caso de los sticks y los gatillos del mando
             case SDL_CONTROLLERAXISMOTION:
-                std::cout << "Controller "
-                          << SDL_GameControllerName(
-                                 SDL_GameControllerFromInstanceID(ev.cbutton.which))
-                          << " axis " << (int)ev.caxis.axis << " " << ev.caxis.value << "\n";
+                // std::cout << "Controller "
+                //           << SDL_GameControllerName(
+                //                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
+                //           << " axis " << (int)ev.caxis.axis << " " << ev.caxis.value << "\n";
+                _actionMap.updateControllerAxis(ev);
                 break;
 
-            //case SDL_JOYBUTTONDOWN:
-            //case SDL_JOYBUTTONUP:
-            //    std::cout << "Controller "
-            //              << SDL_JoystickName(
-            //                     SDL_JoystickFromInstanceID(ev.jbutton.which))
-            //              << " button " << ev.jbutton.button << " " << ev.jbutton.type << "\n";
-            //    break;
+            // case SDL_JOYBUTTONDOWN:
+            // case SDL_JOYBUTTONUP:
+            //     std::cout << "Controller "
+            //               << SDL_JoystickName(
+            //                      SDL_JoystickFromInstanceID(ev.jbutton.which))
+            //               << " button " << ev.jbutton.button << " " << ev.jbutton.type << "\n";
+            //     break;
             default:
-                //std::cout << "Undefined event type " << ev.type << "\n";
+                // std::cout << "Undefined event type " << ev.type << "\n";
                 break;
         }
     }
-    //process Input
+    // process Input
     _actionMap.updateActions();
 }
 
@@ -117,10 +134,32 @@ void vdk_input::InputManager::free()
     SDL_Quit();
 }
 
-void vdk_input::InputManager::hello(const Action::ActionContext & ac)
+void vdk_input::InputManager::hello(const Action::ActionContext &ac)
 {
-    if(!std::get<bool>(ac.pressed))
+    if(std::get<bool>(ac.pressed))
     {
+        std::cout << "Hola has pulsado una tecla";
     }
-    std::cout << "Hola desde input callback "<<ac.mouse.relX<< "\n";
+}
+
+void vdk_input::InputManager::stickTest(const Action::ActionContext &ac)
+{
+    Action::StickStatus st = std::get<Action::StickStatus>(ac.stick);
+    std::cout << "Stick Value " << st.x << " " << st.y << "\n";
+}
+
+void vdk_input::InputManager::mouseTest(const Action::ActionContext &ac)
+{
+    if(std::get<bool>(ac.pressed))
+    {
+        std::cout << "Mouse X Position: " << ac.mouse.x << "\n";
+    }
+}
+
+void vdk_input::InputManager::controllerButtonTest(const Action::ActionContext &ac)
+{
+    if(std::get<bool>(ac.pressed))
+    {
+        std::cout << "Salto\n";
+    }
 }
