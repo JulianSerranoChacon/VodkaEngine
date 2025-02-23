@@ -7,6 +7,7 @@
 #include "InputManager.h"
 #include "Action.h"
 #include "RenderMain.h"
+#include "DebugMain.h"
 
 vdk_input::InputManager::InputManager()
 {
@@ -37,10 +38,10 @@ void vdk_input::InputManager::init()
 
 
     //EJEMPLO de Action
-    Action saluda = Action(Action::ActionType::BUTTON, "Saludo");
+    Action saluda = Action(Action::ActionType::VALUE, "Saludo");
     saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
 
-    _actionMap.bindAction(SDL_Scancode::SDL_SCANCODE_H,std::move( saluda));
+    _actionMap.bindAction(std::move( saluda));
 }
 
 void vdk_input::InputManager::update()
@@ -61,12 +62,14 @@ void vdk_input::InputManager::update()
             //caso de los botones del raton
             case SDL_MOUSEBUTTONUP:
             case SDL_MOUSEBUTTONDOWN:
-                std::cout << "mouse button " << ev.button.button << " " << ev.button.type << "\n";
+                std::cout << "mouse button " <<(int) ev.button.button << " " << ev.button.type << "\n";
+                _actionMap.updateButton(ev);
                 break;
 
             //caso del movimiento del raton
             case SDL_MOUSEMOTION:
-                std::cout << "mouse motion " << ev.motion.xrel << " " << ev.motion.yrel << "\n";
+                std::cout << "mouse motion " << ev.motion.x << " " << ev.motion.y << "\n";
+                _actionMap.updateMouseMotion(ev);
                 break;
 
             //caso de los botones del raton
@@ -116,8 +119,8 @@ void vdk_input::InputManager::free()
 
 void vdk_input::InputManager::hello(const Action::ActionContext & ac)
 {
-    if(std::get<bool>(ac.pressed))
+    if(!std::get<bool>(ac.pressed))
     {
-        std::cout << "Hola desde input callback\n";
     }
+    std::cout << "Hola desde input callback "<<ac.mouse.relX<< "\n";
 }
