@@ -44,7 +44,26 @@ Este módulo se encargará de gestionar la entrada para la interacción en los j
 
 #### Diseño del módulo
 El modulo se compondrá de varias clases: Input Manager, Action, ActionMap.
-La clase **input mánager** se encargará de captar los eventos de SDL para comprobar si deben ser procesados através del **ActionMap** quien relacionará los botones con las **Action** las cuales se encargarán de informar a sus funciones asociadas el contexto necesario.
+La clase **`InputManager`** se encargará de captar los eventos de SDL através de `SDL_PollEvents` para comprobar si deben ser procesados através del **`ActionMap`** o se delegará su procesado a otro módulo como sucedería en el caso de un **evento de ventana**. El **`ActionMap`** relacionará los botones con las **`Action`** através de varios mapas, que varían según el tipo de interaccion (botones del ratón, botones del mando, teclas, etc.).
+
+Las **`Action`** se encargan de conservar el estado del input del que van a informar, existen 3 modalidades de informacion **BUTTON**, **VALUE** y **AXIS**:
+- **BUTTON**: indica si el input está "pulsado" 
+- **VALUE**: la action tomará un valor entre 0 y 1 para informar del estado
+- **AXIS**: pensado para procesar los sticks de un mando
+
+La clase **`Action`** contiene tambien una esctructura especial para el estado del raton que se actualiza en su movimiento y en las pulsaciones de sus botones
+
+Tras haber consumido todos los eventos que ha captado `SDL_PollEvents` indicará as **`Action`** que actualicen su estado a las **`ActionCall`** asociadas y que estén marcadas como pendientes de actualizar
+
+
+```mermaid
+sequenceDiagram
+    SDL_Poll-->>ActionMap: SDL_Event, Binding
+    ActionMap-->>Action: Event Data
+    Action-->>ActionCall: ActionContext
+
+
+```
 
 ### Física 🚀
 
