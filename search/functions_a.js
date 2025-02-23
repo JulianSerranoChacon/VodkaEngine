@@ -1,8 +1,5 @@
 var searchData=
 [
-  ['unsuscribe_0',['unsuscribe',['../db/d8e/classvdk__input_1_1Action.html#a1f16b9b75142946906c45d86560145ce',1,'vdk_input::Action']]],
-  ['update_1',['update',['../da/d0a/classvdk__input_1_1InputManager.html#a7f1797ad33a2ec76f0f456b239b6e523',1,'vdk_input::InputManager']]],
-  ['updateactions_2',['updateActions',['../df/d80/classvdk__input_1_1ActionMap.html#af51e7071c18926bda977a158416ff762',1,'vdk_input::ActionMap']]],
-  ['updatecalls_3',['updateCalls',['../db/d8e/classvdk__input_1_1Action.html#adc84758bb3f15f701b395e9431702ae7',1,'vdk_input::Action']]],
-  ['updatekey_4',['updateKey',['../df/d80/classvdk__input_1_1ActionMap.html#a3cd75f767978d12c47a6c6606c9edc88',1,'vdk_input::ActionMap']]]
+  ['removeaction_0',['removeAction',['../df/d80/classvdk__input_1_1ActionMap.html#ac7c83438ae97c8ac737bc612cb6ecd2f',1,'vdk_input::ActionMap']]],
+  ['renderframe_1',['renderFrame',['../db/d08/classvdk__render_1_1renderModule.html#a8d35ae56698b8921cd63a913367e3a9f',1,'vdk_render::renderModule']]]
 ];
