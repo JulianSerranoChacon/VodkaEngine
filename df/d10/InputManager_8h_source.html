@@ -107,37 +107,55 @@ $(document).ready(function(){initNavTree('df/d10/InputManager_8h_source.html','.
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define VDK_API __declspec(dllimport) </span><span class="comment">// Importa las funciones</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include&lt;SDL_gamecontroller.h&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;SDL_gamecontroller.h&gt;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d7/d54/namespacevdk__input.html">vdk_input</a></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../da/d0a/classvdk__input_1_1InputManager.html">   22</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../da/d0a/classvdk__input_1_1InputManager.html">InputManager</a></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    VDK_API <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#a10631249732ce3de3d1b3ddf6024ac67">InputManager</a>();</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    VDK_API <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#accdd267d351d130bb19585f42df3b829">~InputManager</a>();</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#af958d6fe3bb8000523fe07ad40828f90">init</a>();</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#a7f1797ad33a2ec76f0f456b239b6e523">update</a>();</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#a6c92ac6cabc3cf10ab85b3ac3eb1ff3c">free</a>();</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="comment">// Keyboard</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="comment">// Mouse</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="comment">// Controler</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    SDL_GameController *_gamePad = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>} <span class="comment">// namespace vdk_input</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="aclassvdk__input_1_1InputManager_html"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html">vdk_input::InputManager</a></div><div class="ttdoc">Clase encargada de gestionar los eventos del input.</div><div class="ttdef"><b>Definition:</b> InputManager.h:23</div></div>
-<div class="ttc" id="aclassvdk__input_1_1InputManager_html_a10631249732ce3de3d1b3ddf6024ac67"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#a10631249732ce3de3d1b3ddf6024ac67">vdk_input::InputManager::InputManager</a></div><div class="ttdeci">VDK_API InputManager()</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:8</div></div>
-<div class="ttc" id="aclassvdk__input_1_1InputManager_html_a6c92ac6cabc3cf10ab85b3ac3eb1ff3c"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#a6c92ac6cabc3cf10ab85b3ac3eb1ff3c">vdk_input::InputManager::free</a></div><div class="ttdeci">VDK_API void free()</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:86</div></div>
-<div class="ttc" id="aclassvdk__input_1_1InputManager_html_a7f1797ad33a2ec76f0f456b239b6e523"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#a7f1797ad33a2ec76f0f456b239b6e523">vdk_input::InputManager::update</a></div><div class="ttdeci">VDK_API void update()</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:35</div></div>
-<div class="ttc" id="aclassvdk__input_1_1InputManager_html_accdd267d351d130bb19585f42df3b829"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#accdd267d351d130bb19585f42df3b829">vdk_input::InputManager::~InputManager</a></div><div class="ttdeci">VDK_API ~InputManager()</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:13</div></div>
-<div class="ttc" id="aclassvdk__input_1_1InputManager_html_af958d6fe3bb8000523fe07ad40828f90"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#af958d6fe3bb8000523fe07ad40828f90">vdk_input::InputManager::init</a></div><div class="ttdeci">VDK_API void init()</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:17</div></div>
-<div class="ttc" id="anamespacevdk__input_html"><div class="ttname"><a href="../../d7/d54/namespacevdk__input.html">vdk_input</a></div><div class="ttdef"><b>Definition:</b> Action.h:10</div></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;ActionMap.h&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../d1/ddd/namespaceOgre.html">   19</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d1/ddd/namespaceOgre.html">Ogre</a></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">class </span>RenderWindow;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d7/d54/namespacevdk__input.html">vdk_input</a></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">struct </span>Action::ActionContext;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="../../da/d0a/classvdk__input_1_1InputManager.html">   36</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../da/d0a/classvdk__input_1_1InputManager.html">InputManager</a></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>{</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="comment">//TODO hacer singleton el input manager o dar alguna forma de acceso al sistema por parte de otros</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    VDK_API <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#a10631249732ce3de3d1b3ddf6024ac67">InputManager</a>();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    VDK_API <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#accdd267d351d130bb19585f42df3b829">~InputManager</a>();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#af958d6fe3bb8000523fe07ad40828f90">init</a>();</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#a7f1797ad33a2ec76f0f456b239b6e523">update</a>();</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#a6c92ac6cabc3cf10ab85b3ac3eb1ff3c">free</a>();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="comment">//Funcion de prueba del sistema de acciones</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#a8e8add17e050af4530d4a01ad19efe5d">hello</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    SDL_GameController *_gamePad = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <a class="code hl_class" href="../../df/d80/classvdk__input_1_1ActionMap.html">ActionMap</a> _actionMap;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>};</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>} <span class="comment">// namespace vdk_input</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassvdk__input_1_1ActionMap_html"><div class="ttname"><a href="../../df/d80/classvdk__input_1_1ActionMap.html">vdk_input::ActionMap</a></div><div class="ttdoc">Relaciona entradas de input con acciones.</div><div class="ttdef"><b>Definition:</b> ActionMap.h:26</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html">vdk_input::InputManager</a></div><div class="ttdoc">Clase encargada de gestionar todos los eventos de input Inputs como el teclado, el raton o el mando s...</div><div class="ttdef"><b>Definition:</b> InputManager.h:37</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html_a10631249732ce3de3d1b3ddf6024ac67"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#a10631249732ce3de3d1b3ddf6024ac67">vdk_input::InputManager::InputManager</a></div><div class="ttdeci">VDK_API InputManager()</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:11</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html_a6c92ac6cabc3cf10ab85b3ac3eb1ff3c"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#a6c92ac6cabc3cf10ab85b3ac3eb1ff3c">vdk_input::InputManager::free</a></div><div class="ttdeci">VDK_API void free()</div><div class="ttdoc">Cierra y libera el sistema de input.</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:105</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html_a7f1797ad33a2ec76f0f456b239b6e523"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#a7f1797ad33a2ec76f0f456b239b6e523">vdk_input::InputManager::update</a></div><div class="ttdeci">VDK_API void update()</div><div class="ttdoc">Actualiza el sistema de input.</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:46</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html_a8e8add17e050af4530d4a01ad19efe5d"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#a8e8add17e050af4530d4a01ad19efe5d">vdk_input::InputManager::hello</a></div><div class="ttdeci">void hello(const Action::ActionContext &amp;)</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:117</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html_accdd267d351d130bb19585f42df3b829"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#accdd267d351d130bb19585f42df3b829">vdk_input::InputManager::~InputManager</a></div><div class="ttdeci">VDK_API ~InputManager()</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:16</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html_af958d6fe3bb8000523fe07ad40828f90"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#af958d6fe3bb8000523fe07ad40828f90">vdk_input::InputManager::init</a></div><div class="ttdeci">VDK_API void init()</div><div class="ttdoc">Inicializa el sistema de input.</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:20</div></div>
+<div class="ttc" id="anamespaceOgre_html"><div class="ttname"><a href="../../d1/ddd/namespaceOgre.html">Ogre</a></div><div class="ttdef"><b>Definition:</b> InputManager.h:20</div></div>
+<div class="ttc" id="anamespacevdk__input_html"><div class="ttname"><a href="../../d7/d54/namespacevdk__input.html">vdk_input</a></div><div class="ttdef"><b>Definition:</b> Action.h:11</div></div>
+<div class="ttc" id="astructvdk__input_1_1Action_1_1ActionContext_html"><div class="ttname"><a href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">vdk_input::Action::ActionContext</a></div><div class="ttdoc">Contiene la informacion que se le pasara a las funciones que esten asociadas a la accion.</div><div class="ttdef"><b>Definition:</b> Action.h:52</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

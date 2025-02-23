@@ -97,7 +97,7 @@ $(document).ready(function(){initNavTree('da/d0a/classvdk__input_1_1InputManager
 </div><!--header-->
 <div class="contents">
 
-<p>Clase encargada de gestionar los eventos del input.  
+<p>Clase encargada de gestionar todos los eventos de input Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a otros sistemas para responder ante la informacion del evento.  
  <a href="../../da/d0a/classvdk__input_1_1InputManager.html#details">Más...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../df/d10/InputManager_8h_source.html">InputManager.h</a>&gt;</code></p>
@@ -109,14 +109,19 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:accdd267d351d130bb19585f42df3b829"><td class="memItemLeft" align="right" valign="top">VDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#accdd267d351d130bb19585f42df3b829">~InputManager</a> ()</td></tr>
 <tr class="separator:accdd267d351d130bb19585f42df3b829"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af958d6fe3bb8000523fe07ad40828f90"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#af958d6fe3bb8000523fe07ad40828f90">init</a> ()</td></tr>
+<tr class="memdesc:af958d6fe3bb8000523fe07ad40828f90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el sistema de input.  <br /></td></tr>
 <tr class="separator:af958d6fe3bb8000523fe07ad40828f90"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7f1797ad33a2ec76f0f456b239b6e523"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a7f1797ad33a2ec76f0f456b239b6e523">update</a> ()</td></tr>
+<tr class="memdesc:a7f1797ad33a2ec76f0f456b239b6e523"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el sistema de input.  <br /></td></tr>
 <tr class="separator:a7f1797ad33a2ec76f0f456b239b6e523"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6c92ac6cabc3cf10ab85b3ac3eb1ff3c"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a6c92ac6cabc3cf10ab85b3ac3eb1ff3c">free</a> ()</td></tr>
+<tr class="memdesc:a6c92ac6cabc3cf10ab85b3ac3eb1ff3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cierra y libera el sistema de input.  <br /></td></tr>
 <tr class="separator:a6c92ac6cabc3cf10ab85b3ac3eb1ff3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e8add17e050af4530d4a01ad19efe5d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a8e8add17e050af4530d4a01ad19efe5d">hello</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;)</td></tr>
+<tr class="separator:a8e8add17e050af4530d4a01ad19efe5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Clase encargada de gestionar los eventos del input. </p>
+<div class="textblock"><p>Clase encargada de gestionar todos los eventos de input Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a otros sistemas para responder ante la informacion del evento. </p>
 </div><h2 class="groupheader">Documentación del constructor y destructor</h2>
 <a id="a10631249732ce3de3d1b3ddf6024ac67" name="a10631249732ce3de3d1b3ddf6024ac67"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a10631249732ce3de3d1b3ddf6024ac67">&#9670;&#160;</a></span>InputManager()</h2>
@@ -168,6 +173,26 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Cierra y libera el sistema de input. </p>
+
+</div>
+</div>
+<a id="a8e8add17e050af4530d4a01ad19efe5d" name="a8e8add17e050af4530d4a01ad19efe5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e8add17e050af4530d4a01ad19efe5d">&#9670;&#160;</a></span>hello()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_input::InputManager::hello </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;&#160;</td>
+          <td class="paramname"><em>ac</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
 </div>
 </div>
 <a id="af958d6fe3bb8000523fe07ad40828f90" name="af958d6fe3bb8000523fe07ad40828f90"></a>
@@ -185,6 +210,8 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Inicializa el sistema de input. </p>
+
 </div>
 </div>
 <a id="a7f1797ad33a2ec76f0f456b239b6e523" name="a7f1797ad33a2ec76f0f456b239b6e523"></a>
@@ -201,6 +228,9 @@ Métodos públicos</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Actualiza el sistema de input. </p>
+<p>Consume todos los eventos de input de la cola y actualiza las acciones del mapa de acciones que tiene asociado </p>
 
 </div>
 </div>
