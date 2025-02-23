@@ -28,6 +28,7 @@ struct Action::ActionContext;
 
 /**
  * @brief Clase encargada de gestionar todos los eventos de input
+ * 
  * Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones
  * mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a
  * otros sistemas para responder ante la informacion del evento
@@ -58,8 +59,17 @@ public:
      */
     VDK_API void free();
 
-    //Funcion de prueba del sistema de acciones
+    //Funcion de prueba de tecla H
     void hello(const Action::ActionContext &);
+
+    //Funcion de prueba de stick izquierdo
+    void stickTest(const Action::ActionContext &);
+
+    //Funcion de prueba de boton izquierdo del raton
+    void mouseTest(const Action::ActionContext &);
+
+    //funcion de prueba de boton A del mando
+    void controllerButtonTest(const Action::ActionContext &);
 
 private:
     /**

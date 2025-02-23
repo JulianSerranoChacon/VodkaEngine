@@ -23,7 +23,7 @@ namespace vdk_input
  */
 class ActionMap
 {
-    // TODO gestionar ejes
+    // TODO Permitir bindig atraves de strings
 
     using ActionList = std::unordered_map<std::string, Action>;
 
@@ -38,6 +38,26 @@ class ActionMap
     using ActionItList = std::unordered_set<ActionList::iterator, HashIt>;
 
 public:
+
+    //por ahora no esta en uso pero seguramente se cambie para facilitar la gestion de los joysticks
+    enum class eButtonAxis { 
+        /**
+         * @brief Corresponde a la conposicon de SDL_CONTROLLER_AXIS_LEFTX y SDL_CONTROLLER_AXIS_LEFTY
+         */
+        LEFT_STICK, 
+        /**
+         * @brief Corresponde a la conposicon de SDL_CONTROLLER_AXIS_RIGHTX y SDL_CONTROLLER_AXIS_RIGHTY
+         */
+        RIGHT_STICK, 
+        /**
+         * @brief Gatillo izquierdo (LT o R2)
+         */
+        LEFT_TRIGGER, 
+        /**
+         * @brief Gatillo derecho (RT o R2)
+         */
+        RIGT_TRILGGER };
+
     ActionMap();
     ~ActionMap();
 
@@ -61,6 +81,14 @@ public:
      * @param action accion a vincular
      */
     void bindAction(uint8_t button, Action &&action);
+
+
+    /**
+     * @brief enlaza un eje del mando con la accion indicada (emplear constructora de movimiento)
+     * @param axis identificador de los ejes disponobles en el mando
+     * @param action accion a vincular
+     */
+    void bindAction(SDL_GameControllerAxis axis, Action &&action);
 
     /**
      * @brief enlaza la accion indicada con el movimiento del raton (emplear constructora de
@@ -94,6 +122,18 @@ public:
     void updateMouseMotion(SDL_Event &ev);
 
     /**
+     * @brief recibe el evento de SDL y procesa la informacion
+     * @param ev evento de SDL
+     */
+    void updateControllerButton(SDL_Event &ev);
+
+    /**
+     * @brief recibe el evento de SDL y procesa la informacion
+     * @param ev evento de SDL
+     */
+    void updateControllerAxis(SDL_Event &ev);
+
+    /**
      * @brief  Recorre la lista de acciones y envia el estado de
      * cada una de ellas si estan marcadas como pendientes de
      * actualizar
@@ -119,6 +159,12 @@ private:
      * con una lista de iteradores a acciones
      */
     std::unordered_map<SDL_GameControllerButton, ActionItList> _gamepadButtons;
+
+    /**
+     * @brief Estructura que relaciona los ejes de un mando
+     * con una lista de iteradores a acciones
+     */
+    std::unordered_map<SDL_GameControllerAxis, ActionItList> _gamepadAxis;
 
     /**
      * @brief Estructura que relaciona los botones del raton

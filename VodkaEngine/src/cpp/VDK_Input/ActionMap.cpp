@@ -19,12 +19,23 @@ void vdk_input::ActionMap::bindAction(SDL_Scancode key, Action &&action)
     if (it == _keyboard.end()) {
        it = _keyboard.insert({key, ActionItList()}).first;
     }
-    //anyade la accion a la lista
+    //anyade la accion a la lista de la tecla correspondiente
     (*it).second.insert(ref.first);
 }
 
 void vdk_input::ActionMap::bindAction(SDL_GameControllerButton button, Action &&action)
 {
+    auto ref = addAction(std::move(action));
+    // busca la entrada del boton en el diccionario
+    auto it = _gamepadButtons.find(button);
+    //si no esta la clave se crea una entrada con una lista vacia
+    if(it == _gamepadButtons.end())
+    {
+        it = _gamepadButtons.insert({button, ActionItList()}).first;
+    }
+    // anyade la accion a la lista del boton correspondiente
+    (*it).second.insert(ref.first);
+
 }
 
 void vdk_input::ActionMap::bindAction(uint8_t button, Action &&action)
@@ -39,6 +50,23 @@ void vdk_input::ActionMap::bindAction(uint8_t button, Action &&action)
         it = _mouseButtons.insert({button, ActionItList()}).first;
     }
     // anyade la accion a la lista
+    (*it).second.insert(ref.first);
+}
+
+void vdk_input::ActionMap::bindAction(SDL_GameControllerAxis axis, Action &&action)
+{
+    //TODO definir bien que criterio se va a seguir para vincular un eje a una accion
+
+    // anyade la accion a la lista de acciones
+    auto ref = addAction(std::move(action));
+    //busca la entrada del eje en el diccionario
+    auto it = _gamepadAxis.find(axis);
+
+    if(it == _gamepadAxis.end())
+    {
+        it = _gamepadAxis.insert({axis, ActionItList()}).first;
+    }
+    //anyade la accion a la lista de acciones de ese eje
     (*it).second.insert(ref.first);
 }
 
@@ -110,6 +138,31 @@ void vdk_input::ActionMap::updateMouseMotion(SDL_Event &ev)
     {
         (*a).second.processMouseMotion(ev.motion);
         (*a).second._toUpdate = true;
+    }
+}
+
+void vdk_input::ActionMap::updateControllerButton(SDL_Event &ev)
+{
+    // Si el boton tiene alguna accion relacionada
+    if(_gamepadButtons.find((SDL_GameControllerButton)ev.cbutton.button) != _gamepadButtons.end())
+    {
+        for(auto a : _gamepadButtons.at((SDL_GameControllerButton)ev.cbutton.button))
+        {
+            (*a).second.processControllerButton(ev.cbutton);
+            (*a).second._toUpdate = true;
+        }
+    }
+}
+
+void vdk_input::ActionMap::updateControllerAxis(SDL_Event &ev)
+{
+    if(_gamepadAxis.find((SDL_GameControllerAxis)ev.caxis.axis) != _gamepadAxis.end())
+    {
+        for(auto a : _gamepadAxis.at((SDL_GameControllerAxis)ev.caxis.axis))
+        {
+            (*a).second.processControllerAxis(ev.caxis);
+            (*a).second._toUpdate = true;
+        }
     }
 }
 
