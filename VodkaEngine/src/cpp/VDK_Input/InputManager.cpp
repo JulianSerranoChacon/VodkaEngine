@@ -69,31 +69,31 @@ void vdk_input::InputManager::update()
             // caso de teclado
             case SDL_KEYDOWN:
             case SDL_KEYUP:
-                std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
+                //std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
                 _actionMap.updateKey(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_MOUSEBUTTONUP:
             case SDL_MOUSEBUTTONDOWN:
-                std::cout << "mouse button " << (int)ev.button.button << " " << ev.button.type
-                          << "\n";
+                //std::cout << "mouse button " << (int)ev.button.button << " " << ev.button.type
+                //          << "\n";
                 _actionMap.updateButton(ev);
                 break;
 
             // caso del movimiento del raton
             case SDL_MOUSEMOTION:
-                std::cout << "mouse motion " << ev.motion.x << " " << ev.motion.y << "\n";
+                //std::cout << "mouse motion " << ev.motion.x << " " << ev.motion.y << "\n";
                 _actionMap.updateMouseMotion(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_CONTROLLERBUTTONDOWN:
             case SDL_CONTROLLERBUTTONUP:
-                std::cout << "Controller "
-                          << SDL_GameControllerName(
-                                 SDL_GameControllerFromInstanceID(ev.cbutton.which))
-                          << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type << "\n";
+                //std::cout << "Controller "
+                //          << SDL_GameControllerName(
+                //                 SDL_GameControllerFromInstanceID(ev.cbutton.which))
+                //          << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type << "\n";
                 _actionMap.updateControllerButton(ev);
                 break;
 
