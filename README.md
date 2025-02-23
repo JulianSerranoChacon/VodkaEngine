@@ -42,6 +42,10 @@ Este módulo se encargará de gestionar tanto la **ventana** como de gestionar e
 
 Este módulo se encargará de gestionar la entrada para la interacción en los juegos. Idealmente este módulo permitirá crear eventos que lanzarán funciones asociadas, se podrá leer la entrada tanto de teclado como de ratón como (idealmente) de mando.
 
+#### Diseño del módulo
+El modulo se compondrá de varias clases: Input Manager, Action, ActionMap.
+La clase **input mánager** se encargará de captar los eventos de SDL para comprobar si deben ser procesados através del **ActionMap** quien relacionará los botones con las **Action** las cuales se encargarán de informar a sus funciones asociadas el contexto necesario.
+
 ### Física 🚀
 
 Este módulo gestionará la **simulación** en caso de que un juego lo requiera y hará la gestión de **colisiones** y enviará mensajes en caso de estas últimas.

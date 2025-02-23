@@ -12,9 +12,14 @@ lib/
 #archivos generables que van dentro de la carpeta build
 *.exe
 *.dll
-*.pdb   
+*.lib
+*.pdb  
+*.exp 
+*.ilk
 
-#para no ignorar las dll de fmod
-!**/fmod_core/lib/
-!fmod.dll
-!fmodL.dll
+#Directorios de build de dependencias
+out/
+
+#Ficheros generados
+#No nos interesa ir subiendo el ogre log de cada uno
+Ogre.log 

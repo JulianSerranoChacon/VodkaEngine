@@ -1,0 +1,82 @@
+#include "ActionMap.h"
+#include <algorithm>
+
+vdk_input::ActionMap::ActionMap()
+{
+}
+
+vdk_input::ActionMap::~ActionMap()
+{
+}
+
+void vdk_input::ActionMap::bindAction(SDL_Scancode key, Action &&action)
+{
+    //anyade la accion a la lista de acciones
+    auto ref = _actionList.insert(std::pair<std::string,Action>(action._actionName,std::move(action)));
+    //busca la entrada de la tecla en el diccionario
+    auto it = _keyboard.find(key);
+    //si no esta la clave se crea una entrada con una lista vacia
+    if (it == _keyboard.end()) {
+       it = _keyboard.insert({key, ActionItList()}).first;
+    }
+    //anyade la accion a la lista
+    (*it).second.insert(ref.first);
+}
+
+void vdk_input::ActionMap::bindAction(SDL_GameControllerButton button, Action &&action)
+{
+}
+
+void vdk_input::ActionMap::bindAction(uint8_t button, Action &&action)
+{
+}
+
+void vdk_input::ActionMap::removeAction(const std::string &name)
+{
+    if(_actionList.count(name)>0)
+    {
+        auto it = _actionList.find(name);
+        // elimina la referencia a la accion que pueda haber en alguno de los mapas
+
+        for(auto &k : _keyboard)
+        {
+            k.second.erase(it);
+        }
+
+        for(auto &b : _gamepadButtons)
+        {
+            b.second.erase(it);
+        }
+
+        for(auto &b : _mouseButtons)
+        {
+            b.second.erase(it);
+        }
+
+        // elimina la accion de la lista de acciones
+        _actionList.erase(it);
+    }
+}
+
+void vdk_input::ActionMap::updateKey(SDL_Event &ev)
+{
+    //Si la tecla tiene alguna accion relacionada
+    if(_keyboard.find(ev.key.keysym.scancode) != _keyboard.end())
+    {
+        for (auto a : _keyboard.at(ev.key.keysym.scancode)){
+            (*a).second.processKeyboardEv(ev.key);
+            (*a).second._toUpdate = true;
+        }
+    }
+}
+
+void vdk_input::ActionMap::updateActions()
+{
+    for(auto& a : _actionList)
+    {
+        if(a.second._toUpdate)
+        {
+            a.second.updateCalls();
+        }
+    }
+}

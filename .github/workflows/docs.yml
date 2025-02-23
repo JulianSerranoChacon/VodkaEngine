@@ -1,0 +1,18 @@
+#dad las gracias a almasso por haberme ensenyado esta maravilla
+name: AutoVodkaDoc
+
+on:
+  push:
+    branches: ["main","develop"]
+  pull_request:
+    branches: ["main","develop"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: DenverCoder1/doxygen-github-pages-action@v2.0.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
