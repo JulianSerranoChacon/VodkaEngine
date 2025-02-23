@@ -125,7 +125,7 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ImportLibrary>$(SolutionDir)lib\$(ProjectName)\$(TargetName).lib</ImportLibrary>
-      <AdditionalDependencies>OgreMain_d.lib;RenderSystem_GL3Plus_d.lib;RenderSystem_Direct3D11_d.lib;OgreRTShaderSystem_d.lib;Codec_STBI_d.lib</AdditionalDependencies>
+      <AdditionalDependencies>OgreMain_d.lib;RenderSystem_GL3Plus_d.lib;RenderSystem_Direct3D11_d.lib;OgreRTShaderSystem_d.lib;Codec_STBI_d.lib;Plugin_OctreeSceneManager_d.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
@@ -147,7 +147,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ImportLibrary>$(SolutionDir)lib\$(ProjectName)\$(TargetName).lib</ImportLibrary>
-      <AdditionalDependencies>OgreMain.lib;RenderSystem_GL3Plus.lib;RenderSystem_Direct3D11.lib;OgreRTShaderSystem.lib;Codec_STBI.lib</AdditionalDependencies>
+      <AdditionalDependencies>OgreMain.lib;RenderSystem_GL3Plus.lib;RenderSystem_Direct3D11.lib;OgreRTShaderSystem.lib;Codec_STBI.lib;Plugin_OctreeSceneManager.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>

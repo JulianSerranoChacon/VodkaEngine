@@ -49,7 +49,7 @@
               "OGRE_BUILD_RENDERSYSTEM_GLES2": "OFF",
               "OGRE_BUILD_RENDERSYSTEM_GL": "OFF",
               "OGRE_BUILD_PLUGIN_ASSIMP": "ON",
-              "OGRE_BUILD_PLUGIN_OCTREE": "OFF",
+              "OGRE_BUILD_PLUGIN_OCTREE": "ON",
               "OGRE_BUILD_PLUGIN_PFX": "OFF",
               "OGRE_BUILD_PLUGIN_BSP": "OFF",
               "OGRE_BUILD_PLUGIN_CG": "OFF",

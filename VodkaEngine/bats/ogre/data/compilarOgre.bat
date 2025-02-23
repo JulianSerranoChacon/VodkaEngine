@@ -47,6 +47,7 @@ copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_GL3Plus%SUFFIX%.dll" "%B
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_Direct3D11%SUFFIX%.dll" "%BIN_DIR%"
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\OgreRTShaderSystem%SUFFIX%.dll" "%BIN_DIR%"
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\Codec_STBI%SUFFIX%.dll" "%BIN_DIR%"
+copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\Plugin_OctreeSceneManager%SUFFIX%.dll" "%BIN_DIR%"
 
 
 :: Mostrar mensaje de inicio

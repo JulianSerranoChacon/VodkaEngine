@@ -65,6 +65,7 @@ namespace vdk_render {
         root->initialise(false);
 
         root->loadPlugin("Codec_STBI");
+        //root->loadPlugin("RTShaderSystem");
         
         params["FSAA"] = "4"; // Anti-aliasing
         params["vsync"] = "true"; // Sincronizacion vertical
@@ -80,6 +81,7 @@ namespace vdk_render {
         //shaders
         Ogre::RTShader::ShaderGenerator::initialize();
         Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
+        shadergen->setShaderCachePath("../tmp/ShaderCache");
         shadergen->addSceneManager(sManager);
 
         initResourceGroups();
