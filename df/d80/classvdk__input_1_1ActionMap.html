@@ -91,6 +91,7 @@ $(document).ready(function(){initNavTree('df/d80/classvdk__input_1_1ActionMap.ht
 
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Tipos públicos</a> &#124;
 <a href="#pub-methods">Métodos públicos</a> &#124;
 <a href="../../d8/dd7/classvdk__input_1_1ActionMap-members.html">Lista de todos los miembros</a>  </div>
   <div class="headertitle"><div class="title">Referencia de la Clase vdk_input::ActionMap</div></div>
@@ -102,6 +103,15 @@ $(document).ready(function(){initNavTree('df/d80/classvdk__input_1_1ActionMap.ht
 
 <p><code>#include &lt;<a class="el" href="../../d8/ddf/ActionMap_8h_source.html">ActionMap.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Tipos públicos</h2></td></tr>
+<tr class="memitem:a57abc39c6042abdac1366c9a45af256c"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256c">eButtonAxis</a> { <a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256cabcf59fe9ee049f6f98b006fdeb561608">LEFT_STICK</a>
+, <a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256ca9db352d269e5eb7d00365ab2f6e985b3">RIGHT_STICK</a>
+, <a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256ca87cefa1bf6e203cee834747ea138e766">LEFT_TRIGGER</a>
+, <a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256ca9b2340fd4ab54eb21a843b33f57b28c0">RIGT_TRILGGER</a>
+ }</td></tr>
+<tr class="separator:a57abc39c6042abdac1366c9a45af256c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:a5744908aef1ac97901e96d09eeeb7cd3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a5744908aef1ac97901e96d09eeeb7cd3">ActionMap</a> ()</td></tr>
@@ -117,20 +127,71 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a1a106cee0b339548710f385a378a8e8c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a1a106cee0b339548710f385a378a8e8c">bindAction</a> (uint8_t button, <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">Action</a> &amp;&amp;action)</td></tr>
 <tr class="memdesc:a1a106cee0b339548710f385a378a8e8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">enlaza un boton del raton con la accion indicada (emplear constructora de movimiento)  <br /></td></tr>
 <tr class="separator:a1a106cee0b339548710f385a378a8e8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d90f0bbc38c8e6f78a54f6b9b2dc07e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a6d90f0bbc38c8e6f78a54f6b9b2dc07e">bindAction</a> (SDL_GameControllerAxis axis, <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">Action</a> &amp;&amp;action)</td></tr>
+<tr class="memdesc:a6d90f0bbc38c8e6f78a54f6b9b2dc07e"><td class="mdescLeft">&#160;</td><td class="mdescRight">enlaza un eje del mando con la accion indicada (emplear constructora de movimiento)  <br /></td></tr>
+<tr class="separator:a6d90f0bbc38c8e6f78a54f6b9b2dc07e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af990222a309b878d21548437abd4a05e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#af990222a309b878d21548437abd4a05e">bindAction</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">Action</a> &amp;&amp;action)</td></tr>
+<tr class="memdesc:af990222a309b878d21548437abd4a05e"><td class="mdescLeft">&#160;</td><td class="mdescRight">enlaza la accion indicada con el movimiento del raton (emplear constructora de movimiento)  <br /></td></tr>
+<tr class="separator:af990222a309b878d21548437abd4a05e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac7c83438ae97c8ac737bc612cb6ecd2f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#ac7c83438ae97c8ac737bc612cb6ecd2f">removeAction</a> (const std::string &amp;name)</td></tr>
 <tr class="memdesc:ac7c83438ae97c8ac737bc612cb6ecd2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">elimina la accion indicada por name del mapa de acciones  <br /></td></tr>
 <tr class="separator:ac7c83438ae97c8ac737bc612cb6ecd2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3cd75f767978d12c47a6c6606c9edc88"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a3cd75f767978d12c47a6c6606c9edc88">updateKey</a> (SDL_Event &amp;ev)</td></tr>
 <tr class="memdesc:a3cd75f767978d12c47a6c6606c9edc88"><td class="mdescLeft">&#160;</td><td class="mdescRight">recibe el evento de SDL y procesa la informacion  <br /></td></tr>
 <tr class="separator:a3cd75f767978d12c47a6c6606c9edc88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab57a781da19ebf1a24d2a24877b66a12"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#ab57a781da19ebf1a24d2a24877b66a12">updateButton</a> (SDL_Event &amp;ev)</td></tr>
+<tr class="memdesc:ab57a781da19ebf1a24d2a24877b66a12"><td class="mdescLeft">&#160;</td><td class="mdescRight">recibe el evento de SDL y procesa la informacion  <br /></td></tr>
+<tr class="separator:ab57a781da19ebf1a24d2a24877b66a12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ec3342d1966097e02fb89fd6313ae33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a3ec3342d1966097e02fb89fd6313ae33">updateMouseMotion</a> (SDL_Event &amp;ev)</td></tr>
+<tr class="memdesc:a3ec3342d1966097e02fb89fd6313ae33"><td class="mdescLeft">&#160;</td><td class="mdescRight">recibe el evento de SDL y procesa la informacion  <br /></td></tr>
+<tr class="separator:a3ec3342d1966097e02fb89fd6313ae33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a1dcbcc50e3a57a4adef01894cb2199"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a0a1dcbcc50e3a57a4adef01894cb2199">updateControllerButton</a> (SDL_Event &amp;ev)</td></tr>
+<tr class="memdesc:a0a1dcbcc50e3a57a4adef01894cb2199"><td class="mdescLeft">&#160;</td><td class="mdescRight">recibe el evento de SDL y procesa la informacion  <br /></td></tr>
+<tr class="separator:a0a1dcbcc50e3a57a4adef01894cb2199"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3f6c07d2582ed90f91973f998aeee0a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#ac3f6c07d2582ed90f91973f998aeee0a">updateControllerAxis</a> (SDL_Event &amp;ev)</td></tr>
+<tr class="memdesc:ac3f6c07d2582ed90f91973f998aeee0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">recibe el evento de SDL y procesa la informacion  <br /></td></tr>
+<tr class="separator:ac3f6c07d2582ed90f91973f998aeee0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af51e7071c18926bda977a158416ff762"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#af51e7071c18926bda977a158416ff762">updateActions</a> ()</td></tr>
 <tr class="memdesc:af51e7071c18926bda977a158416ff762"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recorre la lista de acciones y envia el estado de cada una de ellas si estan marcadas como pendientes de actualizar.  <br /></td></tr>
 <tr class="separator:af51e7071c18926bda977a158416ff762"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Relaciona entradas de input con acciones. </p>
-<p>Un <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion Una accion relaciona una serie de inputs (Esto se hara mediante...">Action</a> map se encarga de relacionar los botones recibidos con una serie de acciones que desencadenaran la llamada a funciones del juego, los datos de las acciones se corresponderan con los ultimos eventos de cada boton </p>
-</div><h2 class="groupheader">Documentación del constructor y destructor</h2>
+<p>Un <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a> map se encarga de relacionar los botones recibidos con una serie de acciones que desencadenaran la llamada a funciones del juego, los datos de las acciones se corresponderan con los ultimos eventos de cada boton </p>
+</div><h2 class="groupheader">Documentación de las enumeraciones miembro de la clase</h2>
+<a id="a57abc39c6042abdac1366c9a45af256c" name="a57abc39c6042abdac1366c9a45af256c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57abc39c6042abdac1366c9a45af256c">&#9670;&#160;</a></span>eButtonAxis</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256c">vdk_input::ActionMap::eButtonAxis</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="a57abc39c6042abdac1366c9a45af256cabcf59fe9ee049f6f98b006fdeb561608" name="a57abc39c6042abdac1366c9a45af256cabcf59fe9ee049f6f98b006fdeb561608"></a>LEFT_STICK&#160;</td><td class="fielddoc"><p>Corresponde a la conposicon de SDL_CONTROLLER_AXIS_LEFTX y SDL_CONTROLLER_AXIS_LEFTY. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a57abc39c6042abdac1366c9a45af256ca9db352d269e5eb7d00365ab2f6e985b3" name="a57abc39c6042abdac1366c9a45af256ca9db352d269e5eb7d00365ab2f6e985b3"></a>RIGHT_STICK&#160;</td><td class="fielddoc"><p>Corresponde a la conposicon de SDL_CONTROLLER_AXIS_RIGHTX y SDL_CONTROLLER_AXIS_RIGHTY. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a57abc39c6042abdac1366c9a45af256ca87cefa1bf6e203cee834747ea138e766" name="a57abc39c6042abdac1366c9a45af256ca87cefa1bf6e203cee834747ea138e766"></a>LEFT_TRIGGER&#160;</td><td class="fielddoc"><p>Gatillo izquierdo (LT o R2) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a57abc39c6042abdac1366c9a45af256ca9b2340fd4ab54eb21a843b33f57b28c0" name="a57abc39c6042abdac1366c9a45af256ca9b2340fd4ab54eb21a843b33f57b28c0"></a>RIGT_TRILGGER&#160;</td><td class="fielddoc"><p>Gatillo derecho (RT o R2) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación del constructor y destructor</h2>
 <a id="a5744908aef1ac97901e96d09eeeb7cd3" name="a5744908aef1ac97901e96d09eeeb7cd3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5744908aef1ac97901e96d09eeeb7cd3">&#9670;&#160;</a></span>ActionMap()</h2>
 
@@ -166,8 +227,71 @@ Métodos públicos</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Documentación de las funciones miembro</h2>
+<a id="af990222a309b878d21548437abd4a05e" name="af990222a309b878d21548437abd4a05e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af990222a309b878d21548437abd4a05e">&#9670;&#160;</a></span>bindAction() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_input::ActionMap::bindAction </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">Action</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>action</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>enlaza la accion indicada con el movimiento del raton (emplear constructora de movimiento) </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">action</td><td>accion a vincular </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6d90f0bbc38c8e6f78a54f6b9b2dc07e" name="a6d90f0bbc38c8e6f78a54f6b9b2dc07e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d90f0bbc38c8e6f78a54f6b9b2dc07e">&#9670;&#160;</a></span>bindAction() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_input::ActionMap::bindAction </td>
+          <td>(</td>
+          <td class="paramtype">SDL_GameControllerAxis&#160;</td>
+          <td class="paramname"><em>axis</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">Action</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>action</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>enlaza un eje del mando con la accion indicada (emplear constructora de movimiento) </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">axis</td><td>identificador de los ejes disponobles en el mando </td></tr>
+    <tr><td class="paramname">action</td><td>accion a vincular </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a0f3bbdc564f11477e2341e31acf8e1de" name="a0f3bbdc564f11477e2341e31acf8e1de"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f3bbdc564f11477e2341e31acf8e1de">&#9670;&#160;</a></span>bindAction() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f3bbdc564f11477e2341e31acf8e1de">&#9670;&#160;</a></span>bindAction() <span class="overload">[3/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -204,7 +328,7 @@ Métodos públicos</h2></td></tr>
 </div>
 </div>
 <a id="a05b9221f0187912a5fb9d4c1dc39a675" name="a05b9221f0187912a5fb9d4c1dc39a675"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05b9221f0187912a5fb9d4c1dc39a675">&#9670;&#160;</a></span>bindAction() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a05b9221f0187912a5fb9d4c1dc39a675">&#9670;&#160;</a></span>bindAction() <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -241,7 +365,7 @@ Métodos públicos</h2></td></tr>
 </div>
 </div>
 <a id="a1a106cee0b339548710f385a378a8e8c" name="a1a106cee0b339548710f385a378a8e8c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1a106cee0b339548710f385a378a8e8c">&#9670;&#160;</a></span>bindAction() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a106cee0b339548710f385a378a8e8c">&#9670;&#160;</a></span>bindAction() <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -322,6 +446,84 @@ Métodos públicos</h2></td></tr>
 
 </div>
 </div>
+<a id="ab57a781da19ebf1a24d2a24877b66a12" name="ab57a781da19ebf1a24d2a24877b66a12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab57a781da19ebf1a24d2a24877b66a12">&#9670;&#160;</a></span>updateButton()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_input::ActionMap::updateButton </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Event &amp;&#160;</td>
+          <td class="paramname"><em>ev</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>recibe el evento de SDL y procesa la informacion </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ev</td><td>evento de SDL </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac3f6c07d2582ed90f91973f998aeee0a" name="ac3f6c07d2582ed90f91973f998aeee0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3f6c07d2582ed90f91973f998aeee0a">&#9670;&#160;</a></span>updateControllerAxis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_input::ActionMap::updateControllerAxis </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Event &amp;&#160;</td>
+          <td class="paramname"><em>ev</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>recibe el evento de SDL y procesa la informacion </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ev</td><td>evento de SDL </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0a1dcbcc50e3a57a4adef01894cb2199" name="a0a1dcbcc50e3a57a4adef01894cb2199"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a1dcbcc50e3a57a4adef01894cb2199">&#9670;&#160;</a></span>updateControllerButton()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_input::ActionMap::updateControllerButton </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Event &amp;&#160;</td>
+          <td class="paramname"><em>ev</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>recibe el evento de SDL y procesa la informacion </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ev</td><td>evento de SDL </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a3cd75f767978d12c47a6c6606c9edc88" name="a3cd75f767978d12c47a6c6606c9edc88"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3cd75f767978d12c47a6c6606c9edc88">&#9670;&#160;</a></span>updateKey()</h2>
 
@@ -330,6 +532,32 @@ Métodos públicos</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">void vdk_input::ActionMap::updateKey </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Event &amp;&#160;</td>
+          <td class="paramname"><em>ev</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>recibe el evento de SDL y procesa la informacion </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ev</td><td>evento de SDL </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3ec3342d1966097e02fb89fd6313ae33" name="a3ec3342d1966097e02fb89fd6313ae33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ec3342d1966097e02fb89fd6313ae33">&#9670;&#160;</a></span>updateMouseMotion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_input::ActionMap::updateMouseMotion </td>
           <td>(</td>
           <td class="paramtype">SDL_Event &amp;&#160;</td>
           <td class="paramname"><em>ev</em></td><td>)</td>

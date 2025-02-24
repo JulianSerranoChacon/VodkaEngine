@@ -99,7 +99,7 @@ $(document).ready(function(){initNavTree('db/d8e/classvdk__input_1_1Action.html'
 </div><!--header-->
 <div class="contents">
 
-<p>Clase que almacena el concepto accion Una accion relaciona una serie de inputs (Esto se hara mediante uno o varios hashmaps) con una serie de callbacks.  
+<p>Clase que almacena el concepto accion.  
  <a href="../../db/d8e/classvdk__input_1_1Action.html#details">Más...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../d7/db9/Action_8h_source.html">Action.h</a>&gt;</code></p>
@@ -110,30 +110,37 @@ Clases</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contiene la informacion que se le pasara a las funciones que esten asociadas a la accion.  <a href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#details">Más...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dbc/structvdk__input_1_1Action_1_1HashFunction.html">HashFunction</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estructura necesaria para poder emplear tipos como el diccionario con la clase <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a>.  <a href="../../d4/dbc/structvdk__input_1_1Action_1_1HashFunction.html#details">Más...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html">MouseStatus</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scruct que contiene datos pertinentes de la informacion del raton.  <a href="../../d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html#details">Más...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html">StickStatus</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Struct que representa el estado de un joystick.  <a href="../../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Tipos públicos</h2></td></tr>
-<tr class="memitem:ac4423df02acf5c2bcecd7b49bb79daec"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daec">ActionType</a> { <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daeca57b35198356d373bcd2a6e08abcb3795">BUTTON</a>
-, <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daecaecc2e9c313faddb07e7da223c1dc5c3f">VALUE</a>
-, <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daeca9e388340c6d15a821c4f93dfb9f1bd9c">AXIS</a>
+<tr class="memitem:a4c187bd0091c28ee499dc6347c3cef5e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5e">eActionType</a> { <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5ea57b35198356d373bcd2a6e08abcb3795">BUTTON</a>
+, <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5eaecc2e9c313faddb07e7da223c1dc5c3f">VALUE</a>
+, <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5ea9e388340c6d15a821c4f93dfb9f1bd9c">AXIS</a>
  }</td></tr>
-<tr class="memdesc:ac4423df02acf5c2bcecd7b49bb79daec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forma en la que se procesaran los eventos pasados por SDL Button: solo detecta el estado pulsado o no pulsado Value: asocia un valor numerico entre 0 y 1 en funcion de la funcion entrante Axis: acutializa la informacion segun ejes.  <a href="../../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daec">Más...</a><br /></td></tr>
-<tr class="separator:ac4423df02acf5c2bcecd7b49bb79daec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memdesc:a4c187bd0091c28ee499dc6347c3cef5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forma en la que se procesaran los eventos pasados por SDL.  <a href="../../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5e">Más...</a><br /></td></tr>
+<tr class="separator:a4c187bd0091c28ee499dc6347c3cef5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac4cc4138176b0d70498a0801054170fd"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ac4cc4138176b0d70498a0801054170fd">ActionCall</a> = std::function&lt; void(const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">ActionContext</a> &amp;)&gt;</td></tr>
+<tr class="memdesc:ac4cc4138176b0d70498a0801054170fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de funciones que se llamaran al actualizar la accion precisan de un <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html" title="Contiene la informacion que se le pasara a las funciones que esten asociadas a la accion.">ActionContext</a>.  <br /></td></tr>
 <tr class="separator:ac4cc4138176b0d70498a0801054170fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e03612e32afa03d38242e924ab6c46c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a7e03612e32afa03d38242e924ab6c46c">ActionCallList</a> = std::list&lt; <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ac4cc4138176b0d70498a0801054170fd">ActionCall</a> &gt;</td></tr>
+<tr class="memdesc:a7e03612e32afa03d38242e924ab6c46c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista de ActionCall.  <br /></td></tr>
 <tr class="separator:a7e03612e32afa03d38242e924ab6c46c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:a2a1d6b989e366af8f129d3243a641789"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a2a1d6b989e366af8f129d3243a641789">operator==</a> (const <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">Action</a> &amp;action) const</td></tr>
+<tr class="memdesc:a2a1d6b989e366af8f129d3243a641789"><td class="mdescLeft">&#160;</td><td class="mdescRight">operador de igualdad  <br /></td></tr>
 <tr class="separator:a2a1d6b989e366af8f129d3243a641789"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab15d165be11f6e237c18278691a743d9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ab15d165be11f6e237c18278691a743d9">Action</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daec">ActionType</a> type, std::string actionName)</td></tr>
-<tr class="separator:ab15d165be11f6e237c18278691a743d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0d026f9059d2f3cb060ebb3097b0158"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#aa0d026f9059d2f3cb060ebb3097b0158">Action</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5e">eActionType</a> type, std::string actionName)</td></tr>
+<tr class="separator:aa0d026f9059d2f3cb060ebb3097b0158"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae854632023bfd63b6489af362d55e633"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ae854632023bfd63b6489af362d55e633">~Action</a> ()</td></tr>
 <tr class="separator:ae854632023bfd63b6489af362d55e633"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9af00b7fb9037230dcaababfc1492860"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a9af00b7fb9037230dcaababfc1492860">processEvent</a> (const SDL_Event &amp;ev)</td></tr>
@@ -150,7 +157,8 @@ Métodos públicos</h2></td></tr>
 <tr class="separator:a1f16b9b75142946906c45d86560145ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Clase que almacena el concepto accion Una accion relaciona una serie de inputs (Esto se hara mediante uno o varios hashmaps) con una serie de callbacks. </p>
+<div class="textblock"><p>Clase que almacena el concepto accion. </p>
+<p>Una accion relaciona una serie de inputs (Esto se hara mediante uno o varios hashmaps) con una serie de callbacks </p>
 </div><h2 class="groupheader">Documentación de los 'Typedef' miembros de la clase</h2>
 <a id="ac4cc4138176b0d70498a0801054170fd" name="ac4cc4138176b0d70498a0801054170fd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac4cc4138176b0d70498a0801054170fd">&#9670;&#160;</a></span>ActionCall</h2>
@@ -163,6 +171,8 @@ Métodos públicos</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Tipo de funciones que se llamaran al actualizar la accion precisan de un <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html" title="Contiene la informacion que se le pasara a las funciones que esten asociadas a la accion.">ActionContext</a>. </p>
 
 </div>
 </div>
@@ -178,11 +188,13 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Lista de ActionCall. </p>
+
 </div>
 </div>
 <h2 class="groupheader">Documentación de las enumeraciones miembro de la clase</h2>
-<a id="ac4423df02acf5c2bcecd7b49bb79daec" name="ac4423df02acf5c2bcecd7b49bb79daec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac4423df02acf5c2bcecd7b49bb79daec">&#9670;&#160;</a></span>ActionType</h2>
+<a id="a4c187bd0091c28ee499dc6347c3cef5e" name="a4c187bd0091c28ee499dc6347c3cef5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c187bd0091c28ee499dc6347c3cef5e">&#9670;&#160;</a></span>eActionType</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -191,7 +203,7 @@ Métodos públicos</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daec">vdk_input::Action::ActionType</a></td>
+          <td class="memname">enum class <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5e">vdk_input::Action::eActionType</a></td>
         </tr>
       </table>
   </td>
@@ -201,18 +213,21 @@ Métodos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Forma en la que se procesaran los eventos pasados por SDL Button: solo detecta el estado pulsado o no pulsado Value: asocia un valor numerico entre 0 y 1 en funcion de la funcion entrante Axis: acutializa la informacion segun ejes. </p>
+<p>Forma en la que se procesaran los eventos pasados por SDL. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="ac4423df02acf5c2bcecd7b49bb79daeca57b35198356d373bcd2a6e08abcb3795" name="ac4423df02acf5c2bcecd7b49bb79daeca57b35198356d373bcd2a6e08abcb3795"></a>BUTTON&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac4423df02acf5c2bcecd7b49bb79daecaecc2e9c313faddb07e7da223c1dc5c3f" name="ac4423df02acf5c2bcecd7b49bb79daecaecc2e9c313faddb07e7da223c1dc5c3f"></a>VALUE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac4423df02acf5c2bcecd7b49bb79daeca9e388340c6d15a821c4f93dfb9f1bd9c" name="ac4423df02acf5c2bcecd7b49bb79daeca9e388340c6d15a821c4f93dfb9f1bd9c"></a>AXIS&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="a4c187bd0091c28ee499dc6347c3cef5ea57b35198356d373bcd2a6e08abcb3795" name="a4c187bd0091c28ee499dc6347c3cef5ea57b35198356d373bcd2a6e08abcb3795"></a>BUTTON&#160;</td><td class="fielddoc"><p>solo detecta el estado pulsado o no pulsado </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a4c187bd0091c28ee499dc6347c3cef5eaecc2e9c313faddb07e7da223c1dc5c3f" name="a4c187bd0091c28ee499dc6347c3cef5eaecc2e9c313faddb07e7da223c1dc5c3f"></a>VALUE&#160;</td><td class="fielddoc"><p>asocia un valor numerico entre 0 y 1 en funcion del input entrante </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a4c187bd0091c28ee499dc6347c3cef5ea9e388340c6d15a821c4f93dfb9f1bd9c" name="a4c187bd0091c28ee499dc6347c3cef5ea9e388340c6d15a821c4f93dfb9f1bd9c"></a>AXIS&#160;</td><td class="fielddoc"><p>acutializa la informacion segun ejes x e y </p>
+</td></tr>
 </table>
 
 </div>
 </div>
 <h2 class="groupheader">Documentación del constructor y destructor</h2>
-<a id="ab15d165be11f6e237c18278691a743d9" name="ab15d165be11f6e237c18278691a743d9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab15d165be11f6e237c18278691a743d9">&#9670;&#160;</a></span>Action()</h2>
+<a id="aa0d026f9059d2f3cb060ebb3097b0158" name="aa0d026f9059d2f3cb060ebb3097b0158"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0d026f9059d2f3cb060ebb3097b0158">&#9670;&#160;</a></span>Action()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -220,7 +235,7 @@ Métodos públicos</h2></td></tr>
         <tr>
           <td class="memname">vdk_input::Action::Action </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daec">ActionType</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5e">eActionType</a>&#160;</td>
           <td class="paramname"><em>type</em>, </td>
         </tr>
         <tr>
@@ -280,6 +295,9 @@ Métodos públicos</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>operador de igualdad </p>
+<p>Se entiende que dos acciones son iguales si tienen el mismo nombre </p>
 
 </div>
 </div>
@@ -354,7 +372,7 @@ Métodos públicos</h2></td></tr>
 <p>libera la funcion a la lista de callbacks </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">call</td><td></td></tr>
+    <tr><td class="paramname">it</td><td>Iterador a la lista de funciones de la accion </td></tr>
   </table>
   </dd>
 </dl>
