@@ -23,7 +23,6 @@
 namespace vdk_EC {
 
 
-class Component;
 
 
 VDK_API class Scene {
@@ -150,7 +149,6 @@ public:
 
 		GameObject* newGameObject = new GameObject();
 
-		newGameObject->_uid = UID_Manager::getUID();
 		newGameObject->_scene = this;//IMPORTANTE, cambiar esto por active scene (variable estatica?)
 
 		//de momento lo insertamos directamente
@@ -183,7 +181,6 @@ public:
 		//crear el componente con su constructora y argumentos
 		Component* newComponent = new T(std::forward<Ts>(args)...);
 
-		newComponent->_uid = UID_Manager::getUID();
 		newComponent->_gameObject = gameObject;
 
 		//agregar el componente a la lista de componentes de la entidad 
@@ -266,6 +263,7 @@ public:
 	}
 
 
+	//versiones con string en lugar de templates
 
 
 
@@ -276,7 +274,7 @@ public:
 //templates del GameObject, llaman a las templates del scene
 
 template<typename T, typename ...Ts>
-T* GameObject::addComponent(Ts &&... args) {
+inline T* GameObject::addComponent(Ts &&... args) {
 	return _scene->addComponent<T>(this, std::forward<Ts>(args)...);
 }
 template<typename T>

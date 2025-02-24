@@ -8,20 +8,23 @@
 
 namespace vdk_EC {
 
-class Scene;
+class Component;
+class GameObject;
 
 VDK_API class UID_Manager {
 
 private:
 	static inline uid_t getUID() {
+		//si quisieramos dar soporte a multihilo, podriamos usar mutex aqui o declarar global_uid como atomic
 		return global_uid++;
 	}
 
 	static uid_t global_uid;
 
 public:
-	//solo scene puede llamar al getUID
-	friend Scene;
+	//solo GameObject y Component pueden llamar al getUID
+	friend GameObject;
+	friend Component;
 };
 
 

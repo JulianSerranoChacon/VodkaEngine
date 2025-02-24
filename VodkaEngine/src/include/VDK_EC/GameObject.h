@@ -10,7 +10,7 @@
 #include <unordered_map>
 #include <string>
 
-
+#include "UID_Manager.h"
 
 namespace vdk_EC {
 
@@ -30,7 +30,7 @@ public:
 	//se declaran inline ya que son bastante sencillo
 
 	template<typename T, typename ...Ts>
-	T* addComponent(Ts &&... args);
+	inline T* addComponent(Ts &&... args);
 
 	template<typename T>
 	inline void removeComponent();
@@ -46,7 +46,7 @@ public:
 	
 
 	/// LIFE
-	inline void setAlive(bool b) {_alive = b;}
+	inline void setAlive(bool b);
 	inline bool isAlive() const { return _alive; }
 
 	/// ACTIVE
@@ -69,7 +69,7 @@ private:
 	Scene* _scene = nullptr;
 
 	//identificador unico, para busquedas rapidas en la escena
-	uid_t _uid;
+	const uid_t _uid = UID_Manager::getUID();
 
 	//alive para eliminar el objeto, active solo lo desactiva en la escena
 	//por defecto los inicializamos con true

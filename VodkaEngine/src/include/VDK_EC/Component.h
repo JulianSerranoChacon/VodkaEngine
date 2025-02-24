@@ -6,6 +6,8 @@
 //incluir macros de exportacion/importacion
 #include "Defs.h"
 
+#include "UID_Manager.h"
+
 
 namespace vdk_EC {
 
@@ -51,7 +53,7 @@ public:
 
 
 	//ENABLED 
-	//se declara en el cpp ya que se puede llamar a OnEnable/OnDisable
+	//se declara en el scene ya que se puede llamar a OnEnable/OnDisable
 	void setEnabled(bool b);
 	inline bool isEnabled() const { return _enabled; }
 
@@ -66,10 +68,10 @@ protected:
 
 
 	//puntero a la entidad a la que pertenece el componente
-	GameObject* _gameObject;
+	GameObject* _gameObject = nullptr;
 
 	//identificador unico, para busquedas rapidas en la escena
-	uid_t _uid;
+	uid_t _uid = UID_Manager::getUID();
 
 
 	//por defecto a habilitado
