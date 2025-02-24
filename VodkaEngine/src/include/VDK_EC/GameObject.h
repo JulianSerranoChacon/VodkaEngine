@@ -30,7 +30,7 @@ public:
 	//se declaran inline ya que son bastante sencillo
 
 	template<typename T, typename ...Ts>
-	inline T* addComponent(Ts &&... args);
+	T* addComponent(Ts &&... args);
 
 	template<typename T>
 	inline void removeComponent();

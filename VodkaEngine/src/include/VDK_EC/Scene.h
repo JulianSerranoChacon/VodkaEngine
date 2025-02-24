@@ -17,7 +17,7 @@
 
 
 #include "GameObject.h"
-
+#include "UID_Manager.h"
 
 
 namespace vdk_EC {
@@ -106,7 +106,7 @@ public:
 		//componentes que se deben eliminar este frame
 		std::vector<uid_t> toBeDeleted;
 
-		//componentes que se deben añadir este frame
+		//componentes que se deben añadir este frames, en el momento de añadir se consultara su layer
 		std::vector<Component*> newComponents;
 
 		//colas de activar/desactivar componentes, necesarias pq no se puede modificar la lista mientras la recorremos
@@ -150,8 +150,12 @@ public:
 
 		GameObject* newGameObject = new GameObject();
 
+		newGameObject->_uid = UID_Manager::getUID();
+		newGameObject->_scene = this;//IMPORTANTE, cambiar esto por active scene (variable estatica?)
+
 		//de momento lo insertamos directamente
 		_gameObjectList.insert({ newGameObject->_uid, newGameObject });
+		
 		
 		return newGameObject;
 	}
@@ -160,7 +164,7 @@ public:
 	//templates de componentes
 
 	template<typename T, typename ...Ts>
-	inline T* addComponent(GameObject* gameObject, Ts &&... args) {
+	T* addComponent(GameObject* gameObject, Ts &&... args) {
 		
 		auto& list = gameObject->_components;
 		auto comp = list.find(typeid(T).name());
@@ -177,17 +181,39 @@ public:
 		//si el componente no estaba en la lista del gameObject
 
 		//crear el componente con su constructora y argumentos
+		Component* newComponent = new T(std::forward<Ts>(args)...);
+
+		newComponent->_uid = UID_Manager::getUID();
+		newComponent->_gameObject = gameObject;
 
 		//agregar el componente a la lista de componentes de la entidad 
 		//despues de addComponent se espera que getComponent devuelva el componente
 
+		gameObject->_components.insert({typeid(T).name(),newComponent });
+
 		//agregar el componente a lista de new components
+		CompType compType = getCompType<T>();
+
+		if (compType == CompType::UI) {
+			//agregar a la UI
+			_compDataUI.newComponents.push_back(newComponent);
+		}
+		else {
+
+			int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
+			//agregar a la lista que corresponda
+			_compDataGenericList[index].newComponents.push_back(newComponent);
+
+
+		}
 
 
 		//ejecutar el awake del componente
 
+		newComponent->awake();
+
 		//devolvemos el componente que acabaos de crear
-		return nullptr;
+		return static_cast<T*>(newComponent);
 	}
 
 	template<typename T>
@@ -205,9 +231,9 @@ public:
 			//agregar a lista de toBeDeleted de componentes
 			_compDataGenericList[(int)compType].toBeDeleted.push_back(static_cast<Component*>(comp->second)->_uid);
 
-
 			//se quita de la lista de componentes de la entidad
 			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
+			gameObject->_components.erase(comp);
 
 
 			//en el refresh de la lista se deberia:
@@ -218,7 +244,8 @@ public:
 			//eliminar el componente (del gameObject y de su lista de la escena)
 
 		}
-		//si el componente no esta en la lista
+
+		//si el componente no esta en la lista, no hacemos nada
 
 	}
 
@@ -249,8 +276,8 @@ public:
 //templates del GameObject, llaman a las templates del scene
 
 template<typename T, typename ...Ts>
-inline T* GameObject::addComponent(Ts &&... args) {
-	return _scene->addComponent(args);
+T* GameObject::addComponent(Ts &&... args) {
+	return _scene->addComponent<T>(this, std::forward<Ts>(args)...);
 }
 template<typename T>
 inline void GameObject::removeComponent() {

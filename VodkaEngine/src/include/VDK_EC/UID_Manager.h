@@ -8,17 +8,20 @@
 
 namespace vdk_EC {
 
-//esta clase NO se exporta ya que no queremos que se use desde fuera	
-class UID_Manager {
+class Scene;
 
-public:
+VDK_API class UID_Manager {
+
+private:
 	static inline uid_t getUID() {
 		return global_uid++;
 	}
 
-private:
 	static uid_t global_uid;
 
+public:
+	//solo scene puede llamar al getUID
+	friend Scene;
 };
 
 
