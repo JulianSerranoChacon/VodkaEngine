@@ -6,7 +6,7 @@
 namespace vdk_EC {
 
 	GameObject::~GameObject() {
-		//hace una destruccion mas optimizada que eliminar todos sus componentes con remove
+		//hace una destruccion optimizada que eliminar todos sus componentes con remove
 		_scene->destroyGameObject(this);
 	}
 

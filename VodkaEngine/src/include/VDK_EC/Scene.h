@@ -112,26 +112,38 @@ public:
 	//lista de gameObjects actuales (necesaria para find(name) entre otros )
 	std::unordered_map<uid_t, GameObject*> _gameObjectList;
 
+	/*
+	
+	EXPLICACION de para que queremos las listas de componentes en cada caso
 
-	//layer / componentList
-	// int es la layer, para cada layer, hay una lista de componentes
-	//conocer rapidamente cuales son los ui components
-	//renderizarlos en orden de layer
-
-
-	//conocer que elementos tienen rigidbody
-	//los elementos que tienen rigidbody, deben actualizar su posicion en la escena de fisicas antes de llamar a la simulacion
-
-	//conocer que elementos tienen render
-	//los elementos de render tendran que llamar al render una sola vez y en un momento determinado
+	layer / componentList
+	int es la layer, para cada layer, hay una lista de componentes
+	conocer rapidamente cuales son los ui components
+	renderizarlos en orden de layer
 
 
-	//el resto de componentes, llama a su update,lateupdate, fixed update... constantemente
+	conocer que elementos tienen rigidbody
+	los elementos que tienen rigidbody, deben actualizar su posicion en la escena de fisicas antes de llamar a la simulacion
+
+	conocer que elementos tienen render
+	los elementos de render tendran que llamar al render una sola vez y en un momento determinado
+
+
+	el resto de componentes, llama a su update,lateupdate, fixed update... constantemente
+	*/
 
 
 	//problemas:
 	//- duplicacion de listas (scenes y GameObjects)
 	//- eliminacion de los componentes de ambas listas -> lo solucionamos con uids
+
+
+	//metodos de gestion de listas de componentes
+	//delete elements
+	//add elements
+	//gestion de enable/disable llamando a OnEnable y OnDisable
+
+
 
 
 	//declada aqui porque es inline

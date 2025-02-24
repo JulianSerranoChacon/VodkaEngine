@@ -3,12 +3,13 @@
 #ifndef GAME_OBJECT_H
 #define GAME_OBJECT_H
 
-//incluir macros de exportacion/importacion
-#include "Defs.h"
-
 //necesarios para la lista de componentes
 #include <unordered_map>
 #include <string>
+
+
+//incluir macros de exportacion/importacion
+#include "Defs.h"
 
 #include "UID_Manager.h"
 
@@ -61,6 +62,7 @@ private:
 	//vacio, no inicializa nada
 	GameObject() {};
 
+	//llama a un destroy de scene, que hace una destruccion optimizada 
 	virtual ~GameObject();
 
 	//lista de componentes del GameObject

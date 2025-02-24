@@ -16,6 +16,8 @@ namespace vdk_EC {
 
 	Scene::~Scene()
 	{
+		//borrar todos los elementos de la escena
+
 	}
 
 	Scene::CompType Scene::getCompType(std::string name)
