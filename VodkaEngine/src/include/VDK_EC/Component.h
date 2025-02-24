@@ -54,7 +54,7 @@ public:
 
 	//ENABLED 
 	//se declara en el scene ya que se puede llamar a OnEnable/OnDisable
-	void setEnabled(bool b);
+	inline void setEnabled(bool b);
 	inline bool isEnabled() const { return _enabled; }
 
 
@@ -62,6 +62,8 @@ protected:
 
 	//constructor protected, para no poder hacer new component,
 	// pero para que las hijas puedan llamar correctamente al constructor y destructor
+
+	//ambos vacios, no crean ni destruyen nada
 	Component() {};
 	virtual ~Component() {};
 

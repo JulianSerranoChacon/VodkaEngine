@@ -57,8 +57,11 @@ public:
 private:
 
 	//constructor y destructor privados para que solo el scene los pueda crear y destruir
+
+	//vacio, no inicializa nada
 	GameObject() {};
-	virtual ~GameObject() {};
+
+	virtual ~GameObject();
 
 	//lista de componentes del GameObject
 	//usamos hash map, porque no importa el orden, tenemos accesos O(1) y recorridos O(n)

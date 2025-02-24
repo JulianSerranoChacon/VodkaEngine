@@ -17,8 +17,7 @@
 
 
 #include "GameObject.h"
-#include "UID_Manager.h"
-
+#include "Component.h"
 
 namespace vdk_EC {
 
@@ -30,8 +29,8 @@ VDK_API class Scene {
 
 public:
 
-	Scene() {};
-	~Scene() {};
+	Scene();
+	~Scene();
 
 
 	//para las listas de componentes usamos un hashmap id -> componente
@@ -64,16 +63,7 @@ public:
 	}
 
 	//obtener el tipo/grupo de componente al que pertence, a partir de un string
-	CompType getCompType(std::string name) {
-
-		for (int i = 0; i < compNames.size(); i++) {
-			for (auto s : compNames[i]) {
-				if (s == name) return (CompType)i;
-			}
-		}
-		//si no coincide con ninguno es update
-		return CompType::UPDATE;
-	}
+	CompType getCompType(std::string name);
 
 	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
 	struct CompDataGeneric {
@@ -144,7 +134,7 @@ public:
 	//- eliminacion de los componentes de ambas listas -> lo solucionamos con uids
 
 
-	//
+	//declada aqui porque es inline
 	inline GameObject* createGameObject() {
 
 		GameObject* newGameObject = new GameObject();
@@ -158,6 +148,7 @@ public:
 		return newGameObject;
 	}
 	
+	void destroyGameObject(GameObject* gameObject);
 
 	//templates de componentes
 
@@ -225,8 +216,17 @@ public:
 			//obtenemos el tipo/grupo de componentes al que pertenece este componente
 			auto compType = getCompType<T>();
 
-			//agregar a lista de toBeDeleted de componentes
-			_compDataGenericList[(int)compType].toBeDeleted.push_back(static_cast<Component*>(comp->second)->_uid);
+			if (compType == CompType::UI) {
+				//agregar a lista de toBeDeleted de UI
+				_compDataUI.toBeDeleted.push_back(static_cast<Component*>(comp->second)->_uid);
+			}
+			else {
+
+				int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
+
+				//agregar a lista de toBeDeleted de componentes de su grupo correspondiente
+				_compDataGenericList[index].toBeDeleted.push_back(static_cast<Component*>(comp->second)->_uid);
+			}
 
 			//se quita de la lista de componentes de la entidad
 			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
@@ -263,7 +263,7 @@ public:
 	}
 
 
-	//versiones con string en lugar de templates
+	//versiones con string en lugar de templates, se pueden declarar en el cpp
 
 
 
@@ -290,6 +290,7 @@ template<typename T>
 inline bool GameObject::hasComponent() const{
 	return _scene->hasComponent<T>(this);
 }
+
 
 
 
