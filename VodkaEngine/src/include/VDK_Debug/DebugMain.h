@@ -33,7 +33,8 @@ void log(const std::string &msg,
          const std::source_location &location = std::source_location::current())
 {
 #ifdef _DEBUG
-    std::cout << consColor(94) << "[LOG]" << location.function_name() << ": " << consColor(0) << msg
+    std::cout << consColor(94) << "[LOG]" << location.file_name() << " line("<< location.line() << "): \n"
+              << consColor(0) << msg
               << "\n";
 #endif // _DEBUG
 }

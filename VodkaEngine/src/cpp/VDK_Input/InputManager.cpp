@@ -138,21 +138,21 @@ void vdk_input::InputManager::hello(const Action::ActionContext &ac)
 {
     if(std::get<bool>(ac.pressed))
     {
-        std::cout << "Hola has pulsado una tecla";
+        vdk_debug::log("Hola has pulsado una tecla");
     }
 }
 
 void vdk_input::InputManager::stickTest(const Action::ActionContext &ac)
 {
     Action::StickStatus st = std::get<Action::StickStatus>(ac.stick);
-    std::cout << "Stick Value " << st.x << " " << st.y << "\n";
+    vdk_debug::log("Stick Value " + std::to_string(st.x) + " " + std::to_string(st.y));
 }
 
 void vdk_input::InputManager::mouseTest(const Action::ActionContext &ac)
 {
     if(std::get<bool>(ac.pressed))
     {
-        std::cout << "Mouse X Position: " << ac.mouse.x << "\n";
+        vdk_debug::log("Mouse X Position: "+std::to_string(ac.mouse.x));
     }
 }
 
@@ -160,6 +160,6 @@ void vdk_input::InputManager::controllerButtonTest(const Action::ActionContext &
 {
     if(std::get<bool>(ac.pressed))
     {
-        std::cout << "Salto\n";
+        vdk_debug::log("Salto");
     }
 }
