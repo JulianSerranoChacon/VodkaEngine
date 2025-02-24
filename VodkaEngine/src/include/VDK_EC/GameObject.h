@@ -50,14 +50,15 @@ public:
 	inline bool isAlive() const { return _alive; }
 
 	/// ACTIVE
-	inline void setActive(bool b)	{ _active = b; }
+	//se declara en el scene ya que puede afectar el OnEnable de los componentes
+	inline void setActive(bool b);
 	inline bool isActive() const { return _active; }
 
 private:
 
 	//constructor y destructor privados para que solo el scene los pueda crear y destruir
-	GameObject();
-	virtual ~GameObject();
+	GameObject() {};
+	virtual ~GameObject() {};
 
 	//lista de componentes del GameObject
 	//usamos hash map, porque no importa el orden, tenemos accesos O(1) y recorridos O(n)

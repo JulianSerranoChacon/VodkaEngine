@@ -95,9 +95,11 @@
     <ClInclude Include="..\..\src\include\VDK_EC\EC_Main.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\GameObject.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Scene.h" />
+    <ClInclude Include="..\..\src\include\VDK_EC\UID_Manager.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_EC\EC_Main.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_EC\UID_Manager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">

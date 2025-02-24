@@ -31,6 +31,9 @@ VDK_API class Scene {
 
 public:
 
+	Scene() {};
+	~Scene() {};
+
 
 	//para las listas de componentes usamos un hashmap id -> componente
 	//asi podemos buscar los componentes en O(1) para eliminarlos y cambiarlos de lista
@@ -39,12 +42,13 @@ public:
 	using componentList = std::unordered_map<uid_t, Component*>;
 
 
+	//tipos de componentes, para agruparlos segun intereses
 	enum class CompType : uint8_t
 	{
 		PHYSICS, RENDER, UI, UPDATE //IMPORTANTE: usamos UPDATE como indice de cuantos genericos hay, cuidado si se agregan mas tipos
 	};
 
-	//nombres especificos de los componentes 
+	//nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
 	std::vector<std::set<std::string>> compNames = {
 		{"class vdk_physics::Rigidbody"},//PHYSICS
 		{"class vdk_render::Mesh3D","class vdk_render::Animator"},//RENDER
@@ -52,13 +56,15 @@ public:
 		//else : UPDATE
 	};
 
+	//obtener el tipo/grupo de componente al que pertence, a partir de la propia clase
 	template<typename T>
 	CompType getCompType() {
-		auto name = typeid(T).name();
 
+		auto name = typeid(T).name();
 		return getCompType(name);
 	}
 
+	//obtener el tipo/grupo de componente al que pertence, a partir de un string
 	CompType getCompType(std::string name) {
 
 		for (int i = 0; i < compNames.size(); i++) {
@@ -70,22 +76,31 @@ public:
 		return CompType::UPDATE;
 	}
 
-
+	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
 	struct CompDataGeneric {
 
-		//lista de componentes actuales
-		componentList list;
+		//lista de componentes actuales en la escena (activos e inativos)
+		componentList enabledComponents;
+		componentList disabledComponents;
 		
 		//componentes que se deben eliminar este frame
 		std::vector<uid_t> toBeDeleted;
 
 		//componentes que se deben añadir este frame
 		std::vector<Component*> newComponents;
+
+		//colas de activar/desactivar componentes, necesarias pq no se puede modificar la lista mientras la recorremos
+		std::vector<uid_t> toEnableComponents;
+		std::vector<uid_t> toDisableComponents;
 	};
 
+	//informacion asociada a los componentes de la UI
+	//caso especial porque tienen que estar ordenados por su layer
 	struct CompDataUI
 	{
-		std::map<ui_layer_t, componentList> _uiComponents;
+		//lista de componentes actuales en la escena (activos e inativos)
+		std::map<ui_layer_t, componentList> enabledComponents;
+		std::map<ui_layer_t, componentList> disabledComponents;
 
 
 		//componentes que se deben eliminar este frame
@@ -93,33 +108,36 @@ public:
 
 		//componentes que se deben añadir este frame
 		std::vector<Component*> newComponents;
+
+		//colas de activar/desactivar componentes, necesarias pq no se puede modificar la lista mientras la recorremos
+		std::vector<uid_t> toEnableComponents;
+		std::vector<uid_t> toDisableComponents;
 	};
 
 	//lista para componentes PHYSICS,RENDER,UPDATE
-	std::vector<CompDataGeneric> compDataGenericList;
+	std::vector<CompDataGeneric> _compDataGenericList;
 
 	//data para los elementos de la UI
-	CompDataUI compDataUI;
+	CompDataUI _compDataUI;
 
+	//lista de gameObjects actuales (necesaria para find(name) entre otros )
+	std::unordered_map<uid_t, GameObject*> _gameObjectList;
 
 
 	//layer / componentList
 	// int es la layer, para cada layer, hay una lista de componentes
 	//conocer rapidamente cuales son los ui components
 	//renderizarlos en orden de layer
-	std::map<ui_layer_t,componentList> _uiComponents;
+
 
 	//conocer que elementos tienen rigidbody
 	//los elementos que tienen rigidbody, deben actualizar su posicion en la escena de fisicas antes de llamar a la simulacion
-	componentList physicsComponents;
 
 	//conocer que elementos tienen render
 	//los elementos de render tendran que llamar al render una sola vez y en un momento determinado
-	componentList renderComponents;
 
 
 	//el resto de componentes, llama a su update,lateupdate, fixed update... constantemente
-	componentList updateComponents;
 
 
 	//problemas:
@@ -127,16 +145,25 @@ public:
 	//- eliminacion de los componentes de ambas listas -> lo solucionamos con uids
 
 
+	//
+	inline GameObject* createGameObject() {
 
+		GameObject* newGameObject = new GameObject();
+
+		//de momento lo insertamos directamente
+		_gameObjectList.insert({ newGameObject->_uid, newGameObject });
+		
+		return newGameObject;
+	}
 	
 
 	//templates de componentes
 
 	template<typename T, typename ...Ts>
-	inline T* addComponent(GameObject gameObject, Ts &&... args) {
+	inline T* addComponent(GameObject* gameObject, Ts &&... args) {
 		
 		auto& list = gameObject->_components;
-		auto comp = list.find(typeid(T).name())
+		auto comp = list.find(typeid(T).name());
 
 		//si el componente esta en la lista
 		if (comp != list.end()) {
@@ -164,15 +191,20 @@ public:
 	}
 
 	template<typename T>
-	inline void removeComponent(GameObject gameObject) {
+	inline void removeComponent(GameObject* gameObject) {
 		
 		auto& list = gameObject->_components;
-		auto comp = list.find(typeid(T).name())
+		auto comp = list.find(typeid(T).name());
 
 		//si el componente esta en la lista
 		if (comp != list.end()) {
 
+			//obtenemos el tipo/grupo de componentes al que pertenece este componente
+			auto compType = getCompType<T>();
+
 			//agregar a lista de toBeDeleted de componentes
+			_compDataGenericList[(int)compType].toBeDeleted.push_back(static_cast<Component*>(comp->second)->_uid);
+
 
 			//se quita de la lista de componentes de la entidad
 			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
@@ -194,15 +226,15 @@ public:
 	inline T* getComponent(GameObject* gameObject) {
 
 		auto& list = gameObject->_components;
-		auto comp = list.find(typeid(T).name())
-		return comp != list.end() ? comp : nullptr;
+		auto comp = list.find(typeid(T).name());
+		return comp != list.end() ? static_cast<T*>(comp->second) : nullptr;
 	}
 
 	template<typename T>
-	inline bool hasComponent(GameObject* gameObject) const {
+	inline bool hasComponent(const GameObject*  gameObject) const {
 
 		auto& list = gameObject->_components;
-		auto comp = list.find(typeid(T).name())
+		auto comp = list.find(typeid(T).name());
 		return comp != list.end();
 	}
 
@@ -214,6 +246,7 @@ public:
 
 
 
+//templates del GameObject, llaman a las templates del scene
 
 template<typename T, typename ...Ts>
 inline T* GameObject::addComponent(Ts &&... args) {
@@ -221,16 +254,16 @@ inline T* GameObject::addComponent(Ts &&... args) {
 }
 template<typename T>
 inline void GameObject::removeComponent() {
-	_scene->removeComponent();
+	_scene->removeComponent<T>(this);
 }
 template<typename T>
 inline T* GameObject::getComponent() {
-	return _scene->getComponent();
+	return _scene->getComponent<T>(this);
 }
 
 template<typename T>
 inline bool GameObject::hasComponent() const{
-	return _scene->hasComponent();
+	return _scene->hasComponent<T>(this);
 }
 
 

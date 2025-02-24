@@ -6,45 +6,34 @@
 #include <typeinfo>
 
 
+#include "UID_Manager.h"
+
 namespace vdk_EC {
 
-
+	
 	
 
 
-	template <typename Derived>
-	class A {
-	public:
-		A() {
-			std::cout << "Real type: " << typeid(Derived).name() << std::endl;
-		}
-	};
-
-	class B : public A<B> {
-	public:
-		B() : A() {}
-	};
-
-
-	class Component;
-
-	Component* createComponent(std::string name);
-
-
-	class Factory {
-
-		//std::map<std::string,Component> 
-
-		
-
-
-	};
 
 
 	void helloEC() {
 
-		//A a;
-		B b;
+
+		//std::cout << UID_Manager::getUID() << std::endl;
+
+		MyComponent m;
+		
+
+
+		Scene s;
+
+		GameObject* g = s.createGameObject();
+
+		g->removeComponent<MyComponent>();
+
+		std::cout << (g->getComponent<MyComponent>() == nullptr)  << std::endl;
+
+
 
 		std::cout << "Hello from EC module !!!" << '\n';
 	}
