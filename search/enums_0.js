@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['eactiontype_0',['eActionType',['../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5e',1,'vdk_input::Action']]],
-  ['ebuttonaxis_1',['eButtonAxis',['../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256c',1,'vdk_input::ActionMap']]]
+  ['actiontype_0',['ActionType',['../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daec',1,'vdk_input::Action']]]
 ];
