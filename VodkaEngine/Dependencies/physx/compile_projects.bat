@@ -101,8 +101,8 @@ REM Compilar un proyecto específico dentro de la solución
 msbuild "%PROJECT_PHYSX_PATH%" /p:Configuration=Debug /p:Platform=x64
 
 REM Ruta a otro proyecto o solución más que compilar si ya no lo ha hecho
-set "PROJECT_LOWLEVEL_PATH=%PHYSX_ROOT_DIR%compiler\vc17win64\sdk_source_bin\LowLevel.vcxproj"
-msbuild "%PROJECT_LOWLEVEL_PATH%" /p:Configuration=Debug /p:Platform=x64
+set "PROJECT_OTHER_PATH=%PHYSX_ROOT_DIR%compiler\vc17win64\sdk_source_bin\PhysXExtensions.vcxproj"
+msbuild "%PROJECT_OTHER_PATH%" /p:Configuration=Debug /p:Platform=x64
 
 :: "-m" junto al x64 de la plataforma es para compilacion en paralelo, por si alguien lo tiene encuenta
 
