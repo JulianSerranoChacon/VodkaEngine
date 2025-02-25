@@ -12,7 +12,6 @@
 #include <OgreMaterialManager.h>
 #include "OgreSGTechniqueResolverListener.h"
 
-#include "RenderMain.h"
 
 #include <filesystem>
 #include <iostream>
@@ -102,6 +101,8 @@ VDK_API void RenderManager::setUpMockScene()
     Ogre::Entity *ent = sManager->createEntity("ogrehead.mesh");
     Ogre::SceneNode *node = sManager->getRootSceneNode()->createChildSceneNode();
     node->attachObject(ent);
+    node->scale(0.5, 0.5, 0.5);
+    node->setPosition(0, 0, -30);
 }
 
 /**

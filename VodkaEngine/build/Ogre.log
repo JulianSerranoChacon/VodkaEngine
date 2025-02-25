@@ -1,755 +1,753 @@
-11:49:16: Creating resource group General
-11:49:16: Creating resource group OgreInternal
-11:49:16: Creating resource group OgreAutodetect
-11:49:16: SceneManagerFactory for type 'DefaultSceneManager' registered.
-11:49:16: Registering ResourceManager for type Material
-11:49:16: Registering ResourceManager for type Mesh
-11:49:16: Registering ResourceManager for type Skeleton
-11:49:16: MovableObjectFactory for type 'ParticleSystem' registered.
-11:49:16: ArchiveFactory for type 'FileSystem' registered
-11:49:16: ArchiveFactory for type 'Zip' registered
-11:49:16: ArchiveFactory for type 'EmbeddedZip' registered
-11:49:16: DDS codec registering
-11:49:16: ETC codec registering
-11:49:16: ASTC codec registering
-11:49:16: Registering ResourceManager for type GpuProgram
-11:49:16: Registering ResourceManager for type Compositor
-11:49:16: MovableObjectFactory for type 'Entity' registered.
-11:49:16: MovableObjectFactory for type 'Light' registered.
-11:49:16: MovableObjectFactory for type 'BillboardSet' registered.
-11:49:16: MovableObjectFactory for type 'ManualObject' registered.
-11:49:16: MovableObjectFactory for type 'BillboardChain' registered.
-11:49:16: MovableObjectFactory for type 'RibbonTrail' registered.
-11:49:16: MovableObjectFactory for type 'StaticGeometry' registered.
-11:49:16: MovableObjectFactory for type 'Rectangle2D' registered.
-11:49:16: Loading library ../dependencies/ogre/../../build\RenderSystem_Direct3D11_d.dll
-11:49:16: Installing plugin: D3D11 RenderSystem
-11:49:16: D3D11: Direct3D11 Rendering Subsystem created.
-11:49:16: D3D11: Driver Detection Starts
-11:49:16: D3D11: "AMD Radeon(TM) Graphics"
-11:49:16: D3D11: "Radeon RX 5500M"
-11:49:16: D3D11: "AMD Radeon(TM) Graphics (2)"
-11:49:16: D3D11: "Microsoft Basic Render Driver (software)"
-11:49:16: D3D11: Driver Detection Ends
-11:49:16: Plugin successfully installed
-11:49:16: Loading library ../dependencies/ogre/../../build\RenderSystem_GL3Plus_d.dll
-11:49:16: Installing plugin: GL 3+ RenderSystem
-11:49:16: OpenGL 3+ Rendering Subsystem created.
-11:49:16: Plugin successfully installed
-11:49:16: Loading library ../dependencies/ogre/../../build\Plugin_OctreeSceneManager_d.dll
-11:49:16: Installing plugin: Octree Scene Manager
-11:49:16: Plugin successfully installed
-11:49:16: *-*-* OGRE Initialising
-11:49:16: *-*-* Version 14.4.0 (Tsathoggua)
-11:49:16: Loading library RenderSystem_GL3Plus_d.dll
-11:49:16: Installing plugin: GL 3+ RenderSystem
-11:49:16: OpenGL 3+ Rendering Subsystem created.
-11:49:16: Plugin successfully installed
-11:49:16: CPU Identifier & Features
-11:49:16: -------------------------
-11:49:16:  *   CPU ID: AuthenticAMD: AMD Ryzen 7 5800H with Radeon Graphics
-11:49:16:  *          SSE: yes
-11:49:16:  *         SSE2: yes
-11:49:16:  *         SSE3: yes
-11:49:16:  *        SSE41: no
-11:49:16:  *        SSE42: no
-11:49:16:  *          MMX: yes
-11:49:16:  *       MMXEXT: yes
-11:49:16:  *        3DNOW: no
-11:49:16:  *     3DNOWEXT: no
-11:49:16:  *         CMOV: yes
-11:49:16:  *          TSC: yes
-11:49:16:  *INVARIANT TSC: yes
-11:49:16:  *          FPU: yes
-11:49:16:  *          PRO: yes
-11:49:16:  *           HT: no
-11:49:16: -------------------------
-11:49:16: *** Starting Win32GL Subsystem ***
-11:49:16: RenderSystem::_createRenderWindow "Mi Juego", 1280x720 windowed  miscParams: FSAA=4 vsync=true 
-11:49:16: Created Win32Window 'Mi Juego' : 1296x759, 32bpp
-11:49:16: Supported WGL extensions: WGL_AMD_gpu_association WGL_ARB_buffer_region WGL_ARB_context_flush_control WGL_ARB_create_context WGL_ARB_create_context_no_error WGL_ARB_create_context_profile WGL_ARB_extensions_string WGL_ARB_framebuffer_sRGB WGL_ARB_make_current_read WGL_ARB_multisample WGL_ARB_pbuffer WGL_ARB_pixel_format WGL_ARB_pixel_format_float WGL_ARB_render_texture WGL_EXT_create_context_es_profile WGL_EXT_create_context_es2_profile WGL_EXT_extensions_string WGL_EXT_swap_control WGL_EXT_swap_control_tear WGL_I3D_genlock WGL_NV_DX_interop WGL_NV_DX_interop2 WGL_NV_swap_group 
-11:49:16: GL_VERSION = 4.6.0.0
-11:49:16: GL_VENDOR = ATI Technologies Inc.
-11:49:16: GL_RENDERER = AMD Radeon(TM) Graphics
-11:49:16: GL_EXTENSIONS = GL_AMD_blend_minmax_factor GL_AMD_conservative_depth GL_AMD_depth_clamp_separate GL_AMD_gpu_shader_half_float GL_AMD_gpu_shader_int16 GL_AMD_gpu_shader_int64 GL_AMD_multi_draw_indirect GL_AMD_pinned_memory GL_AMD_query_buffer_object GL_AMD_sample_positions GL_AMD_seamless_cubemap_per_texture GL_AMD_shader_trinary_minmax GL_AMD_texture_cube_map_array GL_AMD_vertex_shader_layer GL_AMD_vertex_shader_viewport_index GL_ARB_ES2_compatibility GL_ARB_ES3_compatibility GL_ARB_arrays_of_arrays GL_ARB_base_instance GL_ARB_bindless_texture GL_ARB_blend_func_extended GL_ARB_buffer_storage GL_ARB_clear_buffer_object GL_ARB_clear_texture GL_ARB_clip_control GL_ARB_color_buffer_float GL_ARB_compressed_texture_pixel_storage GL_ARB_compute_shader GL_ARB_conditional_render_inverted GL_ARB_conservative_depth GL_ARB_copy_buffer GL_ARB_copy_image GL_ARB_cull_distance GL_ARB_debug_output GL_ARB_depth_buffer_float GL_ARB_depth_clamp GL_ARB_depth_texture GL_ARB_derivative_control GL_ARB_direct_state_access GL_ARB_draw_buffers GL_ARB_draw_buffers_blend GL_ARB_draw_elements_base_vertex GL_ARB_draw_indirect GL_ARB_draw_instanced GL_ARB_enhanced_layouts GL_ARB_explicit_attrib_location GL_ARB_explicit_uniform_location GL_ARB_fragment_coord_conventions GL_ARB_fragment_layer_viewport GL_ARB_fragment_program GL_ARB_fragment_program_shadow GL_ARB_fragment_shader GL_ARB_framebuffer_no_attachments GL_ARB_framebuffer_object GL_ARB_framebuffer_sRGB GL_ARB_geometry_shader4 GL_ARB_get_program_binary GL_ARB_get_texture_sub_image GL_ARB_gl_spirv GL_ARB_gpu_shader5 GL_ARB_gpu_shader_fp64 GL_ARB_half_float_pixel GL_ARB_half_float_vertex GL_ARB_indirect_parameters GL_ARB_instanced_arrays GL_ARB_internalformat_query GL_ARB_internalformat_query2 GL_ARB_invalidate_subdata GL_ARB_map_buffer_range GL_ARB_multi_bind GL_ARB_multi_draw_indirect GL_ARB_multisample GL_ARB_multitexture GL_ARB_occlusion_query GL_ARB_occlusion_query2 GL_ARB_parallel_shader_compile GL_ARB_pipeline_statistics_query GL_ARB_pixel_buffer_object GL_ARB_point_parameters GL_ARB_point_sprite GL_ARB_polygon_offset_clamp GL_ARB_program_interface_query GL_ARB_provoking_vertex GL_ARB_query_buffer_object GL_ARB_robustness GL_ARB_sample_locations GL_ARB_sample_shading GL_ARB_sampler_objects GL_ARB_seamless_cube_map GL_ARB_seamless_cubemap_per_texture GL_ARB_separate_shader_objects GL_ARB_shader_atomic_counter_ops GL_ARB_shader_atomic_counters GL_ARB_shader_ballot GL_ARB_shader_bit_encoding GL_ARB_shader_clock GL_ARB_shader_draw_parameters GL_ARB_shader_group_vote GL_ARB_shader_image_load_store GL_ARB_shader_image_size GL_ARB_shader_objects GL_ARB_shader_precision GL_ARB_shader_stencil_export GL_ARB_shader_storage_buffer_object GL_ARB_shader_subroutine GL_ARB_shader_texture_image_samples GL_ARB_shader_texture_lod GL_ARB_shader_viewport_layer_array GL_ARB_shading_language_100 GL_ARB_shading_language_420pack GL_ARB_shading_language_packing GL_ARB_shadow GL_ARB_shadow_ambient GL_ARB_sparse_buffer GL_ARB_sparse_texture GL_ARB_spirv_extensions GL_ARB_stencil_texturing GL_ARB_sync GL_ARB_tessellation_shader GL_ARB_texture_barrier GL_ARB_texture_border_clamp GL_ARB_texture_buffer_object GL_ARB_texture_buffer_object_rgb32 GL_ARB_texture_buffer_range GL_ARB_texture_compression GL_ARB_texture_compression_bptc GL_ARB_texture_compression_rgtc GL_ARB_texture_cube_map GL_ARB_texture_cube_map_array GL_ARB_texture_env_add GL_ARB_texture_env_combine GL_ARB_texture_env_crossbar GL_ARB_texture_env_dot3 GL_ARB_texture_filter_anisotropic GL_ARB_texture_filter_minmax GL_ARB_texture_float GL_ARB_texture_gather GL_ARB_texture_mirror_clamp_to_edge GL_ARB_texture_mirrored_repeat GL_ARB_texture_multisample GL_ARB_texture_multisample_no_array GL_ARB_texture_non_power_of_two GL_ARB_texture_query_levels GL_ARB_texture_query_lod GL_ARB_texture_rectangle GL_ARB_texture_rg GL_ARB_texture_rgb10_a2ui GL_ARB_texture_stencil8 GL_ARB_texture_storage GL_ARB_texture_storage_multisample GL_ARB_texture_swizzle GL_ARB_texture_view GL_ARB_timer_query GL_ARB_transform_feedback GL_ARB_transform_feedback2 GL_ARB_transform_feedback3 GL_ARB_transform_feedback_instanced GL_ARB_transform_feedback_overflow_query GL_ARB_transpose_matrix GL_ARB_uniform_buffer_object GL_ARB_vertex_array_bgra GL_ARB_vertex_array_object GL_ARB_vertex_attrib_64bit GL_ARB_vertex_attrib_binding GL_ARB_vertex_buffer_object GL_ARB_vertex_program GL_ARB_vertex_shader GL_ARB_vertex_type_10f_11f_11f_rev GL_ARB_vertex_type_2_10_10_10_rev GL_ARB_viewport_array GL_ARB_window_pos GL_ATI_draw_buffers GL_ATI_meminfo GL_ATI_separate_stencil GL_ATI_shader_texture_lod GL_ATI_texture_env_combine3 GL_ATI_texture_float GL_ATI_texture_mirror_once GL_EXT_abgr GL_EXT_bgra GL_EXT_bindable_uniform GL_EXT_blend_color GL_EXT_blend_equation_separate GL_EXT_blend_func_separate GL_EXT_blend_minmax GL_EXT_blend_subtract GL_EXT_compiled_vertex_array GL_EXT_copy_buffer GL_EXT_copy_texture GL_EXT_debug_label GL_EXT_depth_bounds_test GL_EXT_direct_state_access GL_EXT_draw_buffers2 GL_EXT_draw_instanced GL_EXT_draw_range_elements GL_EXT_fog_coord GL_EXT_framebuffer_blit GL_EXT_framebuffer_multisample GL_EXT_framebuffer_object GL_EXT_framebuffer_sRGB GL_EXT_geometry_shader4 GL_EXT_gpu_program_parameters GL_EXT_gpu_shader4 GL_EXT_memory_object GL_EXT_memory_object_win32 GL_EXT_multi_draw_arrays GL_EXT_nonuniform_qualifier GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_packed_pixels GL_EXT_pixel_buffer_object GL_EXT_point_parameters GL_EXT_polygon_offset_clamp GL_EXT_provoking_vertex GL_EXT_rescale_normal GL_EXT_secondary_color GL_EXT_semaphore GL_EXT_semaphore_win32 GL_EXT_separate_specular_color GL_EXT_shader_image_load_store GL_EXT_shader_integer_mix GL_EXT_shadow_funcs GL_EXT_stencil_wrap GL_EXT_subtexture GL_EXT_texture GL_EXT_texture3D GL_EXT_texture_array GL_EXT_texture_buffer_object GL_EXT_texture_compression_bptc GL_EXT_texture_compression_latc GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc GL_EXT_texture_cube_map GL_EXT_texture_edge_clamp GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_EXT_texture_env_dot3 GL_EXT_texture_filter_anisotropic GL_EXT_texture_integer GL_EXT_texture_lod GL_EXT_texture_lod_bias GL_EXT_texture_mirror_clamp GL_EXT_texture_object GL_EXT_texture_rectangle GL_EXT_texture_sRGB GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_EXT_texture_sRGB_decode GL_EXT_texture_shared_exponent GL_EXT_texture_snorm GL_EXT_texture_storage GL_EXT_texture_swizzle GL_EXT_timer_query GL_EXT_transform_feedback GL_EXT_vertex_array GL_EXT_vertex_array_bgra GL_EXT_vertex_attrib_64bit GL_IBM_texture_mirrored_repeat GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_KHR_debug GL_KHR_no_error GL_KHR_parallel_shader_compile GL_KHR_robust_buffer_access_behavior GL_KHR_robustness GL_KHR_shader_subgroup GL_KHR_texture_compression_astc_ldr GL_NV_blend_square GL_NV_conditional_render GL_NV_copy_image GL_NV_depth_buffer_float GL_NV_float_buffer GL_NV_half_float GL_NV_primitive_restart GL_NV_shader_atomic_int64 GL_NV_texgen_reflection GL_NV_texture_barrier GL_NV_timeline_semaphore GL_OES_EGL_image GL_OVR_multiview GL_OVR_multiview2 GL_S3_s3tc GL_SGIS_generate_mipmap GL_SGIS_texture_edge_clamp GL_SGIS_texture_lod GL_SUN_multi_draw_arrays WGL_EXT_swap_control 
-11:49:16: **************************************
-11:49:16: ***   OpenGL 3+ Renderer Started   ***
-11:49:16: **************************************
-11:49:16: FBO PF_UNKNOWN depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_L8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_L16 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_A8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_BYTE_LA depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R5G6B5 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_B5G6R5 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_A4R4G4B4 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_A1R5G5B5 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8B8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_B8G8R8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_A8R8G8B8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_A8B8G8R8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_B8G8R8A8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_A2R10G10B10 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_A2B10G10R10 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_FLOAT16_RGB depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_FLOAT16_RGBA depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_FLOAT32_RGB depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_FLOAT32_RGBA depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_X8R8G8B8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_X8B8G8R8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8B8A8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_DEPTH16 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_SHORT_RGBA depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R3G3B2 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_FLOAT16_R depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_FLOAT32_R depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_SHORT_GR depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_FLOAT16_GR depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_FLOAT32_GR depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_SHORT_RGB depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R11G11B10_FLOAT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8B8_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8B8A8_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16G16_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16G16B16_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16G16B16A16_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R32_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R32G32_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R32G32B32_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R32G32B32A32_UINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8B8_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8B8A8_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16G16_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16G16B16_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16G16B16A16_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R32_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R32G32_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R32G32B32_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R32G32B32A32_SINT depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R9G9B9E5_SHAREDEXP depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8_SNORM depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8_SNORM depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8B8_SNORM depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R8G8B8A8_SNORM depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16_SNORM depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16G16_SNORM depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16G16B16_SNORM depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_R16G16B16A16_SNORM depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_DEPTH32 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_DEPTH32F depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: FBO PF_DEPTH24_STENCIL8 depth/stencil support: D0S0 D0S1 D0S4 D0S8 D0S16 D16S0 D16S1 D16S4 D16S8 D16S16 D24S0 D24S1 D24S4 D24S8 D24S16 D32S0 D32S1 D32S4 D32S8 D32S16 D32S0 D32S1 D32S4 D32S8 D32S16 Packed-D24S8 Packed-D32S8 
-11:49:16: [GL] : Valid FBO targets PF_UNKNOWN PF_L8 PF_L16 PF_A8 PF_BYTE_LA PF_R5G6B5 PF_B5G6R5 PF_A4R4G4B4 PF_A1R5G5B5 PF_R8G8B8 PF_B8G8R8 PF_A8R8G8B8 PF_A8B8G8R8 PF_B8G8R8A8 PF_A2R10G10B10 PF_A2B10G10R10 PF_FLOAT16_RGB PF_FLOAT16_RGBA PF_FLOAT32_RGB PF_FLOAT32_RGBA PF_X8R8G8B8 PF_X8B8G8R8 PF_R8G8B8A8 PF_DEPTH16 PF_SHORT_RGBA PF_R3G3B2 PF_FLOAT16_R PF_FLOAT32_R PF_SHORT_GR PF_FLOAT16_GR PF_FLOAT32_GR PF_SHORT_RGB PF_R11G11B10_FLOAT PF_R8_UINT PF_R8G8_UINT PF_R8G8B8_UINT PF_R8G8B8A8_UINT PF_R16_UINT PF_R16G16_UINT PF_R16G16B16_UINT PF_R16G16B16A16_UINT PF_R32_UINT PF_R32G32_UINT PF_R32G32B32_UINT PF_R32G32B32A32_UINT PF_R8_SINT PF_R8G8_SINT PF_R8G8B8_SINT PF_R8G8B8A8_SINT PF_R16_SINT PF_R16G16_SINT PF_R16G16B16_SINT PF_R16G16B16A16_SINT PF_R32_SINT PF_R32G32_SINT PF_R32G32B32_SINT PF_R32G32B32A32_SINT PF_R9G9B9E5_SHAREDEXP PF_R8 PF_R8G8 PF_R8_SNORM PF_R8G8_SNORM PF_R8G8B8_SNORM PF_R8G8B8A8_SNORM PF_R16_SNORM PF_R16G16_SNORM PF_R16G16B16_SNORM PF_R16G16B16A16_SNORM PF_DEPTH32 PF_DEPTH32F PF_DEPTH24_STENCIL8 
-11:49:16: Registering ResourceManager for type Texture
-11:49:16: RenderSystem capabilities
-11:49:16: -------------------------
-11:49:16: RenderSystem Name: OpenGL 3+ Rendering Subsystem
-11:49:16: GPU Vendor: unknown
-11:49:16: Device Name: AMD Radeon(TM) Graphics
-11:49:16: Driver Version: 4.6.0.0
-11:49:16:  * Fixed function pipeline: no
-11:49:16:  * 32-bit index buffers: yes
-11:49:16:  * Hardware stencil buffer: yes
-11:49:16:    - Two sided stencil support: yes
-11:49:16:    - Wrap stencil values: yes
-11:49:16:  * Gpu programs: yes
-11:49:16:    - Vertex constant 4-vectors: 2000
-11:49:16:    - Fragment constant 4-vectors: 2000
-11:49:16:  * Geometry programs: yes
-11:49:16:    - Number of constant 4-vectors: 2000
-11:49:16:  * Tessellation programs: yes
-11:49:16:    - Hull program constant 4-vectors: 2000
-11:49:16:    - Domain program constant 4-vectors: 2000
-11:49:16:  * Mesh programs: no
-11:49:16:  * Compute programs: yes
-11:49:16:    - Number of constant 4-vectors: 8000
-11:49:16:  * Supported Shader Profiles: gl_spirv glsl glsl130 glsl140 glsl150 glsl330 glsl400 glsl410 glsl420 glsl430 glsl440 glsl450 glsl460
-11:49:16:  * Read-back compiled shader: yes
-11:49:16:  * Number of vertex attributes: 32
-11:49:16:  * Textures
-11:49:16:    - Number of texture units: 16
-11:49:16:    - Number of vertex textures: 32
-11:49:16:    - Floating point: yes
-11:49:16:    - Non-power-of-two: yes
-11:49:16:    - 1D textures: yes
-11:49:16:    - 2D array textures: yes
-11:49:16:    - 3D textures: yes
-11:49:16:    - Anisotropic filtering: yes
-11:49:16:  * Texture Compression: yes
-11:49:16:    - DXT: yes
-11:49:16:    - VTC: no
-11:49:16:    - PVRTC: no
-11:49:16:    - ATC: no
-11:49:16:    - ETC1: no
-11:49:16:    - ETC2: yes
-11:49:16:    - BC4/BC5: yes
-11:49:16:    - BC6H/BC7: yes
-11:49:16:    - ASTC: yes
-11:49:16:    - Automatic mipmap generation: yes
-11:49:16:  * Vertex Buffers
-11:49:16:    - Render to Vertex Buffer: yes
-11:49:16:    - Instance Data: yes
-11:49:16:    - Primitive Restart: yes
-11:49:16:    - INT_10_10_10_2_NORM element type: yes
-11:49:16:    - 16x3 element types: yes
-11:49:16:  * Read/Write Buffers: yes
-11:49:16:  * Hardware Occlusion Query: yes
-11:49:16:  * User clip planes: yes
-11:49:16:  * Depth clamping: yes
-11:49:16:  * Hardware render-to-texture: yes
-11:49:16:    - Multiple Render Targets: 8
-11:49:16:  * Point Sprites: yes
-11:49:16:    - Max Size: 8192
-11:49:16:  * Wide Lines: yes
-11:49:16:  * Hardware Gamma: yes
-11:49:16:  * PBuffer support: no
-11:49:16:  * Vertex Array Objects: yes
-11:49:16:  * Separate shader objects: yes
-11:49:16:    - redeclare GLSL interface block: yes
-11:49:16:  * Debugging/ profiling events: yes
-11:49:16:  * Map buffer storage: yes
-11:49:16: DefaultWorkQueue('Root') initialising on thread 19704.
-11:49:16: DefaultWorkQueue('Root')::WorkerFunc - thread 19916 starting.
-11:49:16: Particle Renderer Type 'billboard' registered
-11:49:16: DefaultWorkQueue('Root')::WorkerFunc - thread 14836 starting.
-11:49:16: SceneManagerFactory for type 'OctreeSceneManager' registered.
-11:49:16: Added resource location '../dependencies/ogre/src/Samples/Media/materials/scripts' of type 'FileSystem' to resource group 'General'
-11:49:16: Added resource location '../dependencies/ogre/src/Media/Main' of type 'FileSystem' to resource group 'General'
-11:49:16: Added resource location '../dependencies/ogre/src/Media/RTShaderLib' of type 'FileSystem' to resource group 'General'
-11:49:16: Added resource location '../dependencies/ogre/src/Media/Terrain' of type 'FileSystem' to resource group 'General'
-11:49:16: Added resource location '../dependencies/ogre/src/Samples/Media/models' of type 'FileSystem' to resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/materials/textures' of type 'FileSystem' to resource group 'General'
-11:49:17: Warning: Skipping '10points.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping '1d_debug.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping '1D_Noise.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping '1D_Noise2.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping '1d_SPIRAL.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping '8x8PagesSplotches2.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'ASCII.dds' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'atheneNormalMap.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'aureola.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'basic_droplet.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'BeachStones.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'blue_jaiqua.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'BumpyMetal.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'cel_shading_diffuse.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'cel_shading_edge.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'cel_shading_specular.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'checker.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Chrome.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'circuit.dds' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'clouds.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Cookie0.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Cookie1.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Cookie2.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Cookie3.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'cursor.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'dark_grid.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Dirt.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'dirt01.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'dkyellow.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'droplet.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Dr_Bunsen_Head.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'egyptrockyfull.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'flare.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'flaretrail.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'flare_alpha.dds' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'floor_ao.PNG' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'floor_bump.PNG' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'floor_diffuse.PNG' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'floor_specular.PNG' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'frost.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'fw12b.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'GLX_icon.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'grass.PNG' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'grassWalpha.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'grass_1024.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'gras_02.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'GreenSkin.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'HeatLookup.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'HeatNoise.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'img1.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'img2.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'KAMEN-stup.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'KAMEN320x240-bump.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'KAMEN320x240.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'leaf.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'LowRes.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'MRAMOR-bump.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'MRAMOR6X6.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'MtlPlat2.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'NMBalls.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'NMBumpsOut.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'NMHollyBumps.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'NMStripes.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'nm_bk.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'nm_dn.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'nm_fr.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'nm_lf.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'nm_rt.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'nm_up.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Noise.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'NoiseVolume.dds' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'normalNoiseColor.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'NPRMetallic.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'nskingr.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'ogreborder.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'ogrebordercenter.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'ogreborderUp.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'ogregui.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'ogrelogo-small.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'ogrelogo.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Panels_Diffuse.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Panels_Normal_Obj.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Panels_Normal_Tangent.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Panels_reflection.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Panels_refmask.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'particle.dds' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'penguin.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'perlinvolume.dds' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'r2skin.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'radial.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'random.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Random3D.dds' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'ribbonband.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Rocks_Diffuse.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Rocks_Normal.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Rocks_Spec.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'rockwall.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'rockwall_NH.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'RustedMetal.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'RustyBarrel.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'RustySteel.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'RZR-002.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'scr-back.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'scr-down-p.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'scr-down.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'scr-thumb.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'scr-up-p.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'scr-up.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Sepia1D.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'SmallLeaf_BP.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Smoke15Frames.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'smokecolors.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'snow_1024.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'spacesky.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'spheremap.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'spine_strips.dds' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'spotlight_image.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'steelhead.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'strugotine.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'terrain.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'terrain_detail.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'terrain_texture.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'terr_dirt-grass.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'terr_rock-dirt.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'terr_rock6.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'texmap2.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'TextureAtlasSampleOrg0.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'TextureAtlasSampleWrap0.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'tusk.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Water01.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'Water02.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'WaterNormal1.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'WaterNormal2.tga' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'waveNM.png' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'waves2.dds' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'WoodFloor043_1K_Color.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'WoodFloor043_1K_MetalRoughness.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'WoodFloor043_1K_NormalGL.jpg' because it already exists in resource group 'General'
-11:49:17: Warning: Skipping 'WoodPallet.png' because it already exists in resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/materials/textures' of type 'FileSystem' to resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/CSMShadows' of type 'FileSystem' to resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/DeferredShadingMedia' of type 'FileSystem' to resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/particle' of type 'FileSystem' to resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/packs' of type 'FileSystem' to resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/PBR' of type 'FileSystem' to resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/PCZAppMedia' of type 'FileSystem' to resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/thumbnails' of type 'FileSystem' to resource group 'General'
-11:49:17: Added resource location '../dependencies/ogre/src/Samples/Media/volumeTerrain' of type 'FileSystem' to resource group 'General'
-11:49:17: Parsing scripts for resource group General
-11:49:17: Parsing script Examples.program
-11:49:17: Program 'Ogre/BasicVertexPrograms/AmbientOneTextureGLSL' is not supported: Cannot locate resource AmbientOneTexture.glsl in resource group General.
-11:49:17: Program 'Ogre/BasicVertexPrograms/AmbientOneTextureWithUVGLSL' is not supported: Cannot locate resource AmbientOneTextureWithUV.glsl in resource group General.
-11:49:17: Program 'Ogre/BasicFragmentPrograms/DiffuseOneTextureGLSL' is not supported: Cannot locate resource DiffuseOneTexture.glsl in resource group General.
-11:49:17: Program 'Ogre/HardwareMorphAnimationGLSL' is not supported: Cannot locate resource HardwareMorphAnimationVp.glsl in resource group General.
-11:49:17: Program 'Ogre/HardwarePoseAnimationGLSL' is not supported: Cannot locate resource HardwarePoseAnimationVp.glsl in resource group General.
-11:49:17: Program 'Ogre/HardwareMorphAnimationWithNormalsGLSL' is not supported: Cannot locate resource HardwareMorphAnimationWithNormalsVp.glsl in resource group General.
-11:49:17: Program 'Ogre/HardwarePoseAnimationWithNormalsGLSL' is not supported: Cannot locate resource HardwarePoseAnimationWithNormalsVp.glsl in resource group General.
-11:49:17: Parsing script Instancing.program
-11:49:17: Program 'Ogre/Instancing_glsl_ps' is not supported: Cannot locate resource Instancing.frag in resource group General.
-11:49:17: Parsing script StdQuad_vp.program
-11:49:17: Program 'Ogre/Compositor/StdQuad_GLSL_vp' is not supported: Cannot locate resource StdQuad_vp.glsl in resource group General.
-11:49:17: Program 'Ogre/Compositor/StdQuad_Tex2_vp' is not supported: Cannot locate resource StdQuad_Tex2_vp.glsl in resource group General.
-11:49:17: Program 'Ogre/Compositor/StdQuad_Tex2a_GLSL_vp' is not supported: Cannot locate resource StdQuad_Tex2a_vp.glsl in resource group General.
-11:49:17: Program 'Ogre/Compositor/StdQuad_Tex3_GLSL_vp' is not supported: Cannot locate resource StdQuad_Tex3_vp.glsl in resource group General.
-11:49:17: Program 'Ogre/Compositor/StdQuad_Tex4_GLSL_vp' is not supported: Cannot locate resource StdQuad_Tex4_vp.glsl in resource group General.
-11:49:17: Parsing script ShadowVolumeExtude.program
-11:49:17: Parsing script deferred_post.program
-11:49:17: Program 'DeferredShading/post/Ambient_ps_pGLSL' is not supported: Cannot locate resource Ambient_ps.glsl in resource group General.
-11:49:17: Program 'DeferredShading/post/ShowNormal_ps_pGLSL' is not supported: Cannot locate resource ShowNormal_ps.glsl in resource group General.
-11:49:17: Program 'DeferredShading/post/ShowDS_ps_pGLSL' is not supported: Cannot locate resource ShowDS_ps.glsl in resource group General.
-11:49:17: Program 'DeferredShading/post/ShowColour_ps_pGLSL' is not supported: Cannot locate resource ShowColour_ps.glsl in resource group General.
-11:49:17: Program 'DeferredShading/post/LightMaterial_vs_pGLSL' is not supported: Cannot locate resource LightMaterial_vs.glsl in resource group General.
-11:49:17: Program 'DeferredShading/post/vs_pGLSL' is not supported: Cannot locate resource vs.glsl in resource group General.
-11:49:17: Parsing script ShadowCaster.program
-11:49:17: Parsing script pbr.program
-11:49:17: Parsing script AdaptivePNTrianglesTessellation.material
-11:49:17: Parsing script AdvancedGLSL.material
-11:49:17: Program 'Ogre/RasterizationOrderFp' is not supported: Cannot locate resource RasterizationOrderFp.glsl in resource group General.
-11:49:17: Parsing script ASCII.material
-11:49:17: Program 'Ogre/Compositor/ASCIIFPGLSL' is not supported: Cannot locate resource ASCIIFP.glsl in resource group General.
-11:49:17: Parsing script BlackAndWhite.material
-11:49:17: Program 'Ogre/Compositor/B&W_FP' is not supported: Cannot locate resource GrayScale.glsl in resource group General.
-11:49:17: Parsing script Bloom2.material
-11:49:17: Program 'Blur_vs_glsl' is not supported: Cannot locate resource Blur_vs.glsl in resource group General.
-11:49:17: Program 'Bloom2_ps20_glsl' is not supported: Cannot locate resource Bloom2_ps20.glsl in resource group General.
-11:49:17: Program 'BlurH_ps20_glsl' is not supported: Cannot locate resource BlurH_ps20.glsl in resource group General.
-11:49:17: Program 'BlurV_ps20_glsl' is not supported: Cannot locate resource BlurV_ps20.glsl in resource group General.
-11:49:17: Program 'BrightBloom2_ps20_glsl' is not supported: Cannot locate resource BrightBloom2_ps20.glsl in resource group General.
-11:49:17: Parsing script Compute.material
-11:49:17: Program 'Compute/CS_GLSL' is not supported: Cannot locate resource ComputeCS.glsl in resource group General.
-11:49:17: Parsing script DamagedHelmet.material
-11:49:17: Error: ScriptCompiler - reference to a non existing object in DamagedHelmet.material(2): filament.material
-11:49:17: Error: ScriptCompiler - base object not found in DamagedHelmet.material(15): Filament
-11:49:17: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(79): Parameter called u_ScaleFGDSpec does not exist. Known names are: u_BaseColorFactor u_BaseColorSampler u_Camera u_DiffuseEnvSampler u_EmissiveFactor u_EmissiveSampler u_LightColor u_LightDirection u_MetallicRoughnessSampler u_MetallicRoughnessValues u_NormalSampler u_NormalScale u_OcclusionSampler u_OcclusionStrength u_ScaleIBLAmbient u_SpecularEnvSampler u_brdfLUT 
-11:49:17: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(80): Parameter called u_ScaleDiffBaseMR does not exist. Known names are: u_BaseColorFactor u_BaseColorSampler u_Camera u_DiffuseEnvSampler u_EmissiveFactor u_EmissiveSampler u_LightColor u_LightDirection u_MetallicRoughnessSampler u_MetallicRoughnessValues u_NormalSampler u_NormalScale u_OcclusionSampler u_OcclusionStrength u_ScaleIBLAmbient u_SpecularEnvSampler u_brdfLUT 
-11:49:17: Parsing script DepthShadowmap.material
-11:49:17: Parsing script Dither.material
-11:49:17: Program 'Ogre/Compositor/Dither_GLSL_FP' is not supported: Cannot locate resource DitherFP.glsl in resource group General.
-11:49:17: Parsing script DOF.material
-11:49:17: Program 'DOF_Blur_ps' is not supported: Cannot locate resource DoF_Gaussian3x3.frag in resource group General.
-11:49:17: Program 'DOF_Blend_ps' is not supported: Cannot locate resource DoF_Blend.frag in resource group General.
-11:49:17: Parsing script Embossed.material
-11:49:17: Program 'Ogre/Compositor/Embossed_GLSL_FP' is not supported: Cannot locate resource EmbossedFp.glsl in resource group General.
-11:49:17: Parsing script Examples-Advanced.material
-11:49:17: Program 'Ogre/CelShadingVPGLSL' is not supported: Cannot locate resource Example_CelShadingVp.glsl in resource group General.
-11:49:17: Program 'Ogre/CelShadingFPGLSL' is not supported: Cannot locate resource Example_CelShadingFp.glsl in resource group General.
-11:49:17: Program 'Examples/BumpMapFPGLSL' is not supported: Cannot locate resource Example_BumpMappingFp.glsl in resource group General.
-11:49:17: Program 'Examples/BumpMapFPShadowRcvGLSL' is not supported: Cannot locate resource Example_BumpMappingShadowRcvFp.glsl in resource group General.
-11:49:17: Program 'Examples/BumpMapVPGLSL' is not supported: Cannot locate resource Example_BumpMappingVp.glsl in resource group General.
-11:49:17: Program 'Examples/BumpMapVPShadowRcvGLSL' is not supported: Cannot locate resource Example_BumpMappingShadowRcvVp.glsl in resource group General.
-11:49:17: Program 'Examples/FresnelRefractReflectFP' is not supported: Cannot locate resource Example_FresnelFp.glsl in resource group General.
-11:49:17: Program 'Examples/FresnelRefractReflectVP' is not supported: Cannot locate resource Example_FresnelVp.glsl in resource group General.
-11:49:17: Program 'Examples/TextureArrayVS' is not supported: Cannot locate resource Example_TextureArrayVS.glsl in resource group General.
-11:49:17: Program 'Examples/TextureArrayPSglsl' is not supported: Cannot locate resource Example_TextureArrayPS.glsl in resource group General.
-11:49:17: Parsing script Examples-DynTex.material
-11:49:17: Parsing script Examples-Water.material
-11:49:17: Error: ScriptCompiler - invalid parameters in Examples-Water.material(130): overriding previous declarations of texture 'studio_garden.jpg' with different parameters
-11:49:17: Parsing script Examples.material
-11:49:17: Program 'Examples/GrassWaverFpGLSL' is not supported: Cannot locate resource GrassFp.glsl in resource group General.
-11:49:17: Program 'Examples/GrassWaverVpGLSL' is not supported: Cannot locate resource GrassVp.glsl in resource group General.
-11:49:17: Parsing script facial.material
-11:49:17: Parsing script FluidSim.material
-11:49:17: Parsing script gaussiansplat.material
-11:49:17: Program 'gsplatting_vp' is not supported: Cannot locate resource gsplat.vert in resource group General.
-11:49:17: Program 'gsplatting_fp' is not supported: Cannot locate resource gsplat.frag in resource group General.
-11:49:17: Parsing script Glass.material
-11:49:17: Program 'Ogre/Compositor/GlassFP_glsl' is not supported: Cannot locate resource GlassFP.glsl in resource group General.
-11:49:17: Parsing script Hair.material
-11:49:17: Parsing script Halftone.material
-11:49:17: Program 'Ogre/Compositor/HalftoneFPGLSL' is not supported: Cannot locate resource HalftoneFP.glsl in resource group General.
-11:49:17: Parsing script HardwareSkinningShadow.material
-11:49:17: Parsing script hdr.material
-11:49:17: Program 'Ogre/Compositor/HDR/downscale2x2LuminenceGLSL_fp' is not supported: Cannot locate resource hdr_downscale2x2luminence.glsl in resource group General.
-11:49:17: Program 'Ogre/Compositor/HDR/downscale3x3GLSL_fp' is not supported: Cannot locate resource hdr_downscale3x3.glsl in resource group General.
-11:49:17: Program 'Ogre/Compositor/HDR/downscale3x3brightpassGLSL_fp' is not supported: Cannot locate resource hdr_downscale3x3brightpass.glsl in resource group General.
-11:49:17: Program 'Ogre/Compositor/HDR/bloomGLSL_fp' is not supported: Cannot locate resource hdr_bloom.glsl in resource group General.
-11:49:17: Program 'Ogre/Compositor/HDR/finaltonemappingGLSL_fp' is not supported: Cannot locate resource hdr_finalToneMapping.glsl in resource group General.
-11:49:17: Parsing script HeatVision.material
-11:49:17: Program 'Fury/HeatVision/HeatCaster_GLSL_vp' is not supported: Cannot locate resource HeatCasterVp.glsl in resource group General.
-11:49:17: Program 'Fury/HeatVision/HeatCaster_GLSL_fp' is not supported: Cannot locate resource HeatCasterFp.glsl in resource group General.
-11:49:17: Program 'Fury/HeatVision/ColdCaster_GLSL_vp' is not supported: Cannot locate resource ColdCasterVp.glsl in resource group General.
-11:49:17: Program 'Fury/HeatVision/ColdCaster_GLSL_fp' is not supported: Cannot locate resource ColdCasterFp.glsl in resource group General.
-11:49:17: Program 'Fury/HeatVision/LightToHeat_GLSL_fp' is not supported: Cannot locate resource LightToHeatFp.glsl in resource group General.
-11:49:17: Program 'Fury/HeatVision/Blur_GLSL_fp' is not supported: Cannot locate resource HeatBlurFp.glsl in resource group General.
-11:49:17: Parsing script HWInstancing.material
-11:49:17: Parsing script HW_VTFInstancing.material
-11:49:17: Program 'Ogre/Instancing/HW_VTF_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/VTF/HW/shadow_caster_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/HW_VTF_dq_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/VTF/HW/shadow_caster_dq_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/HW_VTF_dq_two_weights_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/VTF/HW/shadow_caster_dq_two_weights_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/shadow_caster_glsl_ps' is not supported: Cannot locate resource pssmCasterFp.glsl in resource group General.
-11:49:17: Parsing script HW_VTF_LUTInstancing.material
-11:49:17: Program 'Ogre/Instancing/HW_VTF_LUT_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/VTF/HW/LUT/shadow_caster_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/HW_VTF_LUT_dq_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/VTF/HW/LUT/shadow_caster_dq_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/HW_VTF_LUT_dq_two_weights_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Program 'Ogre/Instancing/VTF/HW/LUT/shadow_caster_dq_two_weights_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
-11:49:17: Parsing script Invert.material
-11:49:17: Program 'Ogre/Compositor/Invert_GLSL_FP' is not supported: Cannot locate resource InvertFP.glsl in resource group General.
-11:49:17: Parsing script Island.material
-11:49:17: Parsing script IsoSurf.material
-11:49:17: Program 'Ogre/Isosurf/SampleFieldVS_GLSL' is not supported: Cannot locate resource IsosurfVS.glsl in resource group General.
-11:49:17: Program 'Ogre/Isosurf/TessellateTetrahedraGS_GLSL' is not supported: Cannot locate resource IsosurfGS.glsl in resource group General.
-11:49:17: Program 'Ogre/Isosurf/MetaballPS_GLSL' is not supported: Cannot locate resource IsosurfFS.glsl in resource group General.
-11:49:17: Parsing script Laplace.material
-11:49:17: Program 'Ogre/Compositor/Laplace_GLSL_FP' is not supported: Cannot locate resource LaplaceFP.glsl in resource group General.
-11:49:17: Parsing script LigthShafts.material
-11:49:17: Program 'LightShafts_VP' is not supported: Cannot locate resource LightShafts.vert in resource group General.
-11:49:17: Program 'LightShafts_FP' is not supported: Cannot locate resource LightShafts.frag in resource group General.
-11:49:17: Parsing script MotionBlur.material
-11:49:17: Program 'Ogre/Compositor/Combine_GLSL_fp' is not supported: Cannot locate resource Combine_fp.glsl in resource group General.
-11:49:17: Parsing script NightVision.material
-11:49:17: Program 'Ogre/Compositor/NightVisionFPGLSL' is not supported: Cannot locate resource NightVisionFP.glsl in resource group General.
-11:49:17: Parsing script Ocean.material
-11:49:17: Program 'GLSL/OceanVS' is not supported: Cannot locate resource oceanGLSL.vert in resource group General.
-11:49:17: Program 'GLSL/OceanFS' is not supported: Cannot locate resource oceanGLSL.frag in resource group General.
-11:49:17: Program 'GLSL/Ocean2VS' is not supported: Cannot locate resource Ocean2GLSL.vert in resource group General.
-11:49:17: Program 'GLSL/Ocean2FS' is not supported: Cannot locate resource Ocean2GLSL.frag in resource group General.
-11:49:17: Parsing script OffsetMapping.material
-11:49:17: Parsing script Ogre.material
-11:49:17: Parsing script OldMovie.material
-11:49:17: Program 'Ogre/Compositor/OldMovie_GLSL_FP' is not supported: Cannot locate resource OldMovieFP.glsl in resource group General.
-11:49:17: Parsing script OldTV.material
-11:49:17: Program 'Ogre/Compositor/OldTV_FPGLSL' is not supported: Cannot locate resource OldTV.glsl in resource group General.
-11:49:17: Parsing script ParticleGS.material
-11:49:17: Program 'Ogre/ParticleGS/GenerateVSglsl' is not supported: Cannot locate resource ParticleGS_GenerateVS.glsl in resource group General.
-11:49:17: Program 'Ogre/ParticleGS/GenerateGSglsl' is not supported: Cannot locate resource ParticleGS_GenerateGS.glsl in resource group General.
-11:49:17: Program 'Ogre/ParticleGS/DisplayVSglsl' is not supported: Cannot locate resource ParticleGS_DisplayVS.glsl in resource group General.
-11:49:17: Program 'Ogre/ParticleGS/DisplayPSglsl' is not supported: Cannot locate resource ParticleGS_DisplayFS.glsl in resource group General.
-11:49:17: Parsing script Posterize.material
-11:49:17: Program 'Ogre/Compositor/Posterize_GLSL_FP' is not supported: Cannot locate resource PosterizeFP.glsl in resource group General.
-11:49:17: Parsing script pssm.material
-11:49:17: Parsing script RadialBlur.material
-11:49:17: Program 'Radial_Blur_GLSL_ps' is not supported: Cannot locate resource Radial_Blur_FP.glsl in resource group General.
-11:49:17: Parsing script RTShaderSystem.material
-11:49:17: Parsing script ShaderInstancing.material
-11:49:17: Parsing script SharpenEdges.material
-11:49:18: Program 'Ogre/Compositor/SharpenEdgesFP_glsl' is not supported: Cannot locate resource SharpenEdgesFP.glsl in resource group General.
-11:49:18: Parsing script ShowVertexAttributes.material
-11:49:18: Program 'Examples/ShowTangents_vGLSL' is not supported: Cannot locate resource ShowTangents.glsl in resource group General.
-11:49:18: Program 'Examples/ShowUV_pGLSL' is not supported: Cannot locate resource ShowUV.glsl in resource group General.
-11:49:18: Program 'Examples/ShowUVdir3D_pGLSL' is not supported: Cannot locate resource ShowUVdir3D.glsl in resource group General.
-11:49:18: Parsing script sibenik.material
-11:49:18: Parsing script smoke.material
-11:49:18: Parsing script TerrainTessellation.material
-11:49:18: Parsing script Tessellation.material
-11:49:18: Program 'Ogre/Tessellation/TessellationHullProgramGLSL' is not supported: Cannot locate resource TessellationTh.glsl in resource group General.
-11:49:18: Program 'Ogre/Tessellation/TessellationDomainProgramGLSL' is not supported: Cannot locate resource TessellationTd.glsl in resource group General.
-11:49:18: Program 'Ogre/Tessellation/VertexProgramGLSL' is not supported: Cannot locate resource TessellationVp.glsl in resource group General.
-11:49:18: Program 'Ogre/Tessellation/FragmentProgramGLSL' is not supported: Cannot locate resource TessellationFp.glsl in resource group General.
-11:49:18: Parsing script Tiling.material
-11:49:18: Program 'Ogre/Compositor/Tiling_GLSL_FP' is not supported: Cannot locate resource TilingFP.glsl in resource group General.
-11:49:18: Parsing script VTFInstancing.material
-11:49:18: Program 'Ogre/Instancing/VTF_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
-11:49:18: Program 'Ogre/Instancing/VTF/shadow_caster_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
-11:49:18: Program 'Ogre/Instancing/VTF_dq_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
-11:49:18: Program 'Ogre/Instancing/VTF/shadow_caster_dq_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
-11:49:18: Program 'Ogre/Instancing/VTF_dq_two_weights_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
-11:49:18: Program 'Ogre/Instancing/VTF/shadow_caster_dq_two_weights_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
-11:49:18: Parsing script WBOIT.material
-11:49:18: Program 'Compositor/wboitFP' is not supported: Cannot locate resource wboit.frag in resource group General.
-11:49:18: Parsing script Shadow.material
-11:49:18: Parsing script RTSSamplers.material
-11:49:18: Parsing script CSMShadows.material
-11:49:18: Parsing script deferreddemo.material
-11:49:18: Parsing script deferred_post.material
-11:49:18: Parsing script deferred_post_minilight.material
-11:49:18: Parsing script ShadowCaster.material
-11:49:18: Parsing script ssao.material
-11:49:18: Parsing script glTF2_PBR.material
-11:49:18: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(37): overriding previous declarations of texture 'black.png' with different parameters
-11:49:18: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(79): Parameter called u_ScaleFGDSpec does not exist. Known names are: u_BaseColorFactor u_BaseColorSampler u_Camera u_DiffuseEnvSampler u_EmissiveFactor u_EmissiveSampler u_LightColor u_LightDirection u_MetallicRoughnessSampler u_MetallicRoughnessValues u_NormalSampler u_NormalScale u_OcclusionSampler u_OcclusionStrength u_ScaleIBLAmbient u_SpecularEnvSampler u_brdfLUT 
-11:49:18: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(80): Parameter called u_ScaleDiffBaseMR does not exist. Known names are: u_BaseColorFactor u_BaseColorSampler u_Camera u_DiffuseEnvSampler u_EmissiveFactor u_EmissiveSampler u_LightColor u_LightDirection u_MetallicRoughnessSampler u_MetallicRoughnessValues u_NormalSampler u_NormalScale u_OcclusionSampler u_OcclusionStrength u_ScaleIBLAmbient u_SpecularEnvSampler u_brdfLUT 
-11:49:18: Parsing script ROOM.material
-11:49:18: Parsing script triplanarReference.material
-11:49:18: Parsing script emitted_emitter.particle
-11:49:18: Error: ScriptCompiler - invalid parameters in emitted_emitter.particle(14): Cannot find emitter type 'Box'
-11:49:18: Error: ScriptCompiler - invalid parameters in emitted_emitter.particle(26): Cannot find emitter type 'Point'
-11:49:18: Error: ScriptCompiler - invalid parameters in emitted_emitter.particle(40): Cannot find affector type 'LinearForce'
-11:49:18: Error: ScriptCompiler - invalid parameters in emitted_emitter.particle(47): Cannot find affector type 'ColourInterpolator'
-11:49:18: Parsing script Examples-Water.particle
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples-Water.particle(14): Cannot find emitter type 'Box'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples-Water.particle(29): Cannot find affector type 'LinearForce'
-11:49:18: Parsing script Examples.particle
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(15): Cannot find emitter type 'Box'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(30): Cannot find affector type 'LinearForce'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(37): Cannot find affector type 'ColourFader'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(57): Cannot find emitter type 'Point'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(70): Cannot find affector type 'LinearForce'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(77): Cannot find affector type 'ColourFader'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(99): Cannot find emitter type 'Box'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(112): Cannot find affector type 'LinearForce'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(130): Cannot find emitter type 'Point'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(142): Cannot find affector type 'ColourFader'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(159): Cannot find emitter type 'Point'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(171): Cannot find affector type 'ColourFader'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(193): Cannot find emitter type 'Box'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(210): Cannot find affector type 'LinearForce'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(217): Cannot find affector type 'ColourFader2'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(233): Cannot find affector type 'Rotator'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(255): Cannot find emitter type 'Box'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(281): Cannot find affector type 'ColourFader'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(289): Cannot find affector type 'DeflectorPlane'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(296): Cannot find affector type 'DeflectorPlane'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(303): Cannot find affector type 'DeflectorPlane'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(310): Cannot find affector type 'DeflectorPlane'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(317): Cannot find affector type 'DeflectorPlane'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(324): Cannot find affector type 'DeflectorPlane'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(331): Cannot find affector type 'DirectionRandomiser'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(350): Cannot find emitter type 'Box'
-11:49:18: Error: ScriptCompiler - invalid parameters in Examples.particle(376): Cannot find affector type 'DirectionRandomiser'
-11:49:18: Parsing script smoke.particle
-11:49:18: Error: ScriptCompiler - invalid parameters in smoke.particle(16): Cannot find emitter type 'Point'
-11:49:18: Error: ScriptCompiler - invalid parameters in smoke.particle(27): Cannot find affector type 'TextureAnimator'
-11:49:18: Error: ScriptCompiler - invalid parameters in smoke.particle(34): Cannot find affector type 'ColourImage'
-11:49:18: Error: ScriptCompiler - invalid parameters in smoke.particle(39): Cannot find affector type 'Scaler'
-11:49:18: Parsing script Examples.compositor
-11:49:18: Parsing script deferred.compositor
-11:49:18: Parsing script ssao.compositor
-11:49:18: Finished parsing scripts for resource group General
-11:49:18: Creating resources for group General
-11:49:18: All done
-11:49:18: Parsing scripts for resource group OgreAutodetect
-11:49:18: Finished parsing scripts for resource group OgreAutodetect
-11:49:18: Creating resources for group OgreAutodetect
-11:49:18: All done
-11:49:18: Parsing scripts for resource group OgreInternal
-11:49:18: Finished parsing scripts for resource group OgreInternal
-11:49:18: Creating resources for group OgreInternal
-11:49:18: All done
-11:49:18: Mesh: Loading ogrehead.mesh.
-11:49:18: Error: preparing texture 'GreenSkin.jpg'. Texture layer will be blank: Can not find codec for 'jpg' format.
+12:23:21: Creating resource group General
+12:23:21: Creating resource group OgreInternal
+12:23:21: Creating resource group OgreAutodetect
+12:23:21: SceneManagerFactory for type 'DefaultSceneManager' registered.
+12:23:21: Registering ResourceManager for type Material
+12:23:21: Registering ResourceManager for type Mesh
+12:23:21: Registering ResourceManager for type Skeleton
+12:23:21: MovableObjectFactory for type 'ParticleSystem' registered.
+12:23:21: ArchiveFactory for type 'FileSystem' registered
+12:23:21: ArchiveFactory for type 'Zip' registered
+12:23:21: ArchiveFactory for type 'EmbeddedZip' registered
+12:23:21: DDS codec registering
+12:23:21: ETC codec registering
+12:23:21: ASTC codec registering
+12:23:21: Registering ResourceManager for type GpuProgram
+12:23:21: Registering ResourceManager for type Compositor
+12:23:21: MovableObjectFactory for type 'Entity' registered.
+12:23:21: MovableObjectFactory for type 'Light' registered.
+12:23:21: MovableObjectFactory for type 'BillboardSet' registered.
+12:23:21: MovableObjectFactory for type 'ManualObject' registered.
+12:23:21: MovableObjectFactory for type 'BillboardChain' registered.
+12:23:21: MovableObjectFactory for type 'RibbonTrail' registered.
+12:23:21: MovableObjectFactory for type 'StaticGeometry' registered.
+12:23:21: MovableObjectFactory for type 'Rectangle2D' registered.
+12:23:21: Loading library ../dependencies/ogre/../../build\RenderSystem_Direct3D11_d.dll
+12:23:21: Installing plugin: D3D11 RenderSystem
+12:23:21: D3D11: Direct3D11 Rendering Subsystem created.
+12:23:21: D3D11: Driver Detection Starts
+12:23:21: D3D11: "NVIDIA GeForce RTX 3060 Laptop GPU"
+12:23:21: D3D11: "Intel(R) Iris(R) Xe Graphics"
+12:23:21: D3D11: "Microsoft Basic Render Driver (software)"
+12:23:21: D3D11: Driver Detection Ends
+12:23:21: Plugin successfully installed
+12:23:21: Loading library ../dependencies/ogre/../../build\RenderSystem_GL3Plus_d.dll
+12:23:21: Installing plugin: GL 3+ RenderSystem
+12:23:21: OpenGL 3+ Rendering Subsystem created.
+12:23:21: Plugin successfully installed
+12:23:21: Loading library ../dependencies/ogre/../../build\Plugin_OctreeSceneManager_d.dll
+12:23:21: Installing plugin: Octree Scene Manager
+12:23:21: Plugin successfully installed
+12:23:21: *-*-* OGRE Initialising
+12:23:21: *-*-* Version 14.4.0 (Tsathoggua)
+12:23:21: Loading library RenderSystem_GL3Plus_d.dll
+12:23:21: Installing plugin: GL 3+ RenderSystem
+12:23:21: OpenGL 3+ Rendering Subsystem created.
+12:23:21: Plugin successfully installed
+12:23:21: CPU Identifier & Features
+12:23:21: -------------------------
+12:23:21:  *   CPU ID: GenuineIntel: 12th Gen Intel(R) Core(TM) i7-12700H
+12:23:21:  *          SSE: yes
+12:23:21:  *         SSE2: yes
+12:23:21:  *         SSE3: yes
+12:23:21:  *        SSE41: yes
+12:23:21:  *        SSE42: yes
+12:23:21:  *          MMX: yes
+12:23:21:  *       MMXEXT: yes
+12:23:21:  *        3DNOW: no
+12:23:21:  *     3DNOWEXT: no
+12:23:21:  *         CMOV: yes
+12:23:21:  *          TSC: yes
+12:23:21:  *INVARIANT TSC: yes
+12:23:21:  *          FPU: yes
+12:23:21:  *          PRO: yes
+12:23:21:  *           HT: no
+12:23:21: -------------------------
+12:23:21: *** Starting Win32GL Subsystem ***
+12:23:21: RenderSystem::_createRenderWindow "Mi Juego", 1280x720 windowed  miscParams: FSAA=4 vsync=true 
+12:23:21: Created Win32Window 'Mi Juego' : 1296x759, 32bpp
+12:23:21: Supported WGL extensions: WGL_ARB_buffer_region WGL_ARB_create_context WGL_ARB_create_context_no_error WGL_ARB_create_context_profile WGL_ARB_create_context_robustness WGL_ARB_context_flush_control WGL_ARB_extensions_string WGL_ARB_make_current_read WGL_ARB_multisample WGL_ARB_pbuffer WGL_ARB_pixel_format WGL_ARB_pixel_format_float WGL_ARB_render_texture WGL_ATI_pixel_format_float WGL_EXT_colorspace WGL_EXT_create_context_es_profile WGL_EXT_create_context_es2_profile WGL_EXT_extensions_string WGL_EXT_framebuffer_sRGB WGL_EXT_pixel_format_packed_float WGL_EXT_swap_control WGL_EXT_swap_control_tear WGL_NVX_DX_interop WGL_NV_DX_interop WGL_NV_DX_interop2 WGL_NV_copy_image WGL_NV_delay_before_swap WGL_NV_float_buffer WGL_NV_multisample_coverage WGL_NV_multigpu_context WGL_NV_render_depth_texture WGL_NV_render_texture_rectangle 
+12:23:21: GL_VERSION = 4.6.0.0
+12:23:21: GL_VENDOR = NVIDIA Corporation
+12:23:21: GL_RENDERER = NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2
+12:23:21: GL_EXTENSIONS = GL_AMD_multi_draw_indirect GL_AMD_seamless_cubemap_per_texture GL_AMD_vertex_shader_viewport_index GL_AMD_vertex_shader_layer GL_ARB_arrays_of_arrays GL_ARB_base_instance GL_ARB_bindless_texture GL_ARB_blend_func_extended GL_ARB_buffer_storage GL_ARB_clear_buffer_object GL_ARB_clear_texture GL_ARB_clip_control GL_ARB_color_buffer_float GL_ARB_compressed_texture_pixel_storage GL_ARB_conservative_depth GL_ARB_compute_shader GL_ARB_compute_variable_group_size GL_ARB_conditional_render_inverted GL_ARB_copy_buffer GL_ARB_copy_image GL_ARB_cull_distance GL_ARB_debug_output GL_ARB_depth_buffer_float GL_ARB_depth_clamp GL_ARB_depth_texture GL_ARB_derivative_control GL_ARB_direct_state_access GL_ARB_draw_buffers GL_ARB_draw_buffers_blend GL_ARB_draw_indirect GL_ARB_draw_elements_base_vertex GL_ARB_draw_instanced GL_ARB_enhanced_layouts GL_ARB_ES2_compatibility GL_ARB_ES3_compatibility GL_ARB_ES3_1_compatibility GL_ARB_ES3_2_compatibility GL_ARB_explicit_attrib_location GL_ARB_explicit_uniform_location GL_ARB_fragment_coord_conventions GL_ARB_fragment_layer_viewport GL_ARB_fragment_program GL_ARB_fragment_program_shadow GL_ARB_fragment_shader GL_ARB_fragment_shader_interlock GL_ARB_framebuffer_no_attachments GL_ARB_framebuffer_object GL_ARB_framebuffer_sRGB GL_ARB_geometry_shader4 GL_ARB_get_program_binary GL_ARB_get_texture_sub_image GL_ARB_gl_spirv GL_ARB_gpu_shader5 GL_ARB_gpu_shader_fp64 GL_ARB_gpu_shader_int64 GL_ARB_half_float_pixel GL_ARB_half_float_vertex GL_ARB_imaging GL_ARB_indirect_parameters GL_ARB_instanced_arrays GL_ARB_internalformat_query GL_ARB_internalformat_query2 GL_ARB_invalidate_subdata GL_ARB_map_buffer_alignment GL_ARB_map_buffer_range GL_ARB_multi_bind GL_ARB_multi_draw_indirect GL_ARB_multisample GL_ARB_multitexture GL_ARB_occlusion_query GL_ARB_occlusion_query2 GL_ARB_parallel_shader_compile GL_ARB_pipeline_statistics_query GL_ARB_pixel_buffer_object GL_ARB_point_parameters GL_ARB_point_sprite GL_ARB_polygon_offset_clamp GL_ARB_post_depth_coverage GL_ARB_program_interface_query GL_ARB_provoking_vertex GL_ARB_query_buffer_object GL_ARB_robust_buffer_access_behavior GL_ARB_robustness GL_ARB_sample_locations GL_ARB_sample_shading GL_ARB_sampler_objects GL_ARB_seamless_cube_map GL_ARB_seamless_cubemap_per_texture GL_ARB_separate_shader_objects GL_ARB_shader_atomic_counter_ops GL_ARB_shader_atomic_counters GL_ARB_shader_ballot GL_ARB_shader_bit_encoding GL_ARB_shader_clock GL_ARB_shader_draw_parameters GL_ARB_shader_group_vote GL_ARB_shader_image_load_store GL_ARB_shader_image_size GL_ARB_shader_objects GL_ARB_shader_precision GL_ARB_shader_storage_buffer_object GL_ARB_shader_subroutine GL_ARB_shader_texture_image_samples GL_ARB_shader_texture_lod GL_ARB_shading_language_100 GL_ARB_shader_viewport_layer_array GL_ARB_shading_language_420pack GL_ARB_shading_language_include GL_ARB_shading_language_packing GL_ARB_shadow GL_ARB_sparse_buffer GL_ARB_sparse_texture GL_ARB_sparse_texture2 GL_ARB_sparse_texture_clamp GL_ARB_spirv_extensions GL_ARB_stencil_texturing GL_ARB_sync GL_ARB_tessellation_shader GL_ARB_texture_barrier GL_ARB_texture_border_clamp GL_ARB_texture_buffer_object GL_ARB_texture_buffer_object_rgb32 GL_ARB_texture_buffer_range GL_ARB_texture_compression GL_ARB_texture_compression_bptc GL_ARB_texture_compression_rgtc GL_ARB_texture_cube_map GL_ARB_texture_cube_map_array GL_ARB_texture_env_add GL_ARB_texture_env_combine GL_ARB_texture_env_crossbar GL_ARB_texture_env_dot3 GL_ARB_texture_filter_anisotropic GL_ARB_texture_filter_minmax GL_ARB_texture_float GL_ARB_texture_gather GL_ARB_texture_mirror_clamp_to_edge GL_ARB_texture_mirrored_repeat GL_ARB_texture_multisample GL_ARB_texture_non_power_of_two GL_ARB_texture_query_levels GL_ARB_texture_query_lod GL_ARB_texture_rectangle GL_ARB_texture_rg GL_ARB_texture_rgb10_a2ui GL_ARB_texture_stencil8 GL_ARB_texture_storage GL_ARB_texture_storage_multisample GL_ARB_texture_swizzle GL_ARB_texture_view GL_ARB_timer_query GL_ARB_transform_feedback2 GL_ARB_transform_feedback3 GL_ARB_transform_feedback_instanced GL_ARB_transform_feedback_overflow_query GL_ARB_transpose_matrix GL_ARB_uniform_buffer_object GL_ARB_vertex_array_bgra GL_ARB_vertex_array_object GL_ARB_vertex_attrib_64bit GL_ARB_vertex_attrib_binding GL_ARB_vertex_buffer_object GL_ARB_vertex_program GL_ARB_vertex_shader GL_ARB_vertex_type_10f_11f_11f_rev GL_ARB_vertex_type_2_10_10_10_rev GL_ARB_viewport_array GL_ARB_window_pos GL_ATI_draw_buffers GL_ATI_texture_float GL_ATI_texture_mirror_once GL_S3_s3tc GL_EXT_texture_env_add GL_EXT_abgr GL_EXT_bgra GL_EXT_bindable_uniform GL_EXT_blend_color GL_EXT_blend_equation_separate GL_EXT_blend_func_separate GL_EXT_blend_minmax GL_EXT_blend_subtract GL_EXT_compiled_vertex_array GL_EXT_Cg_shader GL_EXT_depth_bounds_test GL_EXT_direct_state_access GL_EXT_draw_buffers2 GL_EXT_draw_instanced GL_EXT_draw_range_elements GL_EXT_fog_coord GL_EXT_framebuffer_blit GL_EXT_framebuffer_multisample GL_EXTX_framebuffer_mixed_formats GL_EXT_framebuffer_multisample_blit_scaled GL_EXT_framebuffer_object GL_EXT_framebuffer_sRGB GL_EXT_geometry_shader4 GL_EXT_gpu_program_parameters GL_EXT_gpu_shader4 GL_EXT_multi_draw_arrays GL_EXT_multiview_texture_multisample GL_EXT_multiview_timer_query GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_packed_pixels GL_EXT_pixel_buffer_object GL_EXT_point_parameters GL_EXT_polygon_offset_clamp GL_EXT_post_depth_coverage GL_EXT_provoking_vertex GL_EXT_raster_multisample GL_EXT_rescale_normal GL_EXT_secondary_color GL_EXT_separate_shader_objects GL_EXT_separate_specular_color GL_EXT_shader_image_load_formatted GL_EXT_shader_image_load_store GL_EXT_shader_integer_mix GL_EXT_shadow_funcs GL_EXT_sparse_texture2 GL_EXT_stencil_two_side GL_EXT_stencil_wrap GL_EXT_texture3D GL_EXT_texture_array GL_EXT_texture_buffer_object GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_latc GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc GL_EXT_texture_cube_map GL_EXT_texture_edge_clamp GL_EXT_texture_env_combine GL_EXT_texture_env_dot3 GL_EXT_texture_filter_anisotropic GL_EXT_texture_filter_minmax GL_EXT_texture_integer GL_EXT_texture_lod GL_EXT_texture_lod_bias GL_EXT_texture_mirror_clamp GL_EXT_texture_object GL_EXT_texture_shadow_lod GL_EXT_texture_shared_exponent GL_EXT_texture_sRGB GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_decode GL_EXT_texture_storage GL_EXT_texture_swizzle GL_EXT_timer_query GL_EXT_transform_feedback2 GL_EXT_vertex_array GL_EXT_vertex_array_bgra GL_EXT_vertex_attrib_64bit GL_EXT_window_rectangles GL_EXT_import_sync_object GL_IBM_rasterpos_clip GL_IBM_texture_mirrored_repeat GL_KHR_context_flush_control GL_KHR_debug GL_EXT_memory_object GL_EXT_memory_object_win32 GL_NV_memory_object_sparse GL_EXT_win32_keyed_mutex GL_KHR_parallel_shader_compile GL_KHR_no_error GL_KHR_robust_buffer_access_behavior GL_KHR_robustness GL_EXT_semaphore GL_EXT_semaphore_win32 GL_NV_timeline_semaphore GL_KHR_shader_subgroup GL_KTX_buffer_region GL_NV_alpha_to_coverage_dither_control GL_NV_bindless_multi_draw_indirect GL_NV_bindless_multi_draw_indirect_count GL_NV_bindless_texture GL_NV_blend_equation_advanced GL_NV_blend_equation_advanced_coherent GL_NVX_blend_equation_advanced_multi_draw_buffers GL_NV_blend_minmax_factor GL_NV_blend_square GL_NV_clip_space_w_scaling GL_NV_command_list GL_NV_compute_program5 GL_NV_compute_shader_derivatives GL_NV_conditional_render GL_NV_conservative_raster GL_NV_conservative_raster_dilate GL_NV_conservative_raster_pre_snap GL_NV_conservative_raster_pre_snap_triangles GL_NV_conservative_raster_underestimation GL_NV_copy_depth_to_color GL_NV_copy_image GL_NV_depth_buffer_float GL_NV_depth_clamp GL_NV_draw_texture GL_NV_draw_vulkan_image GL_NV_ES1_1_compatibility GL_NV_ES3_1_compatibility GL_NV_explicit_multisample GL_NV_feature_query GL_NV_fence GL_NV_fill_rectangle GL_NV_float_buffer GL_NV_fog_distance GL_NV_fragment_coverage_to_color GL_NV_fragment_program GL_NV_fragment_program_option GL_NV_fragment_program2 GL_NV_fragment_shader_barycentric GL_NV_fragment_shader_interlock GL_NV_framebuffer_mixed_samples GL_NV_framebuffer_multisample_coverage GL_NV_geometry_shader4 GL_NV_geometry_shader_passthrough GL_NV_gpu_program4 GL_NV_internalformat_sample_query GL_NV_gpu_program4_1 GL_NV_gpu_program5 GL_NV_gpu_program5_mem_extended GL_NV_gpu_program_fp64 GL_NV_gpu_program_multiview GL_NV_gpu_shader5 GL_NV_half_float GL_NV_light_max_exponent GL_NV_memory_attachment GL_NV_mesh_shader GL_NV_multisample_coverage GL_NV_multisample_filter_hint GL_NV_occlusion_query GL_NV_packed_depth_stencil GL_NV_parameter_buffer_object GL_NV_parameter_buffer_object2 GL_NV_path_rendering GL_NV_path_rendering_shared_edge GL_NV_pixel_data_range GL_NV_point_sprite GL_NV_primitive_restart GL_NV_primitive_shading_rate GL_NV_query_resource GL_NV_query_resource_tag GL_NV_register_combiners GL_NV_register_combiners2 GL_NV_representative_fragment_test GL_NV_sample_locations GL_NV_sample_mask_override_coverage GL_NV_scissor_exclusive GL_NV_shader_atomic_counters GL_NV_shader_atomic_float GL_NV_shader_atomic_float64 GL_NV_shader_atomic_fp16_vector GL_NV_shader_atomic_int64 GL_NV_shader_buffer_load GL_NV_shader_storage_buffer_object GL_NV_shader_subgroup_partitioned GL_NV_shader_texture_footprint GL_NV_shading_rate_image GL_NV_stereo_view_rendering GL_NV_texgen_reflection GL_NV_texture_barrier GL_NV_texture_compression_vtc GL_NV_texture_dirty_tile_map GL_NV_texture_env_combine4 GL_NV_texture_multisample GL_NV_texture_rectangle GL_NV_texture_rectangle_compressed GL_NV_texture_shader GL_NV_texture_shader2 GL_NV_texture_shader3 GL_NV_transform_feedback GL_NV_transform_feedback2 GL_NV_uniform_buffer_unified_memory GL_NV_uniform_buffer_std430_layout GL_NV_vertex_array_range GL_NV_vertex_array_range2 GL_NV_vertex_attrib_integer_64bit GL_NV_vertex_buffer_unified_memory GL_NV_vertex_program GL_NV_vertex_program1_1 GL_NV_vertex_program2 GL_NV_vertex_program2_option GL_NV_vertex_program3 GL_NV_viewport_array2 GL_NV_viewport_swizzle GL_NVX_conditional_render GL_NVX_linked_gpu_multicast GL_NV_gpu_multicast GL_NVX_gpu_multicast2 GL_NVX_progress_fence GL_NVX_gpu_memory_info GL_NVX_multigpu_info GL_NVX_nvenc_interop GL_NV_shader_thread_group GL_NV_shader_thread_shuffle GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_OVR_multiview GL_OVR_multiview2 GL_SGIS_generate_mipmap GL_SGIS_texture_lod GL_SGIX_depth_texture GL_SGIX_shadow GL_SUN_slice_accum GL_WIN_swap_hint WGL_EXT_swap_control 
+12:23:21: **************************************
+12:23:21: ***   OpenGL 3+ Renderer Started   ***
+12:23:21: **************************************
+12:23:21: FBO PF_UNKNOWN depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_L8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_L16 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_A8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_BYTE_LA depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R5G6B5 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_B5G6R5 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_A4R4G4B4 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_A1R5G5B5 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8B8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_B8G8R8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_A8R8G8B8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_A8B8G8R8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_B8G8R8A8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_A2R10G10B10 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_A2B10G10R10 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_FLOAT16_RGB depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_FLOAT16_RGBA depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_FLOAT32_RGB depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_FLOAT32_RGBA depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_X8R8G8B8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_X8B8G8R8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8B8A8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_DEPTH16 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_SHORT_RGBA depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R3G3B2 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_FLOAT16_R depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_FLOAT32_R depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_SHORT_GR depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_FLOAT16_GR depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_FLOAT32_GR depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_SHORT_RGB depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R11G11B10_FLOAT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8B8_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8B8A8_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16G16_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16G16B16_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16G16B16A16_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R32_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R32G32_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R32G32B32_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R32G32B32A32_UINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8B8_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8B8A8_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16G16_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16G16B16_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16G16B16A16_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R32_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R32G32_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R32G32B32_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R32G32B32A32_SINT depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8_SNORM depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8_SNORM depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8B8_SNORM depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R8G8B8A8_SNORM depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16_SNORM depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16G16_SNORM depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16G16B16_SNORM depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_R16G16B16A16_SNORM depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_DEPTH32 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_DEPTH32F depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: FBO PF_DEPTH24_STENCIL8 depth/stencil support: D0S0 D16S0 D24S0 D32S0 D32S0 Packed-D24S8 Packed-D32S8 
+12:23:21: [GL] : Valid FBO targets PF_UNKNOWN PF_L8 PF_L16 PF_A8 PF_BYTE_LA PF_R5G6B5 PF_B5G6R5 PF_A4R4G4B4 PF_A1R5G5B5 PF_R8G8B8 PF_B8G8R8 PF_A8R8G8B8 PF_A8B8G8R8 PF_B8G8R8A8 PF_A2R10G10B10 PF_A2B10G10R10 PF_FLOAT16_RGB PF_FLOAT16_RGBA PF_FLOAT32_RGB PF_FLOAT32_RGBA PF_X8R8G8B8 PF_X8B8G8R8 PF_R8G8B8A8 PF_DEPTH16 PF_SHORT_RGBA PF_R3G3B2 PF_FLOAT16_R PF_FLOAT32_R PF_SHORT_GR PF_FLOAT16_GR PF_FLOAT32_GR PF_SHORT_RGB PF_R11G11B10_FLOAT PF_R8_UINT PF_R8G8_UINT PF_R8G8B8_UINT PF_R8G8B8A8_UINT PF_R16_UINT PF_R16G16_UINT PF_R16G16B16_UINT PF_R16G16B16A16_UINT PF_R32_UINT PF_R32G32_UINT PF_R32G32B32_UINT PF_R32G32B32A32_UINT PF_R8_SINT PF_R8G8_SINT PF_R8G8B8_SINT PF_R8G8B8A8_SINT PF_R16_SINT PF_R16G16_SINT PF_R16G16B16_SINT PF_R16G16B16A16_SINT PF_R32_SINT PF_R32G32_SINT PF_R32G32B32_SINT PF_R32G32B32A32_SINT PF_R8 PF_R8G8 PF_R8_SNORM PF_R8G8_SNORM PF_R8G8B8_SNORM PF_R8G8B8A8_SNORM PF_R16_SNORM PF_R16G16_SNORM PF_R16G16B16_SNORM PF_R16G16B16A16_SNORM PF_DEPTH32 PF_DEPTH32F PF_DEPTH24_STENCIL8 
+12:23:21: Registering ResourceManager for type Texture
+12:23:21: RenderSystem capabilities
+12:23:21: -------------------------
+12:23:21: RenderSystem Name: OpenGL 3+ Rendering Subsystem
+12:23:21: GPU Vendor: nvidia
+12:23:21: Device Name: NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2
+12:23:21: Driver Version: 4.6.0.0
+12:23:21:  * Fixed function pipeline: no
+12:23:21:  * 32-bit index buffers: yes
+12:23:21:  * Hardware stencil buffer: yes
+12:23:21:    - Two sided stencil support: yes
+12:23:21:    - Wrap stencil values: yes
+12:23:21:  * Gpu programs: yes
+12:23:21:    - Vertex constant 4-vectors: 1024
+12:23:21:    - Fragment constant 4-vectors: 1024
+12:23:21:  * Geometry programs: yes
+12:23:21:    - Number of constant 4-vectors: 512
+12:23:21:  * Tessellation programs: yes
+12:23:21:    - Hull program constant 4-vectors: 512
+12:23:21:    - Domain program constant 4-vectors: 512
+12:23:21:  * Mesh programs: yes
+12:23:21:  * Compute programs: yes
+12:23:21:    - Number of constant 4-vectors: 2048
+12:23:21:  * Supported Shader Profiles: gl_spirv glsl glsl130 glsl140 glsl150 glsl330 glsl400 glsl410 glsl420 glsl430 glsl440 glsl450 glsl460
+12:23:21:  * Read-back compiled shader: yes
+12:23:21:  * Number of vertex attributes: 16
+12:23:21:  * Textures
+12:23:21:    - Number of texture units: 16
+12:23:21:    - Number of vertex textures: 16
+12:23:21:    - Floating point: yes
+12:23:21:    - Non-power-of-two: yes
+12:23:21:    - 1D textures: yes
+12:23:21:    - 2D array textures: yes
+12:23:21:    - 3D textures: yes
+12:23:21:    - Anisotropic filtering: yes
+12:23:21:  * Texture Compression: yes
+12:23:21:    - DXT: yes
+12:23:21:    - VTC: yes
+12:23:21:    - PVRTC: no
+12:23:21:    - ATC: no
+12:23:21:    - ETC1: no
+12:23:21:    - ETC2: yes
+12:23:21:    - BC4/BC5: yes
+12:23:21:    - BC6H/BC7: yes
+12:23:21:    - ASTC: no
+12:23:21:    - Automatic mipmap generation: yes
+12:23:21:  * Vertex Buffers
+12:23:21:    - Render to Vertex Buffer: yes
+12:23:21:    - Instance Data: yes
+12:23:21:    - Primitive Restart: yes
+12:23:21:    - INT_10_10_10_2_NORM element type: yes
+12:23:21:    - 16x3 element types: yes
+12:23:21:  * Read/Write Buffers: yes
+12:23:21:  * Hardware Occlusion Query: yes
+12:23:21:  * User clip planes: yes
+12:23:21:  * Depth clamping: yes
+12:23:21:  * Hardware render-to-texture: yes
+12:23:21:    - Multiple Render Targets: 8
+12:23:21:  * Point Sprites: yes
+12:23:21:    - Max Size: 2047
+12:23:21:  * Wide Lines: yes
+12:23:21:  * Hardware Gamma: yes
+12:23:21:  * PBuffer support: no
+12:23:21:  * Vertex Array Objects: yes
+12:23:21:  * Separate shader objects: yes
+12:23:21:    - redeclare GLSL interface block: yes
+12:23:21:  * Debugging/ profiling events: yes
+12:23:21:  * Map buffer storage: yes
+12:23:21: DefaultWorkQueue('Root') initialising on thread 19840.
+12:23:21: DefaultWorkQueue('Root')::WorkerFunc - thread 2892 starting.
+12:23:21: DefaultWorkQueue('Root')::WorkerFunc - thread 19484 starting.
+12:23:21: Particle Renderer Type 'billboard' registered
+12:23:21: SceneManagerFactory for type 'OctreeSceneManager' registered.
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/materials/scripts' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Media/Main' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Media/RTShaderLib' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Media/Terrain' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/models' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/materials/textures' of type 'FileSystem' to resource group 'General'
+12:23:21: Warning: Skipping '10points.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping '1d_debug.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping '1D_Noise.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping '1D_Noise2.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping '1d_SPIRAL.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping '8x8PagesSplotches2.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'ASCII.dds' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'atheneNormalMap.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'aureola.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'basic_droplet.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'BeachStones.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'blue_jaiqua.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'BumpyMetal.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'cel_shading_diffuse.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'cel_shading_edge.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'cel_shading_specular.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'checker.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Chrome.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'circuit.dds' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'clouds.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Cookie0.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Cookie1.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Cookie2.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Cookie3.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'cursor.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'dark_grid.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Dirt.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'dirt01.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'dkyellow.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'droplet.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Dr_Bunsen_Head.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'egyptrockyfull.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'flare.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'flaretrail.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'flare_alpha.dds' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'floor_ao.PNG' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'floor_bump.PNG' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'floor_diffuse.PNG' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'floor_specular.PNG' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'frost.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'fw12b.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'GLX_icon.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'grass.PNG' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'grassWalpha.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'grass_1024.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'gras_02.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'GreenSkin.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'HeatLookup.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'HeatNoise.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'img1.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'img2.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'KAMEN-stup.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'KAMEN320x240-bump.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'KAMEN320x240.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'leaf.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'LowRes.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'MRAMOR-bump.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'MRAMOR6X6.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'MtlPlat2.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'NMBalls.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'NMBumpsOut.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'NMHollyBumps.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'NMStripes.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'nm_bk.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'nm_dn.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'nm_fr.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'nm_lf.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'nm_rt.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'nm_up.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Noise.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'NoiseVolume.dds' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'normalNoiseColor.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'NPRMetallic.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'nskingr.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'ogreborder.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'ogrebordercenter.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'ogreborderUp.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'ogregui.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'ogrelogo-small.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'ogrelogo.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Panels_Diffuse.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Panels_Normal_Obj.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Panels_Normal_Tangent.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Panels_reflection.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Panels_refmask.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'particle.dds' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'penguin.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'perlinvolume.dds' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'r2skin.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'radial.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'random.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Random3D.dds' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'ribbonband.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Rocks_Diffuse.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Rocks_Normal.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Rocks_Spec.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'rockwall.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'rockwall_NH.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'RustedMetal.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'RustyBarrel.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'RustySteel.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'RZR-002.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'scr-back.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'scr-down-p.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'scr-down.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'scr-thumb.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'scr-up-p.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'scr-up.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Sepia1D.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'SmallLeaf_BP.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Smoke15Frames.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'smokecolors.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'snow_1024.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'spacesky.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'spheremap.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'spine_strips.dds' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'spotlight_image.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'steelhead.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'strugotine.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'terrain.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'terrain_detail.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'terrain_texture.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'terr_dirt-grass.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'terr_rock-dirt.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'terr_rock6.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'texmap2.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'TextureAtlasSampleOrg0.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'TextureAtlasSampleWrap0.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'tusk.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Water01.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'Water02.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'WaterNormal1.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'WaterNormal2.tga' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'waveNM.png' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'waves2.dds' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'WoodFloor043_1K_Color.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'WoodFloor043_1K_MetalRoughness.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'WoodFloor043_1K_NormalGL.jpg' because it already exists in resource group 'General'
+12:23:21: Warning: Skipping 'WoodPallet.png' because it already exists in resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/materials/textures' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/CSMShadows' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/DeferredShadingMedia' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/particle' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/packs' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/PBR' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/PCZAppMedia' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/thumbnails' of type 'FileSystem' to resource group 'General'
+12:23:21: Added resource location '../dependencies/ogre/src/Samples/Media/volumeTerrain' of type 'FileSystem' to resource group 'General'
+12:23:21: Parsing scripts for resource group General
+12:23:21: Parsing script Examples.program
+12:23:21: Program 'Ogre/BasicVertexPrograms/AmbientOneTextureGLSL' is not supported: Cannot locate resource AmbientOneTexture.glsl in resource group General.
+12:23:21: Program 'Ogre/BasicVertexPrograms/AmbientOneTextureWithUVGLSL' is not supported: Cannot locate resource AmbientOneTextureWithUV.glsl in resource group General.
+12:23:21: Program 'Ogre/BasicFragmentPrograms/DiffuseOneTextureGLSL' is not supported: Cannot locate resource DiffuseOneTexture.glsl in resource group General.
+12:23:21: Program 'Ogre/HardwareMorphAnimationGLSL' is not supported: Cannot locate resource HardwareMorphAnimationVp.glsl in resource group General.
+12:23:21: Program 'Ogre/HardwarePoseAnimationGLSL' is not supported: Cannot locate resource HardwarePoseAnimationVp.glsl in resource group General.
+12:23:21: Program 'Ogre/HardwareMorphAnimationWithNormalsGLSL' is not supported: Cannot locate resource HardwareMorphAnimationWithNormalsVp.glsl in resource group General.
+12:23:21: Program 'Ogre/HardwarePoseAnimationWithNormalsGLSL' is not supported: Cannot locate resource HardwarePoseAnimationWithNormalsVp.glsl in resource group General.
+12:23:21: Parsing script Instancing.program
+12:23:21: Program 'Ogre/Instancing_glsl_ps' is not supported: Cannot locate resource Instancing.frag in resource group General.
+12:23:21: Parsing script StdQuad_vp.program
+12:23:21: Program 'Ogre/Compositor/StdQuad_GLSL_vp' is not supported: Cannot locate resource StdQuad_vp.glsl in resource group General.
+12:23:21: Program 'Ogre/Compositor/StdQuad_Tex2_vp' is not supported: Cannot locate resource StdQuad_Tex2_vp.glsl in resource group General.
+12:23:21: Program 'Ogre/Compositor/StdQuad_Tex2a_GLSL_vp' is not supported: Cannot locate resource StdQuad_Tex2a_vp.glsl in resource group General.
+12:23:21: Program 'Ogre/Compositor/StdQuad_Tex3_GLSL_vp' is not supported: Cannot locate resource StdQuad_Tex3_vp.glsl in resource group General.
+12:23:21: Program 'Ogre/Compositor/StdQuad_Tex4_GLSL_vp' is not supported: Cannot locate resource StdQuad_Tex4_vp.glsl in resource group General.
+12:23:21: Parsing script ShadowVolumeExtude.program
+12:23:22: Parsing script deferred_post.program
+12:23:22: Program 'DeferredShading/post/Ambient_ps_pGLSL' is not supported: Cannot locate resource Ambient_ps.glsl in resource group General.
+12:23:22: Program 'DeferredShading/post/ShowNormal_ps_pGLSL' is not supported: Cannot locate resource ShowNormal_ps.glsl in resource group General.
+12:23:22: Program 'DeferredShading/post/ShowDS_ps_pGLSL' is not supported: Cannot locate resource ShowDS_ps.glsl in resource group General.
+12:23:22: Program 'DeferredShading/post/ShowColour_ps_pGLSL' is not supported: Cannot locate resource ShowColour_ps.glsl in resource group General.
+12:23:22: Program 'DeferredShading/post/LightMaterial_vs_pGLSL' is not supported: Cannot locate resource LightMaterial_vs.glsl in resource group General.
+12:23:22: Program 'DeferredShading/post/vs_pGLSL' is not supported: Cannot locate resource vs.glsl in resource group General.
+12:23:22: Parsing script ShadowCaster.program
+12:23:22: Parsing script pbr.program
+12:23:22: Parsing script AdaptivePNTrianglesTessellation.material
+12:23:22: Parsing script AdvancedGLSL.material
+12:23:22: Program 'Ogre/RasterizationOrderFp' is not supported: Cannot locate resource RasterizationOrderFp.glsl in resource group General.
+12:23:22: Parsing script ASCII.material
+12:23:22: Program 'Ogre/Compositor/ASCIIFPGLSL' is not supported: Cannot locate resource ASCIIFP.glsl in resource group General.
+12:23:22: Parsing script BlackAndWhite.material
+12:23:22: Program 'Ogre/Compositor/B&W_FP' is not supported: Cannot locate resource GrayScale.glsl in resource group General.
+12:23:22: Parsing script Bloom2.material
+12:23:22: Program 'Blur_vs_glsl' is not supported: Cannot locate resource Blur_vs.glsl in resource group General.
+12:23:22: Program 'Bloom2_ps20_glsl' is not supported: Cannot locate resource Bloom2_ps20.glsl in resource group General.
+12:23:22: Program 'BlurH_ps20_glsl' is not supported: Cannot locate resource BlurH_ps20.glsl in resource group General.
+12:23:22: Program 'BlurV_ps20_glsl' is not supported: Cannot locate resource BlurV_ps20.glsl in resource group General.
+12:23:22: Program 'BrightBloom2_ps20_glsl' is not supported: Cannot locate resource BrightBloom2_ps20.glsl in resource group General.
+12:23:22: Parsing script Compute.material
+12:23:22: Program 'Compute/CS_GLSL' is not supported: Cannot locate resource ComputeCS.glsl in resource group General.
+12:23:22: Parsing script DamagedHelmet.material
+12:23:22: Error: ScriptCompiler - reference to a non existing object in DamagedHelmet.material(2): filament.material
+12:23:22: Error: ScriptCompiler - base object not found in DamagedHelmet.material(15): Filament
+12:23:22: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(79): Parameter called u_ScaleFGDSpec does not exist. Known names are: u_BaseColorFactor u_BaseColorSampler u_Camera u_DiffuseEnvSampler u_EmissiveFactor u_EmissiveSampler u_LightColor u_LightDirection u_MetallicRoughnessSampler u_MetallicRoughnessValues u_NormalSampler u_NormalScale u_OcclusionSampler u_OcclusionStrength u_ScaleIBLAmbient u_SpecularEnvSampler u_brdfLUT 
+12:23:22: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(80): Parameter called u_ScaleDiffBaseMR does not exist. Known names are: u_BaseColorFactor u_BaseColorSampler u_Camera u_DiffuseEnvSampler u_EmissiveFactor u_EmissiveSampler u_LightColor u_LightDirection u_MetallicRoughnessSampler u_MetallicRoughnessValues u_NormalSampler u_NormalScale u_OcclusionSampler u_OcclusionStrength u_ScaleIBLAmbient u_SpecularEnvSampler u_brdfLUT 
+12:23:22: Parsing script DepthShadowmap.material
+12:23:22: Parsing script Dither.material
+12:23:22: Program 'Ogre/Compositor/Dither_GLSL_FP' is not supported: Cannot locate resource DitherFP.glsl in resource group General.
+12:23:22: Parsing script DOF.material
+12:23:22: Program 'DOF_Blur_ps' is not supported: Cannot locate resource DoF_Gaussian3x3.frag in resource group General.
+12:23:22: Program 'DOF_Blend_ps' is not supported: Cannot locate resource DoF_Blend.frag in resource group General.
+12:23:22: Parsing script Embossed.material
+12:23:22: Program 'Ogre/Compositor/Embossed_GLSL_FP' is not supported: Cannot locate resource EmbossedFp.glsl in resource group General.
+12:23:22: Parsing script Examples-Advanced.material
+12:23:22: Program 'Ogre/CelShadingVPGLSL' is not supported: Cannot locate resource Example_CelShadingVp.glsl in resource group General.
+12:23:22: Program 'Ogre/CelShadingFPGLSL' is not supported: Cannot locate resource Example_CelShadingFp.glsl in resource group General.
+12:23:22: Program 'Examples/BumpMapFPGLSL' is not supported: Cannot locate resource Example_BumpMappingFp.glsl in resource group General.
+12:23:22: Program 'Examples/BumpMapFPShadowRcvGLSL' is not supported: Cannot locate resource Example_BumpMappingShadowRcvFp.glsl in resource group General.
+12:23:22: Program 'Examples/BumpMapVPGLSL' is not supported: Cannot locate resource Example_BumpMappingVp.glsl in resource group General.
+12:23:22: Program 'Examples/BumpMapVPShadowRcvGLSL' is not supported: Cannot locate resource Example_BumpMappingShadowRcvVp.glsl in resource group General.
+12:23:22: Program 'Examples/FresnelRefractReflectFP' is not supported: Cannot locate resource Example_FresnelFp.glsl in resource group General.
+12:23:22: Program 'Examples/FresnelRefractReflectVP' is not supported: Cannot locate resource Example_FresnelVp.glsl in resource group General.
+12:23:22: Program 'Examples/TextureArrayVS' is not supported: Cannot locate resource Example_TextureArrayVS.glsl in resource group General.
+12:23:22: Program 'Examples/TextureArrayPSglsl' is not supported: Cannot locate resource Example_TextureArrayPS.glsl in resource group General.
+12:23:22: Parsing script Examples-DynTex.material
+12:23:22: Parsing script Examples-Water.material
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples-Water.material(130): overriding previous declarations of texture 'studio_garden.jpg' with different parameters
+12:23:22: Parsing script Examples.material
+12:23:22: Program 'Examples/GrassWaverFpGLSL' is not supported: Cannot locate resource GrassFp.glsl in resource group General.
+12:23:22: Program 'Examples/GrassWaverVpGLSL' is not supported: Cannot locate resource GrassVp.glsl in resource group General.
+12:23:22: Parsing script facial.material
+12:23:22: Parsing script FluidSim.material
+12:23:22: Parsing script gaussiansplat.material
+12:23:22: Program 'gsplatting_vp' is not supported: Cannot locate resource gsplat.vert in resource group General.
+12:23:22: Program 'gsplatting_fp' is not supported: Cannot locate resource gsplat.frag in resource group General.
+12:23:22: Parsing script Glass.material
+12:23:22: Program 'Ogre/Compositor/GlassFP_glsl' is not supported: Cannot locate resource GlassFP.glsl in resource group General.
+12:23:22: Parsing script Hair.material
+12:23:22: Parsing script Halftone.material
+12:23:22: Program 'Ogre/Compositor/HalftoneFPGLSL' is not supported: Cannot locate resource HalftoneFP.glsl in resource group General.
+12:23:22: Parsing script HardwareSkinningShadow.material
+12:23:22: Parsing script hdr.material
+12:23:22: Program 'Ogre/Compositor/HDR/downscale2x2LuminenceGLSL_fp' is not supported: Cannot locate resource hdr_downscale2x2luminence.glsl in resource group General.
+12:23:22: Program 'Ogre/Compositor/HDR/downscale3x3GLSL_fp' is not supported: Cannot locate resource hdr_downscale3x3.glsl in resource group General.
+12:23:22: Program 'Ogre/Compositor/HDR/downscale3x3brightpassGLSL_fp' is not supported: Cannot locate resource hdr_downscale3x3brightpass.glsl in resource group General.
+12:23:22: Program 'Ogre/Compositor/HDR/bloomGLSL_fp' is not supported: Cannot locate resource hdr_bloom.glsl in resource group General.
+12:23:22: Program 'Ogre/Compositor/HDR/finaltonemappingGLSL_fp' is not supported: Cannot locate resource hdr_finalToneMapping.glsl in resource group General.
+12:23:22: Parsing script HeatVision.material
+12:23:22: Program 'Fury/HeatVision/HeatCaster_GLSL_vp' is not supported: Cannot locate resource HeatCasterVp.glsl in resource group General.
+12:23:22: Program 'Fury/HeatVision/HeatCaster_GLSL_fp' is not supported: Cannot locate resource HeatCasterFp.glsl in resource group General.
+12:23:22: Program 'Fury/HeatVision/ColdCaster_GLSL_vp' is not supported: Cannot locate resource ColdCasterVp.glsl in resource group General.
+12:23:22: Program 'Fury/HeatVision/ColdCaster_GLSL_fp' is not supported: Cannot locate resource ColdCasterFp.glsl in resource group General.
+12:23:22: Program 'Fury/HeatVision/LightToHeat_GLSL_fp' is not supported: Cannot locate resource LightToHeatFp.glsl in resource group General.
+12:23:22: Program 'Fury/HeatVision/Blur_GLSL_fp' is not supported: Cannot locate resource HeatBlurFp.glsl in resource group General.
+12:23:22: Parsing script HWInstancing.material
+12:23:22: Parsing script HW_VTFInstancing.material
+12:23:22: Program 'Ogre/Instancing/HW_VTF_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF/HW/shadow_caster_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/HW_VTF_dq_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF/HW/shadow_caster_dq_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/HW_VTF_dq_two_weights_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF/HW/shadow_caster_dq_two_weights_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/shadow_caster_glsl_ps' is not supported: Cannot locate resource pssmCasterFp.glsl in resource group General.
+12:23:22: Parsing script HW_VTF_LUTInstancing.material
+12:23:22: Program 'Ogre/Instancing/HW_VTF_LUT_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF/HW/LUT/shadow_caster_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/HW_VTF_LUT_dq_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF/HW/LUT/shadow_caster_dq_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/HW_VTF_LUT_dq_two_weights_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF/HW/LUT/shadow_caster_dq_two_weights_glsl_vs' is not supported: Cannot locate resource HW_VTFInstancing.vert in resource group General.
+12:23:22: Parsing script Invert.material
+12:23:22: Program 'Ogre/Compositor/Invert_GLSL_FP' is not supported: Cannot locate resource InvertFP.glsl in resource group General.
+12:23:22: Parsing script Island.material
+12:23:22: Parsing script IsoSurf.material
+12:23:22: Program 'Ogre/Isosurf/SampleFieldVS_GLSL' is not supported: Cannot locate resource IsosurfVS.glsl in resource group General.
+12:23:22: Program 'Ogre/Isosurf/TessellateTetrahedraGS_GLSL' is not supported: Cannot locate resource IsosurfGS.glsl in resource group General.
+12:23:22: Program 'Ogre/Isosurf/MetaballPS_GLSL' is not supported: Cannot locate resource IsosurfFS.glsl in resource group General.
+12:23:22: Parsing script Laplace.material
+12:23:22: Program 'Ogre/Compositor/Laplace_GLSL_FP' is not supported: Cannot locate resource LaplaceFP.glsl in resource group General.
+12:23:22: Parsing script LigthShafts.material
+12:23:22: Program 'LightShafts_VP' is not supported: Cannot locate resource LightShafts.vert in resource group General.
+12:23:22: Program 'LightShafts_FP' is not supported: Cannot locate resource LightShafts.frag in resource group General.
+12:23:22: Parsing script MotionBlur.material
+12:23:22: Program 'Ogre/Compositor/Combine_GLSL_fp' is not supported: Cannot locate resource Combine_fp.glsl in resource group General.
+12:23:22: Parsing script NightVision.material
+12:23:22: Program 'Ogre/Compositor/NightVisionFPGLSL' is not supported: Cannot locate resource NightVisionFP.glsl in resource group General.
+12:23:22: Parsing script Ocean.material
+12:23:22: Program 'GLSL/OceanVS' is not supported: Cannot locate resource oceanGLSL.vert in resource group General.
+12:23:22: Program 'GLSL/OceanFS' is not supported: Cannot locate resource oceanGLSL.frag in resource group General.
+12:23:22: Program 'GLSL/Ocean2VS' is not supported: Cannot locate resource Ocean2GLSL.vert in resource group General.
+12:23:22: Program 'GLSL/Ocean2FS' is not supported: Cannot locate resource Ocean2GLSL.frag in resource group General.
+12:23:22: Parsing script OffsetMapping.material
+12:23:22: Parsing script Ogre.material
+12:23:22: Parsing script OldMovie.material
+12:23:22: Program 'Ogre/Compositor/OldMovie_GLSL_FP' is not supported: Cannot locate resource OldMovieFP.glsl in resource group General.
+12:23:22: Parsing script OldTV.material
+12:23:22: Program 'Ogre/Compositor/OldTV_FPGLSL' is not supported: Cannot locate resource OldTV.glsl in resource group General.
+12:23:22: Parsing script ParticleGS.material
+12:23:22: Program 'Ogre/ParticleGS/GenerateVSglsl' is not supported: Cannot locate resource ParticleGS_GenerateVS.glsl in resource group General.
+12:23:22: Program 'Ogre/ParticleGS/GenerateGSglsl' is not supported: Cannot locate resource ParticleGS_GenerateGS.glsl in resource group General.
+12:23:22: Program 'Ogre/ParticleGS/DisplayVSglsl' is not supported: Cannot locate resource ParticleGS_DisplayVS.glsl in resource group General.
+12:23:22: Program 'Ogre/ParticleGS/DisplayPSglsl' is not supported: Cannot locate resource ParticleGS_DisplayFS.glsl in resource group General.
+12:23:22: Parsing script Posterize.material
+12:23:22: Program 'Ogre/Compositor/Posterize_GLSL_FP' is not supported: Cannot locate resource PosterizeFP.glsl in resource group General.
+12:23:22: Parsing script pssm.material
+12:23:22: Parsing script RadialBlur.material
+12:23:22: Program 'Radial_Blur_GLSL_ps' is not supported: Cannot locate resource Radial_Blur_FP.glsl in resource group General.
+12:23:22: Parsing script RTShaderSystem.material
+12:23:22: Parsing script ShaderInstancing.material
+12:23:22: Parsing script SharpenEdges.material
+12:23:22: Program 'Ogre/Compositor/SharpenEdgesFP_glsl' is not supported: Cannot locate resource SharpenEdgesFP.glsl in resource group General.
+12:23:22: Parsing script ShowVertexAttributes.material
+12:23:22: Program 'Examples/ShowTangents_vGLSL' is not supported: Cannot locate resource ShowTangents.glsl in resource group General.
+12:23:22: Program 'Examples/ShowUV_pGLSL' is not supported: Cannot locate resource ShowUV.glsl in resource group General.
+12:23:22: Program 'Examples/ShowUVdir3D_pGLSL' is not supported: Cannot locate resource ShowUVdir3D.glsl in resource group General.
+12:23:22: Parsing script sibenik.material
+12:23:22: Parsing script smoke.material
+12:23:22: Parsing script TerrainTessellation.material
+12:23:22: Parsing script Tessellation.material
+12:23:22: Program 'Ogre/Tessellation/TessellationHullProgramGLSL' is not supported: Cannot locate resource TessellationTh.glsl in resource group General.
+12:23:22: Program 'Ogre/Tessellation/TessellationDomainProgramGLSL' is not supported: Cannot locate resource TessellationTd.glsl in resource group General.
+12:23:22: Program 'Ogre/Tessellation/VertexProgramGLSL' is not supported: Cannot locate resource TessellationVp.glsl in resource group General.
+12:23:22: Program 'Ogre/Tessellation/FragmentProgramGLSL' is not supported: Cannot locate resource TessellationFp.glsl in resource group General.
+12:23:22: Parsing script Tiling.material
+12:23:22: Program 'Ogre/Compositor/Tiling_GLSL_FP' is not supported: Cannot locate resource TilingFP.glsl in resource group General.
+12:23:22: Parsing script VTFInstancing.material
+12:23:22: Program 'Ogre/Instancing/VTF_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF/shadow_caster_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF_dq_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF/shadow_caster_dq_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF_dq_two_weights_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
+12:23:22: Program 'Ogre/Instancing/VTF/shadow_caster_dq_two_weights_glsl_vs' is not supported: Cannot locate resource VTFInstancing.vert in resource group General.
+12:23:22: Parsing script WBOIT.material
+12:23:22: Program 'Compositor/wboitFP' is not supported: Cannot locate resource wboit.frag in resource group General.
+12:23:22: Parsing script Shadow.material
+12:23:22: Parsing script RTSSamplers.material
+12:23:22: Parsing script CSMShadows.material
+12:23:22: Parsing script deferreddemo.material
+12:23:22: Parsing script deferred_post.material
+12:23:22: Parsing script deferred_post_minilight.material
+12:23:22: Parsing script ShadowCaster.material
+12:23:22: Parsing script ssao.material
+12:23:22: Parsing script glTF2_PBR.material
+12:23:22: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(37): overriding previous declarations of texture 'black.png' with different parameters
+12:23:22: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(79): Parameter called u_ScaleFGDSpec does not exist. Known names are: u_BaseColorFactor u_BaseColorSampler u_Camera u_DiffuseEnvSampler u_EmissiveFactor u_EmissiveSampler u_LightColor u_LightDirection u_MetallicRoughnessSampler u_MetallicRoughnessValues u_NormalSampler u_NormalScale u_OcclusionSampler u_OcclusionStrength u_ScaleIBLAmbient u_SpecularEnvSampler u_brdfLUT 
+12:23:22: Error: ScriptCompiler - invalid parameters in glTF2_PBR.material(80): Parameter called u_ScaleDiffBaseMR does not exist. Known names are: u_BaseColorFactor u_BaseColorSampler u_Camera u_DiffuseEnvSampler u_EmissiveFactor u_EmissiveSampler u_LightColor u_LightDirection u_MetallicRoughnessSampler u_MetallicRoughnessValues u_NormalSampler u_NormalScale u_OcclusionSampler u_OcclusionStrength u_ScaleIBLAmbient u_SpecularEnvSampler u_brdfLUT 
+12:23:22: Parsing script ROOM.material
+12:23:22: Parsing script triplanarReference.material
+12:23:22: Parsing script emitted_emitter.particle
+12:23:22: Error: ScriptCompiler - invalid parameters in emitted_emitter.particle(14): Cannot find emitter type 'Box'
+12:23:22: Error: ScriptCompiler - invalid parameters in emitted_emitter.particle(26): Cannot find emitter type 'Point'
+12:23:22: Error: ScriptCompiler - invalid parameters in emitted_emitter.particle(40): Cannot find affector type 'LinearForce'
+12:23:22: Error: ScriptCompiler - invalid parameters in emitted_emitter.particle(47): Cannot find affector type 'ColourInterpolator'
+12:23:22: Parsing script Examples-Water.particle
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples-Water.particle(14): Cannot find emitter type 'Box'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples-Water.particle(29): Cannot find affector type 'LinearForce'
+12:23:22: Parsing script Examples.particle
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(15): Cannot find emitter type 'Box'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(30): Cannot find affector type 'LinearForce'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(37): Cannot find affector type 'ColourFader'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(57): Cannot find emitter type 'Point'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(70): Cannot find affector type 'LinearForce'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(77): Cannot find affector type 'ColourFader'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(99): Cannot find emitter type 'Box'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(112): Cannot find affector type 'LinearForce'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(130): Cannot find emitter type 'Point'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(142): Cannot find affector type 'ColourFader'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(159): Cannot find emitter type 'Point'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(171): Cannot find affector type 'ColourFader'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(193): Cannot find emitter type 'Box'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(210): Cannot find affector type 'LinearForce'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(217): Cannot find affector type 'ColourFader2'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(233): Cannot find affector type 'Rotator'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(255): Cannot find emitter type 'Box'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(281): Cannot find affector type 'ColourFader'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(289): Cannot find affector type 'DeflectorPlane'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(296): Cannot find affector type 'DeflectorPlane'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(303): Cannot find affector type 'DeflectorPlane'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(310): Cannot find affector type 'DeflectorPlane'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(317): Cannot find affector type 'DeflectorPlane'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(324): Cannot find affector type 'DeflectorPlane'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(331): Cannot find affector type 'DirectionRandomiser'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(350): Cannot find emitter type 'Box'
+12:23:22: Error: ScriptCompiler - invalid parameters in Examples.particle(376): Cannot find affector type 'DirectionRandomiser'
+12:23:22: Parsing script smoke.particle
+12:23:22: Error: ScriptCompiler - invalid parameters in smoke.particle(16): Cannot find emitter type 'Point'
+12:23:22: Error: ScriptCompiler - invalid parameters in smoke.particle(27): Cannot find affector type 'TextureAnimator'
+12:23:22: Error: ScriptCompiler - invalid parameters in smoke.particle(34): Cannot find affector type 'ColourImage'
+12:23:22: Error: ScriptCompiler - invalid parameters in smoke.particle(39): Cannot find affector type 'Scaler'
+12:23:22: Parsing script Examples.compositor
+12:23:22: Parsing script deferred.compositor
+12:23:22: Parsing script ssao.compositor
+12:23:22: Finished parsing scripts for resource group General
+12:23:22: Creating resources for group General
+12:23:22: All done
+12:23:22: Parsing scripts for resource group OgreAutodetect
+12:23:22: Finished parsing scripts for resource group OgreAutodetect
+12:23:22: Creating resources for group OgreAutodetect
+12:23:22: All done
+12:23:22: Parsing scripts for resource group OgreInternal
+12:23:22: Finished parsing scripts for resource group OgreInternal
+12:23:22: Creating resources for group OgreInternal
+12:23:22: All done
+12:23:22: Mesh: Loading ogrehead.mesh.
+12:23:22: Error: preparing texture 'GreenSkin.jpg'. Texture layer will be blank: Can not find codec for 'jpg' format.
 Supported formats are: astc dds ktx mesh pkm.
-11:49:18: Error: preparing texture 'spheremap.png'. Texture layer will be blank: Can not find codec for 'png' format.
+12:23:22: Error: preparing texture 'spheremap.png'. Texture layer will be blank: Can not find codec for 'png' format.
 Supported formats are: astc dds ktx mesh pkm.
-11:49:18: Error: preparing texture 'tusk.jpg'. Texture layer will be blank: Can not find codec for 'jpg' format.
+12:23:22: Error: preparing texture 'tusk.jpg'. Texture layer will be blank: Can not find codec for 'jpg' format.
 Supported formats are: astc dds ktx mesh pkm.
-11:49:18: RTSS: using f896189b37643c96c83ced170aa32a97_VS for Pass 0 of 'DamagedHelmet_RTSS'
-11:49:18: RTSS: using 1cbeae10d9bfda7f10e5bdf4e114d41a_FS for Pass 0 of 'DamagedHelmet_RTSS'
-11:49:18: RTSS: using 3dae229bb94e5aa423f7accd0d9e7c8e_VS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/RockWall'
-11:49:18: RTSS: using 299c88707230b0fb0fee1e8f6fc2f9e5_FS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/RockWall'
-11:49:18: RTSS: using 0744a3c1c82f86f714fc46e54c71a422_VS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/Athene'
-11:49:18: RTSS: using 4530d01984d63a74fc0def52abdb9e51_FS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/Athene'
-11:49:18: RTSS: using 3dae229bb94e5aa423f7accd0d9e7c8e_VS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/RockWall/PCF'
-11:49:18: RTSS: using 861ec1aa275721b46d6bdf1d372051b7_FS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/RockWall/PCF'
-11:49:18: RTSS: using 0744a3c1c82f86f714fc46e54c71a422_VS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/Athene/PCF'
-11:49:18: RTSS: using f30484cbbe7f7a073b0f3d2e8a4b25a7_FS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/Athene/PCF'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'Examples/BumpMapping/MultiLightSpecular'
-11:49:18: RTSS: using b395c51b01e2d98f1287cf894e7e8549_FS for Pass 0 of 'Examples/BumpMapping/MultiLightSpecular'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'Examples/BumpMapping/MultiLightTangentParity'
-11:49:18: RTSS: using 29ec4193bcf6e7045a81b14f15ba8e2f_FS for Pass 0 of 'Examples/BumpMapping/MultiLightTangentParity'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'Examples/Athene/NormalMappedSpecular'
-11:49:18: RTSS: using b395c51b01e2d98f1287cf894e7e8549_FS for Pass 0 of 'Examples/Athene/NormalMappedSpecular'
-11:49:18: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 1 of 'Examples/Athene/NormalMappedSpecular'
-11:49:18: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 1 of 'Examples/Athene/NormalMappedSpecular'
-11:49:18: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 2 of 'Examples/Athene/NormalMappedSpecular'
-11:49:18: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 2 of 'Examples/Athene/NormalMappedSpecular'
-11:49:18: RTSS: using 9c44daf07329bbfde14bf299a6544610_VS for Pass 0 of 'Examples/WaterStream/OIT'
-11:49:18: RTSS: using 43cd726546553cb478d703020a4c019a_FS for Pass 0 of 'Examples/WaterStream/OIT'
-11:49:18: RTSS: using 8b2283f4753f77b999ea33ebdee366aa_VS for Pass 0 of 'jaiqua'
-11:49:18: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 0 of 'jaiqua'
-11:49:18: RTSS: using f896189b37643c96c83ced170aa32a97_VS for Pass 0 of 'Examples/WoodenFloor'
-11:49:18: RTSS: using fe745bb1ff289b9fdff45b026d6652e7_FS for Pass 0 of 'Examples/WoodenFloor'
-11:49:18: RTSS: using fd828641bf9cf43daa07a3fe3e82f434_VS for Pass 0 of 'Examples/PBR_Sphere'
-11:49:18: RTSS: using 06a32f1e255cbe02beedaf65dda542f0_FS for Pass 0 of 'Examples/PBR_Sphere'
-11:49:18: RTSS: using 889dfe871dbb3b483defc0447fd18e6f_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_1weight'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_1weight'
-11:49:18: RTSS: using 42b94e8902c280816fb2c6e5e1c6f412_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_2weight'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_2weight'
-11:49:18: RTSS: using d065df555720b1604f44b660ec748e74_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_3weight'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_3weight'
-11:49:18: RTSS: using 45f6429b440a6bcf4577e16a63803b4e_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_4weight'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_4weight'
-11:49:18: RTSS: using fe05b30705d115032250c11d526aa308_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_1weight'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_1weight'
-11:49:18: RTSS: using 03383dd1be134487f269fa78fcbe5699_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_2weight'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_2weight'
-11:49:18: RTSS: using 5e43315ee34d4fcd8c0c9136ed9ba12d_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_3weight'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_3weight'
-11:49:18: RTSS: using ed9cfbe61d15f9f68a9d783c3bb955ff_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_4weight'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_4weight'
-11:49:18: RTSS: using fda1cca1149174e306a09cdd29b72337_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_1weight_twophase'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_1weight_twophase'
-11:49:18: RTSS: using aa5a98f99254527a9acabcece76a08ed_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_2weight_twophase'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_2weight_twophase'
-11:49:18: RTSS: using 71e510fb5783b66044b32d53ddcd6800_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_3weight_twophase'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_3weight_twophase'
-11:49:18: RTSS: using 6b5bd92de28f55a776b3f85de9498495_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_4weight_twophase'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_4weight_twophase'
-11:49:18: RTSS: using e0de737e3acd7e8bf59160cde52e8bda_VS for Pass 0 of 'Examples/Instancing/HWBasic/shadow_caster'
-11:49:18: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'Examples/Instancing/HWBasic/shadow_caster'
-11:49:18: RTSS: using 3608db988beb5adff0264de867974809_VS for Pass 0 of 'Examples/Instancing/HWBasic/Robot'
-11:49:18: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/HWBasic/Robot'
-11:49:18: RTSS: using 3608db988beb5adff0264de867974809_VS for Pass 0 of 'Examples/Instancing/HWBasic/spine'
-11:49:18: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/HWBasic/spine'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'RTSS/OffsetMapping'
-11:49:18: RTSS: using 2192815b1dbe0ad3b19e24f50be79514_FS for Pass 0 of 'RTSS/OffsetMapping'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'RTSS/ParallaxOcclusionMapping'
-11:49:18: RTSS: using b0aa827ff8573922cee85922a68aa1dc_FS for Pass 0 of 'RTSS/ParallaxOcclusionMapping'
-11:49:18: RTSS: using c3a1b4916702186673e1d8a35c5d7495_VS for Pass 0 of 'Examples/OffsetMapping/Specular'
-11:49:18: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Examples/OffsetMapping/Specular'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 1 of 'Examples/OffsetMapping/Specular'
-11:49:18: RTSS: using 2192815b1dbe0ad3b19e24f50be79514_FS for Pass 1 of 'Examples/OffsetMapping/Specular'
-11:49:18: RTSS: using 0744a3c1c82f86f714fc46e54c71a422_VS for Pass 0 of 'Examples/OffsetMapping/IntegratedShadows'
-11:49:18: RTSS: using a5cfc5ae110f45c4e414cb654fb0cdb4_FS for Pass 0 of 'Examples/OffsetMapping/IntegratedShadows'
-11:49:18: RTSS: using ffab4d503ba305e68bff5be446df3571_VS for Pass 0 of 'PSSM/shadow_caster'
-11:49:18: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'PSSM/shadow_caster'
-11:49:18: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'RTSS/PerPixel_SinglePass'
-11:49:18: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'RTSS/PerPixel_SinglePass'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'RTSS/NormalMapping_SinglePass'
-11:49:18: RTSS: using b395c51b01e2d98f1287cf894e7e8549_FS for Pass 0 of 'RTSS/NormalMapping_SinglePass'
-11:49:18: RTSS: using 1992f23637786dd894b71b233a343280_VS for Pass 0 of 'RTSS/NormalMapping_MultiPass'
-11:49:18: RTSS: using 105079b61983e6948e481e0307efcb65_FS for Pass 0 of 'RTSS/NormalMapping_MultiPass'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 1 of 'RTSS/NormalMapping_MultiPass'
-11:49:18: RTSS: using 823f6c5efce8a29e78c32b4ac4d2c653_FS for Pass 1 of 'RTSS/NormalMapping_MultiPass'
-11:49:18: RTSS: using 95e780da881b564a588952a615c66148_VS for Pass 2 of 'RTSS/NormalMapping_MultiPass'
-11:49:18: RTSS: using abca7340278d6593c5ad4ebd199feb2f_FS for Pass 2 of 'RTSS/NormalMapping_MultiPass'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'RTSS/Athene/NormalMapping_SinglePass'
-11:49:18: RTSS: using b395c51b01e2d98f1287cf894e7e8549_FS for Pass 0 of 'RTSS/Athene/NormalMapping_SinglePass'
-11:49:18: RTSS: using 1992f23637786dd894b71b233a343280_VS for Pass 0 of 'RTSS/Athene/NormalMapping_MultiPass'
-11:49:18: RTSS: using 105079b61983e6948e481e0307efcb65_FS for Pass 0 of 'RTSS/Athene/NormalMapping_MultiPass'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 1 of 'RTSS/Athene/NormalMapping_MultiPass'
-11:49:18: RTSS: using 823f6c5efce8a29e78c32b4ac4d2c653_FS for Pass 1 of 'RTSS/Athene/NormalMapping_MultiPass'
-11:49:18: RTSS: using 95e780da881b564a588952a615c66148_VS for Pass 2 of 'RTSS/Athene/NormalMapping_MultiPass'
-11:49:18: RTSS: using abca7340278d6593c5ad4ebd199feb2f_FS for Pass 2 of 'RTSS/Athene/NormalMapping_MultiPass'
-11:49:18: RTSS: using 1992f23637786dd894b71b233a343280_VS for Pass 0 of 'RTSS/NormalMapping_MultiPass_2lights'
-11:49:18: RTSS: using 105079b61983e6948e481e0307efcb65_FS for Pass 0 of 'RTSS/NormalMapping_MultiPass_2lights'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 1 of 'RTSS/NormalMapping_MultiPass_2lights'
-11:49:18: RTSS: using c65187adb2f46a13e51bea78cfc71041_FS for Pass 1 of 'RTSS/NormalMapping_MultiPass_2lights'
-11:49:18: RTSS: using 95e780da881b564a588952a615c66148_VS for Pass 2 of 'RTSS/NormalMapping_MultiPass_2lights'
-11:49:18: RTSS: using abca7340278d6593c5ad4ebd199feb2f_FS for Pass 2 of 'RTSS/NormalMapping_MultiPass_2lights'
-11:49:18: RTSS: using 7e4f0ec587a7909c354d9ecb23e74251_VS for Pass 0 of 'RTSS/LayeredBlending'
-11:49:18: RTSS: using 01ecc59abca6155caa165c19a14b653a_FS for Pass 0 of 'RTSS/LayeredBlending'
-11:49:18: RTSS: using c988eae1f2e9fcc835fe30f2c1112ef7_VS for Pass 0 of 'Ogre/RTShader/TriplanarTexturing'
-11:49:18: RTSS: using 94ff3d4a9bca826a9de749c3838674f7_FS for Pass 0 of 'Ogre/RTShader/TriplanarTexturing'
-11:49:18: RTSS: using 7ec55ab62407385369a07b963a992c55_VS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster'
-11:49:18: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster'
-11:49:18: RTSS: using 114d6ae2f4888aa3e95408031b8f13c4_VS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster_dq'
-11:49:18: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster_dq'
-11:49:18: RTSS: using 114d6ae2f4888aa3e95408031b8f13c4_VS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster_dq_two_weights'
-11:49:18: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster_dq_two_weights'
-11:49:18: RTSS: using dda603520da0a66af55fad6f1b08b80e_VS for Pass 0 of 'Examples/Instancing/RTSS/Robot'
-11:49:18: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/RTSS/Robot'
-11:49:18: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'Examples/Instancing/RTSS/Robot_dq'
-11:49:18: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/RTSS/Robot_dq'
-11:49:18: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'Examples/Instancing/RTSS/spine_dq_two_weights'
-11:49:18: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/RTSS/spine_dq_two_weights'
-11:49:18: RTSS: using 49c1d6ea44edad32244ad6c8d512c15f_VS for Pass 0 of 'Examples/ShowNormals'
-11:49:18: RTSS: using e3828ab12150a03ec729061e8580ffa2_FS for Pass 0 of 'Examples/ShowNormals'
-11:49:18: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'DeferredDemo/RockWall'
-11:49:18: RTSS: using 6d0d62f7de9b7c37c914ab15a4e27e11_FS for Pass 0 of 'DeferredDemo/RockWall'
-11:49:19: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'DeferredDemo/DeferredAthena'
-11:49:19: RTSS: using 976285c605e6b0c0620fca537dacc59f_FS for Pass 0 of 'DeferredDemo/DeferredAthena'
-11:49:19: RTSS: using eed36cd7864ed711722f7106cf00234b_VS for Pass 0 of 'triplanarReference'
-11:49:19: RTSS: using 3fbeb6b01485d895163bad542e411c74_FS for Pass 0 of 'triplanarReference'
-11:49:19: RTSS: using c3a1b4916702186673e1d8a35c5d7495_VS for Pass 0 of 'Ogre/Eyes'
-11:49:19: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/Eyes'
-11:49:19: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'Ogre/Skin'
-11:49:19: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 0 of 'Ogre/Skin'
-11:49:19: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'Ogre/Earring'
-11:49:19: RTSS: using 613f58d63015e37c60314ea034389ed6_FS for Pass 0 of 'Ogre/Earring'
-11:49:19: RTSS: using 17935eaec08971d9c64a7c18b2e4dcda_VS for Pass 0 of 'Ogre/Tusks'
-11:49:19: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 0 of 'Ogre/Tusks'
-11:49:19: Texture 'Warning': Loading 1 faces(PF_R5G6B5,8x8x1) with 3 hardware generated mipmaps from Image. Internal format is PF_R5G6B5,8x8x1.
+12:23:22: RTSS: using f896189b37643c96c83ced170aa32a97_VS for Pass 0 of 'DamagedHelmet_RTSS'
+12:23:22: RTSS: using 1cbeae10d9bfda7f10e5bdf4e114d41a_FS for Pass 0 of 'DamagedHelmet_RTSS'
+12:23:22: RTSS: using 3dae229bb94e5aa423f7accd0d9e7c8e_VS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/RockWall'
+12:23:22: RTSS: using 299c88707230b0fb0fee1e8f6fc2f9e5_FS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/RockWall'
+12:23:22: RTSS: using 0744a3c1c82f86f714fc46e54c71a422_VS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/Athene'
+12:23:22: RTSS: using 4530d01984d63a74fc0def52abdb9e51_FS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/Athene'
+12:23:22: RTSS: using 3dae229bb94e5aa423f7accd0d9e7c8e_VS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/RockWall/PCF'
+12:23:22: RTSS: using 861ec1aa275721b46d6bdf1d372051b7_FS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/RockWall/PCF'
+12:23:22: RTSS: using 0744a3c1c82f86f714fc46e54c71a422_VS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/Athene/PCF'
+12:23:22: RTSS: using f30484cbbe7f7a073b0f3d2e8a4b25a7_FS for Pass 0 of 'Ogre/DepthShadowmap/Receiver/Athene/PCF'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'Examples/BumpMapping/MultiLightSpecular'
+12:23:22: RTSS: using b395c51b01e2d98f1287cf894e7e8549_FS for Pass 0 of 'Examples/BumpMapping/MultiLightSpecular'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'Examples/BumpMapping/MultiLightTangentParity'
+12:23:22: RTSS: using 29ec4193bcf6e7045a81b14f15ba8e2f_FS for Pass 0 of 'Examples/BumpMapping/MultiLightTangentParity'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'Examples/Athene/NormalMappedSpecular'
+12:23:22: RTSS: using b395c51b01e2d98f1287cf894e7e8549_FS for Pass 0 of 'Examples/Athene/NormalMappedSpecular'
+12:23:22: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 1 of 'Examples/Athene/NormalMappedSpecular'
+12:23:22: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 1 of 'Examples/Athene/NormalMappedSpecular'
+12:23:22: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 2 of 'Examples/Athene/NormalMappedSpecular'
+12:23:22: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 2 of 'Examples/Athene/NormalMappedSpecular'
+12:23:22: RTSS: using 9c44daf07329bbfde14bf299a6544610_VS for Pass 0 of 'Examples/WaterStream/OIT'
+12:23:22: RTSS: using 43cd726546553cb478d703020a4c019a_FS for Pass 0 of 'Examples/WaterStream/OIT'
+12:23:22: RTSS: using 8b2283f4753f77b999ea33ebdee366aa_VS for Pass 0 of 'jaiqua'
+12:23:22: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 0 of 'jaiqua'
+12:23:22: RTSS: using f896189b37643c96c83ced170aa32a97_VS for Pass 0 of 'Examples/WoodenFloor'
+12:23:22: RTSS: using fe745bb1ff289b9fdff45b026d6652e7_FS for Pass 0 of 'Examples/WoodenFloor'
+12:23:22: RTSS: using fd828641bf9cf43daa07a3fe3e82f434_VS for Pass 0 of 'Examples/PBR_Sphere'
+12:23:22: RTSS: using 06a32f1e255cbe02beedaf65dda542f0_FS for Pass 0 of 'Examples/PBR_Sphere'
+12:23:22: RTSS: using 889dfe871dbb3b483defc0447fd18e6f_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_1weight'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_1weight'
+12:23:22: RTSS: using 42b94e8902c280816fb2c6e5e1c6f412_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_2weight'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_2weight'
+12:23:22: RTSS: using d065df555720b1604f44b660ec748e74_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_3weight'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_3weight'
+12:23:22: RTSS: using 45f6429b440a6bcf4577e16a63803b4e_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_4weight'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_skinning_4weight'
+12:23:22: RTSS: using fe05b30705d115032250c11d526aa308_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_1weight'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_1weight'
+12:23:22: RTSS: using 03383dd1be134487f269fa78fcbe5699_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_2weight'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_2weight'
+12:23:22: RTSS: using 5e43315ee34d4fcd8c0c9136ed9ba12d_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_3weight'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_3weight'
+12:23:22: RTSS: using ed9cfbe61d15f9f68a9d783c3bb955ff_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_4weight'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_4weight'
+12:23:22: RTSS: using fda1cca1149174e306a09cdd29b72337_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_1weight_twophase'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_1weight_twophase'
+12:23:22: RTSS: using aa5a98f99254527a9acabcece76a08ed_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_2weight_twophase'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_2weight_twophase'
+12:23:22: RTSS: using 71e510fb5783b66044b32d53ddcd6800_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_3weight_twophase'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_3weight_twophase'
+12:23:22: RTSS: using 6b5bd92de28f55a776b3f85de9498495_VS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_4weight_twophase'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/RTShader/shadow_caster_dq_skinning_4weight_twophase'
+12:23:22: RTSS: using e0de737e3acd7e8bf59160cde52e8bda_VS for Pass 0 of 'Examples/Instancing/HWBasic/shadow_caster'
+12:23:22: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'Examples/Instancing/HWBasic/shadow_caster'
+12:23:22: RTSS: using 3608db988beb5adff0264de867974809_VS for Pass 0 of 'Examples/Instancing/HWBasic/Robot'
+12:23:22: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/HWBasic/Robot'
+12:23:22: RTSS: using 3608db988beb5adff0264de867974809_VS for Pass 0 of 'Examples/Instancing/HWBasic/spine'
+12:23:22: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/HWBasic/spine'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'RTSS/OffsetMapping'
+12:23:22: RTSS: using 2192815b1dbe0ad3b19e24f50be79514_FS for Pass 0 of 'RTSS/OffsetMapping'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'RTSS/ParallaxOcclusionMapping'
+12:23:22: RTSS: using b0aa827ff8573922cee85922a68aa1dc_FS for Pass 0 of 'RTSS/ParallaxOcclusionMapping'
+12:23:22: RTSS: using c3a1b4916702186673e1d8a35c5d7495_VS for Pass 0 of 'Examples/OffsetMapping/Specular'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Examples/OffsetMapping/Specular'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 1 of 'Examples/OffsetMapping/Specular'
+12:23:22: RTSS: using 2192815b1dbe0ad3b19e24f50be79514_FS for Pass 1 of 'Examples/OffsetMapping/Specular'
+12:23:22: RTSS: using 0744a3c1c82f86f714fc46e54c71a422_VS for Pass 0 of 'Examples/OffsetMapping/IntegratedShadows'
+12:23:22: RTSS: using a5cfc5ae110f45c4e414cb654fb0cdb4_FS for Pass 0 of 'Examples/OffsetMapping/IntegratedShadows'
+12:23:22: RTSS: using ffab4d503ba305e68bff5be446df3571_VS for Pass 0 of 'PSSM/shadow_caster'
+12:23:22: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'PSSM/shadow_caster'
+12:23:22: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'RTSS/PerPixel_SinglePass'
+12:23:22: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'RTSS/PerPixel_SinglePass'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'RTSS/NormalMapping_SinglePass'
+12:23:22: RTSS: using b395c51b01e2d98f1287cf894e7e8549_FS for Pass 0 of 'RTSS/NormalMapping_SinglePass'
+12:23:22: RTSS: using 1992f23637786dd894b71b233a343280_VS for Pass 0 of 'RTSS/NormalMapping_MultiPass'
+12:23:22: RTSS: using 105079b61983e6948e481e0307efcb65_FS for Pass 0 of 'RTSS/NormalMapping_MultiPass'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 1 of 'RTSS/NormalMapping_MultiPass'
+12:23:22: RTSS: using 823f6c5efce8a29e78c32b4ac4d2c653_FS for Pass 1 of 'RTSS/NormalMapping_MultiPass'
+12:23:22: RTSS: using 95e780da881b564a588952a615c66148_VS for Pass 2 of 'RTSS/NormalMapping_MultiPass'
+12:23:22: RTSS: using abca7340278d6593c5ad4ebd199feb2f_FS for Pass 2 of 'RTSS/NormalMapping_MultiPass'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'RTSS/Athene/NormalMapping_SinglePass'
+12:23:22: RTSS: using b395c51b01e2d98f1287cf894e7e8549_FS for Pass 0 of 'RTSS/Athene/NormalMapping_SinglePass'
+12:23:22: RTSS: using 1992f23637786dd894b71b233a343280_VS for Pass 0 of 'RTSS/Athene/NormalMapping_MultiPass'
+12:23:22: RTSS: using 105079b61983e6948e481e0307efcb65_FS for Pass 0 of 'RTSS/Athene/NormalMapping_MultiPass'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 1 of 'RTSS/Athene/NormalMapping_MultiPass'
+12:23:22: RTSS: using 823f6c5efce8a29e78c32b4ac4d2c653_FS for Pass 1 of 'RTSS/Athene/NormalMapping_MultiPass'
+12:23:22: RTSS: using 95e780da881b564a588952a615c66148_VS for Pass 2 of 'RTSS/Athene/NormalMapping_MultiPass'
+12:23:22: RTSS: using abca7340278d6593c5ad4ebd199feb2f_FS for Pass 2 of 'RTSS/Athene/NormalMapping_MultiPass'
+12:23:22: RTSS: using 1992f23637786dd894b71b233a343280_VS for Pass 0 of 'RTSS/NormalMapping_MultiPass_2lights'
+12:23:22: RTSS: using 105079b61983e6948e481e0307efcb65_FS for Pass 0 of 'RTSS/NormalMapping_MultiPass_2lights'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 1 of 'RTSS/NormalMapping_MultiPass_2lights'
+12:23:22: RTSS: using c65187adb2f46a13e51bea78cfc71041_FS for Pass 1 of 'RTSS/NormalMapping_MultiPass_2lights'
+12:23:22: RTSS: using 95e780da881b564a588952a615c66148_VS for Pass 2 of 'RTSS/NormalMapping_MultiPass_2lights'
+12:23:22: RTSS: using abca7340278d6593c5ad4ebd199feb2f_FS for Pass 2 of 'RTSS/NormalMapping_MultiPass_2lights'
+12:23:22: RTSS: using 7e4f0ec587a7909c354d9ecb23e74251_VS for Pass 0 of 'RTSS/LayeredBlending'
+12:23:22: RTSS: using 01ecc59abca6155caa165c19a14b653a_FS for Pass 0 of 'RTSS/LayeredBlending'
+12:23:22: RTSS: using c988eae1f2e9fcc835fe30f2c1112ef7_VS for Pass 0 of 'Ogre/RTShader/TriplanarTexturing'
+12:23:22: RTSS: using 94ff3d4a9bca826a9de749c3838674f7_FS for Pass 0 of 'Ogre/RTShader/TriplanarTexturing'
+12:23:22: RTSS: using 7ec55ab62407385369a07b963a992c55_VS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster'
+12:23:22: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster'
+12:23:22: RTSS: using 114d6ae2f4888aa3e95408031b8f13c4_VS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster_dq'
+12:23:22: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster_dq'
+12:23:22: RTSS: using 114d6ae2f4888aa3e95408031b8f13c4_VS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster_dq_two_weights'
+12:23:22: RTSS: using 88abe41ec84dae3ef610097b68b91ca8_FS for Pass 0 of 'Examples/Instancing/ShaderBased/shadow_caster_dq_two_weights'
+12:23:22: RTSS: using dda603520da0a66af55fad6f1b08b80e_VS for Pass 0 of 'Examples/Instancing/RTSS/Robot'
+12:23:22: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/RTSS/Robot'
+12:23:22: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'Examples/Instancing/RTSS/Robot_dq'
+12:23:22: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/RTSS/Robot_dq'
+12:23:22: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'Examples/Instancing/RTSS/spine_dq_two_weights'
+12:23:22: RTSS: using c67295f7720a7be56b23ca1d36277638_FS for Pass 0 of 'Examples/Instancing/RTSS/spine_dq_two_weights'
+12:23:22: RTSS: using 49c1d6ea44edad32244ad6c8d512c15f_VS for Pass 0 of 'Examples/ShowNormals'
+12:23:22: RTSS: using e3828ab12150a03ec729061e8580ffa2_FS for Pass 0 of 'Examples/ShowNormals'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'DeferredDemo/RockWall'
+12:23:22: RTSS: using 6d0d62f7de9b7c37c914ab15a4e27e11_FS for Pass 0 of 'DeferredDemo/RockWall'
+12:23:22: RTSS: using dac02d1dd056b8de42f37fa757dd872e_VS for Pass 0 of 'DeferredDemo/DeferredAthena'
+12:23:22: RTSS: using 976285c605e6b0c0620fca537dacc59f_FS for Pass 0 of 'DeferredDemo/DeferredAthena'
+12:23:22: RTSS: using eed36cd7864ed711722f7106cf00234b_VS for Pass 0 of 'triplanarReference'
+12:23:22: RTSS: using 3fbeb6b01485d895163bad542e411c74_FS for Pass 0 of 'triplanarReference'
+12:23:22: RTSS: using c3a1b4916702186673e1d8a35c5d7495_VS for Pass 0 of 'Ogre/Eyes'
+12:23:22: RTSS: using b8ecaf1b351ba527479724fdda03deac_FS for Pass 0 of 'Ogre/Eyes'
+12:23:22: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'Ogre/Skin'
+12:23:22: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 0 of 'Ogre/Skin'
+12:23:22: RTSS: using 5267f7255342445261fa3748dd9e7548_VS for Pass 0 of 'Ogre/Earring'
+12:23:22: RTSS: using 613f58d63015e37c60314ea034389ed6_FS for Pass 0 of 'Ogre/Earring'
+12:23:22: RTSS: using 17935eaec08971d9c64a7c18b2e4dcda_VS for Pass 0 of 'Ogre/Tusks'
+12:23:22: RTSS: using 973d913d708593b85bfdbeabeb462e8b_FS for Pass 0 of 'Ogre/Tusks'
+12:23:22: Texture 'Warning': Loading 1 faces(PF_R5G6B5,8x8x1) with 3 hardware generated mipmaps from Image. Internal format is PF_R5G6B5,8x8x1.
