@@ -14,7 +14,7 @@
 
 
 
-namespace vdk_ec {
+namespace vdk_EC {
 
 
 
@@ -26,15 +26,21 @@ VDK_API class ComponentFactory {
 
 private:
     //maps de constructores y destructores
-    static std::unordered_map<std::string, std::function<Component* ()>> constructorMap;
+    std::unordered_map<std::string, std::function<Component* ()>> constructorMap;
     
-    static std::unordered_map<std::string, std::function<void(Component*)>> destructorMap;
+    std::unordered_map<std::string, std::function<void(Component*)>> destructorMap;
+
+    //inicialiazado en el cpp
+    static ComponentFactory* _instance;
 
 public:
 
+    //se implementa en en el cpp, para evitar problemas de simbolos entre dlls
+    static ComponentFactory& Instance();
+
     //template para registrar componentes automaticamente, se usara en el init del game
     template <typename T>
-    static void registerComponent() {
+    void registerComponent() {
 
         //verificar que el tipo hereda de component
         static_assert(std::is_base_of<Component, T>::value,
@@ -52,7 +58,7 @@ public:
     }
 
     //crea un componente a partir de un string
-    static inline Component* createComponent(const std::string& typeName) {
+    inline Component* createComponent(const std::string& typeName) {
         auto it = constructorMap.find(typeName);
         if (it != constructorMap.end()) {
             return it->second();
@@ -61,7 +67,7 @@ public:
     }
 
     //detruye un componente a partir de un string
-    static inline void destroyComponent(const std::string& typeName, Component* obj) {
+    inline void destroyComponent(const std::string& typeName, Component* obj) {
         auto it = destructorMap.find(typeName);
         if (it != destructorMap.end()) {
             it->second(obj);
