@@ -59,6 +59,12 @@ namespace vdk_render{
     // shaders
     Ogre::RTShader::ShaderGenerator::initialize();
     Ogre::RTShader::ShaderGenerator *shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
+
+    // Si no hay carpeta para los shaders, se crea
+    if(!std::filesystem::exists("../tmp/ShaderCache"))
+    {
+        std::filesystem::create_directory("../tmp/ShaderCache");
+    }
     shadergen->setShaderCachePath("../tmp/ShaderCache");
     shadergen->addSceneManager(sManager);
 
