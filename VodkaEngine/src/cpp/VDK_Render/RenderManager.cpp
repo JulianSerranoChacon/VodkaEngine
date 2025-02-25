@@ -28,12 +28,12 @@ namespace vdk_render{
     root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
 
     // DIRECT3D11
-    // root->loadPlugin("RenderSystem_Direct3D11");
     // rs = root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
 
     // OPENGL3
-    root->loadPlugin("RenderSystem_GL3Plus");
     rs = root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
+
+    
 
     if(!rs)
     {
@@ -65,6 +65,7 @@ namespace vdk_render{
     {
         std::filesystem::create_directory("../tmp/ShaderCache");
     }
+
     shadergen->setShaderCachePath("../tmp/ShaderCache");
     shadergen->addSceneManager(sManager);
 
@@ -146,23 +147,24 @@ VDK_API void RenderManager::free()
 VDK_API void RenderManager::initResourceGroups()
 {
 
-    Ogre::ConfigFile cf;
-    cf.load("../dependencies/ogre/resources.cfg");
+    //Ogre::ConfigFile cf;
+    //cf.load("../dependencies/ogre/resources.cfg");
+  
 
-    Ogre::String section, type, route;
-    for(const auto &secIt : cf.getSettingsBySection())
-    {
-        section = secIt.first;
+    //Ogre::String section, type, route;
+    //for(const auto &secIt : cf.getSettingsBySection())
+    //{
+    //    section = secIt.first;
 
-        for(auto &setting : secIt.second)
-        {
-            type = setting.first;   // FileSystem o Zip
-            route = setting.second; // Ruta de la carpeta o archivo .zip
+    //    for(auto &setting : secIt.second)
+    //    {
+    //        type = setting.first;   // FileSystem o Zip
+    //        route = setting.second; // Ruta de la carpeta o archivo .zip
 
-            Ogre::ResourceGroupManager::getSingleton().addResourceLocation(route, type, section);
-        }
-    }
-
+    //        Ogre::ResourceGroupManager::getSingleton().addResourceLocation(route, type, section);
+    //    }
+    //}
+    Ogre::ResourceGroupManager::getSingleton().addResourceLocation("../dependencies/ogre/resources.cfg", "FileSystem");
     // Inicializar los recursos
     Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
 }
