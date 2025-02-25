@@ -11,7 +11,7 @@
 
 int main(int argc, char **argv)
 {
-    vdk_input::InputManager input;
+   /* vdk_input::InputManager input;
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
@@ -20,11 +20,11 @@ int main(int argc, char **argv)
 
     vdk_UI::helloUI();
 
-    vdk_render::helloRender();
+    vdk_render::helloRender();*/
 
     vdk_physics::helloPhysics();
 
-    vdk_sound::helloSound();
+    /*vdk_sound::helloSound();
 
     vdk_scripting::helloScripting();
 
@@ -44,6 +44,6 @@ int main(int argc, char **argv)
         std::cout << "cant open file" << '\n';
     }
 
-    input.free();
+    input.free();*/
     return 0;
 }
