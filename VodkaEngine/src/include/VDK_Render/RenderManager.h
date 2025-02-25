@@ -54,13 +54,23 @@ public:
     VDK_API void InitRender();
     VDK_API void setUpMockScene();
     VDK_API void renderFrame();
-    VDK_API Ogre::RenderWindow *getWindow();
     VDK_API ~RenderManager();
     VDK_API void free(); //para borrar sin eliminar RenderManager
 
+    // @brief Devuelve el puntero a la ventana de Ogre
+    // @return puntero a la ventana de Ogre
+    VDK_API Ogre::RenderWindow *getWindow() { 
+        return window; 
+    }
+
+    // @brief Devuelve el puntero al nodo de la camara de Ogre
+    // @return puntero al nodo de la camara de Ogre
+    VDK_API Ogre::SceneNode *getCameraNode() {
+        return camNode; 
+    }
+
 private:
     VDK_API void initResourceGroups();
-    //VDK_API void initPlugins();
 
     Ogre::Root *root; /**< Root de Ogre */
     Ogre::RenderSystem *rs;

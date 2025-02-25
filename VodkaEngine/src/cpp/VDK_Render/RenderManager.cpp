@@ -18,153 +18,149 @@
 
 namespace vdk_render{
     
+    //@brief Inicializa el render de Ogre
     VDK_API void RenderManager::InitRender()
-{
-    Ogre::NameValuePairList params;
+    {
+        Ogre::NameValuePairList params;
 
-    std::cout << "\n\nRUTA: " << std::filesystem::current_path() << "\n\n";
-    // root = Ogre::Root::getSingletonPtr();
+        std::cout << "\n\nRUTA: " << std::filesystem::current_path() << "\n\n";
+        // root = Ogre::Root::getSingletonPtr();
 
-    root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
+        root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
 
-    // DIRECT3D11
-    // rs = root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
+        // DIRECT3D11
+        // rs = root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
 
-    // OPENGL3
-    rs = root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
+        // OPENGL3
+        rs = root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
 
     
 
-    if(!rs)
-    {
-        std::cerr << "Error: Render System no encontrado" << std::endl;
+        if(!rs)
+        {
+            std::cerr << "Error: Render System no encontrado" << std::endl;
+        }
+
+        root->setRenderSystem(rs);
+        root->initialise(false);
+
+        //root->loadPlugin("Codec_STBI");
+        // root->loadPlugin("RTShaderSystem");
+
+        params["FSAA"] = "4";     // Anti-aliasing
+        params["vsync"] = "true"; // Sincronizacion vertical
+
+        window = root->createRenderWindow("Mi Juego", 1280, 720, false, &params);
+        if(!window)
+        {
+            std::cerr << "Error: No se pudo crear la ventana" << std::endl;
+        }
+
+        sManager = root->createSceneManager();
+
+        // shaders
+        Ogre::RTShader::ShaderGenerator::initialize();
+        Ogre::RTShader::ShaderGenerator *shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
+
+        // Si no hay carpeta para los shaders, se crea (el método hace el check solo)
+        std::filesystem::create_directories("../tmp/ShaderCache");
+        shadergen->setShaderCachePath("../tmp/ShaderCache");
+        shadergen->addSceneManager(sManager);
+
+        // Listener para los shaders. Se encarga de resolver los shaders al no especificarlos
+        SGTechniqueResolverListener *listener = new SGTechniqueResolverListener(shadergen);
+        Ogre::MaterialManager::getSingleton().addListener(listener);
+
+        initResourceGroups();
     }
-    root->setRenderSystem(rs);
-    root->initialise(false);
 
-    //root->loadPlugin("Codec_STBI");
-    // root->loadPlugin("RTShaderSystem");
-
-    params["FSAA"] = "4";     // Anti-aliasing
-    params["vsync"] = "true"; // Sincronizacion vertical
-
-    window = root->createRenderWindow("Mi Juego", 1280, 720, false, &params);
-    if(!window)
+    /**
+     * @brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
+     */
+    VDK_API void RenderManager::setUpMockScene()
     {
-        std::cerr << "Error: No se pudo crear la ventana" << std::endl;
+        // la mayoria de esto esta documentado desde la pagina de tutoriales de ogree
+        //  https://ogrecave.github.io/ogre/api/latest/setup.html
+        //  muy recomendable
+
+        // crear luz, movible a su propio metodo crearLuz
+        Ogre::Light *light = sManager->createLight("MainLight");
+        Ogre::SceneNode *lightNode = sManager->getRootSceneNode()->createChildSceneNode();
+        lightNode->setPosition(0, 10, 15);
+        lightNode->attachObject(light);
+
+        // crear camara, movible a su propio metodo crearCamara
+        camNode = sManager->getRootSceneNode()->createChildSceneNode();
+        camNode->setPosition(0, 0, 15);
+        camNode->lookAt(Ogre::Vector3(0, 0, -1), Ogre::Node::TS_PARENT);
+
+        // creamos la camara en si
+        Ogre::Camera *cam = sManager->createCamera("myCam");
+        cam->setNearClipDistance(5);
+        cam->setAutoAspectRatio(true);
+        camNode->attachObject(cam);
+
+        // notificamos a la ventana para que renderize la camara
+        window->addViewport(cam);
+
+        // finally, a silly simbad, altamente movible a un script completamente diferente
+        Ogre::Entity *ent = sManager->createEntity("ogrehead.mesh");
+        Ogre::SceneNode *node = sManager->getRootSceneNode()->createChildSceneNode();
+        node->attachObject(ent);
+        node->scale(0.5, 0.5, 0.5);
+        node->setPosition(0, 0, -30);
     }
 
-    sManager = root->createSceneManager();
-
-    // shaders
-    Ogre::RTShader::ShaderGenerator::initialize();
-    Ogre::RTShader::ShaderGenerator *shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
-
-    // Si no hay carpeta para los shaders, se crea
-    if(!std::filesystem::exists("../tmp/ShaderCache"))
+    /**
+     * @brief renderiza un único frame
+     */
+    VDK_API void RenderManager ::renderFrame()
     {
-        std::filesystem::create_directory("../tmp/ShaderCache");
+        root->renderOneFrame(); // Renderiza un frame
     }
 
-    shadergen->setShaderCachePath("../tmp/ShaderCache");
-    shadergen->addSceneManager(sManager);
+    //@brief Destructor de RenderManager
+    VDK_API RenderManager::~RenderManager()
+    {
+        camNode->destroyAllChildrenAndObjects();
+        root->destroySceneManager(sManager);
+        delete root;
+    }
 
-    SGTechniqueResolverListener *listener = new SGTechniqueResolverListener(shadergen);
-    Ogre::MaterialManager::getSingleton().addListener(listener);
-
-    initResourceGroups();
-}
-
-/**
- * @brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
- */
-VDK_API void RenderManager::setUpMockScene()
-{
-    // la mayoria de esto esta documentado desde la pagina de tutoriales de ogree
-    //  https://ogrecave.github.io/ogre/api/latest/setup.html
-    //  muy recomendable
-
-    // crear luz, movible a su propio metodo crearLuz
-    Ogre::Light *light = sManager->createLight("MainLight");
-    Ogre::SceneNode *lightNode = sManager->getRootSceneNode()->createChildSceneNode();
-    lightNode->setPosition(0, 10, 15);
-    lightNode->attachObject(light);
-
-    // crear camara, movible a su propio metodo crearCamara
-    camNode = sManager->getRootSceneNode()->createChildSceneNode();
-    camNode->setPosition(0, 0, 15);
-    camNode->lookAt(Ogre::Vector3(0, 0, -1), Ogre::Node::TS_PARENT);
-
-    // creamos la camara en si
-    Ogre::Camera *cam = sManager->createCamera("myCam");
-    cam->setNearClipDistance(5);
-    cam->setAutoAspectRatio(true);
-    camNode->attachObject(cam);
-
-    // notificamos a la ventana para que renderize la camara
-    window->addViewport(cam);
-
-    // finally, a silly simbad, altamente movible a un script completamente diferente
-    Ogre::Entity *ent = sManager->createEntity("ogrehead.mesh");
-    Ogre::SceneNode *node = sManager->getRootSceneNode()->createChildSceneNode();
-    node->attachObject(ent);
-    node->scale(0.5, 0.5, 0.5);
-    node->setPosition(0, 0, -30);
-}
-
-/**
- * @brief renderiza un único frame
- */
-VDK_API void RenderManager ::renderFrame()
-{
-    root->renderOneFrame(); // Renderiza un frame
-}
-
-VDK_API Ogre::RenderWindow *RenderManager::getWindow()
-{
-    return window;
-}
-
-VDK_API RenderManager::~RenderManager()
-{
-    camNode->destroyAllChildrenAndObjects();
-    root->destroySceneManager(sManager);
-    delete root;
-}
-
-VDK_API void RenderManager::free()
-{
-    camNode->destroyAllChildrenAndObjects();
-    root->destroySceneManager(sManager);
-    delete root;
-}
+    //@brief Libera los recursos de Ogre
+    VDK_API void RenderManager::free()
+    {
+        camNode->destroyAllChildrenAndObjects();
+        root->destroySceneManager(sManager);
+        delete root;
+    }
 
 /**
  * .
  * @brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg
  *  situado en la carpeta dependencies/ogre
  */
-VDK_API void RenderManager::initResourceGroups()
-{
-    Ogre::ConfigFile cf;
-    cf.load("../dependencies/ogre/resources.cfg");
-
-    Ogre::ResourceGroupManager &resourceManager = Ogre::ResourceGroupManager::getSingleton();
-
-    for(const Ogre::ConfigFile::SettingsBySection::value_type &secIt : cf.getSettingsBySection())
+    VDK_API void RenderManager::initResourceGroups()
     {
-        const Ogre::String &section = secIt.first;
 
-        for(const Ogre::ConfigFile::SettingsMultiMap::value_type &setting : secIt.second)
+        Ogre::ConfigFile cf;
+        cf.load("../dependencies/ogre/resources.cfg");
+
+        Ogre::String section, type, route;
+        for(const auto &secIt : cf.getSettingsBySection())
         {
-            const Ogre::String &type = setting.first;
-            const Ogre::String &route = setting.second;
+            section = secIt.first;
 
-            resourceManager.addResourceLocation(route, type, section);
+            for(auto &setting : secIt.second)
+            {
+                type = setting.first;   // FileSystem o Zip
+                route = setting.second; // Ruta de la carpeta o archivo .zip
+
+                Ogre::ResourceGroupManager::getSingleton().addResourceLocation(route, type, section);
+            }
         }
+
+        // Inicializar los recursos
+        Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
     }
-
-    resourceManager.initialiseAllResourceGroups();
-}
-
 }

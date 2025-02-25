@@ -47,6 +47,7 @@ int main(int argc, char **argv)
     vdk_EC::helloEC();
 
 
+
     std::ifstream file("Assets/fichero.txt");
     while(true)
     {
