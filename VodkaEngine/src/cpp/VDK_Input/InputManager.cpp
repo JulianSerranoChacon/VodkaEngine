@@ -152,7 +152,6 @@ vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
     {
         return nullptr;
     }
-    // TODO: Insertar una instrucción "return" aquí
 }
 
 void vdk_input::InputManager::hello(const Action::ActionContext &ac)
