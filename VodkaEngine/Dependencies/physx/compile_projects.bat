@@ -104,7 +104,7 @@ REM Ruta a otro proyecto o solución más que compilar si ya no lo ha hecho
 set "PROJECT_LOWLEVEL_PATH=%PHYSX_ROOT_DIR%compiler\vc17win64\sdk_source_bin\LowLevel.vcxproj"
 msbuild "%PROJECT_LOWLEVEL_PATH%" /p:Configuration=Debug /p:Platform=x64
 
-REM "-m" junto al x64 de la plataforma es para compilacion en paralelo, por si alguien lo tiene encuenta
+:: "-m" junto al x64 de la plataforma es para compilacion en paralelo, por si alguien lo tiene encuenta
 
 if %ERRORLEVEL% neq 0 (
   set /p DUMMY=Hit ENTER to continue...
@@ -113,7 +113,7 @@ if %ERRORLEVEL% neq 0 (
   goto CLEAN_EXIT
 )
 
-rmdir /s /q "%PHYSX_ROOT_DIR%compiler\vc17win64"
+:: rmdir /s /q "%PHYSX_ROOT_DIR%compiler\vc17win64"
 
 :CLEAN_EXIT
 @exit /b 0
