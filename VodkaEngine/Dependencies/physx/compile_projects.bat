@@ -95,14 +95,14 @@ REM Inicializar el entorno de Visual Studio
 call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
 
 REM Ruta al proyecto o solución, en este caso al proyecto PhysX
-set "PROJECT_PHYSX_PATH=%PHYSX_ROOT_DIR%compiler\vc17win64\sdk_source_bin\PhysX.vcxproj"
+set "PROJECT_PHYSX_PATH=%PHYSX_ROOT_DIR%compiler/vc17win64/sdk_source_bin/PhysX.vcxproj"
 
 REM Compilar un proyecto específico dentro de la solución
-msbuild "%PROJECT_PHYSX_PATH%" /p:Configuration=Debug /p:Platform=x64
+msbuild /p:Configuration=Debug /p:Platform=x64 "%PROJECT_PHYSX_PATH%"
 
 REM Ruta a otro proyecto o solución más que compilar si ya no lo ha hecho
-set "PROJECT_OTHER_PATH=%PHYSX_ROOT_DIR%compiler\vc17win64\sdk_source_bin\PhysXExtensions.vcxproj"
-msbuild "%PROJECT_OTHER_PATH%" /p:Configuration=Debug /p:Platform=x64
+set "PROJECT_OTHER_PATH=%PHYSX_ROOT_DIR%compiler/vc17win64/sdk_source_bin/PhysXExtensions.vcxproj"
+msbuild /p:Configuration=Debug /p:Platform=x64 "%PROJECT_OTHER_PATH%"
 
 :: "-m" junto al x64 de la plataforma es para compilacion en paralelo, por si alguien lo tiene encuenta
 
