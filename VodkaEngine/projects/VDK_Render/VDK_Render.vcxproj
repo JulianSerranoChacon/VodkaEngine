@@ -154,10 +154,12 @@
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_Render\OgreSGTechniqueResolverListener.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Render\RenderMain.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_Render\RenderManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Render\OgreSGTechniqueResolverListener.h" />
     <ClInclude Include="..\..\src\include\VDK_Render\RenderMain.h" />
+    <ClInclude Include="..\..\src\include\VDK_Render\RenderManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
