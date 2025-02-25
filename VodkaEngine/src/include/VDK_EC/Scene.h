@@ -277,6 +277,7 @@ public:
 
 	//versiones con string en lugar de templates, se pueden declarar en el cpp
 
+	Component* addComponent(std::string const& typeName, GameObject* gameObject);
 
 
 };

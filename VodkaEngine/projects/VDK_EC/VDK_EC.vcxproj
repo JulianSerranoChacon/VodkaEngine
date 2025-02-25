@@ -99,6 +99,7 @@
     <ClInclude Include="..\..\src\include\VDK_EC\UID_Manager.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_EC\ComponentFactory.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\EC_Main.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\GameObject.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\Scene.cpp" />
