@@ -12,11 +12,26 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+typedef enum FMOD_RESULT;
+
+namespace FMOD
+{
+class System;
+};
 
 namespace vdk_sound {
 
+    VDK_API class SoundManager
+    {
+    public:
+        VDK_API void init();
+        VDK_API void free();
 
-	VDK_API void helloSound();
+    private:
+        void ERRCHECK(FMOD_RESULT result);
+        FMOD::System *system = nullptr;
+        
+    };
 
 }
 

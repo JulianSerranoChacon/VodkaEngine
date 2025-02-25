@@ -16,6 +16,7 @@
 int main(int argc, char **argv)
 {
     vdk_input::InputManager input;
+    vdk_sound::SoundManager soundManager;
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
@@ -27,7 +28,7 @@ int main(int argc, char **argv)
 
     vdk_physics::helloPhysics();
 
-    vdk_sound::helloSound();
+    //vdk_sound::helloSound();
 
     vdk_scripting::helloScripting();
 
@@ -38,6 +39,8 @@ int main(int argc, char **argv)
     vdk_EC::helloEC();
 
     input.init();
+
+    soundManager.init();
 
     std::ifstream file("Assets/fichero.txt");
     while(true)
@@ -56,5 +59,7 @@ int main(int argc, char **argv)
     }
 
     input.free();
+
+    soundManager.free();
     return 0;
 }
