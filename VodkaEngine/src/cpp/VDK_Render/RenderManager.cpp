@@ -58,6 +58,10 @@ namespace vdk_render{
 
         sManager = root->createSceneManager();
 
+        
+
+
+
         // shaders
         Ogre::RTShader::ShaderGenerator::initialize();
         Ogre::RTShader::ShaderGenerator *shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();

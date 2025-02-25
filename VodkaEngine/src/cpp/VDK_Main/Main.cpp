@@ -20,17 +20,19 @@ int main(int argc, char **argv)
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
-    /*
+    
     vdk_input::helloInput();
     input.init();
 
     vdk_UI::helloUI();
-    */ 
+    
 
     vdk_render::RenderManager render;
     render.InitRender();    //lo inicializamos
     render.setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
+
+    auto window = render.getWindow();
 
     /*
     vdk_physics::helloPhysics();
