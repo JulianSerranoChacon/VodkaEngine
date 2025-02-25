@@ -1,147 +1,52 @@
-10:22:20: Creating resource group General
-10:22:20: Creating resource group OgreInternal
-10:22:20: Creating resource group OgreAutodetect
-10:22:20: SceneManagerFactory for type 'DefaultSceneManager' registered.
-10:22:20: Registering ResourceManager for type Material
-10:22:20: Registering ResourceManager for type Mesh
-10:22:20: Registering ResourceManager for type Skeleton
-10:22:20: MovableObjectFactory for type 'ParticleSystem' registered.
-10:22:20: ArchiveFactory for type 'FileSystem' registered
-10:22:20: ArchiveFactory for type 'Zip' registered
-10:22:20: ArchiveFactory for type 'EmbeddedZip' registered
-10:22:20: DDS codec registering
-10:22:20: ETC codec registering
-10:22:20: ASTC codec registering
-10:22:20: Registering ResourceManager for type GpuProgram
-10:22:20: Registering ResourceManager for type Compositor
-10:22:20: MovableObjectFactory for type 'Entity' registered.
-10:22:20: MovableObjectFactory for type 'Light' registered.
-10:22:20: MovableObjectFactory for type 'BillboardSet' registered.
-10:22:20: MovableObjectFactory for type 'ManualObject' registered.
-10:22:20: MovableObjectFactory for type 'BillboardChain' registered.
-10:22:20: MovableObjectFactory for type 'RibbonTrail' registered.
-10:22:20: MovableObjectFactory for type 'StaticGeometry' registered.
-10:22:20: MovableObjectFactory for type 'Rectangle2D' registered.
-10:22:20: Error: Cannot open file: plugins.cfg - skipping automatic plugin loading
-10:22:20: *-*-* OGRE Initialising
-10:22:20: *-*-* Version 14.4.0 (Tsathoggua)
-10:22:20: Loading library RenderSystem_Direct3D11_d.dll
-10:22:21: Installing plugin: D3D11 RenderSystem
-10:22:21: D3D11: Direct3D11 Rendering Subsystem created.
-10:22:21: D3D11: Driver Detection Starts
-10:22:21: D3D11: "Intel(R) UHD Graphics 620"
-10:22:21: D3D11: "Microsoft Basic Render Driver (software)"
-10:22:21: D3D11: Driver Detection Ends
-10:22:21: Plugin successfully installed
-10:22:21: CPU Identifier & Features
-10:22:21: -------------------------
-10:22:21:  *   CPU ID: GenuineIntel: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-10:22:21:  *          SSE: yes
-10:22:21:  *         SSE2: yes
-10:22:21:  *         SSE3: yes
-10:22:21:  *        SSE41: yes
-10:22:21:  *        SSE42: yes
-10:22:21:  *          MMX: yes
-10:22:21:  *       MMXEXT: yes
-10:22:21:  *        3DNOW: no
-10:22:21:  *     3DNOWEXT: no
-10:22:21:  *         CMOV: yes
-10:22:21:  *          TSC: yes
-10:22:21:  *INVARIANT TSC: yes
-10:22:21:  *          FPU: yes
-10:22:21:  *          PRO: yes
-10:22:21:  *           HT: no
-10:22:21: -------------------------
-10:22:21: D3D11: Subsystem Initialising
-10:22:21: D3D11: Driver Detection Starts
-10:22:21: D3D11: "Intel(R) UHD Graphics 620"
-10:22:21: D3D11: "Microsoft Basic Render Driver (software)"
-10:22:21: D3D11: Driver Detection Ends
-10:22:21: D3D11: Requested "(default)", selected "Intel(R) UHD Graphics 620"
-10:22:21: D3D11: Device Feature Level 11.1
-10:22:21: ***************************************
-10:22:21: *** D3D11: Subsystem Initialized OK ***
-10:22:21: ***************************************
-10:22:21: RenderSystem::_createRenderWindow "Mi Juego", 1280x720 windowed  miscParams: FSAA=4 vsync=true 
-10:22:21: D3D11: Created D3D11 Rendering Window 'Mi Juego' : 1264x681
-10:22:21: Registering ResourceManager for type Texture
-10:22:21: RenderSystem capabilities
-10:22:21: -------------------------
-10:22:21: RenderSystem Name: Direct3D11 Rendering Subsystem
-10:22:21: GPU Vendor: intel
-10:22:21: Device Name: Intel(R) UHD Graphics 620
-10:22:21: Driver Version: 30.0.101.1339
-10:22:21:  * Fixed function pipeline: no
-10:22:21:  * 32-bit index buffers: yes
-10:22:21:  * Hardware stencil buffer: yes
-10:22:21:    - Two sided stencil support: yes
-10:22:21:    - Wrap stencil values: yes
-10:22:21:  * Gpu programs: yes
-10:22:21:    - Vertex constant 4-vectors: 4096
-10:22:21:    - Fragment constant 4-vectors: 4096
-10:22:21:  * Geometry programs: yes
-10:22:21:    - Number of constant 4-vectors: 4096
-10:22:21:  * Tessellation programs: yes
-10:22:21:    - Hull program constant 4-vectors: 4096
-10:22:21:    - Domain program constant 4-vectors: 4096
-10:22:21:  * Mesh programs: no
-10:22:21:  * Compute programs: yes
-10:22:21:    - Number of constant 4-vectors: 4096
-10:22:21:  * Supported Shader Profiles: cs_4_0 cs_4_1 cs_5_0 ds_5_0 gs_4_0 gs_4_1 gs_5_0 hlsl hs_5_0 ps_2_0 ps_2_a ps_2_b ps_3_0 ps_4_0 ps_4_0_level_9_1 ps_4_0_level_9_3 ps_4_1 ps_5_0 vs_2_0 vs_2_a vs_3_0 vs_4_0 vs_4_0_level_9_1 vs_4_0_level_9_3 vs_4_1 vs_5_0
-10:22:21:  * Read-back compiled shader: yes
-10:22:21:  * Number of vertex attributes: 32
-10:22:21:  * Textures
-10:22:21:    - Number of texture units: 16
-10:22:21:    - Number of vertex textures: 4
-10:22:21:    - Floating point: yes
-10:22:21:    - Non-power-of-two: yes
-10:22:21:    - 1D textures: yes
-10:22:21:    - 2D array textures: yes
-10:22:21:    - 3D textures: yes
-10:22:21:    - Anisotropic filtering: yes
-10:22:21:  * Texture Compression: yes
-10:22:21:    - DXT: yes
-10:22:21:    - VTC: no
-10:22:21:    - PVRTC: no
-10:22:21:    - ATC: no
-10:22:21:    - ETC1: no
-10:22:21:    - ETC2: no
-10:22:21:    - BC4/BC5: no
-10:22:21:    - BC6H/BC7: yes
-10:22:21:    - ASTC: no
-10:22:21:    - Automatic mipmap generation: no
-10:22:21:  * Vertex Buffers
-10:22:21:    - Render to Vertex Buffer: yes
-10:22:21:    - Instance Data: yes
-10:22:21:    - Primitive Restart: yes
-10:22:21:    - INT_10_10_10_2_NORM element type: no
-10:22:21:    - 16x3 element types: no
-10:22:21:  * Read/Write Buffers: no
-10:22:21:  * Hardware Occlusion Query: yes
-10:22:21:  * User clip planes: yes
-10:22:21:  * Depth clamping: yes
-10:22:21:  * Hardware render-to-texture: yes
-10:22:21:    - Multiple Render Targets: 8
-10:22:21:  * Point Sprites: no
-10:22:21:  * Wide Lines: no
-10:22:21:  * Hardware Gamma: no
-10:22:21: DefaultWorkQueue('Root') initialising on thread 3572.
-10:22:21: DefaultWorkQueue('Root')::WorkerFunc - thread 7688 starting.
-10:22:21: DefaultWorkQueue('Root')::WorkerFunc - thread 8324 starting.
-10:22:21: Particle Renderer Type 'billboard' registered
-10:22:21: Added resource location '../../dependencies/ogre/Samples/Media/models' of type 'FileSystem' to resource group 'General'
-10:22:21: Added resource location '../../dependencies/ogre/Samples/Media/materials/textures' of type 'FileSystem' to resource group 'General'
-10:22:21: Added resource location '../../dependencies/ogre/Samples/Media/materials/scripts' of type 'FileSystem' to resource group 'General'
-10:22:21: Parsing scripts for resource group General
-10:22:21: Finished parsing scripts for resource group General
-10:22:21: Creating resources for group General
-10:22:21: All done
-10:22:21: Parsing scripts for resource group OgreAutodetect
-10:22:21: Finished parsing scripts for resource group OgreAutodetect
-10:22:21: Creating resources for group OgreAutodetect
-10:22:21: All done
-10:22:21: Parsing scripts for resource group OgreInternal
-10:22:21: Finished parsing scripts for resource group OgreInternal
-10:22:21: Creating resources for group OgreInternal
-10:22:21: All done
-10:22:21: Mesh: Loading ogrehead.mesh.
+09:19:07: Creating resource group General
+09:19:07: Creating resource group OgreInternal
+09:19:07: Creating resource group OgreAutodetect
+09:19:07: SceneManagerFactory for type 'DefaultSceneManager' registered.
+09:19:07: Registering ResourceManager for type Material
+09:19:07: Registering ResourceManager for type Mesh
+09:19:07: Registering ResourceManager for type Skeleton
+09:19:07: MovableObjectFactory for type 'ParticleSystem' registered.
+09:19:07: ArchiveFactory for type 'FileSystem' registered
+09:19:07: ArchiveFactory for type 'Zip' registered
+09:19:07: ArchiveFactory for type 'EmbeddedZip' registered
+09:19:07: DDS codec registering
+09:19:07: ETC codec registering
+09:19:07: ASTC codec registering
+09:19:07: Registering ResourceManager for type GpuProgram
+09:19:07: Registering ResourceManager for type Compositor
+09:19:07: MovableObjectFactory for type 'Entity' registered.
+09:19:07: MovableObjectFactory for type 'Light' registered.
+09:19:07: MovableObjectFactory for type 'BillboardSet' registered.
+09:19:07: MovableObjectFactory for type 'ManualObject' registered.
+09:19:07: MovableObjectFactory for type 'BillboardChain' registered.
+09:19:07: MovableObjectFactory for type 'RibbonTrail' registered.
+09:19:07: MovableObjectFactory for type 'StaticGeometry' registered.
+09:19:07: MovableObjectFactory for type 'Rectangle2D' registered.
+09:19:07: Error: Cannot open file: ../dependencies/ogre/plugins.cfg - skipping automatic plugin loading
+09:19:07: *-*-* OGRE Initialising
+09:19:07: *-*-* Version 14.4.0 (Tsathoggua)
+09:19:07: Loading library RenderSystem_GL3Plus_d.dll
+09:19:08: Installing plugin: GL 3+ RenderSystem
+09:19:08: OpenGL 3+ Rendering Subsystem created.
+09:19:08: Plugin successfully installed
+09:19:08: CPU Identifier & Features
+09:19:08: -------------------------
+09:19:08:  *   CPU ID: GenuineIntel: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
+09:19:08:  *          SSE: yes
+09:19:08:  *         SSE2: yes
+09:19:08:  *         SSE3: yes
+09:19:08:  *        SSE41: yes
+09:19:08:  *        SSE42: yes
+09:19:08:  *          MMX: yes
+09:19:08:  *       MMXEXT: yes
+09:19:08:  *        3DNOW: no
+09:19:08:  *     3DNOWEXT: no
+09:19:08:  *         CMOV: yes
+09:19:08:  *          TSC: yes
+09:19:08:  *INVARIANT TSC: yes
+09:19:08:  *          FPU: yes
+09:19:08:  *          PRO: yes
+09:19:08:  *           HT: no
+09:19:08: -------------------------
+09:19:08: *** Starting Win32GL Subsystem ***
+09:19:08: Loading library Codec_STBI_d.dll

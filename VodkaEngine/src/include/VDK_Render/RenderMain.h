@@ -41,18 +41,19 @@ namespace Ogre {
 namespace vdk_render {
     VDK_API void helloRender();
 
-    VDK_API class renderModule
+    VDK_API class RenderModule
     {
 
     public:
-        VDK_API void initRender();
+        VDK_API void InitRender();
         VDK_API void setUpMockScene();
         VDK_API void renderFrame();
         VDK_API Ogre::RenderWindow* getWindow();
-        ~renderModule();
+        ~RenderModule();
 
     private:
         VDK_API void initResourceGroups();
+        VDK_API void initPlugins();
 
         Ogre::Root* root;  /**< Root de Ogre */
         Ogre::RenderSystem* rs;

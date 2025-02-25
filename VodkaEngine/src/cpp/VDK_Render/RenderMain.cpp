@@ -21,8 +21,8 @@ namespace vdk_render {
     VDK_API void helloRender() {
         try {
             std::cout << "Hello from render module !!!" << '\n';
-            renderModule* rModule = new renderModule();
-            rModule->initRender();
+            RenderModule* rModule = new RenderModule();
+            rModule->InitRender();
             rModule->setUpMockScene();
 
             // Loop de renderizado
@@ -42,12 +42,13 @@ namespace vdk_render {
     * @brief inicializaliza el modulo de renderizado, asignando todos los atributos
     * y creando el sceneManager
     */
-    VDK_API void renderModule::initRender()
+    VDK_API void RenderModule::InitRender()
     {
         Ogre::NameValuePairList params;
 
 
-        root = Ogre::Root::getSingletonPtr();
+        //root = Ogre::Root::getSingletonPtr();
+        
         root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
 
         // DIRECT3D11
@@ -90,7 +91,7 @@ namespace vdk_render {
     /**
     * @brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
     */
-    VDK_API void renderModule::setUpMockScene()
+    VDK_API void RenderModule::setUpMockScene()
     {
         //la mayoria de esto esta documentado desde la pagina de tutoriales de ogree
         // https://ogrecave.github.io/ogre/api/latest/setup.html
@@ -129,17 +130,17 @@ namespace vdk_render {
     /**
     * @brief renderiza un único frame
     */
-    VDK_API void renderModule ::renderFrame()
+    VDK_API void RenderModule ::renderFrame()
     {
         root->renderOneFrame(); // Renderiza un frame
     }
 
-    VDK_API Ogre::RenderWindow* renderModule::getWindow()
+    VDK_API Ogre::RenderWindow* RenderModule::getWindow()
     {
         return window;
     }
 
-    renderModule::~renderModule()
+    RenderModule::~RenderModule()
     {
         camNode->destroyAllChildrenAndObjects();
         root->destroySceneManager(sManager);
@@ -152,7 +153,7 @@ namespace vdk_render {
      * @brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg
      *  situado en la carpeta dependencies/ogre
      */
-    VDK_API void renderModule::initResourceGroups()
+    VDK_API void RenderModule::initResourceGroups()
     {
         //std::cout << "RUTA: " << std::filesystem::current_path() << "\n";
 
@@ -170,6 +171,30 @@ namespace vdk_render {
                 route = setting.second; // Ruta de la carpeta o archivo .zip
 
                 Ogre::ResourceGroupManager::getSingleton().addResourceLocation(route, type, section);
+            }
+        }
+
+        // Inicializar los recursos
+        Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
+    }
+
+
+    VDK_API void RenderModule::initPlugins()
+    {
+        Ogre::ConfigFile cf;
+        cf.load("../dependencies/ogre/plugins.cfg");
+
+        Ogre::String section, type, route;
+        for(const auto &secIt : cf.getSettingsBySection())
+        {
+            section = secIt.first;
+
+            for(auto &setting : secIt.second)
+            {
+                type = setting.first;   // FileSystem o Zip
+                route = setting.second; // Ruta de la carpeta o archivo .zip
+
+                Ogre::Plugin::
             }
         }
 
