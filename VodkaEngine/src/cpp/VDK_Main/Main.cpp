@@ -5,6 +5,7 @@
 #include "VDK_Input/InputMain.h"
 #include "VDK_Physics/PhysicsMain.h"
 #include "VDK_Render/RenderMain.h"
+#include"VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
 #include "VDK_Sound/SoundMain.h"
 #include "VDK_UI/UI_Main.h"
@@ -26,6 +27,9 @@ int main(int argc, char **argv)
     vdk_UI::helloUI();
     */ 
 
+    vdk_render::RenderManager render;
+    render.InitRender();    //lo inicializamos
+    render.setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
 
     /*
@@ -47,6 +51,7 @@ int main(int argc, char **argv)
     while(true)
     {
         input.update();
+        render.renderFrame();
     }
 
     if(file.is_open())
