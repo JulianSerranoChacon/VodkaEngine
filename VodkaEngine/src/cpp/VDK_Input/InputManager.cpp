@@ -1,9 +1,12 @@
 #include <iostream>
+#include <functional>
 
 #include <SDL.h>
 #include <SDL_events.h>
 
 #include "InputManager.h"
+#include "Action.h"
+#include "RenderMain.h"
 
 vdk_input::InputManager::InputManager()
 {
@@ -23,6 +26,7 @@ void vdk_input::InputManager::init()
     {
         std::cerr << SDL_GetError();
     }
+    //SDL_CreateWindowFrom(win);
     SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
 
     //Comprobacion y conexion de los mandos conectados al ordenador
@@ -30,6 +34,13 @@ void vdk_input::InputManager::init()
     {
         _gamePad = SDL_GameControllerOpen(0);
     }
+
+
+    //EJEMPLO de Action
+    Action saluda = Action(Action::ActionType::BUTTON, "Saludo");
+    saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
+
+    _actionMap.bindAction(SDL_Scancode::SDL_SCANCODE_H,std::move( saluda));
 }
 
 void vdk_input::InputManager::update()
@@ -40,20 +51,25 @@ void vdk_input::InputManager::update()
     {
         switch(ev.type)
         {
+            //caso de teclado
             case SDL_KEYDOWN:
             case SDL_KEYUP:
                 std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
+                _actionMap.updateKey(ev);
                 break;
 
+            //caso de los botones del raton
             case SDL_MOUSEBUTTONUP:
             case SDL_MOUSEBUTTONDOWN:
                 std::cout << "mouse button " << ev.button.button << " " << ev.button.type << "\n";
                 break;
 
+            //caso del movimiento del raton
             case SDL_MOUSEMOTION:
                 std::cout << "mouse motion " << ev.motion.xrel << " " << ev.motion.yrel << "\n";
                 break;
 
+            //caso de los botones del raton
             case SDL_CONTROLLERBUTTONDOWN:
             case SDL_CONTROLLERBUTTONUP:
                 std::cout << "Controller "
@@ -61,6 +77,8 @@ void vdk_input::InputManager::update()
                                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
                           << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type << "\n";
                 break;
+
+            //caso de los sticks y los gatillos del mando
             case SDL_CONTROLLERAXISMOTION:
                 std::cout << "Controller "
                           << SDL_GameControllerName(
@@ -81,6 +99,7 @@ void vdk_input::InputManager::update()
         }
     }
     //process Input
+    _actionMap.updateActions();
 }
 
 void vdk_input::InputManager::free()
@@ -93,4 +112,12 @@ void vdk_input::InputManager::free()
                       SDL_INIT_GAMECONTROLLER);
     std::cout << "Modulo de Input cerrado\n";
     SDL_Quit();
+}
+
+void vdk_input::InputManager::hello(const Action::ActionContext & ac)
+{
+    if(std::get<bool>(ac.pressed))
+    {
+        std::cout << "Hola desde input callback\n";
+    }
 }

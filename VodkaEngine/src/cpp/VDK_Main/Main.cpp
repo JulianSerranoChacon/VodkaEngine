@@ -8,15 +8,20 @@
 #include "VDK_Scripting/ScriptingMain.h"
 #include "VDK_Sound/SoundMain.h"
 #include "VDK_UI/UI_Main.h"
+#include "VDK_Debug/DebugMain.h"
+#include "VDK_SceneLoader/SceneLoaderMain.h"
+#include "VDK_EC/EC_Main.h"
+
 
 int main(int argc, char **argv)
 {
    /* vdk_input::InputManager input;
 
+    vdk_debug::log("Hola Mundo");
+
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
     vdk_input::helloInput();
-    input.init();
 
     vdk_UI::helloUI();
 
@@ -27,6 +32,14 @@ int main(int argc, char **argv)
     /*vdk_sound::helloSound();
 
     vdk_scripting::helloScripting();
+
+    vdk_debug::helloDebug();
+
+    vdk_scene_loader::helloSceneLoader();
+
+    vdk_EC::helloEC();
+
+    input.init();
 
     std::ifstream file("Assets/fichero.txt");
     while(true)
