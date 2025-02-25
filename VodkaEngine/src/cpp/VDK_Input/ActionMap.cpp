@@ -1,5 +1,6 @@
 #include "ActionMap.h"
-#include <algorithm>
+
+#include "DebugMain.h"
 
 vdk_input::ActionMap::ActionMap()
 {
@@ -9,7 +10,7 @@ vdk_input::ActionMap::~ActionMap()
 {
 }
 
-void vdk_input::ActionMap::bindAction(SDL_Scancode key, Action &&action)
+void vdk_input::ActionMap::bindAction(SDL_Scancode key, Action &action)
 {
     //anyade la accion a la lista de acciones
     auto ref = _actionList.insert(std::pair<std::string,Action>(action._actionName,std::move(action)));
@@ -23,7 +24,7 @@ void vdk_input::ActionMap::bindAction(SDL_Scancode key, Action &&action)
     (*it).second.insert(ref.first);
 }
 
-void vdk_input::ActionMap::bindAction(SDL_GameControllerButton button, Action &&action)
+void vdk_input::ActionMap::bindAction(SDL_GameControllerButton button, Action &action)
 {
     auto ref = addAction(std::move(action));
     // busca la entrada del boton en el diccionario
@@ -38,7 +39,7 @@ void vdk_input::ActionMap::bindAction(SDL_GameControllerButton button, Action &&
 
 }
 
-void vdk_input::ActionMap::bindAction(uint8_t button, Action &&action)
+void vdk_input::ActionMap::bindAction(uint8_t button, Action &action)
 {
     // anyade la accion a la lista de acciones
     auto ref = _actionList.insert(std::pair<std::string, Action>(action._actionName, std::move(action)));
@@ -53,7 +54,7 @@ void vdk_input::ActionMap::bindAction(uint8_t button, Action &&action)
     (*it).second.insert(ref.first);
 }
 
-void vdk_input::ActionMap::bindAction(SDL_GameControllerAxis axis, Action &&action)
+void vdk_input::ActionMap::bindAction(SDL_GameControllerAxis axis, Action &action)
 {
     // anyade la accion a la lista de acciones
     auto ref = addAction(std::move(action));
@@ -68,7 +69,7 @@ void vdk_input::ActionMap::bindAction(SDL_GameControllerAxis axis, Action &&acti
     (*it).second.insert(ref.first);
 }
 
-void vdk_input::ActionMap::bindAction(Action &&action)
+void vdk_input::ActionMap::bindAction(Action &action)
 {
     // anyade la accion a la lista de acciones
     auto ref = addAction(std::move(action));
@@ -172,6 +173,17 @@ void vdk_input::ActionMap::updateActions()
         {
             a.second.updateCalls();
         }
+    }
+}
+
+vdk_input::Action *vdk_input::ActionMap::getAction(const std::string& name)
+{
+    if (_actionList.find( name ) != _actionList.end()) {
+        return &_actionList.at(name);
+    }
+    else {
+        vdk_debug::warning("Action no encontrada");
+        return nullptr;
     }
 }
 

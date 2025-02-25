@@ -1,11 +1,22 @@
 #pragma once
 #ifndef ACTION_H
 #define ACTION_H
+
+// Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que
+// queramos exportar
+
+#ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
+#define VDK_API __declspec(dllexport) // Exporta las funciones
+#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
+#define VDK_API __declspec(dllimport) // Importa las funciones
+#endif
+
 #include <SDL_events.h>
 #include <functional>
 #include <list>
 #include <string>
 #include <variant>
+
 
 namespace vdk_input
 {
@@ -49,12 +60,12 @@ public:
         /**
          * @brief Posicion del raton en la ventana
          */
-        float x;
+        float x = 0.0f;
 
         /**
          * @brief Movimiento del raton en la ventana
          */
-        float relX;
+        float relX = 0.0f;
     };
 
     /**
@@ -149,13 +160,13 @@ public:
      * @param iterador a la lista de funciones asociadas se recomienda conservar iterador para
      * liberar la funcion asociada a la accion
      */
-    ActionCallList::iterator suscribe(ActionCall call);
+    VDK_API ActionCallList::iterator suscribe(ActionCall call);
 
     /**
      * @brief libera la funcion a la lista de callbacks
      * @param it Iterador a la lista de funciones de la accion
      */
-    void unsuscribe(vdk_input::Action::ActionCallList::iterator);
+    VDK_API void unsuscribe(vdk_input::Action::ActionCallList::iterator);
 
 private:
     void processKeyboardEv(SDL_KeyboardEvent &ev);

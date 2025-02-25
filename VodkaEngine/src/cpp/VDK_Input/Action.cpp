@@ -2,6 +2,7 @@
 
 vdk_input::Action::Action(eActionType type, std::string actionName)
 {
+    _active = true;
     _actionName = actionName;
     _toUpdate = false;
     _status.type = type;

@@ -38,25 +38,28 @@ class ActionMap
     using ActionItList = std::unordered_set<ActionList::iterator, HashIt>;
 
 public:
-
-    //por ahora no esta en uso pero seguramente se cambie para facilitar la gestion de los joysticks
-    enum class eButtonAxis { 
+    // por ahora no esta en uso pero seguramente se cambie para facilitar la gestion de los
+    // joysticks
+    enum class eButtonAxis {
         /**
-         * @brief Corresponde a la conposicon de SDL_CONTROLLER_AXIS_LEFTX y SDL_CONTROLLER_AXIS_LEFTY
+         * @brief Corresponde a la conposicon de SDL_CONTROLLER_AXIS_LEFTX y
+         * SDL_CONTROLLER_AXIS_LEFTY
          */
-        LEFT_STICK, 
+        LEFT_STICK,
         /**
-         * @brief Corresponde a la conposicon de SDL_CONTROLLER_AXIS_RIGHTX y SDL_CONTROLLER_AXIS_RIGHTY
+         * @brief Corresponde a la conposicon de SDL_CONTROLLER_AXIS_RIGHTX y
+         * SDL_CONTROLLER_AXIS_RIGHTY
          */
-        RIGHT_STICK, 
+        RIGHT_STICK,
         /**
          * @brief Gatillo izquierdo (LT o R2)
          */
-        LEFT_TRIGGER, 
+        LEFT_TRIGGER,
         /**
          * @brief Gatillo derecho (RT o R2)
          */
-        RIGT_TRILGGER };
+        RIGT_TRILGGER
+    };
 
     ActionMap();
     ~ActionMap();
@@ -66,36 +69,35 @@ public:
      * @param key tecla a pulsar para desencadenar la accion
      * @param action accion a vincular
      */
-    void bindAction(SDL_Scancode key, Action &&action);
+    void bindAction(SDL_Scancode key, Action &action);
 
     /**
      * @brief enlaza un boton con la accion inidcada (emplear constructora de movimiento)
      * @param button SDL_GameControllerButton que llamara al evento
      * @param action accion a vincular
      */
-    void bindAction(SDL_GameControllerButton button, Action &&action);
+    void bindAction(SDL_GameControllerButton button, Action &action);
 
     /**
      * @brief enlaza un boton del raton con la accion indicada (emplear constructora de movimiento)
      * @param button indice del boton del raton que llamara al evento
      * @param action accion a vincular
      */
-    void bindAction(uint8_t button, Action &&action);
-
+    void bindAction(uint8_t button, Action &action);
 
     /**
      * @brief enlaza un eje del mando con la accion indicada (emplear constructora de movimiento)
      * @param axis identificador de los ejes disponobles en el mando
      * @param action accion a vincular
      */
-    void bindAction(SDL_GameControllerAxis axis, Action &&action);
+    void bindAction(SDL_GameControllerAxis axis, Action &action);
 
     /**
      * @brief enlaza la accion indicada con el movimiento del raton (emplear constructora de
      * movimiento)
      * @param action accion a vincular
      */
-    void bindAction(Action &&action);
+    void bindAction(Action &action);
 
     /**
      * @brief elimina la accion indicada por name del mapa de acciones
@@ -139,6 +141,14 @@ public:
      * actualizar
      */
     void updateActions();
+
+    /**
+     * @brief Devuelve un puntero a Action si existe una registrada con ese nombre
+     * si no devuelve nullptr
+     * @param name nombre de la acción
+     * @return Puntero a Action con el name. En caso de no existir devuelve nullptr
+     */
+    Action *getAction(const std::string &name);
 
 private:
     /**

@@ -1,5 +1,6 @@
 #include <functional>
 #include <iostream>
+#include <string>
 
 #include <SDL.h>
 #include <SDL_events.h>
@@ -8,9 +9,6 @@
 #include "DebugMain.h"
 #include "InputManager.h"
 #include "RenderMain.h"
-
-// atajo para vincular una accion a una funcion
-#define bindFunc(Act, func) Act.suscribe(std::bind(func, this, std::placeholders::_1))
 
 vdk_input::InputManager::InputManager()
 {
@@ -41,21 +39,30 @@ void vdk_input::InputManager::init()
     /*Creacion y asignacion de acciones con sus respectivas funciones*/
     Action saluda = Action(Action::eActionType::BUTTON, "Saludo");
     saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
-    bindFunc(saluda, &InputManager::hello);
+    bindActionToFunc(saluda, &InputManager::hello, this);
     Action stick = Action(Action::eActionType::AXIS, "LefStick");
-    bindFunc(stick, &InputManager::stickTest);
+    bindActionToFunc(stick, &InputManager::stickTest, this);
     Action mouse = Action(Action::eActionType::BUTTON, "Raton");
     // mouse.suscribe(std::bind(&InputManager::mouseTest, this, std::placeholders::_1));
-    bindFunc(mouse, &InputManager::mouseTest);
+    bindActionToFunc(mouse, &InputManager::mouseTest, this);
     Action jump = Action(Action::eActionType::BUTTON, "Jump");
-    bindFunc(jump, &InputManager::controllerButtonTest);
+    bindActionToFunc(jump, &InputManager::controllerButtonTest, this);
+    // esto es para que julian y pablo testeeen sonido
+    Action sound = Action(Action::eActionType::BUTTON, "TestSound");
+    bindActionToFunc(sound, &InputManager::testSound, this);
 
     /*Asociacion de acciones con inputs*/
-    _actionMap.bindAction(SDL_SCANCODE_H, std::move(saluda));
-    _actionMap.bindAction(1, std::move(mouse));
-    _actionMap.bindAction(SDL_CONTROLLER_BUTTON_A, std::move(jump));
-    _actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, std::move(stick));
-    _actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, std::move(stick));
+    _actionMap.bindAction(SDL_SCANCODE_H, saluda);
+    _actionMap.bindAction(1, mouse);
+    _actionMap.bindAction(SDL_CONTROLLER_BUTTON_A, jump);
+
+    // Inputs para el test de equipo sonido PARA SONIDO
+    _actionMap.bindAction(SDL_CONTROLLER_BUTTON_B, sound);
+    //_actionMap.bindAction(SDL_SCANCODE_S, sound);
+    _actionMap.bindAction(3, sound);
+
+    _actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, stick);
+    _actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, stick);
 }
 
 void vdk_input::InputManager::update()
@@ -69,31 +76,32 @@ void vdk_input::InputManager::update()
             // caso de teclado
             case SDL_KEYDOWN:
             case SDL_KEYUP:
-                //std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
+                // std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
                 _actionMap.updateKey(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_MOUSEBUTTONUP:
             case SDL_MOUSEBUTTONDOWN:
-                //std::cout << "mouse button " << (int)ev.button.button << " " << ev.button.type
-                //          << "\n";
+                // std::cout << "mouse button " << (int)ev.button.button << " " << ev.button.type
+                //           << "\n";
                 _actionMap.updateButton(ev);
                 break;
 
             // caso del movimiento del raton
             case SDL_MOUSEMOTION:
-                //std::cout << "mouse motion " << ev.motion.x << " " << ev.motion.y << "\n";
+                // std::cout << "mouse motion " << ev.motion.x << " " << ev.motion.y << "\n";
                 _actionMap.updateMouseMotion(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_CONTROLLERBUTTONDOWN:
             case SDL_CONTROLLERBUTTONUP:
-                //std::cout << "Controller "
-                //          << SDL_GameControllerName(
-                //                 SDL_GameControllerFromInstanceID(ev.cbutton.which))
-                //          << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type << "\n";
+                // std::cout << "Controller "
+                //           << SDL_GameControllerName(
+                //                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
+                //           << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type <<
+                //           "\n";
                 _actionMap.updateControllerButton(ev);
                 break;
 
@@ -134,6 +142,19 @@ void vdk_input::InputManager::free()
     SDL_Quit();
 }
 
+vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
+{
+    vdk_input::Action *ac = _actionMap.getAction(name);
+    if(ac != nullptr)
+    {
+        return ac;
+    } else
+    {
+        return nullptr;
+    }
+    // TODO: Insertar una instrucción "return" aquí
+}
+
 void vdk_input::InputManager::hello(const Action::ActionContext &ac)
 {
     if(std::get<bool>(ac.pressed))
@@ -152,7 +173,7 @@ void vdk_input::InputManager::mouseTest(const Action::ActionContext &ac)
 {
     if(std::get<bool>(ac.pressed))
     {
-        vdk_debug::log("Mouse X Position: "+std::to_string(ac.mouse.x));
+        vdk_debug::log("Mouse X Position: " + std::to_string(ac.mouse.x));
     }
 }
 
@@ -162,4 +183,68 @@ void vdk_input::InputManager::controllerButtonTest(const Action::ActionContext &
     {
         vdk_debug::log("Salto");
     }
+}
+
+void vdk_input::InputManager::testSound(const Action::ActionContext &ac)
+{
+    if(std::get<bool>(ac.pressed))
+    {
+
+        vdk_debug::log("Aqui va un sonido");
+    }
+}
+
+bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &name)
+{
+    Action *ac = _actionMap.getAction(name);
+    if(ac == nullptr)
+        return false;
+
+    _actionMap.bindAction(key, *_actionMap.getAction(name));
+
+    return true;
+}
+
+bool vdk_input::InputManager::bindAction(SDL_GameControllerButton button, const std::string &name)
+{
+    Action *ac = _actionMap.getAction(name);
+    if(ac == nullptr)
+        return false;
+
+    _actionMap.bindAction(button, *_actionMap.getAction(name));
+
+    return true;
+}
+
+bool vdk_input::InputManager::bindAction(uint8_t button, const std::string &name)
+{
+    Action *ac = _actionMap.getAction(name);
+    if(ac == nullptr)
+        return false;
+
+    _actionMap.bindAction(button, *_actionMap.getAction(name));
+
+    return true;
+}
+
+bool vdk_input::InputManager::bindAction(SDL_GameControllerAxis axis, const std::string &name)
+{
+    Action *ac = _actionMap.getAction(name);
+    if(ac == nullptr)
+        return false;
+
+    _actionMap.bindAction(axis, *_actionMap.getAction(name));
+
+    return true;
+}
+
+bool vdk_input::InputManager::bindAction(const std::string &name)
+{
+    Action *ac = _actionMap.getAction(name);
+    if(ac == nullptr)
+        return false;
+
+    _actionMap.bindAction(*_actionMap.getAction(name));
+
+    return true;
 }
