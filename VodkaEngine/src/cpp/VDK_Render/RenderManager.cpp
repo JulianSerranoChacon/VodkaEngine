@@ -117,14 +117,14 @@ VDK_API Ogre::RenderWindow *RenderManager::getWindow()
     return window;
 }
 
-RenderManager::~RenderManager()
+VDK_API RenderManager::~RenderManager()
 {
     camNode->destroyAllChildrenAndObjects();
     root->destroySceneManager(sManager);
     delete root;
 }
 
-void RenderManager::free()
+VDK_API void RenderManager::free()
 {
     camNode->destroyAllChildrenAndObjects();
     root->destroySceneManager(sManager);

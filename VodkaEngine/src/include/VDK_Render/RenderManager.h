@@ -55,7 +55,7 @@ public:
     VDK_API void setUpMockScene();
     VDK_API void renderFrame();
     VDK_API Ogre::RenderWindow *getWindow();
-    ~RenderManager();
+    VDK_API ~RenderManager();
     VDK_API void free(); //para borrar sin eliminar RenderManager
 
 private:
