@@ -152,9 +152,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_Render\OgreSGTechniqueResolverListener.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Render\RenderMain.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_Render\OgreSGTechniqueResolverListener.h" />
     <ClInclude Include="..\..\src\include\VDK_Render\RenderMain.h" />
   </ItemGroup>
   <ItemGroup>

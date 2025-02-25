@@ -7,6 +7,8 @@
 #include <OgreSceneNode.h>
 #include <OgreEntity.h>
 #include <OgreShaderGenerator.h>
+#include <OgreMaterialManager.h>
+#include "OgreSGTechniqueResolverListener.h"
 
 #include "RenderMain.h"
 
@@ -46,7 +48,7 @@ namespace vdk_render {
     {
         Ogre::NameValuePairList params;
 
-
+        std::cout << "\n\nRUTA: " << std::filesystem::current_path() << "\n\n";
         //root = Ogre::Root::getSingletonPtr();
         
         root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
@@ -84,6 +86,9 @@ namespace vdk_render {
         Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
         shadergen->setShaderCachePath("../tmp/ShaderCache");
         shadergen->addSceneManager(sManager);
+
+        SGTechniqueResolverListener* listener = new SGTechniqueResolverListener(shadergen);
+        Ogre::MaterialManager::getSingleton().addListener(listener);
 
         initResourceGroups();
     }
@@ -155,7 +160,7 @@ namespace vdk_render {
      */
     VDK_API void RenderModule::initResourceGroups()
     {
-        //std::cout << "RUTA: " << std::filesystem::current_path() << "\n";
+        
 
         Ogre::ConfigFile cf;
         cf.load("../dependencies/ogre/resources.cfg");
@@ -177,29 +182,4 @@ namespace vdk_render {
         // Inicializar los recursos
         Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
     }
-
-
-    VDK_API void RenderModule::initPlugins()
-    {
-        Ogre::ConfigFile cf;
-        cf.load("../dependencies/ogre/plugins.cfg");
-
-        Ogre::String section, type, route;
-        for(const auto &secIt : cf.getSettingsBySection())
-        {
-            section = secIt.first;
-
-            for(auto &setting : secIt.second)
-            {
-                type = setting.first;   // FileSystem o Zip
-                route = setting.second; // Ruta de la carpeta o archivo .zip
-
-                Ogre::Plugin::
-            }
-        }
-
-        // Inicializar los recursos
-        Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
-    }
-
 }
