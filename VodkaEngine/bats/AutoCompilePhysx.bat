@@ -3,7 +3,7 @@
 @echo off
 setlocal enabledelayedexpansion
 
-set "PHYSX_ROOT_DIR=%~dp0"
+set "PHYSX_ROOT_DIR=%~dp0..\Dependencies\physx\"
 
 :: Convert backslashes to forward slashes
 set "PHYSX_ROOT_DIR=%PHYSX_ROOT_DIR:\=/%"
@@ -87,33 +87,38 @@ if exist "%Install2022Dir%\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.t
 :ADDITIONAL_PARAMS_MISSING
 call %PM_PYTHON% %PHYSX_ROOT_DIR%buildtools/cmake_generate_projects.py %1
 
-REM set "PHYSX_ROOT_DIR=%~dp0"
 
-REM set "PHYSX_ROOT_DIR=%PHYSX_ROOT_DIR:\=/%"
+::COMPILADO DE LOS DIFERENTES PROYECTOS DE PHYSX
 
-REM Inicializar el entorno de Visual Studio
-call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
+::configuracion del proyecto
+set CONFIG=Debug
 
-REM Ruta al proyecto o solución, en este caso al proyecto PhysX
-set "PROJECT_PHYSX_PATH=%PHYSX_ROOT_DIR%compiler/vc17win64/sdk_source_bin/PhysX.vcxproj"
+set MSBUILD_PATH=MSBuild
+set BAT_DIR=%~dp0
 
-REM Compilar un proyecto específico dentro de la solución
-msbuild /p:Configuration=Debug /p:Platform=x64 "%PROJECT_PHYSX_PATH%"
+::directorio de salida de la compilacion (es el por defecto de los proyectos de physx, no se puede especificar en cada proyecto porque se vuelven locos buscando libs en un directorio que no se han generado al existir dependencias en unos proyectos de otros, como Physx y los de LowLevel)
+::(basicamente si por ejemplo la compilacion de low level tiene su salida en un directorio "physx\out", al intentar compilar physx el enlazado fallara porque lowlevel.lib no esta en "bin\configuracion"(el path por defecto de salida), y no consigo cambiar el path de busqueda para la entrada, solo el de salida)
+::se usa despues de la compilacion para saber donde buscar los ficheros resultantes para moverlos
+set DEST_DIR="%BAT_DIR%\..\Dependencies\physx\bin\win.x86_64.vc143.md\%CONFIG%"
 
-REM Ruta a otro proyecto o solución más que compilar si ya no lo ha hecho
-set "PROJECT_OTHER_PATH=%PHYSX_ROOT_DIR%compiler/vc17win64/sdk_source_bin/PhysXExtensions.vcxproj"
-msbuild /p:Configuration=Debug /p:Platform=x64 "%PROJECT_OTHER_PATH%"
+::path al que mover las libs
+set LIB_DEST="%BAT_DIR%\..\lib\physx"
+::path al que mover las dlls
+set BIN_DEST="%BAT_DIR%\..\build"
 
-:: "-m" junto al x64 de la plataforma es para compilacion en paralelo, por si alguien lo tiene encuenta
+::path al directorio con todos los proyectos
+set "PROJECTS_PATH=%PHYSX_ROOT_DIR%compiler\vc17win64\sdk_source_bin\"
 
-if %ERRORLEVEL% neq 0 (
-  set /p DUMMY=Hit ENTER to continue...
-  exit /b %errorlevel%
-) else (
-  goto CLEAN_EXIT
-)
+::compilar los proyectos
+%MSBUILD_PATH% /p:Configuration=Debug /p:Platform=x64 "%PROJECTS_PATH%PhysX.vcxproj" 
+%MSBUILD_PATH% /p:Configuration=Debug /p:Platform=x64 "%PROJECTS_PATH%PhysXExtensions.vcxproj"
 
-:: rmdir /s /q "%PHYSX_ROOT_DIR%compiler\vc17win64"
+::cada mochuelo a su olivo
+mkdir %LIB_DEST%
 
-:CLEAN_EXIT
-@exit /b 0
+MOVE /Y %DEST_DIR%\*.dll %BIN_DEST%
+MOVE /Y %DEST_DIR%\*.lib %LIB_DEST%
+MOVE /Y %DEST_DIR%\*.pdb %BIN_DEST%
+MOVE /Y %DEST_DIR%\*.exp %LIB_DEST%
+
+endlocal
