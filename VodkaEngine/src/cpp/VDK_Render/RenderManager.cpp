@@ -146,26 +146,25 @@ VDK_API void RenderManager::free()
  */
 VDK_API void RenderManager::initResourceGroups()
 {
+    Ogre::ConfigFile cf;
+    cf.load("../dependencies/ogre/resources.cfg");
 
-    //Ogre::ConfigFile cf;
-    //cf.load("../dependencies/ogre/resources.cfg");
-  
+    Ogre::ResourceGroupManager &resourceManager = Ogre::ResourceGroupManager::getSingleton();
 
-    //Ogre::String section, type, route;
-    //for(const auto &secIt : cf.getSettingsBySection())
-    //{
-    //    section = secIt.first;
+    for(const Ogre::ConfigFile::SettingsBySection::value_type &secIt : cf.getSettingsBySection())
+    {
+        const Ogre::String &section = secIt.first;
 
-    //    for(auto &setting : secIt.second)
-    //    {
-    //        type = setting.first;   // FileSystem o Zip
-    //        route = setting.second; // Ruta de la carpeta o archivo .zip
+        for(const Ogre::ConfigFile::SettingsMultiMap::value_type &setting : secIt.second)
+        {
+            const Ogre::String &type = setting.first;
+            const Ogre::String &route = setting.second;
 
-    //        Ogre::ResourceGroupManager::getSingleton().addResourceLocation(route, type, section);
-    //    }
-    //}
-    Ogre::ResourceGroupManager::getSingleton().addResourceLocation("../dependencies/ogre/resources.cfg", "FileSystem");
-    // Inicializar los recursos
-    Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
+            resourceManager.addResourceLocation(route, type, section);
+        }
+    }
+
+    resourceManager.initialiseAllResourceGroups();
 }
+
 }
