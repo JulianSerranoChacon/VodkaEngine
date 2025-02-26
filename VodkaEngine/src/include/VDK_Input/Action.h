@@ -204,6 +204,8 @@ private:
      */
     Sint16 _deadzone = 8000;
 
+    StickStatus _lastStickaStatus;
+
     /**
      * @brief estado actual de la accion
      */
