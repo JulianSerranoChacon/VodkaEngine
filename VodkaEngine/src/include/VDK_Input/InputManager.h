@@ -140,6 +140,8 @@ private:
      * @brief Mapa de acciones
      */
     ActionMap _actionMap;
+
+    bool _exitRequested=false;
 };
 
 } // namespace vdk_input

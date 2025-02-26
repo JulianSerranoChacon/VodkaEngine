@@ -114,6 +114,18 @@ void vdk_input::InputManager::update()
                 _actionMap.updateControllerAxis(ev);
                 break;
 
+            case SDL_CONTROLLERDEVICEADDED:
+                if(_gamePad==nullptr)
+                    _gamePad = SDL_GameControllerOpen(ev.cdevice.which);
+                break;
+
+            case SDL_CONTROLLERDEVICEREMOVED:
+                if(_gamePad == SDL_GameControllerFromInstanceID(ev.cdevice.which))
+                {
+                    SDL_GameControllerClose(_gamePad);
+                    _gamePad = nullptr;
+                }
+                break;
             // case SDL_JOYBUTTONDOWN:
             // case SDL_JOYBUTTONUP:
             //     std::cout << "Controller "

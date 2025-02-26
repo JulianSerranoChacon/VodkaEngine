@@ -13,7 +13,7 @@ vdk_input::ActionMap::~ActionMap()
 void vdk_input::ActionMap::bindAction(SDL_Scancode key, Action &action)
 {
     //anyade la accion a la lista de acciones
-    auto ref = _actionList.insert(std::pair<std::string,Action>(action._actionName,std::move(action)));
+    auto ref = addAction(std::move(action));
     //busca la entrada de la tecla en el diccionario
     auto it = _keyboard.find(key);
     //si no esta la clave se crea una entrada con una lista vacia
@@ -42,7 +42,7 @@ void vdk_input::ActionMap::bindAction(SDL_GameControllerButton button, Action &a
 void vdk_input::ActionMap::bindAction(uint8_t button, Action &action)
 {
     // anyade la accion a la lista de acciones
-    auto ref = _actionList.insert(std::pair<std::string, Action>(action._actionName, std::move(action)));
+    auto ref = addAction(std::move(action));
     // busca la entrada del boton en el diccionario
     auto it = _mouseButtons.find(button);
     // si no esta la clave se crea una entrada con una lista vacia
@@ -112,8 +112,8 @@ void vdk_input::ActionMap::updateKey(SDL_Event &ev)
     if(_keyboard.find(ev.key.keysym.scancode) != _keyboard.end())
     {
         for (auto a : _keyboard.at(ev.key.keysym.scancode)){
-            (*a).second.processKeyboardEv(ev.key);
             (*a).second._toUpdate = true;
+            (*a).second.processKeyboardEv(ev.key);
         }
     }
 }
@@ -125,8 +125,8 @@ void vdk_input::ActionMap::updateButton(SDL_Event &ev)
     {
         for(auto a : _mouseButtons.at(ev.button.button))
         {
-            (*a).second.processMouseButtonEv(ev.button);
             (*a).second._toUpdate = true;
+            (*a).second.processMouseButtonEv(ev.button);
         }
     }
 }
@@ -135,8 +135,8 @@ void vdk_input::ActionMap::updateMouseMotion(SDL_Event &ev)
 {
     for(auto a : _mouseMotion)
     {
-        (*a).second.processMouseMotion(ev.motion);
         (*a).second._toUpdate = true;
+        (*a).second.processMouseMotion(ev.motion);
     }
 }
 
@@ -147,8 +147,8 @@ void vdk_input::ActionMap::updateControllerButton(SDL_Event &ev)
     {
         for(auto a : _gamepadButtons.at((SDL_GameControllerButton)ev.cbutton.button))
         {
-            (*a).second.processControllerButton(ev.cbutton);
             (*a).second._toUpdate = true;
+            (*a).second.processControllerButton(ev.cbutton);
         }
     }
 }
@@ -159,8 +159,8 @@ void vdk_input::ActionMap::updateControllerAxis(SDL_Event &ev)
     {
         for(auto a : _gamepadAxis.at((SDL_GameControllerAxis)ev.caxis.axis))
         {
-            (*a).second.processControllerAxis(ev.caxis);
             (*a).second._toUpdate = true;
+            (*a).second.processControllerAxis(ev.caxis);
         }
     }
 }

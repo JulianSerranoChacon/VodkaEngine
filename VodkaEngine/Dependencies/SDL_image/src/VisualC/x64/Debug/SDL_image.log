@@ -1,0 +1,70 @@
+﻿  IMG.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG.c")
+  
+  IMG_avif.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_avif.c")
+  
+  IMG_bmp.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_bmp.c")
+  
+  IMG_gif.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_gif.c")
+  
+  IMG_jpg.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_jpg.c")
+  
+  IMG_jxl.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_jxl.c")
+  
+  IMG_lbm.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\src\IMG_lbm.c(33,10): error C1083: No se puede abrir el archivo incluir: 'SDL_endian.h': No such file or directory
+  IMG_pcx.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\src\IMG_pcx.c(36,10): error C1083: No se puede abrir el archivo incluir: 'SDL_endian.h': No such file or directory
+  IMG_png.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_png.c")
+  
+  IMG_pnm.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_pnm.c")
+  
+  IMG_qoi.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_qoi.c")
+  
+  IMG_stb.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_stb.c")
+  
+  IMG_svg.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_svg.c")
+  
+  IMG_tga.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\src\IMG_tga.c(26,10): error C1083: No se puede abrir el archivo incluir: 'SDL_endian.h': No such file or directory
+  IMG_tif.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_tif.c")
+  
+  IMG_webp.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_webp.c")
+  
+  IMG_WIC.c
+  IMG_xcf.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\src\IMG_xcf.c(24,10): error C1083: No se puede abrir el archivo incluir: 'SDL_endian.h': No such file or directory
+  IMG_xpm.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_xpm.c")
+  
+  IMG_xv.c
+C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\include\SDL_image.h(32,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
+  (compilando archivo de origen "../src/IMG_xv.c")
+  
+  Generando código...

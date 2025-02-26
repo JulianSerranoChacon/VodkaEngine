@@ -141,7 +141,8 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
                 _status.value = (float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
             } else if(ev.value < -_deadzone)
             {
-                _status.value = -(float)(ev.value + _deadzone) / (SDL_JOYSTICK_AXIS_MIN + _deadzone);
+                _status.value =
+                    -(float)(ev.value + _deadzone) / (SDL_JOYSTICK_AXIS_MIN + _deadzone);
             } else
             {
                 _status.value = 0.0f;
@@ -150,7 +151,7 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
             break;
         case vdk_input::Action::eActionType::AXIS:
         {
-            //en funcion de la paridad se actualiza el eje x o el eje y
+            // en funcion de la paridad se actualiza el eje x o el eje y
             float &stick = ev.axis % 2 == 0 ? std::get<Action::StickStatus>(_status.stick).x
                                             : std::get<Action::StickStatus>(_status.stick).y;
             if(ev.value > _deadzone)
@@ -161,6 +162,8 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
                 stick = -(float)(ev.value + _deadzone) / (SDL_JOYSTICK_AXIS_MIN + _deadzone);
             } else
             {
+                _toUpdate = std::get<Action::StickStatus>(_status.stick).x != 0.0f ||
+                            std::get<Action::StickStatus>(_status.stick).y != 0.0f;
                 stick = 0.0f;
             }
         }

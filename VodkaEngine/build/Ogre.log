@@ -1,26 +1,144 @@
-22:02:17: Creating resource group General
-22:02:17: Creating resource group OgreInternal
-22:02:17: Creating resource group OgreAutodetect
-22:02:17: SceneManagerFactory for type 'DefaultSceneManager' registered.
-22:02:17: Registering ResourceManager for type Material
-22:02:17: Registering ResourceManager for type Mesh
-22:02:17: Registering ResourceManager for type Skeleton
-22:02:17: MovableObjectFactory for type 'ParticleSystem' registered.
-22:02:17: ArchiveFactory for type 'FileSystem' registered
-22:02:17: ArchiveFactory for type 'Zip' registered
-22:02:17: ArchiveFactory for type 'EmbeddedZip' registered
-22:02:17: DDS codec registering
-22:02:17: ETC codec registering
-22:02:17: ASTC codec registering
-22:02:17: Registering ResourceManager for type GpuProgram
-22:02:17: Registering ResourceManager for type Compositor
-22:02:17: MovableObjectFactory for type 'Entity' registered.
-22:02:17: MovableObjectFactory for type 'Light' registered.
-22:02:17: MovableObjectFactory for type 'BillboardSet' registered.
-22:02:17: MovableObjectFactory for type 'ManualObject' registered.
-22:02:17: MovableObjectFactory for type 'BillboardChain' registered.
-22:02:17: MovableObjectFactory for type 'RibbonTrail' registered.
-22:02:17: MovableObjectFactory for type 'StaticGeometry' registered.
-22:02:17: MovableObjectFactory for type 'Rectangle2D' registered.
-22:02:17: *-*-* OGRE Initialising
-22:02:17: *-*-* Version 14.4.0 (Tsathoggua)
+09:41:53: Creating resource group General
+09:41:53: Creating resource group OgreInternal
+09:41:53: Creating resource group OgreAutodetect
+09:41:53: SceneManagerFactory for type 'DefaultSceneManager' registered.
+09:41:53: Registering ResourceManager for type Material
+09:41:53: Registering ResourceManager for type Mesh
+09:41:53: Registering ResourceManager for type Skeleton
+09:41:53: MovableObjectFactory for type 'ParticleSystem' registered.
+09:41:53: ArchiveFactory for type 'FileSystem' registered
+09:41:53: ArchiveFactory for type 'Zip' registered
+09:41:53: ArchiveFactory for type 'EmbeddedZip' registered
+09:41:53: DDS codec registering
+09:41:53: ETC codec registering
+09:41:53: ASTC codec registering
+09:41:53: Registering ResourceManager for type GpuProgram
+09:41:53: Registering ResourceManager for type Compositor
+09:41:53: MovableObjectFactory for type 'Entity' registered.
+09:41:53: MovableObjectFactory for type 'Light' registered.
+09:41:53: MovableObjectFactory for type 'BillboardSet' registered.
+09:41:53: MovableObjectFactory for type 'ManualObject' registered.
+09:41:53: MovableObjectFactory for type 'BillboardChain' registered.
+09:41:53: MovableObjectFactory for type 'RibbonTrail' registered.
+09:41:53: MovableObjectFactory for type 'StaticGeometry' registered.
+09:41:53: MovableObjectFactory for type 'Rectangle2D' registered.
+09:41:53: *-*-* OGRE Initialising
+09:41:53: *-*-* Version 14.4.0 (Tsathoggua)
+09:41:53: Loading library RenderSystem_Direct3D11_d.dll
+09:41:53: Installing plugin: D3D11 RenderSystem
+09:41:53: D3D11: Direct3D11 Rendering Subsystem created.
+09:41:53: D3D11: Driver Detection Starts
+09:41:53: D3D11: "NVIDIA GeForce RTX 3060 Ti"
+09:41:53: D3D11: "Microsoft Basic Render Driver (software)"
+09:41:53: D3D11: Driver Detection Ends
+09:41:53: Plugin successfully installed
+09:41:53: CPU Identifier & Features
+09:41:53: -------------------------
+09:41:53:  *   CPU ID: AuthenticAMD: AMD Ryzen 7 5800X 8-Core Processor
+09:41:53:  *          SSE: yes
+09:41:53:  *         SSE2: yes
+09:41:53:  *         SSE3: yes
+09:41:53:  *        SSE41: no
+09:41:53:  *        SSE42: no
+09:41:53:  *          MMX: yes
+09:41:53:  *       MMXEXT: yes
+09:41:53:  *        3DNOW: no
+09:41:53:  *     3DNOWEXT: no
+09:41:53:  *         CMOV: yes
+09:41:53:  *          TSC: yes
+09:41:53:  *INVARIANT TSC: yes
+09:41:53:  *          FPU: yes
+09:41:53:  *          PRO: yes
+09:41:53:  *           HT: no
+09:41:53: -------------------------
+09:41:53: D3D11: Subsystem Initialising
+09:41:53: D3D11: Driver Detection Starts
+09:41:53: D3D11: "NVIDIA GeForce RTX 3060 Ti"
+09:41:53: D3D11: "Microsoft Basic Render Driver (software)"
+09:41:53: D3D11: Driver Detection Ends
+09:41:53: D3D11: Requested "(default)", selected "NVIDIA GeForce RTX 3060 Ti"
+09:41:53: D3D11: Device Feature Level 11.1
+09:41:53: ***************************************
+09:41:53: *** D3D11: Subsystem Initialized OK ***
+09:41:53: ***************************************
+09:41:53: RenderSystem::_createRenderWindow "Mi Juego", 1280x720 windowed  miscParams: FSAA=4 vsync=true 
+09:41:53: D3D11: Created D3D11 Rendering Window 'Mi Juego' : 1280x720
+09:41:53: Registering ResourceManager for type Texture
+09:41:53: RenderSystem capabilities
+09:41:53: -------------------------
+09:41:53: RenderSystem Name: Direct3D11 Rendering Subsystem
+09:41:53: GPU Vendor: nvidia
+09:41:53: Device Name: NVIDIA GeForce RTX 3060 Ti
+09:41:53: Driver Version: 32.0.15.7242
+09:41:53:  * Fixed function pipeline: no
+09:41:53:  * 32-bit index buffers: yes
+09:41:53:  * Hardware stencil buffer: yes
+09:41:53:    - Two sided stencil support: yes
+09:41:53:    - Wrap stencil values: yes
+09:41:53:  * Gpu programs: yes
+09:41:53:    - Vertex constant 4-vectors: 4096
+09:41:53:    - Fragment constant 4-vectors: 4096
+09:41:53:  * Geometry programs: yes
+09:41:53:    - Number of constant 4-vectors: 4096
+09:41:53:  * Tessellation programs: yes
+09:41:53:    - Hull program constant 4-vectors: 4096
+09:41:53:    - Domain program constant 4-vectors: 4096
+09:41:53:  * Mesh programs: no
+09:41:53:  * Compute programs: yes
+09:41:53:    - Number of constant 4-vectors: 4096
+09:41:53:  * Supported Shader Profiles: cs_4_0 cs_4_1 cs_5_0 ds_5_0 gs_4_0 gs_4_1 gs_5_0 hlsl hs_5_0 ps_2_0 ps_2_a ps_2_b ps_3_0 ps_4_0 ps_4_0_level_9_1 ps_4_0_level_9_3 ps_4_1 ps_5_0 vs_2_0 vs_2_a vs_3_0 vs_4_0 vs_4_0_level_9_1 vs_4_0_level_9_3 vs_4_1 vs_5_0
+09:41:53:  * Read-back compiled shader: yes
+09:41:53:  * Number of vertex attributes: 32
+09:41:53:  * Textures
+09:41:53:    - Number of texture units: 16
+09:41:53:    - Number of vertex textures: 4
+09:41:53:    - Floating point: yes
+09:41:53:    - Non-power-of-two: yes
+09:41:53:    - 1D textures: yes
+09:41:53:    - 2D array textures: yes
+09:41:53:    - 3D textures: yes
+09:41:53:    - Anisotropic filtering: yes
+09:41:53:  * Texture Compression: yes
+09:41:53:    - DXT: yes
+09:41:53:    - VTC: no
+09:41:53:    - PVRTC: no
+09:41:53:    - ATC: no
+09:41:53:    - ETC1: no
+09:41:53:    - ETC2: no
+09:41:53:    - BC4/BC5: no
+09:41:53:    - BC6H/BC7: yes
+09:41:53:    - ASTC: no
+09:41:53:    - Automatic mipmap generation: no
+09:41:53:  * Vertex Buffers
+09:41:53:    - Render to Vertex Buffer: yes
+09:41:53:    - Instance Data: yes
+09:41:53:    - Primitive Restart: yes
+09:41:53:    - INT_10_10_10_2_NORM element type: no
+09:41:53:    - 16x3 element types: no
+09:41:53:  * Read/Write Buffers: no
+09:41:53:  * Hardware Occlusion Query: yes
+09:41:53:  * User clip planes: yes
+09:41:53:  * Depth clamping: yes
+09:41:53:  * Hardware render-to-texture: yes
+09:41:53:    - Multiple Render Targets: 8
+09:41:53:  * Point Sprites: no
+09:41:53:  * Wide Lines: no
+09:41:53:  * Hardware Gamma: no
+09:41:53: DefaultWorkQueue('Root') initialising on thread 18340.
+09:41:53: DefaultWorkQueue('Root')::WorkerFunc - thread 29588 starting.
+09:41:53: DefaultWorkQueue('Root')::WorkerFunc - thread 2120 starting.
+09:41:53: Particle Renderer Type 'billboard' registered
+09:41:53: Added resource location 'C:/Users/pelus/Desktop/2425-Grupo03-VodkaEngine/VodkaEngine/dependencies/ogre/Samples/Media/models' of type 'FileSystem' to resource group 'General'
+09:41:53: Parsing scripts for resource group General
+09:41:53: Finished parsing scripts for resource group General
+09:41:53: Creating resources for group General
+09:41:53: All done
+09:41:53: Parsing scripts for resource group OgreAutodetect
+09:41:53: Finished parsing scripts for resource group OgreAutodetect
+09:41:53: Creating resources for group OgreAutodetect
+09:41:53: All done
+09:41:53: Parsing scripts for resource group OgreInternal
+09:41:53: Finished parsing scripts for resource group OgreInternal
+09:41:53: Creating resources for group OgreInternal
+09:41:53: All done
+09:41:53: Mesh: Loading ogrehead.mesh.
