@@ -168,9 +168,9 @@ vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
 
 void vdk_input::InputManager::hello(const Action::ActionContext &ac)
 {
+        vdk_debug::log("Hola has pulsado una tecla");
     if(std::get<bool>(ac.pressed))
     {
-        vdk_debug::log("Hola has pulsado una tecla");
     }
 }
 
