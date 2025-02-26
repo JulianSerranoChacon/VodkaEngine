@@ -38,7 +38,7 @@ void vdk_input::InputManager::init()
 
     /*Creacion y asignacion de acciones con sus respectivas funciones*/
     Action saluda = Action(Action::eActionType::BUTTON, "Saludo");
-    saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
+    //saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
     bindActionToFunc(saluda, &InputManager::hello, this);
     Action stick = Action(Action::eActionType::AXIS, "LefStick");
     bindActionToFunc(stick, &InputManager::stickTest, this);

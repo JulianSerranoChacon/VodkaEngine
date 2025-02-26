@@ -29,6 +29,10 @@ void vdk_input::Action::updateCalls()
     {
         call(_status);
     }
+    if(const StickStatus *st = std::get_if<StickStatus>(&_status.stick))
+    {
+        _lastStickaStatus = *st;
+    }
     _toUpdate = false;
 }
 
@@ -52,6 +56,7 @@ void vdk_input::Action::processKeyboardEv(SDL_KeyboardEvent &ev)
     switch(_status.type)
     {
         case vdk_input::Action::eActionType::BUTTON:
+            _toUpdate = std::get<bool>(_status.pressed) != (ev.state == SDL_PRESSED);
             _status.pressed = ev.state == SDL_PRESSED;
             break;
         case vdk_input::Action::eActionType::VALUE:
@@ -162,8 +167,15 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
                 stick = -(float)(ev.value + _deadzone) / (SDL_JOYSTICK_AXIS_MIN + _deadzone);
             } else
             {
-                _toUpdate = std::get<Action::StickStatus>(_status.stick).x != 0.0f ||
-                            std::get<Action::StickStatus>(_status.stick).y != 0.0f;
+                // TODO gestionar una manera de que solo se notifique una vez cuando se llega al
+                // valor 0.0f 0.0f en un stick _toUpdate =
+                //std::get<Action::StickStatus>(_status.stick).x != 0.0f ||
+                //             std::get<Action::StickStatus>(_status.stick).y != 0.0f;
+                if(_lastStickaStatus.x == 0.0f && _lastStickaStatus.y == 0.0f)
+                {
+                    _toUpdate = false;
+                }
+
                 stick = 0.0f;
             }
         }
