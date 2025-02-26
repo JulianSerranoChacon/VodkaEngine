@@ -1,2 +1,0 @@
-﻿  showimage.c
-C:\Workplace\Proyectos3\2425-Grupo03-VodkaEngine\VodkaEngine\dependencies\SDL_image\src\examples\showimage.c(22,10): error C1083: No se puede abrir el archivo incluir: 'SDL.h': No such file or directory
