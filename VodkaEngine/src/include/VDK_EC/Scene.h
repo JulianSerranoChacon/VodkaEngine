@@ -227,18 +227,19 @@ public:
 		if (comp != list.end()) {
 
 			//obtenemos el tipo/grupo de componentes al que pertenece este componente
-			auto compType = getCompType<T>();
+			CompType compType = getCompType<T>();
+			uid_t compUID = comp->second->_uid;
 
 			if (compType == CompType::UI) {
 				//agregar a lista de toBeDeleted de UI
-				_compDataUI.toBeDeleted.push_back(static_cast<Component*>(comp->second)->_uid);
+				_compDataUI.toBeDeleted.push_back(compUID);
 			}
 			else {
 
 				int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
 
 				//agregar a lista de toBeDeleted de componentes de su grupo correspondiente
-				_compDataGenericList[index].toBeDeleted.push_back(static_cast<Component*>(comp->second)->_uid);
+				_compDataGenericList[index].toBeDeleted.push_back(compUID);
 			}
 
 			//se quita de la lista de componentes de la entidad
