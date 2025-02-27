@@ -20,13 +20,12 @@ cd %SOLUTION_DIR%\bats\ogre\data
 
 :: Si no existe la configuracion
 if not exist "%OGRE_BUILD_DIR%" (
-
     :: Crear carpeta de build
     mkdir "%OGRE_BUILD_DIR%"
-
-    :: Poner el CMakePresets.json en el src
-    copy "%BAT_DIR%\CMakePresets.json" "%OGRE_SOURCE_DIR%"
 )
+
+:: Poner el CMakePresets.json en el src
+copy "%BAT_DIR%\CMakePresets.json" "%OGRE_SOURCE_DIR%"
 
 :: Ejecutar CMake
 echo Ejecutando CMake...
@@ -46,6 +45,9 @@ if %1=="Debug" (
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\OgreMain%SUFFIX%.dll" "%BIN_DIR%"
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_GL3Plus%SUFFIX%.dll" "%BIN_DIR%"
 copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_Direct3D11%SUFFIX%.dll" "%BIN_DIR%"
+copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\OgreRTShaderSystem%SUFFIX%.dll" "%BIN_DIR%"
+copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\Codec_STBI%SUFFIX%.dll" "%BIN_DIR%"
+copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\Plugin_OctreeSceneManager%SUFFIX%.dll" "%BIN_DIR%"
 
 
 :: Mostrar mensaje de inicio
