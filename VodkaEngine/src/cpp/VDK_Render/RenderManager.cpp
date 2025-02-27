@@ -110,7 +110,7 @@ namespace vdk_render{
         Ogre::Camera *cam = sManager->createCamera("myCam");
         cam->setNearClipDistance(5);
         cam->setAutoAspectRatio(true);
-        cam->setFOVy(Ogre::Radian(Ogre::Degree(90)));
+        cam->setFOVy(Ogre::Radian(Ogre::Degree(130)));
         camNode->attachObject(cam);
 
         // notificamos a la ventana para que renderize la camara
