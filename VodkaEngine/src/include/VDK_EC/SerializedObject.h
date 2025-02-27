@@ -1,7 +1,7 @@
 #pragma once
 
-#ifndef SERIALIZABLE_OBJECT_H
-#define SERIALIZABLE_OBJECT_H
+#ifndef SERIALIZED_OBJECT_H
+#define SERIALIZED_OBJECT_H
 
 #include <string>
 #include <variant>
@@ -16,7 +16,7 @@ namespace vdk_EC {
 
 
 
-VDK_API class SerializableObject {
+VDK_API class SerializedObject {
 
 
 public:
@@ -28,11 +28,11 @@ public:
 		long, unsigned long, long long, unsigned long long,
 		float, double, long double>;
 
-	using AttributesMap = std::unordered_map<std::string, SerializableObject>;
+	using AttributesMap = std::unordered_map<std::string, SerializedObject>;
 
 
-	SerializableObject(bool basic, std::optional<BasicTypes> value,std::optional<AttributesMap> map);
-	~SerializableObject() {};
+	SerializedObject(bool basic, std::optional<BasicTypes> value,std::optional<AttributesMap> map);
+	~SerializedObject() {};
 
 
 	inline bool isBasicType() const {
@@ -77,4 +77,4 @@ private:
 
 
 
-#endif // !SERIALIZABLE_OBJECT_H
+#endif // !SERIALIZED_OBJECT_H
