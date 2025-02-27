@@ -50,9 +50,6 @@ namespace vdk_render{
         root->setRenderSystem(rs);
         root->initialise(false);
 
-        //root->loadPlugin("Codec_STBI");
-        // root->loadPlugin("RTShaderSystem");
-
         params["FSAA"] = "4";     // Anti-aliasing
         params["vsync"] = "true"; // Sincronizacion vertical
 
@@ -76,6 +73,10 @@ namespace vdk_render{
         std::filesystem::create_directories("../tmp/ShaderCache");
         shadergen->setShaderCachePath("../tmp/ShaderCache");
         shadergen->addSceneManager(sManager);
+        
+        
+
+
 
         // Listener para los shaders. Se encarga de resolver los shaders al no especificarlos
         SGTechniqueResolverListener *listener = new SGTechniqueResolverListener(shadergen);
@@ -96,18 +97,20 @@ namespace vdk_render{
         // crear luz, movible a su propio metodo crearLuz
         Ogre::Light *light = sManager->createLight("MainLight");
         Ogre::SceneNode *lightNode = sManager->getRootSceneNode()->createChildSceneNode();
-        lightNode->setPosition(0, 10, 15);
+        lightNode->setPosition(10000, 10000, 10000);
         lightNode->attachObject(light);
 
         // crear camara, movible a su propio metodo crearCamara
         camNode = sManager->getRootSceneNode()->createChildSceneNode();
         camNode->setPosition(0, 0, 15);
         camNode->lookAt(Ogre::Vector3(0, 0, -1), Ogre::Node::TS_PARENT);
+    
 
         // creamos la camara en si
         Ogre::Camera *cam = sManager->createCamera("myCam");
         cam->setNearClipDistance(5);
         cam->setAutoAspectRatio(true);
+        cam->setFOVy(Ogre::Radian(Ogre::Degree(90)));
         camNode->attachObject(cam);
 
         // notificamos a la ventana para que renderize la camara
@@ -118,7 +121,24 @@ namespace vdk_render{
         Ogre::SceneNode *node = sManager->getRootSceneNode()->createChildSceneNode();
         node->attachObject(ent);
         node->scale(0.5, 0.5, 0.5);
-        node->setPosition(0, 0, -30);
+        node->setPosition(60, 0, -30);
+
+        //Test:crear unaa columnaa
+        Ogre::Entity *ent1 = sManager->createEntity("athene.mesh");
+        Ogre::SceneNode *node1 = sManager->getRootSceneNode()->createChildSceneNode();
+        node1->attachObject(ent1);
+        node1->setPosition(0, 0, -90);
+
+
+        // Test: Crear un athene
+        Ogre::Entity *ent2 = sManager->createEntity("fish.mesh");
+        Ogre::SceneNode *node2 = sManager->getRootSceneNode()->createChildSceneNode();
+        node2->attachObject(ent2);
+        node2->scale(3, 3, 3);
+        node2->setPosition(-60, 0, -30);
+
+        
+        
     }
 
     /**
