@@ -18,48 +18,48 @@
 
 namespace vdk_render{
     
-    //@brief Inicializa el render de Ogre
-    VDK_API void RenderManager::InitRender()
+
+    VDK_API void RenderManager::initRender()
     {
         Ogre::NameValuePairList params;
 
         std::cout << "\n\nRUTA: " << std::filesystem::current_path() << "\n\n";
         // root = Ogre::Root::getSingletonPtr();
 
-        root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
+        _root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
 
         // Muestra la ruta actual en consola
         std::cout << "RUTA: " << std::filesystem::current_path() << std::endl;
 
         // OPENGL3
-        rs = root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
+        _renderSystem = _root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
 
         // Si no se encuentra openGL3, intentamos con D3D11
-        if(!rs)
+        if(!_renderSystem)
         {
 
             // intentamos con DIRECT3D11
-            rs = root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
+            _renderSystem = _root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
 
-            if(!rs)
+            if(!_renderSystem)
             {
                 std::cerr << "Error: Render System no encontrado" << std::endl;
             }
         }
 
-        root->setRenderSystem(rs);
-        root->initialise(false);
+        _root->setRenderSystem(_renderSystem);
+        _root->initialise(false);
 
         params["FSAA"] = "4";     // Anti-aliasing
         params["vsync"] = "true"; // Sincronizacion vertical
 
-        window = root->createRenderWindow("Mi Juego", 1280, 720, false, &params);
-        if(!window)
+        _window = _root->createRenderWindow("Mi Juego", 1280, 720, false, &params);
+        if(!_window)
         {
             std::cerr << "Error: No se pudo crear la ventana" << std::endl;
         }
 
-        sManager = root->createSceneManager();
+        _sceneManager = _root->createSceneManager();
 
         
 
@@ -72,7 +72,7 @@ namespace vdk_render{
         // Si no hay carpeta para los shaders, se crea (el método hace el check solo)
         std::filesystem::create_directories("../tmp/ShaderCache");
         shadergen->setShaderCachePath("../tmp/ShaderCache");
-        shadergen->addSceneManager(sManager);
+        shadergen->addSceneManager(_sceneManager);
         
         
 
@@ -85,9 +85,7 @@ namespace vdk_render{
         initResourceGroups();
     }
 
-    /**
-     * @brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
-     */
+
     VDK_API void RenderManager::setUpMockScene()
     {
         // la mayoria de esto esta documentado desde la pagina de tutoriales de ogree
@@ -95,44 +93,44 @@ namespace vdk_render{
         //  muy recomendable
 
         // crear luz, movible a su propio metodo crearLuz
-        Ogre::Light *light = sManager->createLight("MainLight");
-        Ogre::SceneNode *lightNode = sManager->getRootSceneNode()->createChildSceneNode();
+        Ogre::Light *light = _sceneManager->createLight("MainLight");
+        Ogre::SceneNode *lightNode = _sceneManager->getRootSceneNode()->createChildSceneNode();
         lightNode->setPosition(10000, 10000, 10000);
         lightNode->attachObject(light);
 
         // crear camara, movible a su propio metodo crearCamara
-        camNode = sManager->getRootSceneNode()->createChildSceneNode();
-        camNode->setPosition(0, 0, 15);
-        camNode->lookAt(Ogre::Vector3(0, 0, -1), Ogre::Node::TS_PARENT);
+        _camNode = _sceneManager->getRootSceneNode()->createChildSceneNode();
+        _camNode->setPosition(0, 0, 15);
+        _camNode->lookAt(Ogre::Vector3(0, 0, -1), Ogre::Node::TS_PARENT);
     
 
         // creamos la camara en si
-        Ogre::Camera *cam = sManager->createCamera("myCam");
+        Ogre::Camera *cam = _sceneManager->createCamera("myCam");
         cam->setNearClipDistance(5);
         cam->setAutoAspectRatio(true);
         cam->setFOVy(Ogre::Radian(Ogre::Degree(130)));
-        camNode->attachObject(cam);
+        _camNode->attachObject(cam);
 
         // notificamos a la ventana para que renderize la camara
-        window->addViewport(cam);
+        _window->addViewport(cam);
 
         // finally, a silly simbad, altamente movible a un script completamente diferente
-        Ogre::Entity *ent = sManager->createEntity("ogrehead.mesh");
-        Ogre::SceneNode *node = sManager->getRootSceneNode()->createChildSceneNode();
+        Ogre::Entity *ent = _sceneManager->createEntity("ogrehead.mesh");
+        Ogre::SceneNode *node = _sceneManager->getRootSceneNode()->createChildSceneNode();
         node->attachObject(ent);
         node->scale(0.5, 0.5, 0.5);
         node->setPosition(60, 0, -30);
 
         //Test:crear unaa columnaa
-        Ogre::Entity *ent1 = sManager->createEntity("athene.mesh");
-        Ogre::SceneNode *node1 = sManager->getRootSceneNode()->createChildSceneNode();
+        Ogre::Entity *ent1 = _sceneManager->createEntity("athene.mesh");
+        Ogre::SceneNode *node1 = _sceneManager->getRootSceneNode()->createChildSceneNode();
         node1->attachObject(ent1);
         node1->setPosition(0, 0, -90);
 
 
         // Test: Crear un athene
-        Ogre::Entity *ent2 = sManager->createEntity("fish.mesh");
-        Ogre::SceneNode *node2 = sManager->getRootSceneNode()->createChildSceneNode();
+        Ogre::Entity *ent2 = _sceneManager->createEntity("fish.mesh");
+        Ogre::SceneNode *node2 = _sceneManager->getRootSceneNode()->createChildSceneNode();
         node2->attachObject(ent2);
         node2->scale(3, 3, 3);
         node2->setPosition(-60, 0, -30);
@@ -141,35 +139,27 @@ namespace vdk_render{
         
     }
 
-    /**
-     * @brief renderiza un único frame
-     */
+
     VDK_API void RenderManager ::renderFrame()
     {
-        root->renderOneFrame(); // Renderiza un frame
+        _root->renderOneFrame(); // Renderiza un frame
     }
 
-    //@brief Destructor de RenderManager
     VDK_API RenderManager::~RenderManager()
     {
-        camNode->destroyAllChildrenAndObjects();
-        root->destroySceneManager(sManager);
-        delete root;
+        _camNode->destroyAllChildrenAndObjects();
+        _root->destroySceneManager(_sceneManager);
+        delete _root;
     }
 
-    //@brief Libera los recursos de Ogre
     VDK_API void RenderManager::free()
     {
-        camNode->destroyAllChildrenAndObjects();
-        root->destroySceneManager(sManager);
-        delete root;
+        _camNode->destroyAllChildrenAndObjects();
+        _root->destroySceneManager(_sceneManager);
+        delete _root;
     }
 
-/**
- * .
- * @brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg
- *  situado en la carpeta dependencies/ogre
- */
+
     VDK_API void RenderManager::initResourceGroups()
     {
 

@@ -51,32 +51,43 @@ VDK_API class RenderManager
 {
 
 public:
-    VDK_API void InitRender();
+    //@brief Inicializa el render de Ogre
+    VDK_API void initRender();
+    
+    //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
     VDK_API void setUpMockScene();
+
+    //@brief renderiza un único frame
     VDK_API void renderFrame();
+
+    //@brief Destructor de RenderManager
     VDK_API ~RenderManager();
-    VDK_API void free(); //para borrar sin eliminar RenderManager
+
+    //@brief Libera los recursos de Ogre
+    VDK_API void free();
 
     // @brief Devuelve el puntero a la ventana de Ogre
     // @return puntero a la ventana de Ogre
-    VDK_API Ogre::RenderWindow *getWindow() { 
-        return window; 
+    VDK_API inline Ogre::RenderWindow *getWindow() { 
+        return _window; 
     }
 
     // @brief Devuelve el puntero al nodo de la camara de Ogre
     // @return puntero al nodo de la camara de Ogre
-    VDK_API Ogre::SceneNode *getCameraNode() {
-        return camNode; 
+    VDK_API inline Ogre::SceneNode *getCameraNode() {
+        return _camNode; 
     }
 
 private:
+
+    //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la carpeta dependencies/ogre
     VDK_API void initResourceGroups();
 
-    Ogre::Root *root; /**< Root de Ogre */
-    Ogre::RenderSystem *rs;
-    Ogre::RenderWindow *window;
-    Ogre::SceneManager *sManager; /**< SceneManger de Ogre */
-    Ogre::SceneNode *camNode;
+    Ogre::Root *_root; /**< Root de Ogre */
+    Ogre::RenderSystem *_renderSystem;
+    Ogre::RenderWindow *_window;
+    Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
+    Ogre::SceneNode *_camNode;
     // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
     ;
 };
