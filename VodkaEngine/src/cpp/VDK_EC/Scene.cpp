@@ -3,6 +3,7 @@
 
 
 #include "Scene.h"
+#include "ComponentFactory.h"
 
 
 namespace vdk_EC {
@@ -64,12 +65,55 @@ namespace vdk_EC {
 #pragma region Funciones componentes con string para carga de escenas
 
 
+	//esta funcion no deberia poder llamarse desde fuera del cargador de escenas
 	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, SerializedObject obj)
 	{
+		auto& list = gameObject->_components;
+		auto comp = list.find(typeName);
+
+		//si el componente esta en la lista
+		if (comp != list.end()) {
+
+			//si el componente ya esta en la lista devolvemos nullptr, y no hacemos nada
+			//si el usuario quiere agregar un nuevo componente del mismo tipo , debe hacer remove y despues add
+			//de esta manera es consciente de cuando se esta eliminando un componente 
+			// y tambien responsable de llamadas a OnDestroy
+			return nullptr;
+		}
+		//si el componente no estaba en la lista del gameObject
+
+		//IMPORTANTE: crear el componente usando la factory
+		Component* newComponent =  ComponentFactory::Instance().createComponent(typeName);
+
+		newComponent->_gameObject = gameObject;
+
+		//agregar el componente a la lista de componentes de la entidad 
+		//despues de addComponent se espera que getComponent devuelva el componente
+
+		gameObject->_components.insert({typeName,newComponent });
+
+		//agregar el componente a lista de new components
+		CompType compType = getCompType(typeName);
+
+		if (compType == CompType::UI) {
+			//agregar a la UI
+			_compDataUI.newComponents.push_back(newComponent);
+		}
+		else {
+
+			int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
+			//agregar a la lista que corresponda
+			_compDataGenericList[index].newComponents.push_back(newComponent);
+
+		}
 
 
+		//ejecutar el awake del componente
 
-		return nullptr;
+		newComponent->awake();
+
+		//devolvemos el componente que acabaos de crear
+		return newComponent;
 	}
 
 	void Scene::removeComponent(std::string const& typeName, GameObject* gameObject)
