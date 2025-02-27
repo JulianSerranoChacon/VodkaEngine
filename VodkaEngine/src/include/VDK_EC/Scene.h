@@ -15,6 +15,7 @@
 
 #include <set>
 
+#include <variant>
 
 #include "GameObject.h"
 #include "Component.h"
@@ -276,8 +277,14 @@ public:
 
 
 	//versiones con string en lugar de templates, se pueden declarar en el cpp
+	Component* addComponent(std::string const& typeName, GameObject* gameObject, SerializedObject obj);
 
-	Component* addComponent(std::string const& typeName, GameObject* gameObject);
+	void removeComponent(std::string const& typeName, GameObject* gameObject);
+
+	Component* getComponent(std::string const& typeName, GameObject* gameObject);
+
+	bool hasComponent(std::string const& typeName, GameObject* gameObject) const;
+
 
 
 };
