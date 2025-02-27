@@ -28,17 +28,23 @@ namespace vdk_render{
 
         root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
 
-        // DIRECT3D11
-        // rs = root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
+        // Muestra la ruta actual en consola
+        std::cout << "RUTA: " << std::filesystem::current_path() << std::endl;
 
         // OPENGL3
         rs = root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
 
-    
-
+        // Si no se encuentra openGL3, intentamos con D3D11
         if(!rs)
         {
-            std::cerr << "Error: Render System no encontrado" << std::endl;
+
+            // intentamos con DIRECT3D11
+            rs = root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
+
+            if(!rs)
+            {
+                std::cerr << "Error: Render System no encontrado" << std::endl;
+            }
         }
 
         root->setRenderSystem(rs);
