@@ -9,6 +9,9 @@
 
 namespace vdk_sound
 {
+    const int DEFAULT_CHANNELS = 128;
+ 
+
 
 /**
 void helloSound()
@@ -43,7 +46,7 @@ void SoundManager::init()
     result = FMOD::System_Create(&system);
     ERRCHECK(result);
 
-    result = system->init(128, FMOD_INIT_NORMAL, 0);
+    result = system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
     ERRCHECK(result);
 }
 
@@ -58,7 +61,8 @@ void SoundManager::ERRCHECK(FMOD_RESULT result)
 {
     if(result != FMOD_OK)
     {
-        std::cout << FMOD_ErrorString(result) << "\n";
+        printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
+        //std::cout << FMOD_ErrorString(result) << "\n";
         exit(-1);
     }
 }
