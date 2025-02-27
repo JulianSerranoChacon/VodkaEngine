@@ -7,7 +7,7 @@
 #include "Defs.h"
 
 #include "UID_Manager.h"
-
+#include "Serializable.h"
 
 namespace vdk_EC {
 
@@ -18,7 +18,7 @@ class Scene;
 
 
 //clase principal de la que heredaran todos los componentes
-VDK_API class Component {
+VDK_API class Component : public Serializable{
 
 public:
 
@@ -61,7 +61,7 @@ public:
 protected:
 
 	//constructor protected, para no poder hacer new component,
-	// pero para que las hijas puedan llamar correctamente al constructor y destructor
+	//pero para que las hijas puedan llamar correctamente al constructor y destructor
 
 	//ambos vacios, no crean ni destruyen nada
 	Component() {};

@@ -39,6 +39,9 @@
     <ClInclude Include="..\..\src\include\VDK_EC\SerializedObject.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\src\include\VDK_EC\Serializable.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_EC\EC_Main.cpp">

@@ -96,6 +96,7 @@
     <ClInclude Include="..\..\src\include\VDK_EC\EC_Main.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\GameObject.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Scene.h" />
+    <ClInclude Include="..\..\src\include\VDK_EC\Serializable.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\SerializedObject.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\UID_Manager.h" />
   </ItemGroup>
