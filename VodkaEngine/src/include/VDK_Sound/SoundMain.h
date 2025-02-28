@@ -24,11 +24,12 @@ namespace vdk_sound {
     VDK_API class SoundManager
     {
     public:
+        VDK_API void Update(float deltaTime);
+
         VDK_API void init();
         VDK_API void free();
-
     private:
-        void ERRCHECK(FMOD_RESULT result);
+        void ErrorCheck(FMOD_RESULT result);
         FMOD::System *system = nullptr;
         
     };

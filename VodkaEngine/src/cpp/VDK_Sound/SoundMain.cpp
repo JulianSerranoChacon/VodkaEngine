@@ -9,62 +9,57 @@
 
 namespace vdk_sound
 {
+
     const int DEFAULT_CHANNELS = 128;
  
-
-
 /**
-void helloSound()
+* Nota: Siempre que haya llamada a un método de FMOD hay que comprobar si dan algun error.  
+* Esto se va a hacer llamando a ErrorCheck, metodo que ya lanzara el correspondiente error.
+*/
+
+void SoundManager::Update(float deltaTime)
 {
-
-    std::cout << "Hello from sound module !!!" << '\n';
-
+    
     FMOD_RESULT result;
-    FMOD::System *system = NULL;
+    result = system->update();
+    ErrorCheck(result);
 
-    result = FMOD::System_Create(&system); // Create the main system object.
-    if(result != FMOD_OK)
-    {
-        printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
-        exit(-1);
-    }
-
-    result = system->init(512, FMOD_INIT_NORMAL, 0); // Initialize FMOD.
-    if(result != FMOD_OK)
-    {
-        printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
-        exit(-1);
-    }
-
-    system->release();
-}*/
+}
 
 void SoundManager::init()
 {
 
     FMOD_RESULT result;
     result = FMOD::System_Create(&system);
-    ERRCHECK(result);
+    ErrorCheck(result);
 
     result = system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
-    ERRCHECK(result);
+    ErrorCheck(result);
+
 }
 
 void SoundManager::free()
 {
+
     FMOD_RESULT result;
     result = system->release();
-    ERRCHECK(result);
+    ErrorCheck(result);
+
 }
 
-void SoundManager::ERRCHECK(FMOD_RESULT result)
+void SoundManager::ErrorCheck(FMOD_RESULT result)
 {
+
+    //ESTE METODO TENEMOS QUE CAMBIARLO A QUE LANZE ERROR CON THROW
     if(result != FMOD_OK)
     {
+
         printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
         //std::cout << FMOD_ErrorString(result) << "\n";
         exit(-1);
+
     }
+
 }
 
 } // namespace vdk_sound
