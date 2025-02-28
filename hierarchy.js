@@ -9,5 +9,6 @@ var hierarchy =
       [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", null ]
     ] ],
     [ "vdk_input::Action::MouseStatus", "d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html", null ],
-    [ "vdk_render::RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", null ]
+    [ "vdk_render::RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", null ],
+    [ "vdk_input::Action::StickStatus", "d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html", null ]
 ];

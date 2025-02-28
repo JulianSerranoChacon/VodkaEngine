@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['value_0',['VALUE',['../db/d8e/classvdk__input_1_1Action.html#ac4423df02acf5c2bcecd7b49bb79daecaecc2e9c313faddb07e7da223c1dc5c3f',1,'vdk_input::Action']]]
+  ['left_5fstick_0',['LEFT_STICK',['../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256cabcf59fe9ee049f6f98b006fdeb561608',1,'vdk_input::ActionMap']]],
+  ['left_5ftrigger_1',['LEFT_TRIGGER',['../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256ca87cefa1bf6e203cee834747ea138e766',1,'vdk_input::ActionMap']]]
 ];
