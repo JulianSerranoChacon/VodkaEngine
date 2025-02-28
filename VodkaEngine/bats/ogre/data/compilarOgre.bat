@@ -12,7 +12,7 @@ set PLATFORM=%2
 cd ../../../
 set SOLUTION_DIR=%CD%
 set BAT_DIR=%CD%\bats\ogre\data
-set BIN_DIR=%CD%\build
+set BIN_DIR=%CD%\build\
 set OGRE_DIR=%CD%\dependencies\ogre
 set OGRE_SOURCE_DIR=%OGRE_DIR%\src
 set OGRE_BUILD_DIR=%OGRE_DIR%\out\%PLATFORM%
