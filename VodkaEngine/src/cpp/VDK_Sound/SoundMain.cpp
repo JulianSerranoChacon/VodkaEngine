@@ -7,8 +7,7 @@
 
 // Prueba 12/2/2024
 
-namespace vdk_sound
-{
+namespace vdk_sound{
 
     const int DEFAULT_CHANNELS = 128;
  
@@ -17,24 +16,39 @@ namespace vdk_sound
 * Esto se va a hacer llamando a ErrorCheck, metodo que ya lanzara el correspondiente error.
 */
 
-void SoundManager::Update(float deltaTime)
-{
+void SoundManager::update(float deltaTime){
     
     FMOD_RESULT result;
     result = system->update();
-    ErrorCheck(result);
+    errorCheck(result);
 
 }
 
-void SoundManager::init()
-{
+/**
+ * @brief Metodo para cargar sonidos
+ * @param fileName 
+ * @param soundMode 
+ */
+void SoundManager::addSound(const char *fileName, SOUNDMODE soundMode){
+
+    if(_soundMap.count(fileName) > 0)
+        return;
+
+    FMOD_RESULT result;
+    FMOD::Sound *sound;
+    result = system->createSound(fileName, translateSoundMode(soundMode), 0, &sound);
+    _soundMap[fileName] = sound;
+
+}
+
+void SoundManager::init(){
 
     FMOD_RESULT result;
     result = FMOD::System_Create(&system);
-    ErrorCheck(result);
+    errorCheck(result);
 
     result = system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
-    ErrorCheck(result);
+    errorCheck(result);
 
 }
 
@@ -43,12 +57,11 @@ void SoundManager::free()
 
     FMOD_RESULT result;
     result = system->release();
-    ErrorCheck(result);
+    errorCheck(result);
 
 }
 
-void SoundManager::ErrorCheck(FMOD_RESULT result)
-{
+void SoundManager::errorCheck(FMOD_RESULT result){
 
     //ESTE METODO TENEMOS QUE CAMBIARLO A QUE LANZE ERROR CON THROW
     if(result != FMOD_OK)
@@ -59,6 +72,35 @@ void SoundManager::ErrorCheck(FMOD_RESULT result)
         exit(-1);
 
     }
+    
+}
+
+FMOD_MODE SoundManager::translateSoundMode(SOUNDMODE soundMode){
+
+    FMOD_MODE mode;
+    switch(soundMode){
+
+        case vdk_sound::SOUNDMODE::DEFAULT:
+            mode = FMOD_DEFAULT;
+            break;
+        case vdk_sound::SOUNDMODE::BIDIMENSIONAL:
+            mode = FMOD_2D;
+            break;
+        case vdk_sound::SOUNDMODE::TRIDIMENSIONAL:
+            mode = FMOD_3D;
+            break;
+        case vdk_sound::SOUNDMODE::LOOPON:
+            mode = FMOD_LOOP_NORMAL;
+            break;
+        case vdk_sound::SOUNDMODE::LOOPOF:
+            mode = FMOD_LOOP_OFF;
+            break;
+        default:
+            mode = FMOD_DEFAULT;
+            break;
+
+    }
+    return mode;
 
 }
 
