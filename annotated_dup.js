@@ -6,6 +6,7 @@ var annotated_dup =
       [ "InputManager", "da/d0a/classvdk__input_1_1InputManager.html", "da/d0a/classvdk__input_1_1InputManager" ]
     ] ],
     [ "vdk_render", "db/d3d/namespacevdk__render.html", [
-      [ "renderModule", "db/d08/classvdk__render_1_1renderModule.html", "db/d08/classvdk__render_1_1renderModule" ]
-    ] ]
+      [ "RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", "dd/d7b/classvdk__render_1_1RenderManager" ]
+    ] ],
+    [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ]
 ];

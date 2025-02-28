@@ -25,12 +25,14 @@
 var NAVTREE =
 [
   [ "VodkaEngine", "index.html", [
+    [ "Módulos", "modules.html", "modules" ],
     [ "Miembros del Namespace ", "namespacemembers.html", [
       [ "Todo", "namespacemembers.html", null ],
       [ "Funciones", "namespacemembers_func.html", null ]
     ] ],
     [ "Clases", "annotated.html", [
       [ "Lista de clases", "annotated.html", "annotated_dup" ],
+      [ "Jerarquía de la clase", "hierarchy.html", "hierarchy" ],
       [ "Miembros de las clases", "functions.html", [
         [ "Todo", "functions.html", null ],
         [ "Funciones", "functions_func.html", null ],

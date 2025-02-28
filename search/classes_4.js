@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['rendermodule_0',['renderModule',['../db/d08/classvdk__render_1_1renderModule.html',1,'vdk_render']]]
+  ['rendermanager_0',['RenderManager',['../dd/d7b/classvdk__render_1_1RenderManager.html',1,'vdk_render']]]
 ];
