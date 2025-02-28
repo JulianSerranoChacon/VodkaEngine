@@ -91,8 +91,9 @@ call %PM_PYTHON% %PHYSX_ROOT_DIR%buildtools/cmake_generate_projects.py %1
 ::COMPILADO DE LOS DIFERENTES PROYECTOS DE PHYSX
 
 ::configuracion del proyecto
-set CONFIG=Debug
-
+set CONFIG=Release
+if not "%~1"=="" set CONFIG=%~1
+echo CONFIG
 set MSBUILD_PATH=MSBuild
 set BAT_DIR=%~dp0
 
@@ -110,8 +111,8 @@ set BIN_DEST="%BAT_DIR%\..\build"
 set "PROJECTS_PATH=%PHYSX_ROOT_DIR%compiler\vc17win64\sdk_source_bin\"
 
 ::compilar los proyectos
-%MSBUILD_PATH% /p:Configuration=Debug /p:Platform=x64 "%PROJECTS_PATH%PhysX.vcxproj" 
-%MSBUILD_PATH% /p:Configuration=Debug /p:Platform=x64 "%PROJECTS_PATH%PhysXExtensions.vcxproj"
+%MSBUILD_PATH% /p:Configuration=%CONFIG% /p:Platform=x64 "%PROJECTS_PATH%PhysX.vcxproj" 
+%MSBUILD_PATH% /p:Configuration=%CONFIG% /p:Platform=x64 "%PROJECTS_PATH%PhysXExtensions.vcxproj"
 
 ::cada mochuelo a su olivo
 mkdir %LIB_DEST%
