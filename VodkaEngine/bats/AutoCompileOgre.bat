@@ -1,22 +1,21 @@
 @echo off
-setlocal
+setlocal EnableDelayedExpansion
 
 :: Descarga OGRE y lo pone en la carpeta dependencies\ogre\src
 :: Luego crea la carpeta ogre\build donde se almacenará el ogre compilado
 
 :: Tipo de configuracion Release o Debug y con un guión la configuracion
-set CONFIGURATION="%1"
+set CONFIGURATION=%1
 set PLATFORM=%2
 
 :: Configurar paths
-cd ../../../
-set SOLUTION_DIR=%CD%
-set BAT_DIR=%CD%\bats\ogre\data
-set BIN_DIR=%CD%\build\
-set OGRE_DIR=%CD%\dependencies\ogre
-set OGRE_SOURCE_DIR=%OGRE_DIR%\src
-set OGRE_BUILD_DIR=%OGRE_DIR%\out\%PLATFORM%
-cd %SOLUTION_DIR%\bats\ogre\data
+set BAT_DIR=%~dp0
+set BIN_DIR=!BAT_DIR!..\build\
+set OGRE_DIR=!BAT_DIR!..\Dependencies\ogre\
+set OGRE_SOURCE_DIR=!BAT_DIR!..\Dependencies\ogre\src\
+set OGRE_BUILD_DIR=!BAT_DIR!..\Dependencies\ogre\out\%PLATFORM%\
+echo hola !BAT_DIR!
+
 
 :: Si no existe la configuracion
 if not exist "%OGRE_BUILD_DIR%" (
@@ -24,16 +23,15 @@ if not exist "%OGRE_BUILD_DIR%" (
     mkdir "%OGRE_BUILD_DIR%"
 )
 
-:: Poner el CMakePresets.json en el src
-copy "%BAT_DIR%\CMakePresets.json" "%OGRE_SOURCE_DIR%"
+
 
 :: Ejecutar CMake
 echo Ejecutando CMake...
-cmake "%OGRE_SOURCE_DIR%" -B "%OGRE_BUILD_DIR%" --preset=%CONFIGURATION%-%PLATFORM%
+cmake "!OGRE_SOURCE_DIR!" -B "!OGRE_BUILD_DIR!" --preset=!CONFIGURATION!-!PLATFORM!
 
 :: Compilar OGRE
 echo Compilando OGRE...
-cmake --build "%OGRE_BUILD_DIR%" --config %CONFIGURATION% --target install
+::cmake --build "%OGRE_BUILD_DIR%" --config %CONFIGURATION% --target install
 
 :: Copiar dlls al bin
 echo Copiando dlls al bin...
@@ -60,4 +58,6 @@ echo ==============================================
 echo OGRE Compilado y Listo
 echo ==============================================
 
+
+pause
 endlocal
