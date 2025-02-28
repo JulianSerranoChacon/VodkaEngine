@@ -4,6 +4,7 @@
 #include "VDK_Input/InputManager.h"
 #include "VDK_Physics/PhysicsMain.h"
 #include "VDK_Render/RenderMain.h"
+#include"VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
 #include "VDK_Sound/SoundMain.h"
 #include "VDK_UI/UI_Main.h"
@@ -17,10 +18,20 @@ int main(int argc, char **argv)
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
-    vdk_UI::helloUI();
+    
+    input.init();
 
+    vdk_UI::helloUI();
+    
+
+    vdk_render::RenderManager render;
+    render.initRender();    //lo inicializamos
+    render.setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
 
+    auto window = render.getWindow();
+
+    /*
     vdk_physics::helloPhysics();
 
     vdk_sound::helloSound();
@@ -28,15 +39,18 @@ int main(int argc, char **argv)
     vdk_scripting::helloScripting();
 
     vdk_scene_loader::helloSceneLoader();
+    */
 
     vdk_EC::helloEC();
 
     input.init();
 
+
     std::ifstream file("Assets/fichero.txt");
     while(true)
     {
         input.update();
+        render.renderFrame();
     }
 
     if(file.is_open())
