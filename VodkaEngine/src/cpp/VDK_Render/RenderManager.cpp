@@ -159,6 +159,26 @@ namespace vdk_render{
         delete _root;
     }
 
+    VDK_API void RenderManager::changeWindowSize(int width, int height)
+    {
+        _window->resize(width, height);
+    }
+
+    VDK_API void RenderManager::moveWindowTo(int pos_x, int pos_y)
+    {
+        _window->reposition(pos_x, pos_y);
+    }
+
+    VDK_API void RenderManager::setFullScreen(bool fullScreen, int width, int height)
+    {
+        if(width == -1 || height == -1)
+        {
+            width = _window->getWidth();
+            height = _window->getHeight();
+        }
+        _window->setFullscreen(fullScreen, width, height);
+    }
+
 
     VDK_API void RenderManager::initResourceGroups()
     {

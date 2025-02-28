@@ -84,6 +84,22 @@ public:
         return _window; 
     }
 
+    //@brief Cambia el tamaño de la ventana
+    //@param width ancho de la ventana
+    //@param height alto de la ventana
+    VDK_API void changeWindowSize(int width, int height);
+
+    //@brief Mueve la ventana a una posición
+    //@param pos_x posición en x
+    //@param pos_y posición en y
+    VDK_API void moveWindowTo(int pos_x, int pos_y);
+
+    //@brief Pone la ventana en pantalla completa con una resolución específica
+    //@param fullScreen true si se quiere poner en pantalla completa, false si no
+    //@param width ancho de la ventana
+    //@param height alto de la ventana
+    VDK_API void setFullScreen(bool fullScreen, int width, int height);
+
     // @brief Devuelve el puntero al nodo de la camara de Ogre
     // @return puntero al nodo de la camara de Ogre
     VDK_API inline Ogre::SceneNode *getCameraNode() {
