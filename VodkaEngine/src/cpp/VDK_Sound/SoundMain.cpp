@@ -29,15 +29,29 @@ void SoundManager::update(float deltaTime){
  * @param fileName 
  * @param soundMode 
  */
-void SoundManager::addSound(const char *fileName, SOUNDMODE soundMode){
+void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode){
 
-    if(_soundMap.count(fileName) > 0)
+    if(_soundMap.count(soundId) > 0)
         return;
 
     FMOD_RESULT result;
     FMOD::Sound *sound;
     result = system->createSound(fileName, translateSoundMode(soundMode), 0, &sound);
-    _soundMap[fileName] = sound;
+    errorCheck(result);
+    _soundMap[soundId] = sound;
+
+}
+
+void SoundManager::playSound(std::string soundId){
+
+    if(_soundMap.count(soundId) == 0)
+        return;
+
+    FMOD_RESULT result;
+    FMOD::Channel *channel;
+    
+    result = system->playSound(_soundMap[soundId], 0, false, &channel);
+    errorCheck(result);
 
 }
 
@@ -52,8 +66,7 @@ void SoundManager::init(){
 
 }
 
-void SoundManager::free()
-{
+void SoundManager::free(){
 
     FMOD_RESULT result;
     result = system->release();
