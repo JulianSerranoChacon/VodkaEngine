@@ -61,7 +61,7 @@ namespace vdk_render{
 
         _sceneManager = _root->createSceneManager();
 
-        
+        _sceneManager.scene
 
 
 

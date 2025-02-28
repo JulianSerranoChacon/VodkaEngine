@@ -51,6 +51,18 @@ VDK_API class RenderManager
 {
 
 public:
+    //@brief para acceder a la instancia del Singleton
+    static RenderManager &getInstance()
+    {
+        // If the instance doesn't exist, create it
+        if(!instance)
+        {
+            instance = new RenderManager();
+        }
+        return *instance;
+    }
+
+
     //@brief Inicializa el render de Ogre
     VDK_API void initRender();
     
@@ -82,6 +94,13 @@ private:
 
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la carpeta dependencies/ogre
     VDK_API void initResourceGroups();
+    //guarrada rápida
+    VDK_API RenderManager() { 
+        initRender();
+    }
+
+    static RenderManager *instance;
+    
 
     Ogre::Root *_root; /**< Root de Ogre */
     Ogre::RenderSystem *_renderSystem;
@@ -93,5 +112,6 @@ private:
 };
 } // namespace vdk_render
 
+//RenderManager *RenderManager::instance = nullptr;
 
 #endif
