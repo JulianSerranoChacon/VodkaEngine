@@ -97,7 +97,7 @@ $(document).ready(function(){initNavTree('da/d0a/classvdk__input_1_1InputManager
 </div><!--header-->
 <div class="contents">
 
-<p>Clase encargada de gestionar todos los eventos de input.  
+<p>Clase encargada de gestionar todos los eventos de input Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a otros sistemas para responder ante la informacion del evento.  
  <a href="../../da/d0a/classvdk__input_1_1InputManager.html#details">Más...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../df/d10/InputManager_8h_source.html">InputManager.h</a>&gt;</code></p>
@@ -117,38 +117,11 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a6c92ac6cabc3cf10ab85b3ac3eb1ff3c"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a6c92ac6cabc3cf10ab85b3ac3eb1ff3c">free</a> ()</td></tr>
 <tr class="memdesc:a6c92ac6cabc3cf10ab85b3ac3eb1ff3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cierra y libera el sistema de input.  <br /></td></tr>
 <tr class="separator:a6c92ac6cabc3cf10ab85b3ac3eb1ff3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6703d667f5dd9fa65fa0b13235349433"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">Action</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a6703d667f5dd9fa65fa0b13235349433">getAction</a> (const std::string &amp;name)</td></tr>
-<tr class="memdesc:a6703d667f5dd9fa65fa0b13235349433"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve un puntero a <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a> si existe una registrada con ese nombre si no devuelve nullptr.  <br /></td></tr>
-<tr class="separator:a6703d667f5dd9fa65fa0b13235349433"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8e8add17e050af4530d4a01ad19efe5d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a8e8add17e050af4530d4a01ad19efe5d">hello</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;)</td></tr>
 <tr class="separator:a8e8add17e050af4530d4a01ad19efe5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaed28b8855ccad8e0f4a530e4b9104dc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#aaed28b8855ccad8e0f4a530e4b9104dc">stickTest</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;)</td></tr>
-<tr class="separator:aaed28b8855ccad8e0f4a530e4b9104dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a583fc84321feb16e42fdab394b71fe3f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a583fc84321feb16e42fdab394b71fe3f">mouseTest</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;)</td></tr>
-<tr class="separator:a583fc84321feb16e42fdab394b71fe3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa2fa40bc7ef28ea504029623bd26674e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#aa2fa40bc7ef28ea504029623bd26674e">controllerButtonTest</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;)</td></tr>
-<tr class="separator:aa2fa40bc7ef28ea504029623bd26674e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adfeed8823d49ae3d2ee54171c2bff502"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#adfeed8823d49ae3d2ee54171c2bff502">testSound</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;)</td></tr>
-<tr class="separator:adfeed8823d49ae3d2ee54171c2bff502"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a997406603269d252b006897bfb428131"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a997406603269d252b006897bfb428131">bindAction</a> (SDL_Scancode key, const std::string &amp;name)</td></tr>
-<tr class="memdesc:a997406603269d252b006897bfb428131"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enlaza una accion a una tecla indicado por key.  <br /></td></tr>
-<tr class="separator:a997406603269d252b006897bfb428131"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aac31b0ae54440f8fcf92c24648fdae25"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#aac31b0ae54440f8fcf92c24648fdae25">bindAction</a> (SDL_GameControllerButton button, const std::string &amp;name)</td></tr>
-<tr class="memdesc:aac31b0ae54440f8fcf92c24648fdae25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enlaza una accion a un boton del mando indicado por button.  <br /></td></tr>
-<tr class="separator:aac31b0ae54440f8fcf92c24648fdae25"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a176c1636a59c75d156d47ea101718ce4"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a176c1636a59c75d156d47ea101718ce4">bindAction</a> (uint8_t button, const std::string &amp;name)</td></tr>
-<tr class="memdesc:a176c1636a59c75d156d47ea101718ce4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enlaza una accion a un boton del raton indicado por button.  <br /></td></tr>
-<tr class="separator:a176c1636a59c75d156d47ea101718ce4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1b2c3344cf322acfd20d3817cb97cd52"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a1b2c3344cf322acfd20d3817cb97cd52">bindAction</a> (SDL_GameControllerAxis axis, const std::string &amp;name)</td></tr>
-<tr class="memdesc:a1b2c3344cf322acfd20d3817cb97cd52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enlaza una accion a un eje del mando indicado por axis.  <br /></td></tr>
-<tr class="separator:a1b2c3344cf322acfd20d3817cb97cd52"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a90eb1ad85152701556cc55332db10d15"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a90eb1ad85152701556cc55332db10d15">bindAction</a> (const std::string &amp;name)</td></tr>
-<tr class="memdesc:a90eb1ad85152701556cc55332db10d15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enlaza una accion al movimiento del raton.  <br /></td></tr>
-<tr class="separator:a90eb1ad85152701556cc55332db10d15"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Clase encargada de gestionar todos los eventos de input. </p>
-<p>Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a otros sistemas para responder ante la informacion del evento </p>
+<div class="textblock"><p>Clase encargada de gestionar todos los eventos de input Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a otros sistemas para responder ante la informacion del evento. </p>
 </div><h2 class="groupheader">Documentación del constructor y destructor</h2>
 <a id="a10631249732ce3de3d1b3ddf6024ac67" name="a10631249732ce3de3d1b3ddf6024ac67"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a10631249732ce3de3d1b3ddf6024ac67">&#9670;&#160;</a></span>InputManager()</h2>
@@ -185,203 +158,6 @@ Métodos públicos</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Documentación de las funciones miembro</h2>
-<a id="a90eb1ad85152701556cc55332db10d15" name="a90eb1ad85152701556cc55332db10d15"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a90eb1ad85152701556cc55332db10d15">&#9670;&#160;</a></span>bindAction() <span class="overload">[1/5]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool vdk_input::InputManager::bindAction </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>name</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Enlaza una accion al movimiento del raton. </p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">name</td><td>Nombre de la accion </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>true si ha sido posible enlazar </dd></dl>
-
-</div>
-</div>
-<a id="a1b2c3344cf322acfd20d3817cb97cd52" name="a1b2c3344cf322acfd20d3817cb97cd52"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1b2c3344cf322acfd20d3817cb97cd52">&#9670;&#160;</a></span>bindAction() <span class="overload">[2/5]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool vdk_input::InputManager::bindAction </td>
-          <td>(</td>
-          <td class="paramtype">SDL_GameControllerAxis&#160;</td>
-          <td class="paramname"><em>axis</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>name</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Enlaza una accion a un eje del mando indicado por axis. </p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">axis</td><td>Eje al que asociar la accion </td></tr>
-    <tr><td class="paramname">name</td><td>Nombre de la accion </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>true si ha sido posible enlazar </dd></dl>
-
-</div>
-</div>
-<a id="aac31b0ae54440f8fcf92c24648fdae25" name="aac31b0ae54440f8fcf92c24648fdae25"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac31b0ae54440f8fcf92c24648fdae25">&#9670;&#160;</a></span>bindAction() <span class="overload">[3/5]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool vdk_input::InputManager::bindAction </td>
-          <td>(</td>
-          <td class="paramtype">SDL_GameControllerButton&#160;</td>
-          <td class="paramname"><em>button</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>name</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Enlaza una accion a un boton del mando indicado por button. </p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">button</td><td>Boton del mando a enlazar </td></tr>
-    <tr><td class="paramname">name</td><td>Nombre de la accion </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>true si ha sido posible enlazar </dd></dl>
-
-</div>
-</div>
-<a id="a997406603269d252b006897bfb428131" name="a997406603269d252b006897bfb428131"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a997406603269d252b006897bfb428131">&#9670;&#160;</a></span>bindAction() <span class="overload">[4/5]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool vdk_input::InputManager::bindAction </td>
-          <td>(</td>
-          <td class="paramtype">SDL_Scancode&#160;</td>
-          <td class="paramname"><em>key</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>name</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Enlaza una accion a una tecla indicado por key. </p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>Tecla a enlazar </td></tr>
-    <tr><td class="paramname">name</td><td>Nombre de la accion </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>true si ha sido posible enlazar </dd></dl>
-
-</div>
-</div>
-<a id="a176c1636a59c75d156d47ea101718ce4" name="a176c1636a59c75d156d47ea101718ce4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a176c1636a59c75d156d47ea101718ce4">&#9670;&#160;</a></span>bindAction() <span class="overload">[5/5]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool vdk_input::InputManager::bindAction </td>
-          <td>(</td>
-          <td class="paramtype">uint8_t&#160;</td>
-          <td class="paramname"><em>button</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>name</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Enlaza una accion a un boton del raton indicado por button. </p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">button</td><td>Boton del raton a enlazar </td></tr>
-    <tr><td class="paramname">name</td><td>Nombre de la accion </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>true si ha sido posible enlazar </dd></dl>
-
-</div>
-</div>
-<a id="aa2fa40bc7ef28ea504029623bd26674e" name="aa2fa40bc7ef28ea504029623bd26674e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa2fa40bc7ef28ea504029623bd26674e">&#9670;&#160;</a></span>controllerButtonTest()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void vdk_input::InputManager::controllerButtonTest </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;&#160;</td>
-          <td class="paramname"><em>ac</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a6c92ac6cabc3cf10ab85b3ac3eb1ff3c" name="a6c92ac6cabc3cf10ab85b3ac3eb1ff3c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6c92ac6cabc3cf10ab85b3ac3eb1ff3c">&#9670;&#160;</a></span>free()</h2>
 
@@ -398,33 +174,6 @@ Métodos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Cierra y libera el sistema de input. </p>
-
-</div>
-</div>
-<a id="a6703d667f5dd9fa65fa0b13235349433" name="a6703d667f5dd9fa65fa0b13235349433"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6703d667f5dd9fa65fa0b13235349433">&#9670;&#160;</a></span>getAction()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">vdk_input::Action</a> * vdk_input::InputManager::getAction </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>name</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Devuelve un puntero a <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a> si existe una registrada con ese nombre si no devuelve nullptr. </p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">name</td><td>nombre de la acci�n </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a> con el name. En caso de no existir devuelve nullptr </dd></dl>
 
 </div>
 </div>
@@ -462,60 +211,6 @@ Métodos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inicializa el sistema de input. </p>
-
-</div>
-</div>
-<a id="a583fc84321feb16e42fdab394b71fe3f" name="a583fc84321feb16e42fdab394b71fe3f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a583fc84321feb16e42fdab394b71fe3f">&#9670;&#160;</a></span>mouseTest()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void vdk_input::InputManager::mouseTest </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;&#160;</td>
-          <td class="paramname"><em>ac</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aaed28b8855ccad8e0f4a530e4b9104dc" name="aaed28b8855ccad8e0f4a530e4b9104dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaed28b8855ccad8e0f4a530e4b9104dc">&#9670;&#160;</a></span>stickTest()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void vdk_input::InputManager::stickTest </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;&#160;</td>
-          <td class="paramname"><em>ac</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="adfeed8823d49ae3d2ee54171c2bff502" name="adfeed8823d49ae3d2ee54171c2bff502"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adfeed8823d49ae3d2ee54171c2bff502">&#9670;&#160;</a></span>testSound()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void vdk_input::InputManager::testSound </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;&#160;</td>
-          <td class="paramname"><em>ac</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
 
 </div>
 </div>

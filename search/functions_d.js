@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['setupmockscene_0',['setUpMockScene',['../dd/d7b/classvdk__render_1_1RenderManager.html#a98658feb7763f1b9fbee2ddc27d6bfaa',1,'vdk_render::RenderManager']]],
-  ['sgtechniqueresolverlistener_1',['SGTechniqueResolverListener',['../d9/d47/classSGTechniqueResolverListener.html#a2896c8233e8ba1b8d60bc8b0f96599e6',1,'SGTechniqueResolverListener']]],
-  ['sticktest_2',['stickTest',['../da/d0a/classvdk__input_1_1InputManager.html#aaed28b8855ccad8e0f4a530e4b9104dc',1,'vdk_input::InputManager']]],
-  ['suscribe_3',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#aed993d517609e0b0b21ec2ff9f978cb6',1,'vdk_input::Action']]]
+  ['unsuscribe_0',['unsuscribe',['../db/d8e/classvdk__input_1_1Action.html#a1f16b9b75142946906c45d86560145ce',1,'vdk_input::Action']]],
+  ['update_1',['update',['../da/d0a/classvdk__input_1_1InputManager.html#a7f1797ad33a2ec76f0f456b239b6e523',1,'vdk_input::InputManager']]],
+  ['updateactions_2',['updateActions',['../df/d80/classvdk__input_1_1ActionMap.html#af51e7071c18926bda977a158416ff762',1,'vdk_input::ActionMap']]],
+  ['updatecalls_3',['updateCalls',['../db/d8e/classvdk__input_1_1Action.html#adc84758bb3f15f701b395e9431702ae7',1,'vdk_input::Action']]],
+  ['updatekey_4',['updateKey',['../df/d80/classvdk__input_1_1ActionMap.html#a3cd75f767978d12c47a6c6606c9edc88',1,'vdk_input::ActionMap']]]
 ];
