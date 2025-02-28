@@ -16,9 +16,10 @@
 #include <filesystem>
 #include <iostream>
 
+
 namespace vdk_render{
     
-
+    RenderManager *RenderManager::instance = nullptr;
     VDK_API void RenderManager::initRender()
     {
         Ogre::NameValuePairList params;
@@ -61,7 +62,6 @@ namespace vdk_render{
 
         _sceneManager = _root->createSceneManager();
 
-        _sceneManager.scene
 
 
 

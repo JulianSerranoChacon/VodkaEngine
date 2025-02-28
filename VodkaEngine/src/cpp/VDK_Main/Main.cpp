@@ -27,12 +27,13 @@ int main(int argc, char **argv)
     vdk_UI::helloUI();
     
 
-    vdk_render::RenderManager render;
-    render.initRender();    //lo inicializamos
-    render.setUpMockScene();    //solo para q se vea alguna escena
+    vdk_render::RenderManager* render;
+    render = vdk_render::RenderManager::getInstance();
+    render->initRender();    //lo inicializamos
+    render->setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
 
-    auto window = render.getWindow();
+    auto window = render->getWindow();
 
     /*
     vdk_physics::helloPhysics();
@@ -54,7 +55,7 @@ int main(int argc, char **argv)
     while(true)
     {
         input.update();
-        render.renderFrame();
+        render->renderFrame();
     }
 
     if(file.is_open())
@@ -68,5 +69,6 @@ int main(int argc, char **argv)
     }
 
     input.free();
+    render->free();
     return 0;
 }

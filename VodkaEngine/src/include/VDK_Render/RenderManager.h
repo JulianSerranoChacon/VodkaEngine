@@ -52,14 +52,14 @@ VDK_API class RenderManager
 
 public:
     //@brief para acceder a la instancia del Singleton
-    static RenderManager &getInstance()
+    VDK_API static RenderManager* getInstance()
     {
         // If the instance doesn't exist, create it
-        if(!instance)
+        if(instance == nullptr)
         {
             instance = new RenderManager();
         }
-        return *instance;
+        return instance;
     }
 
 
@@ -96,10 +96,7 @@ private:
     VDK_API void initResourceGroups();
     //guarrada rápida
     VDK_API RenderManager() { 
-        initRender();
     }
-
-    static RenderManager *instance;
     
 
     Ogre::Root *_root; /**< Root de Ogre */
@@ -108,7 +105,7 @@ private:
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;
     // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
-    ;
+    static RenderManager *instance;
 };
 } // namespace vdk_render
 
