@@ -33,6 +33,75 @@ namespace vdk_EC {
 		return Scene::CompType::UPDATE;
 	}
 
+	void Scene::deleteComponents(componentList& enabled, componentList& disabled, std::vector<std::pair<uid_t, std::string>>& toBeDeleted)
+	{
+
+		for (auto comp : toBeDeleted) {
+
+			componentList* list = nullptr;
+
+			//buscar a que lista pertenece el componente
+			auto it = enabled.find(comp.first);
+
+			if (it != enabled.end()) {
+
+				list = &enabled;
+			}
+			else {
+
+				it = disabled.find(comp.first);
+
+				if (it != disabled.end()) {
+					list = &disabled;
+				}
+			}
+
+			//si el componente pertenece a una lista eliminarlo
+			if (list != nullptr) {
+
+				//ejecturar el OnDestroy del componente
+				it->second->OnDestroy();
+
+
+				//destruir el propio componente con la factoria
+				ComponentFactory::Instance().destroyComponent(comp.second, it->second);
+
+
+				//eliminarlo de la lista correspondiente
+				list->erase(it);
+
+			}
+
+		}
+
+		//refrescamos la lista de toBeDeleted
+		toBeDeleted.clear();
+
+
+	}
+
+	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*> newComponents)
+	{
+
+
+		for (auto comp : newComponents) {
+
+			//solo si se cumplen las 2 esta activo
+			if (comp->isEnabled() && comp->_gameObject->isActive()) {
+
+
+
+
+			}
+			else {
+
+
+
+			}
+		}
+
+
+	}
 	//destruir un gameObject de manera optimizada
 	//solo agregamos los ids a las listas correspondientes, sin usar erase ya que la lista se va a destruir
 	void Scene::destroyGameObject(GameObject* gameObject)
@@ -46,14 +115,14 @@ namespace vdk_EC {
 			//agregar a lista de toBeDeleted de componentes
 			if (compType == CompType::UI) {
 				//agregar a lista de toBeDeleted de UI
-				_compDataUI.toBeDeleted.push_back(static_cast<Component*>(comp.second)->_uid);
+				_compDataUI.toBeDeleted.push_back({ static_cast<Component*>(comp.second)->_uid,comp.first });
 			}
 			else {
 
 				int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
 
 				//agregar a lista de toBeDeleted de componentes de su grupo correspondiente
-				_compDataGenericList[index].toBeDeleted.push_back(static_cast<Component*>(comp.second)->_uid);
+				_compDataGenericList[index].toBeDeleted.push_back({ static_cast<Component*>(comp.second)->_uid,comp.first });
 			}
 		}
 		
@@ -130,14 +199,14 @@ namespace vdk_EC {
 
 			if (compType == CompType::UI) {
 				//agregar a lista de toBeDeleted de UI
-				_compDataUI.toBeDeleted.push_back(compUID);
+				_compDataUI.toBeDeleted.push_back({ compUID, typeName });
 			}
 			else {
 
 				int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
 
 				//agregar a lista de toBeDeleted de componentes de su grupo correspondiente
-				_compDataGenericList[index].toBeDeleted.push_back(compUID);
+				_compDataGenericList[index].toBeDeleted.push_back({ compUID ,typeName});
 			}
 
 			//se quita de la lista de componentes de la entidad

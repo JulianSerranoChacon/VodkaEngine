@@ -74,7 +74,8 @@ public:
 		componentList disabledComponents;
 		
 		//componentes que se deben eliminar este frame
-		std::vector<uid_t> toBeDeleted;
+		// pair UID/type name, ya que necesitamos el typeName para hacer el delete
+		std::vector<std::pair<uid_t,std::string>> toBeDeleted;
 
 		//componentes que se deben añadir este frame
 		std::vector<Component*> newComponents;
@@ -85,68 +86,12 @@ public:
 	};
 
 
-	void deleteComponents(componentList& enabled,componentList& disabled, std::vector<uid_t>& toBeDeleted) {
+	void deleteComponents(componentList& enabled, componentList& disabled,
+		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
 
-		for (auto comp : toBeDeleted) {
+	void addComponents(componentList& enabled, componentList& disabled,
+		std::vector<Component*> newComponents);
 
-			componentList* list = nullptr;
-			
-			//buscar a que lista pertenece el componente
-			auto it = enabled.find(comp);
-			
-			if (it != enabled.end()) {
-				
-				list = &enabled;
-			}
-			else {
-
-				it = disabled.find(comp);
-
-				if (it != disabled.end()) {
-					list = &disabled;
-				}
-			}
-
-			//si el componente pertenece a una lista eliminarlo
-			if (list != nullptr) {
-
-				//ejecturar el OnDestroy del componente
-				it->second->OnDestroy();
-
-				//eliminarlo de la lista correspondiente
-				list->erase(it);
-
-			}
-
-		}
-
-		//refrescamos la lista de toBeDeleted
-		toBeDeleted.clear();
-
-
-	}
-
-	void addComponents(componentList& enabled, componentList& disabled, std::vector<Component*> newComponents) {
-
-
-		for (auto comp : newComponents) {
-
-			//solo si se cumplen las 2 esta activo
-			if (comp->isEnabled() && comp->_gameObject->isActive()) {
-
-
-
-
-			}
-			else {
-
-
-
-			}
-		}
-
-
-	}
 
 	//informacion asociada a los componentes de la UI
 	//caso especial porque tienen que estar ordenados por su layer
@@ -158,7 +103,7 @@ public:
 
 
 		//componentes que se deben eliminar este frame
-		std::vector<uid_t> toBeDeleted;
+		std::vector<std::pair<uid_t, std::string>>  toBeDeleted;
 
 		//componentes que se deben añadir este frames, en el momento de añadir se consultara su layer
 		std::vector<Component*> newComponents;
@@ -292,7 +237,8 @@ public:
 	inline void removeComponent(GameObject* gameObject) {
 		
 		auto& list = gameObject->_components;
-		auto comp = list.find(typeid(T).name());
+		std::string typeName = typeid(T).name();
+		auto comp = list.find(typeName);
 
 		//si el componente esta en la lista
 		if (comp != list.end()) {
@@ -303,14 +249,14 @@ public:
 
 			if (compType == CompType::UI) {
 				//agregar a lista de toBeDeleted de UI
-				_compDataUI.toBeDeleted.push_back(compUID);
+				_compDataUI.toBeDeleted.push_back({ compUID, typeName });
 			}
 			else {
 
 				int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
 
 				//agregar a lista de toBeDeleted de componentes de su grupo correspondiente
-				_compDataGenericList[index].toBeDeleted.push_back(compUID);
+				_compDataGenericList[index].toBeDeleted.push_back({ compUID, typeName });
 			}
 
 			//se quita de la lista de componentes de la entidad
