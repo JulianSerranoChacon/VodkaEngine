@@ -94,9 +94,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_SceneLoader\FileLoader.h" />
+    <ClInclude Include="..\..\src\include\VDK_SceneLoader\SceneCreator.h" />
     <ClInclude Include="..\..\src\include\VDK_SceneLoader\SceneLoaderMain.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\FileLoader.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SceneCreator.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SceneLoaderMain.cpp" />
   </ItemGroup>
   <ItemGroup>
