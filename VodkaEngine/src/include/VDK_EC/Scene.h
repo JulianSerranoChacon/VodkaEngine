@@ -84,6 +84,70 @@ public:
 		std::vector<uid_t> toDisableComponents;
 	};
 
+
+	void deleteComponents(componentList& enabled,componentList& disabled, std::vector<uid_t>& toBeDeleted) {
+
+		for (auto comp : toBeDeleted) {
+
+			componentList* list = nullptr;
+			
+			//buscar a que lista pertenece el componente
+			auto it = enabled.find(comp);
+			
+			if (it != enabled.end()) {
+				
+				list = &enabled;
+			}
+			else {
+
+				it = disabled.find(comp);
+
+				if (it != disabled.end()) {
+					list = &disabled;
+				}
+			}
+
+			//si el componente pertenece a una lista eliminarlo
+			if (list != nullptr) {
+
+				//ejecturar el OnDestroy del componente
+				it->second->OnDestroy();
+
+				//eliminarlo de la lista correspondiente
+				list->erase(it);
+
+			}
+
+		}
+
+		//refrescamos la lista de toBeDeleted
+		toBeDeleted.clear();
+
+
+	}
+
+	void addComponents(componentList& enabled, componentList& disabled, std::vector<Component*> newComponents) {
+
+
+		for (auto comp : newComponents) {
+
+			//solo si se cumplen las 2 esta activo
+			if (comp->isEnabled() && comp->_gameObject->isActive()) {
+
+
+
+
+			}
+			else {
+
+
+
+			}
+		}
+
+
+	}
+
 	//informacion asociada a los componentes de la UI
 	//caso especial porque tienen que estar ordenados por su layer
 	struct CompDataUI
@@ -145,7 +209,14 @@ public:
 	//gestion de enable/disable llamando a OnEnable y OnDisable
 
 
+	/*
+	encolar awake
+	llamadas a initSerializedFiedls
+	diferencia entre instanciar desde escena / instanciar una referencia / instanciar un prefab
+	lista de prefabs global?
 
+	
+	*/
 
 	//declada aqui porque es inline
 	inline GameObject* createGameObject() {
@@ -278,7 +349,7 @@ public:
 
 
 	//versiones con string en lugar de templates, se pueden declarar en el cpp
-	Component* addComponent(std::string const& typeName, GameObject* gameObject, SerializedObject obj);
+	Component* addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map);
 
 	void removeComponent(std::string const& typeName, GameObject* gameObject);
 

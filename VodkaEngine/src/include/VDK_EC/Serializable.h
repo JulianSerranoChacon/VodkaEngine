@@ -20,7 +20,7 @@ VDK_API class Serializable {
 protected:
 	
 	//solo deberia ser llamado por scene
-	virtual void initSerializedFields(SerializedObject obj) {};
+	virtual void initSerializedFields(std::unordered_map<std::string,SerializedObject> map) {};
 
 
 

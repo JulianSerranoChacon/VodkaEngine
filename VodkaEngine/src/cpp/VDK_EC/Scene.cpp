@@ -66,7 +66,7 @@ namespace vdk_EC {
 
 
 	//esta funcion no deberia poder llamarse desde fuera del cargador de escenas
-	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, SerializedObject obj)
+	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map)
 	{
 		auto& list = gameObject->_components;
 		auto comp = list.find(typeName);
