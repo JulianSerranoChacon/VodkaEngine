@@ -83,21 +83,26 @@ namespace vdk_EC {
 	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*> newComponents)
 	{
 
-
 		for (auto comp : newComponents) {
 
 			//solo si se cumplen las 2 esta activo
 			if (comp->isEnabled() && comp->_gameObject->isActive()) {
 
+				//agregar a lista de enabled
 
-
+				enabled.insert({ comp->_uid,comp });
 
 			}
 			else {
 
-
-
+				//agregar a lista de disabled
+				disabled.insert({ comp->_uid,comp });
 			}
+
+			//ejecutar su awake y start
+			comp->awake();
+			comp->start();
+
 		}
 
 
@@ -131,7 +136,7 @@ namespace vdk_EC {
 	}
 
 
-#pragma region Funciones componentes con string para carga de escenas
+#pragma region Funciones componentes con string 
 
 
 	//esta funcion no deberia poder llamarse desde fuera del cargador de escenas
@@ -175,11 +180,6 @@ namespace vdk_EC {
 			_compDataGenericList[index].newComponents.push_back(newComponent);
 
 		}
-
-
-		//ejecutar el awake del componente
-
-		newComponent->awake();
 
 		//devolvemos el componente que acabaos de crear
 		return newComponent;

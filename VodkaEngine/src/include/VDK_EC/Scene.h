@@ -86,11 +86,6 @@ public:
 	};
 
 
-	void deleteComponents(componentList& enabled, componentList& disabled,
-		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
-
-	void addComponents(componentList& enabled, componentList& disabled,
-		std::vector<Component*> newComponents);
 
 
 	//informacion asociada a los componentes de la UI
@@ -160,8 +155,29 @@ public:
 	diferencia entre instanciar desde escena / instanciar una referencia / instanciar un prefab
 	lista de prefabs global?
 
+	gestion de referencias
+	destroy (invalidar referencias?)
+	gestion de agregar y destruir al instanciar/destruir objetos
+	gestion de layers de UI
 	
 	*/
+
+	void deleteComponents(componentList& enabled, componentList& disabled,
+		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
+
+	void addComponents(componentList& enabled, componentList& disabled,
+		std::vector<Component*> newComponents);
+
+	void enableComponents(componentList& enabled, componentList& disabled,
+		std::vector<uid_t> toEnableComponents);
+
+	void disableComponents(componentList& enabled, componentList& disabled,
+		std::vector<uid_t> toDisableComponents);
+
+
+
+
+
 
 	//declada aqui porque es inline
 	inline GameObject* createGameObject() {
@@ -178,7 +194,7 @@ public:
 	}
 	
 	void destroyGameObject(GameObject* gameObject);
-
+	
 	//templates de componentes
 
 	template<typename T, typename ...Ts>
@@ -225,10 +241,6 @@ public:
 		}
 
 
-		//ejecutar el awake del componente
-
-		newComponent->awake();
-
 		//devolvemos el componente que acabaos de crear
 		return static_cast<T*>(newComponent);
 	}
@@ -262,14 +274,6 @@ public:
 			//se quita de la lista de componentes de la entidad
 			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
 			gameObject->_components.erase(comp);
-
-
-			//en el refresh de la lista se deberia:
-
-			//llamar al onDestroy del componente
-
-
-			//eliminar el componente (del gameObject y de su lista de la escena)
 
 		}
 

@@ -58,6 +58,7 @@ public:
 	virtual inline bool isEnabled() const final { return _enabled; }
 
 
+
 protected:
 
 	//constructor protected, para no poder hacer new component,
@@ -91,6 +92,7 @@ protected:
 
 private:
 	//identificador unico, para busquedas rapidas en la escena
+	//privado para gestionar su asignacion
 	uid_t _uid = UID_Manager::getUID();
 
 public:
