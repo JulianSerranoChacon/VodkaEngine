@@ -107,6 +107,7 @@ namespace vdk_EC {
 
 
 	}
+	
 	//destruir un gameObject de manera optimizada
 	//solo agregamos los ids a las listas correspondientes, sin usar erase ya que la lista se va a destruir
 	void Scene::destroyGameObject(GameObject* gameObject)
@@ -139,8 +140,16 @@ namespace vdk_EC {
 #pragma region Funciones componentes con string 
 
 
+
 	//esta funcion no deberia poder llamarse desde fuera del cargador de escenas
 	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map)
+	{
+		return nullptr;
+	}
+
+
+
+	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject)
 	{
 		auto& list = gameObject->_components;
 		auto comp = list.find(typeName);
@@ -226,7 +235,7 @@ namespace vdk_EC {
 		return comp != list.end() ? comp->second : nullptr;
 	}
 
-	bool Scene::hasComponent(std::string const& typeName, GameObject* gameObject) const
+	bool Scene::hasComponent(std::string const& typeName,const GameObject* gameObject) const
 	{
 		return gameObject->_components.find(typeName) != gameObject->_components.end();
 	}

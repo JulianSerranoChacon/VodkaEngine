@@ -10,4 +10,9 @@ namespace vdk_EC {
 		_scene->destroyGameObject(this);
 	}
 
+
+
+	
+	
+
 }

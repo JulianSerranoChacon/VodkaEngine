@@ -1,5 +1,5 @@
 #pragma once
-
+ 
 #ifndef SERIALIZED_OBJECT_H
 #define SERIALIZED_OBJECT_H
 
@@ -30,9 +30,8 @@ public:
 
 	using AttributesMap = std::unordered_map<std::string, SerializedObject>;
 
-
-	SerializedObject(bool basic, std::optional<BasicTypes> value,std::optional<AttributesMap> map);
 	~SerializedObject() {};
+
 
 
 	inline bool isBasicType() const {
@@ -50,6 +49,9 @@ public:
 
 private:
 
+	//constructor privado, solo el cargador de escenas puede crearlos
+	SerializedObject(bool basic, std::optional<BasicTypes> value, std::optional<AttributesMap> map);
+
 	//si el valor es un tipo basico o no
 	bool basic;
 
@@ -58,6 +60,11 @@ private:
 
 	//atributos de un dato complejo
 	std::optional<AttributesMap> map;
+
+
+
+	// TODO: friend SceneLoader class
+
 };
 
 

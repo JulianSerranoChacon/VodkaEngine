@@ -30,6 +30,7 @@ VDK_API class Scene {
 
 public:
 
+	//deben ser privados para gestionarse solo con loadScene y unloadScene
 	Scene();
 	~Scene();
 
@@ -162,23 +163,9 @@ public:
 	
 	*/
 
-	void deleteComponents(componentList& enabled, componentList& disabled,
-		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
-
-	void addComponents(componentList& enabled, componentList& disabled,
-		std::vector<Component*> newComponents);
-
-	void enableComponents(componentList& enabled, componentList& disabled,
-		std::vector<uid_t> toEnableComponents);
-
-	void disableComponents(componentList& enabled, componentList& disabled,
-		std::vector<uid_t> toDisableComponents);
 
 
-
-
-
-
+	//deberia ser privada
 	//declada aqui porque es inline
 	inline GameObject* createGameObject() {
 
@@ -192,6 +179,21 @@ public:
 		
 		return newGameObject;
 	}
+private:
+
+
+	void deleteComponents(componentList& enabled, componentList& disabled,
+		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
+
+	void addComponents(componentList& enabled, componentList& disabled,
+		std::vector<Component*> newComponents);
+
+	void enableComponents(componentList& enabled, componentList& disabled,
+		std::vector<uid_t> toEnableComponents);
+
+	void disableComponents(componentList& enabled, componentList& disabled,
+		std::vector<uid_t> toDisableComponents);
+
 	
 	void destroyGameObject(GameObject* gameObject);
 	
@@ -300,14 +302,19 @@ public:
 
 	//versiones con string en lugar de templates, se pueden declarar en el cpp
 	Component* addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map);
+	
+	
+	Component* addComponent(std::string const& typeName, GameObject* gameObject);
 
 	void removeComponent(std::string const& typeName, GameObject* gameObject);
 
 	Component* getComponent(std::string const& typeName, GameObject* gameObject);
 
-	bool hasComponent(std::string const& typeName, GameObject* gameObject) const;
+	bool hasComponent(std::string const& typeName,const GameObject* gameObject) const;
 
 
+	// TODO: friend SceneLoader class
+	friend GameObject;
 
 };
 
@@ -333,8 +340,23 @@ inline bool GameObject::hasComponent() const{
 	return _scene->hasComponent<T>(this);
 }
 
-
-
+//versiones usando strings
+inline Component* GameObject::addComponent(std::string const& typeName)
+{
+	return _scene->addComponent(typeName, this);
+}
+inline void GameObject::removeComponent(std::string const& typeName)
+{
+	_scene->removeComponent(typeName, this);
+}
+inline Component* GameObject::getComponent(std::string const& typeName)
+{
+	return _scene->getComponent(typeName, this);
+}
+inline bool GameObject::hasComponent(std::string const& typeName) const
+{
+	return _scene->hasComponent(typeName, this);
+}
 
 
 

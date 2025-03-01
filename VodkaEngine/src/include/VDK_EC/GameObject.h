@@ -28,7 +28,7 @@ public:
 
 	//TEMPLATES PARA COMPONENTES
 	//Se declaran en el scene.h ya que ahi se gestiona las listas de componentes
-	//se declaran inline ya que son bastante sencillo
+	//se declaran inline ya que son bastante sencillos
 
 	template<typename T, typename ...Ts>
 	inline T* addComponent(Ts &&... args);
@@ -42,7 +42,15 @@ public:
 	template<typename T>
 	inline bool hasComponent() const;
 
+	//versiones con string en lugar de templates
+	//declarados en el scene.h para poder usar inline
+	inline Component* addComponent(std::string const& typeName);
 
+	inline void removeComponent(std::string const& typeName);
+
+	inline Component* getComponent(std::string const& typeName);
+
+	inline bool hasComponent(std::string const& typeName) const;
 
 	
 
