@@ -65,6 +65,15 @@ private:
 	//llama a un destroy de scene, que hace una destruccion optimizada 
 	virtual ~GameObject();
 
+	//constructor por copia
+	GameObject(const GameObject& other)
+		: _uid(UID_Manager::getUID()),//generamos un nuevo UID
+		_scene(nullptr),//se debera asignar desde fuera
+		_active(other._active),
+		_alive(other._alive)
+	{}
+
+
 	//lista de componentes del GameObject
 	//usamos hash map, porque no importa el orden, tenemos accesos O(1) y recorridos O(n)
 	//string es el nombre del componente 

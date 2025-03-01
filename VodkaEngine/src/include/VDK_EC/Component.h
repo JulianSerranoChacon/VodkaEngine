@@ -49,13 +49,13 @@ public:
 	virtual void OnDestroy() {};
 
 	
-	GameObject* getGameObject() { return _gameObject; }
+	virtual GameObject* getGameObject() final { return _gameObject; }
 
 
 	//ENABLED 
 	//se declara en el scene ya que se puede llamar a OnEnable/OnDisable
 	inline void setEnabled(bool b);
-	inline bool isEnabled() const { return _enabled; }
+	virtual inline bool isEnabled() const final { return _enabled; }
 
 
 protected:
@@ -67,18 +67,31 @@ protected:
 	Component() {};
 	virtual ~Component() {};
 
+	//constructor por copia
+	Component(const Component& other) 
+		: _uid(UID_Manager::getUID()),//generamos un nuevo UID
+		_gameObject(nullptr),//se debera asignar desde fuera
+		_enabled(other._enabled)
+	{}
+
 
 
 	//puntero a la entidad a la que pertenece el componente
 	GameObject* _gameObject = nullptr;
 
-	//identificador unico, para busquedas rapidas en la escena
-	uid_t _uid = UID_Manager::getUID();
-
-
 	//por defecto a habilitado
 	bool _enabled = true;
 
+	//para que los componentes puedan acceder a su uid
+	//final para evitar que se pueda sobreescribir, 
+	virtual uid_t getUID() const final {
+		return _uid;
+	}
+
+
+private:
+	//identificador unico, para busquedas rapidas en la escena
+	uid_t _uid = UID_Manager::getUID();
 
 public:
 
@@ -86,7 +99,6 @@ public:
 	friend Scene;
 
 };
-
 
 
 
