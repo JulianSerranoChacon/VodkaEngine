@@ -108,6 +108,7 @@ namespace vdk_EC {
 		swapComponentsInList(disabled, enabled, toDisableComponents);
 	}
 
+	//metodo auxiliar para enable/disable components
 	void Scene::swapComponentsInList(componentList& dest, componentList& source, std::vector<uid_t> toSwapComponents)
 	{
 		for (auto id : toSwapComponents) {
@@ -127,32 +128,29 @@ namespace vdk_EC {
 		}
 	}
 	
-	//destruir un gameObject de manera optimizada
-	//solo agregamos los ids a las listas correspondientes, sin usar erase ya que la lista se va a destruir
+
 	void Scene::destroyGameObject(GameObject* gameObject)
 	{	
+		//si el objeto ya esta destruido, no se hace nada
+		if (!gameObject->_alive) return;
+
+		//indicar que estamos destruyendo el objeto
+		gameObject->_alive = false;
 
 		//destruccion de sus componentes
 		for (auto comp : gameObject->_components) {
 
-			auto compType = getCompType(comp.first);
-
-			//agregar a lista de toBeDeleted de componentes
-			if (compType == CompType::UI) {
-				//agregar a lista de toBeDeleted de UI
-				_compDataUI.toBeDeleted.push_back({ static_cast<Component*>(comp.second)->_uid,comp.first });
-			}
-			else {
-
-				int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
-
-				//agregar a lista de toBeDeleted de componentes de su grupo correspondiente
-				_compDataGenericList[index].toBeDeleted.push_back({ static_cast<Component*>(comp.second)->_uid,comp.first });
-			}
+			//quitar todos sus componentes (llamando a onDisable y onDestroy)
+			removeComponent(comp.first, gameObject);
 		}
 		
 		//destruccion del propio GameObject
+		//agregarse a la cola de destruccion de gameObjects? 
 
+	}
+
+	void Scene::setActive(GameObject* gameObject, bool b)
+	{
 	}
 
 
@@ -253,6 +251,13 @@ namespace vdk_EC {
 			//se quita de la lista de componentes de la entidad
 			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
 			gameObject->_components.erase(comp);
+
+			//se ejecuta su onDisable y onDestroy
+			comp->second->onDisable();
+			comp->second->onDestroy();
+
+			//se marca el componente como muerto
+			comp->second->_alive = false;
 
 		}
 

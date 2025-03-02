@@ -86,6 +86,9 @@ protected:
 	//por defecto a habilitado
 	bool _enabled = true;
 
+	//para indicar si el componente va a ser destruido (si _alive es false, no se permite llamar a onEnable/onDisable)
+	bool _alive = true;
+
 	//para que los componentes puedan acceder a su uid
 	//final para evitar que se pueda sobreescribir, 
 	virtual uid_t getUID() const final {

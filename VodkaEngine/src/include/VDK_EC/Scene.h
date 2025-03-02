@@ -182,6 +182,10 @@ public:
 
 private:
 
+	void destroyGameObject(GameObject* gameObject);
+	void setActive(GameObject* gameObject, bool b);
+
+
 	//lo llama el cargador de escenas despues de crear todas las entidades
 	void initSerializedFields();
 
@@ -201,7 +205,6 @@ private:
 	void swapComponentsInList(componentList& dest, componentList& source,
 		std::vector<uid_t> toSwapComponents);
 
-	void destroyGameObject(GameObject* gameObject);
 	
 	//templates de componentes
 
@@ -288,6 +291,13 @@ private:
 			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
 			gameObject->_components.erase(comp);
 
+			//se ejecuta su onDisable y onDestroy
+			comp->second->onDisable();
+			comp->second->onDestroy();
+
+			//se marca el componente como muerto
+			comp->second->_alive = false;
+
 		}
 
 		//si el componente no esta en la lista, no hacemos nada
@@ -370,6 +380,16 @@ inline Component* GameObject::getComponent(std::string const& typeName)
 inline bool GameObject::hasComponent(std::string const& typeName) const
 {
 	return _scene->hasComponent(typeName, this);
+}
+
+inline void GameObject::Destroy()
+{
+	_scene->destroyGameObject(this);
+}
+
+inline void GameObject::setActive(bool b)
+{
+	_scene->setActive(this, b);
 }
 
 

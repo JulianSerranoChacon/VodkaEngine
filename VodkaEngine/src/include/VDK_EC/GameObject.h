@@ -56,7 +56,7 @@ public:
 
 	/// LIFE
 	//se implementa en el cpp (agregarse a la lista del scene)
-	void Destroy();
+	inline void Destroy();
 	inline bool isAlive() const { return _alive; }
 
 	/// ACTIVE
