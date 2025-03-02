@@ -257,16 +257,16 @@ private:
 			compData.toBeDeleted.push_back({ compUID, typeName });
 			
 
-			//se quita de la lista de componentes de la entidad
-			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
-			gameObject->_components.erase(comp);
-
 			//se ejecuta su onDisable y onDestroy
 			comp->second->onDisable();
 			comp->second->onDestroy();
-
+			
 			//se marca el componente como muerto
 			comp->second->_alive = false;
+
+			//se quita de la lista de componentes de la entidad
+			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
+			gameObject->_components.erase(comp);
 
 		}
 

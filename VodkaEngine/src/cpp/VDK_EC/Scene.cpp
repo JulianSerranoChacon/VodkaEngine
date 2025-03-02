@@ -293,9 +293,6 @@ namespace vdk_EC {
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 
-			//se quita de la lista de componentes de la entidad
-			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
-			gameObject->_components.erase(comp);
 
 			//se ejecuta su onDisable y onDestroy
 			comp->second->onDisable();
@@ -304,6 +301,9 @@ namespace vdk_EC {
 			//se marca el componente como muerto
 			comp->second->_alive = false;
 
+			//se quita de la lista de componentes de la entidad
+			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
+			gameObject->_components.erase(comp);
 		}
 
 		//si el componente no esta en la lista, no hacemos nada
