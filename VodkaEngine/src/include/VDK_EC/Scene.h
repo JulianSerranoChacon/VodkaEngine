@@ -179,7 +179,11 @@ public:
 		
 		return newGameObject;
 	}
+
 private:
+
+	//lo llama el cargador de escenas despues de crear todas las entidades
+	void initSerializedFields();
 
 
 	void deleteComponents(componentList& enabled, componentList& disabled,
@@ -194,13 +198,15 @@ private:
 	void disableComponents(componentList& enabled, componentList& disabled,
 		std::vector<uid_t> toDisableComponents);
 
-	
+	void swapComponentsInList(componentList& dest, componentList& source,
+		std::vector<uid_t> toSwapComponents);
+
 	void destroyGameObject(GameObject* gameObject);
 	
 	//templates de componentes
 
 	template<typename T, typename ...Ts>
-	T* addComponent(GameObject* gameObject, Ts &&... args) {
+	T* addComponent(GameObject* gameObject,bool init, Ts &&... args) {
 		
 		auto& list = gameObject->_components;
 		auto comp = list.find(typeid(T).name());
@@ -242,6 +248,11 @@ private:
 
 		}
 
+		//solo llamar a las funciones de inicializacion si nos lo indican
+		if (init) {
+			newComponent->awake();
+			newComponent->start();
+		}
 
 		//devolvemos el componente que acabaos de crear
 		return static_cast<T*>(newComponent);
@@ -301,10 +312,13 @@ private:
 
 
 	//versiones con string en lugar de templates, se pueden declarar en el cpp
+
+
+	//este metodo solo lo deberia llamar el SceneLoader
 	Component* addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map);
 	
 	
-	Component* addComponent(std::string const& typeName, GameObject* gameObject);
+	Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
 
 	void removeComponent(std::string const& typeName, GameObject* gameObject);
 
@@ -324,7 +338,7 @@ private:
 
 template<typename T, typename ...Ts>
 inline T* GameObject::addComponent(Ts &&... args) {
-	return _scene->addComponent<T>(this, std::forward<Ts>(args)...);
+	return _scene->addComponent<T>(this,true, std::forward<Ts>(args)...);
 }
 template<typename T>
 inline void GameObject::removeComponent() {
@@ -343,7 +357,7 @@ inline bool GameObject::hasComponent() const{
 //versiones usando strings
 inline Component* GameObject::addComponent(std::string const& typeName)
 {
-	return _scene->addComponent(typeName, this);
+	return _scene->addComponent(typeName, this,true);
 }
 inline void GameObject::removeComponent(std::string const& typeName)
 {
@@ -366,6 +380,39 @@ inline bool GameObject::hasComponent(std::string const& typeName) const
 }
 
 
+/*
+
+addComponent() serializedObject (solo carga de escenas) 
+addComponent() template/string (desaconsejado)
+Instantiate(gameObject) referencia/prefab (crear objetos en runtime)
+
+addEntity() (desaconsejado), probablemente se prohiba
+Instantitate(gameObject), addEntity(), 
+
+0:	
+	se crean todos los objetos primero (sin ejecutar awake), guardando los serializedObjects
+	se hace una segunda pasada inicializando todas las referencias (sin ejecutar awake)
+	se hace otra pasada ejecutando awake,start y onEnable, (puede ser al frame siguiente)
+
+1:
+	se crea el objeto
+	como no tiene referencias, no se asigna ninguna
+	se ejecuta su awake y start
+	
+2:	
+	se crea el objeto referenciado y todos sus hijos
+	se ejecuta el constructor por copia del GameObject,de sus Componentes y recursivamente con sus hijos
+	las referencias que esten registradas se actualizan 
+	(si son internas tienen su valor nuevo, si son externas mantienen el valor original)
+	las referencias que no esten registradas tienen el valor indicado por el constructor por copia
+
+	se ejecuta el awake,start y onEnable
+
+
+
+
+
+*/
 
 
 

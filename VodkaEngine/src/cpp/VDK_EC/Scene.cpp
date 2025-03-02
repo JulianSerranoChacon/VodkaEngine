@@ -33,6 +33,11 @@ namespace vdk_EC {
 		return Scene::CompType::UPDATE;
 	}
 
+	void Scene::initSerializedFields()
+	{
+	}
+
+	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a OnDestroy
 	void Scene::deleteComponents(componentList& enabled, componentList& disabled, std::vector<std::pair<uid_t, std::string>>& toBeDeleted)
 	{
 
@@ -59,17 +64,11 @@ namespace vdk_EC {
 			//si el componente pertenece a una lista eliminarlo
 			if (list != nullptr) {
 
-				//ejecturar el OnDestroy del componente
-				it->second->OnDestroy();
-
-
 				//destruir el propio componente con la factoria
 				ComponentFactory::Instance().destroyComponent(comp.second, it->second);
 
-
 				//eliminarlo de la lista correspondiente
 				list->erase(it);
-
 			}
 
 		}
@@ -77,35 +76,55 @@ namespace vdk_EC {
 		//refrescamos la lista de toBeDeleted
 		toBeDeleted.clear();
 
-
 	}
 
+	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o OnEnable
 	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*> newComponents)
 	{
-
 		for (auto comp : newComponents) {
 
 			//solo si se cumplen las 2 esta activo
 			if (comp->isEnabled() && comp->_gameObject->isActive()) {
 
 				//agregar a lista de enabled
-
 				enabled.insert({ comp->_uid,comp });
-
 			}
 			else {
-
 				//agregar a lista de disabled
 				disabled.insert({ comp->_uid,comp });
 			}
-
-			//ejecutar su awake y start
-			comp->awake();
-			comp->start();
-
 		}
+	}
 
+	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
+	void Scene::enableComponents(componentList& enabled, componentList& disabled, std::vector<uid_t> toEnableComponents)
+	{
+		swapComponentsInList(enabled, disabled, toEnableComponents);
+	}
 
+	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
+	void Scene::disableComponents(componentList& enabled, componentList& disabled, std::vector<uid_t> toDisableComponents)
+	{
+		swapComponentsInList(disabled, enabled, toDisableComponents);
+	}
+
+	void Scene::swapComponentsInList(componentList& dest, componentList& source, std::vector<uid_t> toSwapComponents)
+	{
+		for (auto id : toSwapComponents) {
+
+			auto compIt = source.find(id);
+
+			if (compIt != source.end()) {
+
+				Component* comp = compIt->second; 
+
+				//quitarlo de la lista disabled
+				source.erase(compIt);
+
+				//agregar a la lista enabled
+				dest.insert({ id,comp });
+			}
+		}
 	}
 	
 	//destruir un gameObject de manera optimizada
@@ -142,14 +161,21 @@ namespace vdk_EC {
 
 
 	//esta funcion no deberia poder llamarse desde fuera del cargador de escenas
+	//crea el componente y guarda el serializedObject en un map
 	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map)
 	{
-		return nullptr;
+		//usamos false para NO llamar a awake y start
+		Component* comp = addComponent(typeName, gameObject,false);
+
+		//insertar en el map uid/serializedObject
+		comp->_uid;
+	
+		return comp;
 	}
 
 
 
-	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject)
+	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, bool init)
 	{
 		auto& list = gameObject->_components;
 		auto comp = list.find(typeName);
@@ -188,6 +214,12 @@ namespace vdk_EC {
 			//agregar a la lista que corresponda
 			_compDataGenericList[index].newComponents.push_back(newComponent);
 
+		}
+
+		//solo llamar a las funciones de inicializacion si nos lo indican
+		if (init) {
+			newComponent->awake();
+			newComponent->start();
 		}
 
 		//devolvemos el componente que acabaos de crear

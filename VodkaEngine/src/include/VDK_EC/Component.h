@@ -22,10 +22,10 @@ VDK_API class Component : public Serializable{
 
 public:
 
-	//se llama 1 sola vez al crear el componente, en el instante en el que se crea 
+	//se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)
 	virtual void awake() {};
 
-	//se llama 1 sola vez al meter al componente en el bucle de juego, en el inicio del frame siguiente al que se ha creado
+	//se llama 1 sola vez al meter al componente en el bucle de juego (despues de todos los awake)
 	virtual void start() {};
 
 	//se llama todos los frames
@@ -39,14 +39,17 @@ public:
 
 
 	//se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)
-	//la primera vez se llama ANTES que start , despues de awake
-	virtual void OnEnable() {};
+	//si el componente se crea activo, se llama despues de el start
+	virtual void onEnable() {};
 
 	//se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)
-	virtual void OnDisable() {};
+	//si el componente no se crea activo, NO se llama al inicio
+	//se llama antes de onDestroy , cuando se destruye el objeto
+	virtual void onDisable() {};
 
 	//se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen
-	virtual void OnDestroy() {};
+	//se llama despues de onDisable en la llamada a Destroy
+	virtual void onDestroy() {};
 
 	
 	virtual GameObject* getGameObject() final { return _gameObject; }
