@@ -166,7 +166,7 @@ public:
 private:
 
 	void destroyGameObject(GameObject* gameObject);
-	void setActive(GameObject* gameObject, bool b);
+	void setActive(GameObject* gameObject, bool active);
 
 
 	void changeLayer(Component* component, ui_layer_t newLayer);

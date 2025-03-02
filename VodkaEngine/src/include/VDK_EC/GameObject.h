@@ -64,6 +64,8 @@ public:
 	inline void setActive(bool b);
 	inline bool isActive() const { return _active; }
 
+	inline bool isActiveInHierarchy() const { return _activeInHierarchy; }
+
 private:
 
 	//constructor y destructor privados para que solo el scene los pueda crear y destruir
@@ -99,6 +101,7 @@ private:
 	bool _alive = true;
 	bool _active = true;
 
+	bool _activeInHierarchy = true;
 public:
 
 	//solo scene puede acceder a sus metodos y atributos privados

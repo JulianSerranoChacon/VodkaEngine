@@ -100,8 +100,8 @@ namespace vdk_EC {
 	{
 		for (auto comp : newComponents) {
 
-			//solo si se cumplen las 2 esta activo
-			if (comp->isEnabled() && comp->_gameObject->isActive()) {
+			//solo si se cumplen las 3 esta activo
+			if (comp->isEnabled() && comp->_gameObject->isActive() && comp->_gameObject->isActiveInHierarchy()) {
 
 				//agregar a lista de enabled
 				enabled.insert({ comp->_uid,comp });
@@ -163,24 +163,55 @@ namespace vdk_EC {
 		
 		//destruccion del propio GameObject
 		//agregarse a la cola de destruccion de gameObjects? 
+		//destruir sus hijos tambien (el onDestroy de transform deberia encargarse de esto)
+
 
 	}
 
-	void Scene::setActive(GameObject* gameObject, bool b)
+	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
+	void Scene::setActive(GameObject* gameObject, bool active)
 	{
 		//si el gameObject esta muerto, no hacer nada
 
 		if (!gameObject->_alive) return;
 
-		//para cada componente
+		//para cada componente, llamar a onEnable/onDisable si es necesario
+		for (auto compIt : gameObject->_components) {
 
-		//ver en que lista esta (mirando lista de pendientes primero)
+			Component* comp = compIt.second;
 
-		//ver si va a cambiar su estado
+			CompType compType = getCompType(compIt.first);//first es typeName
 
-		//si va a cambiar , llamar a onEnable/onDisable
+			CompDataGeneric compData = getCompData(compType, comp);
 
-		//agregar a la lista de pendientes correspondiente (quitar de la otra si es necesario)
+			//si estaba activo
+			if (gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled) {
+
+				//si lo desactiva
+				if (!active) {
+					comp->onDisable();
+
+					//agregar a la lista de toEnable/toDisable
+				}
+			}
+			else {
+
+				//si estaba desactivado...
+
+				//si con el nuevo cambio estaria activado
+				if (gameObject->_activeInHierarchy && active && comp->_enabled) {
+				
+					comp->onEnable();
+
+					//agregar a la lista de toEnable/toDisable
+				}
+			}
+
+		}
+
+		//setActive 
+		gameObject->_active = active;
+
 	}
 
 
