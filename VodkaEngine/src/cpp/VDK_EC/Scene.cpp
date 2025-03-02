@@ -33,6 +33,23 @@ namespace vdk_EC {
 		return Scene::CompType::UPDATE;
 	}
 
+	Scene::CompDataGeneric& Scene::getCompData(CompType compType, Component* component)
+	{
+		if (compType == CompType::UI) {
+			//obtener la layer
+
+			ui_layer_t layer = dynamic_cast<Component_UI*>(component)->getLayer();
+
+			return _compDataUI.at(layer);
+		}
+		else {
+
+			int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
+
+			return _compDataGenericList[index];
+		}
+	}
+
 	void Scene::initSerializedFields()
 	{
 	}
@@ -151,6 +168,19 @@ namespace vdk_EC {
 
 	void Scene::setActive(GameObject* gameObject, bool b)
 	{
+		//si el gameObject esta muerto, no hacer nada
+
+		if (!gameObject->_alive) return;
+
+		//para cada componente
+
+		//ver en que lista esta (mirando lista de pendientes primero)
+
+		//ver si va a cambiar su estado
+
+		//si va a cambiar , llamar a onEnable/onDisable
+
+		//agregar a la lista de pendientes correspondiente (quitar de la otra si es necesario)
 	}
 
 
@@ -202,17 +232,9 @@ namespace vdk_EC {
 		//agregar el componente a lista de new components
 		CompType compType = getCompType(typeName);
 
-		if (compType == CompType::UI) {
-			//agregar a la UI
-			_compDataUI.newComponents.push_back(newComponent);
-		}
-		else {
+		CompDataGeneric compData = getCompData(compType, newComponent);
 
-			int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
-			//agregar a la lista que corresponda
-			_compDataGenericList[index].newComponents.push_back(newComponent);
-
-		}
+		compData.newComponents.push_back(newComponent);
 
 		//solo llamar a las funciones de inicializacion si nos lo indican
 		if (init) {
@@ -235,18 +257,10 @@ namespace vdk_EC {
 			//obtenemos el tipo/grupo de componentes al que pertenece este componente
 			CompType compType = getCompType(typeName);
 			uid_t compUID = comp->second->_uid;
+			
+			CompDataGeneric compData = getCompData(compType, comp->second);
 
-			if (compType == CompType::UI) {
-				//agregar a lista de toBeDeleted de UI
-				_compDataUI.toBeDeleted.push_back({ compUID, typeName });
-			}
-			else {
-
-				int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
-
-				//agregar a lista de toBeDeleted de componentes de su grupo correspondiente
-				_compDataGenericList[index].toBeDeleted.push_back({ compUID ,typeName});
-			}
+			compData.toBeDeleted.push_back({ compUID, typeName });
 
 			//se quita de la lista de componentes de la entidad
 			//despues de hacer removeComponent se espera que getComponent devuelva nullptr

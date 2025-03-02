@@ -19,6 +19,7 @@
 
 #include "GameObject.h"
 #include "Component.h"
+#include "Component_UI.h"
 
 namespace vdk_EC {
 
@@ -67,6 +68,7 @@ public:
 	//obtener el tipo/grupo de componente al que pertence, a partir de un string
 	CompType getCompType(std::string name);
 
+
 	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
 	struct CompDataGeneric {
 
@@ -87,33 +89,14 @@ public:
 	};
 
 
-
-
-	//informacion asociada a los componentes de la UI
-	//caso especial porque tienen que estar ordenados por su layer
-	struct CompDataUI
-	{
-		//lista de componentes actuales en la escena (activos e inativos)
-		std::map<ui_layer_t, componentList> enabledComponents;
-		std::map<ui_layer_t, componentList> disabledComponents;
-
-
-		//componentes que se deben eliminar este frame
-		std::vector<std::pair<uid_t, std::string>>  toBeDeleted;
-
-		//componentes que se deben añadir este frames, en el momento de añadir se consultara su layer
-		std::vector<Component*> newComponents;
-
-		//colas de activar/desactivar componentes, necesarias pq no se puede modificar la lista mientras la recorremos
-		std::vector<uid_t> toEnableComponents;
-		std::vector<uid_t> toDisableComponents;
-	};
+	CompDataGeneric& getCompData(CompType compType, Component* component);
 
 	//lista para componentes PHYSICS,RENDER,UPDATE
 	std::vector<CompDataGeneric> _compDataGenericList;
 
-	//data para los elementos de la UI
-	CompDataUI _compDataUI;
+	//informacion asociada a los componentes de la UI
+	//caso especial porque tienen que estar ordenados por su layer
+	std::map<ui_layer_t, CompDataGeneric> _compDataUI;
 
 	//lista de gameObjects actuales (necesaria para find(name) entre otros )
 	std::unordered_map<uid_t, GameObject*> _gameObjectList;
@@ -186,6 +169,9 @@ private:
 	void setActive(GameObject* gameObject, bool b);
 
 
+	void changeLayer(Component* component, ui_layer_t newLayer);
+
+
 	//lo llama el cargador de escenas despues de crear todas las entidades
 	void initSerializedFields();
 
@@ -238,18 +224,9 @@ private:
 		//agregar el componente a lista de new components
 		CompType compType = getCompType<T>();
 
-		if (compType == CompType::UI) {
-			//agregar a la UI
-			_compDataUI.newComponents.push_back(newComponent);
-		}
-		else {
+		CompDataGeneric compData = getCompData(compType, newComponent);
 
-			int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
-			//agregar a la lista que corresponda
-			_compDataGenericList[index].newComponents.push_back(newComponent);
-
-
-		}
+		compData.newComponents.push_back(newComponent);
 
 		//solo llamar a las funciones de inicializacion si nos lo indican
 		if (init) {
@@ -275,17 +252,10 @@ private:
 			CompType compType = getCompType<T>();
 			uid_t compUID = comp->second->_uid;
 
-			if (compType == CompType::UI) {
-				//agregar a lista de toBeDeleted de UI
-				_compDataUI.toBeDeleted.push_back({ compUID, typeName });
-			}
-			else {
+			CompDataGeneric compData = getCompData(compType, comp->second);
 
-				int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
-
-				//agregar a lista de toBeDeleted de componentes de su grupo correspondiente
-				_compDataGenericList[index].toBeDeleted.push_back({ compUID, typeName });
-			}
+			compData.toBeDeleted.push_back({ compUID, typeName });
+			
 
 			//se quita de la lista de componentes de la entidad
 			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
@@ -382,6 +352,8 @@ inline bool GameObject::hasComponent(std::string const& typeName) const
 	return _scene->hasComponent(typeName, this);
 }
 
+
+
 inline void GameObject::Destroy()
 {
 	_scene->destroyGameObject(this);
@@ -393,6 +365,9 @@ inline void GameObject::setActive(bool b)
 }
 
 
+inline void Component_UI::changeLayer(ui_layer_t newLayer) {
+	//_gameObject.scene
+}
 
 
 
