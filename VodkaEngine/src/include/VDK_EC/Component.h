@@ -17,47 +17,80 @@ class GameObject;
 class Scene;
 class Component_UI;
 
-//clase principal de la que heredaran todos los componentes
+
+/**
+* @class Component
+* @brief clase principal de la que heredaran todos los componentes
+*/
 VDK_API class Component : public Serializable{
 
 public:
 
-	//se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)
+	/** 
+	* @brief se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)
+	*/
 	virtual void awake() {};
 
-	//se llama 1 sola vez al meter al componente en el bucle de juego (despues de todos los awake)
+	/**
+	* @brief se llama 1 sola vez al crear el componente (despues de todos los awake)
+	*/
 	virtual void start() {};
 
-	//se llama todos los frames
+	/**
+	* @brief se llama todos los frames
+	*/
 	virtual void update() {};
 
-	//se llama todos los frames, garantizando que se hayan ejecutado todos los update
+	/**
+	* @brief se llama todos los frames, (despues de todos los update)
+	*/
 	virtual void lateUpdate() {};
 	
-	//se llama cada un intervalo fijo de tiempo FIXED_DELTA_TIME, al inicio del frame, despues de start y antes que update
+	/**
+	* @brief se llama cada un intervalo fijo de tiempo FIXED_DELTA_TIME, al inicio del frame antes que update
+	*/
 	virtual void fixedUpdate() {};
 
-
-	//se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)
-	//si el componente se crea activo, se llama despues de el start
+	/**
+	* @brief se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)
+	* 
+	* si el componente se crea activo, se llama despues de el start
+	*/
 	virtual void onEnable() {};
 
-	//se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)
-	//si el componente no se crea activo, NO se llama al inicio
-	//se llama antes de onDestroy , cuando se destruye el objeto
+	
+	/**
+	* @brief se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)
+	* 
+	* si el componente no se crea activo, NO se llama al inicio
+	* se llama antes de onDestroy , cuando se destruye el objeto
+	*/
 	virtual void onDisable() {};
 
-	//se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen
-	//se llama despues de onDisable en la llamada a Destroy
+	/**
+	* @brief se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen
+	* 
+	* se llama despues de onDisable en la llamada a Destroy
+	*/
 	virtual void onDestroy() {};
 
-	
+	/**
+	* @brief devuelve el gameObject que contiene este componente
+	*/
 	virtual GameObject* getGameObject() final { return _gameObject; }
 
 
-	//ENABLED 
+
+	
 	//se declara en el scene ya que se puede llamar a OnEnable/OnDisable
+	/**
+	* @brief cambia el estado de enabled del componente, puede llamar a onEnable/onDisable
+	*/
 	inline void setEnabled(bool b);
+	
+	/**
+	* @brief consulta si el componente esta enabled
+	*/
 	virtual inline bool isEnabled() const final { return _enabled; }
 
 
@@ -100,7 +133,8 @@ private:
 	//para indicar si el componente va a ser destruido (si _alive es false, no se permite llamar a onEnable/onDisable)
 	bool _alive = true;
 
-	CompType _myType;
+	//por defecto update, pero se debe asignar desde fuera al crear el componente
+	CompType _myType = CompType::UPDATE;
 
 
 	//identificador unico, para busquedas rapidas en la escena
@@ -112,6 +146,7 @@ public:
 	//para que scene pueda acceder a atributos de la clase
 	friend Scene;
 
+	//para que pueda acceder a _gameObject
 	friend Component_UI;
 };
 
