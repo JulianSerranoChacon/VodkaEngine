@@ -98,32 +98,49 @@ $(document).ready(function(){initNavTree('d1/d21/EC__Main_8h_source.html','../..
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#ifndef EC_MAIN_H</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#define EC_MAIN_H</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar </span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//incluir macros de exportacion/importacion</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;Defs.h&quot;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifdef EXPORTING_LIB </span><span class="comment">// Si estamos compilando la DLL (vamos a exportar sus funciones)</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define VDK_API __declspec(dllexport) </span><span class="comment">// Exporta las funciones</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#else </span><span class="comment">// Si estamos usando la DLL (vamos a importar sus funciones)</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define VDK_API __declspec(dllimport) </span><span class="comment">// Importa las funciones</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;Component.h&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;GameObject.h&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;Scene.h&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="../../d9/de8/namespacevdk__EC.html">   16</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/de8/namespacevdk__EC.html#ac354db0074255131876e9bad4e680f2d">helloEC</a>();</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>}</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="comment">//provisional para testear</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html">   22</a></span>    <span class="keyword">class </span><a class="code hl_class" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html">MyComponent</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a> {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#aa1f5bd505d3223bfbecb1f384d4df105">   24</a></span>        <a class="code hl_function" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#aa1f5bd505d3223bfbecb1f384d4df105">MyComponent</a>() {};</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#abe2fd193817c3bce15ae45e3328fa5f6">   25</a></span>        <a class="code hl_function" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#abe2fd193817c3bce15ae45e3328fa5f6">~MyComponent</a>() {};</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#pragma once</span></div>
-<div class="ttc" id="anamespacevdk__EC_html"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a></div><div class="ttdef"><b>Definition:</b> EC_Main.h:16</div></div>
-<div class="ttc" id="anamespacevdk__EC_html_ac354db0074255131876e9bad4e680f2d"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html#ac354db0074255131876e9bad4e680f2d">vdk_EC::helloEC</a></div><div class="ttdeci">VDK_API void helloEC()</div><div class="ttdef"><b>Definition:</b> EC_Main.cpp:9</div></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    };</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/de8/namespacevdk__EC.html#ac354db0074255131876e9bad4e680f2d">helloEC</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>}</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassvdk__EC_1_1Component_html"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div><div class="ttdef"><b>Definition:</b> Component.h:21</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1MyComponent_html"><div class="ttname"><a href="../../d9/d3a/classvdk__EC_1_1MyComponent.html">vdk_EC::MyComponent</a></div><div class="ttdef"><b>Definition:</b> EC_Main.h:22</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1MyComponent_html_aa1f5bd505d3223bfbecb1f384d4df105"><div class="ttname"><a href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#aa1f5bd505d3223bfbecb1f384d4df105">vdk_EC::MyComponent::MyComponent</a></div><div class="ttdeci">MyComponent()</div><div class="ttdef"><b>Definition:</b> EC_Main.h:24</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1MyComponent_html_abe2fd193817c3bce15ae45e3328fa5f6"><div class="ttname"><a href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#abe2fd193817c3bce15ae45e3328fa5f6">vdk_EC::MyComponent::~MyComponent</a></div><div class="ttdeci">~MyComponent()</div><div class="ttdef"><b>Definition:</b> EC_Main.h:25</div></div>
+<div class="ttc" id="anamespacevdk__EC_html"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a></div><div class="ttdef"><b>Definition:</b> Component.h:12</div></div>
+<div class="ttc" id="anamespacevdk__EC_html_ac354db0074255131876e9bad4e680f2d"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html#ac354db0074255131876e9bad4e680f2d">vdk_EC::helloEC</a></div><div class="ttdeci">VDK_API void helloEC()</div><div class="ttdef"><b>Definition:</b> EC_Main.cpp:19</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
