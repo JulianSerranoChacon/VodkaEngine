@@ -17,13 +17,6 @@ namespace vdk_EC {
 
 }
 
-SerializedObject::SerializedObject(bool basic, std::optional<BasicTypes> value)
-	:basic(basic), value(value) //implementar move semantics?
-{
-
-}
-
-
 
 }
 

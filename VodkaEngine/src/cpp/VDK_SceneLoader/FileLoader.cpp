@@ -261,7 +261,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -277,7 +277,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -293,7 +293,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -309,7 +309,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -325,7 +325,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -341,7 +341,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -357,7 +357,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -373,7 +373,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -389,7 +389,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -405,7 +405,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -421,7 +421,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -437,7 +437,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -453,7 +453,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -469,7 +469,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -485,7 +485,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -501,7 +501,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -517,7 +517,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -533,7 +533,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -549,7 +549,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 		if (value) {
 
-			vdk_EC::SerializedObject sObject(true, *value);
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
 
 			return sObject;
 
@@ -578,7 +578,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 			}
 
-			vdk_EC::SerializedObject sObject(true, sMap);
+			vdk_EC::SerializedObject sObject(true, std::nullopt, sMap);
 
 			return sObject;
 

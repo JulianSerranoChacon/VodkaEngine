@@ -31,9 +31,9 @@ public:
 
 	using AttributesMap = std::unordered_map<std::string, SerializedObject>;
 
-	SerializedObject();
+	VDK_API SerializedObject();
 
-	~SerializedObject() {};
+	VDK_API ~SerializedObject() {};
 
 
 
@@ -54,13 +54,7 @@ public:
 private:
 
 	//constructor privado, solo el cargador de escenas puede crearlos
-	SerializedObject(bool basic, std::optional<BasicTypes> value, std::optional<AttributesMap> map);
-
-	//constructor privado, solo el cargador de escenas puede crearlos
-	SerializedObject(bool basic, std::optional<BasicTypes> value);
-
-	//constructor privado, solo el cargador de escenas puede crearlos
-	SerializedObject(bool basic, std::optional<AttributesMap> map);
+	VDK_API SerializedObject(bool basic, std::optional<BasicTypes> value, std::optional<AttributesMap> map);
 
 	//si el valor es un tipo basico o no
 	bool basic;
