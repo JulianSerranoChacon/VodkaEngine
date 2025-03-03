@@ -29,7 +29,8 @@ var NAVTREE =
     [ "Miembros del Namespace ", "namespacemembers.html", [
       [ "Todo", "namespacemembers.html", null ],
       [ "Funciones", "namespacemembers_func.html", null ],
-      [ "typedefs", "namespacemembers_type.html", null ]
+      [ "typedefs", "namespacemembers_type.html", null ],
+      [ "Enumeraciones", "namespacemembers_enum.html", null ]
     ] ],
     [ "Clases", "annotated.html", [
       [ "Lista de clases", "annotated.html", "annotated_dup" ],

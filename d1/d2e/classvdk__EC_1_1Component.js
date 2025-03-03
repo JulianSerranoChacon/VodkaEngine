@@ -15,8 +15,6 @@ var classvdk__EC_1_1Component =
     [ "setEnabled", "d1/d2e/classvdk__EC_1_1Component.html#a9c450ea04db8800de1f1eae65a290d11", null ],
     [ "start", "d1/d2e/classvdk__EC_1_1Component.html#ab47e52687392a48f465d2b6ab10dc5ab", null ],
     [ "update", "d1/d2e/classvdk__EC_1_1Component.html#a639a0f74c14c653438c1cde07e2801e4", null ],
-    [ "_alive", "d1/d2e/classvdk__EC_1_1Component.html#ab9ea21b9a316f4d6cfcec331a61d2555", null ],
-    [ "_enabled", "d1/d2e/classvdk__EC_1_1Component.html#ab5e51176f95c4cecc2dcb2da2ff8b521", null ],
-    [ "_gameObject", "d1/d2e/classvdk__EC_1_1Component.html#a60a694695bfaf3e0c833080d2b7ed049", null ],
+    [ "Component_UI", "d1/d2e/classvdk__EC_1_1Component.html#ae17b7e4e0982c6390838d80178ee8ea8", null ],
     [ "Scene", "d1/d2e/classvdk__EC_1_1Component.html#a30b515ba438ba1cd2c4ab3f1a830fe52", null ]
 ];

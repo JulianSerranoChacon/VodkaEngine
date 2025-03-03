@@ -4,7 +4,7 @@ var searchData=
   ['getcameranode_1',['getCameraNode',['../dd/d7b/classvdk__render_1_1RenderManager.html#a5e2b50dd4eafbde982e7b9511f046f71',1,'vdk_render::RenderManager']]],
   ['getcompdata_2',['getCompData',['../df/d75/classvdk__EC_1_1Scene.html#a3096d0923e069c0112d6e23f63ec75b4',1,'vdk_EC::Scene']]],
   ['getcomponent_3',['getComponent',['../df/db3/classvdk__EC_1_1GameObject.html#a931e6fc058f3160081d88b61bac5c8fc',1,'vdk_EC::GameObject::getComponent()'],['../df/db3/classvdk__EC_1_1GameObject.html#aa294e0bd3c410b03ce24493ca150cd1c',1,'vdk_EC::GameObject::getComponent(std::string const &amp;typeName)']]],
-  ['getcomptype_4',['getCompType',['../df/d75/classvdk__EC_1_1Scene.html#a8af1b3bb3e54eadc1902890e0b6d8b9e',1,'vdk_EC::Scene::getCompType()'],['../df/d75/classvdk__EC_1_1Scene.html#ae0de7bb537b1700bf89769ecabccd800',1,'vdk_EC::Scene::getCompType(std::string name)']]],
+  ['getcomptype_4',['getCompType',['../df/d75/classvdk__EC_1_1Scene.html#a8af1b3bb3e54eadc1902890e0b6d8b9e',1,'vdk_EC::Scene::getCompType()'],['../df/d75/classvdk__EC_1_1Scene.html#a3ef1e219c7395a5591a18d171b10d19b',1,'vdk_EC::Scene::getCompType(std::string name)']]],
   ['getgameobject_5',['getGameObject',['../d1/d2e/classvdk__EC_1_1Component.html#a258951bba8ee572cbb84667cc8061f6c',1,'vdk_EC::Component']]],
   ['getlayer_6',['getLayer',['../d2/dcf/classvdk__EC_1_1Component__UI.html#ae83c8e90bf9120a6dc9f7d424486ab45',1,'vdk_EC::Component_UI']]],
   ['getmap_7',['getMap',['../db/dd4/classvdk__EC_1_1SerializedObject.html#a55581952d6a953cfa6793f30d4f0950f',1,'vdk_EC::SerializedObject']]],
