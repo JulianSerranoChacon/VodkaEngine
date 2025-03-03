@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('d1/d2e/classvdk__EC_1_1Component.html'
 </div><!--header-->
 <div class="contents">
 
+<p>clase principal de la que heredaran todos los componentes  
+ <a href="../../d1/d2e/classvdk__EC_1_1Component.html#details">Más...</a></p>
+
 <p><code>#include &lt;<a class="el" href="../../d0/da1/Component_8h_source.html">Component.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de herencias de vdk_EC::Component</div>
@@ -115,26 +118,37 @@ Diagrama de herencias de vdk_EC::Component</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:ad4fb46723b739468674600d1dd8a85f6"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#ad4fb46723b739468674600d1dd8a85f6">awake</a> ()</td></tr>
+<tr class="memdesc:ad4fb46723b739468674600d1dd8a85f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)  <br /></td></tr>
 <tr class="separator:ad4fb46723b739468674600d1dd8a85f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab47e52687392a48f465d2b6ab10dc5ab"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#ab47e52687392a48f465d2b6ab10dc5ab">start</a> ()</td></tr>
+<tr class="memdesc:ab47e52687392a48f465d2b6ab10dc5ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama 1 sola vez al crear el componente (despues de todos los awake)  <br /></td></tr>
 <tr class="separator:ab47e52687392a48f465d2b6ab10dc5ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a639a0f74c14c653438c1cde07e2801e4"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a639a0f74c14c653438c1cde07e2801e4">update</a> ()</td></tr>
+<tr class="memdesc:a639a0f74c14c653438c1cde07e2801e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama todos los frames  <br /></td></tr>
 <tr class="separator:a639a0f74c14c653438c1cde07e2801e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aff3439664499e8c8584a48f9f0c2ac11"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aff3439664499e8c8584a48f9f0c2ac11">lateUpdate</a> ()</td></tr>
+<tr class="memdesc:aff3439664499e8c8584a48f9f0c2ac11"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama todos los frames, (despues de todos los update)  <br /></td></tr>
 <tr class="separator:aff3439664499e8c8584a48f9f0c2ac11"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6fc6d3906c01d1b4c1d292b34af1f9d3"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a6fc6d3906c01d1b4c1d292b34af1f9d3">fixedUpdate</a> ()</td></tr>
+<tr class="memdesc:a6fc6d3906c01d1b4c1d292b34af1f9d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cada un intervalo fijo de tiempo FIXED_DELTA_TIME, al inicio del frame antes que update  <br /></td></tr>
 <tr class="separator:a6fc6d3906c01d1b4c1d292b34af1f9d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aefbb7e37c9385fdc0e0ef593915938f2"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aefbb7e37c9385fdc0e0ef593915938f2">onEnable</a> ()</td></tr>
+<tr class="memdesc:aefbb7e37c9385fdc0e0ef593915938f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)  <br /></td></tr>
 <tr class="separator:aefbb7e37c9385fdc0e0ef593915938f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa1e08978c90b479e26e2b134934d56cc"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1e08978c90b479e26e2b134934d56cc">onDisable</a> ()</td></tr>
+<tr class="memdesc:aa1e08978c90b479e26e2b134934d56cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)  <br /></td></tr>
 <tr class="separator:aa1e08978c90b479e26e2b134934d56cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d160abad3d296cb24f77b58009e46f4"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a4d160abad3d296cb24f77b58009e46f4">onDestroy</a> ()</td></tr>
+<tr class="memdesc:a4d160abad3d296cb24f77b58009e46f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
 <tr class="separator:a4d160abad3d296cb24f77b58009e46f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a258951bba8ee572cbb84667cc8061f6c"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a258951bba8ee572cbb84667cc8061f6c">getGameObject</a> () final</td></tr>
+<tr class="memdesc:a258951bba8ee572cbb84667cc8061f6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el gameObject que contiene este componente  <br /></td></tr>
 <tr class="separator:a258951bba8ee572cbb84667cc8061f6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9c450ea04db8800de1f1eae65a290d11"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a9c450ea04db8800de1f1eae65a290d11">setEnabled</a> (bool b)</td></tr>
+<tr class="memdesc:a9c450ea04db8800de1f1eae65a290d11"><td class="mdescLeft">&#160;</td><td class="mdescRight">cambia el estado de enabled del componente, puede llamar a onEnable/onDisable  <br /></td></tr>
 <tr class="separator:a9c450ea04db8800de1f1eae65a290d11"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a623cf7fdb89df52c631656b733e66138"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a623cf7fdb89df52c631656b733e66138">isEnabled</a> () const final</td></tr>
+<tr class="memdesc:a623cf7fdb89df52c631656b733e66138"><td class="mdescLeft">&#160;</td><td class="mdescRight">consulta si el componente esta enabled  <br /></td></tr>
 <tr class="separator:a623cf7fdb89df52c631656b733e66138"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -164,7 +178,9 @@ Otros miembros heredados</h2></td></tr>
 <tr class="memitem:ad27db124847a594ee2d3ba4f0050ab58 inherit pro_attribs_classvdk__EC_1_1Serializable"><td class="memItemLeft" align="right" valign="top">friend&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#ad27db124847a594ee2d3ba4f0050ab58">Scene</a></td></tr>
 <tr class="separator:ad27db124847a594ee2d3ba4f0050ab58 inherit pro_attribs_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Documentación del constructor y destructor</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>clase principal de la que heredaran todos los componentes </p>
+</div><h2 class="groupheader">Documentación del constructor y destructor</h2>
 <a id="a586ac5b0bc48bb2beba6ec99ab2c2d00" name="a586ac5b0bc48bb2beba6ec99ab2c2d00"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a586ac5b0bc48bb2beba6ec99ab2c2d00">&#9670;&#160;</a></span>Component() <span class="overload">[1/2]</span></h2>
 
@@ -265,6 +281,8 @@ Otros miembros heredados</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias) </p>
+
 </div>
 </div>
 <a id="a6fc6d3906c01d1b4c1d292b34af1f9d3" name="a6fc6d3906c01d1b4c1d292b34af1f9d3"></a>
@@ -290,6 +308,8 @@ Otros miembros heredados</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>se llama cada un intervalo fijo de tiempo FIXED_DELTA_TIME, al inicio del frame antes que update </p>
+
 </div>
 </div>
 <a id="a258951bba8ee572cbb84667cc8061f6c" name="a258951bba8ee572cbb84667cc8061f6c"></a>
@@ -314,6 +334,8 @@ Otros miembros heredados</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>devuelve el gameObject que contiene este componente </p>
 
 </div>
 </div>
@@ -365,6 +387,8 @@ Otros miembros heredados</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>consulta si el componente esta enabled </p>
+
 </div>
 </div>
 <a id="aff3439664499e8c8584a48f9f0c2ac11" name="aff3439664499e8c8584a48f9f0c2ac11"></a>
@@ -389,6 +413,8 @@ Otros miembros heredados</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>se llama todos los frames, (despues de todos los update) </p>
 
 </div>
 </div>
@@ -415,6 +441,9 @@ Otros miembros heredados</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen </p>
+<p>se llama despues de onDisable en la llamada a Destroy </p>
+
 </div>
 </div>
 <a id="aa1e08978c90b479e26e2b134934d56cc" name="aa1e08978c90b479e26e2b134934d56cc"></a>
@@ -440,6 +469,9 @@ Otros miembros heredados</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra) </p>
+<p>si el componente no se crea activo, NO se llama al inicio se llama antes de onDestroy , cuando se destruye el objeto </p>
+
 </div>
 </div>
 <a id="aefbb7e37c9385fdc0e0ef593915938f2" name="aefbb7e37c9385fdc0e0ef593915938f2"></a>
@@ -464,6 +496,9 @@ Otros miembros heredados</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra) </p>
+<p>si el componente se crea activo, se llama despues de el start </p>
 
 </div>
 </div>
@@ -491,6 +526,8 @@ Otros miembros heredados</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>cambia el estado de enabled del componente, puede llamar a onEnable/onDisable </p>
+
 </div>
 </div>
 <a id="ab47e52687392a48f465d2b6ab10dc5ab" name="ab47e52687392a48f465d2b6ab10dc5ab"></a>
@@ -516,6 +553,8 @@ Otros miembros heredados</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>se llama 1 sola vez al crear el componente (despues de todos los awake) </p>
+
 </div>
 </div>
 <a id="a639a0f74c14c653438c1cde07e2801e4" name="a639a0f74c14c653438c1cde07e2801e4"></a>
@@ -540,6 +579,8 @@ Otros miembros heredados</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>se llama todos los frames </p>
 
 </div>
 </div>
