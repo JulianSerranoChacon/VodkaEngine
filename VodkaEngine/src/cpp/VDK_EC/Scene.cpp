@@ -22,15 +22,15 @@ namespace vdk_EC {
 	}
 
 	//metodo auxiliar para obtener el tipo de un componente a partir de su nombre
-	Scene::CompType Scene::getCompType(std::string name)
+	CompType Scene::getCompType(std::string name)
 	{
 		for (int i = 0; i < compNames.size(); i++) {
 			for (auto s : compNames[i]) {
-				if (s == name) return (Scene::CompType)i;
+				if (s == name) return (CompType)i;
 			}
 		}
 		//si no coincide con ninguno es update
-		return Scene::CompType::UPDATE;
+		return CompType::UPDATE;
 	}
 
 	Scene::CompDataGeneric& Scene::getCompData(CompType compType, Component* component)
@@ -235,6 +235,43 @@ namespace vdk_EC {
 
 	}
 
+	void Scene::setEnable(Component* comp, bool enabled)
+	{
+		CompDataGeneric compData = getCompData(comp->_myType, comp);
+
+		//si el componente estaba activo
+		if (comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
+
+			//si lo desactivamos
+			if (!enabled) {
+				
+				comp->onDisable();
+
+				compData.toChangeEnableState.insert({ comp->_uid });
+
+			}
+		}
+		else //si el componente no estaba activo
+		{
+
+			//si lo activamos
+			if (enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
+
+				comp->onEnable();
+
+				compData.toChangeEnableState.insert({ comp->_uid });
+			}
+		}
+
+		//actualizar el estado del componente
+		comp->_enabled = enabled;
+
+	}
+
+	void Scene::changeLayer(Component* component, ui_layer_t newLayer)
+	{
+	}
+
 
 #pragma region Funciones componentes con string 
 
@@ -274,7 +311,10 @@ namespace vdk_EC {
 		//IMPORTANTE: crear el componente usando la factory
 		Component* newComponent =  ComponentFactory::Instance().createComponent(typeName);
 
+		CompType compType = getCompType(typeName);
+
 		newComponent->_gameObject = gameObject;
+		newComponent->_myType = compType;
 
 		//agregar el componente a la lista de componentes de la entidad 
 		//despues de addComponent se espera que getComponent devuelva el componente
@@ -282,7 +322,6 @@ namespace vdk_EC {
 		gameObject->_components.insert({typeName,newComponent });
 
 		//agregar el componente a lista de new components
-		CompType compType = getCompType(typeName);
 
 		CompDataGeneric compData = getCompData(compType, newComponent);
 

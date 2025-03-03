@@ -19,6 +19,7 @@ namespace vdk_EC {
 //forward declaration
 class Scene;
 class Component;
+class Component_UI;
 
 
 //importante: final, ya que no queremos que se herede de esta clase
@@ -107,6 +108,12 @@ public:
 	//solo scene puede acceder a sus metodos y atributos privados
 	friend Scene;
 
+
+	//para que pueda acceder a _scene
+	friend Component;
+
+	//para que pueda acceder a _scene
+	friend Component_UI;
 };
 
 

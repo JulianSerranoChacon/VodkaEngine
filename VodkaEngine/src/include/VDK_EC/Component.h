@@ -15,7 +15,7 @@ namespace vdk_EC {
 //forward declaration
 class GameObject;
 class Scene;
-
+class Component_UI;
 
 //clase principal de la que heredaran todos los componentes
 VDK_API class Component : public Serializable{
@@ -80,14 +80,7 @@ protected:
 
 
 
-	//puntero a la entidad a la que pertenece el componente
-	GameObject* _gameObject = nullptr;
-
-	//por defecto a habilitado
-	bool _enabled = true;
-
-	//para indicar si el componente va a ser destruido (si _alive es false, no se permite llamar a onEnable/onDisable)
-	bool _alive = true;
+	
 
 	//para que los componentes puedan acceder a su uid
 	//final para evitar que se pueda sobreescribir, 
@@ -97,6 +90,19 @@ protected:
 
 
 private:
+
+	//puntero a la entidad a la que pertenece el componente
+	GameObject* _gameObject = nullptr;
+
+	//por defecto a habilitado
+	bool _enabled = true;
+
+	//para indicar si el componente va a ser destruido (si _alive es false, no se permite llamar a onEnable/onDisable)
+	bool _alive = true;
+
+	CompType _myType;
+
+
 	//identificador unico, para busquedas rapidas en la escena
 	//privado para gestionar su asignacion
 	uid_t _uid = UID_Manager::getUID();
@@ -106,6 +112,7 @@ public:
 	//para que scene pueda acceder a atributos de la clase
 	friend Scene;
 
+	friend Component_UI;
 };
 
 
