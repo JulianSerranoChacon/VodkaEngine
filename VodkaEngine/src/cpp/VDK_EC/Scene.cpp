@@ -210,6 +210,7 @@ namespace vdk_EC {
 					comp->onDisable();
 
 					//agregar a la lista de toEnable/toDisable
+					compData.toChangeEnableState.insert({ comp->_uid });
 				}
 			}
 			else {
@@ -222,6 +223,8 @@ namespace vdk_EC {
 					comp->onEnable();
 
 					//agregar a la lista de toEnable/toDisable
+					compData.toChangeEnableState.insert({ comp->_uid });
+
 				}
 			}
 
