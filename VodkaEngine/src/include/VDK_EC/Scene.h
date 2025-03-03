@@ -15,6 +15,8 @@
 
 #include <set>
 
+#include <unordered_set>
+
 #include <variant>
 
 #include "GameObject.h"
@@ -77,15 +79,15 @@ public:
 		componentList disabledComponents;
 		
 		//componentes que se deben eliminar este frame
-		// pair UID/type name, ya que necesitamos el typeName para hacer el delete
+		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
 		std::vector<std::pair<uid_t,std::string>> toBeDeleted;
 
 		//componentes que se deben añadir este frame
 		std::vector<Component*> newComponents;
 
-		//colas de activar/desactivar componentes, necesarias pq no se puede modificar la lista mientras la recorremos
-		std::vector<uid_t> toEnableComponents;
-		std::vector<uid_t> toDisableComponents;
+		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
+		//al final del frame se recorre la lista garantizando que pertenecen a la lista correspondiente
+		std::unordered_set<uid_t> toChangeEnableState;
 	};
 
 
@@ -176,20 +178,21 @@ private:
 	void initSerializedFields();
 
 
+	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a OnDestroy
 	void deleteComponents(componentList& enabled, componentList& disabled,
 		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
 
+	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o OnEnable
 	void addComponents(componentList& enabled, componentList& disabled,
 		std::vector<Component*> newComponents);
 
-	void enableComponents(componentList& enabled, componentList& disabled,
-		std::vector<uid_t> toEnableComponents);
+	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
+	void changeEnableStateComponents(componentList& enabled, componentList& disabled, 
+		std::unordered_set<uid_t> toChangeEnableState);
 
-	void disableComponents(componentList& enabled, componentList& disabled,
-		std::vector<uid_t> toDisableComponents);
-
-	void swapComponentsInList(componentList& dest, componentList& source,
-		std::vector<uid_t> toSwapComponents);
+	//devuelve true si el componente esta activo en la escena
+	//el componente esta enabled, su gameObject esta activo, y su gameObject esta activo en la jerarquía
+	bool isComponentEnabledInScene(Component* comp);
 
 	
 	//templates de componentes
