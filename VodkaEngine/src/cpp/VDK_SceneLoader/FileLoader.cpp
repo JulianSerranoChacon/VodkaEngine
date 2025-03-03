@@ -266,6 +266,22 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 		}
 
 	}
+	else if (var[typeIndex] == "unsigned int") {
+
+		auto value = var["value"].cast<unsigned int>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el unsigned int del valor inicial: " << var["name"];
+		}
+
+	}
 	else if (var[typeIndex] == "float") {
 
 		auto value = var["value"].cast<float>();
@@ -298,6 +314,22 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 		}
 
 	}
+	else if (var[typeIndex] == "long double") {
+
+		auto value = var["value"].cast<long double>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el long double del valor inicial: " << var["name"];
+		}
+
+	}
 	else if (var[typeIndex] == "long") {
 
 		auto value = var["value"].cast<long>();
@@ -314,6 +346,54 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 		}
 
 	}
+	else if (var[typeIndex] == "unsigned long") {
+
+		auto value = var["value"].cast<unsigned long>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el unsigned long del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "long long") {
+
+		auto value = var["value"].cast<long long>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el long long del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "unsigned long long") {
+
+		auto value = var["value"].cast<unsigned long long>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el unsigned long long del valor inicial: " << var["name"];
+		}
+
+	}
 	else if (var[typeIndex] == "short") {
 
 		auto value = var["value"].cast<short>();
@@ -327,6 +407,22 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 		}
 		else {
 			std::cout << "no se puedo castear el short del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "unsigned short") {
+
+		auto value = var["value"].cast<unsigned short>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el unsigned short del valor inicial: " << var["name"];
 		}
 
 	}
@@ -362,6 +458,86 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 		}
 
 	}
+	else if (var[typeIndex] == "signed char") {
+
+		auto value = var["value"].cast<signed char>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el signed char del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "unsigned char") {
+
+		auto value = var["value"].cast<unsigned char>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el unsigned char del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "wchar_t") {
+
+		auto value = var["value"].cast<wchar_t>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el wchar_t del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "char16_t") {
+
+		auto value = var["value"].cast<char16_t>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el char16_t del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "char32_t") {
+
+		auto value = var["value"].cast<char32_t>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el char32_t del valor inicial: " << var["name"];
+		}
+
+	}
 	else if (var[typeIndex] == "string") {
 
 		auto value = var["value"].cast<std::string>();
@@ -380,6 +556,20 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "vector") {
 
+		luabridge::LuaRef vValues = var["values"];
+
+		if (!vValues.isTable()) {
+
+			std::cout << "values of vector: " << var["name"] << " are not in a proper table";
+
+		}
+		else {
+
+			for (int i = 0; i < vValues.length(); ++i) {
+
+			}
+
+		}
 
 		castTypes(var, typeIndex + 1);
 
