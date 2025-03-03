@@ -1,6 +1,7 @@
 
 #include <variant>
 #include <map>
+#include <unordered_map>
 
 #include "FileLoader.h"
 #include "lua.hpp"
@@ -247,12 +248,16 @@ vdk_scene_loader::ComponentData vdk_scene_loader::FileLoader::loadComponent(luab
 
 }
 
+vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaRef var, int typeIndex)
+{
+	return castTypes(var, typeIndex, var["value"]);
+}
 
-vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaRef var, int typeIndex){
+vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaRef var, int typeIndex, luabridge::LuaRef values) {
 
 	if (var[typeIndex] == "int") {
 
-		auto value = var["value"].cast<int>();
+		auto value = values.cast<int>();
 
 		if (value) {
 
@@ -268,7 +273,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "unsigned int") {
 
-		auto value = var["value"].cast<unsigned int>();
+		auto value = values.cast<unsigned int>();
 
 		if (value) {
 
@@ -284,7 +289,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "float") {
 
-		auto value = var["value"].cast<float>();
+		auto value = values.cast<float>();
 
 		if (value) {
 
@@ -300,7 +305,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "double") {
 
-		auto value = var["value"].cast<double>();
+		auto value = values.cast<double>();
 
 		if (value) {
 
@@ -316,7 +321,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "long double") {
 
-		auto value = var["value"].cast<long double>();
+		auto value = values.cast<long double>();
 
 		if (value) {
 
@@ -332,7 +337,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "long") {
 
-		auto value = var["value"].cast<long>();
+		auto value = values.cast<long>();
 
 		if (value) {
 
@@ -348,7 +353,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "unsigned long") {
 
-		auto value = var["value"].cast<unsigned long>();
+		auto value = values.cast<unsigned long>();
 
 		if (value) {
 
@@ -364,7 +369,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "long long") {
 
-		auto value = var["value"].cast<long long>();
+		auto value = values.cast<long long>();
 
 		if (value) {
 
@@ -380,7 +385,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "unsigned long long") {
 
-		auto value = var["value"].cast<unsigned long long>();
+		auto value = values.cast<unsigned long long>();
 
 		if (value) {
 
@@ -396,7 +401,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "short") {
 
-		auto value = var["value"].cast<short>();
+		auto value = values.cast<short>();
 
 		if (value) {
 
@@ -412,7 +417,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "unsigned short") {
 
-		auto value = var["value"].cast<unsigned short>();
+		auto value = values.cast<unsigned short>();
 
 		if (value) {
 
@@ -428,7 +433,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "bool") {
 
-		auto value = var["value"].cast<bool>();
+		auto value = values.cast<bool>();
 
 		if (value) {
 
@@ -444,7 +449,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "char") {
 
-		auto value = var["value"].cast<char>();
+		auto value = values.cast<char>();
 
 		if (value) {
 
@@ -460,7 +465,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "signed char") {
 
-		auto value = var["value"].cast<signed char>();
+		auto value = values.cast<signed char>();
 
 		if (value) {
 
@@ -476,7 +481,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "unsigned char") {
 
-		auto value = var["value"].cast<unsigned char>();
+		auto value = values.cast<unsigned char>();
 
 		if (value) {
 
@@ -492,7 +497,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "wchar_t") {
 
-		auto value = var["value"].cast<wchar_t>();
+		auto value = values.cast<wchar_t>();
 
 		if (value) {
 
@@ -508,7 +513,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "char16_t") {
 
-		auto value = var["value"].cast<char16_t>();
+		auto value = values.cast<char16_t>();
 
 		if (value) {
 
@@ -524,7 +529,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "char32_t") {
 
-		auto value = var["value"].cast<char32_t>();
+		auto value = values.cast<char32_t>();
 
 		if (value) {
 
@@ -540,7 +545,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "string") {
 
-		auto value = var["value"].cast<std::string>();
+		auto value = values.cast<std::string>();
 
 		if (value) {
 
@@ -556,7 +561,9 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 	}
 	else if (var[typeIndex] == "vector") {
 
-		luabridge::LuaRef vValues = var["values"];
+		luabridge::LuaRef vValues = values;
+
+		std::unordered_map<std::string, vdk_EC::SerializedObject> sMap;
 
 		if (!vValues.isTable()) {
 
@@ -567,11 +574,17 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 			for (int i = 0; i < vValues.length(); ++i) {
 
+				sMap[std::to_string(i)] = castTypes(var, typeIndex + 1, vValues[i]);
+
 			}
+
+			vdk_EC::SerializedObject sObject(true, sMap);
+
+			return sObject;
 
 		}
 
-		castTypes(var, typeIndex + 1);
+		
 
 	}
 	else {
@@ -579,6 +592,23 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 		std::cout << "El tipo establecido en la variable " << var["name"] << " no puede ser casteado";
 
 	}
+
+}
+
+bool vdk_scene_loader::FileLoader::isBasic(std::string type){
+
+	bool basic = false;
+
+	if(type == "int" || type == "unsigned int" || type == "float" || type == "double" || type == "long double" || type == "long"
+		|| type == "unsigned long" || type == "long long" || type == "unsigned long long" || type == "short" || type == "unsigned short"
+		|| type == "bool" || type == "char" || type == "signed char" || type == "unsigned char" || type == "wchar_t" || type == "char16_t"
+		|| type == "char32_t" || type == "string") {
+
+		basic = true;
+
+	}
+
+	return basic;
 
 }
 

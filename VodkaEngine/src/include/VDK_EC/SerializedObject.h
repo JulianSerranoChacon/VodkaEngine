@@ -59,6 +59,9 @@ private:
 	//constructor privado, solo el cargador de escenas puede crearlos
 	SerializedObject(bool basic, std::optional<BasicTypes> value);
 
+	//constructor privado, solo el cargador de escenas puede crearlos
+	SerializedObject(bool basic, std::optional<AttributesMap> map);
+
 	//si el valor es un tipo basico o no
 	bool basic;
 

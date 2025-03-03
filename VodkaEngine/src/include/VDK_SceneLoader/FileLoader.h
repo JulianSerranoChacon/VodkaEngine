@@ -33,6 +33,10 @@ namespace vdk_scene_loader {
 
 		vdk_EC::SerializedObject castTypes(luabridge::LuaRef var, int typeIndex);
 
+		vdk_EC::SerializedObject castTypes(luabridge::LuaRef var, int typeIndex, luabridge::LuaRef values);
+
+		bool isBasic(std::string type);
+
 
 	};
 
