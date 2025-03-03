@@ -7,11 +7,19 @@
 #include <variant> //Cambiar esto por serializedObject
 #include <string>
 
+#include "../VDK_EC/SerializedObject.h"
+
 namespace vdk_scene_loader {
 
-	struct SceneData {
+	struct ComponentData {
 
-		std::vector<EntityData> entities;
+		std::string className;
+		bool isEnable;
+		int id;
+
+		//Aqui se escribiran las variables que se deban pasar al init del componente para su correcta creacion
+		std::unordered_map<std::string, vdk_EC::SerializedObject> initVariables;  //Cambiar esto por serializedObject
+
 	};
 
 	struct EntityData {
@@ -24,15 +32,9 @@ namespace vdk_scene_loader {
 
 	};
 
-	struct ComponentData {
+	struct SceneData {
 
-		std::string className;
-		bool isEnable;
-		int id;
-
-		//Aqui se escribiran las variables que se deban pasar al init del componente para su correcta creacion
-		std::unordered_map<std::string, std::variant<int, float, double, char, std::string, bool>> initVariables;  //Cambiar esto por serializedObject
-
+		std::vector<EntityData> entities;
 	};
 
 }

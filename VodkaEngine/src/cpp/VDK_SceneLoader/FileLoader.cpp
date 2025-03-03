@@ -24,7 +24,7 @@ vdk_scene_loader::FileLoader::~FileLoader()
 
 }
 
-vdk_scene_loader::SceneData vdk_scene_loader::FileLoader::LoadScene(const char* route){
+vdk_scene_loader::SceneData vdk_scene_loader::FileLoader::loadScene(const char* route){
 
 	lua_State* L = luaL_newstate(); //Si hay falta de memoria se devuelve null, hay otra opcion que es lua_newstate() 
 									//que permite definir como se asigna y gestiona la memoria (allocator)
@@ -74,7 +74,7 @@ vdk_scene_loader::SceneData vdk_scene_loader::FileLoader::LoadScene(const char* 
 
 					for (int i = 0; i < tableEntities.length(); ++i) {
 
-						entities[i] = LoadEntity(tableEntities[i]);
+						entities[i] = loadEntity(tableEntities[i]);
 
 					}
 
@@ -94,7 +94,7 @@ vdk_scene_loader::SceneData vdk_scene_loader::FileLoader::LoadScene(const char* 
 	
 }
 
-vdk_scene_loader::EntityData vdk_scene_loader::FileLoader::LoadEntity(luabridge::LuaRef tableEntity){
+vdk_scene_loader::EntityData vdk_scene_loader::FileLoader::loadEntity(luabridge::LuaRef tableEntity){
 
 
 	EntityData data;
@@ -156,7 +156,7 @@ vdk_scene_loader::EntityData vdk_scene_loader::FileLoader::LoadEntity(luabridge:
 
 			for (int i = 0; i < tableComponents.length(); ++i) {
 
-				components[i] = LoadComponent(tableComponents[i]);
+				components[i] = loadComponent(tableComponents[i]);
 			}
 
 			data.components = components;
@@ -170,7 +170,7 @@ vdk_scene_loader::EntityData vdk_scene_loader::FileLoader::LoadEntity(luabridge:
 
 }
 
-vdk_scene_loader::ComponentData vdk_scene_loader::FileLoader::LoadComponent(luabridge::LuaRef tableComponent) {
+vdk_scene_loader::ComponentData vdk_scene_loader::FileLoader::loadComponent(luabridge::LuaRef tableComponent) {
 
 
 	ComponentData data;
@@ -215,124 +215,25 @@ vdk_scene_loader::ComponentData vdk_scene_loader::FileLoader::LoadComponent(luab
 
 		luabridge::LuaRef variablesConstructor = tableComponent["variablesConstructor"];
 
-		std::unordered_map<std::string, std::variant<int, float, double, char, std::string, bool>> initVariables;
+		//SUSTITUIRLO por serializedObject
+		std::unordered_map<std::string, vdk_EC::SerializedObject> initVariables;
 
 		for (int i = 0; i < variablesConstructor.length(); ++i) {
 
 			luabridge::LuaRef var = variablesConstructor[i];
 
-			if (var["type"] == "int") {
 
-				auto value = var["value"].cast<int>();
+			if (var["type"] == "vector") {
 
-				if (value) {
-					
-					initVariables[var["name"]] = *value;
-
-				}
-				else {
-					std::cout << "no se puedo castear el int del valor inicial: " << var["name"];
-				}
+				
 
 			}
-			else if (var["type"] == "float") {
+			else {
 
-				auto value = var["value"].cast<float>();
-
-				if (value) {
-
-					initVariables[var["name"]] = *value;
-
-				}
-				else {
-					std::cout << "no se puedo castear el float del valor inicial: " << var["name"];
-				}
+				initVariables[var["name"]] = castTypes(var, 2);
 
 			}
-			else if (var["type"] == "double") {
-
-				auto value = var["value"].cast<double>();
-
-				if (value) {
-
-					initVariables[var["name"]] = *value;
-
-				}
-				else {
-					std::cout << "no se puedo castear el double del valor inicial: " << var["name"];
-				}
-
-			}
-			else if (var["type"] == "long") {
-
-				auto value = var["value"].cast<long>();
-
-				if (value) {
-
-					initVariables[var["name"]] = *value;
-
-				}
-				else {
-					std::cout << "no se puedo castear el long del valor inicial: " << var["name"];
-				}
-
-			}
-			else if (var["type"] == "short") {
-
-				auto value = var["value"].cast<short>();
-
-				if (value) {
-
-					initVariables[var["name"]] = *value;
-
-				}
-				else {
-					std::cout << "no se puedo castear el short del valor inicial: " << var["name"];
-				}
-
-			}
-			else if (var["type"] == "bool") {
-
-				auto value = var["value"].cast<bool>();
-
-				if (value) {
-
-					initVariables[var["name"]] = *value;
-
-				}
-				else {
-					std::cout << "no se puedo castear el bool del valor inicial: " << var["name"];
-				}
-
-			}
-			else if (var["type"] == "char") {
-
-				auto value = var["value"].cast<char>();
-
-				if (value) {
-
-					initVariables[var["name"]] = *value;
-
-				}
-				else {
-					std::cout << "no se puedo castear el char del valor inicial: " << var["name"];
-				}
-
-			}
-			else if (var["type"] == "string") {
-
-				auto value = var["value"].cast<std::string>();
-
-				if (value) {
-
-					initVariables[var["name"]] = *value;
-
-				}
-				else {
-					std::cout << "no se puedo castear el string del valor inicial: " << var["name"];
-				}
-
-			}
+			
 
 
 		}
@@ -345,3 +246,150 @@ vdk_scene_loader::ComponentData vdk_scene_loader::FileLoader::LoadComponent(luab
 
 
 }
+
+
+vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaRef var, int typeIndex){
+
+	if (var[typeIndex] == "int") {
+
+		auto value = var["value"].cast<int>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el int del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "float") {
+
+		auto value = var["value"].cast<float>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el float del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "double") {
+
+		auto value = var["value"].cast<double>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el double del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "long") {
+
+		auto value = var["value"].cast<long>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el long del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "short") {
+
+		auto value = var["value"].cast<short>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el short del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "bool") {
+
+		auto value = var["value"].cast<bool>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el bool del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "char") {
+
+		auto value = var["value"].cast<char>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el char del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "string") {
+
+		auto value = var["value"].cast<std::string>();
+
+		if (value) {
+
+			vdk_EC::SerializedObject sObject(true, *value);
+
+			return sObject;
+
+		}
+		else {
+			std::cout << "no se puedo castear el string del valor inicial: " << var["name"];
+		}
+
+	}
+	else if (var[typeIndex] == "vector") {
+
+
+		castTypes(var, typeIndex + 1);
+
+	}
+	else {
+
+		std::cout << "El tipo establecido en la variable " << var["name"] << " no puede ser casteado";
+
+	}
+
+}
+
+

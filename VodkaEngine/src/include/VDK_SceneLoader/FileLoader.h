@@ -8,6 +8,7 @@
 
 #include "SceneCreator.h"
 
+
 namespace vdk_scene_loader {
 
 
@@ -21,16 +22,16 @@ namespace vdk_scene_loader {
 
 		~FileLoader();
 
-		SceneData LoadScene(const char* route);
+		SceneData loadScene(const char* route);
 
 	private:
 		
 		
-		ComponentData LoadComponent(luabridge::LuaRef);
+		ComponentData loadComponent(luabridge::LuaRef);
 
-		EntityData LoadEntity(luabridge::LuaRef );
+		EntityData loadEntity(luabridge::LuaRef );
 
-
+		vdk_EC::SerializedObject castTypes(luabridge::LuaRef var, int typeIndex);
 
 
 	};
