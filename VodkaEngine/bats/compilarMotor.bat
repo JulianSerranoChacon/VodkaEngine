@@ -1,6 +1,5 @@
 @echo off
 
-
 :: IMPORTANTE: este script compila el motor ASUMIENDO que las dependencias ya estan compiladas, usar despues de haber compilado las dependencias con otro bat
 
 :: Configuracion y plataforma
