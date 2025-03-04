@@ -69,6 +69,6 @@ int main(int argc, char **argv)
     }
 
     input.free();
-    render->free();
+    delete render;
     return 0;
 }

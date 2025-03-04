@@ -31,6 +31,16 @@ VDK_API void RenderObject::setPos(float x, float y, float z)
     node->setPosition(x, y, z);
 }
 
+RenderObject::~RenderObject()
+{
+    //cuidado con este método, xq ogre se caga encima en ocasiones
+    /*Ogre::SceneManager *sM = rdrManager->getSceneManager();
+
+    sM->destroyEntity(OgreEnt);
+    node->getParentSceneNode()->removeChild(node);
+    sM->destroySceneNode(node);*/
+}
+
 
 
 }

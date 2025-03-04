@@ -41,6 +41,8 @@ public:
     VDK_API void setScale(float x, float y, float z);
     VDK_API void setPos(float x, float y, float z);
 
+    ~RenderObject();
+
 	
 
 private:
