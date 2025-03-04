@@ -5,8 +5,11 @@ setlocal
 :: Luego crea la carpeta ogre\build donde se almacenará el ogre compilado
 
 :: Tipo de configuracion Release o Debug y con un guión la configuracion
-set CONFIGURATION=%1
-set PLATFORM=%2
+set CONFIGURATION=Release
+set PLATFORM=x64
+
+if not "%1"=="" set CONFIGURATION=%1
+if not "%2"=="" set PLATFORM=%2
 
 :: Configurar paths
 set BAT_DIR=%~dp0
