@@ -11,7 +11,7 @@
 #include <OgreShaderGenerator.h>
 #include <OgreMaterialManager.h>
 #include "OgreSGTechniqueResolverListener.h"
-
+#include "RenderObject.h"
 
 #include <filesystem>
 #include <iostream>
@@ -28,6 +28,7 @@ namespace vdk_render{
         // root = Ogre::Root::getSingletonPtr();
 
         _root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
+       
 
         // Muestra la ruta actual en consola
         std::cout << "RUTA: " << std::filesystem::current_path() << std::endl;
@@ -115,11 +116,9 @@ namespace vdk_render{
         _window->addViewport(cam);
 
         // finally, a silly simbad, altamente movible a un script completamente diferente
-        Ogre::Entity *ent = _sceneManager->createEntity("ogrehead.mesh");
-        Ogre::SceneNode *node = _sceneManager->getRootSceneNode()->createChildSceneNode();
-        node->attachObject(ent);
-        node->scale(0.5, 0.5, 0.5);
-        node->setPosition(60, 0, -30);
+        RenderObject ogro("ogrehead.mesh");
+        ogro.setScale(0.5, 0.5, 0.5);
+        ogro.setPos(60, 0, -30);
 
         //Test:crear unaa columnaa
         Ogre::Entity *ent1 = _sceneManager->createEntity("athene.mesh");

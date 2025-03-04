@@ -72,6 +72,12 @@ public:
     //@brief renderiza un único frame
     VDK_API void renderFrame();
 
+    //@brief Devuelve el puntero al sceneManager de Ogre
+    //@return puntero al sceneManager;
+    VDK_API inline Ogre::SceneManager* getSceneManager(){ 
+        return _sceneManager;
+    }
+
     //@brief Destructor de RenderManager
     VDK_API ~RenderManager();
 
