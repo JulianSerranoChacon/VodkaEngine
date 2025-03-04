@@ -8,6 +8,16 @@
 
 //definimos la macro OGRE_DEBUG_NS_BEGIN/END para que al enlazar con VDK_Main no se queje
 //importante usar solo punteros para no tener que incluir mas .h aqui (ya que entonces hay que incluirlos en el VDK_Main tambien)
+#if defined(_MSC_VER) && defined(_DEBUG)
+#define OGRE_DEBUG_NS_BEGIN namespace DEBUG_BUILD_REQUIRED {
+#define OGRE_DEBUG_NS_END }
+namespace Ogre { namespace DEBUG_BUILD_REQUIRED {} using namespace DEBUG_BUILD_REQUIRED; }
+#else
+#define OGRE_DEBUG_NS_BEGIN
+#define OGRE_DEBUG_NS_END
+#endif
+
+#include <vector>   //SUPER TEMPORAL LO PROMETO
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
 
@@ -18,9 +28,37 @@
 #endif
 
 
+namespace Ogre {
+    OGRE_DEBUG_NS_BEGIN
+    class Root;
+    OGRE_DEBUG_NS_END
+    class RenderSystem;
+    class RenderWindow;
+    class SceneManager;
+    class SceneNode;
+}
+
 namespace vdk_render {
     VDK_API void helloRender();
 
+    VDK_API class renderModule
+    {
+
+    public:
+        VDK_API void initRender();
+        VDK_API void setUpMockScene();
+        VDK_API void renderFrame();
+        VDK_API Ogre::RenderWindow* getWindow();
+        ~renderModule();
+
+    private:
+        Ogre::Root* root;  /**< Root de Ogre */
+        Ogre::RenderSystem* rs;
+        Ogre::RenderWindow* window;
+        Ogre::SceneManager* sManager; /**< SceneManger de Ogre */
+        Ogre::SceneNode* camNode;
+        //podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
+    };
 }
 
 

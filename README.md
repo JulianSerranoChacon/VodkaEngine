@@ -1,5 +1,5 @@
 # VodkaEngine
-[Documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/)
+
 # Arquitectura
 
 El motor se compone de varios módulos (*dll implicitas*), el motor carga la *.dll* dodne está el código del juego. Cada módulo se encargará de una apratado referente a la ejecución del juego o contendrán código auxiliar para falilitar el desarrollo a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI o Scripts.** Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
@@ -85,7 +85,7 @@ El bucle del motor llamará a las actualizaciones de los módulos pertinentes es
 | Módulo       | Librería                                                                 |
 | ------------- | ------------------------------------------------------------------------- |
 | Render 📷     | OOgre3D                                                                   |
-| Input 🎮      | SDL2 (2.30.12)                                                                      |
+| Input 🎮      | SDL2                                                                      |
 | Física 🚀   | Phsyx                                                                     |
 | Sonido 🎧    | FMOD                                                                      |
 | Scripting 📜 | LUABridge, LUA                                                            |
