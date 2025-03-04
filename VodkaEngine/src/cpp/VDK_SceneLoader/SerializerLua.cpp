@@ -10,6 +10,7 @@
 #include "SceneCreator.h"
 
 
+#pragma region Constructors/Destructors
 
 vdk_scene_loader::SerializerLua::SerializerLua(){
 
@@ -23,10 +24,14 @@ vdk_scene_loader::SerializerLua::~SerializerLua()
 
 }
 
+#pragma endregion
+
+#pragma region Loads
 vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const char* route){
 
-	lua_State* L = luaL_newstate(); //Si hay falta de memoria se devuelve null, hay otra opcion que es lua_newstate() 
-									//que permite definir como se asigna y gestiona la memoria (allocator)
+	//Se carga un estado de lua. se puede usar lua_newstate() para hacer una gestion propia de la memoria pero esto se ve innecesario para este caso
+	//En caso de que falte memoria esto devolvera null
+	lua_State* L = luaL_newstate(); 
 
 	SceneData data;
 
@@ -37,8 +42,10 @@ vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const cha
 	}
 	else {
 
-		luaL_openlibs(L); //se cargan las librerias estandar de lua, esto podria ser omitible para lo que vamos a usar la clase
+		//se cargan las librerias estandar de lua, esto podria ser omitible para lo que vamos a usar la clase
+		luaL_openlibs(L); 
 
+		//Se abre el fichero .lua en el estado L creado anteriormente
 		if (luaL_dofile(L, route) != LUA_OK) {
 
 			std::cout << "No se ha encontrado el archivo: " << route << " \n";
@@ -46,6 +53,7 @@ vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const cha
 		}
 		else {
 
+			//Se toma la tabla de scene
 			luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
 
 			if (!tableScene.isTable()) {
@@ -55,6 +63,7 @@ vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const cha
 			}
 			else {
 
+				//Tomamos de la tabla de escena la tabla de entidades
 				luabridge::LuaRef tableEntities = tableScene["Entidades"];
 
 				if (!tableEntities.isTable()) {
@@ -64,6 +73,7 @@ vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const cha
 				}
 				else {
 
+					//Se crea un vector de entidades
 					std::vector<vdk_scene_loader::EntityData> entities;
 
 					//Al tener keys en palabras hay que usar iterator en la tabla, no se puede poner el index
@@ -103,7 +113,6 @@ vdk_scene_loader::EntityData vdk_scene_loader::SerializerLua::loadEntity(luabrid
 
 		//En todas estas es necesario hacer una comprobacion del resultado de tableEntity ya que este no lanza excepcion sino que devuelve un TypeResult vacio o lleno
 		//Dependiendo de si el casteo a sido correcto o no
-
 		auto name = tableEntity["name"].cast<std::string>();
 
 		if (name) {
@@ -133,6 +142,7 @@ vdk_scene_loader::EntityData vdk_scene_loader::SerializerLua::loadEntity(luabrid
 
 		}
 
+		//se crea la tabla de componentes
 		luabridge::LuaRef tableComponents = tableEntity["Componentes"];
 
 		if (!tableComponents.isTable()) {
@@ -203,6 +213,7 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 
 		}
 
+		//se crea una tabla para las variables de inicializacion del componente
 		luabridge::LuaRef variablesConstructor = tableComponent["variablesConstructor"];
 
 		std::unordered_map<std::string, vdk_EC::SerializedObject> initVariables;
@@ -211,7 +222,7 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 
 			luabridge::LuaRef var = it.value();
 
-			initVariables[var["name"]] = castTypes(var, 0);
+			initVariables[var["name"]] = castTypes(var);
 			
 		}
 
@@ -221,18 +232,23 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 
 	return data;
 
-
 }
 
-vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::LuaRef var, int typeIndex)
+#pragma endregion
+
+#pragma region Cast
+
+vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::LuaRef var)
 {
-	return castTypes(var, typeIndex, var["value"]);
+	return castTypes(var, 0, var["value"]);
 }
 
 vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::LuaRef var, int typeIndex, luabridge::LuaRef values) {
 
+	//Se establece la key para la busqueda del tipo
 	std::string typeFormat = "type" + std::to_string(typeIndex);
 
+	//Se saca el valor del tipo para la comparacion
 	std::string type = var[typeFormat];
 
 	if (type == "int") {
@@ -539,6 +555,7 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 		}
 
 	}
+	//Es en los tipos complejos donde realmente se usa la recursion, en ellos miramos el tipo secundario e iteramos en los valores, pasandolos como la nueva tabla de value
 	else if (type == "vector") {
 
 		luabridge::LuaRef vValues = values;
@@ -579,6 +596,9 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 
 }
 
+#pragma endregion
+
+#pragma region Checkers
 bool vdk_scene_loader::SerializerLua::isBasic(std::string type){
 
 	bool basic = false;
@@ -595,5 +615,6 @@ bool vdk_scene_loader::SerializerLua::isBasic(std::string type){
 	return basic;
 
 }
+#pragma endregion
 
 

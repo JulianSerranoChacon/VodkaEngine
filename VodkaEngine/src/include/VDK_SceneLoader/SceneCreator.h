@@ -37,6 +37,16 @@ namespace vdk_scene_loader {
 		std::vector<EntityData> entities;
 	};
 
+	/**
+	 * @brief Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a su vez de inicializarlas mas adelante. Para ello utilizara los datos
+	 * obtenidos de los serializers que deben venir en el formato struct especificado arriba.
+	*/
+	class SceneCreator {
+
+
+
+	};
+
 }
 
 #endif
