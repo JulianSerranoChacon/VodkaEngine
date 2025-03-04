@@ -11,7 +11,7 @@
 #include <OgreShaderGenerator.h>
 #include <OgreMaterialManager.h>
 #include "OgreSGTechniqueResolverListener.h"
-
+#include "RenderObject.h"
 
 #include <filesystem>
 #include <iostream>
@@ -28,6 +28,7 @@ namespace vdk_render{
         // root = Ogre::Root::getSingletonPtr();
 
         _root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
+       
 
         // Muestra la ruta actual en consola
         std::cout << "RUTA: " << std::filesystem::current_path() << std::endl;
@@ -114,26 +115,24 @@ namespace vdk_render{
         // notificamos a la ventana para que renderize la camara
         _window->addViewport(cam);
 
+
+        //IMPORTANTE estos punteros no los controlamos xq en el delete de rendermanager se hace clear scene PERO
+        //en situaciones normales tenemos q controlarlos.
+
         // finally, a silly simbad, altamente movible a un script completamente diferente
-        Ogre::Entity *ent = _sceneManager->createEntity("ogrehead.mesh");
-        Ogre::SceneNode *node = _sceneManager->getRootSceneNode()->createChildSceneNode();
-        node->attachObject(ent);
-        node->scale(0.5, 0.5, 0.5);
-        node->setPosition(60, 0, -30);
+        RenderObject* ogro = new RenderObject("ogrehead.mesh");
+        ogro->setScale(0.5, 0.5, 0.5);
+        ogro->setPos(60, 0, -30);
 
-        //Test:crear unaa columnaa
-        Ogre::Entity *ent1 = _sceneManager->createEntity("athene.mesh");
-        Ogre::SceneNode *node1 = _sceneManager->getRootSceneNode()->createChildSceneNode();
-        node1->attachObject(ent1);
-        node1->setPosition(0, 0, -90);
+        //Test:crear una athene
+        RenderObject *athene = new RenderObject("athene.mesh");
+        athene->setPos(0, 0, -90);
 
 
-        // Test: Crear un athene
-        Ogre::Entity *ent2 = _sceneManager->createEntity("fish.mesh");
-        Ogre::SceneNode *node2 = _sceneManager->getRootSceneNode()->createChildSceneNode();
-        node2->attachObject(ent2);
-        node2->scale(3, 3, 3);
-        node2->setPosition(-60, 0, -30);
+        // Test: Crear un pez
+        RenderObject* fish = new RenderObject("fish.mesh");
+        fish->setScale(3, 3, 3);
+        fish->setPos(-60, 0, -30);
 
         
         
@@ -147,16 +146,18 @@ namespace vdk_render{
 
     VDK_API RenderManager::~RenderManager()
     {
-        _camNode->destroyAllChildrenAndObjects();
+        _sceneManager->clearScene();
         _root->destroySceneManager(_sceneManager);
         delete _root;
+        _root = nullptr;
     }
 
     VDK_API void RenderManager::free()
     {
-        _camNode->destroyAllChildrenAndObjects();
+        _sceneManager->clearScene();
         _root->destroySceneManager(_sceneManager);
         delete _root;
+        _root = nullptr;
     }
 
     VDK_API void RenderManager::changeWindowSize(int width, int height)

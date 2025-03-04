@@ -16,23 +16,41 @@ namespace Ogre
 class SceneNode;
 class Entity;
 
-}
+} // namespace Ogre
+
+
 
 namespace vdk_render
 {
+class RenderManager; 
+
+
 VDK_API class RenderObject
 {
 public:
-	//vamos a asumir q se crea en render manager y tenemos acceso a el scene manager
-	//string con el nombre del mesh
+	//@brief constructora de un RenderObject a partir de un nombre. El RenderObject tiene que estar contenido en la carpeta
+    //@brief assets
+    //@string nombre del archivo
     VDK_API RenderObject(std::string);
-	//string con nombre del mesh, string con la ruta a incluir
-    VDK_API RenderObject(std::string, std::string);
+
+    //@brief método para actualizar la posición, rotación y escala del objeto.
+    //vacío por ahora
+    VDK_API void Update();
+
+    //métodos temporales (hasta que tengamos transform)
+    VDK_API void setScale(float x, float y, float z);
+    VDK_API void setPos(float x, float y, float z);
+
+    ~RenderObject();
 
 	
 
 private:
+    Ogre::Entity* OgreEnt;
+    Ogre::SceneNode *node;
+    RenderManager *rdrManager;
 
+    //referencia a nuestra entidad tmbbn
 
 };
 
