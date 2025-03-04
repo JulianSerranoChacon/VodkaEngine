@@ -16,7 +16,8 @@
 int main(int argc, char **argv)
 {
 
-    vdk_EC::helloEC();
+    vdk_scene_loader::helloSceneLoader();
+
     return 0;
 
 

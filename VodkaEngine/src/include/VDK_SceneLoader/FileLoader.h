@@ -10,8 +10,6 @@
 
 
 namespace vdk_scene_loader {
-
-
 	
 	class FileLoader {
 

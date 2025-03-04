@@ -1,0 +1,39 @@
+Scene = {
+
+    Entidades = {
+
+        E0 = {
+
+            name = "EntidadX",
+            isActive = true,
+            id = 0, --Identificador unico entidad
+    
+            Componentes = {
+    
+                C0 = {
+    
+                    className = "MyComponent",
+                    isEnable = true,
+                    id = 0, --Identificador unico componente
+    
+                    variablesConstructor = {
+    
+                        float = {name = "velocity", value = 22.432, type0 = "float" },
+                        string = {name = "name", value = "nombreCosa", type0 = "string"},
+                        bool = {name = "isReady", value = false, type0 = "bool"},
+                        int = {name = "jumpForce", value = 3, type0 = "int"},
+                        vector = {name = "position", value = {12, 45, 67}, type0 = "vector", type1 = "int"},
+                        vector2 = {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"}
+    
+                    }
+    
+                }
+    
+            }
+    
+        }
+
+    }
+    
+
+}

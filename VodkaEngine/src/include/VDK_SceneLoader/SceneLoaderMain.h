@@ -3,7 +3,6 @@
 #ifndef SCENE_LOADER_MAIN_H
 #define SCENE_LOADER_MAIN_H
 
-
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)

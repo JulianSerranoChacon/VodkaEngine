@@ -18,7 +18,7 @@ namespace vdk_scene_loader {
 		int id;
 
 		//Aqui se escribiran las variables que se deban pasar al init del componente para su correcta creacion
-		std::unordered_map<std::string, vdk_EC::SerializedObject> initVariables;  //Cambiar esto por serializedObject
+		std::unordered_map<std::string, vdk_EC::SerializedObject> initVariables;  
 
 	};
 
