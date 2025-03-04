@@ -20,12 +20,12 @@ vdk_input::InputManager::~InputManager()
 
 void vdk_input::InputManager::init()
 {
-    std::cout << "Inicializando Modulo de Input\n";
+    vdk_debug::log("Inicializando Modulo de Input");
     // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hará una
     // ventana temporal para poder hacer pruebas luego se delegará este trabajo en Ogre
     if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
     {
-        std::cerr << SDL_GetError();
+        vdk_debug::error(SDL_GetError());
     }
     // SDL_CreateWindowFrom(win);
     SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
@@ -150,7 +150,7 @@ void vdk_input::InputManager::free()
     }
     SDL_QuitSubSystem(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK |
                       SDL_INIT_GAMECONTROLLER);
-    std::cout << "Modulo de Input cerrado\n";
+    vdk_debug::log("Modulo de Input cerrado");
     SDL_Quit();
 }
 
@@ -168,9 +168,12 @@ vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
 
 void vdk_input::InputManager::hello(const Action::ActionContext &ac)
 {
-        vdk_debug::log("Hola has pulsado una tecla");
     if(std::get<bool>(ac.pressed))
     {
+        vdk_debug::log("Hola has pulsado una tecla");
+    }
+    else {
+        vdk_debug::log("Hola has soltado una tecla");
     }
 }
 
