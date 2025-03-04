@@ -19,11 +19,11 @@ namespace vdk_scene_loader {
 
 		SceneData data = myScene.loadScene("../../build/assets/scenes/SceneTest.lua");
 
-		std::variant<vdk_EC::SerializedObject::BasicTypes> var = data.entities[0].components[0].initVariables["velocity"].getBasicValue().value();
+		vdk_EC::SerializedObject::BasicTypes var = data.entities[0].components[0].initVariables["velocity"].getBasicValue().value();
 
 		float p = std::get<float>(var);
 
-		//std::cout << p;
+		//std::cout << ;
 	}
 
 }
