@@ -18,7 +18,7 @@
     <ClInclude Include="..\..\src\include\VDK_SceneLoader\SceneLoaderMain.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\include\VDK_SceneLoader\FileLoader.h">
+    <ClInclude Include="..\..\src\include\VDK_SceneLoader\SerializerLua.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\include\VDK_SceneLoader\SceneCreator.h">
@@ -29,7 +29,7 @@
     <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SceneLoaderMain.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\FileLoader.cpp">
+    <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SerializerLua.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SceneCreator.cpp">

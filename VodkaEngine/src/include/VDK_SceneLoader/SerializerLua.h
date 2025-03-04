@@ -11,14 +11,14 @@
 
 namespace vdk_scene_loader {
 	
-	class FileLoader {
+	class SerializerLua {
 
 
 	public:
 
-		FileLoader();
+		SerializerLua();
 
-		~FileLoader();
+		~SerializerLua();
 
 		SceneData loadScene(const char* route);
 

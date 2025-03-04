@@ -3,7 +3,7 @@
 #include <map>
 #include <unordered_map>
 
-#include "FileLoader.h"
+#include "SerializerLua.h"
 #include "lua.hpp"
 #include "LuaBridge.h"
 
@@ -11,19 +11,19 @@
 
 
 
-vdk_scene_loader::FileLoader::FileLoader(){
+vdk_scene_loader::SerializerLua::SerializerLua(){
 
 
 
 }
 
-vdk_scene_loader::FileLoader::~FileLoader()
+vdk_scene_loader::SerializerLua::~SerializerLua()
 {
 
 
 }
 
-vdk_scene_loader::SceneData vdk_scene_loader::FileLoader::loadScene(const char* route){
+vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const char* route){
 
 	lua_State* L = luaL_newstate(); //Si hay falta de memoria se devuelve null, hay otra opcion que es lua_newstate() 
 									//que permite definir como se asigna y gestiona la memoria (allocator)
@@ -89,7 +89,7 @@ vdk_scene_loader::SceneData vdk_scene_loader::FileLoader::loadScene(const char* 
 	
 }
 
-vdk_scene_loader::EntityData vdk_scene_loader::FileLoader::loadEntity(luabridge::LuaRef tableEntity){
+vdk_scene_loader::EntityData vdk_scene_loader::SerializerLua::loadEntity(luabridge::LuaRef tableEntity){
 
 
 	EntityData data;
@@ -160,7 +160,7 @@ vdk_scene_loader::EntityData vdk_scene_loader::FileLoader::loadEntity(luabridge:
 
 }
 
-vdk_scene_loader::ComponentData vdk_scene_loader::FileLoader::loadComponent(luabridge::LuaRef tableComponent) {
+vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(luabridge::LuaRef tableComponent) {
 
 
 	ComponentData data;
@@ -224,12 +224,12 @@ vdk_scene_loader::ComponentData vdk_scene_loader::FileLoader::loadComponent(luab
 
 }
 
-vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaRef var, int typeIndex)
+vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::LuaRef var, int typeIndex)
 {
 	return castTypes(var, typeIndex, var["value"]);
 }
 
-vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaRef var, int typeIndex, luabridge::LuaRef values) {
+vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::LuaRef var, int typeIndex, luabridge::LuaRef values) {
 
 	std::string typeFormat = "type" + std::to_string(typeIndex);
 
@@ -579,7 +579,7 @@ vdk_EC::SerializedObject vdk_scene_loader::FileLoader::castTypes(luabridge::LuaR
 
 }
 
-bool vdk_scene_loader::FileLoader::isBasic(std::string type){
+bool vdk_scene_loader::SerializerLua::isBasic(std::string type){
 
 	bool basic = false;
 

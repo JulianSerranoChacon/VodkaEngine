@@ -5,7 +5,7 @@
 #include "lua.hpp"
 #include "LuaBridge.h"
 
-#include "FileLoader.h"
+#include "SerializerLua.h"
 #include "../VDK_EC/SerializedObject.h"
 
 namespace vdk_scene_loader {
@@ -15,7 +15,7 @@ namespace vdk_scene_loader {
 
 		std::cout << "Hello from sceneLoader module !!!" << '\n';
 
-		FileLoader myScene = FileLoader();
+		SerializerLua myScene = SerializerLua();
 
 		SceneData data = myScene.loadScene("../../build/assets/scenes/SceneTest.lua");
 

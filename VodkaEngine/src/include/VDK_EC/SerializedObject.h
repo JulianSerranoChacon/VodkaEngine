@@ -11,7 +11,7 @@
 #include "Defs.h"
 
 namespace vdk_scene_loader {
-	class FileLoader;
+	class SerializerLua;
 }
 
 namespace vdk_EC {
@@ -67,7 +67,7 @@ private:
 
 public:
 
-	friend class vdk_scene_loader::FileLoader;
+	friend class vdk_scene_loader::SerializerLua;
 
 };
 
