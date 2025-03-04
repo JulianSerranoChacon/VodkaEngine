@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['fixedupdate_0',['fixedUpdate',['../d1/d2e/classvdk__EC_1_1Component.html#a6fc6d3906c01d1b4c1d292b34af1f9d3',1,'vdk_EC::Component']]],
-  ['free_1',['free',['../da/d0a/classvdk__input_1_1InputManager.html#a6c92ac6cabc3cf10ab85b3ac3eb1ff3c',1,'vdk_input::InputManager::free()'],['../dd/d7b/classvdk__render_1_1RenderManager.html#a104cd06a17df7b5fa0be3bc9eeb40d64',1,'vdk_render::RenderManager::free()']]]
+  ['getaction_0',['getAction',['../df/d80/classvdk__input_1_1ActionMap.html#a07dc8c32a740055312e64da650be9f26',1,'vdk_input::ActionMap::getAction()'],['../da/d0a/classvdk__input_1_1InputManager.html#a6703d667f5dd9fa65fa0b13235349433',1,'vdk_input::InputManager::getAction()']]],
+  ['getcameranode_1',['getCameraNode',['../dd/d7b/classvdk__render_1_1RenderManager.html#a5e2b50dd4eafbde982e7b9511f046f71',1,'vdk_render::RenderManager']]],
+  ['getwindow_2',['getWindow',['../dd/d7b/classvdk__render_1_1RenderManager.html#aeed0457375da794b76e2c57c3a18c916',1,'vdk_render::RenderManager']]]
 ];

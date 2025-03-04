@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['newcomponents_0',['newComponents',['../d3/d35/structvdk__EC_1_1Scene_1_1CompDataGeneric.html#a8420f1b74fb392750465fa26cf84a1c2',1,'vdk_EC::Scene::CompDataGeneric']]]
+  ['x_0',['x',['../d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html#acf4fc030a70b107aaa6f99892a79077b',1,'vdk_input::Action::MouseStatus::x()'],['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html#a2cbe3ab151f857b97a778004f138d649',1,'vdk_input::Action::StickStatus::x()']]]
 ];

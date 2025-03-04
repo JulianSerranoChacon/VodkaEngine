@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['inputmanager_0',['InputManager',['../da/d0a/classvdk__input_1_1InputManager.html',1,'vdk_input']]]
+  ['rendermanager_0',['RenderManager',['../dd/d7b/classvdk__render_1_1RenderManager.html',1,'vdk_render']]]
 ];
