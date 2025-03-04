@@ -29,6 +29,13 @@ using uid_t = uint32_t;
 //tipo para las layer de ui, con 256 layers de ui basta, asi reducimos el uso de memoria en los componentes de ui
 using ui_layer_t = uint8_t;
 
+//tipos de componentes, para agruparlos segun intereses
+enum class CompType : uint8_t
+{
+	PHYSICS, RENDER, UI, UPDATE //IMPORTANTE: usamos UPDATE como indice de cuantos genericos hay, cuidado si se agregan mas tipos
+};
+
+
 
 }
 

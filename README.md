@@ -2,7 +2,11 @@
 [Documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/)
 # Arquitectura
 
-El motor se compone de varios módulos (*dll implicitas*), el motor carga la *.dll* dodne está el código del juego. Cada módulo se encargará de una apratado referente a la ejecución del juego o contendrán código auxiliar para falilitar el desarrollo a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI o Scripts.** Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
+El motor se compone de varios módulos (*dll implicitas*), 
+el motor carga la *.dll* donde está el código del juego. 
+Cada módulo se encargará de un apartado referente a la ejecución del
+juego o contendrán código auxiliar para facilitar el desarrollo
+ a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI o Scripts.** Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
 
 ## Estructura de la solución
 
@@ -52,7 +56,44 @@ Este módulo gestionará la **simulación** en caso de que un juego lo requiera 
 
 ### EC 👾
 
-Sobre este módulo se fundamenta el paradigma sobre el que se desarrollarán los juegos, cada objeto de la escena será una **entidad** a la cual se le atribuirán propieades através de **componentes**. Se dispondrá de una serie de **componentes** básicos que facilitarán la labor del desarrollador y servirán de interfaz de cara a interacturar con partes de los módulos del motor. El resto de componentes que se quieran crear se harán usando LUA como lenguaje de scripting.
+Sobre este módulo se fundamenta el paradigma sobre el que se
+desarrollarán los juegos, cada objeto de la escena será una
+**entidad** a la cual se le atribuirán propieades através de
+**componentes**. Se dispondrá de una serie de **componentes**
+básicos que facilitarán la labor del desarrollador y servirán
+de interfaz de cara a interacturar con partes de 
+los módulos del motor. El resto de componentes que 
+se quieran crear se harán heredando de la clase `Component` en 
+c++ y también se podra usar LUA como lenguaje de scripting.
+
+#### Detalles del modulo
+
+La actualizacion de los componentes se hara 
+**recorriendo directamente los componentes** (en lugar de recorrer las entidades y despues los componentes), por lo tanto la escena tendrá los **componentes agrupados en listas segun su tipo** (update,render,physics,UI...).
+
+Los componentes tienen **2 metodos de inicializacion** (`awake` y `start`) que se llaman inmediatamente al crear el componentes
+
+Los componentes tienen **1 metodo de destruccion** (`onDestroy`) que se llama inmediatamente al destruir el componente
+
+Los componentes tienen **metodos de activacion y desactivacion** (`onEnable`/`onDisable`) que se llaman cada vez que los componentes cambian su estado de activacion
+
+Los componentes tienen **3 metodos de actualizacion** 
+(`update`,`lateUpdate`,`fixedUpdate`) 
+que se llaman constantemente en el bucle principal de juego 
+si el componente esta activado. `Update` y `lateUpdate` son llamados todos los frames
+mientras que fixedUpdate es llamado cada una cantidad fija de tiempo 
+(FIXED_DELTA_TIME)
+
+La clase component hereda de `Serializable`, una interfaz que implementa un metodo de inicializacion 
+para los datos serializados. Dicho metodo tendra que ser **programado por el usuario** para cada componente
+y se llamara unicamente cuando se carga la escena. El metodo recibe un map(nombreVariable/`SerializedObject`) 
+con los datos de inicializacion para cada variable
+
+Los datos de inicializacion estan dentro de un objeto de la clase `SerializedObject`, 
+la cual puede contener o un valor basico, o un map(nombreVariable/`SerializedObject`),
+con el objetivo de poder serializar structs propios y acceder a ellos en cascada.
+
+
 
 ### UI 📲
 
@@ -85,7 +126,7 @@ El bucle del motor llamará a las actualizaciones de los módulos pertinentes es
 | Módulo       | Librería                                                                 |
 | ------------- | ------------------------------------------------------------------------- |
 | Render 📷     | OOgre3D                                                                   |
-| Input 🎮      | SDL2                                                                      |
+| Input 🎮      | SDL2 (2.30.12)                                                                      |
 | Física 🚀   | Phsyx                                                                     |
 | Sonido 🎧    | FMOD                                                                      |
 | Scripting 📜 | LUABridge, LUA                                                            |

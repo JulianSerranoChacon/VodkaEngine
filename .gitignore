@@ -1,6 +1,7 @@
 
 #Directorio oculto de visual studio
 .vs/
+.vscode/
 
 #Directorios de archivos temporales (propios)
 tmp/
@@ -8,6 +9,9 @@ lib/
 
 #para ficheros propios del usuario, como .vcxproj.user
 *.user
+
+#Archivos de log
+*.log
 
 #archivos generables que van dentro de la carpeta build
 *.exe

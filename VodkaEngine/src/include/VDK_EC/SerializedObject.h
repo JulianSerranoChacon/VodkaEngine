@@ -16,12 +16,21 @@ namespace vdk_scene_loader {
 
 namespace vdk_EC {
 
-
+/**
+* @class SerializedObject
+* @brief representa un objeto serializable, el cual puede ser un valor simple(tipo basico) o un valor compuesto (tipoDeclarado por el usuario)
+* 
+* En el caso de ser un valor compuesto, lo que almacena es un Map (nombreVariable/SerializedObject), 
+* para poder acceder a los campos del valor compuesto
+*/
 VDK_API class SerializedObject {
 
 
 public:
 
+	/**
+	* @brief todos los tipos basicos que soporta la clase, se usan para el variant del valor basico
+	*/
 	using BasicTypes = std::variant<
 		bool, char, signed char, unsigned char, wchar_t,
 		char16_t, char32_t,
@@ -36,15 +45,27 @@ public:
 	VDK_API ~SerializedObject() {};
 
 
-
+	/**
+	* @brief devuelve si es un tipo basico (cualquiera de los definidos en BasicTypes)
+	*/
 	inline bool isBasicType() const {
 		return basic;
 	}
 
+	/**
+	* @brief devuelve el valo basico de este objeto, si tiene un tipo basico, sino devuelve std::nullopt
+	* 
+	* Se devuelve un std::optional , el cual puede tener o no un valor asignado
+	*/
 	inline std::optional<BasicTypes> const& getBasicValue() const {
 		return value;
 	}
 
+	/**
+	* @brief devuelve el mapa de valores compuestos de este objeto, si lo tiene, sino devuelve std::nullopt
+	* 
+	* Se devuelve un std::optional , el cual puede tener o no un valor asignado
+	*/
 	inline std::optional<AttributesMap> const& getMap() const {
 		return map;
 	}

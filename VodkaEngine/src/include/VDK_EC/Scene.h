@@ -15,6 +15,8 @@
 
 #include <set>
 
+#include <unordered_set>
+
 #include <variant>
 
 #include "GameObject.h"
@@ -43,11 +45,7 @@ public:
 	using componentList = std::unordered_map<uid_t, Component*>;
 
 
-	//tipos de componentes, para agruparlos segun intereses
-	enum class CompType : uint8_t
-	{
-		PHYSICS, RENDER, UI, UPDATE //IMPORTANTE: usamos UPDATE como indice de cuantos genericos hay, cuidado si se agregan mas tipos
-	};
+
 
 	//nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
 	std::vector<std::set<std::string>> compNames = {
@@ -77,15 +75,15 @@ public:
 		componentList disabledComponents;
 		
 		//componentes que se deben eliminar este frame
-		// pair UID/type name, ya que necesitamos el typeName para hacer el delete
+		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
 		std::vector<std::pair<uid_t,std::string>> toBeDeleted;
 
 		//componentes que se deben añadir este frame
 		std::vector<Component*> newComponents;
 
-		//colas de activar/desactivar componentes, necesarias pq no se puede modificar la lista mientras la recorremos
-		std::vector<uid_t> toEnableComponents;
-		std::vector<uid_t> toDisableComponents;
+		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
+		//al final del frame se recorre la lista garantizando que pertenecen a la lista correspondiente
+		std::unordered_set<uid_t> toChangeEnableState;
 	};
 
 
@@ -167,6 +165,7 @@ private:
 
 	void destroyGameObject(GameObject* gameObject);
 	void setActive(GameObject* gameObject, bool active);
+	void setEnable(Component* comp, bool enabled);
 
 
 	void changeLayer(Component* component, ui_layer_t newLayer);
@@ -176,20 +175,21 @@ private:
 	void initSerializedFields();
 
 
+	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a OnDestroy
 	void deleteComponents(componentList& enabled, componentList& disabled,
 		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
 
+	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o OnEnable
 	void addComponents(componentList& enabled, componentList& disabled,
 		std::vector<Component*> newComponents);
 
-	void enableComponents(componentList& enabled, componentList& disabled,
-		std::vector<uid_t> toEnableComponents);
+	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
+	void changeEnableStateComponents(componentList& enabled, componentList& disabled, 
+		std::unordered_set<uid_t> toChangeEnableState);
 
-	void disableComponents(componentList& enabled, componentList& disabled,
-		std::vector<uid_t> toDisableComponents);
-
-	void swapComponentsInList(componentList& dest, componentList& source,
-		std::vector<uid_t> toSwapComponents);
+	//devuelve true si el componente esta activo en la escena
+	//el componente esta enabled, su gameObject esta activo, y su gameObject esta activo en la jerarquía
+	bool isComponentEnabledInScene(Component* comp);
 
 	
 	//templates de componentes
@@ -213,16 +213,19 @@ private:
 
 		//crear el componente con su constructora y argumentos
 		Component* newComponent = new T(std::forward<Ts>(args)...);
+		
+		CompType compType = getCompType<T>();
 
 		newComponent->_gameObject = gameObject;
 
+		newComponent->_myType = compType;
+
 		//agregar el componente a la lista de componentes de la entidad 
-		//despues de addComponent se espera que getComponent devuelva el componente
+		//despues de addComponent se espera que getCompondent devuelva el componente
 
 		gameObject->_components.insert({typeid(T).name(),newComponent });
 
 		//agregar el componente a lista de new components
-		CompType compType = getCompType<T>();
 
 		CompDataGeneric compData = getCompData(compType, newComponent);
 
@@ -310,6 +313,12 @@ private:
 	//friend class FileLoader;
 	friend GameObject;
 
+	//para que pueda llamar a enable
+	friend Component;
+
+
+	//para que pueda llamar a change layer
+	friend Component_UI;
 };
 
 
@@ -320,10 +329,12 @@ template<typename T, typename ...Ts>
 inline T* GameObject::addComponent(Ts &&... args) {
 	return _scene->addComponent<T>(this,true, std::forward<Ts>(args)...);
 }
+
 template<typename T>
 inline void GameObject::removeComponent() {
 	_scene->removeComponent<T>(this);
 }
+
 template<typename T>
 inline T* GameObject::getComponent() {
 	return _scene->getComponent<T>(this);
@@ -339,14 +350,17 @@ inline Component* GameObject::addComponent(std::string const& typeName)
 {
 	return _scene->addComponent(typeName, this,true);
 }
+
 inline void GameObject::removeComponent(std::string const& typeName)
 {
 	_scene->removeComponent(typeName, this);
 }
+
 inline Component* GameObject::getComponent(std::string const& typeName)
 {
 	return _scene->getComponent(typeName, this);
 }
+
 inline bool GameObject::hasComponent(std::string const& typeName) const
 {
 	return _scene->hasComponent(typeName, this);
@@ -365,14 +379,21 @@ inline void GameObject::setActive(bool b)
 }
 
 
+
+inline void Component::setEnabled(bool b) {
+	_gameObject->_scene->setEnable(this, b);
+}
+
 inline void Component_UI::changeLayer(ui_layer_t newLayer) {
-	//_gameObject.scene
+	_gameObject->_scene->changeLayer(this, newLayer);
 }
 
 
 
 
-}
+
+
+} //end namespace vdk_EC
 
 
 /*

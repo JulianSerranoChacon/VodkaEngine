@@ -22,15 +22,15 @@ namespace vdk_EC {
 	}
 
 	//metodo auxiliar para obtener el tipo de un componente a partir de su nombre
-	Scene::CompType Scene::getCompType(std::string name)
+	CompType Scene::getCompType(std::string name)
 	{
 		for (int i = 0; i < compNames.size(); i++) {
 			for (auto s : compNames[i]) {
-				if (s == name) return (Scene::CompType)i;
+				if (s == name) return (CompType)i;
 			}
 		}
 		//si no coincide con ninguno es update
-		return Scene::CompType::UPDATE;
+		return CompType::UPDATE;
 	}
 
 	Scene::CompDataGeneric& Scene::getCompData(CompType compType, Component* component)
@@ -113,39 +113,57 @@ namespace vdk_EC {
 		}
 	}
 
-	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
-	void Scene::enableComponents(componentList& enabled, componentList& disabled, std::vector<uid_t> toEnableComponents)
-	{
-		swapComponentsInList(enabled, disabled, toEnableComponents);
-	}
 
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
-	void Scene::disableComponents(componentList& enabled, componentList& disabled, std::vector<uid_t> toDisableComponents)
+	void Scene::changeEnableStateComponents(componentList& enabled, componentList& disabled, std::unordered_set<uid_t> toChangeEnableState)
 	{
-		swapComponentsInList(disabled, enabled, toDisableComponents);
-	}
 
-	//metodo auxiliar para enable/disable components
-	void Scene::swapComponentsInList(componentList& dest, componentList& source, std::vector<uid_t> toSwapComponents)
-	{
-		for (auto id : toSwapComponents) {
+		for (uid_t id : toChangeEnableState) {
 
-			auto compIt = source.find(id);
+			//buscar el compoente en los enabled
+			auto it = enabled.find(id);
 
-			if (compIt != source.end()) {
+			//si no lo encuentra
+			if (it == enabled.end()) {
 
-				Component* comp = compIt->second; 
+				//buscarlo en los disabled
+				it = disabled.find(id);
+				
+				//si no lo encuentra
+				if (it == disabled.end()) {
 
-				//quitarlo de la lista disabled
-				source.erase(compIt);
-
-				//agregar a la lista enabled
-				dest.insert({ id,comp });
+					//el componente no esta en ninguna lista (p.e: ha sido destruido)
+					//no hacer nada
+					continue;
+				}
 			}
-		}
-	}
-	
 
+			//aqui es seguro que el componente existe
+			Component* comp = it->second;
+
+			bool isEnabled = isComponentEnabledInScene(comp);
+
+			//quitar de una lista y insertar en la otra
+			//si no se puede quitar o insertar no pasa nada porque las operaciones fallan pero no modifican el mapa
+			if (isEnabled) {
+				disabled.erase(id);
+				enabled.insert({id,comp});
+			}
+			else {// disabled
+				enabled.erase(id);
+				disabled.insert({ id,comp });
+			}
+
+		}
+
+	}
+
+	bool Scene::isComponentEnabledInScene(Component* comp)
+	{
+		return comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy;
+	}
+
+	
 	void Scene::destroyGameObject(GameObject* gameObject)
 	{	
 		//si el objeto ya esta destruido, no se hace nada
@@ -192,6 +210,7 @@ namespace vdk_EC {
 					comp->onDisable();
 
 					//agregar a la lista de toEnable/toDisable
+					compData.toChangeEnableState.insert({ comp->_uid });
 				}
 			}
 			else {
@@ -204,6 +223,8 @@ namespace vdk_EC {
 					comp->onEnable();
 
 					//agregar a la lista de toEnable/toDisable
+					compData.toChangeEnableState.insert({ comp->_uid });
+
 				}
 			}
 
@@ -212,6 +233,43 @@ namespace vdk_EC {
 		//setActive 
 		gameObject->_active = active;
 
+	}
+
+	void Scene::setEnable(Component* comp, bool enabled)
+	{
+		CompDataGeneric compData = getCompData(comp->_myType, comp);
+
+		//si el componente estaba activo
+		if (comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
+
+			//si lo desactivamos
+			if (!enabled) {
+				
+				comp->onDisable();
+
+				compData.toChangeEnableState.insert({ comp->_uid });
+
+			}
+		}
+		else //si el componente no estaba activo
+		{
+
+			//si lo activamos
+			if (enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
+
+				comp->onEnable();
+
+				compData.toChangeEnableState.insert({ comp->_uid });
+			}
+		}
+
+		//actualizar el estado del componente
+		comp->_enabled = enabled;
+
+	}
+
+	void Scene::changeLayer(Component* component, ui_layer_t newLayer)
+	{
 	}
 
 
@@ -253,7 +311,10 @@ namespace vdk_EC {
 		//IMPORTANTE: crear el componente usando la factory
 		Component* newComponent =  ComponentFactory::Instance().createComponent(typeName);
 
+		CompType compType = getCompType(typeName);
+
 		newComponent->_gameObject = gameObject;
+		newComponent->_myType = compType;
 
 		//agregar el componente a la lista de componentes de la entidad 
 		//despues de addComponent se espera que getComponent devuelva el componente
@@ -261,7 +322,6 @@ namespace vdk_EC {
 		gameObject->_components.insert({typeName,newComponent });
 
 		//agregar el componente a lista de new components
-		CompType compType = getCompType(typeName);
 
 		CompDataGeneric compData = getCompData(compType, newComponent);
 
