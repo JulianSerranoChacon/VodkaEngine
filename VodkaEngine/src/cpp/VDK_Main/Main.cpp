@@ -17,8 +17,7 @@
 int main(int argc, char **argv)
 {
 
-    vdk_EC::helloEC();
-    return 0;
+    //vdk_EC::helloEC();
 
 
     vdk_input::InputManager input;
