@@ -1,6 +1,7 @@
 
 #Directorio oculto de visual studio
 .vs/
+.vscode/
 
 #Directorios de archivos temporales (propios)
 tmp/
