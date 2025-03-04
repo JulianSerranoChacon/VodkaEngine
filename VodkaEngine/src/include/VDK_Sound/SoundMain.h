@@ -32,8 +32,6 @@ namespace vdk_sound {
         DEFAULT, 
         BIDIMENSIONAL, 
         TRIDIMENSIONAL, 
-        LOOPON, 
-        LOOPOF
 
     };
 
@@ -42,7 +40,7 @@ namespace vdk_sound {
     public:
         VDK_API void update();
 
-        VDK_API void addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode = SOUNDMODE::DEFAULT);
+        VDK_API void addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode = SOUNDMODE::DEFAULT, bool loop = false);
         VDK_API void playSound(std::string soundId);
 
         VDK_API void init();

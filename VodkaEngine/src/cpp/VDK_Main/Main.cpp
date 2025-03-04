@@ -43,7 +43,7 @@ int main(int argc, char **argv)
     soundManager.init();
 
     std::ifstream file("Assets/fichero.txt");
-    soundManager.addSound("Assets/Sonidos/iceCreamTruck.wav", "ice", vdk_sound::SOUNDMODE::LOOPON);
+    soundManager.addSound("Assets/Sonidos/iceCreamTruck.wav", "ice", vdk_sound::SOUNDMODE::DEFAULT,false);
     soundManager.playSound("ice");
     while(true)
     {

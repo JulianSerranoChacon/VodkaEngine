@@ -29,7 +29,7 @@ void SoundManager::update(){
  * @param fileName 
  * @param soundMode 
  */
-void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode){
+void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode, bool loop){
 
     if(_soundMap.count(soundId) > 0)
         return;
@@ -38,6 +38,10 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
     FMOD::Sound *sound;
     result = system->createSound(fileName, translateSoundMode(soundMode), 0, &sound);
     errorCheck(result);
+
+    if(loop)
+    sound->setMode(FMOD_LOOP_NORMAL);
+
     _soundMap[soundId] = sound;
 
 }
@@ -102,12 +106,6 @@ FMOD_MODE SoundManager::translateSoundMode(SOUNDMODE soundMode){
             break;
         case vdk_sound::SOUNDMODE::TRIDIMENSIONAL:
             mode = FMOD_3D;
-            break;
-        case vdk_sound::SOUNDMODE::LOOPON:
-            mode = FMOD_LOOP_NORMAL;
-            break;
-        case vdk_sound::SOUNDMODE::LOOPOF:
-            mode = FMOD_LOOP_OFF;
             break;
         default:
             mode = FMOD_DEFAULT;
