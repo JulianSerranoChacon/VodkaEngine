@@ -98,12 +98,16 @@ $(document).ready(function(){initNavTree('d2/d39/classvdk__EC_1_1ComponentFactor
 </div><!--header-->
 <div class="contents">
 
+<p>clase para poder crear y destruir componentes  
+ <a href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#details">Más...</a></p>
+
 <p><code>#include &lt;<a class="el" href="../../d1/df4/ComponentFactory_8h_source.html">ComponentFactory.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:aee3dbb30d6555ca82dddbd6705516037"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:aee3dbb30d6555ca82dddbd6705516037"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#aee3dbb30d6555ca82dddbd6705516037">registerComponent</a> ()</td></tr>
+<tr class="memdesc:aee3dbb30d6555ca82dddbd6705516037"><td class="mdescLeft">&#160;</td><td class="mdescRight">registra la constructora y destructora del componente  <br /></td></tr>
 <tr class="separator:aee3dbb30d6555ca82dddbd6705516037"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a21b6e790e2bb531d04f0c1815dcb440d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#a21b6e790e2bb531d04f0c1815dcb440d">createComponent</a> (const std::string &amp;typeName)</td></tr>
 <tr class="separator:a21b6e790e2bb531d04f0c1815dcb440d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -113,9 +117,13 @@ Métodos públicos</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Métodos públicos estáticos</h2></td></tr>
 <tr class="memitem:a0a14d6a9190f83f50a19520689aae7de"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html">ComponentFactory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#a0a14d6a9190f83f50a19520689aae7de">Instance</a> ()</td></tr>
+<tr class="memdesc:a0a14d6a9190f83f50a19520689aae7de"><td class="mdescLeft">&#160;</td><td class="mdescRight">singleton de la clase  <br /></td></tr>
 <tr class="separator:a0a14d6a9190f83f50a19520689aae7de"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Documentación de las funciones miembro</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>clase para poder crear y destruir componentes </p>
+<p>todos los componetes que se vayan a usar (tanto del motor como del juego) , deben registrarse en esta clase </p>
+</div><h2 class="groupheader">Documentación de las funciones miembro</h2>
 <a id="a21b6e790e2bb531d04f0c1815dcb440d" name="a21b6e790e2bb531d04f0c1815dcb440d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a21b6e790e2bb531d04f0c1815dcb440d">&#9670;&#160;</a></span>createComponent()</h2>
 
@@ -201,6 +209,8 @@ Métodos públicos estáticos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>singleton de la clase </p>
+
 </div>
 </div>
 <a id="aee3dbb30d6555ca82dddbd6705516037" name="aee3dbb30d6555ca82dddbd6705516037"></a>
@@ -227,6 +237,8 @@ template&lt;typename T &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>registra la constructora y destructora del componente </p>
 
 </div>
 </div>

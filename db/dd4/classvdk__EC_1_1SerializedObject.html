@@ -98,11 +98,15 @@ $(document).ready(function(){initNavTree('db/dd4/classvdk__EC_1_1SerializedObjec
 </div><!--header-->
 <div class="contents">
 
+<p>representa un objeto serializable, el cual puede ser un valor simple(tipo basico) o un valor compuesto (tipoDeclarado por el usuario)  
+ <a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#details">Más...</a></p>
+
 <p><code>#include &lt;<a class="el" href="../../da/d46/SerializedObject_8h_source.html">SerializedObject.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Tipos públicos</h2></td></tr>
 <tr class="memitem:a24e20d9bb02e2045a2f79eb05bea2d17"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a24e20d9bb02e2045a2f79eb05bea2d17">BasicTypes</a> = std::variant&lt; bool, char, signed char, unsigned char, wchar_t, char16_t, char32_t, short, unsigned short, int, unsigned int, long, unsigned long, long long, unsigned long long, float, double, long double &gt;</td></tr>
+<tr class="memdesc:a24e20d9bb02e2045a2f79eb05bea2d17"><td class="mdescLeft">&#160;</td><td class="mdescRight">todos los tipos basicos que soporta la clase, se usan para el variant del valor basico  <br /></td></tr>
 <tr class="separator:a24e20d9bb02e2045a2f79eb05bea2d17"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afb85fe2956e92d0fabd88e1de4b3e4ce"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#afb85fe2956e92d0fabd88e1de4b3e4ce">AttributesMap</a> = std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt;</td></tr>
 <tr class="separator:afb85fe2956e92d0fabd88e1de4b3e4ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -112,13 +116,19 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:acf484c3f395449ae2f3758ba875581c9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#acf484c3f395449ae2f3758ba875581c9">~SerializedObject</a> ()</td></tr>
 <tr class="separator:acf484c3f395449ae2f3758ba875581c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3652f60adf7de69a8590e280c14d9d9e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a3652f60adf7de69a8590e280c14d9d9e">isBasicType</a> () const</td></tr>
+<tr class="memdesc:a3652f60adf7de69a8590e280c14d9d9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve si es un tipo basico (cualquiera de los definidos en BasicTypes)  <br /></td></tr>
 <tr class="separator:a3652f60adf7de69a8590e280c14d9d9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aca456470e04a5ecc0bf00b28d05d0649"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a24e20d9bb02e2045a2f79eb05bea2d17">BasicTypes</a> &gt; const &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#aca456470e04a5ecc0bf00b28d05d0649">getBasicValue</a> () const</td></tr>
+<tr class="memdesc:aca456470e04a5ecc0bf00b28d05d0649"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el valo basico de este objeto, si tiene un tipo basico, sino devuelve std::nullopt  <br /></td></tr>
 <tr class="separator:aca456470e04a5ecc0bf00b28d05d0649"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a55581952d6a953cfa6793f30d4f0950f"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#afb85fe2956e92d0fabd88e1de4b3e4ce">AttributesMap</a> &gt; const &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a55581952d6a953cfa6793f30d4f0950f">getMap</a> () const</td></tr>
+<tr class="memdesc:a55581952d6a953cfa6793f30d4f0950f"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el mapa de valores compuestos de este objeto, si lo tiene, sino devuelve std::nullopt  <br /></td></tr>
 <tr class="separator:a55581952d6a953cfa6793f30d4f0950f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Documentación de los 'Typedef' miembros de la clase</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>representa un objeto serializable, el cual puede ser un valor simple(tipo basico) o un valor compuesto (tipoDeclarado por el usuario) </p>
+<p>En el caso de ser un valor compuesto, lo que almacena es un Map (nombreVariable/SerializedObject), para poder acceder a los campos del valor compuesto </p>
+</div><h2 class="groupheader">Documentación de los 'Typedef' miembros de la clase</h2>
 <a id="afb85fe2956e92d0fabd88e1de4b3e4ce" name="afb85fe2956e92d0fabd88e1de4b3e4ce"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afb85fe2956e92d0fabd88e1de4b3e4ce">&#9670;&#160;</a></span>AttributesMap</h2>
 
@@ -144,6 +154,8 @@ Métodos públicos</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>todos los tipos basicos que soporta la clase, se usan para el variant del valor basico </p>
 
 </div>
 </div>
@@ -197,6 +209,9 @@ Métodos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>devuelve el valo basico de este objeto, si tiene un tipo basico, sino devuelve std::nullopt </p>
+<p>Se devuelve un std::optional , el cual puede tener o no un valor asignado </p>
+
 </div>
 </div>
 <a id="a55581952d6a953cfa6793f30d4f0950f" name="a55581952d6a953cfa6793f30d4f0950f"></a>
@@ -222,6 +237,9 @@ Métodos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>devuelve el mapa de valores compuestos de este objeto, si lo tiene, sino devuelve std::nullopt </p>
+<p>Se devuelve un std::optional , el cual puede tener o no un valor asignado </p>
+
 </div>
 </div>
 <a id="a3652f60adf7de69a8590e280c14d9d9e" name="a3652f60adf7de69a8590e280c14d9d9e"></a>
@@ -246,6 +264,8 @@ Métodos públicos</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>devuelve si es un tipo basico (cualquiera de los definidos en BasicTypes) </p>
 
 </div>
 </div>
