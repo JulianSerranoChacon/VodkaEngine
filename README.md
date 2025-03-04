@@ -104,7 +104,7 @@ El bucle del motor llamará a las actualizaciones de los módulos pertinentes es
 | Módulo       | Librería                                                                 |
 | ------------- | ------------------------------------------------------------------------- |
 | Render 📷     | OOgre3D                                                                   |
-| Input 🎮      | SDL2                                                                      |
+| Input 🎮      | SDL2 (2.30.12)                                                                      |
 | Física 🚀   | Phsyx                                                                     |
 | Sonido 🎧    | FMOD                                                                      |
 | Scripting 📜 | LUABridge, LUA                                                            |

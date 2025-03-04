@@ -12,7 +12,7 @@ if not "%2"=="" set PLATFORM=%2
 set BASE_DIR=%~dp0
 
 ::Nos movemos a la carpeta donde se encuentra el cmake del propio modulo
-set LUA_CMAKE_DIR="%BASE_DIR%\..\dependencies\lua"
+set LUA_CMAKE_DIR="%BASE_DIR%\..\dependencies\lua\"
 
 ::Ruta donde se genera la build de lua
 set LUA_BUILD_PATH="%BASE_DIR%\..\dependencies\lua\build\%PLATFORM%"

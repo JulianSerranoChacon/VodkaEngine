@@ -10,7 +10,9 @@ set MSBUILD_PATH=MSBuild
 set BAT_DIR=%~dp0
 set DEST_DIR="%BAT_DIR%\..\Dependencies\SDL\out\%PLATFORM%\%CONFIG%"
 set PROJECT_PATH="%BAT_DIR%\..\Dependencies\SDL\VisualC\SDL\SDL.vcxproj"
-set LIB_DEST="%BAT_DIR%\..\lib\SDL"
+
+set LIB_DEST="%BAT_DIR%\..\lib\SDL\"
+
 set BIN_DEST="%BAT_DIR%\..\build\"
 
 if not "%~1"=="" set CONFIG=%~1
