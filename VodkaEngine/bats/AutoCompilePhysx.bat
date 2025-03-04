@@ -14,16 +14,11 @@ set PACKMAN_CMD="%PHYSX_ROOT_DIR%buildtools\packman\packman"
 call %PACKMAN_CMD% init
 if errorlevel 1 @exit /b %errorlevel%
 
-IF "%1"=="" GOTO ADDITIONAL_PARAMS_MISSING
+call %PM_PYTHON% %PHYSX_ROOT_DIR%buildtools/cmake_generate_projects.py 
 
 :: Run packman to ensure dependencies are present and run cmake generation script afterwards
 echo Running packman in preparation for cmake ...
-set "str1=%1"
-if not x%str1:.user=%==x%str1% (
-    call %PACKMAN_CMD% pull "%PHYSX_ROOT_DIR%dependencies.xml" --platform %str1:.user=%
-) else (
-    call %PACKMAN_CMD% pull "%PHYSX_ROOT_DIR%dependencies.xml" --platform %1
-)
+call %PACKMAN_CMD% pull "%PHYSX_ROOT_DIR%dependencies.xml" --platform
 
 for /f "usebackq tokens=*" %%i in (`"%PM_vswhere_PATH%\VsWhere.exe  -version [15.0,16.0) -latest -property installationPath"`) do (
 	set "Install2017Dir=%%i"
@@ -83,9 +78,6 @@ if exist "%Install2022Dir%\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.t
   )
   popd
 )
-
-:ADDITIONAL_PARAMS_MISSING
-call %PM_PYTHON% %PHYSX_ROOT_DIR%buildtools/cmake_generate_projects.py %1
 
 
 ::COMPILADO DE LOS DIFERENTES PROYECTOS DE PHYSX
