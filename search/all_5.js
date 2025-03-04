@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['getcameranode_0',['getCameraNode',['../dd/d7b/classvdk__render_1_1RenderManager.html#a5e2b50dd4eafbde982e7b9511f046f71',1,'vdk_render::RenderManager']]],
-  ['getwindow_1',['getWindow',['../dd/d7b/classvdk__render_1_1RenderManager.html#aeed0457375da794b76e2c57c3a18c916',1,'vdk_render::RenderManager']]]
+  ['enabledcomponents_0',['enabledComponents',['../d3/d35/structvdk__EC_1_1Scene_1_1CompDataGeneric.html#ab749d174b7b55719ffe54f2e66d4c43e',1,'vdk_EC::Scene::CompDataGeneric']]],
+  ['error_1',['error',['../df/deb/namespacevdk__debug.html#af531e5ffe52eb69ebf66e5af11917aba',1,'vdk_debug']]]
 ];
