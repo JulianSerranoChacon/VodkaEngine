@@ -12,21 +12,33 @@ namespace vdk_EC {
 
 class Scene;
 
-//interfaz para clases que sean serializables
-
+/**
+* @class Serializable
+* @brief interfaz para clases que sean serializables 
+* 
+* Todos los componentes heredan de esta clase
+* Si el usuario quiere declarar structs propios que sean serializables, debe hacer que hereden de esta clase
+*/
 VDK_API class Serializable {
 
 
 protected:
 	
 	//solo deberia ser llamado por scene
+
+	/**
+	* @brief metodo que inicializa todos los campos serializados
+	* 
+	* El usario debe implementar este metodo en cada componente que necesite tener datos serializados
+	* 
+	* @param map Mapa (nombreVariable/SerializedObject) con los datos para inizializar cada atributo de la clase
+	*/
 	virtual void initSerializedFields(std::unordered_map<std::string,SerializedObject> map) {};
 
 
 
 	//para que scene pueda llamarlo
 	friend Scene;
-
 };
 
 

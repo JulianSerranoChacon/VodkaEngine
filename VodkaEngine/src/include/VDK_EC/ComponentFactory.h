@@ -21,7 +21,13 @@ namespace vdk_EC {
 class Component;
 
 
-
+/**
+* @class ComponentFactory
+* @brief clase para poder crear y destruir componentes
+* 
+* todos los componetes que se vayan a usar (tanto del motor como del juego) , deben registrarse en esta clase
+* 
+*/
 VDK_API class ComponentFactory {
 
 private:
@@ -36,9 +42,17 @@ private:
 public:
 
     //se implementa en en el cpp, para evitar problemas de simbolos entre dlls
+    
+    /**
+    * @brief singleton de la clase 
+    */
     static ComponentFactory& Instance();
 
     //template para registrar componentes automaticamente, se usara en el init del game
+
+    /**
+    * @brief registra la constructora y destructora del componente 
+    */
     template <typename T>
     void registerComponent() {
 

@@ -11,6 +11,10 @@ namespace vdk_EC {
 class Component;
 class GameObject;
 
+/**
+* @class UID_Manager
+* @brief clase interna para la gestion de los UIDs
+*/
 VDK_API class UID_Manager {
 
 private:

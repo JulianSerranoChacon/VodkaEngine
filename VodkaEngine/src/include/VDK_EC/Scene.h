@@ -221,7 +221,7 @@ private:
 		newComponent->_myType = compType;
 
 		//agregar el componente a la lista de componentes de la entidad 
-		//despues de addComponent se espera que getComponent devuelva el componente
+		//despues de addComponent se espera que getCompondent devuelva el componente
 
 		gameObject->_components.insert({typeid(T).name(),newComponent });
 
