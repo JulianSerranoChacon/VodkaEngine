@@ -16,7 +16,7 @@ namespace vdk_sound{
 * Esto se va a hacer llamando a ErrorCheck, metodo que ya lanzara el correspondiente error.
 */
 
-void SoundManager::update(float deltaTime){
+void SoundManager::update(){
     
     FMOD_RESULT result;
     result = system->update();
@@ -82,6 +82,7 @@ void SoundManager::errorCheck(FMOD_RESULT result){
 
         printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
         //std::cout << FMOD_ErrorString(result) << "\n";
+        
         exit(-1);
 
     }

@@ -40,7 +40,7 @@ namespace vdk_sound {
     VDK_API class SoundManager{
 
     public:
-        VDK_API void update(float deltaTime);
+        VDK_API void update();
 
         VDK_API void addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode = SOUNDMODE::DEFAULT);
         VDK_API void playSound(std::string soundId);
