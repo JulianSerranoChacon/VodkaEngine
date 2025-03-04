@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['physics_0',['PHYSICS',['../d9/de8/namespacevdk__EC.html#aefed5ab127b90ab310fc18aead7f7dcba947832f2ea8e42b1bd9ec7792656fa11',1,'vdk_EC']]]
+  ['left_5fstick_0',['LEFT_STICK',['../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256cabcf59fe9ee049f6f98b006fdeb561608',1,'vdk_input::ActionMap']]],
+  ['left_5ftrigger_1',['LEFT_TRIGGER',['../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256ca87cefa1bf6e203cee834747ea138e766',1,'vdk_input::ActionMap']]]
 ];

@@ -21,5 +21,6 @@ var hierarchy =
       ] ]
     ] ],
     [ "vdk_EC::SerializedObject", "db/dd4/classvdk__EC_1_1SerializedObject.html", null ],
+    [ "vdk_input::Action::StickStatus", "d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html", null ],
     [ "vdk_EC::UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", null ]
 ];

@@ -9,6 +9,7 @@ var searchData=
   ['componentlist_6',['componentList',['../df/d75/classvdk__EC_1_1Scene.html#a7e2513beda4827fedd5f3426a8e9134a',1,'vdk_EC::Scene']]],
   ['comptype_7',['CompType',['../d9/de8/namespacevdk__EC.html#aefed5ab127b90ab310fc18aead7f7dcb',1,'vdk_EC']]],
   ['conscolor_8',['consColor',['../df/deb/namespacevdk__debug.html#ae60569ddef6ea80aa4f1d5fa59d6f905',1,'vdk_debug']]],
-  ['createcomponent_9',['createComponent',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#a21b6e790e2bb531d04f0c1815dcb440d',1,'vdk_EC::ComponentFactory']]],
-  ['creategameobject_10',['createGameObject',['../df/d75/classvdk__EC_1_1Scene.html#a971cb32338c904930bdbb3be0f2a056c',1,'vdk_EC::Scene']]]
+  ['controllerbuttontest_9',['controllerButtonTest',['../da/d0a/classvdk__input_1_1InputManager.html#aa2fa40bc7ef28ea504029623bd26674e',1,'vdk_input::InputManager']]],
+  ['createcomponent_10',['createComponent',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#a21b6e790e2bb531d04f0c1815dcb440d',1,'vdk_EC::ComponentFactory']]],
+  ['creategameobject_11',['createGameObject',['../df/d75/classvdk__EC_1_1Scene.html#a971cb32338c904930bdbb3be0f2a056c',1,'vdk_EC::Scene']]]
 ];

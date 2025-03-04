@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['comptype_0',['CompType',['../d9/de8/namespacevdk__EC.html#aefed5ab127b90ab310fc18aead7f7dcb',1,'vdk_EC']]]
+  ['eactiontype_0',['eActionType',['../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5e',1,'vdk_input::Action']]],
+  ['ebuttonaxis_1',['eButtonAxis',['../df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256c',1,'vdk_input::ActionMap']]]
 ];
