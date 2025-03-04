@@ -16,6 +16,11 @@
 
 int main(int argc, char **argv)
 {
+
+    vdk_EC::helloEC();
+    return 0;
+
+
     vdk_input::InputManager input;
 
     vdk_debug::log("Hola Mundo");
