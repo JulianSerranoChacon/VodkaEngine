@@ -54,6 +54,30 @@ Este módulo gestionará la **simulación** en caso de que un juego lo requiera 
 
 Sobre este módulo se fundamenta el paradigma sobre el que se desarrollarán los juegos, cada objeto de la escena será una **entidad** a la cual se le atribuirán propieades através de **componentes**. Se dispondrá de una serie de **componentes** básicos que facilitarán la labor del desarrollador y servirán de interfaz de cara a interacturar con partes de los módulos del motor. El resto de componentes que se quieran crear se harán usando LUA como lenguaje de scripting.
 
+#### Detalles del modulo
+
+La actualizacion de los componentes se hara 
+**recorriendo directamente los componentes** (en lugar de recorrer las entidades y despues los componentes), por lo tanto la escena tendrá los **componentes agrupados en listas segun su tipo** (update,render,physics,UI...).
+
+Los componentes tienen **2 metodos de inicializacion** (`awake` y `start`) que se llaman inmediatamente al crear el componentes
+
+Los componentes tienen **1 metodo de destruccion** (`onDestroy`) que se llama inmediatamente al destruir el componente
+
+Los componentes tienen **metodos de activacion y desactivacion** (`onEnable`/`onDisable`) que se llaman cada vez que los componentes cambian su estado de activacion
+
+Los componentes tienen **3 metodos de actualizacion** (`update`,`lateUpdate`,`fixedUpdate`) que se llaman todos los frames si el componente esta activado
+
+La clase component hereda de `Serializable`, una interfaz que implementa un metodo de inicializacion 
+para los datos serializados. Dicho metodo tendra que ser **programado por el usuario** para cada componente
+y se llamara unicamente cuando se carga la escena. El metodo recibe un map(nombreVariable/`SerializedObject`) 
+con los datos de inicializacion para cada variable
+
+Los datos de inicializacion estan dentro de un objeto de la clase `SerializedObject`, 
+la cual puede contener o un valor basico, o un map(nombreVariable/`SerializedObject`),
+con el objetivo de poder serializar structs propios y acceder a ellos en cascada.
+
+
+
 ### UI 📲
 
 Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como botones y texto en pantalla son competencia de este módulo.
