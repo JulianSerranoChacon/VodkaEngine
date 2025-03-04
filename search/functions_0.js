@@ -2,7 +2,5 @@ var searchData=
 [
   ['action_0',['Action',['../db/d8e/classvdk__input_1_1Action.html#ab15d165be11f6e237c18278691a743d9',1,'vdk_input::Action']]],
   ['actionmap_1',['ActionMap',['../df/d80/classvdk__input_1_1ActionMap.html#a5744908aef1ac97901e96d09eeeb7cd3',1,'vdk_input::ActionMap']]],
-  ['addcomponent_2',['addComponent',['../df/db3/classvdk__EC_1_1GameObject.html#a9152b2f2bfdb7f3714ed4110b534d50c',1,'vdk_EC::GameObject::addComponent(Ts &amp;&amp;... args)'],['../df/db3/classvdk__EC_1_1GameObject.html#a27d477a275c69c9da0d81052bf00380e',1,'vdk_EC::GameObject::addComponent(std::string const &amp;typeName)']]],
-  ['afterilluminationpassescreated_3',['afterIlluminationPassesCreated',['../d9/d47/classSGTechniqueResolverListener.html#a1268a4861377d922a682a30c784ec914',1,'SGTechniqueResolverListener']]],
-  ['awake_4',['awake',['../d1/d2e/classvdk__EC_1_1Component.html#ad4fb46723b739468674600d1dd8a85f6',1,'vdk_EC::Component']]]
+  ['afterilluminationpassescreated_2',['afterIlluminationPassesCreated',['../d9/d47/classSGTechniqueResolverListener.html#a1268a4861377d922a682a30c784ec914',1,'SGTechniqueResolverListener']]]
 ];

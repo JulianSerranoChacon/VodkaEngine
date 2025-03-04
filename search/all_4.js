@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['destroy_0',['Destroy',['../df/db3/classvdk__EC_1_1GameObject.html#ab074c807b1ee319c07aefb8b3d109758',1,'vdk_EC::GameObject']]],
-  ['destroycomponent_1',['destroyComponent',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#aac4a2029baf08e5e0b1592a8fd76abca',1,'vdk_EC::ComponentFactory']]],
-  ['disabledcomponents_2',['disabledComponents',['../d3/d35/structvdk__EC_1_1Scene_1_1CompDataGeneric.html#ae91948c7392841b0cd34c6aa31df93aa',1,'vdk_EC::Scene::CompDataGeneric']]]
+  ['free_0',['free',['../da/d0a/classvdk__input_1_1InputManager.html#a6c92ac6cabc3cf10ab85b3ac3eb1ff3c',1,'vdk_input::InputManager::free()'],['../dd/d7b/classvdk__render_1_1RenderManager.html#a104cd06a17df7b5fa0be3bc9eeb40d64',1,'vdk_render::RenderManager::free()']]]
 ];
