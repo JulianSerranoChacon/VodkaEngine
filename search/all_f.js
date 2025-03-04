@@ -1,8 +1,10 @@
 var searchData=
 [
-  ['unsuscribe_0',['unsuscribe',['../db/d8e/classvdk__input_1_1Action.html#a1f16b9b75142946906c45d86560145ce',1,'vdk_input::Action']]],
-  ['update_1',['update',['../da/d0a/classvdk__input_1_1InputManager.html#a7f1797ad33a2ec76f0f456b239b6e523',1,'vdk_input::InputManager']]],
-  ['updateactions_2',['updateActions',['../df/d80/classvdk__input_1_1ActionMap.html#af51e7071c18926bda977a158416ff762',1,'vdk_input::ActionMap']]],
-  ['updatecalls_3',['updateCalls',['../db/d8e/classvdk__input_1_1Action.html#adc84758bb3f15f701b395e9431702ae7',1,'vdk_input::Action']]],
-  ['updatekey_4',['updateKey',['../df/d80/classvdk__input_1_1ActionMap.html#a3cd75f767978d12c47a6c6606c9edc88',1,'vdk_input::ActionMap']]]
+  ['registercomponent_0',['registerComponent',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#aee3dbb30d6555ca82dddbd6705516037',1,'vdk_EC::ComponentFactory']]],
+  ['relx_1',['relX',['../d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html#a6a82dbab924388cd1000901980eb210e',1,'vdk_input::Action::MouseStatus']]],
+  ['removeaction_2',['removeAction',['../df/d80/classvdk__input_1_1ActionMap.html#ac7c83438ae97c8ac737bc612cb6ecd2f',1,'vdk_input::ActionMap']]],
+  ['removecomponent_3',['removeComponent',['../df/db3/classvdk__EC_1_1GameObject.html#ab8b4542d386b284d6988e422acbd0f0f',1,'vdk_EC::GameObject::removeComponent()'],['../df/db3/classvdk__EC_1_1GameObject.html#a44acd7447e90f7a074c354e2ab7e8253',1,'vdk_EC::GameObject::removeComponent(std::string const &amp;typeName)']]],
+  ['render_4',['RENDER',['../d9/de8/namespacevdk__EC.html#aefed5ab127b90ab310fc18aead7f7dcbac71c45515d9a92759e3cc0046bfdb059',1,'vdk_EC']]],
+  ['renderframe_5',['renderFrame',['../dd/d7b/classvdk__render_1_1RenderManager.html#a01d519b3e42e87ceff6852ed3812450f',1,'vdk_render::RenderManager']]],
+  ['rendermanager_6',['RenderManager',['../dd/d7b/classvdk__render_1_1RenderManager.html',1,'vdk_render']]]
 ];
