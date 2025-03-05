@@ -3,25 +3,18 @@
 #ifndef PHYSICS_MANAGER_H
 #define PHYSICS_MANAGER_H
 
-// definimos la macro OGRE_DEBUG_NS_BEGIN/END para que al enlazar con VDK_Main no se queje
-// importante usar solo punteros para no tener que incluir mas .h aqui (ya que entonces hay que
-// incluirlos en el VDK_Main tambien)
-#if defined(_MSC_VER) && defined(_DEBUG)
-#define OGRE_DEBUG_NS_BEGIN namespace DEBUG_BUILD_REQUIRED {
-#define OGRE_DEBUG_NS_END }
+#ifndef PX_FOUNDATION_VERSION_NUMBER_H
+#define PX_FOUNDATION_VERSION_NUMBER_H
 
-namespace Ogre
-{
-namespace DEBUG_BUILD_REQUIRED
-{
-}
 
-using namespace DEBUG_BUILD_REQUIRED;
-} // namespace Ogre
-#else
-#define OGRE_DEBUG_NS_BEGIN
-#define OGRE_DEBUG_NS_END
+#define PX_FOUNDATION_VERSION_MAJOR 1
+#define PX_FOUNDATION_VERSION_MINOR 0
+#define PX_FOUNDATION_VERSION_BUGFIX 0
 #endif
+#define PX_FOUNDATION_VERSION                                                                                          \
+	((PX_FOUNDATION_VERSION_MAJOR << 24) + (PX_FOUNDATION_VERSION_MINOR << 16) + (PX_FOUNDATION_VERSION_BUGFIX << 8) + 0)
+
+#define PVD_HOST "127.0.0.1"
 
 
 // Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que
@@ -33,25 +26,31 @@ using namespace DEBUG_BUILD_REQUIRED;
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include <extensions/PxDefaultAllocator.h>
+#include <extensions/PxDefaultErrorCallback.h>
+#include <extensions/PxDefaultCpuDispatcher.h>
 
-namespace Ogre
-{
-OGRE_DEBUG_NS_BEGIN
-class Root;
-OGRE_DEBUG_NS_END
-class RenderSystem;
-class RenderWindow;
-class SceneManager;
-class SceneNode;
-} // namespace Ogre
+#include <foundation/PxFoundation.h>
+#include <foundation/PxTransform.h>
+#include <foundation/PxPhysicsVersion.h>
 
-namespace vdk_render
+#include <common/PxTolerancesScale.h>
+#include <pvd/PxPvdTransport.h>
+
+#include <PxPhysics.h>
+#include <PxSceneDesc.h>
+#include <PxScene.h>
+#include <pvd/PxPvd.h>
+
+namespace vdk_physics
 {
+
 VDK_API class PhysicsManager
 {
 
 public:
-    //@brief Inicializa la escena de fisicas de Ogre
+    VDK_API PhysicsManager();
+    //@brief Inicializa la escena de fisicas de PhysX
     VDK_API void initPhysics();
     
 
@@ -64,29 +63,25 @@ public:
     //@brief Libera los recursos de PhysX
     VDK_API void cleanupPhysics(bool interactive);
 
-    // @brief Devuelve el puntero a la ventana de Ogre
-    // @return puntero a la ventana de Ogre
-    VDK_API inline Ogre::RenderWindow *getWindow() { 
-        return _window; 
-    }
-
-    // @brief Devuelve el puntero al nodo de la camara de Ogre
-    // @return puntero al nodo de la camara de Ogre
-    VDK_API inline Ogre::SceneNode *getCameraNode() {
-        return _camNode; 
-    }
-
 private:
 
-    Ogre::Root *_root; /**< Root de Ogre */
-    Ogre::RenderSystem *_renderSystem;
-    Ogre::RenderWindow *_window;
-    Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
-    Ogre::SceneNode *_camNode;
-    // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
-    ;
+    physx::PxDefaultCpuDispatcher *gDispatcher;
+
+    physx::PxFoundation *gFoundation;
+    physx::PxPhysics *gPhysics;
+
+
+    physx::PxMaterial *gMaterial;
+
+    physx::PxPvd *gPvd;
+
+    physx::PxScene *gScene;
+    //ContactReportCallback gContactReportCallback;
+
+    physx::PxTransform *x, *y, *z, *origin;
+    
 };
-} // namespace vdk_render
+} // namespace vdk_physics
 
 
 #endif

@@ -4,6 +4,7 @@
 #include "VDK_Input/InputManager.h"
 #include "VDK_Input/InputMain.h"
 #include "VDK_Physics/PhysicsMain.h"
+#include "VDK_Physics/PhysicsManager.h"
 #include "VDK_Render/RenderMain.h"
 #include"VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
