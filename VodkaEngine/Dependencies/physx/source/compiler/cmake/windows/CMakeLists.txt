@@ -24,6 +24,8 @@
 ##
 ## Copyright (c) 2008-2025 NVIDIA Corporation. All rights reserved.
 
+SET(CMAKE_DEBUG_POSTFIX "_d")
+
 OPTION(PX_COPY_EXTERNAL_DLL "Copy external dlls into SDK bin directory" OFF)
 OPTION(PX_FLOAT_POINT_PRECISE_MATH "Float point precise math" OFF)
 OPTION(PX_USE_NVTX "Enabled NVTX profiling" OFF)
