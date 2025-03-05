@@ -29,7 +29,7 @@ set MSBUILD_PATH=MSBuild
 :: Compilar el proyecto usando la configuracion del .vcxproj
 ::IMPORTANTE SI SE USA UN .vcxproj, en lugar de un .sln, hay que indicar el SolutionDir para que genere bien las rutas que dependan de dicha macro
 ::IMPORTANTE, Todas las rutas son absolutas
-%MSBUILD_PATH% "%PROJECT_PATH%" /p:Configuration=%CONFIG% /p:Platform=%PLATFORM% /p:SolutionDir=%LUA_BUILD_PATH%
+%MSBUILD_PATH% "%PROJECT_PATH%" /p:Configuration=%CONFIG% /p:Platform=%PLATFORM% /p:SolutionDir="%LUA_BUILD_PATH%"
 
 if %ERRORLEVEL% NEQ 0 (
     echo Error: La compilacion fallo.
