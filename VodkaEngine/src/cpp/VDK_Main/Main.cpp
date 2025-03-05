@@ -34,6 +34,12 @@ HMODULE hModule;
 
 bool useMainLoop = true;
 
+
+std::vector<vdk_EC::Scene> scenes;
+std::vector<std::string> toUnloadScenes;
+std::vector<std::string> toLoadScenes;
+
+
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();
 
@@ -50,7 +56,7 @@ void loadConfig();
 //cargar la dll del juego explicitamente y registrar sus componentes
 void loadDll();
 
-//void loadFirstScene();
+void loadFirstScene();
 
 void runMainLoop();
 
@@ -58,7 +64,7 @@ void freeDll();
 
 void freeModules();
 
-
+void loadScene(std::string sceneName);
 
 
 int main(int argc, char **argv)
@@ -79,9 +85,9 @@ int main(int argc, char **argv)
 
     loadDll();
 
+    loadFirstScene();
 
     runMainLoop();
-
 
     freeDll();
 
@@ -218,8 +224,36 @@ void loadDll()
 
 }
 
+void loadFirstScene()
+{
+    loadScene(configData["firstSceneName"]);
+}
+
 void runMainLoop()
 {
+    /*
+    while (!exit) {
+
+        lastTime = currTime
+        currTime = getTime
+        deltaTime = currTime - lastTime
+
+
+        handleEvents for (scene : scenes)
+
+        if (fixedDeltaTime) {
+
+            fixedUpdate() for (scene : scenes)
+
+        }
+
+        update for (scene : scenes)
+        render for (scene : scenes)
+
+        refreshLists for (scene : scenes)
+        changeScenes
+    }
+    */
 
 }
 
@@ -239,4 +273,9 @@ void freeModules()
 
     //free ec
     delete componentFactory;
+}
+
+void loadScene(std::string sceneName)
+{
+    toLoadScenes.push_back(sceneName);
 }
