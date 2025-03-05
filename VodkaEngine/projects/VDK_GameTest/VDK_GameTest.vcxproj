@@ -46,12 +46,12 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
-    <TargetName>$(ProjectName)_$(Platform)_$(Configuration) </TargetName>
+    <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
-    <TargetName>$(ProjectName)_$(Platform)_$(Configuration) </TargetName>
+    <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -96,7 +96,28 @@
     <ClInclude Include="..\..\src\include\VDK_GameTest\TestComponent.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_GameTest\GameTestMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\TestComponent.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
+      <Project>{3e17c880-2cb5-4cbf-8d83-f51b86f4b22c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Input\VDK_Input.vcxproj">
+      <Project>{166c49b1-7b66-4b08-8739-50c25efb771a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Physics\VDK_Physics.vcxproj">
+      <Project>{e92ee3ad-6036-4741-93ff-692cb8917a0d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Render\VDK_Render.vcxproj">
+      <Project>{4b177e12-0fba-4727-965d-b98a506078c0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Sound\VDK_Sound.vcxproj">
+      <Project>{3cddbc0e-f926-4172-a96d-f4a85627f604}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_UI\VDK_UI.vcxproj">
+      <Project>{91195aee-b8cb-4912-a6ed-4d8e06aa179c}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

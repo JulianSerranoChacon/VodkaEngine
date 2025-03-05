@@ -30,6 +30,12 @@ class Component;
 */
 VDK_API class ComponentFactory {
 
+public:
+
+    VDK_API ComponentFactory();
+    VDK_API ~ComponentFactory();
+
+
 private:
     //maps de constructores y destructores
     std::unordered_map<std::string, std::function<Component* ()>> constructorMap;

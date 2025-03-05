@@ -12,9 +12,80 @@
 #include "VDK_EC/EC_Main.h"
 
 
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <unordered_map>
+
+#include <Windows.h>
+
+#include <VDK_EC/ComponentFactory.h>
+
+//config data
+std::unordered_map<std::string, std::string> configData;
+
+
+vdk_render::RenderManager render;
+vdk_input::InputManager input;
+
+vdk_EC::ComponentFactory* componentFactory;
+
+bool useMainLoop = true;
+
+// !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
+void dirtyTest();
+
+
+//inicializa los modulos
+void initModules();
+
+//registra los modulos del motor a la factoria
+void registerEngineComponents();
+
+//cargar la configuracion del fichero .cfg (nombre dllJuego, escena inicial...)
+void loadConfig();
+
+//cargar la dll del juego explicitamente y registrar sus componentes
+void loadDll();
+
+//void loadFirstScene();
+
+void runMainLoop();
+
+void freeModules();
+
+
+
+
 int main(int argc, char **argv)
 {
 
+    if (!useMainLoop) {
+        dirtyTest();
+        return 0;
+    }
+
+    //sino... usar el main loop de verdad
+
+    initModules();
+
+    registerEngineComponents();
+
+    loadConfig();
+
+    loadDll();
+
+    runMainLoop();
+
+    freeModules();
+
+    return 0;
+}
+
+
+//de momento tiene lo que tenia antes el main, editar a gusto
+void dirtyTest()
+{
     //vdk_EC::helloEC();
 
 
@@ -22,11 +93,11 @@ int main(int argc, char **argv)
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
-    
+
     input.init();
 
     vdk_UI::helloUI();
-    
+
 
     vdk_render::RenderManager render;
     render.initRender();    //lo inicializamos
@@ -51,22 +122,107 @@ int main(int argc, char **argv)
 
 
     std::ifstream file("Assets/fichero.txt");
-    while(true)
+    while (true)
     {
         input.update();
         render.renderFrame();
     }
 
-    if(file.is_open())
-    {
-        std::cout << "file open successfully" << '\n';
-
-        file.close();
-    } else
-    {
-        std::cout << "cant open file" << '\n';
-    }
 
     input.free();
-    return 0;
+    return;
+}
+
+void initModules()
+{
+    //INIT RENDER
+
+    render.initRender();    //lo inicializamos
+    render.setUpMockScene();    //solo para q se vea alguna escena
+    vdk_render::helloRender();
+
+    auto window = render.getWindow();
+
+    //INIT INPUT
+    input.init();
+
+    //INIT EC
+    componentFactory = new vdk_EC::ComponentFactory();
+}
+
+void registerEngineComponents()
+{
+    vdk_EC::registerEngineComponents();
+}
+
+void loadConfig()
+{
+    std::ifstream file("vdk_engine.cfg"); // Cambia esto al nombre real del archivo
+    if (!file) {
+        std::cerr << "No se pudo abrir el archivo de configuración." << std::endl;
+    }
+
+    std::string line;
+
+    while (std::getline(file, line)) {
+        std::istringstream iss(line);
+        std::string key, value;
+
+        if (std::getline(iss, key, ':') && std::getline(iss >> std::ws, value)) {
+            configData[key] = value;
+        }
+    }
+
+    file.close();
+
+    // Acceder a los valores leidos
+    std::cout << "gameDllName: " << configData["gameDllName"] << std::endl;
+    std::cout << "firstSceneName: " << configData["firstSceneName"] << std::endl;
+    std::cout << "scenesPath: " << configData["scenesPath"] << std::endl;
+}
+
+void loadDll()
+{
+    HMODULE hModule = LoadLibraryA(configData["gameDllName"].c_str());
+
+    if (!hModule) {
+        std::cerr << "Error al cargar la dll del juego con nombre: " << configData["gameDllName"] 
+            << " CódigoError: " << GetLastError() << std::endl;
+
+        return;
+    }
+
+    auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(hModule, "registerComponents"));
+    //auto miFuncion = (void (*)()) GetProcAddress(hModule, "registerComponents");
+    
+
+    if (!miFuncion) {
+        std::cerr << "Error al obtener la función. Código: " << GetLastError() << std::endl;
+        FreeLibrary(hModule);
+        return;
+    }
+    miFuncion();
+
+  
+
+    // Liberar la DLL
+    FreeLibrary(hModule);
+
+
+}
+
+void runMainLoop()
+{
+}
+
+void freeModules()
+{
+    // free input
+    input.free();
+
+    // free render
+    render.free();
+
+    //free ec
+    delete componentFactory;
 }

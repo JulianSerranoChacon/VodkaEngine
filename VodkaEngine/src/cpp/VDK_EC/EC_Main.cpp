@@ -8,6 +8,9 @@
 
 #include "UID_Manager.h"
 
+#include "ComponentFactory.h"
+
+
 namespace vdk_EC {
 
 	
@@ -37,6 +40,11 @@ namespace vdk_EC {
 
 
 		std::cout << "Hello from EC module !!!" << '\n';
+	}
+
+	VDK_API void registerEngineComponents()
+	{
+		ComponentFactory::Instance().registerComponent<MyComponent>();
 	}
 
 }

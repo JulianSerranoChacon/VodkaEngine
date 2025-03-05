@@ -26,5 +26,8 @@
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\TestComponent.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\cpp\VDK_GameTest\GameTestMain.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

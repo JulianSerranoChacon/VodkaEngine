@@ -147,16 +147,17 @@ namespace vdk_render{
 
     VDK_API RenderManager::~RenderManager()
     {
-        _camNode->destroyAllChildrenAndObjects();
-        _root->destroySceneManager(_sceneManager);
-        delete _root;
+        free();
     }
 
     VDK_API void RenderManager::free()
     {
+        //si root es nullptr suponemos que hemos liberado ya la memoria y no hace falta liberar nada
+        if (_root == nullptr) return;
         _camNode->destroyAllChildrenAndObjects();
         _root->destroySceneManager(_sceneManager);
         delete _root;
+        _root = nullptr;
     }
 
 
