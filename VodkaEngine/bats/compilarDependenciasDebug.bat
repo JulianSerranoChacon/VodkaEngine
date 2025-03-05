@@ -29,4 +29,6 @@ set VsDevCmd="%InstallDir%\Common7\Tools\VsDevCmd.bat"
 start cmd /c "call %VsDevCmd% && AutoCompileLua.bat Debug x64"
 start cmd /c "call %VsDevCmd% && AutoCompileSDL.bat Debug x64"
 start cmd /c "call %VsDevCmd% && AutoCompileOgre.bat Debug x64"
+start cmd /c "call %VsDevCmd% && AutoCompileCegui.bat Debug x64"
 start cmd /c "call %VsDevCmd% && call AutoCompilePhysx.bat Debug"
+
