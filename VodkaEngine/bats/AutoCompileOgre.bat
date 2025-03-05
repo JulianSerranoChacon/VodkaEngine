@@ -5,11 +5,19 @@ setlocal
 :: Luego crea la carpeta ogre\build donde se almacenará el ogre compilado
 
 :: Tipo de configuracion Release o Debug y con un guión la configuracion
-set CONFIGURATION=Release
-set PLATFORM=x64
 
-if not "%1"=="" set CONFIGURATION=%1
-if not "%2"=="" set PLATFORM=%2
+:: valores por defecto
+if "%1"=="" ( 
+    set CONFIGURATION=Debug
+) else ( 
+    set CONFIGURATION=%1
+)
+
+if "%2"=="" (
+    set PLATFORM=x64
+) else (
+    set PLATFORM=%2
+)
 
 :: Configurar paths
 set BAT_DIR=%~dp0
@@ -49,17 +57,13 @@ cmake --build "%OGRE_BUILD_DIR%" --config %CONFIGURATION% --target install
 echo Copiando dlls al bin...
 
 :: Ajustamos sufijo de release/debug
-set SUFFIX=
-if "%1"=="Debug" (
-    set SUFFIX=_d
-)
+::set SUFFIX=
+::if "%1"=="Debug" (
+::    set SUFFIX=_d
+::)
 
-copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\OgreMain%SUFFIX%.dll" "%BIN_DIR%"
-copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_GL3Plus%SUFFIX%.dll" "%BIN_DIR%"
-copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\RenderSystem_Direct3D11%SUFFIX%.dll" "%BIN_DIR%"
-copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\OgreRTShaderSystem%SUFFIX%.dll" "%BIN_DIR%"
-copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\Codec_STBI%SUFFIX%.dll" "%BIN_DIR%"
-copy "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\Plugin_OctreeSceneManager%SUFFIX%.dll" "%BIN_DIR%"
+copy /Y "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\*.dll" "%BIN_DIR%"
+copy /Y "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\*.pdb" "%BIN_DIR%"
 
 echo ==============================================
 echo OGRE Compilado y Listo
