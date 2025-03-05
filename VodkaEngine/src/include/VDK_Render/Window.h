@@ -3,7 +3,6 @@
 namespace vdk_render
 {
 	class RenderManager;
-    class RenderWindow;
 
 	class Window
         {
@@ -30,9 +29,10 @@ namespace vdk_render
             //@note Si no se especifica res_x y res_y, se mantiene la resolución actual
             void setFullscreen(bool fullScreen, int res_x = -1, int res_y = -1);
 
+            void *getNativeHandle() const;
 
         private:
             RenderManager *_renderManager;
-            RenderWindow *_window;
+            void *_windowHandle;
         };
 }

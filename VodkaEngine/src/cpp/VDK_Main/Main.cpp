@@ -13,6 +13,8 @@
 #include "VDK_SceneLoader/SceneLoaderMain.h"
 #include "VDK_EC/EC_Main.h"
 
+//Test del wrapper de window
+#include "VDK_Render/Window.h"
 
 int main(int argc, char **argv)
 {
@@ -34,7 +36,7 @@ int main(int argc, char **argv)
     render->setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
 
-    auto window = render->getWindow();
+   vdk_render::Window window;
 
     /*
     vdk_physics::helloPhysics();
