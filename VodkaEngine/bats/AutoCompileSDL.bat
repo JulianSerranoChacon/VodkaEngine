@@ -52,6 +52,4 @@ if %ERRORLEVEL% NEQ 0 (
     copy /Y "%BUILD_DIR%\*.exp" "%LIB_DEST%"
 )
 
-pause   
-
 endlocal
