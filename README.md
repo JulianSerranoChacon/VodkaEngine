@@ -142,18 +142,18 @@ El bucle del motor llamará a las actualizaciones de los módulos pertinentes es
 
 ## Tabla de dependencias con librerías externas
 
-| Módulo       | Librería                                                                 |
-| ------------- | ------------------------------------------------------------------------- |
-| Render 📷     | OOgre3D                                                                   |
-| Input 🎮      | SDL2 (2.30.12)                                                                      |
-| Física 🚀   | Phsyx                                                                     |
-| Sonido 🎧    | FMOD                                                                      |
-| Scripting 📜 | LUABridge, LUA                                                            |
-| UI 📲        | SDL2                                                                      |
-| Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |
-| SceneLoader   | LUA                                                                       |
-| EC 👾        | -                                                                         |
-| Utils 🔨     | -                                                                         |
-| Main 💡      | -                                                                         |
+| Módulo       | Librería          |   Versión                                               |
+| ------------- | -----------------|------------------------------------------------------- |
+| Render 📷     | OOgre3D          |          v14.3.4                                               |
+| Input 🎮      | SDL2 (2.30.12)   |                                                                   |
+| Física 🚀   | Phsyx              |                                                       |
+| Sonido 🎧    | FMOD              |                                                        |
+| Scripting 📜 | LUABridge, LUA    |                                                        |
+| UI 📲        | SDL2               |  2.30.12-Release                                                      |
+| Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |      |
+| SceneLoader   | LUA       |                                                                |
+| EC 👾        | -         |                                                                |
+| Utils 🔨     | -           |                                                              |
+| Main 💡      | -          |                                                               |
 
 Este documneto se irá rellenando según se vallan estrucutrando los más módulos
