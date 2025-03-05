@@ -30,6 +30,8 @@ vdk_input::InputManager input;
 
 vdk_EC::ComponentFactory* componentFactory;
 
+HMODULE hModule;
+
 bool useMainLoop = true;
 
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
@@ -51,6 +53,8 @@ void loadDll();
 //void loadFirstScene();
 
 void runMainLoop();
+
+void freeDll();
 
 void freeModules();
 
@@ -75,7 +79,11 @@ int main(int argc, char **argv)
 
     loadDll();
 
+
     runMainLoop();
+
+
+    freeDll();
 
     freeModules();
 
@@ -183,7 +191,7 @@ void loadConfig()
 
 void loadDll()
 {
-    HMODULE hModule = LoadLibraryA(configData["gameDllName"].c_str());
+    hModule = LoadLibraryA(configData["gameDllName"].c_str());
 
     if (!hModule) {
         std::cerr << "Error al cargar la dll del juego con nombre: " << configData["gameDllName"] 
@@ -205,14 +213,20 @@ void loadDll()
 
   
 
-    // Liberar la DLL
-    FreeLibrary(hModule);
+
 
 
 }
 
 void runMainLoop()
 {
+
+}
+
+void freeDll()
+{
+    // Liberar la DLL
+    FreeLibrary(hModule);
 }
 
 void freeModules()
