@@ -18,10 +18,11 @@ int main(int argc, char **argv)
 {
     vdk_input::InputManager input;
 
+    vdk_debug::log("Hola Mundo");
+
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
     
-    vdk_input::helloInput();
     input.init();
 
     vdk_UI::helloUI();
@@ -49,6 +50,7 @@ int main(int argc, char **argv)
 
     vdk_EC::helloEC();
 
+    input.init();
 
 
     std::ifstream file("Assets/fichero.txt");
