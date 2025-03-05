@@ -140,20 +140,25 @@ Módulo donde se ejecuta el bucle principal del motor. Además de ser el módulo
 
 El bucle del motor llamará a las actualizaciones de los módulos pertinentes estos son: **Físicas, Render, EC, Input y UI**.
 
+## Software necesario
+
+SDK Windows 10 10.0.22621.0
+cmake 3.31.5
+
 ## Tabla de dependencias con librerías externas
 
-| Módulo       | Librería                                                                 |
-| ------------- | ------------------------------------------------------------------------- |
-| Render 📷     | OOgre3D                                                                   |
-| Input 🎮      | SDL2 (2.30.12)                                                                      |
-| Física 🚀   | Phsyx                                                                     |
-| Sonido 🎧    | FMOD                                                                      |
-| Scripting 📜 | LUABridge, LUA                                                            |
-| UI 📲        | SDL2                                                                      |
-| Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |
-| SceneLoader   | LUA                                                                       |
-| EC 👾        | -                                                                         |
-| Utils 🔨     | -                                                                         |
-| Main 💡      | -                                                                         |
+| Módulo       | Librería          |   Versión                                               |
+| ------------- | -----------------|------------------------------------------------------- |
+| Render 📷     | OOgre3D          |          v14.3.4                                               |
+| Input 🎮      | SDL2   |               2.30.12-Release                                                        |
+| Física 🚀   | Phsyx              |                                                       |
+| Sonido 🎧    | FMOD              |                                                        |
+| Scripting 📜 | LUABridge, LUA    |                                                        |
+| UI 📲        | cegui               |         v0-8-7                           |
+| Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |      |
+| SceneLoader   | LUA       |                                                                |
+| EC 👾        | -         |                                                                |
+| Utils 🔨     | -           |                                                              |
+| Main 💡      | -          |                                                               |
 
 Este documneto se irá rellenando según se vallan estrucutrando los más módulos
