@@ -52,8 +52,13 @@ namespace vdk_render{
         _root->setRenderSystem(_renderSystem);
         _root->initialise(false);
 
-        params["FSAA"] = "4";     // Anti-aliasing
-        params["vsync"] = "true"; // Sincronizacion vertical
+        //params["FSAA"] = "4";     // Anti-aliasing
+        //params["vsync"] = "true"; // Sincronizacion vertical
+
+        if(_windowIdentifier)
+        {
+            params["externalWindowHandle"] = std::to_string((size_t)_windowIdentifier);
+        }
 
         _window = _root->createRenderWindow("Mi Juego", 1280, 720, false, &params);
         if(!_window)
@@ -180,6 +185,11 @@ namespace vdk_render{
         _window->setFullscreen(fullScreen, width, height);
     }
 
+    
+    VDK_API void RenderManager::setWindowIdentifier(void* identifier)
+    {
+        _windowIdentifier = identifier;
+    }
 
     VDK_API void RenderManager::initResourceGroups()
     {

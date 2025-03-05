@@ -10,6 +10,9 @@
 #define OGRE_DEBUG_NS_BEGIN namespace DEBUG_BUILD_REQUIRED {
 #define OGRE_DEBUG_NS_END }
 
+
+#include <string>
+
 namespace Ogre
 {
 namespace DEBUG_BUILD_REQUIRED
@@ -112,6 +115,8 @@ public:
         return _camNode; 
     }
 
+    VDK_API void setWindowIdentifier(void* identifier);
+
 private:
 
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la carpeta dependencies/ogre
@@ -126,6 +131,9 @@ private:
     Ogre::RenderWindow *_window;
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;
+
+    void* _windowIdentifier;
+
     // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
     static RenderManager *instance;
 };

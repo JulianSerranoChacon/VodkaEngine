@@ -3,7 +3,10 @@
 
 #include <SDL.h>
 #include <SDL_events.h>
+#include <SDL_syswm.h> // Add this include to resolve SDL_SysWMinfo
 
+// Existing code
+SDL_SysWMinfo info;
 #include "InputManager.h"
 #include "Action.h"
 #include "RenderMain.h"
@@ -26,8 +29,26 @@ void vdk_input::InputManager::init()
     {
         std::cerr << SDL_GetError();
     }
-    //SDL_CreateWindowFrom(win);
-    SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
+    
+    SDL_Window* win = SDL_CreateWindow("TestWindow", 200, 200, 1280, 720, SDL_WINDOW_OPENGL);
+
+
+    //Get the window handles
+    SDL_SysWMinfo info;
+    SDL_VERSION(&info.version);
+    if(!SDL_GetWindowWMInfo(win, &info))
+    {
+        std::cerr << "Couldn't get window information: " << SDL_GetError() << std::endl;
+
+    }
+
+    #if defined(SDL_VIDEO_DRIVER_WINDOWS)
+    _windowIdentifier = info.info.win.window;
+    #elif defined(SDL_VIDEO_DRIVER_X11)
+    _windowIdentifier = info.info.x11.window;
+    #endif
+
+    std::cout << "Window Identifier: " << _windowIdentifier << "\n";
 
     //Comprobacion y conexion de los mandos conectados al ordenador
     if(SDL_NumJoysticks() > 0)

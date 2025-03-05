@@ -32,11 +32,12 @@ int main(int argc, char **argv)
 
     vdk_render::RenderManager* render;
     render = vdk_render::RenderManager::getInstance();
+
+    render->setWindowIdentifier(input.getWindowIdentifier()); // le pasamos el identificador de la ventana
+
     render->initRender();    //lo inicializamos
     render->setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
-
-   vdk_render::Window window;
 
     /*
     vdk_physics::helloPhysics();

@@ -58,8 +58,13 @@ public:
      */
     VDK_API void free();
 
+
+
     //Funcion de prueba del sistema de acciones
     void hello(const Action::ActionContext &);
+
+
+    VDK_API void* getWindowIdentifier() const { return _windowIdentifier; }
 
 private:
     /**
@@ -70,6 +75,8 @@ private:
      * @brief Mapa de acciones
      */
     ActionMap _actionMap;
+
+    void* _windowIdentifier;
 };
 
 } // namespace vdk_input
