@@ -25,7 +25,7 @@ int main(int argc, char **argv)
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
     
-    input.init();
+    //input.init();
 
     vdk_UI::helloUI();
     
@@ -35,7 +35,7 @@ int main(int argc, char **argv)
 
     render->setWindowIdentifier(input.getWindowIdentifier()); // le pasamos el identificador de la ventana
 
-    render->initRender();    //lo inicializamos
+    //render->initRender();    //lo inicializamos
     render->setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
 

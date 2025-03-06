@@ -10,9 +10,8 @@
 #define OGRE_DEBUG_NS_BEGIN namespace DEBUG_BUILD_REQUIRED {
 #define OGRE_DEBUG_NS_END }
 
-
 #include <string>
-
+#include <map>
 namespace Ogre
 {
 namespace DEBUG_BUILD_REQUIRED
@@ -46,10 +45,24 @@ class RenderSystem;
 class RenderWindow;
 class SceneManager;
 class SceneNode;
+//class NameValuePairList;
 } // namespace Ogre
+
+
 
 namespace vdk_render
 {
+
+struct windowInfo
+{
+    std::string title;
+    int x;
+    int y;
+    int width;
+    int height;
+    std::map<std::string, std::string> params;
+};
+
 VDK_API class RenderManager
 {
 
@@ -68,6 +81,8 @@ public:
 
     //@brief Inicializa el render de Ogre
     VDK_API void initRender();
+
+    VDK_API void initRenderFromWindow(windowInfo* winInfo);
     
     //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
     VDK_API void setUpMockScene();

@@ -5,10 +5,14 @@
 #include <SDL.h>
 #include <SDL_events.h>
 
+#include <SDL_syswm.h>
+
 #include "Action.h"
 #include "DebugMain.h"
 #include "InputManager.h"
 #include "RenderMain.h"
+
+#include "Window.h"
 
 vdk_input::InputManager::InputManager()
 {
@@ -28,7 +32,19 @@ void vdk_input::InputManager::init()
         vdk_debug::error(SDL_GetError());
     }
     // SDL_CreateWindowFrom(win);
-    SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
+    //_window = SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
+
+    ////Get window info
+
+    //SDL_SysWMinfo info;
+    //SDL_VERSION(&info.version);
+    //SDL_GetWindowWMInfo(_window, &info);
+
+    //_windowIdentifier = info.info.win.window;
+
+
+    vdk_render::Window *win = new vdk_render::Window("TestWindow", 200, 200, 400, 300, true);
+
 
     // Comprobacion y conexion de los mandos conectados al ordenador
     if(SDL_NumJoysticks() > 0)
@@ -261,4 +277,9 @@ bool vdk_input::InputManager::bindAction(const std::string &name)
     _actionMap.bindAction(*_actionMap.getAction(name));
 
     return true;
+}
+
+VDK_API void *vdk_input::InputManager::getWindowIdentifier()
+{
+    return _windowIdentifier;
 }

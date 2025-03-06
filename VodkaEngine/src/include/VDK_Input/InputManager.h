@@ -130,6 +130,8 @@ public:
      */
     VDK_API bool bindAction(const std::string &name);
 
+    VDK_API void *getWindowIdentifier();
+
 private:
     /**
      * @brief Puntero a SDL_GameController que servira para gestionar la conexion y desconexion de
@@ -140,6 +142,10 @@ private:
      * @brief Mapa de acciones
      */
     ActionMap _actionMap;
+
+    void *_windowIdentifier;
+
+    SDL_Window *_window;
 
     bool _exitRequested=false;
 };
