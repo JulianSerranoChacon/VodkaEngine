@@ -212,7 +212,7 @@ cmake 3.31.5
 | Render 📷     | OOgre3D          |          v14.3.4                                               |
 | Input 🎮      | SDL2   |               2.30.12-Release                                                        |
 | Física 🚀   | Phsyx              |                                                       |
-| Sonido 🎧    | FMOD              |                                                        |
+| Sonido 🎧    | FMOD              |  2.03.06                                                      |
 | Scripting 📜 | LUABridge, LUA    |                                                        |
 | UI 📲        | cegui               |         v0-8-7                           |
 | Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |      |
