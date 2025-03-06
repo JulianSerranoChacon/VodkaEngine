@@ -127,9 +127,9 @@ namespace vdk_render{
         //en situaciones normales tenemos q controlarlos.
 
         // finally, a silly simbad, altamente movible a un script completamente diferente
-        RenderObject* ogro = new RenderObject("ogrehead.mesh");
-        ogro->setScale(0.5, 0.5, 0.5);
-        ogro->setPos(60, 0, -30);
+        RenderObject* ogro = new RenderObject("Sinbad.mesh");
+        ogro->setPos(0, 0, 0);
+        ogro->setScale(2, 2, 2);
 
         //Test:crear una athene
         RenderObject *athene = new RenderObject("athene.mesh");

@@ -132,7 +132,7 @@ public:
 
 
     // TEMP: para devolver la ventana al render de ogre
-    VDK_API void *getWindowHandle() const { return _windowHandle; }
+    VDK_API inline void *getWindowHandle() const { return _windowHandle; }
 
 private:
     /**

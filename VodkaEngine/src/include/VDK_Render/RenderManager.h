@@ -113,7 +113,7 @@ public:
     }
 
     //TEMP: coge la ventana de sdl y la pone como param
-    VDK_API void setWindowHandle(void *win) { _windowHandle = win; }
+    VDK_API inline void setWindowHandle(void *win) { _windowHandle = win; }
 
 private:
 
