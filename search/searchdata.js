@@ -1,14 +1,15 @@
 var indexSectionsWithContent =
 {
   0: "_abcdefghilmnoprstuvwxy~",
-  1: "acghimrsu",
+  1: "aceghimrsu",
   2: "ov",
   3: "abcdefghilmoprstuw~",
-  4: "_cdegmnprstvxy",
+  4: "_cdegimnprstvxy",
   5: "abcu",
   6: "ce",
   7: "ablpruv",
-  8: "bo"
+  8: "v",
+  9: "bo"
 };
 
 var indexSectionNames =
@@ -21,7 +22,8 @@ var indexSectionNames =
   5: "typedefs",
   6: "enums",
   7: "enumvalues",
-  8: "groups"
+  8: "related",
+  9: "groups"
 };
 
 var indexSectionLabels =
@@ -34,6 +36,7 @@ var indexSectionLabels =
   5: "typedefs",
   6: "Enumeraciones",
   7: "Valores de enumeraciones",
-  8: "Grupos"
+  8: "Amigas",
+  9: "Grupos"
 };
 

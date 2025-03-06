@@ -40,7 +40,8 @@ var NAVTREE =
         [ "Funciones", "functions_func.html", null ],
         [ "Variables", "functions_vars.html", null ],
         [ "typedefs", "functions_type.html", null ],
-        [ "Enumeraciones", "functions_enum.html", null ]
+        [ "Enumeraciones", "functions_enum.html", null ],
+        [ "Funciones relacionadas", "functions_rela.html", null ]
       ] ]
     ] ]
   ] ]

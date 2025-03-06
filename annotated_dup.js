@@ -20,5 +20,12 @@ var annotated_dup =
       [ "RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", "dd/d7b/classvdk__render_1_1RenderManager" ],
       [ "RenderObject", "dc/d3d/classvdk__render_1_1RenderObject.html", "dc/d3d/classvdk__render_1_1RenderObject" ]
     ] ],
+    [ "vdk_scene_loader", "da/db6/namespacevdk__scene__loader.html", [
+      [ "ComponentData", "db/d3d/structvdk__scene__loader_1_1ComponentData.html", "db/d3d/structvdk__scene__loader_1_1ComponentData" ],
+      [ "EntityData", "d8/d6c/structvdk__scene__loader_1_1EntityData.html", "d8/d6c/structvdk__scene__loader_1_1EntityData" ],
+      [ "SceneCreator", "dc/df0/classvdk__scene__loader_1_1SceneCreator.html", null ],
+      [ "SceneData", "dc/dde/structvdk__scene__loader_1_1SceneData.html", "dc/dde/structvdk__scene__loader_1_1SceneData" ],
+      [ "SerializerLua", "d5/dec/classvdk__scene__loader_1_1SerializerLua.html", "d5/dec/classvdk__scene__loader_1_1SerializerLua" ]
+    ] ],
     [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ]
 ];

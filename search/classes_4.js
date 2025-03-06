@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['inputmanager_0',['InputManager',['../da/d0a/classvdk__input_1_1InputManager.html',1,'vdk_input']]]
+  ['hashfunction_0',['HashFunction',['../d4/dbc/structvdk__input_1_1Action_1_1HashFunction.html',1,'vdk_input::Action']]]
 ];

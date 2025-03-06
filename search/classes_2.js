@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['gameobject_0',['GameObject',['../df/db3/classvdk__EC_1_1GameObject.html',1,'vdk_EC']]]
+  ['entitydata_0',['EntityData',['../d8/d6c/structvdk__scene__loader_1_1EntityData.html',1,'vdk_scene_loader']]]
 ];
