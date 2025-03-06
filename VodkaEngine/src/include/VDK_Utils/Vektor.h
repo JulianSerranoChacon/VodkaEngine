@@ -16,7 +16,7 @@ class Vector3;
 
 class FMOD_VECTOR;
 
-namespace PxVec3
+namespace physx
 {
     class PxVec3;
 }
@@ -122,21 +122,21 @@ namespace vdk_Utils
         Vektor3 &operator=(const Ogre::Vector3 &other);
         Vektor3 &operator=(const CEGUI::Vector3 &other);
         Vektor3 &operator=(const FMOD_VECTOR &other);
-        Vektor3 &operator=(const PxVec3::PxVec3 &other);
+        Vektor3 &operator=(const physx::PxVec3 &other);
 
         // @brief Operador de suma de vectores.
         Vektor3 operator+(const Vektor3 &other) const;
         Vektor3 operator+(const Ogre::Vector3 &other) const;
         Vektor3 operator+(const CEGUI::Vector3 &other) const;
         Vektor3 operator+(const FMOD_VECTOR &other) const;
-        Vektor3 operator+(const PxVec3::PxVec3 &other) const;
+        Vektor3 operator+(const physx::PxVec3 &other) const;
 
         // @brief Operador de resta de vectores.
         Vektor3 operator-(const Vektor3 &other) const;
         Vektor3 operator-(const Ogre::Vector3 &other) const;
         Vektor3 operator-(const CEGUI::Vector3 &other) const;
         Vektor3 operator-(const FMOD_VECTOR &other) const;
-        Vektor3 operator-(const PxVec3::PxVec3 &other) const;
+        Vektor3 operator-(const physx::PxVec3 &other) const;
 
         // @brief Operador de multiplicación de vectores.
         Vektor3 operator*(const Vektor3 &other) const;
@@ -149,7 +149,7 @@ namespace vdk_Utils
         Vektor3 operator/(const Ogre::Vector3 &other) const;
         Vektor3 operator/(const CEGUI::Vector3 &other) const;
         Vektor3 operator/(const FMOD_VECTOR &other) const;
-        Vektor3 operator/(const PxVec3::PxVec3 &other) const;
+        Vektor3 operator/(const physx::PxVec3 &other) const;
 
         // @brief Operador de multiplicación de un vector por un escalar.
         Vektor3 operator*(float scalar) const;

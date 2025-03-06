@@ -1,8 +1,8 @@
 #include "Vektor.h"
 //#include <CEGUI/CEGUI.h>
-//#include <OgreVector3.h>
-//#include <PxPhysicsAPI.h>
-//#include <fmod.hpp>
+#include <OgreVector.h>
+#include <PxPhysicsAPI.h>
+#include <fmod.hpp>
 
 #include <cmath>
 
@@ -96,6 +96,17 @@ Vektor3 Vektor3::lerp(const Vektor3 &finalVector, float timeStep) const
                    _z + (finalVector._z - _z) * timeStep);
 }
 
+Vektor3 &Vektor3::operator=(const Vektor3 &other)
+{
+    _x = other.getX();
+    _y = other.getY();
+    _z = other.getZ();
+
+    return *this;
+
+
+}
+
 Vektor3 &Vektor3::operator=(const Ogre::Vector3 &other)
 {
     _x = other.x;
@@ -103,14 +114,14 @@ Vektor3 &Vektor3::operator=(const Ogre::Vector3 &other)
     _z = other.z;
     return *this;
 }
-
-Vektor3 &Vektor3::operator=(const CEGUI::Vector3 &other)
-{
-    _x = other.d_x;
-    _y = other.d_y;
-    _z = other.d_z;
-    return *this;
-}
+//
+//Vektor3 &Vektor3::operator=(const CEGUI::Vector3 &other)
+//{
+//    _x = other.d_x;
+//    _y = other.d_y;
+//    _z = other.d_z;
+//    return *this;
+//}
 
 Vektor3 &Vektor3::operator=(const FMOD_VECTOR &other)
 {
