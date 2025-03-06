@@ -10,10 +10,11 @@
 
 #include "Defs.h"
 
+namespace vdk_scene_loader {
+	class SerializerLua;
+}
 
 namespace vdk_EC {
-
-
 
 /**
 * @class SerializedObject
@@ -35,11 +36,13 @@ public:
 		char16_t, char32_t,
 		short, unsigned short, int, unsigned int,
 		long, unsigned long, long long, unsigned long long,
-		float, double, long double>;
+		float, double, long double, std::string>;
 
 	using AttributesMap = std::unordered_map<std::string, SerializedObject>;
 
-	~SerializedObject() {};
+	VDK_API SerializedObject();
+
+	VDK_API ~SerializedObject() {};
 
 
 	/**
@@ -67,11 +70,12 @@ public:
 		return map;
 	}
 	
+	
 
 private:
 
 	//constructor privado, solo el cargador de escenas puede crearlos
-	SerializedObject(bool basic, std::optional<BasicTypes> value, std::optional<AttributesMap> map);
+	VDK_API SerializedObject(bool basic, std::optional<BasicTypes> value, std::optional<AttributesMap> map);
 
 	//si el valor es un tipo basico o no
 	bool basic;
@@ -82,9 +86,9 @@ private:
 	//atributos de un dato complejo
 	std::optional<AttributesMap> map;
 
+public:
 
-
-	// TODO: friend SceneLoader class
+	friend class vdk_scene_loader::SerializerLua;
 
 };
 

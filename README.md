@@ -72,6 +72,10 @@ sequenceDiagram
 ### Física 🚀
 
 Este módulo gestionará la **simulación** en caso de que un juego lo requiera y hará la gestión de **colisiones** y enviará mensajes en caso de estas últimas.
+El modulo estará formado por dos clases principales **PhysicsManager** y **Rigidbody**.
+La clase **PhysicsManager**, un singleton que se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de escenas de Physx y de sus simulaciones físicas, con soporte para tener varias escenas.
+La clase **Rigidbody** es un wrapper de los propios rigidbodies de Physx, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc.
+La clase **Collider** encargada de lanzar eventos cuando se detecten colisiones y con colliders de diferentes formas. 
 
 ### EC 👾
 
@@ -113,7 +117,6 @@ la cual puede contener o un valor basico, o un map(nombreVariable/`SerializedObj
 con el objetivo de poder serializar structs propios y acceder a ellos en cascada.
 
 
-
 ### UI 📲
 
 Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como botones y texto en pantalla son competencia de este módulo.
@@ -129,6 +132,63 @@ Este módulo procesará los ficheros de escena (representados en formato LUA) y 
 ### Scripting 📜
 
 Para poder facilitar el uso del motor a otros usuarios este motor dará soporte para que se puedan desarrollar juegos usando el lenguaje de alto nivel LUA.
+
+### SceneLoader 
+#### Formato fichero LUA
+
+Cabe destacar que este formato esta abierto a futuros cambios
+
+``` fichero ejemplo
+
+Scene = { --tabla de la escena
+
+    Entidades = { --tabla donde se almacenan las entidades
+
+        E0 = { --cada entidad se define como E(N)
+
+            name = "EntidadX", --nombre entidad
+            isActive = true, --bool de entidad activa
+            id = 0, --Identificador unico entidad
+    
+            Componentes = { --tabla que almacena los componentes
+    
+                C0 = { --cada componente se define como C(N), dicho index es propio por entidad
+    
+                    className = "MyComponent", --nombre del componente especifico (RigidBody, Transform...)
+                    isEnable = true, --bool que indica si esta activo el componente
+                    id = 0, --Identificador unico componente
+    
+                    variablesConstructor = { --variables de inicializacion del componente, las que deberian pasarse al init
+    
+                    --Formato: 
+                      --name:nombre de la variable
+                      --value:valor de la variable, puede ser una tabla de valores u otras tablas
+                      --typeN:tipo de las variables en orden, por ejemplo un vector de enteros sera type0 vector y type1 int, asi con todos los tipos. Para tipos que puedan almacenar tipos distintos, se usara una notacion aun por establecer
+                        float = {name = "velocity", value = 22.432, type0 = "float" },
+                        string = {name = "name", value = "nombreCosa", type0 = "string"},
+                        bool = {name = "isReady", value = false, type0 = "bool"},
+                        int = {name = "jumpForce", value = 3, type0 = "int"},
+                        vector = {name = "position", value = {12, 45, 67}, type0 = "vector", type1 = "int"},
+                        vector2 = {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"}
+    
+                    }
+    
+                }
+    
+            }
+    
+        }
+
+    }
+    
+
+}
+
+```
+
+#### Especificaciones de las clases
+- La clase serializerLua es la que se encarga de leer los ficheros lua y pasar la información con el formato de structs a sceneCreator.
+- SceneCreator se encarga de crear instancias vacias de los elemntos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador.
 
 ### Utils 🔨
 
@@ -152,7 +212,7 @@ cmake 3.31.5
 | Render 📷     | OOgre3D          |          v14.3.4                                               |
 | Input 🎮      | SDL2   |               2.30.12-Release                                                        |
 | Física 🚀   | Phsyx              |                                                       |
-| Sonido 🎧    | FMOD              |                                                        |
+| Sonido 🎧    | FMOD              |  2.03.06                                                      |
 | Scripting 📜 | LUABridge, LUA    |                                                        |
 | UI 📲        | cegui               |         v0-8-7                           |
 | Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |      |

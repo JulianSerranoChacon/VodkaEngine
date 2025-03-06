@@ -129,7 +129,7 @@ private:
 	//Metodo auxiliar
 
 	//devuelve true si el componente esta activo en la escena
-	//el componente esta enabled, su gameObject esta activo, y su gameObject esta activo en la jerarquía
+	//el componente esta enabled, su gameObject esta activo, y su gameObject esta activo en la jerarquï¿½a
 	inline bool isComponentEnabledInScene(Component* comp)
 	{
 		return comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy;
@@ -305,7 +305,7 @@ private:
 		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
 		std::vector<std::pair<uid_t, std::string>> toBeDeleted;
 
-		//componentes que se deben añadir este frame
+		//componentes que se deben aï¿½adir este frame
 		std::vector<Component*> newComponents;
 
 		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
@@ -334,17 +334,19 @@ private:
 
 	//CLASES FRIEND
 
+	
+	
 	//para llamar a add/remove/get/has component
 	friend GameObject;
-
+	
 	//para que pueda llamar a enable 
 	friend Component;
-
+	
 	//para que pueda llamar a change layer
 	friend Component_UI;
-
-	// TODO: friend SceneLoader class
+	
 	//para que pueda llamar a addComponent y a createGameObject
+	//friend class FileLoader;
 
 #pragma endregion
 

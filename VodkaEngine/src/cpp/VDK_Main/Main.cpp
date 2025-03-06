@@ -11,6 +11,8 @@
 #include "VDK_SceneLoader/SceneLoaderMain.h"
 #include "VDK_EC/EC_Main.h"
 
+//Test del wrapper de window
+#include "VDK_Render/Window.h"
 
 #include <iostream>
 #include <fstream>
@@ -114,12 +116,15 @@ void dirtyTest()
     vdk_UI::helloUI();
 
 
-    vdk_render::RenderManager render;
-    render.initRender();    //lo inicializamos
-    render.setUpMockScene();    //solo para q se vea alguna escena
-    vdk_render::helloRender();
+    vdk_render::RenderManager* render;
+    render = vdk_render::RenderManager::getInstance();
 
-    auto window = render.getWindow();
+    //TEMP: pasa la ventana al render de ogre
+    render->setWindowHandle(input.getWindowHandle());
+
+    render->initRender();    //lo inicializamos
+    render->setUpMockScene();    //solo para q se vea alguna escena
+    vdk_render::helloRender();
 
     /*
     vdk_physics::helloPhysics();
@@ -133,14 +138,14 @@ void dirtyTest()
 
     vdk_EC::helloEC();
 
-    input.init();
+    //input.init();
 
 
     std::ifstream file("Assets/fichero.txt");
     while (true)
     {
         input.update();
-        render.renderFrame();
+        render->renderFrame();
     }
 
 
@@ -174,7 +179,7 @@ void loadConfig()
 {
     std::ifstream file("vdk_engine.cfg"); // Cambia esto al nombre real del archivo
     if (!file) {
-        std::cerr << "No se pudo abrir el archivo de configuración." << std::endl;
+        std::cerr << "No se pudo abrir el archivo de configuraciï¿½n." << std::endl;
     }
 
     std::string line;
@@ -202,7 +207,7 @@ void loadDll()
 
     if (!hModule) {
         std::cerr << "Error al cargar la dll del juego con nombre: " << configData["gameDllName"] 
-            << " CódigoError: " << GetLastError() << std::endl;
+            << " Cï¿½digoError: " << GetLastError() << std::endl;
 
         return;
     }
@@ -212,7 +217,7 @@ void loadDll()
     
 
     if (!miFuncion) {
-        std::cerr << "Error al obtener la función. Código: " << GetLastError() << std::endl;
+        std::cerr << "Error al obtener la funciï¿½n. Cï¿½digo: " << GetLastError() << std::endl;
         FreeLibrary(hModule);
         return;
     }
