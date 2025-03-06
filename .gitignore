@@ -1,6 +1,7 @@
 
 #Directorio oculto de visual studio
 .vs/
+.vscode/
 
 #Directorios de archivos temporales (propios)
 tmp/
@@ -11,7 +12,7 @@ lib/
 
 #Archivos de log
 *.log
-
+*.tlog
 #archivos generables que van dentro de la carpeta build
 *.exe
 *.dll

@@ -1,0 +1,392 @@
+#pragma once
+
+
+
+#include "Scene.h"
+#include "ComponentFactory.h"
+
+
+namespace vdk_EC {
+
+
+	Scene::Scene()
+	{
+		//inicializar con el numero de tipos a usar
+		_compDataGenericList.resize((int)CompType::UPDATE);
+	}
+
+	Scene::~Scene()
+	{
+		//borrar todos los elementos de la escena
+
+	}
+
+	//metodo auxiliar para obtener el tipo de un componente a partir de su nombre
+	CompType Scene::getCompType(std::string name)
+	{
+		for (int i = 0; i < compNames.size(); i++) {
+			for (auto s : compNames[i]) {
+				if (s == name) return (CompType)i;
+			}
+		}
+		//si no coincide con ninguno es update
+		return CompType::UPDATE;
+	}
+
+	Scene::CompDataGeneric& Scene::getCompData(CompType compType, Component* component)
+	{
+		if (compType == CompType::UI) {
+			//obtener la layer
+
+			ui_layer_t layer = dynamic_cast<Component_UI*>(component)->getLayer();
+
+			return _compDataUI.at(layer);
+		}
+		else {
+
+			int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
+
+			return _compDataGenericList[index];
+		}
+	}
+
+	void Scene::initSerializedFields()
+	{
+	}
+
+	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a OnDestroy
+	void Scene::deleteComponents(componentList& enabled, componentList& disabled, std::vector<std::pair<uid_t, std::string>>& toBeDeleted)
+	{
+
+		for (auto comp : toBeDeleted) {
+
+			componentList* list = nullptr;
+
+			//buscar a que lista pertenece el componente
+			auto it = enabled.find(comp.first);
+
+			if (it != enabled.end()) {
+
+				list = &enabled;
+			}
+			else {
+
+				it = disabled.find(comp.first);
+
+				if (it != disabled.end()) {
+					list = &disabled;
+				}
+			}
+
+			//si el componente pertenece a una lista eliminarlo
+			if (list != nullptr) {
+
+				//destruir el propio componente con la factoria
+				ComponentFactory::Instance().destroyComponent(comp.second, it->second);
+
+				//eliminarlo de la lista correspondiente
+				list->erase(it);
+			}
+
+		}
+
+		//refrescamos la lista de toBeDeleted
+		toBeDeleted.clear();
+
+	}
+
+	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o OnEnable
+	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*> newComponents)
+	{
+		for (auto comp : newComponents) {
+
+			//solo si se cumplen las 3 esta activo
+			if (comp->isEnabled() && comp->_gameObject->isActive() && comp->_gameObject->isActiveInHierarchy()) {
+
+				//agregar a lista de enabled
+				enabled.insert({ comp->_uid,comp });
+			}
+			else {
+				//agregar a lista de disabled
+				disabled.insert({ comp->_uid,comp });
+			}
+		}
+	}
+
+
+	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
+	void Scene::changeEnableStateComponents(componentList& enabled, componentList& disabled, std::unordered_set<uid_t> toChangeEnableState)
+	{
+
+		for (uid_t id : toChangeEnableState) {
+
+			//buscar el compoente en los enabled
+			auto it = enabled.find(id);
+
+			//si no lo encuentra
+			if (it == enabled.end()) {
+
+				//buscarlo en los disabled
+				it = disabled.find(id);
+				
+				//si no lo encuentra
+				if (it == disabled.end()) {
+
+					//el componente no esta en ninguna lista (p.e: ha sido destruido)
+					//no hacer nada
+					continue;
+				}
+			}
+
+			//aqui es seguro que el componente existe
+			Component* comp = it->second;
+
+			bool isEnabled = isComponentEnabledInScene(comp);
+
+			//quitar de una lista y insertar en la otra
+			//si no se puede quitar o insertar no pasa nada porque las operaciones fallan pero no modifican el mapa
+			if (isEnabled) {
+				disabled.erase(id);
+				enabled.insert({id,comp});
+			}
+			else {// disabled
+				enabled.erase(id);
+				disabled.insert({ id,comp });
+			}
+
+		}
+
+	}
+
+	bool Scene::isComponentEnabledInScene(Component* comp)
+	{
+		return comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy;
+	}
+
+	
+	void Scene::destroyGameObject(GameObject* gameObject)
+	{	
+		//si el objeto ya esta destruido, no se hace nada
+		if (!gameObject->_alive) return;
+
+		//indicar que estamos destruyendo el objeto
+		gameObject->_alive = false;
+
+		//destruccion de sus componentes
+		for (auto comp : gameObject->_components) {
+
+			//quitar todos sus componentes (llamando a onDisable y onDestroy)
+			removeComponent(comp.first, gameObject);
+		}
+		
+		//destruccion del propio GameObject
+		//agregarse a la cola de destruccion de gameObjects? 
+		//destruir sus hijos tambien (el onDestroy de transform deberia encargarse de esto)
+
+
+	}
+
+	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
+	void Scene::setActive(GameObject* gameObject, bool active)
+	{
+		//si el gameObject esta muerto, no hacer nada
+
+		if (!gameObject->_alive) return;
+
+		//para cada componente, llamar a onEnable/onDisable si es necesario
+		for (auto compIt : gameObject->_components) {
+
+			Component* comp = compIt.second;
+
+			CompType compType = getCompType(compIt.first);//first es typeName
+
+			CompDataGeneric compData = getCompData(compType, comp);
+
+			//si estaba activo
+			if (gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled) {
+
+				//si lo desactiva
+				if (!active) {
+					comp->onDisable();
+
+					//agregar a la lista de toEnable/toDisable
+					compData.toChangeEnableState.insert({ comp->_uid });
+				}
+			}
+			else {
+
+				//si estaba desactivado...
+
+				//si con el nuevo cambio estaria activado
+				if (gameObject->_activeInHierarchy && active && comp->_enabled) {
+				
+					comp->onEnable();
+
+					//agregar a la lista de toEnable/toDisable
+					compData.toChangeEnableState.insert({ comp->_uid });
+
+				}
+			}
+
+		}
+
+		//setActive 
+		gameObject->_active = active;
+
+	}
+
+	void Scene::setEnable(Component* comp, bool enabled)
+	{
+		CompDataGeneric compData = getCompData(comp->_myType, comp);
+
+		//si el componente estaba activo
+		if (comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
+
+			//si lo desactivamos
+			if (!enabled) {
+				
+				comp->onDisable();
+
+				compData.toChangeEnableState.insert({ comp->_uid });
+
+			}
+		}
+		else //si el componente no estaba activo
+		{
+
+			//si lo activamos
+			if (enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
+
+				comp->onEnable();
+
+				compData.toChangeEnableState.insert({ comp->_uid });
+			}
+		}
+
+		//actualizar el estado del componente
+		comp->_enabled = enabled;
+
+	}
+
+	void Scene::changeLayer(Component* component, ui_layer_t newLayer)
+	{
+	}
+
+
+#pragma region Funciones componentes con string 
+
+
+
+	//esta funcion no deberia poder llamarse desde fuera del cargador de escenas
+	//crea el componente y guarda el serializedObject en un map
+	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map)
+	{
+		//usamos false para NO llamar a awake y start
+		Component* comp = addComponent(typeName, gameObject,false);
+
+		//insertar en el map uid/serializedObject
+		comp->_uid;
+	
+		return comp;
+	}
+
+
+
+	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, bool init)
+	{
+		auto& list = gameObject->_components;
+		auto comp = list.find(typeName);
+
+		//si el componente esta en la lista
+		if (comp != list.end()) {
+
+			//si el componente ya esta en la lista devolvemos nullptr, y no hacemos nada
+			//si el usuario quiere agregar un nuevo componente del mismo tipo , debe hacer remove y despues add
+			//de esta manera es consciente de cuando se esta eliminando un componente 
+			// y tambien responsable de llamadas a OnDestroy
+			return nullptr;
+		}
+		//si el componente no estaba en la lista del gameObject
+
+		//IMPORTANTE: crear el componente usando la factory
+		Component* newComponent =  ComponentFactory::Instance().createComponent(typeName);
+
+		CompType compType = getCompType(typeName);
+
+		newComponent->_gameObject = gameObject;
+		newComponent->_myType = compType;
+
+		//agregar el componente a la lista de componentes de la entidad 
+		//despues de addComponent se espera que getComponent devuelva el componente
+
+		gameObject->_components.insert({typeName,newComponent });
+
+		//agregar el componente a lista de new components
+
+		CompDataGeneric compData = getCompData(compType, newComponent);
+
+		compData.newComponents.push_back(newComponent);
+
+		//solo llamar a las funciones de inicializacion si nos lo indican
+		if (init) {
+			newComponent->awake();
+			newComponent->start();
+		}
+
+		//devolvemos el componente que acabaos de crear
+		return newComponent;
+	}
+
+	void Scene::removeComponent(std::string const& typeName, GameObject* gameObject)
+	{
+		auto& list = gameObject->_components;
+		auto comp = list.find(typeName);
+
+		//si el componente esta en la lista
+		if (comp != list.end()) {
+
+			//obtenemos el tipo/grupo de componentes al que pertenece este componente
+			CompType compType = getCompType(typeName);
+			uid_t compUID = comp->second->_uid;
+			
+			CompDataGeneric compData = getCompData(compType, comp->second);
+
+			compData.toBeDeleted.push_back({ compUID, typeName });
+
+
+			//se ejecuta su onDisable y onDestroy
+			comp->second->onDisable();
+			comp->second->onDestroy();
+
+			//se marca el componente como muerto
+			comp->second->_alive = false;
+
+			//se quita de la lista de componentes de la entidad
+			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
+			gameObject->_components.erase(comp);
+		}
+
+		//si el componente no esta en la lista, no hacemos nada
+	}
+
+	Component* Scene::getComponent(std::string const& typeName, GameObject* gameObject)
+	{
+		auto& list = gameObject->_components;
+		auto comp = list.find(typeName);
+
+		return comp != list.end() ? comp->second : nullptr;
+	}
+
+	bool Scene::hasComponent(std::string const& typeName,const GameObject* gameObject) const
+	{
+		return gameObject->_components.find(typeName) != gameObject->_components.end();
+	}
+
+
+#pragma endregion
+
+
+	
+
+	
+}

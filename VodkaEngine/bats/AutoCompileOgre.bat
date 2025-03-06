@@ -1,9 +1,6 @@
 @echo off
 setlocal
 
-:: Descarga OGRE y lo pone en la carpeta dependencies\ogre\src
-:: Luego crea la carpeta ogre\build donde se almacenará el ogre compilado
-
 :: Tipo de configuracion Release o Debug y con un guión la configuracion
 
 :: valores por defecto
