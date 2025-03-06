@@ -25,9 +25,15 @@
 
 namespace vdk_EC {
 
-
-
-
+/**
+* @class Scene
+* @brief clase que gestiona una escena de juego
+* 
+* Se encarga de almanecenar las listas de componentes y de entidades,
+* asi como de llamar a los metodo inmediatos de los componentes como por ejemplo
+* onEnable/onDisable , onDestroy, awake, start ...
+* No realiza ninguna llamada a update, lateUpdate o fixedUpdate
+*/
 VDK_API class Scene {
 
 
@@ -37,68 +43,6 @@ public:
 	//cuando sean privados quitar VDK_API
 	VDK_API Scene();
 	VDK_API ~Scene();
-
-
-	//para las listas de componentes usamos un hashmap id -> componente
-	//asi podemos buscar los componentes en O(1) para eliminarlos y cambiarlos de lista
-	//los recorridos siguen siendo O(n)
-	//nos ahorramos tener que buscar que entidades tienen que componentes en cada frame
-	using componentList = std::unordered_map<uid_t, Component*>;
-
-
-
-	//nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
-	std::vector<std::set<std::string>> compNames = {
-		{"class vdk_physics::Rigidbody"},//PHYSICS
-		{"class vdk_render::Mesh3D","class vdk_render::Animator"},//RENDER
-		{"class vdk_UI::Button"},//UI
-		//else : UPDATE
-	};
-
-	//obtener el tipo/grupo de componente al que pertence, a partir de la propia clase
-	template<typename T>
-	CompType getCompType() {
-
-		auto name = typeid(T).name();
-		return getCompType(name);
-	}
-
-	//obtener el tipo/grupo de componente al que pertence, a partir de un string
-	CompType getCompType(std::string name);
-
-
-	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
-	struct CompDataGeneric {
-
-		//lista de componentes actuales en la escena (activos e inativos)
-		componentList enabledComponents;
-		componentList disabledComponents;
-		
-		//componentes que se deben eliminar este frame
-		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
-		std::vector<std::pair<uid_t,std::string>> toBeDeleted;
-
-		//componentes que se deben añadir este frame
-		std::vector<Component*> newComponents;
-
-		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
-		//al final del frame se recorre la lista garantizando que pertenecen a la lista correspondiente
-		std::unordered_set<uid_t> toChangeEnableState;
-	};
-
-
-	CompDataGeneric& getCompData(CompType compType, Component* component);
-
-	//lista para componentes PHYSICS,RENDER,UPDATE
-	std::vector<CompDataGeneric> _compDataGenericList;
-
-	//informacion asociada a los componentes de la UI
-	//caso especial porque tienen que estar ordenados por su layer
-	std::map<ui_layer_t, CompDataGeneric> _compDataUI;
-
-	//lista de gameObjects actuales (necesaria para find(name) entre otros )
-	std::unordered_map<uid_t, GameObject*> _gameObjectList;
-
 
 	/*
 	EXPLICACION de para que queremos las listas de componentes en cada caso
@@ -122,13 +66,6 @@ public:
 		el resto de componentes, llama a su update,lateupdate, fixed update... constantemente (en el bucle de juego)
 	*/
 
-
-	//problemas:
-	//- duplicacion de listas (scenes y GameObjects)
-	//- eliminacion de los componentes de ambas listas -> lo solucionamos con uids
-
-
-
 	/*
 	lista de prefabs global?
 
@@ -138,8 +75,6 @@ public:
 	gestion de layers de UI
 	
 	*/
-
-
 
 	//deberia ser privada
 	inline GameObject* addGameObject() {
@@ -155,6 +90,8 @@ public:
 	}
 
 private:
+
+#pragma region Metodos
 
 
 #pragma region Gestion de metodos GameObject/Component 
@@ -319,8 +256,83 @@ private:
 #pragma endregion
 
 
-	//CLASES FRIEND
+#pragma region Metodos auxiliares compType/compData
 
+
+
+	//obtener el tipo/grupo de componente al que pertence, a partir de la propia clase
+	template<typename T>
+	CompType getCompType() {
+
+		auto name = typeid(T).name();
+		return getCompType(name);
+	}
+
+	//obtener el tipo/grupo de componente al que pertence, a partir de un string
+	CompType getCompType(std::string name);
+
+	CompDataGeneric& getCompData(CompType compType, Component* component);
+
+#pragma endregion
+
+
+#pragma endregion
+
+#pragma region Definiciones internas 
+
+	//para las listas de componentes usamos un hashmap id -> componente
+	//asi podemos buscar los componentes en O(1) para eliminarlos y cambiarlos de lista
+	//los recorridos siguen siendo O(n)
+	//nos ahorramos tener que buscar que entidades tienen que componentes en cada frame
+	using componentList = std::unordered_map<uid_t, Component*>;
+
+	//nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
+	std::vector<std::set<std::string>> compNames = {
+		{"class vdk_physics::Rigidbody"},//PHYSICS
+		{"class vdk_render::Mesh3D","class vdk_render::Animator"},//RENDER
+		{"class vdk_UI::Button"},//UI
+		//else : UPDATE
+	};
+
+	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
+	struct CompDataGeneric {
+
+		//lista de componentes actuales en la escena (activos e inativos)
+		componentList enabledComponents;
+		componentList disabledComponents;
+
+		//componentes que se deben eliminar este frame
+		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
+		std::vector<std::pair<uid_t, std::string>> toBeDeleted;
+
+		//componentes que se deben añadir este frame
+		std::vector<Component*> newComponents;
+
+		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
+		//al final del frame se recorre la lista garantizando que pertenecen a la lista correspondiente
+		std::unordered_set<uid_t> toChangeEnableState;
+	};
+
+#pragma endregion
+
+#pragma region Variables 
+
+	//lista para componentes PHYSICS,RENDER,UPDATE
+	std::vector<CompDataGeneric> _compDataGenericList;
+
+	//informacion asociada a los componentes de la UI
+	//caso especial porque tienen que estar ordenados por su layer
+	std::map<ui_layer_t, CompDataGeneric> _compDataUI;
+
+	//lista de gameObjects actuales (necesaria para find(name) entre otros )
+	std::unordered_map<uid_t, GameObject*> _gameObjectList;
+
+#pragma endregion
+
+
+#pragma region Clases friend
+
+	//CLASES FRIEND
 
 	//para llamar a add/remove/get/has component
 	friend GameObject;
@@ -334,7 +346,9 @@ private:
 	// TODO: friend SceneLoader class
 	//para que pueda llamar a addComponent y a createGameObject
 
-};
+#pragma endregion
+
+}; //end class Scene
 
 
 #pragma region Metodos de GameObject , Component y ComponentUI
