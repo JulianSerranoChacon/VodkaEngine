@@ -34,8 +34,8 @@ VDK_API class Scene {
 public:
 
 	//deben ser privados para gestionarse solo con loadScene y unloadScene
-	Scene();
-	~Scene();
+	VDK_API Scene();
+	VDK_API ~Scene();
 
 
 	//para las listas de componentes usamos un hashmap id -> componente

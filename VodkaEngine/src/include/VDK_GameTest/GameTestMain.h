@@ -13,11 +13,7 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include "TestComponent.h"
 
-#include <iostream>
-
-#include <VDK_EC/ComponentFactory.h>
 
 
 

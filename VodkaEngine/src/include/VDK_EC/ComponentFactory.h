@@ -52,7 +52,7 @@ public:
     /**
     * @brief singleton de la clase 
     */
-    static ComponentFactory& Instance();
+    VDK_API static ComponentFactory& Instance();
 
     //template para registrar componentes automaticamente, se usara en el init del game
 

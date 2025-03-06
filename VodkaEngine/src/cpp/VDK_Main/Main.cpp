@@ -20,6 +20,7 @@
 #include <Windows.h>
 
 #include <VDK_EC/ComponentFactory.h>
+#include <VDK_EC/Scene.h>
 
 //config data
 std::unordered_map<std::string, std::string> configData;

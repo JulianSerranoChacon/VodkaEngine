@@ -1,6 +1,14 @@
 #pragma once
 #include "GameTestMain.h"
 
+
+#include <iostream>
+
+#include <VDK_EC/ComponentFactory.h>
+
+#include "TestComponent.h"
+
+
 void registerComponents(){
 
 
