@@ -8,6 +8,17 @@ if exist "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" 
     exit /b 1
 )
 
+set BUILD_DIR=%~dp0\..\build
+set LIB_DIR=%~dp0\..\lib
+
+if not exist "%BUILD_DIR%" (
+    mkdir "%BUILD_DIR%"
+)
+
+if not exist "%LIB_DIR%" (
+    mkdir "%LIB_DIR%"
+)
+
 :: La ubicacion de la developer cmd de visual studio
 set VsDevCmd="%InstallDir%\Common7\Tools\VsDevCmd.bat"
 
@@ -18,4 +29,6 @@ set VsDevCmd="%InstallDir%\Common7\Tools\VsDevCmd.bat"
 start cmd /c "call %VsDevCmd% && AutoCompileLua.bat Debug x64"
 start cmd /c "call %VsDevCmd% && AutoCompileSDL.bat Debug x64"
 start cmd /c "call %VsDevCmd% && AutoCompileOgre.bat Debug x64"
+start cmd /c "call %VsDevCmd% && AutoCompileCegui.bat Debug x64"
 start cmd /c "call %VsDevCmd% && call AutoCompilePhysx.bat Debug"
+
