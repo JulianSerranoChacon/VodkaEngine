@@ -72,6 +72,9 @@ sequenceDiagram
 ### Física 🚀
 
 Este módulo gestionará la **simulación** en caso de que un juego lo requiera y hará la gestión de **colisiones** y enviará mensajes en caso de estas últimas.
+El modulo estará formado por dos clases principales **PhysicsManager** y **Rigidbody**.
+La clase **PhysicsManager** se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de una escena de Physx y de su simulación física, lo que da soporte a que pueda haber varias escenas simultáneamente con varias instancias de esta clase.
+La clase **Rigidbody** es un componente que hace de wrapper de los propios rigidbodies de Physx, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc.
 
 ### EC 👾
 
