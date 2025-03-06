@@ -3,6 +3,7 @@
 #include <string>
 
 #include <SDL.h>
+#include <SDL_syswm.h>
 #include <SDL_events.h>
 
 #include "Action.h"
@@ -28,7 +29,19 @@ void vdk_input::InputManager::init()
         vdk_debug::error(SDL_GetError());
     }
     // SDL_CreateWindowFrom(win);
-    SDL_CreateWindow("TestWindow", 200, 200, 400, 300, NULL);
+    SDL_Window *win =  SDL_CreateWindow("TestWindow", 200, 200, 1024, 576, NULL);
+
+    // Get the window id
+    SDL_SysWMinfo info;
+    SDL_VERSION(&info.version);
+    SDL_GetWindowWMInfo(win, &info);
+
+    // Save window parameters
+    _windowHandle = info.info.win.window;
+
+    
+
+
 
     // Comprobacion y conexion de los mandos conectados al ordenador
     if(SDL_NumJoysticks() > 0)
