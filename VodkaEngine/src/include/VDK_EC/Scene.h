@@ -310,7 +310,7 @@ private:
 	bool hasComponent(std::string const& typeName,const GameObject* gameObject) const;
 
 
-	// TODO: friend SceneLoader class
+	//friend class FileLoader;
 	friend GameObject;
 
 	//para que pueda llamar a enable
