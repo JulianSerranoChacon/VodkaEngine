@@ -1,0 +1,19 @@
+#pragma once
+
+#include "SerializedObject.h"
+
+
+
+namespace vdk_EC {
+
+
+SerializedObject::SerializedObject(bool basic, std::optional<BasicTypes> value, std::optional<AttributesMap> map)
+	:basic(basic), value(value),map(map) //implementar move semantics?
+{
+
+}
+
+
+
+}
+

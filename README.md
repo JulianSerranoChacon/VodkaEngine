@@ -2,7 +2,11 @@
 
 # Arquitectura
 
-El motor se compone de varios módulos (*dll implicitas*), el motor carga la *.dll* dodne está el código del juego. Cada módulo se encargará de una apratado referente a la ejecución del juego o contendrán código auxiliar para falilitar el desarrollo a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI o Scripts.** Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
+El motor se compone de varios módulos (*dll implicitas*), 
+el motor carga la *.dll* donde está el código del juego. 
+Cada módulo se encargará de un apartado referente a la ejecución del
+juego o contendrán código auxiliar para facilitar el desarrollo
+ a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI o Scripts.** Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
 
 ## Estructura de la solución
 
@@ -44,7 +48,26 @@ Este módulo se encargará de gestionar la entrada para la interacción en los j
 
 #### Diseño del módulo
 El modulo se compondrá de varias clases: Input Manager, Action, ActionMap.
-La clase **input mánager** se encargará de captar los eventos de SDL para comprobar si deben ser procesados através del **ActionMap** quien relacionará los botones con las **Action** las cuales se encargarán de informar a sus funciones asociadas el contexto necesario.
+La clase **`InputManager`** se encargará de captar los eventos de SDL através de `SDL_PollEvents` para comprobar si deben ser procesados através del **`ActionMap`** o se delegará su procesado a otro módulo como sucedería en el caso de un **evento de ventana**. El **`ActionMap`** relacionará los botones con las **`Action`** através de varios mapas, que varían según el tipo de interaccion (botones del ratón, botones del mando, teclas, etc.).
+
+Las **`Action`** se encargan de conservar el estado del input del que van a informar, existen 3 modalidades de informacion **BUTTON**, **VALUE** y **AXIS**:
+- **BUTTON**: indica si el input está "pulsado" 
+- **VALUE**: la action tomará un valor entre 0 y 1 para informar del estado
+- **AXIS**: pensado para procesar los sticks de un mando
+
+La clase **`Action`** contiene tambien una esctructura especial para el estado del raton que se actualiza en su movimiento y en las pulsaciones de sus botones
+
+Tras haber consumido todos los eventos que ha captado `SDL_PollEvents` indicará as **`Action`** que actualicen su estado a las **`ActionCall`** asociadas y que estén marcadas como pendientes de actualizar
+
+
+```mermaid
+sequenceDiagram
+    SDL_Poll-->>ActionMap: SDL_Event, Binding
+    ActionMap-->>Action: Event Data
+    Action-->>ActionCall: ActionContext
+
+
+```
 
 ### Física 🚀
 
@@ -52,7 +75,44 @@ Este módulo gestionará la **simulación** en caso de que un juego lo requiera 
 
 ### EC 👾
 
-Sobre este módulo se fundamenta el paradigma sobre el que se desarrollarán los juegos, cada objeto de la escena será una **entidad** a la cual se le atribuirán propieades através de **componentes**. Se dispondrá de una serie de **componentes** básicos que facilitarán la labor del desarrollador y servirán de interfaz de cara a interacturar con partes de los módulos del motor. El resto de componentes que se quieran crear se harán usando LUA como lenguaje de scripting.
+Sobre este módulo se fundamenta el paradigma sobre el que se
+desarrollarán los juegos, cada objeto de la escena será una
+**entidad** a la cual se le atribuirán propieades através de
+**componentes**. Se dispondrá de una serie de **componentes**
+básicos que facilitarán la labor del desarrollador y servirán
+de interfaz de cara a interacturar con partes de 
+los módulos del motor. El resto de componentes que 
+se quieran crear se harán heredando de la clase `Component` en 
+c++ y también se podra usar LUA como lenguaje de scripting.
+
+#### Detalles del modulo
+
+La actualizacion de los componentes se hara 
+**recorriendo directamente los componentes** (en lugar de recorrer las entidades y despues los componentes), por lo tanto la escena tendrá los **componentes agrupados en listas segun su tipo** (update,render,physics,UI...).
+
+Los componentes tienen **2 metodos de inicializacion** (`awake` y `start`) que se llaman inmediatamente al crear el componentes
+
+Los componentes tienen **1 metodo de destruccion** (`onDestroy`) que se llama inmediatamente al destruir el componente
+
+Los componentes tienen **metodos de activacion y desactivacion** (`onEnable`/`onDisable`) que se llaman cada vez que los componentes cambian su estado de activacion
+
+Los componentes tienen **3 metodos de actualizacion** 
+(`update`,`lateUpdate`,`fixedUpdate`) 
+que se llaman constantemente en el bucle principal de juego 
+si el componente esta activado. `Update` y `lateUpdate` son llamados todos los frames
+mientras que fixedUpdate es llamado cada una cantidad fija de tiempo 
+(FIXED_DELTA_TIME)
+
+La clase component hereda de `Serializable`, una interfaz que implementa un metodo de inicializacion 
+para los datos serializados. Dicho metodo tendra que ser **programado por el usuario** para cada componente
+y se llamara unicamente cuando se carga la escena. El metodo recibe un map(nombreVariable/`SerializedObject`) 
+con los datos de inicializacion para cada variable
+
+Los datos de inicializacion estan dentro de un objeto de la clase `SerializedObject`, 
+la cual puede contener o un valor basico, o un map(nombreVariable/`SerializedObject`),
+con el objetivo de poder serializar structs propios y acceder a ellos en cascada.
+
+
 
 ### UI 📲
 
