@@ -1,5 +1,5 @@
 # VodkaEngine
-
+[Documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/)
 # Arquitectura
 
 El motor se compone de varios módulos (*dll implicitas*), 
@@ -72,6 +72,9 @@ sequenceDiagram
 ### Física 🚀
 
 Este módulo gestionará la **simulación** en caso de que un juego lo requiera y hará la gestión de **colisiones** y enviará mensajes en caso de estas últimas.
+El modulo estará formado por dos clases principales **PhysicsManager** y **Rigidbody**.
+La clase **PhysicsManager** se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de una escena de Physx y de su simulación física, lo que da soporte a que pueda haber varias escenas simultáneamente con varias instancias de esta clase.
+La clase **Rigidbody** es un componente que hace de wrapper de los propios rigidbodies de Physx, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc.
 
 ### EC 👾
 
@@ -140,20 +143,25 @@ Módulo donde se ejecuta el bucle principal del motor. Además de ser el módulo
 
 El bucle del motor llamará a las actualizaciones de los módulos pertinentes estos son: **Físicas, Render, EC, Input y UI**.
 
+## Software necesario
+
+SDK Windows 10 10.0.22621.0
+cmake 3.31.5
+
 ## Tabla de dependencias con librerías externas
 
-| Módulo       | Librería                                                                 |
-| ------------- | ------------------------------------------------------------------------- |
-| Render 📷     | OOgre3D                                                                   |
-| Input 🎮      | SDL2                                                                      |
-| Física 🚀   | Phsyx                                                                     |
-| Sonido 🎧    | FMOD                                                                      |
-| Scripting 📜 | LUABridge, LUA                                                            |
-| UI 📲        | SDL2                                                                      |
-| Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |
-| SceneLoader   | LUA                                                                       |
-| EC 👾        | -                                                                         |
-| Utils 🔨     | -                                                                         |
-| Main 💡      | -                                                                         |
+| Módulo       | Librería          |   Versión                                               |
+| ------------- | -----------------|------------------------------------------------------- |
+| Render 📷     | OOgre3D          |          v14.3.4                                               |
+| Input 🎮      | SDL2   |               2.30.12-Release                                                        |
+| Física 🚀   | Phsyx              |                                                       |
+| Sonido 🎧    | FMOD              |                                                        |
+| Scripting 📜 | LUABridge, LUA    |                                                        |
+| UI 📲        | cegui               |         v0-8-7                           |
+| Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |      |
+| SceneLoader   | LUA       |                                                                |
+| EC 👾        | -         |                                                                |
+| Utils 🔨     | -           |                                                              |
+| Main 💡      | -          |                                                               |
 
 Este documneto se irá rellenando según se vallan estrucutrando los más módulos
