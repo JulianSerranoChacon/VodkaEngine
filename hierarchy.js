@@ -13,6 +13,7 @@ var hierarchy =
     ] ],
     [ "vdk_input::Action::MouseStatus", "d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html", null ],
     [ "vdk_render::RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", null ],
+    [ "vdk_render::RenderObject", "dc/d3d/classvdk__render_1_1RenderObject.html", null ],
     [ "vdk_EC::Scene", "df/d75/classvdk__EC_1_1Scene.html", null ],
     [ "vdk_EC::Serializable", "d7/d94/classvdk__EC_1_1Serializable.html", [
       [ "vdk_EC::Component", "d1/d2e/classvdk__EC_1_1Component.html", [

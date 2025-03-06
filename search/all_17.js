@@ -6,6 +6,7 @@ var searchData=
   ['_7einputmanager_3',['~InputManager',['../da/d0a/classvdk__input_1_1InputManager.html#accdd267d351d130bb19585f42df3b829',1,'vdk_input::InputManager']]],
   ['_7emycomponent_4',['~MyComponent',['../d9/d3a/classvdk__EC_1_1MyComponent.html#abe2fd193817c3bce15ae45e3328fa5f6',1,'vdk_EC::MyComponent']]],
   ['_7erendermanager_5',['~RenderManager',['../dd/d7b/classvdk__render_1_1RenderManager.html#a843aab44334d7b3d9e6f759b36eba5bb',1,'vdk_render::RenderManager']]],
-  ['_7escene_6',['~Scene',['../df/d75/classvdk__EC_1_1Scene.html#a8623ece710d7cedee7a32afbb353c3b2',1,'vdk_EC::Scene']]],
-  ['_7eserializedobject_7',['~SerializedObject',['../db/dd4/classvdk__EC_1_1SerializedObject.html#acf484c3f395449ae2f3758ba875581c9',1,'vdk_EC::SerializedObject']]]
+  ['_7erenderobject_6',['~RenderObject',['../dc/d3d/classvdk__render_1_1RenderObject.html#afed3d4e5cdbfb89be9ae3e8c45a2389d',1,'vdk_render::RenderObject']]],
+  ['_7escene_7',['~Scene',['../df/d75/classvdk__EC_1_1Scene.html#a8623ece710d7cedee7a32afbb353c3b2',1,'vdk_EC::Scene']]],
+  ['_7eserializedobject_8',['~SerializedObject',['../db/dd4/classvdk__EC_1_1SerializedObject.html#acf484c3f395449ae2f3758ba875581c9',1,'vdk_EC::SerializedObject']]]
 ];
