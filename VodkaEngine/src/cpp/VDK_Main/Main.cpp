@@ -32,11 +32,13 @@ int main(int argc, char **argv)
 
     vdk_render::RenderManager* render;
     render = vdk_render::RenderManager::getInstance();
+
+    //TEMP: pasa la ventana al render de ogre
+    render->setWindowHandle(input.getWindowHandle());
+
     render->initRender();    //lo inicializamos
     render->setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
-
-   vdk_render::Window window;
 
     /*
     vdk_physics::helloPhysics();
@@ -50,7 +52,7 @@ int main(int argc, char **argv)
 
     vdk_EC::helloEC();
 
-    input.init();
+    //input.init();
 
 
     std::ifstream file("Assets/fichero.txt");

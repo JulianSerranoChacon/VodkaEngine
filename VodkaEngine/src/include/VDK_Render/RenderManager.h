@@ -112,6 +112,9 @@ public:
         return _camNode; 
     }
 
+    //TEMP: coge la ventana de sdl y la pone como param
+    VDK_API void setWindowHandle(void *win) { _windowHandle = win; }
+
 private:
 
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la carpeta dependencies/ogre
@@ -128,6 +131,8 @@ private:
     Ogre::SceneNode *_camNode;
     // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
     static RenderManager *instance;
+
+    void *_windowHandle;
 };
 } // namespace vdk_render
 

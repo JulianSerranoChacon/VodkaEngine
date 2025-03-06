@@ -130,6 +130,10 @@ public:
      */
     VDK_API bool bindAction(const std::string &name);
 
+
+    // TEMP: para devolver la ventana al render de ogre
+    VDK_API void *getWindowHandle() const { return _windowHandle; }
+
 private:
     /**
      * @brief Puntero a SDL_GameController que servira para gestionar la conexion y desconexion de
@@ -142,6 +146,10 @@ private:
     ActionMap _actionMap;
 
     bool _exitRequested=false;
+
+
+    //TEMP: para pasar la ventana al render de ogre
+    void *_windowHandle = nullptr;
 };
 
 } // namespace vdk_input

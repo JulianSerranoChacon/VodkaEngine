@@ -55,6 +55,13 @@ namespace vdk_render{
         params["FSAA"] = "4";     // Anti-aliasing
         params["vsync"] = "true"; // Sincronizacion vertical
 
+        // TEMP: pasa la ventana como parametro
+        if(_windowHandle != nullptr)
+        {
+            params["externalWindowHandle"] = std::to_string((size_t)_windowHandle);
+        }
+
+
         _window = _root->createRenderWindow("Mi Juego", 1280, 720, false, &params);
         if(!_window)
         {
@@ -204,4 +211,8 @@ namespace vdk_render{
         // Inicializar los recursos
         Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
     }
+
+
+
+
 }
