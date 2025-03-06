@@ -8,6 +8,7 @@
 
 namespace vdk_EC {
 
+#pragma region Constructor y destructor
 
 	Scene::Scene()
 	{
@@ -20,6 +21,11 @@ namespace vdk_EC {
 		//borrar todos los elementos de la escena
 
 	}
+
+#pragma endregion
+
+#pragma region Metodos auxiliares compType/compData
+
 
 	//metodo auxiliar para obtener el tipo de un componente a partir de su nombre
 	CompType Scene::getCompType(std::string name)
@@ -50,9 +56,10 @@ namespace vdk_EC {
 		}
 	}
 
-	void Scene::initSerializedFields()
-	{
-	}
+#pragma endregion
+
+	
+#pragma region Gestion de listas de componentes
 
 	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a OnDestroy
 	void Scene::deleteComponents(componentList& enabled, componentList& disabled, std::vector<std::pair<uid_t, std::string>>& toBeDeleted)
@@ -113,7 +120,6 @@ namespace vdk_EC {
 		}
 	}
 
-
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
 	void Scene::changeEnableStateComponents(componentList& enabled, componentList& disabled, std::unordered_set<uid_t> toChangeEnableState)
 	{
@@ -158,12 +164,11 @@ namespace vdk_EC {
 
 	}
 
-	bool Scene::isComponentEnabledInScene(Component* comp)
-	{
-		return comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy;
-	}
+#pragma endregion
 
-	
+
+#pragma region Gestion de metodos GameObject/Component 
+
 	void Scene::destroyGameObject(GameObject* gameObject)
 	{	
 		//si el objeto ya esta destruido, no se hace nada
@@ -270,26 +275,13 @@ namespace vdk_EC {
 
 	void Scene::changeLayer(Component* component, ui_layer_t newLayer)
 	{
+		//TODO:
 	}
+
+#pragma endregion
 
 
 #pragma region Funciones componentes con string 
-
-
-
-	//esta funcion no deberia poder llamarse desde fuera del cargador de escenas
-	//crea el componente y guarda el serializedObject en un map
-	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map)
-	{
-		//usamos false para NO llamar a awake y start
-		Component* comp = addComponent(typeName, gameObject,false);
-
-		//insertar en el map uid/serializedObject
-		comp->_uid;
-	
-		return comp;
-	}
-
 
 
 	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, bool init)
@@ -384,9 +376,6 @@ namespace vdk_EC {
 
 
 #pragma endregion
-
-
-	
 
 	
 }
