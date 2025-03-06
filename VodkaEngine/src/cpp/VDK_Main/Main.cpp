@@ -40,7 +40,9 @@ int main(int argc, char **argv)
 
     std::ifstream file("Assets/fichero.txt");
     soundManager.addSound("Assets/Sonidos/iceCreamTruck.wav", "ice", vdk_sound::SOUNDMODE::DEFAULT,false);
+    soundManager.addSound("Assets/Sonidos/afilador.wav", "afilador", vdk_sound::SOUNDMODE::DEFAULT,true);
     soundManager.playSound("ice");
+    soundManager.playSound("afilador");
     while(true)
     {
         input.update();
