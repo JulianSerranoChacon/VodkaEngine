@@ -125,20 +125,19 @@ Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como
 
 Este módulo se encagará de gestionar todo lo referente al sonido, tanto su emisión como la forma en la que lo recibe el jugador. Además, gestionará la presencia de los recursos de audio en memoria pudiendo descartarlos si es necesario.
 
-### Cargador de escenas
-
-Este módulo procesará los ficheros de escena (representados en formato LUA) y con su información generará los niveles con todas sus entidades y compoenentes correspondientes.
-
 ### Scripting 📜
 
 Para poder facilitar el uso del motor a otros usuarios este motor dará soporte para que se puedan desarrollar juegos usando el lenguaje de alto nivel LUA.
 
-### SceneLoader 
+### Cargador de escenas
+
+Este módulo procesará los ficheros de escena (representados en formato LUA) y con su información generará los niveles con todas sus entidades y componentes correspondientes.
+
 #### Formato fichero LUA
 
 Cabe destacar que este formato esta abierto a futuros cambios
 
-``` fichero ejemplo
+``` LUA
 
 Scene = { --tabla de la escena
 
@@ -187,8 +186,16 @@ Scene = { --tabla de la escena
 ```
 
 #### Especificaciones de las clases
-- La clase serializerLua es la que se encarga de leer los ficheros lua y pasar la información con el formato de structs a sceneCreator.
-- SceneCreator se encarga de crear instancias vacias de los elemntos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador.
+1. SerializerLua:
+- La clase serializerLua es la que se encarga de leer los ficheros lua y pasar la información con el formato de structs a SceneCreator.
+- La clase va leyendo la información de escena->entidades->componentes para cada declaración.
+- El casteo se hace de forma recursiva, teniendo un metodo interfaz que se usa para una primera llamada y luego el propio metodo recursivo. Este último recibira: 
+  - Una tabla de informacion de variable. (var) 
+  - Un index para saber que tipo castear (por si por ejemplo fuese un vector de ints seria tipo0 vector y tipo1 int). (typeIndex)
+  - Otra tabla con los values a castear, esta para tipos basicos seria propiamente la var["values"], sin embargo, en casos como los structs esto cambiaria, debiendo ser los values mas especificos para cada variable del propio struct. (value)
+
+2. SceneCreator
+- SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador y finalmente llamar a su awake, start y onEnable de cada entidad. 
 
 ### Utils 🔨
 

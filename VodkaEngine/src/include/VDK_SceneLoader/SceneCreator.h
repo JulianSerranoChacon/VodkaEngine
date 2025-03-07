@@ -7,7 +7,14 @@
 #include <variant> //Cambiar esto por serializedObject
 #include <string>
 
-#include "../VDK_EC/SerializedObject.h"
+#include "VDK_EC/SerializedObject.h"
+
+namespace vdk_EC {
+
+	class Scene;
+	class GameObject;
+
+}
 
 namespace vdk_scene_loader {
 
@@ -18,7 +25,7 @@ namespace vdk_scene_loader {
 		int id;
 
 		//Aqui se escribiran las variables que se deban pasar al init del componente para su correcta creacion
-		std::unordered_map<std::string, vdk_EC::SerializedObject> initVariables;  
+		std::unordered_map<std::string, vdk_EC::SerializedObject> initVariables;
 
 	};
 
@@ -43,7 +50,30 @@ namespace vdk_scene_loader {
 	*/
 	class SceneCreator {
 
+	public:
 
+		SceneCreator(const char* route, vdk_EC::Scene* scene);
+
+		~SceneCreator();
+
+	private:
+
+
+		void ObjectsCreation();
+
+		void ObjectsAndComponetsInitialitation();
+
+		void ObjectsAndComponentsAwakening();
+
+		void ObjectsAndComponentsStarting();
+
+		void ObjectsAndComponentsEnabling();
+
+		std::unordered_map<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::GameObject* >> _infoObjectsMap;
+
+		SceneData _deserializedData;
+
+		vdk_EC::Scene* _currentScene;
 
 	};
 
