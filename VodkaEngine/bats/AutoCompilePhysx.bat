@@ -10,6 +10,9 @@ if "%1"=="" (
     set CONFIGURATION=%1
 )
 
+:: setear el directorio de descarga de packman
+set PM_PACKAGES_ROOT= %BAT_DIR%\..\..\dependencies\packman-repo
+
 :: crear la solución
 call "%~dp0\..\Dependencies\physx\generate_projects.bat"
 
