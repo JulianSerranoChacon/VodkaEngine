@@ -26,13 +26,32 @@ void vdk_scene_loader::SceneCreator::ObjectsCreation() {
 	for (int i = 0; i < _deserializedData.entities.size(); ++i) {
 		
 
-		vdk_EC::GameObject* aux = _currentScene->addGameObject();
+		vdk_EC::GameObject* auxGO = _currentScene->addGameObject();
 
-		_currentScene->setGameObjectId(aux, _deserializedData.entities[i].id);
+		_currentScene->setGameObjectId(auxGO, _deserializedData.entities[i].id);
 
-		_currentScene->setActive(aux, _deserializedData.entities[i].isActive);
+		_currentScene->setActive(auxGO, _deserializedData.entities[i].isActive);
 
-		
+		for (int j = 0; j < _deserializedData.entities[i].components.size(); ++j) {
+
+			vdk_EC::Component* auxComp = _currentScene->addComponent(_deserializedData.entities[i].components[i].className, auxGO, false);
+
+			_currentScene->setComponentId(auxComp, _deserializedData.entities[i].components[i].id);
+
+			_currentScene->setEnable(auxComp, _deserializedData.entities[i].components[i].isEnable);
+
+			std::pair<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::Component*>> ComponentData = {
+
+				_deserializedData.entities[i].components[i].id,
+				{
+					_deserializedData.entities[i].components[i].initVariables,
+					auxComp
+				}
+			};
+
+			_infoObjectsMap.insert(ComponentData);
+
+		}
 
 	}
 
