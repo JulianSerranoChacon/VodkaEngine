@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['init_0',['init',['../da/d0a/classvdk__input_1_1InputManager.html#af958d6fe3bb8000523fe07ad40828f90',1,'vdk_input::InputManager']]],
+  ['init_0',['init',['../da/d0a/classvdk__input_1_1InputManager.html#af958d6fe3bb8000523fe07ad40828f90',1,'vdk_input::InputManager::init()'],['../d1/ddb/classvdk__sound_1_1SoundManager.html#a73769ca9fb34a276ae93ff08bc0bac71',1,'vdk_sound::SoundManager::init()']]],
   ['initrender_1',['initRender',['../dd/d7b/classvdk__render_1_1RenderManager.html#a7fcfc4d9f54613e84b0da2f8ead558fb',1,'vdk_render::RenderManager']]],
   ['initserializedfields_2',['initSerializedFields',['../d7/d94/classvdk__EC_1_1Serializable.html#a2f8ff352113e74a94fe4eeb16e61d925',1,'vdk_EC::Serializable']]],
   ['inputmanager_3',['InputManager',['../da/d0a/classvdk__input_1_1InputManager.html#a10631249732ce3de3d1b3ddf6024ac67',1,'vdk_input::InputManager']]],

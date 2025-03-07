@@ -10,6 +10,5 @@ var searchData=
   ['hellorender_7',['helloRender',['../db/d3d/namespacevdk__render.html#a9931f07b7708a10aaa45d55f5d9d1b72',1,'vdk_render']]],
   ['hellosceneloader_8',['helloSceneLoader',['../da/db6/namespacevdk__scene__loader.html#a21c5fcc9df45c10a365a7532fcb4f36a',1,'vdk_scene_loader']]],
   ['helloscripting_9',['helloScripting',['../d3/d0b/namespacevdk__scripting.html#a7cbc96cf104a3b67fb912fd731e1c3b8',1,'vdk_scripting']]],
-  ['hellosound_10',['helloSound',['../d3/d43/namespacevdk__sound.html#ad45820f138f5b42a112b3cec9a782c36',1,'vdk_sound']]],
-  ['helloui_11',['helloUI',['../db/d6e/namespacevdk__UI.html#a6e2edf3c541faf6a8933fc4977d8c9c9',1,'vdk_UI']]]
+  ['helloui_10',['helloUI',['../db/d6e/namespacevdk__UI.html#a6e2edf3c541faf6a8933fc4977d8c9c9',1,'vdk_UI']]]
 ];

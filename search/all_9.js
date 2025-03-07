@@ -1,7 +1,7 @@
 var searchData=
 [
   ['id_0',['id',['../db/d3d/structvdk__scene__loader_1_1ComponentData.html#a37da1d5a9a6a8a999be6a3417af04c00',1,'vdk_scene_loader::ComponentData::id()'],['../d8/d6c/structvdk__scene__loader_1_1EntityData.html#aa93641324b828860295583eec6fa60d9',1,'vdk_scene_loader::EntityData::id()']]],
-  ['init_1',['init',['../da/d0a/classvdk__input_1_1InputManager.html#af958d6fe3bb8000523fe07ad40828f90',1,'vdk_input::InputManager']]],
+  ['init_1',['init',['../da/d0a/classvdk__input_1_1InputManager.html#af958d6fe3bb8000523fe07ad40828f90',1,'vdk_input::InputManager::init()'],['../d1/ddb/classvdk__sound_1_1SoundManager.html#a73769ca9fb34a276ae93ff08bc0bac71',1,'vdk_sound::SoundManager::init()']]],
   ['initrender_2',['initRender',['../dd/d7b/classvdk__render_1_1RenderManager.html#a7fcfc4d9f54613e84b0da2f8ead558fb',1,'vdk_render::RenderManager']]],
   ['initserializedfields_3',['initSerializedFields',['../d7/d94/classvdk__EC_1_1Serializable.html#a2f8ff352113e74a94fe4eeb16e61d925',1,'vdk_EC::Serializable']]],
   ['initvariables_4',['initVariables',['../db/d3d/structvdk__scene__loader_1_1ComponentData.html#ace87eb3f3b68d5377e3856e06a131f92',1,'vdk_scene_loader::ComponentData']]],

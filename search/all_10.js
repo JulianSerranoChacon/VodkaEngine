@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['scene_0',['Scene',['../df/d75/classvdk__EC_1_1Scene.html#a1bd7a828c29f450f13b2a2ba3b350ba6',1,'vdk_EC::Scene::Scene()'],['../d1/d2e/classvdk__EC_1_1Component.html#a30b515ba438ba1cd2c4ab3f1a830fe52',1,'vdk_EC::Component::Scene()'],['../df/db3/classvdk__EC_1_1GameObject.html#a31dd2319e05069dbac390b5d6181a6f3',1,'vdk_EC::GameObject::Scene()'],['../d7/d94/classvdk__EC_1_1Serializable.html#ad27db124847a594ee2d3ba4f0050ab58',1,'vdk_EC::Serializable::Scene()'],['../df/d75/classvdk__EC_1_1Scene.html',1,'vdk_EC::Scene']]],
+  ['scene_0',['Scene',['../df/d75/classvdk__EC_1_1Scene.html#a1bd7a828c29f450f13b2a2ba3b350ba6',1,'vdk_EC::Scene::Scene()'],['../d7/d94/classvdk__EC_1_1Serializable.html#ad27db124847a594ee2d3ba4f0050ab58',1,'vdk_EC::Serializable::Scene()'],['../d1/d2e/classvdk__EC_1_1Component.html#a30b515ba438ba1cd2c4ab3f1a830fe52',1,'vdk_EC::Component::Scene()'],['../df/db3/classvdk__EC_1_1GameObject.html#a31dd2319e05069dbac390b5d6181a6f3',1,'vdk_EC::GameObject::Scene()'],['../df/d75/classvdk__EC_1_1Scene.html',1,'vdk_EC::Scene']]],
   ['scenecreator_1',['SceneCreator',['../dc/df0/classvdk__scene__loader_1_1SceneCreator.html',1,'vdk_scene_loader']]],
   ['scenedata_2',['SceneData',['../dc/dde/structvdk__scene__loader_1_1SceneData.html',1,'vdk_scene_loader']]],
   ['serializable_3',['Serializable',['../d7/d94/classvdk__EC_1_1Serializable.html',1,'vdk_EC']]],
@@ -13,10 +13,12 @@ var searchData=
   ['setscale_10',['setScale',['../dc/d3d/classvdk__render_1_1RenderObject.html#a04aca3ab235a8e528e6063307b314988',1,'vdk_render::RenderObject']]],
   ['setupmockscene_11',['setUpMockScene',['../dd/d7b/classvdk__render_1_1RenderManager.html#a98658feb7763f1b9fbee2ddc27d6bfaa',1,'vdk_render::RenderManager']]],
   ['setwindowhandle_12',['setWindowHandle',['../dd/d7b/classvdk__render_1_1RenderManager.html#a8f910bb7d2d5650b3f7223491330c55c',1,'vdk_render::RenderManager']]],
-  ['sgtechniqueresolverlistener_13',['SGTechniqueResolverListener',['../d9/d47/classSGTechniqueResolverListener.html',1,'SGTechniqueResolverListener'],['../d9/d47/classSGTechniqueResolverListener.html#a2896c8233e8ba1b8d60bc8b0f96599e6',1,'SGTechniqueResolverListener::SGTechniqueResolverListener()']]],
-  ['start_14',['start',['../d1/d2e/classvdk__EC_1_1Component.html#ab47e52687392a48f465d2b6ab10dc5ab',1,'vdk_EC::Component']]],
-  ['stick_15',['stick',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#a73e586588ef1f442a0ef6cef768722c2',1,'vdk_input::Action::ActionContext']]],
-  ['stickstatus_16',['StickStatus',['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html',1,'vdk_input::Action']]],
-  ['sticktest_17',['stickTest',['../da/d0a/classvdk__input_1_1InputManager.html#aaed28b8855ccad8e0f4a530e4b9104dc',1,'vdk_input::InputManager']]],
-  ['suscribe_18',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#aed993d517609e0b0b21ec2ff9f978cb6',1,'vdk_input::Action']]]
+  ['sgtechniqueresolverlistener_13',['SGTechniqueResolverListener',['../d9/d47/classSGTechniqueResolverListener.html#a2896c8233e8ba1b8d60bc8b0f96599e6',1,'SGTechniqueResolverListener::SGTechniqueResolverListener()'],['../d9/d47/classSGTechniqueResolverListener.html',1,'SGTechniqueResolverListener']]],
+  ['soundmanager_14',['SoundManager',['../d1/ddb/classvdk__sound_1_1SoundManager.html',1,'vdk_sound']]],
+  ['soundmode_15',['SOUNDMODE',['../d3/d43/namespacevdk__sound.html#ab09384d1a52f607b67b55bd443ae2877',1,'vdk_sound']]],
+  ['start_16',['start',['../d1/d2e/classvdk__EC_1_1Component.html#ab47e52687392a48f465d2b6ab10dc5ab',1,'vdk_EC::Component']]],
+  ['stick_17',['stick',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#a73e586588ef1f442a0ef6cef768722c2',1,'vdk_input::Action::ActionContext']]],
+  ['stickstatus_18',['StickStatus',['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html',1,'vdk_input::Action']]],
+  ['sticktest_19',['stickTest',['../da/d0a/classvdk__input_1_1InputManager.html#aaed28b8855ccad8e0f4a530e4b9104dc',1,'vdk_input::InputManager']]],
+  ['suscribe_20',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#aed993d517609e0b0b21ec2ff9f978cb6',1,'vdk_input::Action']]]
 ];

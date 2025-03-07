@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['value_0',['VALUE',['../db/d8e/classvdk__input_1_1Action.html#a4c187bd0091c28ee499dc6347c3cef5eaecc2e9c313faddb07e7da223c1dc5c3f',1,'vdk_input::Action']]]
+  ['tridimensional_0',['TRIDIMENSIONAL',['../d3/d43/namespacevdk__sound.html#ab09384d1a52f607b67b55bd443ae2877a9bff04f89b10676f6b54f4fcf4fd64ff',1,'vdk_sound']]]
 ];

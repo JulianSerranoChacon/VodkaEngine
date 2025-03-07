@@ -27,5 +27,8 @@ var annotated_dup =
       [ "SceneData", "dc/dde/structvdk__scene__loader_1_1SceneData.html", "dc/dde/structvdk__scene__loader_1_1SceneData" ],
       [ "SerializerLua", "d5/dec/classvdk__scene__loader_1_1SerializerLua.html", "d5/dec/classvdk__scene__loader_1_1SerializerLua" ]
     ] ],
+    [ "vdk_sound", "d3/d43/namespacevdk__sound.html", [
+      [ "SoundManager", "d1/ddb/classvdk__sound_1_1SoundManager.html", "d1/ddb/classvdk__sound_1_1SoundManager" ]
+    ] ],
     [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ]
 ];
