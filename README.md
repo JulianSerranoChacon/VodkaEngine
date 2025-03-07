@@ -73,8 +73,9 @@ sequenceDiagram
 
 Este módulo gestionará la **simulación** en caso de que un juego lo requiera y hará la gestión de **colisiones** y enviará mensajes en caso de estas últimas.
 El modulo estará formado por dos clases principales **PhysicsManager** y **Rigidbody**.
-La clase **PhysicsManager** se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de una escena de Physx y de su simulación física, lo que da soporte a que pueda haber varias escenas simultáneamente con varias instancias de esta clase.
-La clase **Rigidbody** es un componente que hace de wrapper de los propios rigidbodies de Physx, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc.
+La clase **PhysicsManager**, un singleton que se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de escenas de Physx y de sus simulaciones físicas, con soporte para tener varias escenas.
+La clase **Rigidbody** es un wrapper de los propios rigidbodies de Physx, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc.
+La clase **Collider** encargada de lanzar eventos cuando se detecten colisiones y con colliders de diferentes formas. 
 
 ### EC 👾
 
@@ -211,7 +212,7 @@ cmake 3.31.5
 | Render 📷     | OOgre3D          |          v14.3.4                                               |
 | Input 🎮      | SDL2   |               2.30.12-Release                                                        |
 | Física 🚀   | Phsyx              |                                                       |
-| Sonido 🎧    | FMOD              |                                                        |
+| Sonido 🎧    | FMOD              |  2.03.06                                                      |
 | Scripting 📜 | LUABridge, LUA    |                                                        |
 | UI 📲        | cegui               |         v0-8-7                           |
 | Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |      |
