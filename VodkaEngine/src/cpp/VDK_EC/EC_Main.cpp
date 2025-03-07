@@ -30,12 +30,12 @@ namespace vdk_EC {
 
 		Scene s;
 
-		GameObject* g = s.addGameObject();
+		//GameObject* g = s.addGameObject();
 		
-		g->addComponent<MyComponent>();
+		/*g->addComponent<MyComponent>();
 		g->removeComponent<MyComponent>();
 
-		std::cout << (g->getComponent<MyComponent>() == nullptr)  << std::endl;
+		std::cout << (g->getComponent<MyComponent>() == nullptr)  << std::endl;*/
 
 
 

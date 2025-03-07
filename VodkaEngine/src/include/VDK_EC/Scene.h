@@ -23,6 +23,10 @@
 #include "Component.h"
 #include "Component_UI.h"
 
+namespace vdk_scene_loader {
+	class SceneCreator;
+}
+
 namespace vdk_EC {
 
 /**
@@ -76,19 +80,6 @@ public:
 	
 	*/
 
-	//deberia ser privada
-	inline GameObject* addGameObject() {
-
-		GameObject* newGameObject = new GameObject();
-
-		newGameObject->_scene = this;//IMPORTANTE, cambiar esto por active scene (variable estatica?)
-
-		//de momento lo insertamos directamente
-		_gameObjectList.insert({ newGameObject->_uid, newGameObject });
-		
-		return newGameObject;
-	}
-
 private:
 
 #pragma region Definiciones internas 
@@ -129,7 +120,6 @@ private:
 #pragma endregion
 
 
-
 #pragma region Metodos
 
 
@@ -138,13 +128,19 @@ private:
 	//estos metodos deben implementarse en el Scene ya que Scene se encarga de llamar a 
 	//onDestroy,onDisable, onEnable,onDisable y ademas tiene que cambiar los componentes de listas adecuadamente
 
+	VDK_API GameObject* addGameObject();
+
 	void destroyGameObject(GameObject* gameObject);
-	void setActive(GameObject* gameObject, bool active);
+
+	VDK_API void setGameObjectId(GameObject* gameObject, uid_t id);
+
+	VDK_API void setActive(GameObject* gameObject, bool active);
+
+	void setComponentId(Component* comp, uid_t id);
 
 	void setEnable(Component* comp, bool enabled);
 
 	void changeLayer(Component* component, ui_layer_t newLayer);
-
 
 #pragma endregion
 
@@ -318,7 +314,6 @@ private:
 #pragma endregion
 
 
-
 #pragma region Variables 
 
 	//lista para componentes PHYSICS,RENDER,UPDATE
@@ -349,8 +344,11 @@ private:
 	//para que pueda llamar a change layer
 	friend Component_UI;
 	
+public:
+
 	//para que pueda llamar a addComponent y a createGameObject
-	//friend class FileLoader;
+	friend class vdk_scene_loader::SceneCreator;
+
 
 #pragma endregion
 

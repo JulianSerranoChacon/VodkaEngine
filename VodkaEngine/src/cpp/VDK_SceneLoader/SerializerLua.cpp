@@ -223,6 +223,8 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 			luabridge::LuaRef var = it.value();
 
 			initVariables[var["name"]] = castTypes(var);
+
+			initVariables[var["name"]].getBasicValue();
 			
 		}
 

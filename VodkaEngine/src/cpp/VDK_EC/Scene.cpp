@@ -169,6 +169,18 @@ namespace vdk_EC {
 
 #pragma region Gestion de metodos GameObject/Component 
 
+	GameObject* Scene::addGameObject()
+	{
+		GameObject* newGameObject = new GameObject();
+
+		newGameObject->_scene = this;//IMPORTANTE, cambiar esto por active scene (variable estatica?)
+
+		//de momento lo insertamos directamente
+		_gameObjectList.insert({ newGameObject->_uid, newGameObject });
+
+		return newGameObject;
+	}
+
 	void Scene::destroyGameObject(GameObject* gameObject)
 	{	
 		//si el objeto ya esta destruido, no se hace nada
@@ -188,6 +200,14 @@ namespace vdk_EC {
 		//agregarse a la cola de destruccion de gameObjects? 
 		//destruir sus hijos tambien (el onDestroy de transform deberia encargarse de esto)
 
+
+	}
+
+	void Scene::setGameObjectId(GameObject* gameObject, uid_t id){
+
+		if (!gameObject->_alive) return;
+
+		gameObject->_uid = id;
 
 	}
 
@@ -237,6 +257,12 @@ namespace vdk_EC {
 
 		//setActive 
 		gameObject->_active = active;
+
+	}
+
+	void Scene::setComponentId(Component* comp, uid_t id){
+
+		comp->_uid = id;
 
 	}
 

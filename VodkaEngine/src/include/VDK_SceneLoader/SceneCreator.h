@@ -69,7 +69,7 @@ namespace vdk_scene_loader {
 
 		void ObjectsAndComponentsEnabling();
 
-		std::unordered_map<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::GameObject* >> _infoObjectsMap;
+		std::unordered_map<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::Component* >> _infoObjectsMap;
 
 		SceneData _deserializedData;
 

@@ -1,6 +1,7 @@
 #include "SceneCreator.h"
 #include "SerializerLua.h"
 #include "VDK_EC/Scene.h"
+#include "VDK_EC/GameObject.h"
 
 vdk_scene_loader::SceneCreator::SceneCreator(const char* route, vdk_EC::Scene* scene) : _currentScene(scene) {
 
@@ -23,6 +24,13 @@ vdk_scene_loader::SceneCreator::~SceneCreator() {
 void vdk_scene_loader::SceneCreator::ObjectsCreation() {
 
 	for (int i = 0; i < _deserializedData.entities.size(); ++i) {
+		
+
+		vdk_EC::GameObject* aux = _currentScene->addGameObject();
+
+		_currentScene->setGameObjectId(aux, _deserializedData.entities[i].id);
+
+		_currentScene->setActive(aux, _deserializedData.entities[i].isActive);
 
 		
 
