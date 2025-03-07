@@ -50,6 +50,8 @@ void dirtyTest();
 //inicializa los modulos
 void initModules();
 
+void initComponentFactory();
+
 //registra los modulos del motor a la factoria
 void registerEngineComponents();
 
@@ -62,6 +64,9 @@ void loadDll();
 void loadFirstScene();
 
 void runMainLoop();
+
+//debe hacerse antes de liberar la dll del juego
+void freeComponentFactory();
 
 void freeDll();
 
@@ -82,6 +87,8 @@ int main(int argc, char **argv)
 
     initModules();
 
+    initComponentFactory();
+
     registerEngineComponents();
 
     loadConfig();
@@ -91,6 +98,8 @@ int main(int argc, char **argv)
     loadFirstScene();
 
     runMainLoop();
+
+    freeComponentFactory();
 
     freeDll();
 
@@ -166,6 +175,10 @@ void initModules()
     //INIT INPUT
     input.init();
 
+}
+
+void initComponentFactory()
+{
     //INIT EC
     componentFactory = new vdk_EC::ComponentFactory();
 }
@@ -263,11 +276,19 @@ void runMainLoop()
 
 }
 
+void freeComponentFactory()
+{
+    //free ec
+    delete componentFactory;
+}
+
 void freeDll()
 {
     // Liberar la DLL
     FreeLibrary(hModule);
 }
+
+
 
 void freeModules()
 {
@@ -277,8 +298,6 @@ void freeModules()
     // free render
     vdk_render::RenderManager::getInstance()->free();
 
-    //free ec
-    delete componentFactory;
 }
 
 void loadScene(std::string sceneName)
