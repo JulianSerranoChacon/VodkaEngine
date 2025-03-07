@@ -28,7 +28,7 @@
 std::unordered_map<std::string, std::string> configData;
 
 
-vdk_render::RenderManager render;
+
 vdk_input::InputManager input;
 
 vdk_EC::ComponentFactory* componentFactory;
@@ -157,11 +157,11 @@ void initModules()
 {
     //INIT RENDER
 
-    render.initRender();    //lo inicializamos
-    render.setUpMockScene();    //solo para q se vea alguna escena
+    vdk_render::RenderManager::getInstance()->initRender();    //lo inicializamos
+    vdk_render::RenderManager::getInstance()->setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
 
-    auto window = render.getWindow();
+    auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
     //INIT INPUT
     input.init();
@@ -275,7 +275,7 @@ void freeModules()
     input.free();
 
     // free render
-    render.free();
+    vdk_render::RenderManager::getInstance()->free();
 
     //free ec
     delete componentFactory;

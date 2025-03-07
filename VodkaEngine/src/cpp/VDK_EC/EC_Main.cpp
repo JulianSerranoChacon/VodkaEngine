@@ -30,7 +30,7 @@ namespace vdk_EC {
 
 		Scene s;
 
-		GameObject* g = s.createGameObject();
+		GameObject* g = s.addGameObject();
 		
 		g->addComponent<MyComponent>();
 		g->removeComponent<MyComponent>();

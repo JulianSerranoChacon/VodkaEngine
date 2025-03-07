@@ -91,6 +91,45 @@ public:
 
 private:
 
+#pragma region Definiciones internas 
+
+	//para las listas de componentes usamos un hashmap id -> componente
+	//asi podemos buscar los componentes en O(1) para eliminarlos y cambiarlos de lista
+	//los recorridos siguen siendo O(n)
+	//nos ahorramos tener que buscar que entidades tienen que componentes en cada frame
+	using componentList = std::unordered_map<uid_t, Component*>;
+
+	//nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
+	std::vector<std::set<std::string>> compNames = {
+		{"class vdk_physics::Rigidbody"},//PHYSICS
+		{"class vdk_render::Mesh3D","class vdk_render::Animator"},//RENDER
+		{"class vdk_UI::Button"},//UI
+		//else : UPDATE
+	};
+
+	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
+	struct CompDataGeneric {
+
+		//lista de componentes actuales en la escena (activos e inativos)
+		componentList enabledComponents;
+		componentList disabledComponents;
+
+		//componentes que se deben eliminar este frame
+		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
+		std::vector<std::pair<uid_t, std::string>> toBeDeleted;
+
+		//componentes que se deben a�adir este frame
+		std::vector<Component*> newComponents;
+
+		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
+		//al final del frame se recorre la lista garantizando que pertenecen a la lista correspondiente
+		std::unordered_set<uid_t> toChangeEnableState;
+	};
+
+#pragma endregion
+
+
+
 #pragma region Metodos
 
 
@@ -278,42 +317,7 @@ private:
 
 #pragma endregion
 
-#pragma region Definiciones internas 
 
-	//para las listas de componentes usamos un hashmap id -> componente
-	//asi podemos buscar los componentes en O(1) para eliminarlos y cambiarlos de lista
-	//los recorridos siguen siendo O(n)
-	//nos ahorramos tener que buscar que entidades tienen que componentes en cada frame
-	using componentList = std::unordered_map<uid_t, Component*>;
-
-	//nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
-	std::vector<std::set<std::string>> compNames = {
-		{"class vdk_physics::Rigidbody"},//PHYSICS
-		{"class vdk_render::Mesh3D","class vdk_render::Animator"},//RENDER
-		{"class vdk_UI::Button"},//UI
-		//else : UPDATE
-	};
-
-	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
-	struct CompDataGeneric {
-
-		//lista de componentes actuales en la escena (activos e inativos)
-		componentList enabledComponents;
-		componentList disabledComponents;
-
-		//componentes que se deben eliminar este frame
-		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
-		std::vector<std::pair<uid_t, std::string>> toBeDeleted;
-
-		//componentes que se deben a�adir este frame
-		std::vector<Component*> newComponents;
-
-		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
-		//al final del frame se recorre la lista garantizando que pertenecen a la lista correspondiente
-		std::unordered_set<uid_t> toChangeEnableState;
-	};
-
-#pragma endregion
 
 #pragma region Variables 
 
