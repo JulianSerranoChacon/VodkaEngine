@@ -26,22 +26,17 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include <extensions/PxDefaultAllocator.h>
-#include <extensions/PxDefaultErrorCallback.h>
-#include <extensions/PxDefaultCpuDispatcher.h>
 
-#include <foundation/PxFoundation.h>
-#include <foundation/PxTransform.h>
-#include <foundation/PxPhysicsVersion.h>
+namespace physx {
+    class PxDefaultCpuDispatcher;
+    class PxFoundation;
+    class PxPhysics;
+    class PxMaterial;
 
-#include <common/PxTolerancesScale.h>
-#include <pvd/PxPvdTransport.h>
-
-#include <PxPhysics.h>
-#include <PxSceneDesc.h>
-#include <PxScene.h>
-#include <pvd/PxPvd.h>
-
+    class PxPvd;
+    class PxScene;
+    //class ContactReportCallback;
+}
 namespace vdk_physics
 {
 
@@ -76,10 +71,9 @@ private:
     physx::PxPvd *gPvd;
 
     physx::PxScene *gScene;
-    //ContactReportCallback gContactReportCallback;
+    //physx::ContactReportCallback* gContactReportCallback;
 
-    physx::PxTransform *x, *y, *z, *origin;
-    
+       
 };
 } // namespace vdk_physics
 

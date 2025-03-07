@@ -1,5 +1,21 @@
 #include "PhysicsManager.h"
 //#include <PxPhysicsAPI.h>
+#include <extensions/PxDefaultAllocator.h>
+#include <extensions/PxDefaultErrorCallback.h>
+#include <extensions/PxDefaultCpuDispatcher.h>
+#include <extensions/PxDefaultSimulationFilterShader.h>
+
+#include <foundation/PxFoundation.h>
+#include <foundation/PxTransform.h>
+#include <foundation/PxPhysicsVersion.h>
+
+#include <common/PxTolerancesScale.h>
+#include <pvd/PxPvdTransport.h>
+
+#include <PxPhysics.h>
+#include <PxSceneDesc.h>
+#include <PxScene.h>
+#include <pvd/PxPvd.h>
 
 #include <filesystem>
 #include <iostream>
@@ -46,7 +62,7 @@ void vdk_physics::PhysicsManager::initPhysics()
 	sceneDesc.gravity = PxVec3(0.0f, -9.8f, 0.0f);
 	gDispatcher = PxDefaultCpuDispatcherCreate(2);
 	sceneDesc.cpuDispatcher = gDispatcher;
-	//sceneDesc.filterShader = contactReportFilterShader;
+	sceneDesc.filterShader = PxDefaultSimulationFilterShader;
 	//sceneDesc.simulationEventCallback = &gContactReportCallback;
 	gScene = gPhysics->createScene(sceneDesc);
 }
@@ -57,6 +73,7 @@ void vdk_physics::PhysicsManager ::updatePhyscis(bool interactive, double t)
     PX_UNUSED(interactive);
 	gScene->simulate(t);
     gScene->fetchResults(true);
+	std::cout << "Me estoy physiqueando" << std::endl; //Solo son pruebas, luego se borra ok no nos maten
 }
 
 vdk_physics::PhysicsManager::~PhysicsManager()
