@@ -12,7 +12,7 @@
 namespace vdk_EC {
 
 	class Scene;
-	class GameObject;
+	class Component;
 
 }
 
@@ -59,7 +59,7 @@ namespace vdk_scene_loader {
 	private:
 
 
-		void ObjectsCreation();
+		void ObjectsAndComponentsCreation();
 
 		void ObjectsAndComponetsInitialitation();
 

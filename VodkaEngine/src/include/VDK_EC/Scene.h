@@ -136,9 +136,9 @@ private:
 
 	VDK_API void setActive(GameObject* gameObject, bool active);
 
-	void setComponentId(Component* comp, uid_t id);
+	VDK_API void setComponentId(Component* comp, uid_t id);
 
-	void setEnable(Component* comp, bool enabled);
+	VDK_API void setEnable(Component* comp, bool enabled);
 
 	void changeLayer(Component* component, ui_layer_t newLayer);
 
@@ -280,13 +280,15 @@ private:
 
 	//versiones con string en lugar de templates, implementadas en el cpp
 	
-	Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
+	VDK_API Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
 
 	void removeComponent(std::string const& typeName, GameObject* gameObject);
 
 	Component* getComponent(std::string const& typeName, GameObject* gameObject);
 
 	bool hasComponent(std::string const& typeName,const GameObject* gameObject) const;
+
+	void initComponent(std::unordered_map<std::string, SerializedObject> map, Component* component);
 
 #pragma endregion
 

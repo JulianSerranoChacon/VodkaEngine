@@ -13,6 +13,14 @@ vdk_scene_loader::SceneCreator::SceneCreator(const char* route, vdk_EC::Scene* s
 
 	ObjectsCreation();
 
+	ObjectsAndComponetsInitialitation();
+
+	ObjectsAndComponentsAwakening();
+
+	ObjectsAndComponentsStarting();
+
+	ObjectsAndComponentsEnabling();
+
 }
 
 vdk_scene_loader::SceneCreator::~SceneCreator() {
@@ -21,11 +29,10 @@ vdk_scene_loader::SceneCreator::~SceneCreator() {
 
 }
 
-void vdk_scene_loader::SceneCreator::ObjectsCreation() {
+void vdk_scene_loader::SceneCreator::ObjectsAndComponentsCreation() {
 
 	for (int i = 0; i < _deserializedData.entities.size(); ++i) {
 		
-
 		vdk_EC::GameObject* auxGO = _currentScene->addGameObject();
 
 		_currentScene->setGameObjectId(auxGO, _deserializedData.entities[i].id);
@@ -42,7 +49,8 @@ void vdk_scene_loader::SceneCreator::ObjectsCreation() {
 
 			std::pair<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::Component*>> ComponentData = {
 
-				_deserializedData.entities[i].components[i].id,
+				unsigned(_deserializedData.entities[i].components[i].id),
+
 				{
 					_deserializedData.entities[i].components[i].initVariables,
 					auxComp
@@ -59,24 +67,39 @@ void vdk_scene_loader::SceneCreator::ObjectsCreation() {
 
 void vdk_scene_loader::SceneCreator::ObjectsAndComponetsInitialitation() {
 
+	for (auto it = _infoObjectsMap.begin(); it != _infoObjectsMap.end(); ++it) {
 
+		_currentScene->initComponent((*it).second.first, (*it).second.second);
+	}
 
 }
 
 void vdk_scene_loader::SceneCreator::ObjectsAndComponentsAwakening() {
 
+	for (auto it = _infoObjectsMap.begin(); it != _infoObjectsMap.end(); ++it) {
 
+		(*it).second.second->awake();
+
+	}
 
 }
 
 void vdk_scene_loader::SceneCreator::ObjectsAndComponentsStarting() {
 
+	for (auto it = _infoObjectsMap.begin(); it != _infoObjectsMap.end(); ++it) {
 
+		(*it).second.second->start();
+
+	}
 
 }
 
 void vdk_scene_loader::SceneCreator::ObjectsAndComponentsEnabling() {
 
+	for (auto it = _infoObjectsMap.begin(); it != _infoObjectsMap.end(); ++it) {
 
+		(*it).second.second->onEnable();
+
+	}
 
 }

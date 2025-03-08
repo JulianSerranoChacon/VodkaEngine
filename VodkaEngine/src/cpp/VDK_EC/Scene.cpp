@@ -400,6 +400,13 @@ namespace vdk_EC {
 		return gameObject->_components.find(typeName) != gameObject->_components.end();
 	}
 
+	void Scene::initComponent(std::unordered_map<std::string, SerializedObject> map, Component* component)
+	{
+
+		component->initSerializedFields(map);
+
+	}
+
 
 #pragma endregion
 
