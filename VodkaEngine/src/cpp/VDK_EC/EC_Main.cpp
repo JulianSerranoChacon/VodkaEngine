@@ -39,9 +39,6 @@ namespace vdk_EC {
 	}
 
 	
-	VDK_API void registerEngineComponents()
-	{
-		ComponentFactory::Instance().registerComponent<MyComponent>();
-	}
+	
 
 }

@@ -1,5 +1,8 @@
 ﻿#include "EngineCore.h"
 
+#include "VDK_BasicComponents/BasicComponentsMain.h"
+
+
 namespace vdk_main {
 
 
@@ -49,7 +52,7 @@ namespace vdk_main {
 
     void EngineCore::registerEngineComponents()
     {
-        vdk_EC::registerEngineComponents();
+        vdk_basic_components::registerEngineComponents();
     }
 
     void EngineCore::loadConfig()
