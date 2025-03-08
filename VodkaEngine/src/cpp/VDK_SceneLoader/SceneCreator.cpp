@@ -3,6 +3,7 @@
 #include "VDK_EC/Scene.h"
 #include "VDK_EC/GameObject.h"
 #include "VDK_EC/Component.h"
+#include "VDK_EC/ComponentFactory.h"
 
 vdk_scene_loader::SceneCreator::SceneCreator(const char* route, vdk_EC::Scene* scene) : _currentScene(scene) {
 
@@ -34,6 +35,8 @@ vdk_scene_loader::SceneCreator::~SceneCreator() {
 }
 
 void vdk_scene_loader::SceneCreator::ObjectsAndComponentsCreation() {
+
+	vdk_EC::ComponentFactory* cf = new vdk_EC::ComponentFactory();
 
 	//Primero se recorre los datos deserializados
 	for (int i = 0; i < _deserializedData.entities.size(); ++i) {

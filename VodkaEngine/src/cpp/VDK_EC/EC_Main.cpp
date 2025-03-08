@@ -11,11 +11,8 @@
 #include "ComponentFactory.h"
 
 
+
 namespace vdk_EC {
-
-	
-	
-
 
 
 
@@ -24,9 +21,9 @@ namespace vdk_EC {
 
 		//std::cout << UID_Manager::getUID() << std::endl;
 
-		MyComponent m;
-		
+		std::cout << typeid(MyComponent).name();
 
+		MyComponent m;
 
 		Scene s;
 
@@ -44,6 +41,8 @@ namespace vdk_EC {
 
 	VDK_API void registerEngineComponents()
 	{
+		ComponentFactory* cf = new ComponentFactory();
+
 		ComponentFactory::Instance().registerComponent<MyComponent>();
 	}
 

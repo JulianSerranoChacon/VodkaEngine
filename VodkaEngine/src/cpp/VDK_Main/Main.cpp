@@ -62,7 +62,10 @@ void dirtyTest()
 {
     //vdk_EC::helloEC();
 
+    //AVISO NO QUITAR EL registerEngineComponents de aqui o sino el SceneCreator no funciona
+    vdk_EC::registerEngineComponents();
     vdk_scene_loader::helloSceneLoader();
+
 
     //vdk_input::InputManager input;
 

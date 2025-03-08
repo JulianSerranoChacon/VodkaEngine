@@ -12,7 +12,7 @@ Scene = {
     
                 C0 = {
     
-                    className = "MyComponent",
+                    className = "class vdk_EC::MyComponent",
                     isEnable = true,
                     id = 0, --Identificador unico componente
     

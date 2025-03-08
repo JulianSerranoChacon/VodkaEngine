@@ -19,6 +19,8 @@ namespace vdk_scene_loader {
 
 		std::cout << "Hello from sceneLoader module !!!" << '\n';
 
+		
+
 		//ATENCION, LA RUTA RELATIVA NO FUNCIONA QUIZA DEBIDO A LAS RUTAS DEL VINCULADOR, PARA TESTEAR ESCRIBIR LA RUTA ABSOLUTA
 		vdk_EC::Scene* scene = new vdk_EC::Scene();
 
