@@ -14,7 +14,7 @@
 
 
 
-bool useMainLoop = true;
+bool useMainLoop = false;
 
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();
@@ -62,43 +62,44 @@ void dirtyTest()
 {
     //vdk_EC::helloEC();
 
-
-    vdk_input::InputManager input;
-
-    std::cout << "Hello world from main module (executable)!!!" << '\n';
-
-
-    input.init();
-
-    vdk_UI::helloUI();
-
-
-    vdk_render::RenderManager* render;
-    render = vdk_render::RenderManager::getInstance();
-
-    //TEMP: pasa la ventana al render de ogre
-    render->setWindowHandle(input.getWindowHandle());
-
-    render->initRender();    //lo inicializamos
-    render->setUpMockScene();    //solo para q se vea alguna escena
-    vdk_render::helloRender();
-
-    /*
-    vdk_physics::helloPhysics();
-
-    vdk_sound::helloSound();
-
-    vdk_scripting::helloScripting();
-
     vdk_scene_loader::helloSceneLoader();
-    */
 
-    vdk_EC::helloEC();
+    //vdk_input::InputManager input;
+
+    //std::cout << "Hello world from main module (executable)!!!" << '\n';
+
 
     //input.init();
 
+    //vdk_UI::helloUI();
 
-    std::ifstream file("Assets/fichero.txt");
+
+    //vdk_render::RenderManager* render;
+    //render = vdk_render::RenderManager::getInstance();
+
+    ////TEMP: pasa la ventana al render de ogre
+    //render->setWindowHandle(input.getWindowHandle());
+
+    //render->initRender();    //lo inicializamos
+    //render->setUpMockScene();    //solo para q se vea alguna escena
+    //vdk_render::helloRender();
+
+    ///*
+    //vdk_physics::helloPhysics();
+
+    //vdk_sound::helloSound();
+
+    //vdk_scripting::helloScripting();
+
+    //vdk_scene_loader::helloSceneLoader();
+    //*/
+
+    //vdk_EC::helloEC();
+
+    ////input.init();
+
+
+    /*std::ifstream file("Assets/fichero.txt");
     while (true)
     {
         input.update();
@@ -106,6 +107,6 @@ void dirtyTest()
     }
 
 
-    input.free();
+    input.free();*/
     return;
 }

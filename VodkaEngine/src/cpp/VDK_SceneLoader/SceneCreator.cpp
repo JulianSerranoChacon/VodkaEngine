@@ -71,6 +71,8 @@ void vdk_scene_loader::SceneCreator::ObjectsAndComponentsCreation() {
 
 	}
 
+	std::cout << "Creacion sin problemas";
+
 }
 
 void vdk_scene_loader::SceneCreator::ObjectsAndComponetsInitialitation() {
@@ -79,6 +81,8 @@ void vdk_scene_loader::SceneCreator::ObjectsAndComponetsInitialitation() {
 
 		_currentScene->initComponent((*it).second.first, (*it).second.second);
 	}
+
+	std::cout << "inicializacion sin problemas";
 
 }
 
@@ -90,6 +94,8 @@ void vdk_scene_loader::SceneCreator::ObjectsAndComponentsAwakening() {
 
 	}
 
+	std::cout << "awake sin problemas";
+
 }
 
 void vdk_scene_loader::SceneCreator::ObjectsAndComponentsStarting() {
@@ -99,6 +105,8 @@ void vdk_scene_loader::SceneCreator::ObjectsAndComponentsStarting() {
 		(*it).second.second->start();
 
 	}
+
+	std::cout << "start sin problemas";
 
 }
 
@@ -110,4 +118,5 @@ void vdk_scene_loader::SceneCreator::ObjectsAndComponentsEnabling() {
 
 	}
 
+	std::cout << "enable sin problemas";
 }
