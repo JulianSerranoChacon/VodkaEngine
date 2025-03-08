@@ -40,8 +40,8 @@ namespace vdk_sound {
     };
 
     /**
-     * @brief Clase que se encarga de gestionar la carga, reproducción de sonidos,
-     * además de la gestión de los canales que utilizan.
+     * @brief Clase que se encarga de gestionar la carga, reproduccion de sonidos,
+     * además de la gestion de los canales que utilizan.
      */
     VDK_API class SoundManager{
 
@@ -49,33 +49,33 @@ namespace vdk_sound {
 
         /**
          * @brief
-         Método necesario para actualizar el audio en cada tick         */
+         Metodo necesario para actualizar el audio en cada tick         */
         VDK_API void update();
 
         /**
-         * @brief Método encargado de Cargar un sonido al motor, no permite la duplicidad de IDs.
+         * @brief Metodo encargado de Cargar un sonido al motor, no permite la duplicidad de IDs.
          * @param fileName Ruta al archivo que se desea cargar
-         * @param soundId Id con el que se identificará al sonido cargado, 
-                          al que se llamará desde otros métodos, no se puede repetir.
-         * @param soundMode Modo con el que se lanzará el sonido (2D o 3D)
+         * @param soundId Id con el que se identificara al sonido cargado, 
+                          al que se llamara desde otros metodos, no se puede repetir.
+         * @param soundMode Modo con el que se lanzara el sonido (2D o 3D)
          * @param loop booleano que decide si se desea loopear el audio cargado,
                        se  puede cambiar sin estar en la craga
          */
         VDK_API void addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode = SOUNDMODE::DEFAULT, bool loop = false);
 
         /**
-         * @brief método que lanza a reproducir un sonido empleando la Id con la que fue cargado
+         * @brief metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado
          * @param soundId Id del audio que se desea lanzar 
          */
         VDK_API void playSound(std::string soundId);
 
         /**
-         * @brief Método que inicializa el sistema de audio del motor
+         * @brief Metodo que inicializa el sistema de audio del motor
          */
         VDK_API void init();
 
         /**
-         * @brief Método que libera el sistema de audio del motor
+         * @brief Metodo que libera el sistema de audio del motor
          * @return 
          */
         VDK_API void free();
@@ -83,20 +83,20 @@ namespace vdk_sound {
     private:
 
         /**
-         * @brief Método interno que comprueba errores
-         * @param result Resultado de una operación realizada usando fmod
+         * @brief Metodo interno que comprueba errores
+         * @param result Resultado de una operacion realizada usando fmod
          */
         void errorCheck(FMOD_RESULT result);
 
         /**
-         * @brief Método que traduce un SOUNDMODE propio del motor a un FMODE entendible por Fmod
+         * @brief Metodo que traduce un SOUNDMODE propio del motor a un FMODE entendible por Fmod
          * @param soundMode 
          * @return 
          */
         FMOD::FMOD_MODE translateSoundMode(SOUNDMODE soundMode);
 
         /**
-         * @brief Parámetro system de Fmod
+         * @brief Parametro system de Fmod
          */
         FMOD::System *system = nullptr;
 
