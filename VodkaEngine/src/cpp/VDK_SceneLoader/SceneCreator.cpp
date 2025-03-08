@@ -11,7 +11,7 @@ vdk_scene_loader::SceneCreator::SceneCreator(const char* route, vdk_EC::Scene* s
 
 	_deserializedData = deserializer.loadScene(route);
 
-	ObjectsCreation();
+	ObjectsAndComponentsCreation();
 
 	ObjectsAndComponetsInitialitation();
 

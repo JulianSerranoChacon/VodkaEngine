@@ -288,7 +288,7 @@ private:
 
 	bool hasComponent(std::string const& typeName,const GameObject* gameObject) const;
 
-	void initComponent(std::unordered_map<std::string, SerializedObject> map, Component* component);
+	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> map, Component* component);
 
 #pragma endregion
 
