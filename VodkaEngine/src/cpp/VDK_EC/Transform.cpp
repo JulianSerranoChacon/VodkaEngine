@@ -8,15 +8,14 @@ void Transform::setChildren(GameObject *g)
     if (g != nullptr)
     {
         Transform *t = static_cast<Transform *>(g->getComponent("Transform"));
-        if(t != nullptr && t->getParent() != getGameObject() && g != getGameObject())
+        if(t != nullptr && t->getParent() != this && t != this)
         {
             if(t->getParent() != nullptr)
-                static_cast<Transform *>(t->getParent()->getComponent("Transform"))
-                    ->deleteChildren(g);
+                t->getParent()->deleteChildren(g);
 
             t->setParent(getGameObject());
 
-            children.push_back(g);
+            children.push_back(t);
         }
     }
     
@@ -27,34 +26,36 @@ bool Transform::deleteChildren(GameObject *g)
 {
     if (g != nullptr && !children.empty())
     {
-        std::list<GameObject*>::iterator it;
-        for(it = children.begin(); it != children.end(); ++it)
+        Transform *t = static_cast<Transform *>(g->getComponent("Transform"));
+        if (t != nullptr)
         {
-            if (*it == g)
+            std::list<Transform *>::iterator it;
+            for(it = children.begin(); it != children.end(); ++it)
             {
-                children.erase(it);
-                static_cast<Transform *>(g->getComponent("Transform"))->setParent(nullptr);
-                return true;
+                if(*it == t)
+                {
+                    children.erase(it);
+                    t->setParent(nullptr);
+                    return true;
+                }
             }
         }
+        
     }
     return false;
 }
 
 inline void Transform::setParent(GameObject *g)
 {
-    parent = g;
+    parent = static_cast<Transform *>(g->getComponent("Transform"));
 }
 
 
 VDK_API void Transform::setActiveAllChildren(bool active)
 {
-    for (int i = 0; i < children.size(); i++)
+    for (auto t : children)
     {
-        if (children[i] != nullptr) //solo porsiaca
-        {
-            children[i]->setActiveInHierarchy(active);
-        }
+        t->getGameObject()->setActiveInHierarchy(active);
     }
 }
 } // namespace vdk_EC

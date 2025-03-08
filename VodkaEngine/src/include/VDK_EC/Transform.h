@@ -43,7 +43,7 @@ public:
     /**
      * @brief devuelve un puntero a la instancia del padre
      */
-    inline GameObject* getParent() { return parent; }
+    inline Transform* getParent() { return parent; }
 
 
 protected:
@@ -53,8 +53,8 @@ protected:
 
 
 private:
-    GameObject *parent = nullptr;
-    std::list<GameObject *> children;
+    Transform *parent = nullptr;
+    std::list<Transform *> children;
 
     //por ahora los vectores son vectores literal. cuando esten bien los comento bien
     std::vector<float> position = std::vector<float>(3, 0);
