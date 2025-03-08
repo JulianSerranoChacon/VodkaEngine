@@ -52,27 +52,61 @@ namespace vdk_scene_loader {
 
 	public:
 
+		/**
+		 * @brief Creador del SceneCreator al cual se le debe pasar la ruta del archivo a cargar y la escena en la que se debe cargar dicha informacion. Cabe destacar que 
+		 el creador esta abierto a cambios una vez se implementen nuevos formatos de guardado de escenas. 
+		 * @param route ruta del archivo de la escena a cargar
+		 * @param scene instancia de escena en la que se debe cargar la informacion
+		*/
 		SceneCreator(const char* route, vdk_EC::Scene* scene);
 
+		/**
+		 * @brief Destructor de la clase SceneCreator. Destruye el puntero a la escena actual cargada y limpia el map con la informacion de los componentes
+		*/
 		~SceneCreator();
 
 	private:
 
-
+		/**
+		 * @brief Se encarga de crear los gameObjects junto con los componentes dada la informacion devuelta por el serializador. Ademas estos ultimos los almacena en la _infoObjectMap
+		 * para mas tarde poder llamar correctamente al resto de metodos
+		*/
 		void ObjectsAndComponentsCreation();
 
+		/**
+		 * @brief Se encarga de inicializar los componentes mediante el paso de las variables de inicializacion necesarias
+		*/
 		void ObjectsAndComponetsInitialitation();
 
+		/**
+		 * @brief Llama al awake de todos los componentes creados
+		*/
 		void ObjectsAndComponentsAwakening();
 
+		/**
+		 * @brief Llama al start de todos los componentes creados
+		*/
 		void ObjectsAndComponentsStarting();
 
+		/**
+		 * @brief Llama al onEnable de todos los componentes creados
+		*/
 		void ObjectsAndComponentsEnabling();
 
+		/**
+		 * @brief unordered_map en el cual se almacena el id junto con la informacion de inicializacion y un puntero a cada componente, esto con el objetivo de facilitar el recorrido 
+		 * de los componentes en el init, awake, start y onEnable
+		*/
 		std::unordered_map<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::Component* >> _infoObjectsMap;
 
+		/**
+		 * @brief Informacion devuelta por el deserializador pertinente
+		*/
 		SceneData _deserializedData;
 
+		/**
+		 * @brief Puntero a la escena en la que se deserializa la informacion cargada del fichero
+		*/
 		vdk_EC::Scene* _currentScene;
 
 	};
