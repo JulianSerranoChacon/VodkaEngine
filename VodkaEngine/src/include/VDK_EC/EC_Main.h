@@ -43,6 +43,9 @@ namespace vdk_EC {
 
 	VDK_API void helloEC();
 
+    /**
+    * @brief esta funcion se encarga de registrar todos los componentes basicos del motor
+    */
     VDK_API void registerEngineComponents();
 
 }

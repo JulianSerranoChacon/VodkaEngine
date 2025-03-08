@@ -2,6 +2,30 @@
 
 namespace vdk_main {
 
+
+#pragma region Metodos publicos
+
+    void EngineCore::initEngine()
+    {
+    }
+    void EngineCore::loadGame()
+    {
+    }
+    void EngineCore::runEngine()
+    {
+    }
+    void EngineCore::freeGame()
+    {
+    }
+    void EngineCore::freeEngine()
+    {
+    }
+
+
+#pragma endregion
+
+
+  
     void EngineCore::initModules()
     {
         //INIT RENDER
@@ -13,14 +37,14 @@ namespace vdk_main {
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
         //INIT INPUT
-        input.init();
+        _input.init();
 
     }
 
     void EngineCore::initComponentFactory()
     {
-        //INIT EC
-        componentFactory = new vdk_EC::ComponentFactory();
+        //creacion del singleton de ComponentFactory
+        _componentFactory = new vdk_EC::ComponentFactory();
     }
 
     void EngineCore::registerEngineComponents()
@@ -30,7 +54,8 @@ namespace vdk_main {
 
     void EngineCore::loadConfig()
     {
-        std::ifstream file("vdk_engine.cfg"); // Cambia esto al nombre real del archivo
+        std::ifstream file(CONFIG_FILE); 
+        
         if (!file) {
             std::cerr << "No se pudo abrir el archivo de configuraci�n." << std::endl;
         }
@@ -42,42 +67,37 @@ namespace vdk_main {
             std::string key, value;
 
             if (std::getline(iss, key, ':') && std::getline(iss >> std::ws, value)) {
-                configData[key] = value;
+                _configData[key] = value;
             }
         }
 
         file.close();
 
         // Acceder a los valores leidos
-        std::cout << "gameDllName: " << configData["gameDllName"] << std::endl;
-        std::cout << "firstSceneName: " << configData["firstSceneName"] << std::endl;
-        std::cout << "scenesPath: " << configData["scenesPath"] << std::endl;
+        std::cout << "gameDllName: " << _configData["gameDllName"] << std::endl;
+        std::cout << "firstSceneName: " << _configData["firstSceneName"] << std::endl;
+        std::cout << "scenesPath: " << _configData["scenesPath"] << std::endl;
     }
 
     void EngineCore::loadDll()
     {
-        hModule = LoadLibraryA(configData["gameDllName"].c_str());
+        _hModule = LoadLibraryA(_configData["gameDllName"].c_str());
 
-        if (!hModule) {
-            std::cerr << "Error al cargar la dll del juego con nombre: " << configData["gameDllName"]
+        if (!_hModule) {
+            std::cerr << "Error al cargar la dll del juego con nombre: " << _configData["gameDllName"]
                 << " C�digoError: " << GetLastError() << std::endl;
 
             return;
         }
 
-        auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(hModule, "registerComponents"));
-        //auto miFuncion = (void (*)()) GetProcAddress(hModule, "registerComponents");
-
+        auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(_hModule, "registerComponents"));
 
         if (!miFuncion) {
             std::cerr << "Error al obtener la funci�n. C�digo: " << GetLastError() << std::endl;
-            FreeLibrary(hModule);
+            FreeLibrary(_hModule);
             return;
         }
         miFuncion();
-
-
-
 
 
 
@@ -85,7 +105,7 @@ namespace vdk_main {
 
     void EngineCore::loadFirstScene()
     {
-        loadScene(configData["firstSceneName"]);
+        loadScene(_configData["firstSceneName"]);
     }
 
     void EngineCore::runMainLoop()
@@ -118,20 +138,21 @@ namespace vdk_main {
 
     void EngineCore::freeComponentFactory()
     {
-        //free ec
-        delete componentFactory;
+        //borrar el singleton de ComponentFactory
+        //IMPORTANTE: debe hacerse antes de liberar la dll
+        delete _componentFactory;
     }
 
     void EngineCore::freeDll()
     {
         // Liberar la DLL
-        FreeLibrary(hModule);
+        FreeLibrary(_hModule);
     }
 
     void EngineCore::freeModules()
     {
         // free input
-        input.free();
+        _input.free();
 
         // free render
         vdk_render::RenderManager::getInstance()->free();
@@ -140,7 +161,7 @@ namespace vdk_main {
 
     void EngineCore::loadScene(std::string sceneName)
     {
-        toLoadScenes.push_back(sceneName);
+        _toLoadScenes.push_back(sceneName);
     }
 
 }

@@ -11,7 +11,7 @@
 #include "VDK_SceneLoader/SceneLoaderMain.h"
 #include "VDK_EC/EC_Main.h"
 
-
+#include "EngineCore.h"
 
 
 bool useMainLoop = true;
@@ -20,38 +20,25 @@ bool useMainLoop = true;
 void dirtyTest();
 
 
-
 int main(int argc, char **argv)
 {
-
     if (!useMainLoop) {
         dirtyTest();
         return 0;
     }
 
     //sino... usar el main loop de verdad
+    vdk_main::EngineCore engineCore;
+    
+    engineCore.initEngine();
 
-    /*
-    initModules();
+    engineCore.loadGame();
 
-    initComponentFactory();
+    engineCore.runEngine();
 
-    registerEngineComponents();
+    engineCore.freeGame();
 
-    loadConfig();
-
-    loadDll();
-
-    loadFirstScene();
-
-    runMainLoop();
-
-    freeComponentFactory();
-
-    freeDll();
-
-    freeModules();
-    */
+    engineCore.freeEngine();
 
     return 0;
 }

@@ -14,10 +14,6 @@
 namespace vdk_EC {
 
 	
-	
-
-
-
 
 	void helloEC() {
 
@@ -42,6 +38,7 @@ namespace vdk_EC {
 		std::cout << "Hello from EC module !!!" << '\n';
 	}
 
+	
 	VDK_API void registerEngineComponents()
 	{
 		ComponentFactory::Instance().registerComponent<MyComponent>();
