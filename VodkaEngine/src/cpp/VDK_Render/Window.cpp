@@ -1,8 +1,8 @@
 #include "Window.h"
 #include <Ogre.h>
 #include <RenderManager.h>
-#include <../../../../SDL/include/SDL.h>
-#include <../../../../SDL/include/SDL_syswm.h>
+#include <SDL.h>
+#include <SDL_syswm.h>
 
 namespace vdk_render
 {
@@ -18,15 +18,15 @@ VDK_API Window::Window(const std::string &title, int x, int y, int width, int he
     _winInfo->height = height;
 
     // Create the SDL window
-    _window = SDL_CreateWindow(title.c_str(), x, y, width, height, SDL_WINDOW_SHOWN);
+    _window = SDL_CreateWindow(title.c_str(), x, y, width, height, SDL_WINDOW_SHOWN|SDL_WINDOW_RESIZABLE);
 
     // Get the window identifier and add it as a parameter
     SDL_SysWMinfo wmInf;
     SDL_VERSION(&wmInf.version);
     SDL_GetWindowWMInfo(_window, &wmInf);
-    _windowIdentifier = (void *)wmInf.info.win.window;
+    _windowHandler = (void *)wmInf.info.win.window;
 
-    _winInfo->params["externalWindowHandle"] = std::to_string((size_t)_windowIdentifier);
+    _winInfo->params["externalWindowHandle"] = std::to_string((size_t)_windowHandler);
 
     // Initialize Ogre rendering if the parameter is passed
     if(initRender)
@@ -48,7 +48,7 @@ VDK_API SDL_Window *Window::getWindow()
 
 VDK_API std::string Window::getWindowIdentifier()
 {
-    return std::to_string((size_t)_windowIdentifier);
+    return std::to_string((size_t)_windowHandler);
 }
 
 VDK_API void Window::initRender()

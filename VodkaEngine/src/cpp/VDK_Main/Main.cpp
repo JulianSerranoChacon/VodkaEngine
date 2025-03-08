@@ -10,34 +10,26 @@
 #include "VDK_UI/UI_Main.h"
 #include "VDK_SceneLoader/SceneLoaderMain.h"
 #include "VDK_EC/EC_Main.h"
-
+#include "VDK_Window/Window.h"
 //Test del wrapper de window
-#include "VDK_Render/Window.h"
 
 int main(int argc, char **argv)
 {
 
+    vdk_input::InputManager input;
     //vdk_EC::helloEC();
 
 
-    vdk_input::InputManager input;
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
-    
-    //input.init();
-
-    vdk_UI::helloUI();
-    
 
     vdk_render::RenderManager* render;
     render = vdk_render::RenderManager::getInstance();
-
-    render->setWindowIdentifier(input.getWindowIdentifier()); // le pasamos el identificador de la ventana
-
-    //render->initRender();    //lo inicializamos
+    render->initRender(); //inicializamos reneder
     render->setUpMockScene();    //solo para q se vea alguna escena
     vdk_render::helloRender();
+    vdk_UI::helloUI();
 
     /*
     vdk_physics::helloPhysics();
@@ -51,11 +43,11 @@ int main(int argc, char **argv)
 
     vdk_EC::helloEC();
 
-    input.init();
+    input.init(render->getWindow());
 
 
     std::ifstream file("Assets/fichero.txt");
-    while(true)
+    while(!input.getQuit())
     {
         input.update();
         render->renderFrame();

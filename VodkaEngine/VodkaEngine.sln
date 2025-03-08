@@ -25,6 +25,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_EC", "projects\VDK_EC\V
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_Utils", "projects\VDK_Utils\VDK_Utils.vcxproj", "{15477D4A-2799-4E4F-B9CB-1F1EB4172CFC}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_Window", "projects\VDK_Window\VDK_Window.vcxproj", "{DE50CF32-2D09-45DB-899E-F79458FA8683}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -75,6 +77,10 @@ Global
 		{15477D4A-2799-4E4F-B9CB-1F1EB4172CFC}.Debug|x64.Build.0 = Debug|x64
 		{15477D4A-2799-4E4F-B9CB-1F1EB4172CFC}.Release|x64.ActiveCfg = Release|x64
 		{15477D4A-2799-4E4F-B9CB-1F1EB4172CFC}.Release|x64.Build.0 = Release|x64
+		{DE50CF32-2D09-45DB-899E-F79458FA8683}.Debug|x64.ActiveCfg = Debug|x64
+		{DE50CF32-2D09-45DB-899E-F79458FA8683}.Debug|x64.Build.0 = Debug|x64
+		{DE50CF32-2D09-45DB-899E-F79458FA8683}.Release|x64.ActiveCfg = Release|x64
+		{DE50CF32-2D09-45DB-899E-F79458FA8683}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
