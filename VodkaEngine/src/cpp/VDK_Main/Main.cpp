@@ -6,7 +6,7 @@
 #include "VDK_Render/RenderMain.h"
 #include"VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
-#include "VDK_Sound/SoundMain.h"
+#include "VDK_Sound/SoundManager.h"
 #include "VDK_UI/UI_Main.h"
 #include "VDK_SceneLoader/SceneLoaderMain.h"
 #include "VDK_EC/EC_Main.h"
@@ -18,11 +18,14 @@ int main(int argc, char **argv)
 {
 
     vdk_input::InputManager input;
+    vdk_sound::SoundManager sound;
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
     
     input.init();
+
+    sound.init();
 
     vdk_UI::helloUI();
     
@@ -51,12 +54,15 @@ int main(int argc, char **argv)
 
     //input.init();
 
-
+    sound.addSound("Assets/Sonidos/afilador.wav", "afilador", vdk_sound::SOUNDMODE::BIDIMENSIONAL,
+                   true);
+    sound.playSound("afilador");
     std::ifstream file("Assets/fichero.txt");
     while(true)
     {
         input.update();
         render->renderFrame();
+        sound.update();
     }
 
     if(file.is_open())
@@ -69,6 +75,7 @@ int main(int argc, char **argv)
         std::cout << "cant open file" << '\n';
     }
 
+    sound.free();
     input.free();
     delete render;
     return 0;
