@@ -24,7 +24,9 @@ namespace vdk_scene_loader {
 		//ATENCION, LA RUTA RELATIVA NO FUNCIONA QUIZA DEBIDO A LAS RUTAS DEL VINCULADOR, PARA TESTEAR ESCRIBIR LA RUTA ABSOLUTA
 		vdk_EC::Scene* scene = new vdk_EC::Scene();
 
-		SceneCreator sc = SceneCreator("C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/scenes/SceneTest.lua", scene);
+		const char* SCENE_PATH = "assets/scenes/SceneTest.lua";
+
+		SceneCreator sc = SceneCreator(SCENE_PATH, scene);
 
 
 		//No borrar
