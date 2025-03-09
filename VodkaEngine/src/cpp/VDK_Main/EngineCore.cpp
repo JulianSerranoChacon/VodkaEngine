@@ -3,6 +3,9 @@
 #include "VDK_BasicComponents/BasicComponentsMain.h"
 
 
+#include <chrono>
+
+
 namespace vdk_main {
 
 
@@ -113,29 +116,49 @@ namespace vdk_main {
 
     void EngineCore::runMainLoop()
     {
-        /*
-        while (!exit) {
+        //para medir el tiempo
+        std::chrono::time_point<std::chrono::high_resolution_clock> lastTime;
+        std::chrono::time_point<std::chrono::high_resolution_clock> currTime;
 
-            lastTime = currTime
-            currTime = getTime
-            deltaTime = currTime - lastTime
+        //obtener el tiempoActual
+        currTime = std::chrono::high_resolution_clock::now();
 
+        double fixedUpdateDelay = 0;
 
-            handleEvents for (scene : scenes)
+        _running = true;
 
-            if (fixedDeltaTime) {
+        //bucle principal
+        while (_running) {
 
-                fixedUpdate() for (scene : scenes)
+            lastTime = currTime;
+            currTime = std::chrono::high_resolution_clock::now();
 
+            _deltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count();
+
+            fixedUpdateDelay += _deltaTime;
+
+            uint8_t fixedUpdateCount = 0;
+            
+            while(fixedUpdateDelay >= FIXED_DELTA_TIME) {
+
+                fixedUpdateDelay -= FIXED_DELTA_TIME;
+                fixedUpdateCount++;
+
+                fixedUpdate();
+
+                if (fixedUpdateCount > MAX_FIXED_UPDATE_PER_FRAME) {
+                    //salir del bucle 
+                    fixedUpdateDelay = 0;
+                }
             }
+            
+            handleEvents();
 
-            update for (scene : scenes)
-            render for (scene : scenes)
+            update();
+            render();
 
-            refreshLists for (scene : scenes)
-            changeScenes
+            refresh();
         }
-        */
 
     }
 
@@ -165,6 +188,26 @@ namespace vdk_main {
     void EngineCore::loadScene(std::string sceneName)
     {
         _toLoadScenes.push_back(sceneName);
+    }
+
+    void EngineCore::handleEvents()
+    {
+    }
+
+    void EngineCore::update()
+    {
+    }
+
+    void EngineCore::fixedUpdate()
+    {
+    }
+
+    void EngineCore::render()
+    {
+    }
+
+    void EngineCore::refresh()
+    {
     }
 
 }

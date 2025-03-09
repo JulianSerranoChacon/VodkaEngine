@@ -18,12 +18,16 @@
 //Test del wrapper de window
 #include "VDK_Render/Window.h"
 
+//para leer la configuracion
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <unordered_map>
 
+//para la dll del juego
 #include <Windows.h>
+
+
 
 #include <VDK_EC/ComponentFactory.h>
 #include <VDK_EC/Scene.h>
@@ -105,6 +109,13 @@ private:
 	void loadScene(std::string sceneName);
 
 
+	void handleEvents();
+	void update();
+	void fixedUpdate();
+	void render();
+
+	void refresh();
+
 	//nombre de archivo de configuracion NO cambiar
 	const char* CONFIG_FILE = "vdk_engine.cfg";
 
@@ -126,6 +137,13 @@ private:
 	std::vector<std::string> _toUnloadScenes;
 	std::vector<std::string> _toLoadScenes;
 
+	bool _running = false;
+
+	double _deltaTime;
+
+	const int FIXED_UPDATE_FRAME_RATE = 60;
+	const double FIXED_DELTA_TIME = 1.f/FIXED_UPDATE_FRAME_RATE;
+	const int MAX_FIXED_UPDATE_PER_FRAME = 5;
 };
 
 
