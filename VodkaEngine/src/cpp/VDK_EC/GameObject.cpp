@@ -12,19 +12,6 @@ namespace vdk_EC {
 		_scene->destroyGameObject(this);
 	}
 
-    inline void GameObject::setActiveInHierarchy(bool b)
-    {
-        _activeInHierarchy = b;
-
-		//esta es la idea. Se haría igual en el setActive
-		/*if (hasComponent(Transform))
-		{
-                    transform = getComponent(Transform);
-                    transform.setActiveAllChildren(b);
-		}*/
-
-    }
-
 	
 
 	

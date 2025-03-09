@@ -16,20 +16,63 @@ public:
     /**
      * @brief consulta la posicion
      */
-    inline std::vector<float> getPosition() { return position;
+    inline std::vector<float> getAbsolutePosition();
+    /**
+     * @brief consulta la posición relativa al padre
+     */
+    inline std::vector<float> getRelativePosition(){ return position;
     }
+
+    /**
+     * @brief asigna una posición global en el mundo
+     */
+    inline void setAbsolutePosition(std::vector<float> p);
+
+    /**
+     * @brief asigna una posición relativa al padre
+     */
+    inline void setRelativePosition(std::vector<float> p) { position = p; }
 
     /**
      * @brief consulta la escala (en los tres ejes)
      */
-    inline std::vector<float> getScale() { return scale;
+    inline std::vector<float> getAbsoluteScale();
+    /**
+     * @brief consulta la escala realtiva al padre
+     */
+    inline std::vector<float> getRelativeScale(){ return scale;
     }
+
+    /**
+     * @brief asigna una escala absoluta
+     */
+    inline void setAbsoluteScale(std::vector<float> s);
+
+    /**
+     * @brief asigna una escala relativa al padre
+     */
+    inline void setRelativeScale(std::vector<float> s) { scale = s; }
 
     /**
      * @brief consulta la rotación
      */
-    inline std::vector<float> getRotation() { return rotation; 
+    inline std::vector<float> getAbsoluteRotation();
+    /**
+     * @brief consulta la rotación relativa al padre
+     */
+    inline std::vector<float> getRelativeRotation(){
+        return rotation;
     }
+
+    /**
+     * @brief asigna una rotación absoluta
+     */
+    inline void setAbsoluteRotation(std::vector<float> e);
+
+    /**
+     * @brief asigna una rotación relativa al padre
+     */
+    inline void setRelativeRotation(std::vector<float> r) { rotation = r; }
 
     /**
      * @brief añade al gameObject como hijo, pero solo si tiene transform
@@ -67,7 +110,7 @@ private:
     /**
      * @brief asigna a su padre. Se llama desde setChildren, y no se puede llamar desde fuera.
      */
-    inline void setParent(GameObject *g);
+    inline void setParent(Transform *t);
 
 
 public:

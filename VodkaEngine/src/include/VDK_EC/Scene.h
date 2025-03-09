@@ -424,6 +424,11 @@ inline void GameObject::setActive(bool b)
 	_scene->setActive(this, b);
 }
 
+inline void GameObject::setActiveInHierarchy(bool b)
+{
+
+}
+
 
 
 #pragma endregion
