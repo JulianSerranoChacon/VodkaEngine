@@ -7,21 +7,21 @@
 
 vdk_scene_loader::SceneCreator::SceneCreator(const char* route, vdk_EC::Scene* scene) : _currentScene(scene) {
 
-	//Ha futuro si se crean mas deserializadores se hara una distincion para la obtencion de la informacion
+	//a futuro si se crean mas deserializadores se hara una distincion para la obtencion de la informacion
 
 	SerializerLua deserializer;
 
 	_deserializedData = deserializer.loadScene(route);
 
-	ObjectsAndComponentsCreation();
+	objectsAndComponentsCreation();
 
-	ObjectsAndComponetsInitialitation();
+	componetsInitialitation();
 
-	ObjectsAndComponentsAwakening();
+	componentsAwakening();
 
-	ObjectsAndComponentsStarting();
+	componentsStarting();
 
-	ObjectsAndComponentsEnabling();
+	componentsEnabling();
 
 }
 
@@ -34,9 +34,8 @@ vdk_scene_loader::SceneCreator::~SceneCreator() {
 
 }
 
-void vdk_scene_loader::SceneCreator::ObjectsAndComponentsCreation() {
+void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {
 
-	vdk_EC::ComponentFactory* cf = new vdk_EC::ComponentFactory();
 
 	//Primero se recorre los datos deserializados
 	for (int i = 0; i < _deserializedData.entities.size(); ++i) {
@@ -78,7 +77,7 @@ void vdk_scene_loader::SceneCreator::ObjectsAndComponentsCreation() {
 
 }
 
-void vdk_scene_loader::SceneCreator::ObjectsAndComponetsInitialitation() {
+void vdk_scene_loader::SceneCreator::componetsInitialitation() {
 
 	for (auto it = _infoObjectsMap.begin(); it != _infoObjectsMap.end(); ++it) {
 
@@ -89,7 +88,7 @@ void vdk_scene_loader::SceneCreator::ObjectsAndComponetsInitialitation() {
 
 }
 
-void vdk_scene_loader::SceneCreator::ObjectsAndComponentsAwakening() {
+void vdk_scene_loader::SceneCreator::componentsAwakening() {
 
 	for (auto it = _infoObjectsMap.begin(); it != _infoObjectsMap.end(); ++it) {
 
@@ -101,7 +100,7 @@ void vdk_scene_loader::SceneCreator::ObjectsAndComponentsAwakening() {
 
 }
 
-void vdk_scene_loader::SceneCreator::ObjectsAndComponentsStarting() {
+void vdk_scene_loader::SceneCreator::componentsStarting() {
 
 	for (auto it = _infoObjectsMap.begin(); it != _infoObjectsMap.end(); ++it) {
 
@@ -113,7 +112,7 @@ void vdk_scene_loader::SceneCreator::ObjectsAndComponentsStarting() {
 
 }
 
-void vdk_scene_loader::SceneCreator::ObjectsAndComponentsEnabling() {
+void vdk_scene_loader::SceneCreator::componentsEnabling() {
 
 	for (auto it = _infoObjectsMap.begin(); it != _infoObjectsMap.end(); ++it) {
 

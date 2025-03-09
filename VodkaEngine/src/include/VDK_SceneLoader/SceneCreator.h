@@ -71,27 +71,27 @@ namespace vdk_scene_loader {
 		 * @brief Se encarga de crear los gameObjects junto con los componentes dada la informacion devuelta por el serializador. Ademas estos ultimos los almacena en la _infoObjectMap
 		 * para mas tarde poder llamar correctamente al resto de metodos
 		*/
-		void ObjectsAndComponentsCreation();
+		void objectsAndComponentsCreation();
 
 		/**
 		 * @brief Se encarga de inicializar los componentes mediante el paso de las variables de inicializacion necesarias
 		*/
-		void ObjectsAndComponetsInitialitation();
+		void componetsInitialitation();
 
 		/**
 		 * @brief Llama al awake de todos los componentes creados
 		*/
-		void ObjectsAndComponentsAwakening();
+		void componentsAwakening();
 
 		/**
 		 * @brief Llama al start de todos los componentes creados
 		*/
-		void ObjectsAndComponentsStarting();
+		void componentsStarting();
 
 		/**
 		 * @brief Llama al onEnable de todos los componentes creados
 		*/
-		void ObjectsAndComponentsEnabling();
+		void componentsEnabling();
 
 		/**
 		 * @brief unordered_map en el cual se almacena el id junto con la informacion de inicializacion y un puntero a cada componente, esto con el objetivo de facilitar el recorrido 

@@ -10,6 +10,7 @@
 #include "VDK_UI/UI_Main.h"
 #include "VDK_SceneLoader/SceneLoaderMain.h"
 #include "VDK_EC/EC_Main.h"
+#include "VDK_EC/ComponentFactory.h"
 
 
 
@@ -61,6 +62,10 @@ int main(int argc, char **argv)
 void dirtyTest()
 {
     //vdk_EC::helloEC();
+
+
+    //antes de registrar los componentes, crear la instancia del componentFactory
+    vdk_EC::ComponentFactory* cf = new vdk_EC::ComponentFactory();
 
     //AVISO NO QUITAR EL registerEngineComponents de aqui o sino el SceneCreator no funciona
     vdk_EC::registerEngineComponents();
