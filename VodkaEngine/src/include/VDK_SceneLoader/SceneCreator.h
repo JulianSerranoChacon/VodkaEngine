@@ -29,7 +29,7 @@ namespace vdk_scene_loader {
 
 	};
 
-	struct EntityData {
+	struct GameObjectData {
 
 		std::string name;
 		bool isActive;
@@ -41,7 +41,7 @@ namespace vdk_scene_loader {
 
 	struct SceneData {
 
-		std::vector<EntityData> entities;
+		std::vector<GameObjectData> entities;
 	};
 
 	/**
@@ -61,7 +61,7 @@ namespace vdk_scene_loader {
 		SceneCreator(const char* route, vdk_EC::Scene* scene);
 
 		/**
-		 * @brief Destructor de la clase SceneCreator. Destruye el puntero a la escena actual cargada y limpia el map con la informacion de los componentes
+		 * @brief Destructor de la clase SceneCreator, limpia el map con la informacion de los componentes
 		*/
 		~SceneCreator();
 

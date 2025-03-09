@@ -27,15 +27,11 @@ vdk_scene_loader::SceneCreator::SceneCreator(const char* route, vdk_EC::Scene* s
 
 vdk_scene_loader::SceneCreator::~SceneCreator() {
 
-	delete _currentScene;
-
 	//Se asume que la escena se encarga de borrar cada uno de los componentes evitando los memory leaks.
 	_infoObjectsMap.clear();
-
 }
 
 void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {
-
 
 	//Primero se recorre los datos deserializados
 	for (int i = 0; i < _deserializedData.entities.size(); ++i) {
@@ -73,7 +69,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {
 
 	}
 
-	std::cout << "Creacion sin problemas";
+	std::cout << "Creacion sin problemas" << std::endl;
 
 }
 
@@ -84,7 +80,7 @@ void vdk_scene_loader::SceneCreator::componetsInitialitation() {
 		_currentScene->initComponent((*it).second.first, (*it).second.second);
 	}
 
-	std::cout << "inicializacion sin problemas";
+	std::cout << "inicializacion sin problemas" << std::endl;
 
 }
 
@@ -96,7 +92,7 @@ void vdk_scene_loader::SceneCreator::componentsAwakening() {
 
 	}
 
-	std::cout << "awake sin problemas";
+	std::cout << "awake sin problemas" << std::endl;
 
 }
 
@@ -108,7 +104,7 @@ void vdk_scene_loader::SceneCreator::componentsStarting() {
 
 	}
 
-	std::cout << "start sin problemas";
+	std::cout << "start sin problemas" << std::endl;
 
 }
 
@@ -120,5 +116,5 @@ void vdk_scene_loader::SceneCreator::componentsEnabling() {
 
 	}
 
-	std::cout << "enable sin problemas";
+	std::cout << "enable sin problemas" << std::endl;
 }

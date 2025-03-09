@@ -74,7 +74,7 @@ vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const cha
 				else {
 
 					//Se crea un vector de entidades
-					std::vector<vdk_scene_loader::EntityData> entities;
+					std::vector<vdk_scene_loader::GameObjectData> entities;
 
 					//Al tener keys en palabras hay que usar iterator en la tabla, no se puede poner el index
 					for (luabridge::Iterator it(tableEntities); !it.isNil(); ++it) {
@@ -99,10 +99,10 @@ vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const cha
 	
 }
 
-vdk_scene_loader::EntityData vdk_scene_loader::SerializerLua::loadEntity(luabridge::LuaRef tableEntity){
+vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(luabridge::LuaRef tableEntity){
 
 
-	EntityData data;
+	GameObjectData data;
 
 	if (!tableEntity.isTable()) {
 

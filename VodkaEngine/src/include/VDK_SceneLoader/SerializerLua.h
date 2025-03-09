@@ -41,7 +41,7 @@ namespace vdk_scene_loader {
 		 * @param  tabla de lua que contiene la informacion de la entidad que queremos deserializar
 		 * @return devuelve un struct especifico EntityData definido en el SceneCreator que contiene la informacion necesaria para crear una sola entidad
 		*/
-		EntityData loadEntity(luabridge::LuaRef);
+		GameObjectData loadEntity(luabridge::LuaRef);
 
 		/**
 		 * @brief deserializa un componente especificado
