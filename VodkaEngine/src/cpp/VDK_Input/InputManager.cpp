@@ -25,6 +25,7 @@ vdk_input::InputManager::~InputManager()
 
 void vdk_input::InputManager::init(vdk_render::Window *win)
 {
+    _currentWindow = win;
     vdk_debug::log("Inicializando Modulo de Input");
     // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hará una
     // ventana temporal para poder hacer pruebas luego se delegará este trabajo en Ogre
@@ -130,6 +131,10 @@ void vdk_input::InputManager::update()
                 }
                 break;
             case SDL_WINDOWEVENT:
+                if(_currentWindow != nullptr)
+                {
+                    _currentWindow->manageWindowEv(ev.window);
+                }
                 manageWindowEvent(ev.window);
                 break;
             case SDL_QUIT:
@@ -274,18 +279,5 @@ bool vdk_input::InputManager::bindAction(const std::string &name)
 
 void vdk_input::InputManager::manageWindowEvent(SDL_WindowEvent &ev)
 {
-    if(_currentWindow != nullptr)
-    {
-        switch(ev.event)
-        {
-            case SDL_WINDOWEVENT_MOVED:
-                _currentWindow->_winInfo.x = ev.data1;
-                _currentWindow->_winInfo.y = ev.data2;
-                break;
-            case SDL_WINDOWEVENT_RESIZED:
-                _currentWindow->_winInfo.width = ev.data1;
-                _currentWindow->_winInfo.height = ev.data2;
-                break;
-        }
-    }
+
 }

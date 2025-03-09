@@ -144,6 +144,7 @@ VDK_API RenderManager::~RenderManager()
 {
     _sceneManager->clearScene();
     _root->destroySceneManager(_sceneManager);
+    delete _mainWindow;
     delete _root;
     _root = nullptr;
 }
