@@ -135,6 +135,10 @@ void vdk_input::InputManager::update()
                 {
                     _currentWindow->manageWindowEv(ev.window);
                 }
+<<<<<<< HEAD
+=======
+                manageWindowEvent(ev.window);
+>>>>>>> 001118fb5418da45034b164885fc1b1d63ed6645
                 break;
             case SDL_QUIT:
                 _quit = true;
