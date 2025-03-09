@@ -49,12 +49,16 @@ RenderObject::~RenderObject()
 
 VDK_API void RenderObject::PlayAnimation(std::string animationName, bool loop)
 {
-    if(_animationState != nullptr)
-        _animationState->setEnabled(false);
-
     _animationState = _OgreEnt->getAnimationState(animationName);
     _animationState->setEnabled(true);
     _animationState->setLoop(loop);
+}
+
+VDK_API void RenderObject::StopAnimation(std::string animationName)
+{
+    _animationState = _OgreEnt->getAnimationState(animationName);
+    if(_animationState != nullptr)
+        _animationState->setEnabled(false);
 }
 
 VDK_API void RenderObject::UpdateAnimations(float deltaTime)

@@ -120,6 +120,13 @@ Internet/ sonidos propios que se exportan en formato **_.mp3, .ogg_** y los carg
 
 <https://sketchfab.com/feed>
 
+
+### Cómo exportar de Blender a Ogre
+1- Primero bajarse el siguiente repo de github: https://github.com/OGRECave/blender2ogre
+2- Coger la carpeta io_ogre del repo y ponerla en el directorio de tu instalación de Ogre en ```/scripts/addons_core```
+3- En blender, entrar a ```Edit > Preferences > Add-Ons``` y activar el de Ogre
+4-
+
 ### **2.3-Integración con el motor:**
 
 - **Importación de assets**

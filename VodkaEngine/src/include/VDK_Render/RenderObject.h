@@ -32,18 +32,23 @@ public:
 	//@brief constructora de un RenderObject a partir de un nombre. El RenderObject tiene que estar contenido en la carpeta
     //@brief assets
     //@string nombre del archivo
-    VDK_API RenderObject(std::string);
+    VDK_API RenderObject(std::string animationName);
 
     //@brief método para actualizar la posición, rotación y escala del objeto. Llama a UpdateAnimations para las animaciones
     //@float deltaTime
     VDK_API void Update(float deltaTime);
 
     /**
-     * @brief Cambia la animacion en ejecución a la especificada por el string, puede ser una animacion ya existente o una creada con los keyframes.
+     * @brief Ejecuta la animacion especificada por el string, puede ser una animacion ya existente o una creada con los keyframes.
      * @string Nombre de la animacion
      * @bool Loop
      */
-    VDK_API void PlayAnimation(std::string, bool);
+    VDK_API void PlayAnimation(std::string animationName, bool loop);
+    /**
+     * @brief Detiene la animación dada un nombre
+     * @string Nombre de la animacion
+     */
+    VDK_API void StopAnimation(std::string animationName);
 
     //métodos temporales (hasta que tengamos transform)
     VDK_API void setScale(float x, float y, float z);

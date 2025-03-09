@@ -64,7 +64,9 @@ int main(int argc, char **argv)
     while(true)
     {
         auto currentTime = std::chrono::high_resolution_clock::now();
-        float deltaTime = (currentTime - lastTime).count();
+        double deltaTime = (currentTime - lastTime).count();
+        // convertimos el tiempo de microsegudnos a segundos
+        deltaTime = deltaTime / 1000000000;
         lastTime = currentTime; 
 
         input.update();
