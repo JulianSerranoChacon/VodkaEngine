@@ -15,6 +15,7 @@ namespace Ogre
 {
 class SceneNode;
 class Entity;
+class AnimationState;
 
 } // namespace Ogre
 
@@ -33,22 +34,34 @@ public:
     //@string nombre del archivo
     VDK_API RenderObject(std::string);
 
-    //@brief método para actualizar la posición, rotación y escala del objeto.
-    //vacío por ahora
-    VDK_API void Update();
+    //@brief método para actualizar la posición, rotación y escala del objeto. Llama a UpdateAnimations para las animaciones
+    //@float deltaTime
+    VDK_API void Update(float deltaTime);
+
+    /**
+     * @brief Cambia la animacion en ejecución a la especificada por el string, puede ser una animacion ya existente o una creada con los keyframes.
+     * @string Nombre de la animacion
+     * @bool Loop
+     */
+    VDK_API void PlayAnimation(std::string, bool);
 
     //métodos temporales (hasta que tengamos transform)
     VDK_API void setScale(float x, float y, float z);
     VDK_API void setPos(float x, float y, float z);
 
     ~RenderObject();
-
-	
-
 private:
-    Ogre::Entity* OgreEnt;
-    Ogre::SceneNode *node;
-    RenderManager *rdrManager;
+    /**
+     * @brief Actualiza el animationState activo.
+     * @float deltaTime
+     */
+    VDK_API void UpdateAnimations(float deltaTime);
+
+
+    Ogre::Entity *_OgreEnt = nullptr;
+    Ogre::SceneNode *_node = nullptr;
+    Ogre::AnimationState *_animationState = nullptr;
+    RenderManager *_rdrManager = nullptr;
 
     //referencia a nuestra entidad tmbbn
 

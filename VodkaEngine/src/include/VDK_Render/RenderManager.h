@@ -33,6 +33,7 @@ using namespace DEBUG_BUILD_REQUIRED;
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include <vector>
 
 namespace Ogre
 {
@@ -47,6 +48,8 @@ class SceneNode;
 
 namespace vdk_render
 {
+class RenderObject;
+
 VDK_API class RenderManager
 {
 
@@ -71,6 +74,15 @@ public:
 
     //@brief renderiza un único frame
     VDK_API void renderFrame();
+
+    //@brief actualiza los renderObjects de la escena
+    VDK_API void updateRenderObjects(float deltaTime);
+
+    //@brief suscribe el RenderObject del vector de actualizacion
+    VDK_API void subscribeRenderObject(RenderObject *);
+
+    //@brief desuscribe el RenderObject del vector de actualizacion
+    VDK_API void desubscribeRenderObject(RenderObject *);
 
     //@brief Devuelve el puntero al sceneManager de Ogre
     //@return puntero al sceneManager;
@@ -129,7 +141,9 @@ private:
     Ogre::RenderWindow *_window;
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;
-    // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
+
+    std::vector<RenderObject *> _renderObjects; /** Vector de renderObjects subscritos a la escena que se actualizarán*/
+
     static RenderManager *instance;
 
     void *_windowHandle;

@@ -1,5 +1,9 @@
 #include "RenderManager.h"
 
+#include <filesystem>
+#include <iostream>
+#include <vector>
+
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
 #include <OgreRenderWindow.h>
@@ -11,11 +15,9 @@
 #include <OgreShaderGenerator.h>
 #include <OgreMaterialManager.h>
 #include "OgreSGTechniqueResolverListener.h"
+
+
 #include "RenderObject.h"
-
-#include <filesystem>
-#include <iostream>
-
 
 namespace vdk_render{
     
@@ -130,6 +132,7 @@ namespace vdk_render{
         RenderObject* ogro = new RenderObject("Sinbad.mesh");
         ogro->setPos(0, 0, 0);
         ogro->setScale(2, 2, 2);
+        ogro->PlayAnimation("Dance", true);
 
         //Test:crear una athene
         RenderObject *athene = new RenderObject("athene.mesh");
@@ -146,9 +149,32 @@ namespace vdk_render{
     }
 
 
-    VDK_API void RenderManager ::renderFrame()
+    VDK_API void RenderManager::renderFrame()
     {
         _root->renderOneFrame(); // Renderiza un frame
+    }
+
+    VDK_API void RenderManager::updateRenderObjects(float deltaTime)
+    {
+        int i = 0;
+        for(RenderObject *renderObject : _renderObjects)
+        {
+            renderObject->Update(deltaTime);
+        }
+    }
+
+    VDK_API void RenderManager::subscribeRenderObject(RenderObject *renderObject)
+    {
+        auto it = std::find(_renderObjects.begin(), _renderObjects.end(), renderObject);
+        if(renderObject && it == _renderObjects.end())
+            _renderObjects.push_back(renderObject);
+    }
+
+    VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
+    {
+        auto it = std::remove(_renderObjects.begin(), _renderObjects.end(), renderObject);
+        if(it != _renderObjects.end())
+            _renderObjects.erase(it, _renderObjects.end());
     }
 
     VDK_API RenderManager::~RenderManager()

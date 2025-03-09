@@ -1,5 +1,6 @@
 #include <fstream>
 #include <iostream>
+#include <chrono>
 
 #include "VDK_Input/InputManager.h"
 #include "VDK_Physics/PhysicsMain.h"
@@ -56,10 +57,19 @@ int main(int argc, char **argv)
 
 
     std::ifstream file("Assets/fichero.txt");
+
+    // timer para deltaTime
+    auto lastTime = std::chrono::high_resolution_clock::now();
+
     while(true)
     {
+        auto currentTime = std::chrono::high_resolution_clock::now();
+        float deltaTime = (currentTime - lastTime).count();
+        lastTime = currentTime; 
+
         input.update();
         render->renderFrame();
+        render->updateRenderObjects(deltaTime);
     }
 
     if(file.is_open())
