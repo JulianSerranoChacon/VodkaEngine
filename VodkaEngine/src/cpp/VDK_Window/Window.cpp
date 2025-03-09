@@ -1,4 +1,5 @@
 #include "Window.h"
+#include <OgreRenderWindow.h>
 #include <SDL.h>
 #include <SDL_syswm.h>
 
@@ -39,11 +40,31 @@ Window::Window(const std::string &title, int x, int y, int width, int height)
 
 Window::~Window()
 {
+    _ogreWindow->destroy();
     SDL_DestroyWindow(_window); // Destroy the SDL window
     _windowCount--;
     if(_windowCount <= 0)
     {
         SDL_QuitSubSystem(SDL_INIT_VIDEO);
+    }
+}
+
+void Window::manageWindowEv(SDL_WindowEvent &ev)
+{
+    if(ev.windowID == SDL_GetWindowID(_window))
+    {
+        switch(ev.event)
+        {
+            case SDL_WINDOWEVENT_MOVED:
+                _winInfo.x = ev.data1;
+                _winInfo.y = ev.data2;
+                break;
+            case SDL_WINDOWEVENT_RESIZED:
+                _winInfo.width = ev.data1;
+                _winInfo.height = ev.data2;
+                _ogreWindow->resize(_winInfo.width, _winInfo.height);
+                break;
+        }
     }
 }
 

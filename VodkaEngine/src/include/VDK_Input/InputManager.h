@@ -144,11 +144,6 @@ public:
     VDK_API bool bindAction(const std::string &name);
 
 private:
-    /**
-     * @brief Gestiona los eventos de ventana ya que los eventos de ventana son un subgrupo de los eventos
-     * @param window event 
-     */
-    void manageWindowEvent(SDL_WindowEvent& ev);
 
     /**
      * @brief Puntero a SDL_GameController que servira para gestionar la conexion y desconexion de

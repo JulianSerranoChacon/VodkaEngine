@@ -11,6 +11,7 @@
 
 #include <map>
 #include <string>
+#include <SDL_events.h>
 struct SDL_Window;
 
 namespace Ogre
@@ -68,6 +69,14 @@ public:
      * @return WindowInfo de la ventana
      */
     WindowInfo &getWindowInfo() { return _winInfo; }
+
+    /**
+     * @brief Gestiona los eventos que le pueden llegar a una ventana
+     * 
+     * Ahora mismo se procesan redimensionamiento y reposiconamiento de ventana
+     * @param ev Evento de ventana detectado por SDL
+     */
+    void manageWindowEv(SDL_WindowEvent& ev);
 
 private:
     /**

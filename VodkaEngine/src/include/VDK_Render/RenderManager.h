@@ -71,8 +71,6 @@ public:
     //@brief Inicializa el render de Ogre
     VDK_API void initRender();
 
-    VDK_API void initRenderFromWindow(WindowInfo *winInfo);
-
     //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
     VDK_API void setUpMockScene();
 
@@ -89,31 +87,9 @@ public:
     //@brief Libera los recursos de Ogre
     VDK_API void free();
 
-    // @brief Devuelve el puntero a la ventana
-    // @return puntero a la ventana
+    // @brief Devuelve el puntero a Window gestionada por el RenderManager
+    // @return puntero a Window
     VDK_API Window *getWindow() { return _mainWindow; }
-
-    //@brief Cambia el tamaño de la ventana
-    //@param width ancho de la ventana
-    //@param height alto de la ventana
-    VDK_API void changeWindowSize(int width, int height);
-
-    //@brief Mueve la ventana a una posición
-    //@param pos_x posición en x
-    //@param pos_y posición en y
-    VDK_API void moveWindowTo(int pos_x, int pos_y);
-
-    //@brief Pone la ventana en pantalla completa con una resolución específica
-    //@param fullScreen true si se quiere poner en pantalla completa, false si no
-    //@param width ancho de la ventana
-    //@param height alto de la ventana
-    VDK_API void setFullScreen(bool fullScreen, int width, int height);
-
-    // @brief Devuelve el puntero al nodo de la camara de Ogre
-    // @return puntero al nodo de la camara de Ogre
-    VDK_API inline Ogre::SceneNode *getCameraNode() { return _camNode; }
-
-    VDK_API void setWindowIdentifier(void *identifier);
 
 private:
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la
