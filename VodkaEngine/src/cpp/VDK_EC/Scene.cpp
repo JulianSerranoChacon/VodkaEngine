@@ -200,16 +200,8 @@ namespace vdk_EC {
 		//agregarse a la cola de destruccion de gameObjects? 
 		//destruir sus hijos tambien (el onDestroy de transform deberia encargarse de esto)
 
-
 	}
 
-	void Scene::setGameObjectId(GameObject* gameObject, uid_t id){
-
-		if (!gameObject->_alive) return;
-
-		gameObject->_uid = id;
-
-	}
 
 	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
 	void Scene::setActive(GameObject* gameObject, bool active)
@@ -260,12 +252,6 @@ namespace vdk_EC {
 
 	}
 
-	void Scene::setComponentId(Component* comp, uid_t id){
-
-		comp->_uid = id;
-
-	}
-
 	void Scene::setEnable(Component* comp, bool enabled)
 	{
 		CompDataGeneric compData = getCompData(comp->_myType, comp);
@@ -304,7 +290,34 @@ namespace vdk_EC {
 		//TODO:
 	}
 
+
+
+
+
 #pragma endregion
+
+
+#pragma region Metodos de inicializacion
+
+	void Scene::setGameObjectId(GameObject* gameObject, uid_t id) {
+
+		if (!gameObject->_alive) return;
+
+		gameObject->_uid = id;
+	}
+
+	void Scene::setComponentId(Component* comp, uid_t id) {
+
+		comp->_uid = id;
+	}
+
+	void Scene::initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component)
+	{
+		component->initSerializedFields(map);
+	}
+
+#pragma endregion
+
 
 
 #pragma region Funciones componentes con string 
@@ -400,12 +413,7 @@ namespace vdk_EC {
 		return gameObject->_components.find(typeName) != gameObject->_components.end();
 	}
 
-	void Scene::initComponent(std::unordered_map<std::string, SerializedObject> map, Component* component)
-	{
-
-		component->initSerializedFields(map);
-
-	}
+	
 
 
 #pragma endregion

@@ -128,21 +128,40 @@ private:
 	//estos metodos deben implementarse en el Scene ya que Scene se encarga de llamar a 
 	//onDestroy,onDisable, onEnable,onDisable y ademas tiene que cambiar los componentes de listas adecuadamente
 
+
+	//GameObject
 	VDK_API GameObject* addGameObject();
 
 	void destroyGameObject(GameObject* gameObject);
 
-	VDK_API void setGameObjectId(GameObject* gameObject, uid_t id);
-
+	//Component
 	VDK_API void setActive(GameObject* gameObject, bool active);
-
-	VDK_API void setComponentId(Component* comp, uid_t id);
 
 	VDK_API void setEnable(Component* comp, bool enabled);
 
 	void changeLayer(Component* component, ui_layer_t newLayer);
 
 #pragma endregion
+
+#pragma region Metodos de inicializacion
+
+	//metodos que se llaman en la inicializacion, principalmente en la carga de escenas
+
+	//Set ID
+	VDK_API void setGameObjectId(GameObject* gameObject, uid_t id);
+
+	VDK_API void setComponentId(Component* comp, uid_t id);
+
+
+	//inicializar los campos serializados de un componente
+	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);
+
+
+#pragma endregion
+
+
+
+
 
 
 #pragma region Gestion de listas de componentes
@@ -288,7 +307,6 @@ private:
 
 	bool hasComponent(std::string const& typeName,const GameObject* gameObject) const;
 
-	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> map, Component* component);
 
 #pragma endregion
 
