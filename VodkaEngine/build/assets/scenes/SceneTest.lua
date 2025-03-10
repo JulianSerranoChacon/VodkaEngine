@@ -1,14 +1,14 @@
 Scene = {
 
-    Entidades = {
+    GameObjects = {
 
-        E0 = {
+        G0 = {
 
-            name = "EntidadX",
+            name = "GameObjectX",
             isActive = true,
             id = 0, --Identificador unico entidad
     
-            Componentes = {
+            Components = {
     
                 C0 = {
     
@@ -16,7 +16,7 @@ Scene = {
                     isEnable = true,
                     id = 0, --Identificador unico componente
     
-                    variablesConstructor = {
+                    initializationVariables = {
     
                         float = {name = "velocity", value = 22.432, type0 = "float" },
                         string = {name = "name", value = "nombreCosa", type0 = "string"},
