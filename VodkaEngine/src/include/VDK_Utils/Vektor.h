@@ -1,31 +1,16 @@
 #pragma once
 
+#ifndef VEKTOR_H
+#define VEKTOR_H
 #define _USE_MATH_DEFINES
 
-
-// Predefinición de clases de vectores de ogre, cegui, fmod y physX
-namespace Ogre
-{
-class Vector3;
-class Quaternion;
-}
-namespace CEGUI
-{
-class Vector3;
-}
-
-class FMOD_VECTOR;
-
-namespace physx
-{
-    class PxVec3;
-}
+#include <OgreVector.h>
+#include <fmod_common.h>
+#include <foundation/PxVec3.h>
 
 
 namespace vdk_Utils
 {
-    //Declaración de clases de vectores de ogre y physX
-
     class Vektor3
     {
     public:
@@ -120,34 +105,34 @@ namespace vdk_Utils
         // @brief Operador de asignación de vectores.
         Vektor3 &operator=(const Vektor3 &other);
         Vektor3 &operator=(const Ogre::Vector3 &other);
-        Vektor3 &operator=(const CEGUI::Vector3 &other);
+        //Vektor3 &operator=(const CEGUI::Vector3 &other);
         Vektor3 &operator=(const FMOD_VECTOR &other);
         Vektor3 &operator=(const physx::PxVec3 &other);
 
         // @brief Operador de suma de vectores.
         Vektor3 operator+(const Vektor3 &other) const;
         Vektor3 operator+(const Ogre::Vector3 &other) const;
-        Vektor3 operator+(const CEGUI::Vector3 &other) const;
+        //Vektor3 operator+(const CEGUI::Vector3 &other) const;
         Vektor3 operator+(const FMOD_VECTOR &other) const;
         Vektor3 operator+(const physx::PxVec3 &other) const;
 
         // @brief Operador de resta de vectores.
         Vektor3 operator-(const Vektor3 &other) const;
         Vektor3 operator-(const Ogre::Vector3 &other) const;
-        Vektor3 operator-(const CEGUI::Vector3 &other) const;
+        //Vektor3 operator-(const CEGUI::Vector3 &other) const;
         Vektor3 operator-(const FMOD_VECTOR &other) const;
         Vektor3 operator-(const physx::PxVec3 &other) const;
 
         // @brief Operador de multiplicación de vectores.
         Vektor3 operator*(const Vektor3 &other) const;
         Vektor3 operator*(const Ogre::Vector3 &other) const;
-        Vektor3 operator*(const CEGUI::Vector3 &other) const;
+        //Vektor3 operator*(const CEGUI::Vector3 &other) const;
         Vektor3 operator*(const FMOD_VECTOR &other) const;
 
         // @brief Operador de división de vectores.
         Vektor3 operator/(const Vektor3 &other) const;
         Vektor3 operator/(const Ogre::Vector3 &other) const;
-        Vektor3 operator/(const CEGUI::Vector3 &other) const;
+        //Vektor3 operator/(const CEGUI::Vector3 &other) const;
         Vektor3 operator/(const FMOD_VECTOR &other) const;
         Vektor3 operator/(const physx::PxVec3 &other) const;
 
@@ -169,3 +154,4 @@ namespace vdk_Utils
         float _z;
     };
 } // namespace vdk_Utils
+#endif
