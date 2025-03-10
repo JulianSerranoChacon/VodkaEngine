@@ -185,7 +185,7 @@ VDK_API void RenderManager::setUpMockScene()
     fish->PlayAnimation("swim", true);
 
     // crear a la miku
-    RenderObject *miku = new RenderObject("eyesmesh.mesh");
+    RenderObject *miku = new RenderObject("obj5mesh.002.mesh");
     miku->setPos(60, 0, -30);
     miku->pitch(90);
     miku->PlayAnimation("my_animation", true);
