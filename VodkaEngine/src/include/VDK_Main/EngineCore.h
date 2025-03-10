@@ -118,6 +118,7 @@ private:
 
 	void handleEvents();
 	void update();
+	void lateUpdate();
 	void fixedUpdate();
 	void render();
 
@@ -126,8 +127,10 @@ private:
 #pragma endregion
 
 	void updateScene(vdk_EC::Scene* scene);
-
+	void lateUpdateScene(vdk_EC::Scene* scene);
 	void fixedUpdateScene(vdk_EC::Scene* scene);
+
+	void updatePhysicsComponentsInScene(vdk_EC::Scene* scene);
 
 	void renderScene(vdk_EC::Scene* scene);
 

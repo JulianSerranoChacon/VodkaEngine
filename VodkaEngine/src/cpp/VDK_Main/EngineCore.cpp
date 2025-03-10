@@ -158,6 +158,7 @@ namespace vdk_main {
             handleEvents();
 
             update();
+            lateUpdate();
             render();
 
             //agrega/quita objetos, actualiza las listas de las escenas, carga/descarga escenas ...
@@ -210,22 +211,53 @@ namespace vdk_main {
         }
     }
 
+    void EngineCore::lateUpdate()
+    {
+        //llamar al update de todas las escenas
+        for (auto it : _scenes) {
+            lateUpdateScene(it.second);
+        }
+    }
+
     void EngineCore::fixedUpdate()
     {
+        //llamar al fixedUpdate de todas las escenas
+        for (auto it : _scenes) {
+            fixedUpdateScene(it.second);
+        }
 
+        //llamar al update de todos los componentes de PHYSICS
+        for (auto it : _scenes) {
+            updatePhysicsComponentsInScene(it.second);
+        }
+
+        //TODO: llamar al tick del modulo de fisicas
     }
 
     void EngineCore::render()
     {
+        //llamar al render de todas las escenas
+        for (auto it : _scenes) {
+            //llamar al update de todos los componentes RENDER
+            renderScene(it.second);
+        }
+
+        //TODO: llamar al update de todos los componentes UI ?
+
+        //TODO: Conexion UI-RENDER?
+
+        //TODO: llamar al tick del modulo de render
+
     }
 
     void EngineCore::refresh()
     {
     }
 
+    //llama al update de los componentes UPDATE
     void EngineCore::updateScene(vdk_EC::Scene* scene)
     {
-        //obtener la lista de componentes activos
+        //obtener la lista de componentes activos de tipo UPDATE
         auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
@@ -234,9 +266,51 @@ namespace vdk_main {
         }
     }
 
+    //llama al lateUpdate de los componentes UPDATE
+    void EngineCore::lateUpdateScene(vdk_EC::Scene* scene)
+    {
+        //obtener la lista de componentes activos de tipo UPDATE
+        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+
+        //ejecutar el update de todos los componentes activos
+        for (auto it : enabledComponents) {
+            it.second->lateUpdate();
+        }
+    }
+
+    //llama al fixedUpdate de los componentes UPDATE
     void EngineCore::fixedUpdateScene(vdk_EC::Scene* scene)
     {
+        //obtener la lista de componentes activos de tipo UPDATE
+        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
 
+        //ejecutar el fixedUpdate de todos los componentes activos
+        for (auto it : enabledComponents) {
+            it.second->fixedUpdate();
+        }
+    }
+
+    void EngineCore::updatePhysicsComponentsInScene(vdk_EC::Scene* scene)
+    {
+        //obtener la lista de componentes activos de tipo PHYSICS
+        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::PHYSICS].enabledComponents;
+
+        //ejecutar el fixedUpdate de todos los componentes activos
+        for (auto it : enabledComponents) {
+            it.second->update();
+        }
+    }
+
+    //llama al tick de todos los componentes de RENDER
+    void EngineCore::renderScene(vdk_EC::Scene* scene)
+    {
+        //obtener la lista de componentes activos de tipo RENDER
+        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::RENDER].enabledComponents;
+
+        //ejecutar el update de todos los componentes activos
+        for (auto it : enabledComponents) {
+            it.second->update();
+        }
     }
 
 }
