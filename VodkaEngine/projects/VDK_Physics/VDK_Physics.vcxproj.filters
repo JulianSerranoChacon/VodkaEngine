@@ -21,12 +21,18 @@
     <ClInclude Include="..\..\src\include\VDK_Physics\PhysicsManager.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\src\include\VDK_Physics\RigidBody.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_Physics\PhysicsMain.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\cpp\VDK_Physics\PhysicsManager.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpp\VDK_Physics\RigidBody.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>
