@@ -13,23 +13,32 @@ namespace vdk_main {
 
     void EngineCore::initEngine()
     {
+        initModules();
+        initComponentFactory();
+        registerEngineComponents();
+        loadConfig();
     }
     void EngineCore::loadGame()
     {
+        loadDll();
+        loadFirstScene();
     }
     void EngineCore::runEngine()
     {
+        runMainLoop();
     }
     void EngineCore::freeGame()
     {
+        freeComponentFactory();
+        freeDll();
     }
     void EngineCore::freeEngine()
     {
+        freeModules();
     }
 
 
 #pragma endregion
-
 
   
     void EngineCore::initModules()
@@ -190,12 +199,16 @@ namespace vdk_main {
 
     }
 
+
+
+
+
     void EngineCore::loadScene(std::string sceneName)
     {
         _toLoadScenes.push_back(sceneName);
     }
 
-
+#pragma region Metodos bucle principal
 
     void EngineCore::handleEvents()
     {
@@ -244,7 +257,7 @@ namespace vdk_main {
 
         //TODO: llamar al update de todos los componentes UI ?
 
-        //TODO: Conexion UI-RENDER?
+        //TODO: Conexion UI-RENDER ?
 
         //TODO: llamar al tick del modulo de render
 
@@ -252,7 +265,35 @@ namespace vdk_main {
 
     void EngineCore::refresh()
     {
+
+        //agregar nuevos componentes
+        for (auto it : _scenes) {
+            addComponentsInScene(it.second);
+        }
+        //eliminar componentes
+        for (auto it : _scenes) {
+            deleteComponentsInScene(it.second);
+        }
+        //cambiar de listas los componentes 
+        for (auto it : _scenes) {
+            changeComponentsEnableStateInScene(it.second);
+        }
+        //agregar nuevos gameObjects
+        for (auto it : _scenes) {
+            addGameObjectsInScene(it.second);
+        }
+        //eliminar gameObjects
+        for (auto it : _scenes) {
+            deleteGameObjectsInScene(it.second);
+        }
+
+        //gestion de cambios de escenas
+        changeScenes();
     }
+
+#pragma endregion
+
+#pragma region Metodos de gestion de escenas
 
     //llama al update de los componentes UPDATE
     void EngineCore::updateScene(vdk_EC::Scene* scene)
@@ -312,5 +353,36 @@ namespace vdk_main {
             it.second->update();
         }
     }
+
+
+    //REFRESH
+
+    void EngineCore::addComponentsInScene(vdk_EC::Scene* scene)
+    {
+    }
+
+    void EngineCore::deleteComponentsInScene(vdk_EC::Scene* scene)
+    {
+    }
+
+    void EngineCore::changeComponentsEnableStateInScene(vdk_EC::Scene* scene)
+    {
+    }
+
+    void EngineCore::addGameObjectsInScene(vdk_EC::Scene* scene)
+    {
+    }
+
+    void EngineCore::deleteGameObjectsInScene(vdk_EC::Scene* scene)
+    {
+    }
+
+    void EngineCore::changeScenes()
+    {
+    }
+
+
+#pragma endregion
+
 
 }

@@ -114,6 +114,9 @@ private:
 
 	void loadScene(std::string sceneName);
 
+
+
+
 #pragma region Metodos bucle principal
 
 	void handleEvents();
@@ -126,6 +129,10 @@ private:
 
 #pragma endregion
 
+#pragma region Metodos de gestion de escenas
+
+	//BUCLE PRINCIPAL
+
 	void updateScene(vdk_EC::Scene* scene);
 	void lateUpdateScene(vdk_EC::Scene* scene);
 	void fixedUpdateScene(vdk_EC::Scene* scene);
@@ -133,6 +140,22 @@ private:
 	void updatePhysicsComponentsInScene(vdk_EC::Scene* scene);
 
 	void renderScene(vdk_EC::Scene* scene);
+
+	//REFRESH
+
+	void addComponentsInScene(vdk_EC::Scene* scene);
+	void deleteComponentsInScene(vdk_EC::Scene* scene);
+	void changeComponentsEnableStateInScene(vdk_EC::Scene* scene);
+	void addGameObjectsInScene(vdk_EC::Scene* scene);
+	void deleteGameObjectsInScene(vdk_EC::Scene* scene);
+
+
+#pragma endregion
+
+
+
+	void changeScenes();
+
 
 #pragma region Variables
 
