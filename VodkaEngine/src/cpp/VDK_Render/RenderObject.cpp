@@ -36,6 +36,11 @@ VDK_API void RenderObject::setPos(float x, float y, float z)
     _node->setPosition(x, y, z);
 }
 
+VDK_API void RenderObject::pitch(float a)
+{
+    _node->rotate(Ogre::Vector3::UNIT_X, Ogre::Degree(a));
+}
+
 RenderObject::~RenderObject()
 {
     //cuidado con este método, xq ogre se caga encima en ocasiones

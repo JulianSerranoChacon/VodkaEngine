@@ -48,4 +48,8 @@
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="sceneLoaderprueba" />
+    <None Include="cpp.hint" />
+  </ItemGroup>
 </Project>

@@ -19,6 +19,7 @@
 
 #include "RenderObject.h"
 
+
 namespace vdk_render{
     
     RenderManager *RenderManager::instance = nullptr;
@@ -144,7 +145,12 @@ namespace vdk_render{
         fish->setScale(3, 3, 3);
         fish->setPos(-60, 0, -30);
 
-        
+
+        //crear a la miku
+        RenderObject *miku = new RenderObject("eyesmesh.mesh");
+        miku->setPos(60, 0, -30);
+        miku->pitch(90);
+        miku->PlayAnimation("my_animation", true);
         
     }
 
