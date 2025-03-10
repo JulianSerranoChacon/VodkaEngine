@@ -590,6 +590,42 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 		
 
 	}
+	else if (type == "map" || type == "unordered_map") {
+
+		luabridge::LuaRef vValues = values;
+
+		std::unordered_map<std::string, vdk_EC::SerializedObject> sMap;
+
+		if (!vValues.isTable()) {
+
+			std::cout << "values of vector: " << var["name"] << " are not in a proper table";
+
+		}
+		else {
+
+			typeIndex++;
+
+			for (luabridge::Iterator it(vValues); !it.isNil(); ++it) {
+
+				if (it.value().isTable()) {
+
+					sMap[it.value()["name"]] = castTypes(var, typeIndex, it.value()["value"]);
+				}
+				else {
+
+					std::cout << "one of the values of the map " << var["name"] << " does not follow the specific format";
+
+				}
+
+			}
+
+			vdk_EC::SerializedObject sObject(true, std::nullopt, sMap);
+
+			return sObject;
+
+		}
+
+	}
 	else if (type == "struct") {
 
 		luabridge::LuaRef vValues = values;
