@@ -31,7 +31,7 @@ namespace vdk_EC {
 	CompType Scene::getCompType(std::string name)
 	{
 		for (int i = 0; i < compNames.size(); i++) {
-			for (auto s : compNames[i]) {
+			for (auto& s : compNames[i]) {
 				if (s == name) return (CompType)i;
 			}
 		}
@@ -65,7 +65,7 @@ namespace vdk_EC {
 	void Scene::deleteComponents(componentList& enabled, componentList& disabled, std::vector<std::pair<uid_t, std::string>>& toBeDeleted)
 	{
 
-		for (auto comp : toBeDeleted) {
+		for (auto& comp : toBeDeleted) {
 
 			componentList* list = nullptr;
 
@@ -103,9 +103,9 @@ namespace vdk_EC {
 	}
 
 	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o OnEnable
-	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*> newComponents)
+	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*>& newComponents)
 	{
-		for (auto comp : newComponents) {
+		for (auto& comp : newComponents) {
 
 			//solo si se cumplen las 3 esta activo
 			if (comp->isEnabled() && comp->_gameObject->isActive() && comp->_gameObject->isActiveInHierarchy()) {
@@ -121,7 +121,7 @@ namespace vdk_EC {
 	}
 
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
-	void Scene::changeEnableStateComponents(componentList& enabled, componentList& disabled, std::unordered_set<uid_t> toChangeEnableState)
+	void Scene::changeEnableStateComponents(componentList& enabled, componentList& disabled, std::unordered_set<uid_t>& toChangeEnableState)
 	{
 
 		for (uid_t id : toChangeEnableState) {
@@ -190,7 +190,7 @@ namespace vdk_EC {
 		gameObject->_alive = false;
 
 		//destruccion de sus componentes
-		for (auto comp : gameObject->_components) {
+		for (auto& comp : gameObject->_components) {
 
 			//quitar todos sus componentes (llamando a onDisable y onDestroy)
 			removeComponent(comp.first, gameObject);
@@ -211,7 +211,7 @@ namespace vdk_EC {
 		if (!gameObject->_alive) return;
 
 		//para cada componente, llamar a onEnable/onDisable si es necesario
-		for (auto compIt : gameObject->_components) {
+		for (auto& compIt : gameObject->_components) {
 
 			Component* comp = compIt.second;
 

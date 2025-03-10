@@ -232,7 +232,7 @@ namespace vdk_main {
     void EngineCore::update()
     {
         //llamar al update de todas las escenas
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             updateScene(it.second);
         }
     }
@@ -240,7 +240,7 @@ namespace vdk_main {
     void EngineCore::lateUpdate()
     {
         //llamar al update de todas las escenas
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             lateUpdateScene(it.second);
         }
     }
@@ -248,12 +248,12 @@ namespace vdk_main {
     void EngineCore::fixedUpdate()
     {
         //llamar al fixedUpdate de todas las escenas
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             fixedUpdateScene(it.second);
         }
 
         //llamar al update de todos los componentes de PHYSICS
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             updatePhysicsComponentsInScene(it.second);
         }
 
@@ -263,7 +263,7 @@ namespace vdk_main {
     void EngineCore::render()
     {
         //llamar al render de todas las escenas
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             //llamar al update de todos los componentes RENDER
             renderScene(it.second);
         }
@@ -280,23 +280,23 @@ namespace vdk_main {
     {
 
         //agregar nuevos componentes
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             addComponentsInScene(it.second);
         }
         //eliminar componentes
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             deleteComponentsInScene(it.second);
         }
         //cambiar de listas los componentes 
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             changeComponentsEnableStateInScene(it.second);
         }
         //agregar nuevos gameObjects
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             addGameObjectsInScene(it.second);
         }
         //eliminar gameObjects
-        for (auto it : _scenes) {
+        for (auto& it : _scenes) {
             deleteGameObjectsInScene(it.second);
         }
 
@@ -312,10 +312,10 @@ namespace vdk_main {
     void EngineCore::updateScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UPDATE
-        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::UPDATE].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::UPDATE].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
-        for (auto it : enabledComponents) {
+        for (auto& it : enabledComponents) {
             it.second->update();
         }
     }
@@ -324,10 +324,10 @@ namespace vdk_main {
     void EngineCore::lateUpdateScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UPDATE
-        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::UPDATE].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::UPDATE].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
-        for (auto it : enabledComponents) {
+        for (auto& it : enabledComponents) {
             it.second->lateUpdate();
         }
     }
@@ -336,10 +336,10 @@ namespace vdk_main {
     void EngineCore::fixedUpdateScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UPDATE
-        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::UPDATE].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::UPDATE].enabledComponents;
 
         //ejecutar el fixedUpdate de todos los componentes activos
-        for (auto it : enabledComponents) {
+        for (auto& it : enabledComponents) {
             it.second->fixedUpdate();
         }
     }
@@ -347,10 +347,10 @@ namespace vdk_main {
     void EngineCore::updatePhysicsComponentsInScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo PHYSICS
-        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::PHYSICS].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::PHYSICS].enabledComponents;
 
         //ejecutar el fixedUpdate de todos los componentes activos
-        for (auto it : enabledComponents) {
+        for (auto& it : enabledComponents) {
             it.second->update();
         }
     }
@@ -359,10 +359,10 @@ namespace vdk_main {
     void EngineCore::renderScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo RENDER
-        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::RENDER].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::RENDER].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
-        for (auto it : enabledComponents) {
+        for (auto& it : enabledComponents) {
             it.second->update();
         }
     }
@@ -372,6 +372,10 @@ namespace vdk_main {
 
     void EngineCore::addComponentsInScene(vdk_EC::Scene* scene)
     {
+        for (auto& it : scene->_compDataGenericList) {
+            scene->addComponents(it.enabledComponents, it.disabledComponents, it.newComponents);
+            it.newComponents.clear();
+        }
     }
 
     void EngineCore::deleteComponentsInScene(vdk_EC::Scene* scene)

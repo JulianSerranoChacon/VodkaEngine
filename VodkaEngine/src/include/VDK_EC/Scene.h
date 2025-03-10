@@ -108,7 +108,7 @@ private:
 	};
 
 	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
-	struct CompDataGeneric {
+	VDK_API struct CompDataGeneric {
 
 		//lista de componentes actuales en la escena (activos e inativos)
 		componentList enabledComponents;
@@ -176,16 +176,16 @@ private:
 #pragma region Gestion de listas de componentes
 
 	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a onDestroy/onDisable
-	void deleteComponents(componentList& enabled, componentList& disabled,
+	VDK_API void deleteComponents(componentList& enabled, componentList& disabled,
 		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
 
 	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o onEnable
-	void addComponents(componentList& enabled, componentList& disabled,
-		std::vector<Component*> newComponents);
+	VDK_API void addComponents(componentList& enabled, componentList& disabled,
+		std::vector<Component*>& newComponents);
 
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
-	void changeEnableStateComponents(componentList& enabled, componentList& disabled,
-		std::unordered_set<uid_t> toChangeEnableState);
+	VDK_API void changeEnableStateComponents(componentList& enabled, componentList& disabled,
+		std::unordered_set<uid_t>& toChangeEnableState);
 
 
 
