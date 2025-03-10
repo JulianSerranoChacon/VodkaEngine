@@ -16,7 +16,7 @@
 #include "EngineCore.h"
 
 
-bool useMainLoop = false;
+bool useMainLoop = true;
 
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();
@@ -59,7 +59,7 @@ void dirtyTest()
     vdk_EC::ComponentFactory* cf = new vdk_EC::ComponentFactory();
 
     //AVISO NO QUITAR EL registerEngineComponents de aqui o sino el SceneCreator no funciona
-    vdk_EC::registerEngineComponents();
+    vdk_basic_components::registerEngineComponents();
     vdk_scene_loader::helloSceneLoader();
 
 
