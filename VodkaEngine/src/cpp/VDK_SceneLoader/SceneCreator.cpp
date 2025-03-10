@@ -46,19 +46,19 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {
 		//Se recorren los componentes de la entidad para ir creandolos sin inicializarlos
 		for (int j = 0; j < _deserializedData.entities[i].components.size(); ++j) {
 
-			vdk_EC::Component* auxComp = _currentScene->addComponent(_deserializedData.entities[i].components[i].className, auxGO, false);
+			vdk_EC::Component* auxComp = _currentScene->addComponent(_deserializedData.entities[i].components[j].className, auxGO, false);
 
-			_currentScene->setComponentId(auxComp, _deserializedData.entities[i].components[i].id);
+			_currentScene->setComponentId(auxComp, _deserializedData.entities[i].components[j].id);
 
-			_currentScene->setEnable(auxComp, _deserializedData.entities[i].components[i].isEnable);
+			_currentScene->setEnable(auxComp, _deserializedData.entities[i].components[j].isEnable);
 
 			//Formato que se sigue para guardar la informacion de los componentes en el unordered_map
 			std::pair<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::Component*>> ComponentData = {
 
-				unsigned(_deserializedData.entities[i].components[i].id),
+				unsigned(_deserializedData.entities[i].components[j].id),
 
 				{
-					_deserializedData.entities[i].components[i].initVariables,
+					_deserializedData.entities[i].components[j].initVariables,
 					auxComp
 				}
 			};
