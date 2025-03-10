@@ -41,6 +41,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {
 
 		_currentScene->setGameObjectId(auxGO, _deserializedData.entities[i].id);
 
+		//IMPORTANTE CAMBIAR ESTO PARA NO LLAMAR ONENABLE/ONDISABLE
 		_currentScene->setActive(auxGO, _deserializedData.entities[i].isActive);
 
 		//Se recorren los componentes de la entidad para ir creandolos sin inicializarlos
@@ -50,6 +51,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {
 
 			_currentScene->setComponentId(auxComp, _deserializedData.entities[i].components[j].id);
 
+			//IMPORTANTE CAMBIAR ESTO PARA NO LLAMAR ONENABLE/ONDISABLE
 			_currentScene->setEnable(auxComp, _deserializedData.entities[i].components[j].isEnable);
 
 			//Formato que se sigue para guardar la informacion de los componentes en el unordered_map
@@ -112,7 +114,12 @@ void vdk_scene_loader::SceneCreator::componentsEnabling() {
 
 	for (auto it = _infoObjectsMap.begin(); it != _infoObjectsMap.end(); ++it) {
 
-		(*it).second.second->onEnable();
+		//llamar al onEnable solo de los componentes que esten activos
+		if (_currentScene->isComponentEnabledInScene((*it).second.second)) {
+
+			(*it).second.second->onEnable();
+		}
+
 
 	}
 
