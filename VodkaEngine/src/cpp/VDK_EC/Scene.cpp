@@ -240,6 +240,56 @@ namespace vdk_EC {
 
 	}
 
+    void Scene::setActiveInHierarchy(GameObject *gameObject, bool active)
+    {
+        // si el gameObject esta muerto, no hacer nada
+
+        if(!gameObject->_alive)
+            return;
+
+        // para cada componente, llamar a onEnable/onDisable si es necesario
+        for(auto compIt : gameObject->_components)
+        {
+
+            Component *comp = compIt.second;
+
+            CompType compType = getCompType(compIt.first); // first es typeName
+
+            CompDataGeneric compData = getCompData(compType, comp);
+
+            // si estaba activo
+            if(gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled)
+            {
+
+                // si lo desactiva
+                if(!active)
+                {
+                    comp->onDisable();
+
+                    // agregar a la lista de toEnable/toDisable
+                    compData.toChangeEnableState.insert({comp->_uid});
+                }
+            } else
+            {
+
+                // si estaba desactivado...
+
+                // si con el nuevo cambio estaria activado
+                if(active && gameObject->_active && comp->_enabled)
+                {
+
+                    comp->onEnable();
+
+                    // agregar a la lista de toEnable/toDisable
+                    compData.toChangeEnableState.insert({comp->_uid});
+                }
+            }
+        }
+
+        // setActive
+        gameObject->_activeInHierarchy = active;
+    }
+
 	void Scene::setEnable(Component* comp, bool enabled)
 	{
 		CompDataGeneric compData = getCompData(comp->_myType, comp);

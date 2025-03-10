@@ -20,7 +20,7 @@ public:
     /**
      * @brief consulta la posición relativa al padre
      */
-    inline std::vector<float> getRelativePosition(){ return position;
+    inline std::vector<float> getRelativePosition(){ return _position;
     }
 
     /**
@@ -31,7 +31,7 @@ public:
     /**
      * @brief asigna una posición relativa al padre
      */
-    inline void setRelativePosition(std::vector<float> p) { position = p; }
+    inline void setRelativePosition(std::vector<float> p) { _position = p; }
 
     /**
      * @brief consulta la escala (en los tres ejes)
@@ -40,7 +40,7 @@ public:
     /**
      * @brief consulta la escala realtiva al padre
      */
-    inline std::vector<float> getRelativeScale(){ return scale;
+    inline std::vector<float> getRelativeScale(){ return _scale;
     }
 
     /**
@@ -51,7 +51,7 @@ public:
     /**
      * @brief asigna una escala relativa al padre
      */
-    inline void setRelativeScale(std::vector<float> s) { scale = s; }
+    inline void setRelativeScale(std::vector<float> s) { _scale = s; }
 
     /**
      * @brief consulta la rotación
@@ -61,7 +61,7 @@ public:
      * @brief consulta la rotación relativa al padre
      */
     inline std::vector<float> getRelativeRotation(){
-        return rotation;
+        return _rotation;
     }
 
     /**
@@ -72,7 +72,7 @@ public:
     /**
      * @brief asigna una rotación relativa al padre
      */
-    inline void setRelativeRotation(std::vector<float> r) { rotation = r; }
+    inline void setRelativeRotation(std::vector<float> r) { _rotation = r; }
 
     /**
      * @brief añade al gameObject como hijo, pero solo si tiene transform
@@ -86,24 +86,24 @@ public:
     /**
      * @brief devuelve un puntero a la instancia del padre
      */
-    inline Transform* getParent() { return parent; }
+    inline Transform* getParent() { return _parent; }
 
 
 protected:
     Transform(std::vector<float> &pos)
-        : position(pos) {}; // Etc etc en cuanto haya vector será pos = vector(0), scale = vector(1)
+        : _position(pos) {}; // Etc etc en cuanto haya vector será pos = vector(0), scale = vector(1)
                             // y los cuaterniones nada
 
 
 private:
-    Transform *parent = nullptr;
-    std::list<Transform *> children;
+    Transform *_parent = nullptr;
+    std::list<Transform *> _children;
 
     //por ahora los vectores son vectores literal. cuando esten bien los comento bien
-    std::vector<float> position = std::vector<float>(3, 0);
-    std::vector<float> scale = std::vector<float>(3, 1);
+    std::vector<float> _position = std::vector<float>(3, 0);
+    std::vector<float> _scale = std::vector<float>(3, 1);
     //me voy a cagar encima proximamente
-    std::vector<float> rotation;
+    std::vector<float> _rotation;
 
 
     VDK_API void setActiveAllChildren(bool active);

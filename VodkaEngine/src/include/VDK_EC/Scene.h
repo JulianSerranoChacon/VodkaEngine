@@ -140,6 +140,7 @@ private:
 
 	void destroyGameObject(GameObject* gameObject);
 	void setActive(GameObject* gameObject, bool active);
+    void setActiveInHierarchy(GameObject *gameObject, bool active);
 
 	void setEnable(Component* comp, bool enabled);
 
@@ -426,7 +427,7 @@ inline void GameObject::setActive(bool b)
 
 inline void GameObject::setActiveInHierarchy(bool b)
 {
-
+    _scene->setActiveInHierarchy(this, b);
 }
 
 
