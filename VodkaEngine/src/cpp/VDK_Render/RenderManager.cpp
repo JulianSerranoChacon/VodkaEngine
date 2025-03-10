@@ -182,12 +182,22 @@ VDK_API void RenderManager::setUpMockScene()
     RenderObject *fish = new RenderObject("fish.mesh");
     fish->setScale(3, 3, 3);
     fish->setPos(-60, 0, -30);
+    fish->PlayAnimation("swim", true);
 
     // crear a la miku
     RenderObject *miku = new RenderObject("eyesmesh.mesh");
     miku->setPos(60, 0, -30);
     miku->pitch(90);
     miku->PlayAnimation("my_animation", true);
+
+    // crear al minion
+    RenderObject *minion = new RenderObject("Minion1mesh.mesh");
+    minion->setPos(-40, -20, -20);
+    minion->setScale(5, 5, 5);
+    minion->pitch(90);
+    //minion->PlayAnimation("minion_animation", true); 
+    
+
 }
 
 VDK_API void RenderManager::updateRenderObjects(float deltaTime)
