@@ -13,7 +13,7 @@ namespace vdk_EC {
 	Scene::Scene()
 	{
 		//inicializar con el numero de tipos a usar
-		_compDataGenericList.resize((int)CompType::UPDATE);
+		_compDataGenericList.resize((int)CompType::TYPES_COUNT);
 	}
 
 	Scene::~Scene()
@@ -41,19 +41,9 @@ namespace vdk_EC {
 
 	Scene::CompDataGeneric& Scene::getCompData(CompType compType, Component* component)
 	{
-		if (compType == CompType::UI) {
-			//obtener la layer
+		int index = (int)compType;
 
-			ui_layer_t layer = dynamic_cast<Component_UI*>(component)->getLayer();
-
-			return _compDataUI.at(layer);
-		}
-		else {
-
-			int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
-
-			return _compDataGenericList[index];
-		}
+		return _compDataGenericList[index];
 	}
 
 #pragma endregion

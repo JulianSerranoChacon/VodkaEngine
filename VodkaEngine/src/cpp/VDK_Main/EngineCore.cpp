@@ -312,7 +312,7 @@ namespace vdk_main {
     void EngineCore::updateScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UPDATE
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::UPDATE].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -324,7 +324,7 @@ namespace vdk_main {
     void EngineCore::lateUpdateScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UPDATE
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::UPDATE].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -336,7 +336,7 @@ namespace vdk_main {
     void EngineCore::fixedUpdateScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UPDATE
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::UPDATE].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
 
         //ejecutar el fixedUpdate de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -347,7 +347,7 @@ namespace vdk_main {
     void EngineCore::updatePhysicsComponentsInScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo PHYSICS
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::PHYSICS].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::PHYSICS].enabledComponents;
 
         //ejecutar el fixedUpdate de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -359,7 +359,7 @@ namespace vdk_main {
     void EngineCore::renderScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo RENDER
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::Scene::compIndex::RENDER].enabledComponents;
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::RENDER].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
         for (auto& it : enabledComponents) {

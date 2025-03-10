@@ -88,11 +88,6 @@ private:
 
 #pragma region Definiciones internas 
 
-
-	enum class compIndex {
-		PHYSICS,RENDER,UPDATE
-	};
-
 	//para las listas de componentes usamos un hashmap id -> componente
 	//asi podemos buscar los componentes en O(1) para eliminarlos y cambiarlos de lista
 	//los recorridos siguen siendo O(n)
@@ -345,12 +340,8 @@ private:
 
 #pragma region Variables 
 
-	//lista para componentes PHYSICS,RENDER,UPDATE
+	//lista para componentes PHYSICS,RENDER,UI,UPDATE
 	std::vector<CompDataGeneric> _compDataGenericList;
-
-	//informacion asociada a los componentes de la UI
-	//caso especial porque tienen que estar ordenados por su layer
-	std::map<ui_layer_t, CompDataGeneric> _compDataUI;
 
 	//lista de gameObjects actuales (necesaria para find(name) entre otros )
 	std::unordered_map<uid_t, GameObject*> _gameObjectList;
