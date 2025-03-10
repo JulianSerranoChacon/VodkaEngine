@@ -1,10 +1,18 @@
 #include "RenderObject.h"
 #include "RenderManager.h"
+
+#include <iostream>
+
 #include <OgreSceneNode.h>
 #include <OgreEntity.h>
 #include <OgreSceneManager.h>
 #include <OgreAnimationState.h>
-#include <iostream>
+#include <OgreAnimationTrack.h>
+#include <OgreKeyFrame.h>
+
+#include <OgreVector.h>
+#include <OgreVector3.h>
+#include <OgreQuaternion.h>
 
 namespace vdk_render
 {
@@ -21,8 +29,8 @@ RenderObject::RenderObject(std::string name)
     _rdrManager->subscribeRenderObject(this);
 
     //_node->showBoundingBox(true);
-    //Ogre::AnimationStateSet *animationStates = _OgreEnt->getAllAnimationStates();
-    //if(animationStates)
+    // Ogre::AnimationStateSet *animationStates = _OgreEnt->getAllAnimationStates();
+    // if(animationStates)
     //{
     //    // Obtener el iterador de las animaciones
     //    Ogre::AnimationStateIterator it = animationStates->getAnimationStateIterator();
@@ -38,7 +46,7 @@ RenderObject::RenderObject(std::string name)
 VDK_API void RenderObject::Update(float deltaTime)
 {
     UpdateAnimations(deltaTime);
-    //transform.get() noseke noseke
+    // transform.get() noseke noseke
 }
 
 VDK_API void RenderObject::setScale(float x, float y, float z)
@@ -58,7 +66,7 @@ VDK_API void RenderObject::pitch(float a)
 
 RenderObject::~RenderObject()
 {
-    //cuidado con este método, xq ogre se caga encima en ocasiones
+    // cuidado con este método, xq ogre se caga encima en ocasiones
     Ogre::SceneManager *sM = _rdrManager->getSceneManager();
     _rdrManager->desubscribeRenderObject(this);
 
@@ -69,22 +77,71 @@ RenderObject::~RenderObject()
 
 VDK_API void RenderObject::PlayAnimation(std::string animationName, bool loop)
 {
-    _animationState = _OgreEnt->getAnimationState(animationName);
-    _animationState->setEnabled(true);
-    _animationState->setLoop(loop);
+    auto it = _animationStates.find(animationName);
+    // no esta la anim, buscar en entidad y en escena y añadir
+    Ogre::AnimationState *animationState = nullptr;
+    if(it == _animationStates.end())
+    {
+        if(_OgreEnt->hasAnimationState(animationName))
+            animationState = _OgreEnt->getAnimationState(animationName);
+        else if(_rdrManager->getSceneManager()->hasAnimationState(animationName))
+            animationState = _rdrManager->getSceneManager()->getAnimationState(animationName);
+
+        if(animationState != nullptr)
+        {
+            _animationStates.emplace(animationName, animationState);
+            auto it = _animationStates.find(animationName);
+        }
+
+    } else
+        animationState = it->second;
+
+    if(animationState != nullptr)
+    {
+        animationState->setEnabled(true);
+        animationState->setLoop(loop);
+    }
 }
 
 VDK_API void RenderObject::StopAnimation(std::string animationName)
 {
-    _animationState = _OgreEnt->getAnimationState(animationName);
-    if(_animationState != nullptr)
-        _animationState->setEnabled(false);
+    auto it = _animationStates.find(animationName);
+    if(it != _animationStates.end())
+        it->second->setEnabled(false);
 }
 
 VDK_API void RenderObject::UpdateAnimations(float deltaTime)
 {
-    if(_animationState != nullptr)
-        _animationState->addTime(deltaTime);
+    for(auto animState : _animationStates)
+    {
+        if(animState.second->getEnabled())
+            animState.second->addTime(deltaTime);
+    }
 }
 
+VDK_API void RenderObject::AddKeyframeAnimation(std::string name, float time,
+                                                std::vector<vdk_render::Keyframe> keyframes)
+{
+    Ogre::Animation *animation = _rdrManager->getSceneManager()->createAnimation(name, time);
+    animation->setInterpolationMode(Ogre::Animation::IM_LINEAR);
+
+    Ogre::NodeAnimationTrack *track = animation->createNodeTrack(0, _node);
+
+    for(const Keyframe& keyframe : keyframes)
+    {
+        Ogre::TransformKeyFrame *frame = track->createNodeKeyFrame(keyframe.time);
+
+        frame->setTranslate(*(keyframe.transform));
+        frame->setRotation(*(keyframe.rotation));
+        frame->setScale(*(keyframe.scale));
+    }
+
+    _rdrManager->getSceneManager()->createAnimationState(name);
 }
+
+Ogre::SceneNode *RenderObject::getNode()
+{
+    return _node;
+}
+
+} // namespace vdk_render

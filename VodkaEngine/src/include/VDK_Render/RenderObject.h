@@ -10,13 +10,14 @@
 #endif
 
 #include <string>
+#include <unordered_map>
+#include <OgrePrerequisites.h>
 
 namespace Ogre
 {
 class SceneNode;
 class Entity;
 class AnimationState;
-
 } // namespace Ogre
 
 
@@ -25,6 +26,18 @@ namespace vdk_render
 {
 class RenderManager; 
 
+
+/**
+ * @struct Keyframe
+ * @brief Keyframe para poder crear animaciones con keyframe.
+ */
+VDK_API struct Keyframe
+{
+    float time; /**< Tiempo en segundos del keyframe*/
+    Ogre::Vector3* transform; /**< Posicion en el mundo */
+    Ogre::Vector3* scale; /**< Escala */
+    Ogre::Quaternion* rotation; /** Quaternion de la rotacion */
+};
 
 VDK_API class RenderObject
 {
@@ -50,6 +63,17 @@ public:
      */
     VDK_API void StopAnimation(std::string animationName);
 
+    /**
+     * @brief Crea un animationState en base a keyframes de movimiento de la entidad, sirve para animaciones sin input, cutscenes o movimientos de cámara principalmente.
+     * 
+     * @param Nombre de la animación
+     * @param Vector con todos los keyframe de la animacion.
+     * @param Tiempo en segundos de la animación
+     */
+    VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_render::Keyframe> keyframes);
+
+    VDK_API Ogre::SceneNode *getNode();
+
     //métodos temporales (hasta que tengamos transform)
     VDK_API void setScale(float x, float y, float z);
     VDK_API void setPos(float x, float y, float z);
@@ -66,7 +90,7 @@ private:
 
     Ogre::Entity *_OgreEnt = nullptr;
     Ogre::SceneNode *_node = nullptr;
-    Ogre::AnimationState *_animationState = nullptr;
+    std::unordered_map<std::string, Ogre::AnimationState *> _animationStates;
     RenderManager *_rdrManager = nullptr;
 
     //referencia a nuestra entidad tmbbn

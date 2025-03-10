@@ -195,7 +195,19 @@ VDK_API void RenderManager::setUpMockScene()
     minion->setPos(-40, -20, -10);
     minion->setScale(2, 2, 2);
     minion->PlayAnimation("my_animation", true); 
-    
+
+    std::vector<vdk_render::Keyframe> keyframes; 
+    keyframes.push_back({0, new Ogre::Vector3(-40, -20, -10), 
+                            new Ogre::Vector3(2, 2, 2),
+                            new Ogre::Quaternion(minion->getNode()->getOrientation())}); 
+    keyframes.push_back({1, new Ogre::Vector3(40, -20, -10), 
+                            new Ogre::Vector3(2, 2, 2),
+                            new Ogre::Quaternion(minion->getNode()->getOrientation())});
+    keyframes.push_back({2, new Ogre::Vector3(-40, -20, -10), 
+                            new Ogre::Vector3(2, 2, 2),
+                            new Ogre::Quaternion(minion->getNode()->getOrientation())});
+    minion->AddKeyframeAnimation("CustomAnimation", 2, keyframes);
+    minion->PlayAnimation("CustomAnimation", true);
 
     RenderObject *shrek = new RenderObject("Ecelon_Ecelon_Shrek.mesh");
     shrek->setPos(-40, -20, -70);
