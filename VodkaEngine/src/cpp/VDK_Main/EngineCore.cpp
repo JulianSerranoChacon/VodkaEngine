@@ -268,7 +268,11 @@ namespace vdk_main {
             renderScene(it.second);
         }
 
-        //TODO: llamar al update de todos los componentes UI ?
+        //llamar al update de todos los componentes UI 
+        for (auto& it : _scenes) {
+            //llamar al update de todos los componentes RENDER
+            renderUIScene(it.second);
+        }
 
         //TODO: Conexion UI-RENDER ?
 
@@ -360,6 +364,18 @@ namespace vdk_main {
     {
         //obtener la lista de componentes activos de tipo RENDER
         auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::RENDER].enabledComponents;
+
+        //ejecutar el update de todos los componentes activos
+        for (auto& it : enabledComponents) {
+            it.second->update();
+        }
+    }
+
+    //llama al tick de todos los componentes de UI
+    void EngineCore::renderUIScene(vdk_EC::Scene* scene)
+    {
+        //obtener la lista de componentes activos de tipo UI
+        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UI].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
         for (auto& it : enabledComponents) {

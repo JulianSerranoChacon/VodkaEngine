@@ -140,6 +140,7 @@ private:
 	void updatePhysicsComponentsInScene(vdk_EC::Scene* scene);
 
 	void renderScene(vdk_EC::Scene* scene);
+	void renderUIScene(vdk_EC::Scene* scene);
 
 	//REFRESH
 
