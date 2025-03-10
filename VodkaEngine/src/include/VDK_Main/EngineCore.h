@@ -52,6 +52,8 @@ public:
 	EngineCore() {};
 	~EngineCore() {};
 
+#pragma region Metodos publicos
+
 	/**
 	* @brief Inicializa el motor, con la configuracion inicial y sus modulos
 	*/
@@ -76,6 +78,8 @@ public:
 	* @brief Libera todos los modulos del motor
 	*/
 	void freeEngine();
+
+#pragma endregion
 
 
 private:
@@ -106,8 +110,11 @@ private:
 
 	void freeModules();
 
+
+
 	void loadScene(std::string sceneName);
 
+#pragma region Metodos bucle principal
 
 	void handleEvents();
 	void update();
@@ -116,6 +123,19 @@ private:
 
 	void refresh();
 
+#pragma endregion
+
+	void updateScene(vdk_EC::Scene* scene);
+
+	void fixedUpdateScene(vdk_EC::Scene* scene);
+
+	void renderScene(vdk_EC::Scene* scene);
+
+#pragma region Variables
+
+
+	//GESTION DE VARIABLES DE CONFIGURACION
+
 	//nombre de archivo de configuracion NO cambiar
 	const char* CONFIG_FILE = "vdk_engine.cfg";
 
@@ -123,27 +143,52 @@ private:
 	//configuracion del motor
 	std::unordered_map<std::string, std::string> _configData;
 
+
+	//GESTION DE MANAGERS DE MODULOS DEL MOTOR
+
+	//input manager
 	vdk_input::InputManager _input;
 
+	//puntero a la componentFactory
 	vdk_EC::ComponentFactory* _componentFactory = nullptr;
+
+
+	//GESTION DE LA DLL DEL JUEGO
+
 
 	//referencia a la dll del juego
 	HMODULE _hModule = nullptr;
 
-	//escenas activas
-	std::vector<vdk_EC::Scene> _scenes;
 
-	//escenas que deben ser cargadas o descargadas
+
+
+	//GESTION DE ESCENAS 
+
+	//escenas activas
+	//nombre/escena
+	std::unordered_map<std::string,vdk_EC::Scene*> _scenes;
+
+	//nombres de escenas que deben ser cargadas o descargadas
 	std::vector<std::string> _toUnloadScenes;
 	std::vector<std::string> _toLoadScenes;
 
+
+
+	//GESTION DEL BUCLE PRINCIPAL
+
 	bool _running = false;
+	
+	//variable de la clase porque probablemente luego se tenga que acceder a ella, clase Time?
+	double _deltaTime = 0;
 
-	double _deltaTime;
-
+	//constantes del fixedUpdate
 	const int FIXED_UPDATE_FRAME_RATE = 60;
 	const double FIXED_DELTA_TIME = 1.f/FIXED_UPDATE_FRAME_RATE;
 	const int MAX_FIXED_UPDATE_PER_FRAME = 5;
+
+
+#pragma endregion
+
 };
 
 

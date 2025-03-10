@@ -133,12 +133,14 @@ namespace vdk_main {
             lastTime = currTime;
             currTime = std::chrono::high_resolution_clock::now();
 
+            //calcular el delta time
             _deltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count();
 
             fixedUpdateDelay += _deltaTime;
 
             uint8_t fixedUpdateCount = 0;
             
+            //ejecutar los fixedUpdate que esten atrasados
             while(fixedUpdateDelay >= FIXED_DELTA_TIME) {
 
                 fixedUpdateDelay -= FIXED_DELTA_TIME;
@@ -146,6 +148,7 @@ namespace vdk_main {
 
                 fixedUpdate();
 
+                //si hemos llegado al maximo de fixed update por frame
                 if (fixedUpdateCount > MAX_FIXED_UPDATE_PER_FRAME) {
                     //salir del bucle 
                     fixedUpdateDelay = 0;
@@ -157,6 +160,7 @@ namespace vdk_main {
             update();
             render();
 
+            //agrega/quita objetos, actualiza las listas de las escenas, carga/descarga escenas ...
             refresh();
         }
 
@@ -190,16 +194,25 @@ namespace vdk_main {
         _toLoadScenes.push_back(sceneName);
     }
 
+
+
     void EngineCore::handleEvents()
     {
+        //llamar al update del input manager
+        _input.update();
     }
 
     void EngineCore::update()
     {
+        //llamar al update de todas las escenas
+        for (auto it : _scenes) {
+            updateScene(it.second);
+        }
     }
 
     void EngineCore::fixedUpdate()
     {
+
     }
 
     void EngineCore::render()
@@ -208,6 +221,22 @@ namespace vdk_main {
 
     void EngineCore::refresh()
     {
+    }
+
+    void EngineCore::updateScene(vdk_EC::Scene* scene)
+    {
+        //obtener la lista de componentes activos
+        auto enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+
+        //ejecutar el update de todos los componentes activos
+        for (auto it : enabledComponents) {
+            it.second->update();
+        }
+    }
+
+    void EngineCore::fixedUpdateScene(vdk_EC::Scene* scene)
+    {
+
     }
 
 }

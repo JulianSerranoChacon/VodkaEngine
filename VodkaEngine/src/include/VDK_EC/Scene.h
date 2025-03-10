@@ -23,6 +23,12 @@
 #include "Component.h"
 #include "Component_UI.h"
 
+
+namespace vdk_main {
+class EngineCore;
+}
+
+
 namespace vdk_EC {
 
 /**
@@ -331,6 +337,9 @@ private:
 	//lista de gameObjects actuales (necesaria para find(name) entre otros )
 	std::unordered_map<uid_t, GameObject*> _gameObjectList;
 
+	//nombre de la escena, necesario para la gestion de carga y descarga de escenas
+	std::string _name;
+
 #pragma endregion
 
 
@@ -348,6 +357,8 @@ private:
 	
 	//para que pueda llamar a change layer
 	friend Component_UI;
+
+	friend vdk_main::EngineCore;
 	
 	//para que pueda llamar a addComponent y a createGameObject
 	//friend class FileLoader;
