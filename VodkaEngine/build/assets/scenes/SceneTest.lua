@@ -23,7 +23,8 @@ Scene = {
                         bool = {name = "isReady", value = false, type0 = "bool"},
                         int = {name = "jumpForce", value = 3, type0 = "int"},
                         vector = {name = "position", value = {12, 45, 67}, type0 = "vector", type1 = "int"},
-                        vector2 = {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"}
+                        vector2 = {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"},
+                        struct = {name = "characteristics", value = { {name = "high", value = 5, type0 = "int"},{name = "armPosition", value = {4, 6, 7}, type0 = "vector", type1 = "int"}}, type0 = "struct"}
     
                     }
     

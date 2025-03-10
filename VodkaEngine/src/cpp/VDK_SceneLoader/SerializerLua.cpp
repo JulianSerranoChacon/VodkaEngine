@@ -558,7 +558,7 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 
 	}
 	//Es en los tipos complejos donde realmente se usa la recursion, en ellos miramos el tipo secundario e iteramos en los valores, pasandolos como la nueva tabla de value
-	else if (type == "vector") {
+	else if (type == "vector" || type == "list" || type == "stack" || type == "queue") {
 
 		luabridge::LuaRef vValues = values;
 
@@ -588,6 +588,41 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 		}
 
 		
+
+	}
+	else if (type == "struct") {
+
+		luabridge::LuaRef vValues = values;
+
+		std::unordered_map<std::string, vdk_EC::SerializedObject> sMap;
+
+		if (!vValues.isTable()) {
+
+			std::cout << "values of vector: " << var["name"] << " are not in a proper table";
+
+		}
+		else {
+
+			for (luabridge::Iterator it(vValues); !it.isNil(); ++it) {
+
+				if (it.value().isTable()) {
+
+					sMap[it.value()["name"]] = castTypes(it.value());
+
+				}
+				else {
+
+					std::cout << "one of the values of the struct " << var["name"] << " does not follow the specific format";
+
+				}
+
+			}
+
+			vdk_EC::SerializedObject sObject(true, std::nullopt, sMap);
+
+			return sObject;
+
+		}
 
 	}
 	else {
