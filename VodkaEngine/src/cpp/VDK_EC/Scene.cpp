@@ -169,6 +169,18 @@ namespace vdk_EC {
 
 #pragma region Gestion de metodos GameObject/Component 
 
+	GameObject* Scene::addGameObject()
+	{
+		GameObject* newGameObject = new GameObject();
+
+		newGameObject->_scene = this;//IMPORTANTE, cambiar esto por active scene (variable estatica?)
+
+		//de momento lo insertamos directamente
+		_gameObjectList.insert({ newGameObject->_uid, newGameObject });
+
+		return newGameObject;
+	}
+
 	void Scene::destroyGameObject(GameObject* gameObject)
 	{	
 		//si el objeto ya esta destruido, no se hace nada
@@ -188,8 +200,8 @@ namespace vdk_EC {
 		//agregarse a la cola de destruccion de gameObjects? 
 		//destruir sus hijos tambien (el onDestroy de transform deberia encargarse de esto)
 
-
 	}
+
 
 	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
 	void Scene::setActive(GameObject* gameObject, bool active)
@@ -328,7 +340,34 @@ namespace vdk_EC {
 		//TODO:
 	}
 
+
+
+
+
 #pragma endregion
+
+
+#pragma region Metodos de inicializacion
+
+	void Scene::setGameObjectId(GameObject* gameObject, uid_t id) {
+
+		if (!gameObject->_alive) return;
+
+		gameObject->_uid = id;
+	}
+
+	void Scene::setComponentId(Component* comp, uid_t id) {
+
+		comp->_uid = id;
+	}
+
+	void Scene::initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component)
+	{
+		component->initSerializedFields(map);
+	}
+
+#pragma endregion
+
 
 
 #pragma region Funciones componentes con string 
@@ -423,6 +462,8 @@ namespace vdk_EC {
 	{
 		return gameObject->_components.find(typeName) != gameObject->_components.end();
 	}
+
+	
 
 
 #pragma endregion

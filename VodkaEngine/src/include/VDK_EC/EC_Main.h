@@ -22,13 +22,13 @@ namespace vdk_EC {
 
 
     //provisional para testear
-    class MyComponent : public Component {
+    VDK_API class MyComponent : public Component {
     public:
         MyComponent() {};
         ~MyComponent() {};
 
 
-        void initSerializedFields(std::unordered_map<std::string, SerializedObject> map) override {
+        void initSerializedFields(std::unordered_map<std::string, SerializedObject> const& map) override {
             std::cout << "Inicializando componente del motor" << std::endl;
         }
 
@@ -40,10 +40,9 @@ namespace vdk_EC {
 
 
 
-
 	VDK_API void helloEC();
 
-    VDK_API void registerEngineComponents();
+
 
 }
 
