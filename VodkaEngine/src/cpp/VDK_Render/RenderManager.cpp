@@ -152,14 +152,14 @@ VDK_API void RenderManager::setUpMockScene()
 
     // crear camara, movible a su propio metodo crearCamara
     _camNode = _sceneManager->getRootSceneNode()->createChildSceneNode();
-    _camNode->setPosition(0, 0, 15);
+    _camNode->setPosition(0, 0, 50);
     _camNode->lookAt(Ogre::Vector3(0, 0, -1), Ogre::Node::TS_PARENT);
 
     // creamos la camara en si
     Ogre::Camera *cam = _sceneManager->createCamera("myCam");
     cam->setNearClipDistance(5);
     cam->setAutoAspectRatio(true);
-    cam->setFOVy(Ogre::Radian(Ogre::Degree(130)));
+    cam->setFOVy(Ogre::Radian(Ogre::Degree(90)));
     _camNode->attachObject(cam);
 
     // notificamos a la ventana para que renderize la camara
@@ -191,10 +191,9 @@ VDK_API void RenderManager::setUpMockScene()
     miku->PlayAnimation("my_animation", true);
 
     // crear al minion
-    RenderObject *minion = new RenderObject("Minion1mesh.mesh");
+    RenderObject *minion = new RenderObject("Minion.mesh");
     minion->setPos(-40, -20, -10);
-    minion->setScale(5, 5, 5);
-    minion->pitch(90);
+    minion->setScale(2, 2, 2);
     minion->PlayAnimation("my_animation", true); 
     
 
