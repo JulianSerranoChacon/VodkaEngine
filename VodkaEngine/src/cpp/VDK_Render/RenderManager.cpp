@@ -192,10 +192,16 @@ VDK_API void RenderManager::setUpMockScene()
 
     // crear al minion
     RenderObject *minion = new RenderObject("Minion1mesh.mesh");
-    minion->setPos(-40, -20, -20);
+    minion->setPos(-40, -20, -10);
     minion->setScale(5, 5, 5);
     minion->pitch(90);
-    //minion->PlayAnimation("minion_animation", true); 
+    minion->PlayAnimation("my_animation", true); 
+    
+
+    RenderObject *shrek = new RenderObject("Ecelon_Ecelon_Shrek.mesh");
+    shrek->setPos(-40, -20, -70);
+    shrek->setScale(0.5, 0.5, 0.5);
+    //shrek->PlayAnimation("my_animation", true); 
     
 
 }
