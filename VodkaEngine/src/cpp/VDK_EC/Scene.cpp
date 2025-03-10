@@ -275,11 +275,7 @@ namespace vdk_EC {
 
 	}
 
-	void Scene::changeLayer(Component* component, ui_layer_t newLayer)
-	{
-		//TODO:
-	}
-
+	
 
 
 

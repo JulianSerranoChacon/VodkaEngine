@@ -21,7 +21,6 @@
 
 #include "GameObject.h"
 #include "Component.h"
-#include "Component_UI.h"
 
 namespace vdk_scene_loader {
 	class SceneCreator;
@@ -143,7 +142,6 @@ private:
 
 	VDK_API void setEnable(Component* comp, bool enabled);
 
-	void changeLayer(Component* component, ui_layer_t newLayer);
 
 #pragma endregion
 
@@ -364,9 +362,6 @@ private:
 	//para que pueda llamar a enable 
 	friend Component;
 	
-	//para que pueda llamar a change layer
-	friend Component_UI;
-
 	friend vdk_main::EngineCore;
 	
 public:
@@ -457,9 +452,6 @@ inline void Component::setEnabled(bool b) {
 	_gameObject->_scene->setEnable(this, b);
 }
 
-inline void Component_UI::changeLayer(ui_layer_t newLayer) {
-	_gameObject->_scene->changeLayer(this, newLayer);
-}
 
 #pragma endregion
 
