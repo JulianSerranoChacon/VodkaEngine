@@ -380,10 +380,18 @@ namespace vdk_main {
 
     void EngineCore::deleteComponentsInScene(vdk_EC::Scene* scene)
     {
+        for (auto& it : scene->_compDataGenericList) {
+            scene->deleteComponents(it.enabledComponents, it.disabledComponents,it.toBeDeleted);
+            it.toBeDeleted.clear();
+        }
     }
 
     void EngineCore::changeComponentsEnableStateInScene(vdk_EC::Scene* scene)
     {
+        for (auto& it : scene->_compDataGenericList) {
+            scene->changeEnableStateComponents(it.enabledComponents, it.disabledComponents,it.toChangeEnableState);
+            it.toChangeEnableState.clear();
+        }
     }
 
     void EngineCore::addGameObjectsInScene(vdk_EC::Scene* scene)
