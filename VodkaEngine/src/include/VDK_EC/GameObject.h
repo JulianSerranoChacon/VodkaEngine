@@ -141,7 +141,7 @@ private:
 	Scene* _scene = nullptr;
 
 	//identificador unico, para busquedas rapidas en la escena
-	const uid_t _uid = UID_Manager::getUID();
+	uid_t _uid = UID_Manager::getUID();
 
 	//alive para eliminar el objeto, active solo lo desactiva en la escena
 	//por defecto los inicializamos con true

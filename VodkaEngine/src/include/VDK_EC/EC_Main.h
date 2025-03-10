@@ -28,7 +28,7 @@ namespace vdk_EC {
         ~MyComponent() {};
 
 
-        void initSerializedFields(std::unordered_map<std::string, SerializedObject> map) override {
+        void initSerializedFields(std::unordered_map<std::string, SerializedObject> const& map) override {
             std::cout << "Inicializando componente del motor" << std::endl;
         }
 

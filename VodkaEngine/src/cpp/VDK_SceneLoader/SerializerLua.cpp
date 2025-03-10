@@ -74,7 +74,7 @@ vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const cha
 				else {
 
 					//Se crea un vector de entidades
-					std::vector<vdk_scene_loader::EntityData> entities;
+					std::vector<vdk_scene_loader::GameObjectData> entities;
 
 					//Al tener keys en palabras hay que usar iterator en la tabla, no se puede poner el index
 					for (luabridge::Iterator it(tableEntities); !it.isNil(); ++it) {
@@ -99,10 +99,10 @@ vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const cha
 	
 }
 
-vdk_scene_loader::EntityData vdk_scene_loader::SerializerLua::loadEntity(luabridge::LuaRef tableEntity){
+vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(luabridge::LuaRef tableEntity){
 
 
-	EntityData data;
+	GameObjectData data;
 
 	if (!tableEntity.isTable()) {
 
@@ -223,6 +223,8 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 			luabridge::LuaRef var = it.value();
 
 			initVariables[var["name"]] = castTypes(var);
+
+			initVariables[var["name"]].getBasicValue();
 			
 		}
 
@@ -556,7 +558,7 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 
 	}
 	//Es en los tipos complejos donde realmente se usa la recursion, en ellos miramos el tipo secundario e iteramos en los valores, pasandolos como la nueva tabla de value
-	else if (type == "vector") {
+	else if (type == "vector" || type == "list" || type == "stack" || type == "queue") {
 
 		luabridge::LuaRef vValues = values;
 
@@ -586,6 +588,77 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 		}
 
 		
+
+	}
+	else if (type == "map" || type == "unordered_map") {
+
+		luabridge::LuaRef vValues = values;
+
+		std::unordered_map<std::string, vdk_EC::SerializedObject> sMap;
+
+		if (!vValues.isTable()) {
+
+			std::cout << "values of vector: " << var["name"] << " are not in a proper table";
+
+		}
+		else {
+
+			typeIndex++;
+
+			for (luabridge::Iterator it(vValues); !it.isNil(); ++it) {
+
+				if (it.value().isTable()) {
+
+					sMap[it.value()["name"]] = castTypes(var, typeIndex, it.value()["value"]);
+				}
+				else {
+
+					std::cout << "one of the values of the map " << var["name"] << " does not follow the specific format";
+
+				}
+
+			}
+
+			vdk_EC::SerializedObject sObject(true, std::nullopt, sMap);
+
+			return sObject;
+
+		}
+
+	}
+	else if (type == "struct") {
+
+		luabridge::LuaRef vValues = values;
+
+		std::unordered_map<std::string, vdk_EC::SerializedObject> sMap;
+
+		if (!vValues.isTable()) {
+
+			std::cout << "values of vector: " << var["name"] << " are not in a proper table";
+
+		}
+		else {
+
+			for (luabridge::Iterator it(vValues); !it.isNil(); ++it) {
+
+				if (it.value().isTable()) {
+
+					sMap[it.value()["name"]] = castTypes(it.value());
+
+				}
+				else {
+
+					std::cout << "one of the values of the struct " << var["name"] << " does not follow the specific format";
+
+				}
+
+			}
+
+			vdk_EC::SerializedObject sObject(true, std::nullopt, sMap);
+
+			return sObject;
+
+		}
 
 	}
 	else {

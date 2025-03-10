@@ -33,7 +33,7 @@ protected:
 	* 
 	* @param map Mapa (nombreVariable/SerializedObject) con los datos para inizializar cada atributo de la clase
 	*/
-	virtual void initSerializedFields(std::unordered_map<std::string,SerializedObject> map) {};
+	virtual void initSerializedFields(std::unordered_map<std::string,SerializedObject> const& map) {};
 
 
 

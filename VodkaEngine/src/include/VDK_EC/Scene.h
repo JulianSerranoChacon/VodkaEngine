@@ -23,11 +23,13 @@
 #include "Component.h"
 #include "Component_UI.h"
 
+namespace vdk_scene_loader {
+	class SceneCreator;
+}
 
 namespace vdk_main {
 class EngineCore;
 }
-
 
 namespace vdk_EC {
 
@@ -82,19 +84,6 @@ public:
 	
 	*/
 
-	//deberia ser privada
-	inline GameObject* addGameObject() {
-
-		GameObject* newGameObject = new GameObject();
-
-		newGameObject->_scene = this;//IMPORTANTE, cambiar esto por active scene (variable estatica?)
-
-		//de momento lo insertamos directamente
-		_gameObjectList.insert({ newGameObject->_uid, newGameObject });
-		
-		return newGameObject;
-	}
-
 private:
 
 #pragma region Definiciones internas 
@@ -135,7 +124,6 @@ private:
 #pragma endregion
 
 
-
 #pragma region Metodos
 
 
@@ -144,15 +132,40 @@ private:
 	//estos metodos deben implementarse en el Scene ya que Scene se encarga de llamar a 
 	//onDestroy,onDisable, onEnable,onDisable y ademas tiene que cambiar los componentes de listas adecuadamente
 
-	void destroyGameObject(GameObject* gameObject);
-	void setActive(GameObject* gameObject, bool active);
 
-	void setEnable(Component* comp, bool enabled);
+	//GameObject
+	VDK_API GameObject* addGameObject();
+
+	void destroyGameObject(GameObject* gameObject);
+
+	//Component
+	VDK_API void setActive(GameObject* gameObject, bool active);
+
+	VDK_API void setEnable(Component* comp, bool enabled);
 
 	void changeLayer(Component* component, ui_layer_t newLayer);
 
+#pragma endregion
+
+#pragma region Metodos de inicializacion
+
+	//metodos que se llaman en la inicializacion, principalmente en la carga de escenas
+
+	//Set ID
+	VDK_API void setGameObjectId(GameObject* gameObject, uid_t id);
+
+	VDK_API void setComponentId(Component* comp, uid_t id);
+
+
+	//inicializar los campos serializados de un componente
+	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);
+
 
 #pragma endregion
+
+
+
+
 
 
 #pragma region Gestion de listas de componentes
@@ -290,13 +303,14 @@ private:
 
 	//versiones con string en lugar de templates, implementadas en el cpp
 	
-	Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
+	VDK_API Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
 
 	void removeComponent(std::string const& typeName, GameObject* gameObject);
 
 	Component* getComponent(std::string const& typeName, GameObject* gameObject);
 
 	bool hasComponent(std::string const& typeName,const GameObject* gameObject) const;
+
 
 #pragma endregion
 
@@ -322,7 +336,6 @@ private:
 
 
 #pragma endregion
-
 
 
 #pragma region Variables 
@@ -360,8 +373,11 @@ private:
 
 	friend vdk_main::EngineCore;
 	
+public:
+
 	//para que pueda llamar a addComponent y a createGameObject
-	//friend class FileLoader;
+	friend class vdk_scene_loader::SceneCreator;
+
 
 #pragma endregion
 
