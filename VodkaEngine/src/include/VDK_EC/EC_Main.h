@@ -22,7 +22,7 @@ namespace vdk_EC {
 
 
     //provisional para testear
-    class MyComponent : public Component {
+    VDK_API class MyComponent : public Component {
     public:
         MyComponent() {};
         ~MyComponent() {};
@@ -40,10 +40,9 @@ namespace vdk_EC {
 
 
 
-
 	VDK_API void helloEC();
 
-    VDK_API void registerEngineComponents();
+
 
 }
 
