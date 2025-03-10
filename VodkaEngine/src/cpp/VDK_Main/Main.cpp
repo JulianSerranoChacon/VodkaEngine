@@ -21,7 +21,6 @@ bool useMainLoop = true;
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();
 
-
 int main(int argc, char **argv)
 {
     if (!useMainLoop) {

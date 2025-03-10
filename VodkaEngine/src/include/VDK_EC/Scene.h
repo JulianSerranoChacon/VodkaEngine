@@ -88,6 +88,11 @@ private:
 
 #pragma region Definiciones internas 
 
+
+	enum class compIndex {
+		PHYSICS,RENDER,UPDATE
+	};
+
 	//para las listas de componentes usamos un hashmap id -> componente
 	//asi podemos buscar los componentes en O(1) para eliminarlos y cambiarlos de lista
 	//los recorridos siguen siendo O(n)
@@ -234,7 +239,7 @@ private:
 
 		//agregar el componente a lista de new components
 
-		CompDataGeneric compData = getCompData(compType, newComponent);
+		CompDataGeneric& compData = getCompData(compType, newComponent);
 
 		compData.newComponents.push_back(newComponent);
 
@@ -262,7 +267,7 @@ private:
 			CompType compType = getCompType<T>();
 			uid_t compUID = comp->second->_uid;
 
-			CompDataGeneric compData = getCompData(compType, comp->second);
+			CompDataGeneric& compData = getCompData(compType, comp->second);
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 			

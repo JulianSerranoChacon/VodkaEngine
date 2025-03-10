@@ -48,7 +48,7 @@ namespace vdk_scene_loader {
 	 * @brief Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a su vez de inicializarlas mas adelante. Para ello utilizara los datos
 	 * obtenidos de los serializers que deben venir en el formato struct especificado arriba.
 	*/
-	class SceneCreator {
+	VDK_API class SceneCreator {
 
 	public:
 
@@ -58,12 +58,12 @@ namespace vdk_scene_loader {
 		 * @param route ruta del archivo de la escena a cargar
 		 * @param scene instancia de escena en la que se debe cargar la informacion
 		*/
-		SceneCreator(const char* route, vdk_EC::Scene* scene);
+		VDK_API SceneCreator(const char* route, vdk_EC::Scene* scene);
 
 		/**
 		 * @brief Destructor de la clase SceneCreator, limpia el map con la informacion de los componentes
 		*/
-		~SceneCreator();
+		VDK_API ~SceneCreator();
 
 	private:
 

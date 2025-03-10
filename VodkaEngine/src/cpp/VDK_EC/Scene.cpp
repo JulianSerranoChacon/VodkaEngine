@@ -217,7 +217,7 @@ namespace vdk_EC {
 
 			CompType compType = getCompType(compIt.first);//first es typeName
 
-			CompDataGeneric compData = getCompData(compType, comp);
+			CompDataGeneric& compData = getCompData(compType, comp);
 
 			//si estaba activo
 			if (gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled) {
@@ -254,7 +254,7 @@ namespace vdk_EC {
 
 	void Scene::setEnable(Component* comp, bool enabled)
 	{
-		CompDataGeneric compData = getCompData(comp->_myType, comp);
+		CompDataGeneric& compData = getCompData(comp->_myType, comp);
 
 		//si el componente estaba activo
 		if (comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
@@ -354,7 +354,7 @@ namespace vdk_EC {
 
 		//agregar el componente a lista de new components
 
-		CompDataGeneric compData = getCompData(compType, newComponent);
+		CompDataGeneric& compData = getCompData(compType, newComponent);
 
 		compData.newComponents.push_back(newComponent);
 
@@ -380,7 +380,7 @@ namespace vdk_EC {
 			CompType compType = getCompType(typeName);
 			uid_t compUID = comp->second->_uid;
 			
-			CompDataGeneric compData = getCompData(compType, comp->second);
+			CompDataGeneric& compData = getCompData(compType, comp->second);
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 
