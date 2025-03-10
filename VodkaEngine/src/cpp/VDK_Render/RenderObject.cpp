@@ -20,21 +20,19 @@ RenderObject::RenderObject(std::string name)
     // suscribir al vector de updates
     _rdrManager->subscribeRenderObject(this);
 
-    _node->showBoundingBox(true);
+    //_node->showBoundingBox(true);
+    //Ogre::AnimationStateSet *animationStates = _OgreEnt->getAllAnimationStates();
+    //if(animationStates)
+    //{
+    //    // Obtener el iterador de las animaciones
+    //    Ogre::AnimationStateIterator it = animationStates->getAnimationStateIterator();
 
-    Ogre::AnimationStateSet *animationStates = _OgreEnt->getAllAnimationStates();
-
-    if(animationStates)
-    {
-        // Obtener el iterador de las animaciones
-        Ogre::AnimationStateIterator it = animationStates->getAnimationStateIterator();
-
-        while(it.hasMoreElements())
-        {
-            Ogre::AnimationState *animState = it.getNext();
-            std::cout << "Animación disponible: " << animState->getAnimationName() << std::endl;
-        }
-    }
+    //    while(it.hasMoreElements())
+    //    {
+    //        Ogre::AnimationState *animState = it.getNext();
+    //        std::cout << "Animación disponible: " << animState->getAnimationName() << std::endl;
+    //    }
+    //}
 }
 
 VDK_API void RenderObject::Update(float deltaTime)
