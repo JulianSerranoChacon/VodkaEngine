@@ -36,6 +36,8 @@
 namespace vdk_main {
 
 
+class Time;
+
 /**
 * @class EngineCore
 * @brief Clase que se encarga del manejo principal del motor

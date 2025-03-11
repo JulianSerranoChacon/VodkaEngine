@@ -6,6 +6,10 @@
 
 #include <chrono>
 
+#include "VDK_Time.h"
+
+
+
 
 namespace vdk_main {
 
@@ -145,6 +149,8 @@ namespace vdk_main {
 
             //calcular el delta time
             _deltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count();
+
+            vdk_main::Time::setDeltaTime(_deltaTime);
 
             fixedUpdateDelay += _deltaTime;
 
