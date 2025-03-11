@@ -140,11 +140,15 @@ private:
 	//destruye el gameObject inmediatamente (no estamos recorriendo su lista), destruye todos sus componentes
 	void destroyGameObject(GameObject* gameObject);
 
-	//Component
 	VDK_API void setActive(GameObject* gameObject, bool active);
 
-	VDK_API void setEnable(Component* comp, bool enabled);
+	VDK_API void setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active);
 
+	//Component
+
+	VDK_API void setEnable(Component* comp, bool enabled);
+	
+	VDK_API void setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled);
 
 #pragma endregion
 
@@ -310,7 +314,7 @@ private:
 
 	Component* getComponent(std::string const& typeName, GameObject* gameObject);
 
-	bool hasComponent(std::string const& typeName,const GameObject* gameObject) const;
+	bool hasComponent(std::string const& typeName, const GameObject* gameObject) const;
 
 
 #pragma endregion

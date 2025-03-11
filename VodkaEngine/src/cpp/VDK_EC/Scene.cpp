@@ -268,6 +268,17 @@ namespace vdk_EC {
 
 	}
 
+	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
+	void Scene::setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active)
+	{
+		//si el gameObject esta muerto, no hacer nada
+		if (!gameObject->_alive) return;
+
+		//setActive 
+		gameObject->_active = active;
+
+	}
+
 	void Scene::setEnable(Component* comp, bool enabled)
 	{
 		CompDataGeneric& compData = getCompData(comp->_myType, comp);
@@ -301,9 +312,13 @@ namespace vdk_EC {
 
 	}
 
-	
+	void Scene::setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled)
+	{
 
+		//actualizar el estado del componente
+		comp->_enabled = enabled;
 
+	}
 
 
 #pragma endregion

@@ -139,36 +139,34 @@ Cabe destacar que este formato esta abierto a futuros cambios
 
 ``` LUA
 
-Scene = { --tabla de la escena
+Scene = {
 
-    Entidades = { --tabla donde se almacenan las entidades
+    GameObjects = {
 
-        E0 = { --cada entidad se define como E(N)
+        {
 
-            name = "EntidadX", --nombre entidad
-            isActive = true, --bool de entidad activa
+            name = "GameObjectX",
+            isActive = true,
             id = 0, --Identificador unico entidad
     
-            Componentes = { --tabla que almacena los componentes
+            Components = {
     
-                C0 = { --cada componente se define como C(N), dicho index es propio por entidad
+                {
     
-                    className = "MyComponent", --nombre del componente especifico (RigidBody, Transform...)
-                    isEnable = true, --bool que indica si esta activo el componente
+                    className = "class vdk_EC::MyComponent",
+                    isEnable = true,
                     id = 0, --Identificador unico componente
     
-                    variablesConstructor = { --variables de inicializacion del componente, las que deberian pasarse al init
+                    initializationVariables = {
     
-                    --Formato: 
-                      --name:nombre de la variable
-                      --value:valor de la variable, puede ser una tabla de valores u otras tablas
-                      --typeN:tipo de las variables en orden, por ejemplo un vector de enteros sera type0 vector y type1 int, asi con todos los tipos. Para tipos que puedan almacenar tipos distintos, se usara una notacion aun por establecer
-                        float = {name = "velocity", value = 22.432, type0 = "float" },
-                        string = {name = "name", value = "nombreCosa", type0 = "string"},
-                        bool = {name = "isReady", value = false, type0 = "bool"},
-                        int = {name = "jumpForce", value = 3, type0 = "int"},
-                        vector = {name = "position", value = {12, 45, 67}, type0 = "vector", type1 = "int"},
-                        vector2 = {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"}
+                        {name = "velocity", value = 22.432, type0 = "float" },
+                        {name = "name", value = "nombreCosa", type0 = "string"},
+                        {name = "isReady", value = false, type0 = "bool"},
+                        {name = "jumpForce", value = 3, type0 = "int"},
+                        {name = "position", value = {12, 45, 67}, type0 = "vector", type1 = "int"},
+                        {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"},
+                        {name = "mapTest", value = {{name = "As", value = 7}, {name = "Bs", value = 8}}, type0 = "map", type1 = "int"},
+                        {name = "characteristics", value = { {name = "high", value = 5, type0 = "int"},{name = "armPosition", value = {4, 6, 7}, type0 = "vector", type1 = "int"}}, type0 = "struct"}
     
                     }
     
@@ -228,4 +226,4 @@ cmake 3.31.5
 | Utils 🔨     | -           |                                                              |
 | Main 💡      | -          |                                                               |
 
-Este documneto se irá rellenando según se vallan estrucutrando los más módulos
+Este documento se irá rellenando según se vallan estrucutrando los más módulos
