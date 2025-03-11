@@ -16,14 +16,37 @@
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
 
-#include "RenderObject.h"
-
 #include "Window.h"
+#include "RenderObject.h"
+#include "CameraComponent.h"
+#include "GameObject.h"
 
 namespace vdk_render
 {
 
 RenderManager *RenderManager::instance = nullptr;
+
+VDK_API RenderManager::RenderManager()
+{
+
+}
+
+VDK_API RenderManager::~RenderManager()
+{
+    _sceneManager->clearScene();
+    _root->destroySceneManager(_sceneManager);
+    delete _mainWindow;
+    delete _root;
+    _root = nullptr;
+}
+
+VDK_API void RenderManager::free()
+{
+    _sceneManager->clearScene();
+    _root->destroySceneManager(_sceneManager);
+    delete _root;
+    _root = nullptr;
+}
 
 VDK_API void RenderManager::initRender()
 {
@@ -57,7 +80,6 @@ VDK_API void RenderManager::initRender()
     _root->initialise(false);
 
     _mainWindow = new Window("Game", 300, 300, 1080, 720);
-
     params["FSAA"] = "4";     // Anti-aliasing
     params["vsync"] = "true"; // Sincronizacion vertical
 
@@ -91,29 +113,15 @@ VDK_API void RenderManager::initRender()
     Ogre::MaterialManager::getSingleton().addListener(listener);
 
     initResourceGroups();
+
+    // iniciamos camara
+    _camWrapper = new CameraComponent();
 }
 
 
 VDK_API void RenderManager ::renderFrame()
 {
     _root->renderOneFrame(); // Renderiza un frame
-}
-
-VDK_API RenderManager::~RenderManager()
-{
-    _sceneManager->clearScene();
-    _root->destroySceneManager(_sceneManager);
-    delete _mainWindow;
-    delete _root;
-    _root = nullptr;
-}
-
-VDK_API void RenderManager::free()
-{
-    _sceneManager->clearScene();
-    _root->destroySceneManager(_sceneManager);
-    delete _root;
-    _root = nullptr;
 }
 
 VDK_API void RenderManager::initResourceGroups()
@@ -238,5 +246,10 @@ VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
     auto it = std::remove(_renderObjects.begin(), _renderObjects.end(), renderObject);
     if(it != _renderObjects.end())
         _renderObjects.erase(it, _renderObjects.end());
+}
+
+VDK_API void RenderManager::createMainCamera()
+{
+    _mainCamera = ;
 }
 } // namespace vdk_render

@@ -121,7 +121,7 @@ Internet/ sonidos propios que se exportan en formato **_.mp3, .ogg_** y los carg
 <https://sketchfab.com/feed>
 
 
-### Cómo exportar de Blender a Ogre
+## Cómo exportar de Blender a Ogre
 - 1- Primero bajarse el siguiente repo de github: https://github.com/OGRECave/blender2ogre
 - 2- Coger la carpeta io_ogre del repo y ponerla en el directorio de tu instalación de Ogre en ```/scripts/addons_core```  
 - 3- Hacer doble clic en el .bat compilarToolsOgre.bat y copiar el XMLConverter.exe que ha sacado y moverlo a un lugar seguro. Además necesitas el OgreMain.dll en version release en la misma ubicacion que el XMLConverter.
@@ -130,6 +130,11 @@ Internet/ sonidos propios que se exportan en formato **_.mp3, .ogg_** y los carg
 Al hacer CTRL-J es importante que compartan nombre de UV MAP, sino se rompen los UV de textura y salen mal, se puede comprobar el nombre en la sección UV maps en el símbolo del triangulo verde al seleccionar objeto.
 Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre.
 - 6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.
+
+## Cómo exportar de Unity a Ogre
+- 1- En el package manager de unity bajarse el paquete ```fbx exporter```
+- 2- Meter todo el modelo en un GameObject padre, hacer doble clic en él y darle a export as fbx. En el ajuste de ```export format``` poner binary en vez de ascii.
+- 3- Arrastrar el fbx a blender y hacer el mismo procedimiento que arriba.
 
 ### **2.3-Integración con el motor:**
 

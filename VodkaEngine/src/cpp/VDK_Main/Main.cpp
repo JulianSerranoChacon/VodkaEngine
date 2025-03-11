@@ -24,6 +24,7 @@ int main(int argc, char **argv)
 
     std::cout << "Hello world from main module (executable)!!!" << '\n';
 
+    vdk_EC::helloEC();
 
     vdk_render::RenderManager* render;
     render = vdk_render::RenderManager::getInstance();
@@ -42,7 +43,7 @@ int main(int argc, char **argv)
     vdk_scene_loader::helloSceneLoader();
     */
 
-    vdk_EC::helloEC();
+    
     input.init(render->getWindow());
     
     
@@ -53,7 +54,7 @@ int main(int argc, char **argv)
         auto currentTime = std::chrono::high_resolution_clock::now();
         double deltaTime = (currentTime - lastTime).count();
         // convertimos el tiempo de microsegudnos a segundos
-        deltaTime = deltaTime / 1000000000;
+        deltaTime = deltaTime / 1000000000.0f;
         lastTime = currentTime; 
 
         input.update();

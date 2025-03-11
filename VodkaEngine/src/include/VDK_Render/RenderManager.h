@@ -49,16 +49,22 @@ class SceneNode;
 // class NameValuePairList;
 } // namespace Ogre
 
+
+namespace vdk_EC
+{
+    class GameObject
+}
+
 namespace vdk_render
 {
 class RenderObject;
+class CameraComponent;
 
 struct WindowInfo;
 class Window;
 
 VDK_API class RenderManager
 {
-
 public:
     //@brief para acceder a la instancia del Singleton
     VDK_API static RenderManager *getInstance()
@@ -70,6 +76,14 @@ public:
         }
         return instance;
     }
+
+    VDK_API RenderManager();
+
+    //@brief Destructor de RenderManager
+    VDK_API ~RenderManager();
+
+    //@brief Libera los recursos de Ogre
+    VDK_API void free();
 
     //@brief Inicializa el render de Ogre
     VDK_API void initRender();
@@ -93,26 +107,20 @@ public:
     //@return puntero al sceneManager;
     VDK_API inline Ogre::SceneManager *getSceneManager() { return _sceneManager; }
 
-    //@brief Destructor de RenderManager
-    VDK_API ~RenderManager();
-
-    //@brief Libera los recursos de Ogre
-    VDK_API void free();
+    //@brief Devuelve el GameObject de la cámara principal que tiene el componente CameraComponent
+    //@return puntero GameObject de mainCamera
+    VDK_API vdk_EC::GameObject *getMainCamera() { return _mainCamera; }
 
     // @brief Devuelve el puntero a Window gestionada por el RenderManager
     // @return puntero a Window
     VDK_API Window *getWindow() { return _mainWindow; }
-
-    //TEMP: coge la ventana de sdl y la pone como param
-    VDK_API inline void setWindowHandle(void *win) { _windowHandle = win; }
 
 private:
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la
     //carpeta dependencies/ogre
     VDK_API void initResourceGroups();
 
-    // guarrada r�pida
-    VDK_API RenderManager() {}
+    VDK_API void createMainCamera();
 
     Ogre::Root *_root; /**< Root de Ogre */
     Ogre::RenderSystem *_renderSystem;
@@ -121,15 +129,11 @@ private:
 
     std::vector<RenderObject *> _renderObjects; /** Vector de renderObjects subscritos a la escena que se actualizar�n*/
 
+    vdk_EC::GameObject *_mainCamera;
     Window *_mainWindow;
 
-    // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
     static RenderManager *instance;
-
-    void *_windowHandle;
 };
 } // namespace vdk_render
-
-// RenderManager *RenderManager::instance = nullptr;
 
 #endif
