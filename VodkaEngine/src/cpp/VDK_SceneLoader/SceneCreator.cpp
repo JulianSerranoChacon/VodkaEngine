@@ -34,31 +34,31 @@ vdk_scene_loader::SceneCreator::~SceneCreator() {
 void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {
 
 	//Primero se recorre los datos deserializados
-	for (int i = 0; i < _deserializedData.entities.size(); ++i) {
+	for (int i = 0; i < _deserializedData.gameObjects.size(); ++i) {
 		
 		//Se van añadiendo los gameObjects vacios a la escena
 		vdk_EC::GameObject* auxGO = _currentScene->addGameObject();
 
-		_currentScene->setGameObjectId(auxGO, _deserializedData.entities[i].id);
+		_currentScene->setGameObjectId(auxGO, _deserializedData.gameObjects[i].id);
 
-		_currentScene->setActive(auxGO, _deserializedData.entities[i].isActive);
+		_currentScene->setActiveWithoutOnEnableOnDisable(auxGO, _deserializedData.gameObjects[i].isActive);
 
 		//Se recorren los componentes de la entidad para ir creandolos sin inicializarlos
-		for (int j = 0; j < _deserializedData.entities[i].components.size(); ++j) {
+		for (int j = 0; j < _deserializedData.gameObjects[i].components.size(); ++j) {
 
-			vdk_EC::Component* auxComp = _currentScene->addComponent(_deserializedData.entities[i].components[i].className, auxGO, false);
+			vdk_EC::Component* auxComp = _currentScene->addComponent(_deserializedData.gameObjects[i].components[j].className, auxGO, false);
 
-			_currentScene->setComponentId(auxComp, _deserializedData.entities[i].components[i].id);
+			_currentScene->setComponentId(auxComp, _deserializedData.gameObjects[i].components[j].id);
 
-			_currentScene->setEnable(auxComp, _deserializedData.entities[i].components[i].isEnable);
+			_currentScene->setEnableWithoutOnEnableOnDisable(auxComp, _deserializedData.gameObjects[i].components[j].isEnable);
 
 			//Formato que se sigue para guardar la informacion de los componentes en el unordered_map
 			std::pair<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::Component*>> ComponentData = {
 
-				unsigned(_deserializedData.entities[i].components[i].id),
+				unsigned(_deserializedData.gameObjects[i].components[j].id),
 
 				{
-					_deserializedData.entities[i].components[i].initVariables,
+					_deserializedData.gameObjects[i].components[j].initVariables,
 					auxComp
 				}
 			};

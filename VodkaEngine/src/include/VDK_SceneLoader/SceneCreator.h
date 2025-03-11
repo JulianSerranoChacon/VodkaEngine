@@ -18,6 +18,13 @@ namespace vdk_EC {
 
 namespace vdk_scene_loader {
 
+	/**
+	 * @brief Informacion minima y necesaria del componente para poder inicializarlo desde cero
+	 * @param className Nombre concreto de la clase del componente siguiendo el formato de typeID, ejemplo (class vdk_EC::MyComponent)
+	 * @param isEnable Dato que indica si el componente debe de estar activo al inicial la escena o no
+	 * @param id Identificador unico asignado al componente concreto
+	 * @param initVariables Map que almacena el nombre de las variables iniciales y el valor de estas
+	*/
 	struct ComponentData {
 
 		std::string className;
@@ -29,6 +36,13 @@ namespace vdk_scene_loader {
 
 	};
 
+	/**
+	 * @brief Informacion minima necesaria para poder inicializar un gameObject desde cero
+	 * @param name Nombre especifico del gameObject
+	 * @param isActive Dato que indica si el gameObject esta activo al inicio de la escena o no
+	 * @param id Identificador unico asignado al gameObject concreto
+	 * @param components Vector de componentes que pose el gameObject
+	*/
 	struct GameObjectData {
 
 		std::string name;
@@ -39,9 +53,13 @@ namespace vdk_scene_loader {
 
 	};
 
+	/**
+	 * @brief Informacion minima necesaria para poder inicializar una escena desde cero
+	 * @param entities Vector de gameObjects
+	*/
 	struct SceneData {
 
-		std::vector<GameObjectData> entities;
+		std::vector<GameObjectData> gameObjects;
 	};
 
 	/**
