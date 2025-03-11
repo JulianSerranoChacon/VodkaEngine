@@ -16,77 +16,83 @@ public:
     /**
      * @brief consulta la posicion
      */
-    inline std::vector<float> getAbsolutePosition();
+    VDK_API std::vector<float> getAbsolutePosition();
     /**
      * @brief consulta la posición relativa al padre
      */
-    inline std::vector<float> getRelativePosition(){ return _position;
+    VDK_API inline std::vector<float> getRelativePosition() { return _position;
     }
 
     /**
      * @brief asigna una posición global en el mundo
      */
-    inline void setAbsolutePosition(std::vector<float> p);
+    VDK_API void setAbsolutePosition(std::vector<float> p);
 
     /**
      * @brief asigna una posición relativa al padre
      */
-    inline void setRelativePosition(std::vector<float> p) { _position = p; }
+    VDK_API inline void setRelativePosition(std::vector<float> p) { _position = p; }
 
     /**
      * @brief consulta la escala (en los tres ejes)
      */
-    inline std::vector<float> getAbsoluteScale();
+    VDK_API std::vector<float> getAbsoluteScale();
     /**
      * @brief consulta la escala realtiva al padre
      */
-    inline std::vector<float> getRelativeScale(){ return _scale;
+    VDK_API inline std::vector<float> getRelativeScale() { return _scale;
     }
 
     /**
      * @brief asigna una escala absoluta
      */
-    inline void setAbsoluteScale(std::vector<float> s);
+    VDK_API void setAbsoluteScale(std::vector<float> s);
 
     /**
      * @brief asigna una escala relativa al padre
      */
-    inline void setRelativeScale(std::vector<float> s) { _scale = s; }
+    VDK_API inline void setRelativeScale(std::vector<float> s) { _scale = s; }
 
     /**
      * @brief consulta la rotación
      */
-    inline std::vector<float> getAbsoluteRotation();
+    VDK_API inline std::vector<float> getAbsoluteRotation();
     /**
      * @brief consulta la rotación relativa al padre
      */
-    inline std::vector<float> getRelativeRotation(){
+    VDK_API inline std::vector<float> getRelativeRotation() {
         return _rotation;
     }
 
     /**
      * @brief asigna una rotación absoluta
      */
-    inline void setAbsoluteRotation(std::vector<float> e);
+    VDK_API void setAbsoluteRotation(std::vector<float> e);
 
     /**
      * @brief asigna una rotación relativa al padre
      */
-    inline void setRelativeRotation(std::vector<float> r) { _rotation = r; }
+    VDK_API inline void setRelativeRotation(std::vector<float> r) { _rotation = r; }
 
     /**
      * @brief añade al gameObject como hijo, pero solo si tiene transform
      */
-    void setChildren(GameObject *g);
+    VDK_API void addChild(GameObject *g);
     /**
      * @brief quita al gameObject de la lista de hijos, pero no borra la instancia. Si no encuentra al hijo, devuelve false.
      */
-    bool deleteChildren(GameObject *g);
+    VDK_API bool derregisterChild(GameObject *g);
 
     /**
      * @brief devuelve un puntero a la instancia del padre
      */
-    inline Transform* getParent() { return _parent; }
+    VDK_API inline Transform *getParent() { return _parent; }
+
+    VDK_API inline void onDisable() override { setActiveAllChildren(false); };
+
+    VDK_API inline void onEnable() override { setActiveAllChildren(true); };
+
+    VDK_API void onDestroy() override;
 
 
 protected:
@@ -106,16 +112,19 @@ private:
     std::vector<float> _rotation;
 
 
-    VDK_API void setActiveAllChildren(bool active);
+    /**
+     * @brief activa o desactiva a sus hijos en la jerarquía
+     */
+    void setActiveAllChildren(bool active);
     /**
      * @brief asigna a su padre. Se llama desde setChildren, y no se puede llamar desde fuera.
      */
-    inline void setParent(Transform *t);
+    inline void setParent(Transform *t) { _parent = t; };
 
-
-public:
-    //para que GameObject pueda acceder a métodos privados
-    friend class GameObject;
+    /**
+     * @brief borra todos sus hijos
+     */
+    void deleteAllChildren();
 };
 
 

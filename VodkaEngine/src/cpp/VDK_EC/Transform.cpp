@@ -3,56 +3,54 @@
 
 namespace vdk_EC
 {
-inline std::vector<float> Transform::getAbsolutePosition()
+VDK_API std::vector<float> Transform::getAbsolutePosition()
 {
-    if (_parent != nullptr)
+    if(_parent != nullptr)
     {
-        //return (position + parent->getPosition()); esto funcionará cuando tengamos los vectores
+        // return (position + parent->getPosition()); esto funcionará cuando tengamos los vectores
     }
 
     return _position;
 }
 
-inline void Transform::setAbsolutePosition(std::vector<float> p)
+VDK_API void Transform::setAbsolutePosition(std::vector<float> p)
 {
     if(_parent != nullptr)
     {
-        //position = p - parent->getAbsolutePosition(p);
+        // position = p - parent->getAbsolutePosition(p);
 
-    } 
-    else
+    } else
         _position = p;
 }
 
-inline std::vector<float> Transform::getAbsoluteScale()
+VDK_API std::vector<float> Transform::getAbsoluteScale()
 {
-    if (_parent != nullptr)
+    if(_parent != nullptr)
     {
-        //return (scale * parent.getScale());
+        // return (scale * parent.getScale());
     }
     return std::vector<float>();
 }
 
-inline void Transform::setAbsoluteScale(std::vector<float> s)
+VDK_API void Transform::setAbsoluteScale(std::vector<float> s)
 {
-    if (_parent != nullptr)
+    if(_parent != nullptr)
     {
-        //scale = s / parent->getAbsoluteScale();
-    } 
-    else
+        // scale = s / parent->getAbsoluteScale();
+    } else
         _scale = s;
 }
 
-inline std::vector<float> Transform::getAbsoluteRotation()
+VDK_API std::vector<float> Transform::getAbsoluteRotation()
 {
-    if (_parent != nullptr)
+    if(_parent != nullptr)
     {
-        //return (rotation * parent->getRotation());
+        // return (rotation * parent->getRotation());
     }
     return std::vector<float>();
 }
 
-inline void Transform::setAbsoluteRotation(std::vector<float> r)
+VDK_API void Transform::setAbsoluteRotation(std::vector<float> r)
 {
     if(_parent != nullptr)
     {
@@ -61,31 +59,29 @@ inline void Transform::setAbsoluteRotation(std::vector<float> r)
         _rotation = r;
 }
 
-void Transform::setChildren(GameObject *g)
+ VDK_API void Transform::addChild(GameObject *g)
 {
-    if (g != nullptr)
+    if(g != nullptr)
     {
-        Transform *t = static_cast<Transform *>(g->getComponent("Transform"));
+        Transform *t = g->getComponent<Transform>();
         if(t != nullptr && t->getParent() != this && t != this)
         {
             if(t->getParent() != nullptr)
-                t->getParent()->deleteChildren(g);
+                t->getParent()->derregisterChild(g);
 
             t->setParent(this);
 
             _children.push_back(t);
         }
     }
-    
-        
 }
 
-bool Transform::deleteChildren(GameObject *g)
+ VDK_API bool Transform::derregisterChild(GameObject *g)
 {
-    if (g != nullptr && !_children.empty())
+    if(g != nullptr && !_children.empty())
     {
-        Transform *t = static_cast<Transform *>(g->getComponent("Transform"));
-        if (t != nullptr)
+        Transform *t = g->getComponent<Transform>();
+        if(t != nullptr)
         {
             std::list<Transform *>::iterator it;
             for(it = _children.begin(); it != _children.end(); ++it)
@@ -98,22 +94,28 @@ bool Transform::deleteChildren(GameObject *g)
                 }
             }
         }
-        
     }
     return false;
 }
 
-inline void Transform::setParent(Transform *t)
+VDK_API void Transform::onDestroy()
 {
-    _parent = t;
+    
 }
 
 
-VDK_API void Transform::setActiveAllChildren(bool active)
+
+
+void Transform::setActiveAllChildren(bool active)
 {
     for (auto t : _children)
     {
         t->getGameObject()->setActiveInHierarchy(active);
     }
+}
+
+void Transform::deleteAllChildren()
+{
+
 }
 } // namespace vdk_EC

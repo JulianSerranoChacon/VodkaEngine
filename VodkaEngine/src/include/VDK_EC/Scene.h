@@ -450,9 +450,10 @@ inline void GameObject::Destroy()
 inline void GameObject::setActive(bool b)
 {
 	_scene->setActive(this, b);
+	
 }
 
-inline void GameObject::setActiveInHierarchy(bool b)
+void GameObject::setActiveInHierarchy(bool b)
 {
     _scene->setActiveInHierarchy(this, b);
 }

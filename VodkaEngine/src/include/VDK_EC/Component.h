@@ -86,7 +86,7 @@ public:
 	/**
 	* @brief cambia el estado de enabled del componente, puede llamar a onEnable/onDisable
 	*/
-	inline void setEnabled(bool b);
+	void setEnabled(bool b);
 	
 	/**
 	* @brief consulta si el componente esta enabled
