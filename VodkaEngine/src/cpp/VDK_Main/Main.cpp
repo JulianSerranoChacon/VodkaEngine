@@ -6,7 +6,7 @@
 #include "VDK_Render/RenderMain.h"
 #include "VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
-#include "VDK_Sound/SoundMain.h"
+#include "VDK_Sound/SoundManager.h"
 #include "VDK_UI/UI_Main.h"
 #include "VDK_SceneLoader/SceneLoaderMain.h"
 #include "VDK_EC/EC_Main.h"
@@ -68,7 +68,6 @@ void dirtyTest()
 
 
     //input.init();
-
     //vdk_UI::helloUI();
 
 
@@ -99,12 +98,15 @@ void dirtyTest()
 
     /*std::ifstream file("Assets/fichero.txt");
     while (true)
+    sound.addSound("Assets/Sonidos/afilador.wav", "afilador", vdk_sound::SOUNDMODE::BIDIMENSIONAL,
+                   true);
+    sound.playSound("afilador");
+    std::ifstream file("Assets/fichero.txt");
+    while(true)
     {
         input.update();
         render->renderFrame();
+        sound.update();
     }
-
-
-    input.free();*/
-    return;
+    */
 }

@@ -25,6 +25,10 @@ if not exist "%BUILD_DIR%" (
     mkdir "%BUILD_DIR%"
 )
 
+if not exist "%DEPENDENCIES_BUILD_DIR%" (
+    mkdir "%DEPENDENCIES_BUILD_DIR%"
+)
+
 :: COMPILAR DEPENDENCIAS
 :: Crear solución de las dependencias
 echo Compilando dependencias de cegui...

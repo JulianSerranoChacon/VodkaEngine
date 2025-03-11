@@ -98,10 +98,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\src\include\VDK_Sound\SoundMain.h" />
+    <ClInclude Include="..\..\src\include\VDK_Sound\SoundManager.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\src\cpp\VDK_Sound\SoundMain.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_Sound\SoundManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
