@@ -318,7 +318,7 @@ namespace vdk_main {
     void EngineCore::updateScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UPDATE
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -330,7 +330,7 @@ namespace vdk_main {
     void EngineCore::lateUpdateScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UPDATE
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -342,7 +342,7 @@ namespace vdk_main {
     void EngineCore::fixedUpdateScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UPDATE
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
 
         //ejecutar el fixedUpdate de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -353,7 +353,7 @@ namespace vdk_main {
     void EngineCore::updatePhysicsComponentsInScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo PHYSICS
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::PHYSICS].enabledComponents;
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::PHYSICS].enabledComponents;
 
         //ejecutar el fixedUpdate de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -365,7 +365,7 @@ namespace vdk_main {
     void EngineCore::renderScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo RENDER
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::RENDER].enabledComponents;
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::RENDER].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -377,7 +377,7 @@ namespace vdk_main {
     void EngineCore::renderUIScene(vdk_EC::Scene* scene)
     {
         //obtener la lista de componentes activos de tipo UI
-        auto& enabledComponents = scene->_compDataGenericList[(int)vdk_EC::CompType::UI].enabledComponents;
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::UI].enabledComponents;
 
         //ejecutar el update de todos los componentes activos
         for (auto& it : enabledComponents) {
@@ -390,7 +390,7 @@ namespace vdk_main {
 
     void EngineCore::addComponentsInScene(vdk_EC::Scene* scene)
     {
-        for (auto& it : scene->_compDataGenericList) {
+        for (auto& it : scene->_compTypeDataList) {
             scene->addComponents(it.enabledComponents, it.disabledComponents, it.newComponents);
             it.newComponents.clear();
         }
@@ -398,7 +398,7 @@ namespace vdk_main {
 
     void EngineCore::deleteComponentsInScene(vdk_EC::Scene* scene)
     {
-        for (auto& it : scene->_compDataGenericList) {
+        for (auto& it : scene->_compTypeDataList) {
             scene->deleteComponents(it.enabledComponents, it.disabledComponents,it.toBeDeleted);
             it.toBeDeleted.clear();
         }
@@ -406,7 +406,7 @@ namespace vdk_main {
 
     void EngineCore::changeComponentsEnableStateInScene(vdk_EC::Scene* scene)
     {
-        for (auto& it : scene->_compDataGenericList) {
+        for (auto& it : scene->_compTypeDataList) {
             scene->changeEnableStateComponents(it.enabledComponents, it.disabledComponents,it.toChangeEnableState);
             it.toChangeEnableState.clear();
         }

@@ -179,8 +179,9 @@ En el main del modulo, tiene que haber un metodo register component (implementad
 
 Ademas en la carpeta assets/scenes/ estarán todas las escenas de testing, siguiendo el formato especificado en el sceneLoader, la idea es que cada rama tenga una escena distinta
 
-En la carpeta build hay un archivo vdk_engine.cfg , el cual tiene variables de configuracion del motor, entre las cuales se encuentra el nombre de la escena inicial, cada rama tendra que indicar el nombre de su escena en este fichero
+Con respecto al formato del scene loader, cabe destacar que el nombre del tipo de componente especificado en los ficheros .lua, debe ser exactamente el devuelto por "typeid(T).name()", donde T es el tipo de componente
 
+En la carpeta build hay un archivo vdk_engine.cfg , el cual tiene variables de configuracion del motor, entre las cuales se encuentra el nombre de la escena inicial, cada rama tendra que indicar el nombre de su escena en este fichero
 
 
 
