@@ -11,11 +11,19 @@ namespace vdk_main {
 
 class EngineCore;
 
+
+/**
+* @class Time
+* @brief clase que se encarga de la gestion del tiempo de la escena
+*/
 class Time {
 
 
 public:
 
+	/**
+	* @brief devuelve el delta time de el frame actual
+	*/
 	inline static double getDeltaTime() {
 		return _deltaTime;
 	}
@@ -23,7 +31,7 @@ public:
 
 private:
 
-
+	//solo lo llama el EngineCore
 	inline static void setDeltaTime(double t) {
 		_deltaTime = t;
 	}
@@ -31,8 +39,10 @@ private:
 
 	static double _deltaTime;
 
+	//TODO: timeScale, realDeltaTime...
 
 
+	//para que el bucle principal asigne el deltaTime cada frame
 	friend EngineCore;
 };
 
