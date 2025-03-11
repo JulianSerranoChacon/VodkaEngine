@@ -77,7 +77,7 @@ namespace vdk_main {
         std::ifstream file(CONFIG_FILE); 
         
         if (!file) {
-            std::cerr << "No se pudo abrir el archivo de configuraci�n." << std::endl;
+            std::cerr << "No se pudo abrir el archivo de configuracion." << std::endl;
         }
 
         std::string line;
@@ -105,7 +105,7 @@ namespace vdk_main {
 
         if (!_hModule) {
             std::cerr << "Error al cargar la dll del juego con nombre: " << _configData["gameDllName"]
-                << " C�digoError: " << GetLastError() << std::endl;
+                << " CodigoError: " << GetLastError() << std::endl;
 
             return;
         }
@@ -113,7 +113,7 @@ namespace vdk_main {
         auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(_hModule, "registerComponents"));
 
         if (!miFuncion) {
-            std::cerr << "Error al obtener la funci�n. C�digo: " << GetLastError() << std::endl;
+            std::cerr << "Error al obtener la funcion. Codigo: " << GetLastError() << std::endl;
             FreeLibrary(_hModule);
             return;
         }
