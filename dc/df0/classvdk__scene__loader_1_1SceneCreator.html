@@ -90,6 +90,9 @@ $(document).ready(function(){initNavTree('dc/df0/classvdk__scene__loader_1_1Scen
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#pub-methods">Métodos públicos</a> &#124;
+<a href="../../dc/d07/classvdk__scene__loader_1_1SceneCreator-members.html">Lista de todos los miembros</a>  </div>
   <div class="headertitle"><div class="title">Referencia de la Clase vdk_scene_loader::SceneCreator</div></div>
 </div><!--header-->
 <div class="contents">
@@ -98,9 +101,76 @@ $(document).ready(function(){initNavTree('dc/df0/classvdk__scene__loader_1_1Scen
  <a href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#details">Más...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../d7/d69/SceneCreator_8h_source.html">SceneCreator.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Métodos públicos</h2></td></tr>
+<tr class="memitem:ade0635f2f1f764b164d57c1b0d4bc81f"><td class="memItemLeft" align="right" valign="top">VDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#ade0635f2f1f764b164d57c1b0d4bc81f">SceneCreator</a> (const char *route, <a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> *scene)</td></tr>
+<tr class="memdesc:ade0635f2f1f764b164d57c1b0d4bc81f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creador del <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a> al cual se le debe pasar la ruta del archivo a cargar y la escena en la que se debe cargar dicha informacion. Cabe destacar que el creador esta abierto a cambios una vez se implementen nuevos formatos de guardado de escenas.  <br /></td></tr>
+<tr class="separator:ade0635f2f1f764b164d57c1b0d4bc81f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac816fa5b880e267468b17a502294f300"><td class="memItemLeft" align="right" valign="top">VDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#ac816fa5b880e267468b17a502294f300">~SceneCreator</a> ()</td></tr>
+<tr class="memdesc:ac816fa5b880e267468b17a502294f300"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor de la clase <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a>, limpia el map con la informacion de los componentes.  <br /></td></tr>
+<tr class="separator:ac816fa5b880e267468b17a502294f300"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a su vez de inicializarlas mas adelante. Para ello utilizara los datos obtenidos de los serializers que deben venir en el formato struct especificado arriba. </p>
-</div></div><!-- contents -->
+</div><h2 class="groupheader">Documentación del constructor y destructor</h2>
+<a id="ade0635f2f1f764b164d57c1b0d4bc81f" name="ade0635f2f1f764b164d57c1b0d4bc81f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade0635f2f1f764b164d57c1b0d4bc81f">&#9670;&#160;</a></span>SceneCreator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vdk_scene_loader::SceneCreator::SceneCreator </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>route</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> *&#160;</td>
+          <td class="paramname"><em>scene</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creador del <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a> al cual se le debe pasar la ruta del archivo a cargar y la escena en la que se debe cargar dicha informacion. Cabe destacar que el creador esta abierto a cambios una vez se implementen nuevos formatos de guardado de escenas. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">route</td><td>ruta del archivo de la escena a cargar </td></tr>
+    <tr><td class="paramname">scene</td><td>instancia de escena en la que se debe cargar la informacion </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac816fa5b880e267468b17a502294f300" name="ac816fa5b880e267468b17a502294f300"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac816fa5b880e267468b17a502294f300">&#9670;&#160;</a></span>~SceneCreator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vdk_scene_loader::SceneCreator::~SceneCreator </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Destructor de la clase <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a>, limpia el map con la informacion de los componentes. </p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

@@ -110,7 +110,7 @@ Diagrama de herencias de vdk_EC::Component</div>
   <img src="../../d1/d2e/classvdk__EC_1_1Component.png" usemap="#vdk_5FEC::Component_map" alt=""/>
   <map id="vdk_5FEC::Component_map" name="vdk_5FEC::Component_map">
 <area href="../../d7/d94/classvdk__EC_1_1Serializable.html" title="interfaz para clases que sean serializables" alt="vdk_EC::Serializable" shape="rect" coords="76,0,219,24"/>
-<area href="../../d2/dcf/classvdk__EC_1_1Component__UI.html" title="clase para los componentes de la UI" alt="vdk_EC::Component_UI" shape="rect" coords="0,112,143,136"/>
+<area href="../../d6/d0b/classTestComponent.html" alt="TestComponent" shape="rect" coords="0,112,143,136"/>
 <area href="../../d9/d3a/classvdk__EC_1_1MyComponent.html" alt="vdk_EC::MyComponent" shape="rect" coords="153,112,296,136"/>
   </map>
 </div></div>
@@ -155,8 +155,6 @@ Métodos públicos</h2></td></tr>
 Atributos públicos</h2></td></tr>
 <tr class="memitem:a30b515ba438ba1cd2c4ab3f1a830fe52"><td class="memItemLeft" align="right" valign="top">friend&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a30b515ba438ba1cd2c4ab3f1a830fe52">Scene</a></td></tr>
 <tr class="separator:a30b515ba438ba1cd2c4ab3f1a830fe52"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae17b7e4e0982c6390838d80178ee8ea8"><td class="memItemLeft" align="right" valign="top">friend&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#ae17b7e4e0982c6390838d80178ee8ea8">Component_UI</a></td></tr>
-<tr class="separator:ae17b7e4e0982c6390838d80178ee8ea8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Métodos protegidos</h2></td></tr>
@@ -169,9 +167,9 @@ Métodos protegidos</h2></td></tr>
 <tr class="memitem:a50b4301e237beef2e859d256499455b4"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="../../d9/de8/namespacevdk__EC.html#a97d4b520b9d3afa216b473d231dca57d">uid_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a50b4301e237beef2e859d256499455b4">getUID</a> () const final</td></tr>
 <tr class="separator:a50b4301e237beef2e859d256499455b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classvdk__EC_1_1Serializable"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classvdk__EC_1_1Serializable')"><img src="../../closed.png" alt="-"/>&#160;Métodos protegidos heredados desde <a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html">vdk_EC::Serializable</a></td></tr>
-<tr class="memitem:a2f8ff352113e74a94fe4eeb16e61d925 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a2f8ff352113e74a94fe4eeb16e61d925">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map)</td></tr>
-<tr class="memdesc:a2f8ff352113e74a94fe4eeb16e61d925 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
-<tr class="separator:a2f8ff352113e74a94fe4eeb16e61d925 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1cf9ef3f21af678cc7aabeb69e9a6b8 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#ad1cf9ef3f21af678cc7aabeb69e9a6b8">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; const &amp;map)</td></tr>
+<tr class="memdesc:ad1cf9ef3f21af678cc7aabeb69e9a6b8 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
+<tr class="separator:ad1cf9ef3f21af678cc7aabeb69e9a6b8 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 Otros miembros heredados</h2></td></tr>
@@ -583,23 +581,11 @@ Otros miembros heredados</h2></td></tr>
 
 <p>se llama todos los frames </p>
 
+<p>Reimplementado en <a class="el" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#a512c5d1d20fad298053107632bfc5d30">vdk_EC::MyComponent</a>.</p>
+
 </div>
 </div>
 <h2 class="groupheader">Documentación de los datos miembro</h2>
-<a id="ae17b7e4e0982c6390838d80178ee8ea8" name="ae17b7e4e0982c6390838d80178ee8ea8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae17b7e4e0982c6390838d80178ee8ea8">&#9670;&#160;</a></span>Component_UI</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">friend vdk_EC::Component::Component_UI</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a30b515ba438ba1cd2c4ab3f1a830fe52" name="a30b515ba438ba1cd2c4ab3f1a830fe52"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a30b515ba438ba1cd2c4ab3f1a830fe52">&#9670;&#160;</a></span>Scene</h2>
 

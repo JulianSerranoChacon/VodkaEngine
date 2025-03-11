@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['tobedeleted_0',['toBeDeleted',['../d3/d35/structvdk__EC_1_1Scene_1_1CompDataGeneric.html#a4f5ddf14ec017c9f0b0b57d3c54a1481',1,'vdk_EC::Scene::CompDataGeneric']]],
-  ['tochangeenablestate_1',['toChangeEnableState',['../d3/d35/structvdk__EC_1_1Scene_1_1CompDataGeneric.html#a75a8b098ac4322f876b910634cd591c0',1,'vdk_EC::Scene::CompDataGeneric']]],
-  ['type_2',['type',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#aa686bc48eae660d89b37b6b98418a03d',1,'vdk_input::Action::ActionContext']]]
+  ['x_0',['x',['../d9/d3a/classvdk__EC_1_1MyComponent.html#addbb3cbdb1d6613199d3fe26cc96f54b',1,'vdk_EC::MyComponent::x()'],['../d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html#acf4fc030a70b107aaa6f99892a79077b',1,'vdk_input::Action::MouseStatus::x()'],['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html#a2cbe3ab151f857b97a778004f138d649',1,'vdk_input::Action::StickStatus::x()']]]
 ];

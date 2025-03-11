@@ -109,12 +109,12 @@ $(document).ready(function(){initNavTree('d0/d5b/UID__Manager_8h_source.html','.
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html">   18</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html">UID_Manager</a> {</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">static</span> <span class="keyword">inline</span> <a class="code hl_typedef" href="../../d9/de8/namespacevdk__EC.html#a97d4b520b9d3afa216b473d231dca57d">uid_t</a> getUID() {</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="comment">//si quisieramos dar soporte a multihilo, podriamos usar mutex aqui o declarar global_uid como atomic</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordflow">return</span> global_uid++;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    }</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="comment">//NOTA: no puede ir con inline porque daria error de linkado al usar VDK_API</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="comment">//al usar inline (o al definir una funcion en el .h), las funciones no generan simbolo de exportado en las dll</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    VDK_API <span class="keyword">static</span> <a class="code hl_typedef" href="../../d9/de8/namespacevdk__EC.html#a97d4b520b9d3afa216b473d231dca57d">uid_t</a> getUID();</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="../../d9/de8/namespacevdk__EC.html#a97d4b520b9d3afa216b473d231dca57d">uid_t</a> global_uid;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    VDK_API <span class="keyword">static</span> <a class="code hl_typedef" href="../../d9/de8/namespacevdk__EC.html#a97d4b520b9d3afa216b473d231dca57d">uid_t</a> global_uid;</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">public</span>:</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="comment">//solo GameObject y Component pueden llamar al getUID</span></div>

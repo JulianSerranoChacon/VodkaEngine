@@ -2,7 +2,6 @@ var annotated_dup =
 [
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", "d1/d2e/classvdk__EC_1_1Component" ],
-      [ "Component_UI", "d2/dcf/classvdk__EC_1_1Component__UI.html", "d2/dcf/classvdk__EC_1_1Component__UI" ],
       [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", "d2/d39/classvdk__EC_1_1ComponentFactory" ],
       [ "GameObject", "df/db3/classvdk__EC_1_1GameObject.html", "df/db3/classvdk__EC_1_1GameObject" ],
       [ "MyComponent", "d9/d3a/classvdk__EC_1_1MyComponent.html", "d9/d3a/classvdk__EC_1_1MyComponent" ],
@@ -16,19 +15,24 @@ var annotated_dup =
       [ "ActionMap", "df/d80/classvdk__input_1_1ActionMap.html", "df/d80/classvdk__input_1_1ActionMap" ],
       [ "InputManager", "da/d0a/classvdk__input_1_1InputManager.html", "da/d0a/classvdk__input_1_1InputManager" ]
     ] ],
+    [ "vdk_main", "d4/d39/namespacevdk__main.html", [
+      [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", "d4/d8b/classvdk__main_1_1EngineCore" ],
+      [ "Time", "d7/d38/classvdk__main_1_1Time.html", "d7/d38/classvdk__main_1_1Time" ]
+    ] ],
     [ "vdk_render", "db/d3d/namespacevdk__render.html", [
       [ "RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", "dd/d7b/classvdk__render_1_1RenderManager" ],
       [ "RenderObject", "dc/d3d/classvdk__render_1_1RenderObject.html", "dc/d3d/classvdk__render_1_1RenderObject" ]
     ] ],
     [ "vdk_scene_loader", "da/db6/namespacevdk__scene__loader.html", [
       [ "ComponentData", "db/d3d/structvdk__scene__loader_1_1ComponentData.html", "db/d3d/structvdk__scene__loader_1_1ComponentData" ],
-      [ "EntityData", "d8/d6c/structvdk__scene__loader_1_1EntityData.html", "d8/d6c/structvdk__scene__loader_1_1EntityData" ],
-      [ "SceneCreator", "dc/df0/classvdk__scene__loader_1_1SceneCreator.html", null ],
+      [ "GameObjectData", "d8/de4/structvdk__scene__loader_1_1GameObjectData.html", "d8/de4/structvdk__scene__loader_1_1GameObjectData" ],
+      [ "SceneCreator", "dc/df0/classvdk__scene__loader_1_1SceneCreator.html", "dc/df0/classvdk__scene__loader_1_1SceneCreator" ],
       [ "SceneData", "dc/dde/structvdk__scene__loader_1_1SceneData.html", "dc/dde/structvdk__scene__loader_1_1SceneData" ],
       [ "SerializerLua", "d5/dec/classvdk__scene__loader_1_1SerializerLua.html", "d5/dec/classvdk__scene__loader_1_1SerializerLua" ]
     ] ],
     [ "vdk_sound", "d3/d43/namespacevdk__sound.html", [
       [ "SoundManager", "d1/ddb/classvdk__sound_1_1SoundManager.html", "d1/ddb/classvdk__sound_1_1SoundManager" ]
     ] ],
-    [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ]
+    [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ],
+    [ "TestComponent", "d6/d0b/classTestComponent.html", null ]
 ];

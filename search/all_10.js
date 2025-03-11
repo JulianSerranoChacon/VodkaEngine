@@ -1,24 +1,9 @@
 var searchData=
 [
-  ['scene_0',['Scene',['../df/d75/classvdk__EC_1_1Scene.html#a1bd7a828c29f450f13b2a2ba3b350ba6',1,'vdk_EC::Scene::Scene()'],['../d7/d94/classvdk__EC_1_1Serializable.html#ad27db124847a594ee2d3ba4f0050ab58',1,'vdk_EC::Serializable::Scene()'],['../d1/d2e/classvdk__EC_1_1Component.html#a30b515ba438ba1cd2c4ab3f1a830fe52',1,'vdk_EC::Component::Scene()'],['../df/db3/classvdk__EC_1_1GameObject.html#a31dd2319e05069dbac390b5d6181a6f3',1,'vdk_EC::GameObject::Scene()'],['../df/d75/classvdk__EC_1_1Scene.html',1,'vdk_EC::Scene']]],
-  ['scenecreator_1',['SceneCreator',['../dc/df0/classvdk__scene__loader_1_1SceneCreator.html',1,'vdk_scene_loader']]],
-  ['scenedata_2',['SceneData',['../dc/dde/structvdk__scene__loader_1_1SceneData.html',1,'vdk_scene_loader']]],
-  ['serializable_3',['Serializable',['../d7/d94/classvdk__EC_1_1Serializable.html',1,'vdk_EC']]],
-  ['serializedobject_4',['SerializedObject',['../db/dd4/classvdk__EC_1_1SerializedObject.html#a37b9b9760a386a7866d572460c672cdf',1,'vdk_EC::SerializedObject::SerializedObject()'],['../db/dd4/classvdk__EC_1_1SerializedObject.html',1,'vdk_EC::SerializedObject']]],
-  ['serializerlua_5',['SerializerLua',['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a4566eddd7c7fe0eda047997422c6b495',1,'vdk_scene_loader::SerializerLua::SerializerLua()'],['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html',1,'vdk_scene_loader::SerializerLua']]],
-  ['setactive_6',['setActive',['../df/db3/classvdk__EC_1_1GameObject.html#a468e3be53a7f0e83f14705ba1ae3ac8b',1,'vdk_EC::GameObject']]],
-  ['setenabled_7',['setEnabled',['../d1/d2e/classvdk__EC_1_1Component.html#a9c450ea04db8800de1f1eae65a290d11',1,'vdk_EC::Component']]],
-  ['setfullscreen_8',['setFullScreen',['../dd/d7b/classvdk__render_1_1RenderManager.html#af948f10f4f14961fe33228496c80eaee',1,'vdk_render::RenderManager']]],
-  ['setpos_9',['setPos',['../dc/d3d/classvdk__render_1_1RenderObject.html#aea8193a125f6919a2962d1ec66e79ea7',1,'vdk_render::RenderObject']]],
-  ['setscale_10',['setScale',['../dc/d3d/classvdk__render_1_1RenderObject.html#a04aca3ab235a8e528e6063307b314988',1,'vdk_render::RenderObject']]],
-  ['setupmockscene_11',['setUpMockScene',['../dd/d7b/classvdk__render_1_1RenderManager.html#a98658feb7763f1b9fbee2ddc27d6bfaa',1,'vdk_render::RenderManager']]],
-  ['setwindowhandle_12',['setWindowHandle',['../dd/d7b/classvdk__render_1_1RenderManager.html#a8f910bb7d2d5650b3f7223491330c55c',1,'vdk_render::RenderManager']]],
-  ['sgtechniqueresolverlistener_13',['SGTechniqueResolverListener',['../d9/d47/classSGTechniqueResolverListener.html#a2896c8233e8ba1b8d60bc8b0f96599e6',1,'SGTechniqueResolverListener::SGTechniqueResolverListener()'],['../d9/d47/classSGTechniqueResolverListener.html',1,'SGTechniqueResolverListener']]],
-  ['soundmanager_14',['SoundManager',['../d1/ddb/classvdk__sound_1_1SoundManager.html',1,'vdk_sound']]],
-  ['soundmode_15',['SOUNDMODE',['../d3/d43/namespacevdk__sound.html#ab09384d1a52f607b67b55bd443ae2877',1,'vdk_sound']]],
-  ['start_16',['start',['../d1/d2e/classvdk__EC_1_1Component.html#ab47e52687392a48f465d2b6ab10dc5ab',1,'vdk_EC::Component']]],
-  ['stick_17',['stick',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#a73e586588ef1f442a0ef6cef768722c2',1,'vdk_input::Action::ActionContext']]],
-  ['stickstatus_18',['StickStatus',['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html',1,'vdk_input::Action']]],
-  ['sticktest_19',['stickTest',['../da/d0a/classvdk__input_1_1InputManager.html#aaed28b8855ccad8e0f4a530e4b9104dc',1,'vdk_input::InputManager']]],
-  ['suscribe_20',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#aed993d517609e0b0b21ec2ff9f978cb6',1,'vdk_input::Action']]]
+  ['testcomponent_0',['TestComponent',['../d6/d0b/classTestComponent.html',1,'']]],
+  ['testsound_1',['testSound',['../da/d0a/classvdk__input_1_1InputManager.html#adfeed8823d49ae3d2ee54171c2bff502',1,'vdk_input::InputManager']]],
+  ['time_2',['Time',['../d7/d38/classvdk__main_1_1Time.html',1,'vdk_main']]],
+  ['tridimensional_3',['TRIDIMENSIONAL',['../d3/d43/namespacevdk__sound.html#ab09384d1a52f607b67b55bd443ae2877a9bff04f89b10676f6b54f4fcf4fd64ff',1,'vdk_sound']]],
+  ['type_4',['type',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#aa686bc48eae660d89b37b6b98418a03d',1,'vdk_input::Action::ActionContext']]],
+  ['types_5fcount_5',['TYPES_COUNT',['../d9/de8/namespacevdk__EC.html#aefed5ab127b90ab310fc18aead7f7dcba76fbcb0c7c568e78756575c0287e1184',1,'vdk_EC']]]
 ];
