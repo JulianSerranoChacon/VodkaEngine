@@ -21,6 +21,7 @@ namespace FMOD{
 class System;
 typedef unsigned int FMOD_MODE;
 class Sound;
+class Channel;
 
 };
 
@@ -67,7 +68,7 @@ namespace vdk_sound {
          * @brief metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado
          * @param soundId Id del audio que se desea lanzar 
          */
-        VDK_API void playSound(std::string soundId);
+        VDK_API void playSound(std::string soundId, int channel = -1);
 
         /**
          * @brief Metodo que inicializa el sistema de audio del motor
