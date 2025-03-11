@@ -8,24 +8,51 @@
 
 namespace vdk_EC {
 
+#pragma region Constructor y destructor
 
 	Scene::Scene()
 	{
 		//inicializar con el numero de tipos a usar
-		_compDataGenericList.resize((int)CompType::UPDATE);
+		_compDataGenericList.resize((int)CompType::TYPES_COUNT);
 	}
 
 	Scene::~Scene()
 	{
 		//borrar todos los elementos de la escena
 
+		//borrar los componentes
+		for (auto& it : _compDataGenericList) {
+
+			for (auto& comp : it.enabledComponents) {
+				delete comp.second;
+			}
+
+			for (auto& comp : it.disabledComponents) {
+				delete comp.second;
+			}
+
+			for (auto& comp : it.newComponents) {
+				delete comp;
+			}
+		}
+
+		//borrar GameObjects
+		for (auto& it : _gameObjectList) {
+			delete it.second;
+		}
+
 	}
+
+#pragma endregion
+
+#pragma region Metodos auxiliares compType/compData
+
 
 	//metodo auxiliar para obtener el tipo de un componente a partir de su nombre
 	CompType Scene::getCompType(std::string name)
 	{
 		for (int i = 0; i < compNames.size(); i++) {
-			for (auto s : compNames[i]) {
+			for (auto& s : compNames[i]) {
 				if (s == name) return (CompType)i;
 			}
 		}
@@ -35,30 +62,21 @@ namespace vdk_EC {
 
 	Scene::CompDataGeneric& Scene::getCompData(CompType compType, Component* component)
 	{
-		if (compType == CompType::UI) {
-			//obtener la layer
+		int index = (int)compType;
 
-			ui_layer_t layer = dynamic_cast<Component_UI*>(component)->getLayer();
-
-			return _compDataUI.at(layer);
-		}
-		else {
-
-			int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
-
-			return _compDataGenericList[index];
-		}
+		return _compDataGenericList[index];
 	}
 
-	void Scene::initSerializedFields()
-	{
-	}
+#pragma endregion
+
+	
+#pragma region Gestion de listas de componentes
 
 	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a OnDestroy
 	void Scene::deleteComponents(componentList& enabled, componentList& disabled, std::vector<std::pair<uid_t, std::string>>& toBeDeleted)
 	{
 
-		for (auto comp : toBeDeleted) {
+		for (auto& comp : toBeDeleted) {
 
 			componentList* list = nullptr;
 
@@ -96,9 +114,9 @@ namespace vdk_EC {
 	}
 
 	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o OnEnable
-	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*> newComponents)
+	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*>& newComponents)
 	{
-		for (auto comp : newComponents) {
+		for (auto& comp : newComponents) {
 
 			//solo si se cumplen las 3 esta activo
 			if (comp->isEnabled() && comp->_gameObject->isActive() && comp->_gameObject->isActiveInHierarchy()) {
@@ -113,9 +131,8 @@ namespace vdk_EC {
 		}
 	}
 
-
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
-	void Scene::changeEnableStateComponents(componentList& enabled, componentList& disabled, std::unordered_set<uid_t> toChangeEnableState)
+	void Scene::changeEnableStateComponents(componentList& enabled, componentList& disabled, std::unordered_set<uid_t>& toChangeEnableState)
 	{
 
 		for (uid_t id : toChangeEnableState) {
@@ -158,12 +175,23 @@ namespace vdk_EC {
 
 	}
 
-	bool Scene::isComponentEnabledInScene(Component* comp)
+#pragma endregion
+
+
+#pragma region Gestion de metodos GameObject/Component 
+
+	GameObject* Scene::addGameObject()
 	{
-		return comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy;
+		GameObject* newGameObject = new GameObject();
+
+		newGameObject->_scene = this;//IMPORTANTE, cambiar esto por active scene (variable estatica?)
+
+		//de momento lo insertamos directamente
+		_gameObjectList.insert({ newGameObject->_uid, newGameObject });
+
+		return newGameObject;
 	}
 
-	
 	void Scene::destroyGameObject(GameObject* gameObject)
 	{	
 		//si el objeto ya esta destruido, no se hace nada
@@ -173,18 +201,23 @@ namespace vdk_EC {
 		gameObject->_alive = false;
 
 		//destruccion de sus componentes
-		for (auto comp : gameObject->_components) {
+		for (auto& comp : gameObject->_components) {
 
 			//quitar todos sus componentes (llamando a onDisable y onDestroy)
 			removeComponent(comp.first, gameObject);
 		}
 		
+		
+		//quitar el gameObject de la lista 
+		_gameObjectList.erase(gameObject->_uid);
+
 		//destruccion del propio GameObject
-		//agregarse a la cola de destruccion de gameObjects? 
-		//destruir sus hijos tambien (el onDestroy de transform deberia encargarse de esto)
+		delete gameObject;
 
 
+		//IMPORTANTE: el onDestroy del transform es el que tiene la responsabilidad de destruir todos los hijos de este
 	}
+
 
 	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
 	void Scene::setActive(GameObject* gameObject, bool active)
@@ -194,13 +227,13 @@ namespace vdk_EC {
 		if (!gameObject->_alive) return;
 
 		//para cada componente, llamar a onEnable/onDisable si es necesario
-		for (auto compIt : gameObject->_components) {
+		for (auto& compIt : gameObject->_components) {
 
 			Component* comp = compIt.second;
 
 			CompType compType = getCompType(compIt.first);//first es typeName
 
-			CompDataGeneric compData = getCompData(compType, comp);
+			CompDataGeneric& compData = getCompData(compType, comp);
 
 			//si estaba activo
 			if (gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled) {
@@ -235,9 +268,20 @@ namespace vdk_EC {
 
 	}
 
+	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
+	void Scene::setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active)
+	{
+		//si el gameObject esta muerto, no hacer nada
+		if (!gameObject->_alive) return;
+
+		//setActive 
+		gameObject->_active = active;
+
+	}
+
 	void Scene::setEnable(Component* comp, bool enabled)
 	{
-		CompDataGeneric compData = getCompData(comp->_myType, comp);
+		CompDataGeneric& compData = getCompData(comp->_myType, comp);
 
 		//si el componente estaba activo
 		if (comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
@@ -268,28 +312,42 @@ namespace vdk_EC {
 
 	}
 
-	void Scene::changeLayer(Component* component, ui_layer_t newLayer)
+	void Scene::setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled)
 	{
+
+		//actualizar el estado del componente
+		comp->_enabled = enabled;
+
 	}
+
+
+#pragma endregion
+
+
+#pragma region Metodos de inicializacion
+
+	void Scene::setGameObjectId(GameObject* gameObject, uid_t id) {
+
+		if (!gameObject->_alive) return;
+
+		gameObject->_uid = id;
+	}
+
+	void Scene::setComponentId(Component* comp, uid_t id) {
+
+		comp->_uid = id;
+	}
+
+	void Scene::initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component)
+	{
+		component->initSerializedFields(map);
+	}
+
+#pragma endregion
+
 
 
 #pragma region Funciones componentes con string 
-
-
-
-	//esta funcion no deberia poder llamarse desde fuera del cargador de escenas
-	//crea el componente y guarda el serializedObject en un map
-	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map)
-	{
-		//usamos false para NO llamar a awake y start
-		Component* comp = addComponent(typeName, gameObject,false);
-
-		//insertar en el map uid/serializedObject
-		comp->_uid;
-	
-		return comp;
-	}
-
 
 
 	Component* Scene::addComponent(std::string const& typeName, GameObject* gameObject, bool init)
@@ -323,7 +381,7 @@ namespace vdk_EC {
 
 		//agregar el componente a lista de new components
 
-		CompDataGeneric compData = getCompData(compType, newComponent);
+		CompDataGeneric& compData = getCompData(compType, newComponent);
 
 		compData.newComponents.push_back(newComponent);
 
@@ -349,7 +407,7 @@ namespace vdk_EC {
 			CompType compType = getCompType(typeName);
 			uid_t compUID = comp->second->_uid;
 			
-			CompDataGeneric compData = getCompData(compType, comp->second);
+			CompDataGeneric& compData = getCompData(compType, comp->second);
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 
@@ -382,11 +440,10 @@ namespace vdk_EC {
 		return gameObject->_components.find(typeName) != gameObject->_components.end();
 	}
 
+	
+
 
 #pragma endregion
-
-
-	
 
 	
 }

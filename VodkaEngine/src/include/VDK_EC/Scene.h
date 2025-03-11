@@ -21,31 +21,77 @@
 
 #include "GameObject.h"
 #include "Component.h"
-#include "Component_UI.h"
+
+namespace vdk_scene_loader {
+	class SceneCreator;
+}
+
+namespace vdk_main {
+class EngineCore;
+}
 
 namespace vdk_EC {
 
-
-
-
+/**
+* @class Scene
+* @brief clase que gestiona una escena de juego
+* 
+* Se encarga de almanecenar las listas de componentes y de entidades,
+* asi como de llamar a los metodo inmediatos de los componentes como por ejemplo
+* onEnable/onDisable , onDestroy, awake, start ...
+* No realiza ninguna llamada a update, lateUpdate o fixedUpdate
+*/
 VDK_API class Scene {
 
 
 public:
 
 	//deben ser privados para gestionarse solo con loadScene y unloadScene
-	Scene();
-	~Scene();
+	//cuando sean privados quitar VDK_API
+	VDK_API Scene();
+	VDK_API ~Scene();
 
+	/*
+	EXPLICACION de para que queremos las listas de componentes en cada caso
+
+	UI
+		layer / componentList
+		int es la layer, para cada layer, hay una lista de componentes
+		conocer rapidamente cuales son los ui components
+		renderizarlos en orden de layer
+
+	PHYSICS
+		conocer que elementos tienen rigidbody
+		los elementos que tienen rigidbody, deben actualizar su posicion en la 
+		escena de fisicas antes de llamar a la simulacion
+
+	RENDER
+		conocer que elementos tienen render
+		los elementos de render tendran que llamar al render una sola vez y en un momento determinado
+
+	UPDATE
+		el resto de componentes, llama a su update,lateupdate, fixed update... constantemente (en el bucle de juego)
+	*/
+
+	/*
+	lista de prefabs global?
+
+	gestion de referencias
+	destroy (invalidar referencias?) wrapper de referencias?
+	gestion de agregar y destruir al instanciar/destruir objetos
+	gestion de layers de UI
+	
+	*/
+
+private:
+
+#pragma region Definiciones internas 
 
 	//para las listas de componentes usamos un hashmap id -> componente
 	//asi podemos buscar los componentes en O(1) para eliminarlos y cambiarlos de lista
 	//los recorridos siguen siendo O(n)
 	//nos ahorramos tener que buscar que entidades tienen que componentes en cada frame
 	using componentList = std::unordered_map<uid_t, Component*>;
-
-
-
 
 	//nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
 	std::vector<std::set<std::string>> compNames = {
@@ -55,30 +101,18 @@ public:
 		//else : UPDATE
 	};
 
-	//obtener el tipo/grupo de componente al que pertence, a partir de la propia clase
-	template<typename T>
-	CompType getCompType() {
-
-		auto name = typeid(T).name();
-		return getCompType(name);
-	}
-
-	//obtener el tipo/grupo de componente al que pertence, a partir de un string
-	CompType getCompType(std::string name);
-
-
 	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
-	struct CompDataGeneric {
+	VDK_API struct CompDataGeneric {
 
 		//lista de componentes actuales en la escena (activos e inativos)
 		componentList enabledComponents;
 		componentList disabledComponents;
-		
+
 		//componentes que se deben eliminar este frame
 		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
-		std::vector<std::pair<uid_t,std::string>> toBeDeleted;
+		std::vector<std::pair<uid_t, std::string>> toBeDeleted;
 
-		//componentes que se deben añadir este frame
+		//componentes que se deben aï¿½adir este frame
 		std::vector<Component*> newComponents;
 
 		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
@@ -86,113 +120,91 @@ public:
 		std::unordered_set<uid_t> toChangeEnableState;
 	};
 
-
-	CompDataGeneric& getCompData(CompType compType, Component* component);
-
-	//lista para componentes PHYSICS,RENDER,UPDATE
-	std::vector<CompDataGeneric> _compDataGenericList;
-
-	//informacion asociada a los componentes de la UI
-	//caso especial porque tienen que estar ordenados por su layer
-	std::map<ui_layer_t, CompDataGeneric> _compDataUI;
-
-	//lista de gameObjects actuales (necesaria para find(name) entre otros )
-	std::unordered_map<uid_t, GameObject*> _gameObjectList;
-
-	/*
-	
-	EXPLICACION de para que queremos las listas de componentes en cada caso
-
-	layer / componentList
-	int es la layer, para cada layer, hay una lista de componentes
-	conocer rapidamente cuales son los ui components
-	renderizarlos en orden de layer
+#pragma endregion
 
 
-	conocer que elementos tienen rigidbody
-	los elementos que tienen rigidbody, deben actualizar su posicion en la escena de fisicas antes de llamar a la simulacion
-
-	conocer que elementos tienen render
-	los elementos de render tendran que llamar al render una sola vez y en un momento determinado
+#pragma region Metodos
 
 
-	el resto de componentes, llama a su update,lateupdate, fixed update... constantemente
-	*/
+#pragma region Gestion de metodos GameObject/Component 
+
+	//estos metodos deben implementarse en el Scene ya que Scene se encarga de llamar a 
+	//onDestroy,onDisable, onEnable,onDisable y ademas tiene que cambiar los componentes de listas adecuadamente
 
 
-	//problemas:
-	//- duplicacion de listas (scenes y GameObjects)
-	//- eliminacion de los componentes de ambas listas -> lo solucionamos con uids
+	//GameObject
 
+	//agrega el GameObject directamente a la lista de gameObjets (se puede hacer ya que no la recorremos en ningun momento) 
+	VDK_API GameObject* addGameObject();
 
-	//metodos de gestion de listas de componentes
-	//delete elements
-	//add elements
-	//gestion de enable/disable llamando a OnEnable y OnDisable
-
-
-	/*
-	encolar awake
-	llamadas a initSerializedFiedls
-	diferencia entre instanciar desde escena / instanciar una referencia / instanciar un prefab
-	lista de prefabs global?
-
-	gestion de referencias
-	destroy (invalidar referencias?)
-	gestion de agregar y destruir al instanciar/destruir objetos
-	gestion de layers de UI
-	
-	*/
-
-
-
-	//deberia ser privada
-	//declada aqui porque es inline
-	inline GameObject* createGameObject() {
-
-		GameObject* newGameObject = new GameObject();
-
-		newGameObject->_scene = this;//IMPORTANTE, cambiar esto por active scene (variable estatica?)
-
-		//de momento lo insertamos directamente
-		_gameObjectList.insert({ newGameObject->_uid, newGameObject });
-		
-		
-		return newGameObject;
-	}
-
-private:
-
+	//destruye el gameObject inmediatamente (no estamos recorriendo su lista), destruye todos sus componentes
 	void destroyGameObject(GameObject* gameObject);
-	void setActive(GameObject* gameObject, bool active);
-	void setEnable(Component* comp, bool enabled);
+
+	VDK_API void setActive(GameObject* gameObject, bool active);
+
+	VDK_API void setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active);
+
+	//Component
+
+	VDK_API void setEnable(Component* comp, bool enabled);
+	
+	VDK_API void setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled);
+
+#pragma endregion
+
+#pragma region Metodos de inicializacion
+
+	//metodos que se llaman en la inicializacion, principalmente en la carga de escenas
+
+	//Set ID
+	VDK_API void setGameObjectId(GameObject* gameObject, uid_t id);
+
+	VDK_API void setComponentId(Component* comp, uid_t id);
 
 
-	void changeLayer(Component* component, ui_layer_t newLayer);
+	//inicializar los campos serializados de un componente
+	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);
 
 
-	//lo llama el cargador de escenas despues de crear todas las entidades
-	void initSerializedFields();
+#pragma endregion
 
 
-	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a OnDestroy
-	void deleteComponents(componentList& enabled, componentList& disabled,
+
+
+
+
+#pragma region Gestion de listas de componentes
+
+	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a onDestroy/onDisable
+	VDK_API void deleteComponents(componentList& enabled, componentList& disabled,
 		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
 
-	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o OnEnable
-	void addComponents(componentList& enabled, componentList& disabled,
-		std::vector<Component*> newComponents);
+	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o onEnable
+	VDK_API void addComponents(componentList& enabled, componentList& disabled,
+		std::vector<Component*>& newComponents);
 
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
-	void changeEnableStateComponents(componentList& enabled, componentList& disabled, 
-		std::unordered_set<uid_t> toChangeEnableState);
+	VDK_API void changeEnableStateComponents(componentList& enabled, componentList& disabled,
+		std::unordered_set<uid_t>& toChangeEnableState);
+
+
+
+	//Metodo auxiliar
 
 	//devuelve true si el componente esta activo en la escena
-	//el componente esta enabled, su gameObject esta activo, y su gameObject esta activo en la jerarquía
-	bool isComponentEnabledInScene(Component* comp);
+	//el componente esta enabled, su gameObject esta activo, y su gameObject esta activo en la jerarquï¿½a
+	inline bool isComponentEnabledInScene(Component* comp)
+	{
+		return comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy;
+	}
+
+
+#pragma endregion
 
 	
-	//templates de componentes
+#pragma region GameObject add/remove/get/has component
+
+	//versiones con template, implementadas en el .h
 
 	template<typename T, typename ...Ts>
 	T* addComponent(GameObject* gameObject,bool init, Ts &&... args) {
@@ -227,7 +239,7 @@ private:
 
 		//agregar el componente a lista de new components
 
-		CompDataGeneric compData = getCompData(compType, newComponent);
+		CompDataGeneric& compData = getCompData(compType, newComponent);
 
 		compData.newComponents.push_back(newComponent);
 
@@ -255,7 +267,7 @@ private:
 			CompType compType = getCompType<T>();
 			uid_t compUID = comp->second->_uid;
 
-			CompDataGeneric compData = getCompData(compType, comp->second);
+			CompDataGeneric& compData = getCompData(compType, comp->second);
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 			
@@ -294,33 +306,86 @@ private:
 	}
 
 
-	//versiones con string en lugar de templates, se pueden declarar en el cpp
-
-
-	//este metodo solo lo deberia llamar el SceneLoader
-	Component* addComponent(std::string const& typeName, GameObject* gameObject, std::unordered_map<std::string, SerializedObject> map);
+	//versiones con string en lugar de templates, implementadas en el cpp
 	
-	
-	Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
+	VDK_API Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
 
 	void removeComponent(std::string const& typeName, GameObject* gameObject);
 
 	Component* getComponent(std::string const& typeName, GameObject* gameObject);
 
-	bool hasComponent(std::string const& typeName,const GameObject* gameObject) const;
+	bool hasComponent(std::string const& typeName, const GameObject* gameObject) const;
 
 
-	//friend class FileLoader;
+#pragma endregion
+
+
+#pragma region Metodos auxiliares compType/compData
+
+
+
+	//obtener el tipo/grupo de componente al que pertence, a partir de la propia clase
+	template<typename T>
+	CompType getCompType() {
+
+		auto name = typeid(T).name();
+		return getCompType(name);
+	}
+
+	//obtener el tipo/grupo de componente al que pertence, a partir de un string
+	CompType getCompType(std::string name);
+
+	CompDataGeneric& getCompData(CompType compType, Component* component);
+
+#pragma endregion
+
+
+#pragma endregion
+
+
+#pragma region Variables 
+
+	//lista para componentes PHYSICS,RENDER,UI,UPDATE
+	std::vector<CompDataGeneric> _compDataGenericList;
+
+	//lista de gameObjects actuales (necesaria para find(name) entre otros )
+	std::unordered_map<uid_t, GameObject*> _gameObjectList;
+
+	//nombre de la escena, necesario para la gestion de carga y descarga de escenas
+	std::string _name;
+
+#pragma endregion
+
+
+#pragma region Clases friend
+
+	//CLASES FRIEND
+
+	
+	
+	//para llamar a add/remove/get/has component
 	friend GameObject;
-
-	//para que pueda llamar a enable
+	
+	//para que pueda llamar a enable 
 	friend Component;
+	
+	friend vdk_main::EngineCore;
+	
+public:
+
+	//para que pueda llamar a addComponent y a createGameObject
+	friend class vdk_scene_loader::SceneCreator;
 
 
-	//para que pueda llamar a change layer
-	friend Component_UI;
-};
+#pragma endregion
 
+}; //end class Scene
+
+
+#pragma region Metodos de GameObject , Component y ComponentUI
+
+
+#pragma region GameObject add/remove/get/has component
 
 
 //templates del GameObject, llaman a las templates del scene
@@ -368,6 +433,12 @@ inline bool GameObject::hasComponent(std::string const& typeName) const
 
 
 
+
+#pragma endregion
+
+
+#pragma region GameObject destroy/setActive
+
 inline void GameObject::Destroy()
 {
 	_scene->destroyGameObject(this);
@@ -379,36 +450,43 @@ inline void GameObject::setActive(bool b)
 }
 
 
+#pragma endregion
+
+
+#pragma region Component setEnabled/changeLayer
 
 inline void Component::setEnabled(bool b) {
 	_gameObject->_scene->setEnable(this, b);
 }
 
-inline void Component_UI::changeLayer(ui_layer_t newLayer) {
-	_gameObject->_scene->changeLayer(this, newLayer);
-}
+
+#pragma endregion
 
 
-
+#pragma endregion
 
 
 
 } //end namespace vdk_EC
 
 
-/*
+/* situaciones de creacion de GameObjects y Component
 
-addComponent() serializedObject (solo carga de escenas) 
-addComponent() template/string (desaconsejado)
-Instantiate(gameObject) referencia/prefab (crear objetos en runtime)
+Situaciones comunes:
+	0: addComponent() serializedObject (solo carga de escenas) 
+	1: addComponent() template/string (desaconsejado)
+	2: Instantiate(gameObject) referencia/prefab (crear objetos en runtime)
 
-addEntity() (desaconsejado), probablemente se prohiba
-Instantitate(gameObject), addEntity(), 
+Otros:
+	addEntity() (desaconsejado), probablemente se prohiba
 
 0:	
 	se crean todos los objetos primero (sin ejecutar awake), guardando los serializedObjects
 	se hace una segunda pasada inicializando todas las referencias (sin ejecutar awake)
 	se hace otra pasada ejecutando awake,start y onEnable, (puede ser al frame siguiente)
+	
+	Todas las pasadas las ejecuta el sceneLoader el scene solo guarda los componentes 
+	como si se hubiera hecho un addComponent por template/string, y empezara a ejecutarlos el siguiente frame
 
 1:
 	se crea el objeto
@@ -423,8 +501,6 @@ Instantitate(gameObject), addEntity(),
 	las referencias que no esten registradas tienen el valor indicado por el constructor por copia
 
 	se ejecuta el awake,start y onEnable
-
-
 
 
 
