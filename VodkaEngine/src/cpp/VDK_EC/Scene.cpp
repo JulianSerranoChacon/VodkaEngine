@@ -186,10 +186,15 @@ namespace vdk_EC {
 			removeComponent(comp.first, gameObject);
 		}
 		
-		//destruccion del propio GameObject
-		//agregarse a la cola de destruccion de gameObjects? 
-		//destruir sus hijos tambien (el onDestroy de transform deberia encargarse de esto)
+		
+		//quitar el gameObject de la lista 
+		_gameObjectList.erase(gameObject->_uid);
 
+		//destruccion del propio GameObject
+		delete gameObject;
+
+
+		//IMPORTANTE: el onDestroy del transform es el que tiene la responsabilidad de destruir todos los hijos de este
 	}
 
 

@@ -295,14 +295,10 @@ namespace vdk_main {
         for (auto& it : _scenes) {
             changeComponentsEnableStateInScene(it.second);
         }
-        //agregar nuevos gameObjects
-        for (auto& it : _scenes) {
-            addGameObjectsInScene(it.second);
-        }
-        //eliminar gameObjects
-        for (auto& it : _scenes) {
-            deleteGameObjectsInScene(it.second);
-        }
+
+        //No hace falta hacer flush/refresh en los GameObjects, ya que al no estar recorriendo su lista
+        //se agregan y se quitan inmediatamente al llamar a un Destroy/Instantiate
+
 
         //gestion de cambios de escenas
         changeScenes();
@@ -410,13 +406,7 @@ namespace vdk_main {
         }
     }
 
-    void EngineCore::addGameObjectsInScene(vdk_EC::Scene* scene)
-    {
-    }
-
-    void EngineCore::deleteGameObjectsInScene(vdk_EC::Scene* scene)
-    {
-    }
+   
 
     void EngineCore::changeScenes()
     {

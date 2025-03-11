@@ -133,8 +133,11 @@ private:
 
 
 	//GameObject
+
+	//agrega el GameObject directamente a la lista de gameObjets (se puede hacer ya que no la recorremos en ningun momento) 
 	VDK_API GameObject* addGameObject();
 
+	//destruye el gameObject inmediatamente (no estamos recorriendo su lista), destruye todos sus componentes
 	void destroyGameObject(GameObject* gameObject);
 
 	//Component

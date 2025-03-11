@@ -147,8 +147,7 @@ private:
 	void addComponentsInScene(vdk_EC::Scene* scene);
 	void deleteComponentsInScene(vdk_EC::Scene* scene);
 	void changeComponentsEnableStateInScene(vdk_EC::Scene* scene);
-	void addGameObjectsInScene(vdk_EC::Scene* scene);
-	void deleteGameObjectsInScene(vdk_EC::Scene* scene);
+
 
 
 #pragma endregion
