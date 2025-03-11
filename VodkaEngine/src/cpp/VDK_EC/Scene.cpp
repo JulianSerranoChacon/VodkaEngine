@@ -20,6 +20,27 @@ namespace vdk_EC {
 	{
 		//borrar todos los elementos de la escena
 
+		//borrar los componentes
+		for (auto& it : _compDataGenericList) {
+
+			for (auto& comp : it.enabledComponents) {
+				delete comp.second;
+			}
+
+			for (auto& comp : it.disabledComponents) {
+				delete comp.second;
+			}
+
+			for (auto& comp : it.newComponents) {
+				delete comp;
+			}
+		}
+
+		//borrar GameObjects
+		for (auto& it : _gameObjectList) {
+			delete it.second;
+		}
+
 	}
 
 #pragma endregion
