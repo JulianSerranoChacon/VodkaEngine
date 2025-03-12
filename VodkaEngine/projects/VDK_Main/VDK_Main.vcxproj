@@ -61,7 +61,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)src\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src\include\VDK_Main\;$(SolutionDir)src\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
@@ -78,7 +78,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)src\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src\include\VDK_Main\;$(SolutionDir)src\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
@@ -90,9 +90,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_Main\EngineCore.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Main\Main.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_Main\VDK_Time.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\VDK_BasicComponents\VDK_BasicComponents.vcxproj">
+      <Project>{3f02036b-bee2-42bd-bec1-b9afa73d06b6}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
     </ProjectReference>
@@ -120,6 +125,10 @@
     <ProjectReference Include="..\VDK_UI\VDK_UI.vcxproj">
       <Project>{91195aee-b8cb-4912-a6ed-4d8e06aa179c}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_Main\EngineCore.h" />
+    <ClInclude Include="..\..\src\include\VDK_Main\VDK_Time.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

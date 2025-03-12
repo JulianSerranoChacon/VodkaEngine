@@ -167,3 +167,22 @@ Dependencias de sonido: FMOD
 Project Management: GitHub Proyects, Discord.
 
 Documentación: Doxygen (Automatizada através de github actions)
+
+
+## **4-Modulo gameTest**
+
+El modulo gameTest es un modulo provisional para agilizar y facilitar el testeo del motor en la propia solucion de VS del motor.
+
+En este modulo estarán todos los componentes de testeo que necesiten usar todas las ramas, con lo cual no debería haber conflictos ya que cada rama tiene sus clases que tienen nombres distintos.
+
+En el main del modulo, tiene que haber un metodo register component (implementado en el cpp), el cual incluye todos los componentes de testeo y llama al correspondiente registerComponent, para registrar cada componente en la componentFactory
+
+Ademas en la carpeta assets/scenes/ estarán todas las escenas de testing, siguiendo el formato especificado en el sceneLoader, la idea es que cada rama tenga una escena distinta
+
+Con respecto al formato del scene loader, cabe destacar que el nombre del tipo de componente especificado en los ficheros .lua, debe ser exactamente el devuelto por "typeid(T).name()", donde T es el tipo de componente
+
+En la carpeta build hay un archivo vdk_engine.cfg , el cual tiene variables de configuracion del motor, entre las cuales se encuentra el nombre de la escena inicial, cada rama tendra que indicar el nombre de su escena en este fichero
+
+
+
+

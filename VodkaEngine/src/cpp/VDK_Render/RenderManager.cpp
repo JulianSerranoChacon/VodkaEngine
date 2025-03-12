@@ -77,7 +77,7 @@ namespace vdk_render{
         Ogre::RTShader::ShaderGenerator::initialize();
         Ogre::RTShader::ShaderGenerator *shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
 
-        // Si no hay carpeta para los shaders, se crea (el método hace el check solo)
+        // Si no hay carpeta para los shaders, se crea (el mï¿½todo hace el check solo)
         std::filesystem::create_directories("../tmp/ShaderCache");
         shadergen->setShaderCachePath("../tmp/ShaderCache");
         shadergen->addSceneManager(_sceneManager);
@@ -153,15 +153,14 @@ namespace vdk_render{
 
     VDK_API RenderManager::~RenderManager()
     {
-        _sceneManager->clearScene();
-        _root->destroySceneManager(_sceneManager);
-        delete _root;
-        _root = nullptr;
+        free();
     }
 
     VDK_API void RenderManager::free()
     {
-        _sceneManager->clearScene();
+        //si root es nullptr suponemos que hemos liberado ya la memoria y no hace falta liberar nada
+        if (_root == nullptr) return;
+        _camNode->destroyAllChildrenAndObjects();
         _root->destroySceneManager(_sceneManager);
         delete _root;
         _root = nullptr;
