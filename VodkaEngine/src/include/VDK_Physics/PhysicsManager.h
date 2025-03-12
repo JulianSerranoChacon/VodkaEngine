@@ -45,14 +45,14 @@ VDK_API class PhysicsManager
 
 public:
     VDK_API PhysicsManager();
-    //@brief Inicializa la escena de fisicas de PhysX
+    //@brief Inicializa la escena o escenas de fisicas de PhysX
     VDK_API void initPhysics();
     
 
-    //@brief Actualiza la escena de fisicas
+    //@brief Actualiza la escena o escenas de fisicas
     VDK_API void updatePhyscis(bool interactive, double t);
 
-    //@brief Destructor de RenderManager
+    //@brief Destructor de PhysicsManager
     VDK_API ~PhysicsManager();
 
     //@brief Libera los recursos de PhysX
@@ -60,17 +60,13 @@ public:
 
 private:
 
-    physx::PxDefaultCpuDispatcher *gDispatcher;
 
     physx::PxFoundation *gFoundation;
     physx::PxPhysics *gPhysics;
-
-
     physx::PxMaterial *gMaterial;
 
-    physx::PxPvd *gPvd;
-
-    physx::PxScene *gScene;
+    physx::PxScene *gScene; //Escena de fisicas
+    physx::PxDefaultCpuDispatcher *gDispatcher;
     //physx::ContactReportCallback* gContactReportCallback;
 
        

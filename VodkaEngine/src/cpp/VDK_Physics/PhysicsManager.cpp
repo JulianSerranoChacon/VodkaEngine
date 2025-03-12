@@ -18,6 +18,7 @@
 #include <PxScene.h>
 #include <pvd/PxPvd.h>
 
+//Esto es para crear objetos en la escena y luego ver su comportamiento, a futuro no estara aqui
 #include <PxRigidDynamic.h>
 #include <PxActor.h>
 
@@ -43,7 +44,6 @@ vdk_physics::PhysicsManager::PhysicsManager()
 	gFoundation = nullptr;
 	gPhysics = nullptr;
 	gMaterial = nullptr;
-	gPvd = nullptr;
 	gScene = nullptr;
 	gDispatcher = nullptr;
 }
@@ -84,8 +84,10 @@ void vdk_physics::PhysicsManager ::updatePhyscis(bool interactive, double t)
     PX_UNUSED(interactive);
 	gScene->simulate(t);
     gScene->fetchResults(true);
+
+	//Solo son pruebas, luego se borra ok no nos maten
 	std::cout << solidoDinamico->getGlobalPose().p.y << std::endl;
-	//std::cout << "Me estoy physiqueando" << std::endl; //Solo son pruebas, luego se borra ok no nos maten
+	//std::cout << "Me estoy physiqueando" << std::endl;
 }
 
 vdk_physics::PhysicsManager::~PhysicsManager()
@@ -101,9 +103,5 @@ void vdk_physics::PhysicsManager::cleanupPhysics(bool interactive)
 	gDispatcher->release();
 	// -----------------------------------------------------
 	gPhysics->release();	
-	PxPvdTransport* transport = gPvd->getTransport();
-	gPvd->release();
-	transport->release();
-	
 	gFoundation->release();
 }

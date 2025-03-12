@@ -32,8 +32,11 @@ int main(int argc, char **argv)
         return 0;
     }
     
+    //Dejo comentado esto del engineCore de abajo hasta que sepamos como manejarnos bien con eso,
+    //despues de hacer las pruebas de funcionamiento de nuestros componentes
+
     //sino... usar el main loop de verdad
-    vdk_main::EngineCore engineCore;
+    /*vdk_main::EngineCore engineCore;
     
     engineCore.initEngine();
 
@@ -43,7 +46,7 @@ int main(int argc, char **argv)
 
     engineCore.freeGame();
 
-    engineCore.freeEngine();
+    engineCore.freeEngine();*/
 
     vdk_input::InputManager input;
 
