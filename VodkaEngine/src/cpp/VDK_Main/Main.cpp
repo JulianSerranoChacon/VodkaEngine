@@ -57,8 +57,6 @@ int main(int argc, char **argv)
 
     vdk_UI::helloUI();
     
-    vdk_physics::PhysicsManager* physics = new vdk_physics::PhysicsManager(); //habria que hacer que fuera un singleton pero estamos haciendo pruebas
-    physics->initPhysics();
 
     vdk_render::RenderManager* render;
     render = vdk_render::RenderManager::getInstance();
@@ -86,6 +84,9 @@ int main(int argc, char **argv)
     //input.init();
 
     double t = 0; //esto es basura de fisica mientras no tenemos el delta time, hay que borrarlo
+
+    vdk_physics::PhysicsManager* physics = new vdk_physics::PhysicsManager(); //habria que hacer que fuera un singleton pero estamos haciendo pruebas
+    physics->initPhysics();
 
     std::ifstream file("Assets/fichero.txt");
     while(true)

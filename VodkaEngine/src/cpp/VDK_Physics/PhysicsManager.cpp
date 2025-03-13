@@ -36,7 +36,7 @@ using namespace physx;
 PxDefaultAllocator gAllocator;
 PxDefaultErrorCallback gErrorCallback;
 
-PxRigidDynamic* solidoDinamico;
+PxRigidActor* solidoDinamico;
     
 
 vdk_physics::PhysicsManager::PhysicsManager()
@@ -68,12 +68,19 @@ void vdk_physics::PhysicsManager::initPhysics()
 	gScene = gPhysics->createScene(sceneDesc);
 
 	solidoDinamico = gPhysics->createRigidDynamic(physx::PxTransform(0, 0, 0));
-	solidoDinamico->setLinearVelocity({ 0,0,0 });
-	solidoDinamico->setAngularVelocity({ 0,3,0 });
+	
+	static_cast<physx::PxRigidDynamic*>(solidoDinamico)->setLinearVelocity({ 1,0,0 });
+	static_cast<physx::PxRigidDynamic*>(solidoDinamico)->setAngularVelocity({ 0,-3,0 });
+	/*solidoDinamico->setLinearVelocity({ 0,0,0 });
+	solidoDinamico->setAngularVelocity({ 0,-3,0 });*/
 	/*PxShape* shape2 = CreateShape(PxBoxGeometry(10, 10, 10));
 	solidoDinamico->attachShape(*shape2);*/
 
-	physx::PxRigidBodyExt::updateMassAndInertia(*solidoDinamico, 0.15);
+	//static_cast<physx::PxRigidDynamic*>(solidoDinamico)->;
+	physx::PxRigidBodyExt::updateMassAndInertia(*static_cast<physx::PxRigidDynamic*>(solidoDinamico), 0.15);
+	static_cast<physx::PxRigidDynamic*>(solidoDinamico)->setMass(10);
+	//solidoDinamico->setMass(10);
+	//solidoDinamico->setLinearVelocity(PxVec3(1.0f,0,0));
 	gScene->addActor(*solidoDinamico);
 
 }
@@ -85,8 +92,12 @@ void vdk_physics::PhysicsManager ::updatePhyscis(bool interactive, double t)
 	gScene->simulate(t);
     gScene->fetchResults(true);
 
+	//PxVec3 velActual = solidoDinamico->getLinearVelocity();
+	//solidoDinamico->setLinearVelocity(PxVec3(1.0f, velActual.y, velActual.z));
 	//Solo son pruebas, luego se borra ok no nos maten
-	std::cout << solidoDinamico->getGlobalPose().p.y << std::endl;
+	//solidoDinamico->addForce(physx::PxVec3(1000, 1000, 1000), physx::PxForceMode::eFORCE);
+	std::cout << static_cast<physx::PxRigidDynamic*>(solidoDinamico)->getLinearVelocity().x << std::endl;
+
 	//std::cout << "Me estoy physiqueando" << std::endl;
 }
 

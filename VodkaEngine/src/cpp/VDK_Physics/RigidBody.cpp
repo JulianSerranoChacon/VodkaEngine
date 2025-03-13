@@ -56,3 +56,15 @@
 //{
 //	return rigidBody;
 //}
+//
+//void vdk_physics::RigidBody::addForce(float fX, float fY, float fZ)
+//{
+//}
+//
+//void vdk_physics::RigidBody::movePosition(float fX, float fY, float fZ)
+//{
+//}
+//
+//void vdk_physics::RigidBody::moveRotation(float fX, float fY, float fZ)
+//{
+//}

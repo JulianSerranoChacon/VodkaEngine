@@ -5,6 +5,7 @@
 ////incluir macros de exportacion/importacion
 //#include "Component.h"
 //#include "PxRigidBody.h"
+//
 //namespace vdk_physics {
 //
 //	/*VDK_API enum class BodyType {
@@ -79,12 +80,40 @@
 //		void setPxPhysics(physx::PxPhysics* px);
 //		physx::PxRigidBody* getRigidBody();
 //
+//		/**
+//		* @brief metodos para manipular el rigidbody, basandose en la clase de Unity, he escogido los basicos
+//		* Para consultar mas metodos del rigidBody y demas de Unity, ir al enlace:
+//		* https://docs.unity3d.com/es/2019.4/ScriptReference/Rigidbody.html
+//		*/
+//
+//
+//		/**
+//		* @brief se llama cuando se quiere aplicar una fuerza en una direccion
+//		*/
+//		void addForce(float fX, float fY, float fZ); //Cambiar floats por un vector de tipo float
+//
+//		/**
+//		* @brief se llama cuando se quiere aplicar un esfuerzo de torsion al rigidBody en un eje
+//		*/
+//		void addTorque() {};
+//
+//		/**
+//		* @brief se llama cuando se quiere que el rigidBody se mueva en una direccion
+//		*/
+//		void movePosition(float fX, float fY, float fZ); //Cambiar floats por un vector de tipo float
+//
+//		/**
+//		* @brief se llama cuando se quiere que el rigidBody se rote en una direccion
+//		*/
+//		void moveRotation(float fX, float fY, float fZ); //Cambiar floats por un vector de tipo float
+//
+//
 //	private:
 //		physx::PxRigidBody* rigidBody;
 //		physx::PxPhysics* Px;
 //		//BodyType bodyType;
 //
-//		//float mass;
+//		float mass;
 //		
 //
 //	};
