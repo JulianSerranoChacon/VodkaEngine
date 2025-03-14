@@ -8,15 +8,15 @@
 
 namespace vdk_physics {
 
-	/*VDK_API enum class BodyType {
+	VDK_API enum class BodyType {
+		DYNAMIC,
+		KINEMATIC,
+		STATIC
+	};
 
-		RigidBody_DYNAMIC,
-		RigidBody_KINEMATIC,
-		RigidBody_STATIC,
-
-	};*/
-
-	class PxRigidBody;
+	class PxRigidActor;
+	class PxRigidDynamic;
+	class PxRigidStatic;
 	class PxPhysics;
 
 	class RigidBody : public vdk_EC::Component
@@ -24,6 +24,9 @@ namespace vdk_physics {
 	public:
 		RigidBody();
 		~RigidBody();
+
+		void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override {};
+
 		/**
 		* @brief se llama 1 sola vez al crear el rigidbody,
 		* en el instante en el que se crea (despues de todas las asignaciones de referencias)
@@ -78,7 +81,6 @@ namespace vdk_physics {
 		virtual void onDestroy() override;
 
 		void setPxPhysics(physx::PxPhysics* px);
-		physx::PxRigidBody* getRigidBody();
 
 		/**
 		* @brief metodos para manipular el rigidbody, basandose en la clase de Unity, he escogido los basicos
@@ -109,12 +111,14 @@ namespace vdk_physics {
 
 
 	private:
-		physx::PxRigidBody* rigidBody;
+		physx::PxRigidActor* rigidBody;
+		physx::PxRigidDynamic* rigidBodyDynamic;
+		physx::PxRigidStatic* rigidBodyStatic;
 		physx::PxPhysics* Px;
-		//BodyType bodyType;
+		BodyType bodyType;
 
 		float mass;
-		
+
 
 	};
 }

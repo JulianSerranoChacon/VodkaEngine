@@ -2,9 +2,11 @@
 #include <PxPhysicsAPI.h> //Se quitara despues, ahora es para ver si funciona
 #include <iostream>
 #include <ctype.h>
-#include <vector>s
+#include <vector>
 #include <list>
-#include "PxRigidBody.h"
+#include "PxRigidActor.h"
+#include "PxRigidDynamic.h"
+#include "PxRigidStatic.h"
 
 vdk_physics::RigidBody::RigidBody()
 {
@@ -16,7 +18,7 @@ vdk_physics::RigidBody::~RigidBody()
 
 void vdk_physics::RigidBody::awake()
 {
-	
+
 }
 
 void vdk_physics::RigidBody::start()
@@ -52,17 +54,18 @@ void vdk_physics::RigidBody::setPxPhysics(physx::PxPhysics* px)
 	Px = px;
 }
 
-physx::PxRigidBody* vdk_physics::RigidBody::getRigidBody()
-{
-	return rigidBody;
-}
-
 void vdk_physics::RigidBody::addForce(float fX, float fY, float fZ)
 {
+	if (bodyType == BodyType::DYNAMIC || bodyType == BodyType::KINEMATIC)
+		rigidBodyDynamic->addForce({ fX,fY,fZ }, physx::PxForceMode::eIMPULSE);
 }
 
 void vdk_physics::RigidBody::movePosition(float fX, float fY, float fZ)
 {
+	if (bodyType == BodyType::DYNAMIC || bodyType == BodyType::KINEMATIC)
+		rigidBodyDynamic->setLinearVelocity({ fX,fY,fZ });
+	else
+		rigidBodyStatic->setGlobalPose({ fX,fY,fZ });
 }
 
 void vdk_physics::RigidBody::moveRotation(float fX, float fY, float fZ)
