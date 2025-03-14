@@ -100,12 +100,10 @@
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Physics\PhysicsMain.h" />
     <ClInclude Include="..\..\src\include\VDK_Physics\PhysicsManager.h" />
-    <ClInclude Include="..\..\src\include\VDK_Physics\RigidBody.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_Physics\PhysicsMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Physics\PhysicsManager.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_Physics\RigidBody.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
