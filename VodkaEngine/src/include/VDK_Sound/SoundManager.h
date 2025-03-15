@@ -22,6 +22,7 @@ class System;
 typedef unsigned int FMOD_MODE;
 class Sound;
 class Channel;
+class ChannelGroup;
 
 };
 
@@ -68,7 +69,7 @@ namespace vdk_sound {
          * @brief metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado
          * @param soundId Id del audio que se desea lanzar 
          */
-        VDK_API void playSound(std::string soundId, int channel = -1);
+        VDK_API void playSound(std::string soundId, int chanGroup = -1);
 
         /**
          * @brief Metodo que inicializa el sistema de audio del motor
@@ -97,6 +98,11 @@ namespace vdk_sound {
         FMOD::FMOD_MODE translateSoundMode(SOUNDMODE soundMode);
 
         /**
+        * @brief Inicializa los grupos de canales para que haya 2 - Musica y SFX
+        */
+        void defaultChannelSetup();
+
+        /**
          * @brief Parametro system de Fmod
          */
         FMOD::System *system = nullptr;
@@ -106,6 +112,15 @@ namespace vdk_sound {
          */
         std::unordered_map<std::string, FMOD::Sound *> _soundMap;
 
+        /**
+        * @brief Grupo padre para ajustes generales y pausa
+        */
+        FMOD::ChannelGroup* _defaultGroup = nullptr;
+
+        /**
+         * @brief Lista de grupos de canales disponibles
+         */
+        std::vector<FMOD::ChannelGroup*> _channelGroupList;
     };
 
 }

@@ -40,21 +40,31 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
     errorCheck(result);
 
     if(loop)
-    sound->setMode(FMOD_LOOP_NORMAL);
+        sound->setMode(FMOD_LOOP_NORMAL);
 
     _soundMap[soundId] = sound;
 
 }
 
-void SoundManager::playSound(std::string soundId){
+void SoundManager::playSound(std::string soundId, int chanGroup)
+{
 
     if(_soundMap.count(soundId) == 0)
         return;
 
     FMOD_RESULT result;
-    FMOD::Channel *channel;
+    FMOD::Channel *fChannel;
+
+    if(chanGroup == -1){
+
+        result = system->playSound(_soundMap[soundId], _defaultGroup, false, &fChannel);
+
+    } else {
     
-    result = system->playSound(_soundMap[soundId], 0, false, &channel);
+        result = system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &fChannel);
+
+    }
+    
     errorCheck(result);
 
 }
@@ -67,6 +77,8 @@ void SoundManager::init(){
 
     result = system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
     errorCheck(result);
+
+    defaultChannelSetup();
 
 }
 
@@ -114,6 +126,42 @@ FMOD_MODE SoundManager::translateSoundMode(SOUNDMODE soundMode){
     }
     return mode;
 
+}
+
+void SoundManager::defaultChannelSetup()
+{
+    FMOD_RESULT result;
+
+    /* 
+    Aqui habra un try - catch con los errores porque podria ser fatal,
+    no podriamos modificar ni pausar nada de volumen. 
+    No seria un error letal pero sí uno que daria algo más 
+    que una simple advertencia, ademas de interrumpir
+    la ejecución de este metodo 
+    */
+    //Crea el canal padre para el resto de canales
+    result = system->createChannelGroup("default", &_defaultGroup);
+    errorCheck(result);
+
+    FMOD::ChannelGroup* music;
+    FMOD::ChannelGroup* sfx;
+
+    /* 
+    En cambio la creación de estos dos grupos no es tan crítica, 
+    así que sí podría ser esto un simple warning 
+    */
+    //Crea los dos grupos por defecto
+    result = system->createChannelGroup("music", &music);
+    errorCheck(result);
+    result = system->createChannelGroup("sfx", &sfx);
+    errorCheck(result);
+
+    _channelGroupList.push_back(music);
+    _channelGroupList.push_back(sfx);
+
+#ifndef _DEBUG
+    std::cout << _channelGroupList.size()
+#endif // !_DEBUG
 }
 
 } // namespace vdk_sound
