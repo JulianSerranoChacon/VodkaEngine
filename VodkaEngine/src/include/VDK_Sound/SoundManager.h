@@ -66,10 +66,18 @@ namespace vdk_sound {
         VDK_API void addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode = SOUNDMODE::DEFAULT, bool loop = false);
 
         /**
-         * @brief metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado
+         * @brief Metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado
          * @param soundId Id del audio que se desea lanzar 
+         * @param chanGroup Grupo de canal al que se va a agnadir. Por defecto va a _defaultGroup
          */
         VDK_API void playSound(std::string soundId, int chanGroup = -1);
+
+        /**
+        * @brief Metodo encargado de agnadir un grupo de canales a la lista de grupos
+        * @param name Nombre del grupo de canales
+        * @param parentChannel Indice del grupo padre en _channelGroupList. Por defecto su padre es _defaultGroup
+        */
+        VDK_API void addChannelGroup(const char *name, int parentChannel = -1);
 
         /**
          * @brief Metodo que inicializa el sistema de audio del motor
@@ -118,7 +126,8 @@ namespace vdk_sound {
         FMOD::ChannelGroup* _defaultGroup = nullptr;
 
         /**
-         * @brief Lista de grupos de canales disponibles
+         * @brief Lista de grupos de canales disponibles. 
+         * @brief Por defecto se crean dos grupos: musica [0] y sfx [1]
          */
         std::vector<FMOD::ChannelGroup*> _channelGroupList;
     };

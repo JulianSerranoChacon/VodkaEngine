@@ -69,7 +69,30 @@ void SoundManager::playSound(std::string soundId, int chanGroup)
 
 }
 
-void SoundManager::init(){
+VDK_API void SoundManager::addChannelGroup(const char *name, int parentChannel)
+{
+    FMOD_RESULT result;
+    FMOD::ChannelGroup *newChannel;
+
+    result = result = system->createChannelGroup(name, &newChannel);
+
+    if(parentChannel == -1) {
+    
+        _defaultGroup->addGroup(newChannel);
+
+    } else {
+
+        _channelGroupList[parentChannel]->addGroup(newChannel);
+
+    }
+
+    _channelGroupList.push_back(newChannel);
+
+    errorCheck(result);
+}
+
+void SoundManager::init()
+{
 
     FMOD_RESULT result;
     result = FMOD::System_Create(&system);
@@ -135,11 +158,11 @@ void SoundManager::defaultChannelSetup()
     /* 
     Aqui habra un try - catch con los errores porque podria ser fatal,
     no podriamos modificar ni pausar nada de volumen. 
-    No seria un error letal pero sí uno que daria algo más 
+    No seria un error letal pero si uno que daria algo mas 
     que una simple advertencia, ademas de interrumpir
-    la ejecución de este metodo 
+    la ejecucion de este metodo 
     */
-    //Crea el canal padre para el resto de canales
+    // Crea el canal padre para el resto de canales
     result = system->createChannelGroup("default", &_defaultGroup);
     errorCheck(result);
 
@@ -147,14 +170,19 @@ void SoundManager::defaultChannelSetup()
     FMOD::ChannelGroup* sfx;
 
     /* 
-    En cambio la creación de estos dos grupos no es tan crítica, 
-    así que sí podría ser esto un simple warning 
+    En cambio la creacion de estos dos grupos no es tan critica, 
+    asi que si podria ser esto un simple warning 
     */
-    //Crea los dos grupos por defecto
+    // Crea los dos grupos por defecto
     result = system->createChannelGroup("music", &music);
     errorCheck(result);
     result = system->createChannelGroup("sfx", &sfx);
     errorCheck(result);
+
+    // Agnade los grupos al grupo padre para que tambien se vean afectados 
+    // por los cambios a este
+    _defaultGroup->addGroup(music);
+    _defaultGroup->addGroup(sfx);
 
     _channelGroupList.push_back(music);
     _channelGroupList.push_back(sfx);
