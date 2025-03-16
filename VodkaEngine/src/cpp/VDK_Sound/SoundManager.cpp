@@ -110,6 +110,24 @@ VDK_API void SoundManager::channelGroupVolume(float newVol, int channelGroup)
     errorCheck(result);
 }
 
+VDK_API void SoundManager::pauseGroup(bool pause, int channelGroup)
+{
+    FMOD_RESULT result;
+
+    if(channelGroup < 0)
+    {
+
+        result = _defaultGroup->setPaused(pause);
+
+    } else
+    {
+
+        result = _channelGroupList[channelGroup]->setPaused(pause);
+    }
+
+    errorCheck(result);
+}
+
 void SoundManager::init()
 {
 
