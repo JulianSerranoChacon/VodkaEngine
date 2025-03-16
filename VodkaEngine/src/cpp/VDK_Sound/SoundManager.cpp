@@ -55,7 +55,7 @@ void SoundManager::playSound(std::string soundId, int chanGroup)
     FMOD_RESULT result;
     FMOD::Channel *fChannel;
 
-    if(chanGroup == -1){
+    if(chanGroup < 0){
 
         result = system->playSound(_soundMap[soundId], _defaultGroup, false, &fChannel);
 
@@ -76,7 +76,8 @@ VDK_API void SoundManager::addChannelGroup(const char *name, int parentChannel)
 
     result = result = system->createChannelGroup(name, &newChannel);
 
-    if(parentChannel == -1) {
+    if(parentChannel < 0)
+    {
     
         _defaultGroup->addGroup(newChannel);
 
@@ -87,6 +88,24 @@ VDK_API void SoundManager::addChannelGroup(const char *name, int parentChannel)
     }
 
     _channelGroupList.push_back(newChannel);
+
+    errorCheck(result);
+}
+
+VDK_API void SoundManager::channelGroupVolume(float newVol, int channelGroup)
+{
+    FMOD_RESULT result;
+
+    if(channelGroup < 0)
+    {
+    
+        result = _defaultGroup->setVolume(newVol);
+
+    } else {
+    
+        result = _channelGroupList[channelGroup]->setVolume(newVol);
+
+    }
 
     errorCheck(result);
 }

@@ -54,6 +54,10 @@ namespace vdk_sound {
          Metodo necesario para actualizar el audio en cada tick         */
         VDK_API void update();
 
+
+
+        // METODOS DE SONIDOS
+
         /**
          * @brief Metodo encargado de Cargar un sonido al motor, no permite la duplicidad de IDs.
          * @param fileName Ruta al archivo que se desea cargar
@@ -72,12 +76,26 @@ namespace vdk_sound {
          */
         VDK_API void playSound(std::string soundId, int chanGroup = -1);
 
+
+
+        // METODOS DE GRUPOS DE CANALES
+
         /**
         * @brief Metodo encargado de agnadir un grupo de canales a la lista de grupos
         * @param name Nombre del grupo de canales
         * @param parentChannel Indice del grupo padre en _channelGroupList. Por defecto su padre es _defaultGroup
         */
         VDK_API void addChannelGroup(const char *name, int parentChannel = -1);
+
+        /**
+        * @brief Metodo encargado de modificar el volumen para un grupo de canales
+        * @param 
+        */
+        VDK_API void channelGroupVolume(float newVol, int channelGroup = -1);
+
+
+
+        // METODOS BASICOS DE CLASE
 
         /**
          * @brief Metodo que inicializa el sistema de audio del motor
