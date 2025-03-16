@@ -4,7 +4,8 @@
 
 //incluir macros de exportacion/importacion
 #include "PxRigidBody.h"
-#include "VDK_EC/Component.h"
+#include "../VDK_EC/Component.h"
+#include <vector>
 
 namespace vdk_physics {
 
@@ -18,12 +19,16 @@ namespace vdk_physics {
 	class PxRigidDynamic;
 	class PxRigidStatic;
 	class PxPhysics;
+	class PxScene;
+	class PxMaterial;
 
 	class RigidBody : public vdk_EC::Component
 	{
 	public:
 		RigidBody();
 		~RigidBody();
+
+		void createRigidBody(BodyType type, physx::PxScene* scene, physx::PxPhysics* physics, physx::PxMaterial* material, std::vector<float> pos, std::vector<float> geoB, float mass);
 
 		void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override {};
 
@@ -109,12 +114,15 @@ namespace vdk_physics {
 		*/
 		void moveRotation(float fX, float fY, float fZ); //Cambiar floats por un vector de tipo float
 
+		physx::PxRigidDynamic* getDynamic();
 
 	private:
 		physx::PxRigidActor* rigidBody;
 		physx::PxRigidDynamic* rigidBodyDynamic;
 		physx::PxRigidStatic* rigidBodyStatic;
-		physx::PxPhysics* Px;
+		physx::PxPhysics* mPx;
+		physx::PxScene* mScene;
+		physx::PxMaterial* mMaterial;
 		BodyType bodyType;
 
 		float mass;

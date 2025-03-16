@@ -164,11 +164,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsMain.h" />
-    <ClInclude Include="Rigidbody.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\Rigidbody.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\BasicComponentsMain.cpp" />
-    <ClCompile Include="Rigidbody.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\Rigidbody.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">

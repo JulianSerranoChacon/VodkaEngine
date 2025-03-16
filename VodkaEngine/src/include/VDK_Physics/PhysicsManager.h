@@ -3,22 +3,9 @@
 #ifndef PHYSICS_MANAGER_H
 #define PHYSICS_MANAGER_H
 
-#ifndef PX_FOUNDATION_VERSION_NUMBER_H
-#define PX_FOUNDATION_VERSION_NUMBER_H
-
-
-#define PX_FOUNDATION_VERSION_MAJOR 1
-#define PX_FOUNDATION_VERSION_MINOR 0
-#define PX_FOUNDATION_VERSION_BUGFIX 0
-#endif
-#define PX_FOUNDATION_VERSION                                                                                          \
-	((PX_FOUNDATION_VERSION_MAJOR << 24) + (PX_FOUNDATION_VERSION_MINOR << 16) + (PX_FOUNDATION_VERSION_BUGFIX << 8) + 0)
-
-#define PVD_HOST "127.0.0.1"
-
-
 // Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que
 // queramos exportar
+#include <vector>
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
@@ -57,6 +44,9 @@ public:
 
     //@brief Libera los recursos de PhysX
     VDK_API void cleanupPhysics(bool interactive);
+
+    /*VDK_API RigidBody* createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB, float mass);
+    VDK_API RigidBody* createRigidBodyStatic(std::vector<float> pos, std::vector<float> geoB);*/
 
 private:
 
