@@ -12,8 +12,15 @@
 #include "PxRigidStatic.h"
 #include <extensions/PxRigidBodyExt.h>
 
-vdk_physics::RigidBody::RigidBody()
+vdk_physics::RigidBody::RigidBody() : Component()
 {
+	mScene = nullptr;
+	mPx = nullptr;
+	mMaterial = nullptr;
+	bodyType = vdk_physics::BodyType::DYNAMIC;
+	mass = 0;
+	rigidBodyDynamic = nullptr;
+	rigidBodyStatic = nullptr;
 }
 
 vdk_physics::RigidBody::~RigidBody()

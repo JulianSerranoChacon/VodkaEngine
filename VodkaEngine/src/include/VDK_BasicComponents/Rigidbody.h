@@ -117,7 +117,6 @@ namespace vdk_physics {
 		physx::PxRigidDynamic* getDynamic();
 
 	private:
-		physx::PxRigidActor* rigidBody;
 		physx::PxRigidDynamic* rigidBodyDynamic;
 		physx::PxRigidStatic* rigidBodyStatic;
 		physx::PxPhysics* mPx;
