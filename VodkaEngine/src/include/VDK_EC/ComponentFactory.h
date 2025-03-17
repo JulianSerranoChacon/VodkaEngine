@@ -30,6 +30,12 @@ class Component;
 */
 VDK_API class ComponentFactory {
 
+public:
+
+    VDK_API ComponentFactory();
+    VDK_API ~ComponentFactory();
+
+
 private:
     //maps de constructores y destructores
     std::unordered_map<std::string, std::function<Component* ()>> constructorMap;
@@ -46,7 +52,7 @@ public:
     /**
     * @brief singleton de la clase 
     */
-    static ComponentFactory& Instance();
+    VDK_API static ComponentFactory& Instance();
 
     //template para registrar componentes automaticamente, se usara en el init del game
 

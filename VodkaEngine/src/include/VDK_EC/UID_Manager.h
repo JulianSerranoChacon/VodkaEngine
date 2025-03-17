@@ -18,12 +18,12 @@ class GameObject;
 VDK_API class UID_Manager {
 
 private:
-	static inline uid_t getUID() {
-		//si quisieramos dar soporte a multihilo, podriamos usar mutex aqui o declarar global_uid como atomic
-		return global_uid++;
-	}
 
-	static uid_t global_uid;
+	//NOTA: no puede ir con inline porque daria error de linkado al usar VDK_API
+	//al usar inline (o al definir una funcion en el .h), las funciones no generan simbolo de exportado en las dll
+	VDK_API static uid_t getUID();
+
+	VDK_API static uid_t global_uid;
 
 public:
 	//solo GameObject y Component pueden llamar al getUID
