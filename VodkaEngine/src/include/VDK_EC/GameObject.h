@@ -70,7 +70,7 @@ public:
 	/**
 	* @brief devuelve el puntero al componente si el GameObject lo tiene, nullptr en otro caso
 	*/
-	inline Component* getComponent(std::string const& typeName);
+	Component* getComponent(std::string const& typeName);
 
 	/**
 	* @brief devuelve true si el GameObject tiene el componente, false en otro caso

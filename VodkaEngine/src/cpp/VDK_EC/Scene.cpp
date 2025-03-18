@@ -269,7 +269,7 @@ namespace vdk_EC {
 	}
 
 
-    void Scene::setActiveInHierarchy(GameObject *gameObject, bool active)
+    VDK_API void Scene::setActiveInHierarchy(GameObject *gameObject, bool active)
     {
         // si el gameObject esta muerto, no hacer nada
 
@@ -284,7 +284,7 @@ namespace vdk_EC {
 
             CompType compType = getCompType(compIt.first); // first es typeName
 
-            CompDataGeneric compData = getCompData(compType, comp);
+            CompTypeData &compData = getCompTypeData(compType, comp);
 
             // si estaba activo
             if(gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled)
@@ -320,7 +320,7 @@ namespace vdk_EC {
     }
 
 	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
-	void Scene::setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active)
+    VDK_API void Scene::setActiveWithoutOnEnableOnDisable(GameObject *gameObject, bool active)
 	{
 		//si el gameObject esta muerto, no hacer nada
 		if (!gameObject->_alive) return;
@@ -364,7 +364,7 @@ namespace vdk_EC {
 
 	}
 
-	void Scene::setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled)
+	VDK_API void Scene::setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled)
 	{
 
 		//actualizar el estado del componente

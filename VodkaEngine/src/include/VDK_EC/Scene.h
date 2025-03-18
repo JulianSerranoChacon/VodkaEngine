@@ -413,7 +413,7 @@ inline void GameObject::removeComponent() {
 }
 
 template<typename T>
-inline T* GameObject::getComponent() {
+T* GameObject::getComponent() {
 	return _scene->getComponent<T>(this);
 }
 
@@ -474,7 +474,8 @@ void GameObject::setActiveInHierarchy(bool b)
 
 #pragma region Component setEnabled/changeLayer
 
-inline void Component::setEnabled(bool b) {
+inline void Component::setEnabled(bool b)
+{
 	_gameObject->_scene->setEnable(this, b);
 }
 
