@@ -13,28 +13,57 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+namespace physx
+{
+class PxDefaultCpuDispatcher;
+class PxFoundation;
+class PxPhysics;
+class PxMaterial;
 
-namespace physx {
-    class PxDefaultCpuDispatcher;
-    class PxFoundation;
-    class PxPhysics;
-    class PxMaterial;
+class PxPvd;
+class PxScene;
+// class ContactReportCallback;
+} // namespace physx
 
-    class PxPvd;
-    class PxScene;
-    //class ContactReportCallback;
-}
 namespace vdk_physics
 {
+VDK_API enum class BodyType { DYNAMIC, KINEMATIC, STATIC };
+
+VDK_API enum class ShapeType {BOX,SPHERE,CAPSULE};
 
 VDK_API class PhysicsManager
 {
 
 public:
+    struct ShapeData
+    {
+        ShapeType type;
+
+        union
+        {
+            struct
+            {
+                float w;
+                float h;
+                float d;
+            } box;
+
+            struct
+            {
+                float radious;
+            } sphere;
+
+            struct
+            {
+                float radious;
+                float halfHeight;
+            } capsule;
+        };
+    };
+
     VDK_API PhysicsManager();
     //@brief Inicializa la escena o escenas de fisicas de PhysX
     VDK_API void initPhysics();
-    
 
     //@brief Actualiza la escena o escenas de fisicas
     VDK_API void updatePhyscis(bool interactive, double t);
@@ -45,23 +74,29 @@ public:
     //@brief Libera los recursos de PhysX
     VDK_API void cleanupPhysics(bool interactive);
 
-    /*VDK_API RigidBody* createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB, float mass);
-    VDK_API RigidBody* createRigidBodyStatic(std::vector<float> pos, std::vector<float> geoB);*/
+    /**
+     * @brief Crea una escena fisica donde correr la simulacion 
+     */
+    VDK_API void createPhysicScene(/*vdkvector*/);
+
+    /**
+     * @brief Libera una escena física eliminando sus elementos
+     * @param id idnetificador de la escena (se establecera mas adelante que tipo usar)
+     */
+    VDK_API void freePhysicScene(int id);
+
+    /*VDK_API RigidBody* createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB,
+    float mass); VDK_API RigidBody* createRigidBodyStatic(std::vector<float> pos, std::vector<float>
+    geoB);*/
+    
 
 private:
-
-
     physx::PxFoundation *gFoundation;
     physx::PxPhysics *gPhysics;
-    physx::PxMaterial *gMaterial;
-
-    physx::PxScene *gScene; //Escena de fisicas
+    physx::PxScene *gScene; // Escena de fisicas
     physx::PxDefaultCpuDispatcher *gDispatcher;
-    //physx::ContactReportCallback* gContactReportCallback;
-
-       
+    // physx::ContactReportCallback* gContactReportCallback;
 };
 } // namespace vdk_physics
-
 
 #endif

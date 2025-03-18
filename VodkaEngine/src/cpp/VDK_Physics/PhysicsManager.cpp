@@ -40,15 +40,13 @@ using namespace physx;
 PxDefaultAllocator gAllocator;
 PxDefaultErrorCallback gErrorCallback;
 
-vdk_physics::RigidBody* solidoDinamico;
-vdk_physics::RigidBody* solidoEstatico;
+
     
 
 vdk_physics::PhysicsManager::PhysicsManager()
 {
 	gFoundation = nullptr;
 	gPhysics = nullptr;
-	gMaterial = nullptr;
 	gScene = nullptr;
 	gDispatcher = nullptr;
 }
@@ -58,24 +56,14 @@ void vdk_physics::PhysicsManager::initPhysics()
     PX_UNUSED(true);
 
 	gFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
-
 	gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(),true);
-
-	gMaterial = gPhysics->createMaterial(0.5f, 0.5f, 0.6f);
+	gDispatcher = PxDefaultCpuDispatcherCreate(2);
 
 	// For Solid Rigids +++++++++++++++++++++++++++++++++++++
-	PxSceneDesc sceneDesc(gPhysics->getTolerancesScale());
-	sceneDesc.gravity = PxVec3(0.0f, -9.8f, 0.0f);
-	gDispatcher = PxDefaultCpuDispatcherCreate(2);
-	sceneDesc.cpuDispatcher = gDispatcher;
-	sceneDesc.filterShader = PxDefaultSimulationFilterShader;
-	//sceneDesc.simulationEventCallback = &gContactReportCallback;
-	gScene = gPhysics->createScene(sceneDesc);
+	
 
-
-	solidoDinamico = new vdk_physics::RigidBody();
-	solidoDinamico->createRigidBody(vdk_physics::BodyType::DYNAMIC, gScene, gPhysics, gMaterial, { 0,0,0 }, { 10,10,10 }, 10);
 	//solidoEstatico = new vdk_physics::RigidBody();
+        createPhysicScene();
 
 }
 
@@ -86,14 +74,6 @@ void vdk_physics::PhysicsManager ::updatePhyscis(bool interactive, double t)
 
 	gScene->simulate(t);
     gScene->fetchResults(true);
-
-	//PxVec3 velActual = solidoDinamico->getLinearVelocity();
-	//solidoDinamico->setLinearVelocity(PxVec3(1.0f, velActual.y, velActual.z));
-	//Solo son pruebas, luego se borra ok no nos maten
-	//solidoDinamico->addForce(physx::PxVec3(1000, 1000, 1000), physx::PxForceMode::eFORCE);
-	//std::cout << solidoDinamico->getGlobalPose().p.y << std::endl;
-	//std::cout << solidoDinamico->getDynamic()->getGlobalPose().p.y << std::endl;
-	//std::cout << "Me estoy physiqueando" << std::endl;
 }
 
 vdk_physics::PhysicsManager::~PhysicsManager()
@@ -110,6 +90,21 @@ void vdk_physics::PhysicsManager::cleanupPhysics(bool interactive)
 	// -----------------------------------------------------
 	gPhysics->release();	
 	gFoundation->release();
+}
+
+VDK_API void vdk_physics::PhysicsManager::createPhysicScene(/*VdkVector*/)
+{
+    PxSceneDesc sceneDesc(gPhysics->getTolerancesScale());
+    sceneDesc.gravity = PxVec3(0.f,9.8f,0.0f);
+    sceneDesc.cpuDispatcher = gDispatcher;
+    sceneDesc.filterShader = PxDefaultSimulationFilterShader;
+    // sceneDesc.simulationEventCallback = &gContactReportCallback;
+    gScene = gPhysics->createScene(sceneDesc);
+}
+
+VDK_API void vdk_physics::PhysicsManager::freePhysicScene(int id)
+{
+    gScene->release();
 }
 
 //vdk_physics::RigidBody* vdk_physics::PhysicsManager::createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB, float mass)
