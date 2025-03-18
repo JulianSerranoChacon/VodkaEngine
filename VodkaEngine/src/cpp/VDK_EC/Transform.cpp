@@ -102,11 +102,11 @@ VDK_API void Transform::setAbsoluteRotation(std::vector<float> r)
 
 VDK_API void Transform::onDestroy()
 {
-    
+    for(auto t : _children)
+    {
+        t->getGameObject()->Destroy();
+    }
 }
-
-
-
 
 void Transform::setActiveAllChildren(bool active)
 {
