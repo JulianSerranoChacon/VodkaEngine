@@ -13,12 +13,33 @@ namespace vdk_EC {
 	Scene::Scene()
 	{
 		//inicializar con el numero de tipos a usar
-		_compDataGenericList.resize((int)CompType::UPDATE);
+		_compTypeDataList.resize((int)CompType::TYPES_COUNT);
 	}
 
 	Scene::~Scene()
 	{
 		//borrar todos los elementos de la escena
+
+		//borrar los componentes
+		for (auto& it : _compTypeDataList) {
+
+			for (auto& comp : it.enabledComponents) {
+				delete comp.second;
+			}
+
+			for (auto& comp : it.disabledComponents) {
+				delete comp.second;
+			}
+
+			for (auto& comp : it.newComponents) {
+				delete comp;
+			}
+		}
+
+		//borrar GameObjects
+		for (auto& it : _gameObjectList) {
+			delete it.second;
+		}
 
 	}
 
@@ -31,7 +52,7 @@ namespace vdk_EC {
 	CompType Scene::getCompType(std::string name)
 	{
 		for (int i = 0; i < compNames.size(); i++) {
-			for (auto s : compNames[i]) {
+			for (auto& s : compNames[i]) {
 				if (s == name) return (CompType)i;
 			}
 		}
@@ -39,21 +60,11 @@ namespace vdk_EC {
 		return CompType::UPDATE;
 	}
 
-	Scene::CompDataGeneric& Scene::getCompData(CompType compType, Component* component)
+	Scene::CompTypeData& Scene::getCompTypeData(CompType compType, Component* component)
 	{
-		if (compType == CompType::UI) {
-			//obtener la layer
+		int index = (int)compType;
 
-			ui_layer_t layer = dynamic_cast<Component_UI*>(component)->getLayer();
-
-			return _compDataUI.at(layer);
-		}
-		else {
-
-			int index = compType == CompType::UPDATE ? _compDataGenericList.size() - 1 : (int)compType;
-
-			return _compDataGenericList[index];
-		}
+		return _compTypeDataList[index];
 	}
 
 #pragma endregion
@@ -65,7 +76,7 @@ namespace vdk_EC {
 	void Scene::deleteComponents(componentList& enabled, componentList& disabled, std::vector<std::pair<uid_t, std::string>>& toBeDeleted)
 	{
 
-		for (auto comp : toBeDeleted) {
+		for (auto& comp : toBeDeleted) {
 
 			componentList* list = nullptr;
 
@@ -103,9 +114,9 @@ namespace vdk_EC {
 	}
 
 	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o OnEnable
-	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*> newComponents)
+	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*>& newComponents)
 	{
-		for (auto comp : newComponents) {
+		for (auto& comp : newComponents) {
 
 			//solo si se cumplen las 3 esta activo
 			if (comp->isEnabled() && comp->_gameObject->isActive() && comp->_gameObject->isActiveInHierarchy()) {
@@ -121,7 +132,7 @@ namespace vdk_EC {
 	}
 
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
-	void Scene::changeEnableStateComponents(componentList& enabled, componentList& disabled, std::unordered_set<uid_t> toChangeEnableState)
+	void Scene::changeEnableStateComponents(componentList& enabled, componentList& disabled, std::unordered_set<uid_t>& toChangeEnableState)
 	{
 
 		for (uid_t id : toChangeEnableState) {
@@ -190,16 +201,21 @@ namespace vdk_EC {
 		gameObject->_alive = false;
 
 		//destruccion de sus componentes
-		for (auto comp : gameObject->_components) {
+		for (auto& comp : gameObject->_components) {
 
 			//quitar todos sus componentes (llamando a onDisable y onDestroy)
 			removeComponent(comp.first, gameObject);
 		}
 		
-		//destruccion del propio GameObject
-		//agregarse a la cola de destruccion de gameObjects? 
-		//destruir sus hijos tambien (el onDestroy de transform deberia encargarse de esto)
+		
+		//quitar el gameObject de la lista 
+		_gameObjectList.erase(gameObject->_uid);
 
+		//destruccion del propio GameObject
+		delete gameObject;
+
+
+		//IMPORTANTE: el onDestroy del transform es el que tiene la responsabilidad de destruir todos los hijos de este
 	}
 
 
@@ -211,13 +227,13 @@ namespace vdk_EC {
 		if (!gameObject->_alive) return;
 
 		//para cada componente, llamar a onEnable/onDisable si es necesario
-		for (auto compIt : gameObject->_components) {
+		for (auto& compIt : gameObject->_components) {
 
 			Component* comp = compIt.second;
 
 			CompType compType = getCompType(compIt.first);//first es typeName
 
-			CompDataGeneric compData = getCompData(compType, comp);
+			CompTypeData& compData = getCompTypeData(compType, comp);
 
 			//si estaba activo
 			if (gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled) {
@@ -251,6 +267,7 @@ namespace vdk_EC {
 		gameObject->_active = active;
 
 	}
+
 
     void Scene::setActiveInHierarchy(GameObject *gameObject, bool active)
     {
@@ -302,9 +319,21 @@ namespace vdk_EC {
         gameObject->_activeInHierarchy = active;
     }
 
+	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
+	void Scene::setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active)
+	{
+		//si el gameObject esta muerto, no hacer nada
+		if (!gameObject->_alive) return;
+
+		//setActive 
+		gameObject->_active = active;
+
+	}
+
+
 	void Scene::setEnable(Component* comp, bool enabled)
 	{
-		CompDataGeneric compData = getCompData(comp->_myType, comp);
+		CompTypeData& compData = getCompTypeData(comp->_myType, comp);
 
 		//si el componente estaba activo
 		if (comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
@@ -335,13 +364,13 @@ namespace vdk_EC {
 
 	}
 
-	void Scene::changeLayer(Component* component, ui_layer_t newLayer)
+	void Scene::setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled)
 	{
-		//TODO:
+
+		//actualizar el estado del componente
+		comp->_enabled = enabled;
+
 	}
-
-
-
 
 
 #pragma endregion
@@ -404,7 +433,7 @@ namespace vdk_EC {
 
 		//agregar el componente a lista de new components
 
-		CompDataGeneric compData = getCompData(compType, newComponent);
+		CompTypeData& compData = getCompTypeData(compType, newComponent);
 
 		compData.newComponents.push_back(newComponent);
 
@@ -430,7 +459,7 @@ namespace vdk_EC {
 			CompType compType = getCompType(typeName);
 			uid_t compUID = comp->second->_uid;
 			
-			CompDataGeneric compData = getCompData(compType, comp->second);
+			CompTypeData& compData = getCompTypeData(compType, comp->second);
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 

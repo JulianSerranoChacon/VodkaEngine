@@ -21,7 +21,6 @@
 
 #include "GameObject.h"
 #include "Component.h"
-#include "Component_UI.h"
 
 namespace vdk_scene_loader {
 	class SceneCreator;
@@ -93,8 +92,14 @@ private:
 	//los recorridos siguen siendo O(n)
 	//nos ahorramos tener que buscar que entidades tienen que componentes en cada frame
 	using componentList = std::unordered_map<uid_t, Component*>;
-
-	//nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
+	
+	
+	/**
+	* @brief nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
+	* 
+	* Esta lista debe ser rellenada con los nombres exactos devueltos por typeid(T).name() de los componentes
+	* de los modulos correspondientes del motor
+	*/
 	std::vector<std::set<std::string>> compNames = {
 		{"class vdk_physics::Rigidbody"},//PHYSICS
 		{"class vdk_render::Mesh3D","class vdk_render::Animator"},//RENDER
@@ -102,8 +107,13 @@ private:
 		//else : UPDATE
 	};
 
-	//informacion asociada a un tipo de componentes (varias listas y colas para hacer refresh)
-	struct CompDataGeneric {
+	/**
+	* @brief contiene los TADs necesarios para la gestion completa de un tipo de componente,
+	* 
+	* lista de componentes activos, inactivos, lista de componentes a agregar y a eliminar y lista de componentes
+	* que van a cambiar su estado de activacion
+	*/
+	VDK_API struct CompTypeData {
 
 		//lista de componentes actuales en la escena (activos e inativos)
 		componentList enabledComponents;
@@ -134,17 +144,23 @@ private:
 
 
 	//GameObject
+
+	//agrega el GameObject directamente a la lista de gameObjets (se puede hacer ya que no la recorremos en ningun momento) 
 	VDK_API GameObject* addGameObject();
 
+	//destruye el gameObject inmediatamente (no estamos recorriendo su lista), destruye todos sus componentes
 	void destroyGameObject(GameObject* gameObject);
 
-	//Component
 	VDK_API void setActive(GameObject* gameObject, bool active);
 	VDK_API  void setActiveInHierarchy(GameObject *gameObject, bool active);
 
-	VDK_API void setEnable(Component* comp, bool enabled);
+	VDK_API void setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active);
 
-	void changeLayer(Component* component, ui_layer_t newLayer);
+	//Component
+
+	VDK_API void setEnable(Component* comp, bool enabled);
+	
+	VDK_API void setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled);
 
 #pragma endregion
 
@@ -172,16 +188,16 @@ private:
 #pragma region Gestion de listas de componentes
 
 	//solo quita de la lista correspondiente el objeto, y lo destruye, NO llama a onDestroy/onDisable
-	void deleteComponents(componentList& enabled, componentList& disabled,
+	VDK_API void deleteComponents(componentList& enabled, componentList& disabled,
 		std::vector<std::pair<uid_t, std::string>>& toBeDeleted);
 
 	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o onEnable
-	void addComponents(componentList& enabled, componentList& disabled,
-		std::vector<Component*> newComponents);
+	VDK_API void addComponents(componentList& enabled, componentList& disabled,
+		std::vector<Component*>& newComponents);
 
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
-	void changeEnableStateComponents(componentList& enabled, componentList& disabled,
-		std::unordered_set<uid_t> toChangeEnableState);
+	VDK_API void changeEnableStateComponents(componentList& enabled, componentList& disabled,
+		std::unordered_set<uid_t>& toChangeEnableState);
 
 
 
@@ -235,7 +251,7 @@ private:
 
 		//agregar el componente a lista de new components
 
-		CompDataGeneric compData = getCompData(compType, newComponent);
+		CompTypeData& compData = getCompTypeData(compType, newComponent);
 
 		compData.newComponents.push_back(newComponent);
 
@@ -263,7 +279,7 @@ private:
 			CompType compType = getCompType<T>();
 			uid_t compUID = comp->second->_uid;
 
-			CompDataGeneric compData = getCompData(compType, comp->second);
+			CompTypeData& compData = getCompTypeData(compType, comp->second);
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 			
@@ -310,7 +326,7 @@ private:
 
 	Component* getComponent(std::string const& typeName, GameObject* gameObject);
 
-	bool hasComponent(std::string const& typeName,const GameObject* gameObject) const;
+	bool hasComponent(std::string const& typeName, const GameObject* gameObject) const;
 
 
 #pragma endregion
@@ -331,7 +347,7 @@ private:
 	//obtener el tipo/grupo de componente al que pertence, a partir de un string
 	CompType getCompType(std::string name);
 
-	CompDataGeneric& getCompData(CompType compType, Component* component);
+	CompTypeData& getCompTypeData(CompType compType, Component* component);
 
 #pragma endregion
 
@@ -341,12 +357,8 @@ private:
 
 #pragma region Variables 
 
-	//lista para componentes PHYSICS,RENDER,UPDATE
-	std::vector<CompDataGeneric> _compDataGenericList;
-
-	//informacion asociada a los componentes de la UI
-	//caso especial porque tienen que estar ordenados por su layer
-	std::map<ui_layer_t, CompDataGeneric> _compDataUI;
+	//lista para componentes PHYSICS,RENDER,UI,UPDATE
+	std::vector<CompTypeData> _compTypeDataList;
 
 	//lista de gameObjects actuales (necesaria para find(name) entre otros )
 	std::unordered_map<uid_t, GameObject*> _gameObjectList;
@@ -369,9 +381,6 @@ private:
 	//para que pueda llamar a enable 
 	friend Component;
 	
-	//para que pueda llamar a change layer
-	friend Component_UI;
-
 	friend vdk_main::EngineCore;
 	
 public:
@@ -469,9 +478,6 @@ inline void Component::setEnabled(bool b) {
 	_gameObject->_scene->setEnable(this, b);
 }
 
-inline void Component_UI::changeLayer(ui_layer_t newLayer) {
-	_gameObject->_scene->changeLayer(this, newLayer);
-}
 
 #pragma endregion
 

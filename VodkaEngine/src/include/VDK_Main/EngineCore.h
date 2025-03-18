@@ -8,7 +8,6 @@
 #include "VDK_Render/RenderMain.h"
 #include "VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
-#include "VDK_Sound/SoundMain.h"
 #include "VDK_UI/UI_Main.h"
 #include "VDK_SceneLoader/SceneLoaderMain.h"
 #include "VDK_EC/EC_Main.h"
@@ -35,6 +34,8 @@
 
 namespace vdk_main {
 
+
+class Time;
 
 /**
 * @class EngineCore
@@ -140,14 +141,14 @@ private:
 	void updatePhysicsComponentsInScene(vdk_EC::Scene* scene);
 
 	void renderScene(vdk_EC::Scene* scene);
+	void renderUIScene(vdk_EC::Scene* scene);
 
 	//REFRESH
 
 	void addComponentsInScene(vdk_EC::Scene* scene);
 	void deleteComponentsInScene(vdk_EC::Scene* scene);
 	void changeComponentsEnableStateInScene(vdk_EC::Scene* scene);
-	void addGameObjectsInScene(vdk_EC::Scene* scene);
-	void deleteGameObjectsInScene(vdk_EC::Scene* scene);
+
 
 
 #pragma endregion

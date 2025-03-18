@@ -15,7 +15,6 @@ namespace vdk_EC {
 //forward declaration
 class GameObject;
 class Scene;
-class Component_UI;
 
 
 /**
@@ -146,8 +145,6 @@ public:
 	//para que scene pueda acceder a atributos de la clase
 	friend Scene;
 
-	//para que pueda acceder a _gameObject
-	friend Component_UI;
 };
 
 
