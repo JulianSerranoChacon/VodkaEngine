@@ -46,24 +46,26 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
 
 }
 
-void SoundManager::playSound(std::string soundId, int chanGroup)
+void SoundManager::playSound(std::string soundId, VDK_Channel **channel, int chanGroup)
 {
 
     if(_soundMap.count(soundId) == 0)
         return;
 
     FMOD_RESULT result;
-    FMOD::Channel *fChannel;
+    VDK_Channel *vchannel = new VDK_Channel();
 
     if(chanGroup < 0){
 
-        result = system->playSound(_soundMap[soundId], _defaultGroup, false, &fChannel);
+        result = system->playSound(_soundMap[soundId], _defaultGroup, false, &vchannel->_ch);
 
     } else {
     
-        result = system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &fChannel);
+        result = system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &vchannel->_ch);
 
     }
+
+    channel = &vchannel;
     
     errorCheck(result);
 
@@ -150,7 +152,7 @@ void SoundManager::free(){
 
 }
 
-void SoundManager::errorCheck(FMOD_RESULT result){
+static void errorCheck(FMOD_RESULT result){
 
     //ESTE METODO TENEMOS QUE CAMBIARLO A QUE LANZE ERROR CON THROW
     if(result != FMOD_OK)
@@ -227,6 +229,36 @@ void SoundManager::defaultChannelSetup()
 #ifndef _DEBUG
     std::cout << _channelGroupList.size()
 #endif // !_DEBUG
+}
+
+
+
+
+void VDK_Channel::pauseChannel(bool paused)
+{
+
+    FMOD_RESULT result;
+
+    result = _ch->setPaused(paused);
+
+    errorCheck(result);
+
+}
+
+void VDK_Channel::channelVolume(float newVol)
+{
+
+    FMOD_RESULT result;
+
+    result = _ch->setVolume(newVol);
+
+    errorCheck(result);
+
+}
+
+VDK_Channel::VDK_Channel()
+{
+    
 }
 
 } // namespace vdk_sound

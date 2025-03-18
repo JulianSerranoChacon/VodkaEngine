@@ -29,6 +29,12 @@ class ChannelGroup;
 namespace vdk_sound {
 
     /**
+    * @brief Metodo interno que comprueba errores
+    * @param result Resultado de una operacion realizada usando fmod
+    */
+    static void errorCheck(FMOD_RESULT result);
+
+    /**
      * @brief Enum que define el tipo de sonido que se desea lanzar, puede ser 2D(BIDIMENSIONAL)
      * o 3D (TRIDIMENSIONAL).
      * Default es un sonido Bidimensional.
@@ -38,6 +44,32 @@ namespace vdk_sound {
         DEFAULT, 
         BIDIMENSIONAL, 
         TRIDIMENSIONAL, 
+
+    };
+
+    /**
+     * @brief Clase wrapper de canales que permite directamente pausar y cambiar volumen
+     */
+    VDK_API class VDK_Channel {
+
+        friend class SoundManager;
+
+        public:
+
+            /**
+             * @brief Pausa o reanuda el canal
+             * @param paused Estado de pausa (true = , false = )
+             */
+            void pauseChannel(bool paused);
+
+            /**
+             * @brief Cambia el sonido del canal 
+             * @param newVol Establece el nuevo volumen a este valor
+             */
+            void channelVolume(float newVol);
+        private: 
+            VDK_Channel();
+            FMOD::Channel* _ch;
 
     };
 
@@ -72,9 +104,10 @@ namespace vdk_sound {
         /**
          * @brief Metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado
          * @param soundId Id del audio que se desea lanzar 
+         * @param channel Devuelve un VDK_Channel para metodos que solo afecten a dicho canal
          * @param chanGroup Grupo de canal al que se va a agnadir. Por defecto va a _defaultGroup
          */
-        VDK_API void playSound(std::string soundId, int chanGroup = -1);
+        VDK_API void playSound(std::string soundId, VDK_Channel **channel, int chanGroup = -1);
 
 
 
@@ -118,11 +151,7 @@ namespace vdk_sound {
 
     private:
 
-        /**
-         * @brief Metodo interno que comprueba errores
-         * @param result Resultado de una operacion realizada usando fmod
-         */
-        void errorCheck(FMOD_RESULT result);
+        
 
         /**
          * @brief Metodo que traduce un SOUNDMODE propio del motor a un FMODE entendible por Fmod
