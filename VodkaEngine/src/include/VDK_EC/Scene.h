@@ -22,6 +22,8 @@
 #include "GameObject.h"
 #include "Component.h"
 
+#include <typeinfo>
+
 namespace vdk_scene_loader {
 	class SceneCreator;
 }
@@ -462,10 +464,16 @@ inline void GameObject::setActive(bool b)
 	
 }
 
-void GameObject::setActiveInHierarchy(bool b)
+
+
+
+
+inline void GameObject::setActiveInHierarchy(bool b)
 {
     _scene->setActiveInHierarchy(this, b);
 }
+
+
 
 
 

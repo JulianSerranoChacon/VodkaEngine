@@ -1,5 +1,6 @@
 #include "Transform.h"
 #include "GameObject.h"
+#include "Scene.h"
 
 namespace vdk_EC
 {
@@ -64,6 +65,7 @@ VDK_API void Transform::setAbsoluteRotation(std::vector<float> r)
     if(g != nullptr)
     {
         Transform *t = g->getComponent<Transform>();
+
         if(t != nullptr && t->getParent() != this && t != this)
         {
             if(t->getParent() != nullptr)

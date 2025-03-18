@@ -15,7 +15,7 @@ void vdk_scene_loader::SceneCreator::DeserializeCreateAndInitialitate() {
 
 	SerializerLua deserializer;
 
-	_deserializedData = &deserializer.loadScene(_route);
+	//_deserializedData = &deserializer.loadScene(_route);
 
 	objectsAndComponentsCreation();
 

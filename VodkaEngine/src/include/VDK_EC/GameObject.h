@@ -108,7 +108,7 @@ public:
     * Puede llamar a onEnable()/onDisable() de sus componentes
     * Cambia el estado de activacion en jerarquía de los hijos de este GameObject (si los tiene)
     */
-	void setActiveInHierarchy(bool b);
+	inline void setActiveInHierarchy(bool b);
 
 	/**
 	* @brief devuelve si el objeto esta activado (sin tener en cuenta la jerarquia)
