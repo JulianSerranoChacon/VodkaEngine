@@ -225,6 +225,11 @@ namespace vdk_main {
         vdk_scene_loader::SceneCreator sceneCreator(sceneFile.c_str(), scene);
 
 
+        //inicializar la escena
+        //sceneCreator.DeserializeCreateAndInitialitate();
+        //sceneCreator.AwakeStartAndEnable();
+
+
     }
 
 #pragma region Metodos bucle principal
