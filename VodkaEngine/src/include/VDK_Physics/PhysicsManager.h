@@ -19,6 +19,8 @@ class PxDefaultCpuDispatcher;
 class PxFoundation;
 class PxPhysics;
 class PxMaterial;
+class PxRigidDynamic;
+class PxRigidBody;
 
 class PxPvd;
 class PxScene;
@@ -85,6 +87,10 @@ public:
      */
     VDK_API void freePhysicScene(int id);
 
+
+    VDK_API physx::PxRigidBody *createRigidbody();
+
+
     /*VDK_API RigidBody* createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB,
     float mass); VDK_API RigidBody* createRigidBodyStatic(std::vector<float> pos, std::vector<float>
     geoB);*/
@@ -95,6 +101,7 @@ private:
     physx::PxPhysics *gPhysics;
     physx::PxScene *gScene; // Escena de fisicas
     physx::PxDefaultCpuDispatcher *gDispatcher;
+    physx::PxMaterial *gMaterial;
     // physx::ContactReportCallback* gContactReportCallback;
 };
 } // namespace vdk_physics

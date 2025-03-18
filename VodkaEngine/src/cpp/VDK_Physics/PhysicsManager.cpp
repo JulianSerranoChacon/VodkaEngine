@@ -36,9 +36,8 @@
 #include <iostream>
 
 
-using namespace physx;
-PxDefaultAllocator gAllocator;
-PxDefaultErrorCallback gErrorCallback;
+physx::PxDefaultAllocator gAllocator;
+physx::PxDefaultErrorCallback gErrorCallback;
 
 
     
@@ -56,11 +55,11 @@ void vdk_physics::PhysicsManager::initPhysics()
     PX_UNUSED(true);
 
 	gFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
-	gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(),true);
-	gDispatcher = PxDefaultCpuDispatcherCreate(2);
+	gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, physx::PxTolerancesScale(),true);
+	gDispatcher = physx::PxDefaultCpuDispatcherCreate(2);
 
 	// For Solid Rigids +++++++++++++++++++++++++++++++++++++
-	
+    gMaterial = gPhysics->createMaterial(1, 1, 1);
 
 	//solidoEstatico = new vdk_physics::RigidBody();
         createPhysicScene();
@@ -88,16 +87,16 @@ void vdk_physics::PhysicsManager::cleanupPhysics(bool interactive)
 	gScene->release();
 	gDispatcher->release();
 	// -----------------------------------------------------
-	gPhysics->release();	
+	gPhysics->release();
 	gFoundation->release();
 }
 
 VDK_API void vdk_physics::PhysicsManager::createPhysicScene(/*VdkVector*/)
 {
-    PxSceneDesc sceneDesc(gPhysics->getTolerancesScale());
-    sceneDesc.gravity = PxVec3(0.f,9.8f,0.0f);
+    physx::PxSceneDesc sceneDesc(gPhysics->getTolerancesScale());
+    sceneDesc.gravity = physx::PxVec3(0.f,9.8f,0.0f);
     sceneDesc.cpuDispatcher = gDispatcher;
-    sceneDesc.filterShader = PxDefaultSimulationFilterShader;
+    sceneDesc.filterShader = physx::PxDefaultSimulationFilterShader;
     // sceneDesc.simulationEventCallback = &gContactReportCallback;
     gScene = gPhysics->createScene(sceneDesc);
 }
@@ -105,6 +104,15 @@ VDK_API void vdk_physics::PhysicsManager::createPhysicScene(/*VdkVector*/)
 VDK_API void vdk_physics::PhysicsManager::freePhysicScene(int id)
 {
     gScene->release();
+}
+
+VDK_API physx::PxRigidBody *vdk_physics::PhysicsManager::createRigidbody()
+{
+    physx::PxRigidDynamic *rigDin = gPhysics->createRigidDynamic(physx::PxTransform(0, 0, 0));
+	physx::PxShape * shape = gPhysics->createShape(physx::PxBoxGeometry(10, 10, 10), *gMaterial);
+    rigDin->attachShape(*shape);
+    gScene->addActor(*rigDin);
+    return rigDin;
 }
 
 //vdk_physics::RigidBody* vdk_physics::PhysicsManager::createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB, float mass)
