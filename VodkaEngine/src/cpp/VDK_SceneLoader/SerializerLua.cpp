@@ -27,15 +27,17 @@ vdk_scene_loader::SerializerLua::~SerializerLua()
 #pragma endregion
 
 #pragma region Loads
-vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const char* route){
+vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const char* sceneRoute, const char* prefabsRoute){
 
 	//Se carga un estado de lua. se puede usar lua_newstate() para hacer una gestion propia de la memoria pero esto se ve innecesario para este caso
 	//En caso de que falte memoria esto devolvera null
 	lua_State* L = luaL_newstate(); 
 
-	SceneData data;
+	lua_State* prefabsL = luaL_newstate();
 
-	if (!L) {
+	SceneData* data = new SceneData; //MIRAR PARA EVITAR LOS MEMORY LEAKS
+
+	if (!L || !prefabsL) {
 
 		std::cout << "No hay suficiente memoria para el estado de lua \n";
 
@@ -46,48 +48,93 @@ vdk_scene_loader::SceneData vdk_scene_loader::SerializerLua::loadScene(const cha
 		luaL_openlibs(L); 
 
 		//Se abre el fichero .lua en el estado L creado anteriormente
-		if (luaL_dofile(L, route) != LUA_OK) {
+		if (luaL_dofile(L, sceneRoute) != LUA_OK) {
 
-			std::cout << "No se ha encontrado el archivo: " << route << " \n";
+			std::cout << "No se ha encontrado el archivo: " << sceneRoute << " \n";
 
 		}
 		else {
 
-			//Se toma la tabla de scene
-			luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
+			if (luaL_dofile(prefabsL, prefabsRoute) != LUA_OK) {
 
-			if (!tableScene.isTable()) {
+				//Se toma la tabla de scene
+				luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
 
-				std::cout << "Formato incorrecto en tabla de escena en archivo lua";
+				if (!tableScene.isTable()) {
 
-			}
-			else {
-
-				//Tomamos de la tabla de escena la tabla de entidades
-				luabridge::LuaRef tableGameObjects = tableScene["GameObjects"];
-
-				if (!tableGameObjects.isTable()) {
-
-					std::cout << "Formato incorrecto en tabla de GameObjects en archivo lua";
+					std::cout << "Formato incorrecto en tabla de escena en archivo lua";
 
 				}
 				else {
 
-					//Se crea un vector de GameObjects
-					std::vector<vdk_scene_loader::GameObjectData> gameObjects;
+					//Tomamos de la tabla de escena la tabla de entidades
+					luabridge::LuaRef tableGameObjects = tableScene["GameObjects"];
 
-					//Al tener keys en palabras hay que usar iterator en la tabla, no se puede poner el index
-					for (luabridge::Iterator it(tableGameObjects); !it.isNil(); ++it) {
+					luabridge::LuaRef tablePrefabs = tableScene["Prefabs"];
 
-						gameObjects.push_back(loadEntity(it.value()));
+					if (!tableGameObjects.isTable()) {
+
+						std::cout << "Formato incorrecto en tabla de GameObjects en archivo lua";
+
+					}
+					else {
+
+						//Se crea un vector de GameObjects
+						std::vector<vdk_scene_loader::GameObjectData> gameObjects;
+
+						//Al tener keys en palabras hay que usar iterator en la tabla, no se puede poner el index
+						for (luabridge::Iterator it(tableGameObjects); !it.isNil(); ++it) {
+
+							gameObjects.push_back(loadEntity(it.value()));
+
+						}
+
+						data->gameObjects = gameObjects;
 
 					}
 
-					data.gameObjects = gameObjects;
+					if (!tablePrefabs.isTable()) {
+
+						std::cout << "Formato incorrecto en tabla de Prefabs en archivo lua";
+
+					}
+					else {
+
+						//Se toma la tabla de scene
+						luabridge::LuaRef tablePrefabsInfo = luabridge::getGlobal(prefabsL, "Prefabs");
+
+						if (!tablePrefabs.isTable()) {
+
+							std::cout << "Formato incorrecto en tabla de escena en archivo lua";
+
+						}
+						else {
+
+							//Se crea un vector de GameObjects
+							std::vector<vdk_scene_loader::GameObjectData> prefabs;
+
+							//Al tener keys en palabras hay que usar iterator en la tabla, no se puede poner el index
+							for (luabridge::Iterator it(tablePrefabs); !it.isNil(); ++it) {
+
+								prefabs.push_back(loadPrefabs(it.value(), tablePrefabsInfo));
+
+							}
+
+							data->prefabs = prefabs;
+
+						}
+
+					}
 
 				}
 
 			}
+			else {
+
+				std::cout << "No se ha encontrado el archivo: " << prefabsRoute << " \n";
+
+			}
+			
 
 		}
 
@@ -144,6 +191,68 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(lua
 
 		//se crea la tabla de componentes
 		luabridge::LuaRef tableComponents = tableEntity["Components"];
+
+		if (!tableComponents.isTable()) {
+
+			std::cout << "Formato incorrecto en tabla de componentes en archivo lua";
+
+		}
+		else {
+
+			std::vector<vdk_scene_loader::ComponentData> components;
+
+			for (luabridge::Iterator it(tableComponents); !it.isNil(); ++it) {
+
+				components.push_back(loadComponent(it.value()));
+			}
+
+			data.components = components;
+
+		}
+
+
+	}
+
+	return data;
+
+}
+
+vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadPrefabs(luabridge::LuaRef tablePrefabs, luabridge::LuaRef prefabsInformation)
+{
+	
+	GameObjectData data;
+
+	if (!tablePrefabs.isTable()) {
+
+		std::cout << "La entidad no es una tabla en el archivo lua";
+
+	}
+	else {
+
+		//En todas estas es necesario hacer una comprobacion del resultado de tableEntity ya que este no lanza excepcion sino que devuelve un TypeResult vacio o lleno
+		//Dependiendo de si el casteo a sido correcto o no
+		auto name = tablePrefabs["name"].cast<std::string>();
+
+		if (name) {
+			data.name = *name;
+		}
+		else {
+			std::cout << "el nombre de la entidad no pudo castearse a string";
+		}
+
+		auto id = tablePrefabs["id"].cast<int>();
+
+		if (id) {
+			data.id = *id;
+		}
+		else {
+
+			std::cout << "el id de la entidad no pudo castearse a int";
+
+		}
+
+		//se crea la tabla de componentes
+		luabridge::LuaRef tableComponents = prefabsInformation[name]["Components"];
 
 		if (!tableComponents.isTable()) {
 

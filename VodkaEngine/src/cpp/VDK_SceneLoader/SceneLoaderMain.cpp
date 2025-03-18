@@ -26,7 +26,9 @@ namespace vdk_scene_loader {
 
 		const char* SCENE_PATH = "assets/scenes/SceneTest.lua";
 
-		SceneCreator sc = SceneCreator(SCENE_PATH, scene);
+		const char* PREFABS_PATH = "assets/prefabs/prefabsList.lua";
+
+		SceneCreator sc = SceneCreator(SCENE_PATH, PREFABS_PATH, scene);
 
 
 		//No borrar

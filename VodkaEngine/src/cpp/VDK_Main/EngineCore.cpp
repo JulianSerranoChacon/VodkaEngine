@@ -221,8 +221,10 @@ namespace vdk_main {
 
         std::string sceneFile = _configData["scenesPath"] + sceneName;
 
+        std::string prefabsFile = _configData["prefabsPath"] + sceneName;
 
-        vdk_scene_loader::SceneCreator sceneCreator(sceneFile.c_str(), scene);
+
+        vdk_scene_loader::SceneCreator sceneCreator(sceneFile.c_str(), prefabsFile.c_str(), scene);
 
 
     }
