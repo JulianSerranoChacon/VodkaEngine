@@ -72,6 +72,10 @@ sequenceDiagram
 ### Física 🚀
 
 Este módulo gestionará la **simulación** en caso de que un juego lo requiera y hará la gestión de **colisiones** y enviará mensajes en caso de estas últimas.
+El modulo estará formado por dos clases principales **PhysicsManager** y **Rigidbody**.
+La clase **PhysicsManager**, un singleton que se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de escenas de Physx y de sus simulaciones físicas, con soporte para tener varias escenas.
+La clase **Rigidbody** es un wrapper de los propios rigidbodies de Physx, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc.
+La clase **Collider** encargada de lanzar eventos cuando se detecten colisiones y con colliders de diferentes formas. 
 
 ### EC 👾
 
@@ -113,7 +117,6 @@ la cual puede contener o un valor basico, o un map(nombreVariable/`SerializedObj
 con el objetivo de poder serializar structs propios y acceder a ellos en cascada.
 
 
-
 ### UI 📲
 
 Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como botones y texto en pantalla son competencia de este módulo.
@@ -122,13 +125,75 @@ Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como
 
 Este módulo se encagará de gestionar todo lo referente al sonido, tanto su emisión como la forma en la que lo recibe el jugador. Además, gestionará la presencia de los recursos de audio en memoria pudiendo descartarlos si es necesario.
 
-### Cargador de escenas
-
-Este módulo procesará los ficheros de escena (representados en formato LUA) y con su información generará los niveles con todas sus entidades y compoenentes correspondientes.
-
 ### Scripting 📜
 
 Para poder facilitar el uso del motor a otros usuarios este motor dará soporte para que se puedan desarrollar juegos usando el lenguaje de alto nivel LUA.
+
+### Cargador de escenas
+
+Este módulo procesará los ficheros de escena (representados en formato LUA) y con su información generará los niveles con todas sus entidades y componentes correspondientes.
+
+#### Formato fichero LUA
+
+Cabe destacar que este formato esta abierto a futuros cambios
+
+``` LUA
+
+Scene = {
+
+    GameObjects = {
+
+        {
+
+            name = "GameObjectX",
+            isActive = true,
+            id = 0, --Identificador unico entidad
+    
+            Components = {
+    
+                {
+    
+                    className = "class vdk_EC::MyComponent",
+                    isEnable = true,
+                    id = 0, --Identificador unico componente
+    
+                    initializationVariables = {
+    
+                        {name = "velocity", value = 22.432, type0 = "float" },
+                        {name = "name", value = "nombreCosa", type0 = "string"},
+                        {name = "isReady", value = false, type0 = "bool"},
+                        {name = "jumpForce", value = 3, type0 = "int"},
+                        {name = "position", value = {12, 45, 67}, type0 = "vector", type1 = "int"},
+                        {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"},
+                        {name = "mapTest", value = {{name = "As", value = 7}, {name = "Bs", value = 8}}, type0 = "map", type1 = "int"},
+                        {name = "characteristics", value = { {name = "high", value = 5, type0 = "int"},{name = "armPosition", value = {4, 6, 7}, type0 = "vector", type1 = "int"}}, type0 = "struct"}
+    
+                    }
+    
+                }
+    
+            }
+    
+        }
+
+    }
+    
+
+}
+
+```
+
+#### Especificaciones de las clases
+1. SerializerLua:
+- La clase serializerLua es la que se encarga de leer los ficheros lua y pasar la información con el formato de structs a SceneCreator.
+- La clase va leyendo la información de escena->entidades->componentes para cada declaración.
+- El casteo se hace de forma recursiva, teniendo un metodo interfaz que se usa para una primera llamada y luego el propio metodo recursivo. Este último recibira: 
+  - Una tabla de informacion de variable. (var) 
+  - Un index para saber que tipo castear (por si por ejemplo fuese un vector de ints seria tipo0 vector y tipo1 int). (typeIndex)
+  - Otra tabla con los values a castear, esta para tipos basicos seria propiamente la var["values"], sin embargo, en casos como los structs esto cambiaria, debiendo ser los values mas especificos para cada variable del propio struct. (value)
+
+2. SceneCreator
+- SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador y finalmente llamar a su awake, start y onEnable de cada entidad. 
 
 ### Utils 🔨
 
@@ -151,14 +216,14 @@ cmake 3.31.5
 | ------------- | -----------------|------------------------------------------------------- |
 | Render 📷     | OOgre3D          |          v14.3.4                                               |
 | Input 🎮      | SDL2   |               2.30.12-Release                                                        |
-| Física 🚀   | Phsyx              |                                                       |
-| Sonido 🎧    | FMOD              |                                                        |
+| Física 🚀   | Physx              |                     5.5.1                                  |
+| Sonido 🎧    | FMOD              |  2.03.06                                                      |
 | Scripting 📜 | LUABridge, LUA    |                                                        |
 | UI 📲        | cegui               |         v0-8-7                           |
-| Test          | (Este móudlo es para pruebas antes de que haya soluciones de los juegos) |      |
+| Test          | (Este módulo es para pruebas antes de que haya soluciones de los juegos) |      |
 | SceneLoader   | LUA       |                                                                |
 | EC 👾        | -         |                                                                |
 | Utils 🔨     | -           |                                                              |
 | Main 💡      | -          |                                                               |
 
-Este documneto se irá rellenando según se vallan estrucutrando los más módulos
+Este documento se irá rellenando según se vayan estructurando los demás módulos

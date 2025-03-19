@@ -55,10 +55,12 @@ namespace vdk_render{
         params["FSAA"] = "4";     // Anti-aliasing
         params["vsync"] = "true"; // Sincronizacion vertical
 
-        if(_windowIdentifier)
+        // TEMP: pasa la ventana como parametro
+        if(_windowHandle != nullptr)
         {
-            params["externalWindowHandle"] = std::to_string((size_t)_windowIdentifier);
+            params["externalWindowHandle"] = std::to_string((size_t)_windowHandle);
         }
+
 
         _window = _root->createRenderWindow("Mi Juego", 1280, 720, false, &params);
         if(!_window)
@@ -75,7 +77,7 @@ namespace vdk_render{
         Ogre::RTShader::ShaderGenerator::initialize();
         Ogre::RTShader::ShaderGenerator *shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
 
-        // Si no hay carpeta para los shaders, se crea (el método hace el check solo)
+        // Si no hay carpeta para los shaders, se crea (el mï¿½todo hace el check solo)
         std::filesystem::create_directories("../tmp/ShaderCache");
         shadergen->setShaderCachePath("../tmp/ShaderCache");
         shadergen->addSceneManager(_sceneManager);
@@ -135,7 +137,7 @@ namespace vdk_render{
         Ogre::RTShader::ShaderGenerator *shadergen =
             Ogre::RTShader::ShaderGenerator::getSingletonPtr();
 
-        // Si no hay carpeta para los shaders, se crea (el método hace el check solo)
+        // Si no hay carpeta para los shaders, se crea (el mï¿½todo hace el check solo)
         std::filesystem::create_directories("../tmp/ShaderCache");
         shadergen->setShaderCachePath("../tmp/ShaderCache");
         shadergen->addSceneManager(_sceneManager);
@@ -181,9 +183,9 @@ namespace vdk_render{
         //en situaciones normales tenemos q controlarlos.
 
         // finally, a silly simbad, altamente movible a un script completamente diferente
-        RenderObject* ogro = new RenderObject("ogrehead.mesh");
-        ogro->setScale(0.5, 0.5, 0.5);
-        ogro->setPos(60, 0, -30);
+        RenderObject* ogro = new RenderObject("Sinbad.mesh");
+        ogro->setPos(0, 0, 0);
+        ogro->setScale(2, 2, 2);
 
         //Test:crear una athene
         RenderObject *athene = new RenderObject("athene.mesh");
@@ -207,15 +209,14 @@ namespace vdk_render{
 
     VDK_API RenderManager::~RenderManager()
     {
-        _sceneManager->clearScene();
-        _root->destroySceneManager(_sceneManager);
-        delete _root;
-        _root = nullptr;
+        free();
     }
 
     VDK_API void RenderManager::free()
     {
-        _sceneManager->clearScene();
+        //si root es nullptr suponemos que hemos liberado ya la memoria y no hace falta liberar nada
+        if (_root == nullptr) return;
+        _camNode->destroyAllChildrenAndObjects();
         _root->destroySceneManager(_sceneManager);
         delete _root;
         _root = nullptr;
@@ -270,4 +271,8 @@ namespace vdk_render{
         // Inicializar los recursos
         Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
     }
+
+
+
+
 }

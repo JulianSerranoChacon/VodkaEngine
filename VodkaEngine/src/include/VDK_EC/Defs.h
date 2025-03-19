@@ -32,7 +32,8 @@ using ui_layer_t = uint8_t;
 //tipos de componentes, para agruparlos segun intereses
 enum class CompType : uint8_t
 {
-	PHYSICS, RENDER, UI, UPDATE //IMPORTANTE: usamos UPDATE como indice de cuantos genericos hay, cuidado si se agregan mas tipos
+	PHYSICS, RENDER, UI, UPDATE, //IMPORTANTE: usamos UPDATE como indice de cuantos genericos hay, cuidado si se agregan mas tipos
+	TYPES_COUNT //No quitar, para llevar la cuenta de cuantos tipos hay
 };
 
 

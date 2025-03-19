@@ -1,57 +1,38 @@
-#pragma once
-
-#ifndef WINDOW_H
-#define WINDOW_H
-
-#ifdef EXPORTING_LIB // If we are compiling the DLL (exporting functions)
-#define VDK_API __declspec(dllexport) // Export functions
-#else // If we are using the DLL (importing functions)
-#define VDK_API __declspec(dllimport) // Import functions
-#endif
-
-//#include <Ogre.h>
-#include <string>
-
-struct SDL_Window;
-
-namespace Ogre
-{
-//class NameValuePairList;
-}
-
-namespace vdk_render
-{
-class RenderManager;
-
-// Forward declaration of windowInfo (assume it's defined in RenderManager)
-struct windowInfo;
-
-class Window
-{
-public:
-    // Constructor for SDL window with parameters. Optionally initialize Ogre rendering.
-    VDK_API Window(const std::string &title, int x, int y, int width, int height,
-                   bool initRender = false);
-    // Destructor for SDL window
-    VDK_API ~Window();
-    // Returns a pointer to the SDL window
-    VDK_API SDL_Window *getWindow();
-    // Returns the window identifier
-    VDK_API std::string getWindowIdentifier();
-
-    // Returns the window info
-    VDK_API windowInfo *getWindowInfo() { return _winInfo; }
-
-    // Initializes Ogre rendering. If no parameters are passed, it uses the SDL window's parameters.
-    VDK_API void initRender();
-    VDK_API void initRender(windowInfo *winInfo);
-
-private:
-    windowInfo *_winInfo; // Use the windowInfo from RenderManager
-    RenderManager *_renderManager;
-    SDL_Window *_window;
-    void *_windowIdentifier;
-};
-} // namespace vdk_render
-
-#endif
+//#pragma once
+//
+//namespace vdk_render
+//{
+//	class RenderManager;
+//
+//	class Window
+//        {
+//        public:
+//            //@brief Constructor de la clase, busca el RenderManager y la ventana actual y la guarda
+//            Window();
+//            ~Window();
+//
+//            //@brief Cambia el tama�o de la ventana
+//            //@param width Ancho de la ventana
+//            //@param height Alto de la ventana
+//            void size(int width, int height);
+//
+//            //@brief Cambia la posici�n de la ventana
+//            //@param pos_x Posici�n en x
+//            //@param pos_y Posici�n en y
+//            void position(int pos_x, int pos_y);
+//
+//            //@brief Cambia la ventana a modo pantalla completa o cambia a modo ventana
+//            //@param fullScreen Modo pantalla completa, true si se quiere poner en pantalla
+//            //completa, false si no
+//            //@param res_x Resoluci�n en x (opcional)
+//            //@param res_y Resoluci�n en y (opcional)
+//            //@note Si no se especifica res_x y res_y, se mantiene la resoluci�n actual
+//            void setFullscreen(bool fullScreen, int res_x = -1, int res_y = -1);
+//
+//            void *getNativeHandle() const;
+//
+//        private:
+//            RenderManager *_renderManager;
+//            void *_windowHandle;
+//        };
+//}

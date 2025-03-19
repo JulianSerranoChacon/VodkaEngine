@@ -87,7 +87,7 @@ public:
     //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
     VDK_API void setUpMockScene();
 
-    //@brief renderiza un único frame
+    //@brief renderiza un ï¿½nico frame
     VDK_API void renderFrame();
 
     //@brief Devuelve el puntero al sceneManager de Ogre
@@ -108,17 +108,17 @@ public:
         return _window; 
     }
 
-    //@brief Cambia el tamaño de la ventana
+    //@brief Cambia el tamaï¿½o de la ventana
     //@param width ancho de la ventana
     //@param height alto de la ventana
     VDK_API void changeWindowSize(int width, int height);
 
-    //@brief Mueve la ventana a una posición
-    //@param pos_x posición en x
-    //@param pos_y posición en y
+    //@brief Mueve la ventana a una posiciï¿½n
+    //@param pos_x posiciï¿½n en x
+    //@param pos_y posiciï¿½n en y
     VDK_API void moveWindowTo(int pos_x, int pos_y);
 
-    //@brief Pone la ventana en pantalla completa con una resolución específica
+    //@brief Pone la ventana en pantalla completa con una resoluciï¿½n especï¿½fica
     //@param fullScreen true si se quiere poner en pantalla completa, false si no
     //@param width ancho de la ventana
     //@param height alto de la ventana
@@ -130,13 +130,14 @@ public:
         return _camNode; 
     }
 
-    VDK_API void setWindowIdentifier(void* identifier);
+    //TEMP: coge la ventana de sdl y la pone como param
+    VDK_API inline void setWindowHandle(void *win) { _windowHandle = win; }
 
 private:
 
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la carpeta dependencies/ogre
     VDK_API void initResourceGroups();
-    //guarrada rápida
+    //guarrada rï¿½pida
     VDK_API RenderManager() { 
     }
     
@@ -151,6 +152,8 @@ private:
 
     // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
     static RenderManager *instance;
+
+    void *_windowHandle;
 };
 } // namespace vdk_render
 

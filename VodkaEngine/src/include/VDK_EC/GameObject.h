@@ -19,7 +19,6 @@ namespace vdk_EC {
 //forward declaration
 class Scene;
 class Component;
-class Component_UI;
 
 
 //importante: final, ya que no queremos que se herede de esta clase
@@ -141,7 +140,7 @@ private:
 	Scene* _scene = nullptr;
 
 	//identificador unico, para busquedas rapidas en la escena
-	const uid_t _uid = UID_Manager::getUID();
+	uid_t _uid = UID_Manager::getUID();
 
 	//alive para eliminar el objeto, active solo lo desactiva en la escena
 	//por defecto los inicializamos con true
@@ -158,8 +157,6 @@ public:
 	//para que pueda acceder a _scene
 	friend Component;
 
-	//para que pueda acceder a _scene
-	friend Component_UI;
 };
 
 
