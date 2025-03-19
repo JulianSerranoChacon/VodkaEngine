@@ -26,15 +26,13 @@ public:
     RigidBody();
     ~RigidBody();
 
-    // void createRigidBody(BodyType type, physx::PxScene* scene, physx::PxPhysics* physics,
-    // physx::PxMaterial* material, std::vector<float> pos, std::vector<float> geoB, float mass);
+    void createRigidBody(BodyType type, physx::PxScene* scene, physx::PxPhysics* physics,
+    physx::PxMaterial* material, std::vector<float> pos, std::vector<float> geoB, float mass);
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override
     {
     }
-
-    void setPxPhysics(physx::PxPhysics *px);
 
     /**
      * @brief metodos para manipular el rigidbody, basandose en la clase de Unity, he escogido los
@@ -62,16 +60,46 @@ public:
      */
     void setAngularVelocity(float fX, float fY,
                             float fZ); // Cambiar floats por un vector de tipo float
+    
+    /**
+     * @brief se llama cuando se quiere cambiar la masa del rigidBody
+     */
+    void setMass(float mass);
+
+    /**
+     * @brief cambia el material del rigidBody, después es necesario volver a crear el rigidBody para aplicar los cambios
+     */
+    void setMaterial(physx::PxMaterial* material);
+
+    /**
+     * @brief cambia el tipo de cuerpo del rigidBody, después es necesario volver a crear el rigidBody para aplicar los cambios
+     */
+    void setBodyType(BodyType type);
+
+    /**
+     * @brief devuelve la velocidad lineal del rigidBody en un vector
+     */
+    physx::PxVec3 getVelocity();
+    
+    /**
+     * @brief devuelve la velocidad angular del rigidBody en un vector
+     */
+    physx::PxVec3 getAngularVelocity();
+
+    /**
+     * @brief devuelve la masa del rigidBody
+     */
+    float getMass();
+
+    BodyType getBodyType();
 
     physx::PxRigidDynamic *getDynamic();
 
 private:
     physx::PxRigidDynamic *rigidBodyDynamic;
-    physx::PxRigidBody *rigidBodyStatic;
+    physx::PxRigidStatic *rigidBodyStatic;
     physx::PxMaterial *mMaterial;
     BodyType bodyType;
-
-    float mass;
 };
 
 } // namespace vdk_physics
