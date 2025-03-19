@@ -25,13 +25,39 @@ public:
     //@brief crea un quaternion a partir de cuatro números
     Katernion(float e, float x, float y, float z) : _e(e), _x(x), _y(y), _z(z) {};
 
-    Katernion(Ogre::Quaternion);
+    Katernion(const Ogre::Quaternion&);
 
-    Katernion(physx::PxQuat);
+    Katernion(const physx::PxQuat&);
 
     Ogre::Quaternion toOgreQuat();
 
     physx::PxQuat toPhysixQuat();
+
+    inline Katernion operator*(Katernion other) 
+    { 
+        //esto es largo de cojones asiq vais a tener q confiar en mi
+        return Katernion(_e * other._e - _x * other._x - _y * other._y - _z * other._z, //e
+                         _e * other._x + _x * other._e + _y * other._z - _z * other._y, //x
+                         _e * other._y + _y * other._e + _z * other._x - _x * other._z, //y
+                         _e * other._z + _z * other._e + _x * other._y - _y * other._x);//z
+    }
+
+    inline void operator=(Ogre::Quaternion q)
+    { 
+        _e = q.w;
+        _x = q.x;
+        _y = q.y;
+        _z = q.z;
+    }
+
+    inline void operator=(physx::PxQuat q)
+    {
+        _e = q.w;
+        _x = q.x;
+        _y = q.y;
+        _z = q.z;
+    }
+
 
 private:
     float _e, _x, _y, _z;

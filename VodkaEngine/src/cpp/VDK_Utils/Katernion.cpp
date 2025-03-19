@@ -1,7 +1,6 @@
 #include "Katernion.h"
 #include "Vektor.h"
 #include <OgreQuaternion.h>
-//#include <foundation/PxQuat.h>
 #include <PxPhysicsAPI.h>
 
 namespace vdk_Utils
@@ -13,7 +12,7 @@ Katernion::Katernion(float e, Vektor3 vec): _e(e)
     _z = vec.getZ();
 }
 
-Katernion::Katernion(Ogre::Quaternion q)
+Katernion::Katernion(const Ogre::Quaternion &q)
 {
     _e = q.w;
     _x = q.x;
@@ -21,7 +20,7 @@ Katernion::Katernion(Ogre::Quaternion q)
     _z = q.z;
 }
 
-Katernion::Katernion(physx::PxQuat q)
+Katernion::Katernion(const physx::PxQuat &q)
 {
     _e = q.w;
     _x = q.x;
