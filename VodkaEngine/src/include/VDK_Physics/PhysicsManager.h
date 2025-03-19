@@ -6,6 +6,7 @@
 // Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que
 // queramos exportar
 #include <vector>
+#include <PxSimulationEventCallback.h>
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
@@ -34,13 +35,13 @@ VDK_API enum class BodyType { DYNAMIC, KINEMATIC, STATIC };
 
 VDK_API enum class ShapeType {BOX,SPHERE,CAPSULE};
 
-VDK_API class PhysicsManager
+VDK_API class PhysicsManager :public physx::PxSimulationEventCallback
 {
 
 public:
     struct ShapeData
     {
-        ShapeType type = BOX;
+        ShapeType type = ShapeType::BOX;
 
         union
         {
@@ -113,6 +114,11 @@ private:
     physx::PxScene *gScene; // Escena de fisicas
     physx::PxDefaultCpuDispatcher *gDispatcher;
     physx::PxMaterial *gMaterial;
+
+  
+    void onContact(const physx::PxContactPairHeader &pairHeader, const physx::PxContactPair *pairs,
+                   physx::PxU32 nbPairs) override;
+    void onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count) override;
     // physx::ContactReportCallback* gContactReportCallback;
 };
 } // namespace vdk_physics

@@ -119,9 +119,11 @@ VDK_API physx::PxRigidBody *vdk_physics::PhysicsManager::createRigidbody(const S
 VDK_API physx::PxShape *vdk_physics::PhysicsManager::createShape(const ShapeData &data)
 {
     physx::PxShape * shape= nullptr;
+    physx::PxGeometry &geom = physx::PxBoxGeometry();
     switch(data.type)
     {
         case ShapeType::BOX:
+            geom = physx::PxBoxGeometry(data.box.hx, data.box.hy, data.box.hz);
             shape = gPhysics->createShape(physx::PxBoxGeometry(data.box.hx,data.box.hy,data.box.hz), *gMaterial);
             break;
         case ShapeType::CAPSULE:
@@ -134,6 +136,18 @@ VDK_API physx::PxShape *vdk_physics::PhysicsManager::createShape(const ShapeData
             break;
     }
     return shape;
+}
+
+
+void vdk_physics::PhysicsManager::onContact(const physx::PxContactPairHeader &pairHeader,
+                                            const physx::PxContactPair *pairs, physx::PxU32 nbPairs)
+{
+
+}
+
+void vdk_physics::PhysicsManager::onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count)
+{
+
 }
 
 //vdk_physics::RigidBody* vdk_physics::PhysicsManager::createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB, float mass)
