@@ -26,6 +26,14 @@ public:
     //@brief crea un quaternion a partir de cuatro números
     Katernion(float e, float x, float y, float z) : _e(e), _x(x), _y(y), _z(z) {};
 
+    Katernion(Ogre::Quaternion);
+
+    Katernion(physx::PxQuat);
+
+    Ogre::Quaternion toOgreQuat();
+
+    physx::PxQuat toPhysixQuat();
+
 private:
     float _e, _x, _y, _z;
 
