@@ -83,6 +83,7 @@ Vektor3 Vektor3::cross(const Vektor3 &other) const
                    _x * other._y - _y * other._x);
 }
 
+
 double Vektor3::angle(const Vektor3 &other) const
 {
     float dotProduct = dot(other);
@@ -94,6 +95,11 @@ Vektor3 Vektor3::lerp(const Vektor3 &finalVector, float timeStep) const
 {
     return Vektor3(_x + (finalVector._x - _x) * timeStep, _y + (finalVector._y - _y) * timeStep,
                    _z + (finalVector._z - _z) * timeStep);
+}
+
+Vektor3 Vektor3::perpendicular(const Vektor3 &other) const
+{
+    return cross(other);
 }
 
 Vektor3 &Vektor3::operator=(const Vektor3 &other)
@@ -144,9 +150,39 @@ Vektor3 Vektor3::operator+(const Vektor3 &other) const
     return Vektor3(_x + other._x, _y + other._y, _z + other._z);
 }
 
+Vektor3 Vektor3::operator+(const Ogre::Vector3 &other) const
+{
+    return Vektor3(_x + other.x, _y +other.y, _z+other.z);
+}
+
+Vektor3 Vektor3::operator+(const FMOD_VECTOR &other) const
+{
+    return Vektor3(_x + other.x, _y + other.y, _z + other.z);
+}
+
+Vektor3 Vektor3::operator+(const physx::PxVec3 &other) const
+{
+    return Vektor3(_x + other.x, _y + other.y, _z + other.z);
+}
+
 Vektor3 Vektor3::operator-(const Vektor3 &other) const
 {
     return Vektor3(_x - other._x, _y - other._y, _z - other._z);
+}
+
+Vektor3 Vektor3::operator-(const Ogre::Vector3 &other) const
+{
+    return Vektor3(_x - other.x, _y - other.y, _z - other.z);
+}
+
+Vektor3 Vektor3::operator-(const FMOD_VECTOR &other) const
+{
+    return Vektor3(_x - other.x, _y - other.y, _z - other.z);
+}
+
+Vektor3 Vektor3::operator-(const physx::PxVec3 &other) const
+{
+    return Vektor3(_x - other.x, _y - other.y, _z - other.z);
 }
 
 Vektor3 Vektor3::operator*(float scalar) const
@@ -168,4 +204,20 @@ bool Vektor3::operator!=(const Vektor3 &other) const
 {
     return !(*this == other);
 }
+
+Vektor3 Vektor3::operator*(const Vektor3 &other) const
+{
+    return Vektor3(_y* other._z - _z*other._y, -_x*other._z - _z*other._x, _x*other._y - _y*other._x);
+}
+
+Vektor3 Vektor3::operator*(const Ogre::Vector3 &other) const
+{
+    return Vektor3(_y * other.z - _z * other.y, -_x * other.z - _z * other.x, _x * other.y - _y * other.x);
+}
+
+Vektor3 Vektor3::operator*(const FMOD_VECTOR &other) const
+{
+    return Vektor3(_y * other.z - _z * other.y, -_x * other.z - _z * other.x,_x * other.y - _y * other.x);
+}
+
 } // namespace vdk_Utils
