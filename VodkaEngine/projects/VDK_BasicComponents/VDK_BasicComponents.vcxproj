@@ -166,10 +166,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsMain.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\Collider.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\Rigidbody.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\BasicComponentsMain.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\Collider.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\Rigidbody.cpp" />
   </ItemGroup>
   <ItemGroup>
