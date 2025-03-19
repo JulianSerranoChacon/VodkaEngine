@@ -106,13 +106,34 @@ VDK_API void vdk_physics::PhysicsManager::freePhysicScene(int id)
     gScene->release();
 }
 
-VDK_API physx::PxRigidBody *vdk_physics::PhysicsManager::createRigidbody()
+VDK_API physx::PxRigidBody *vdk_physics::PhysicsManager::createRigidbody(const ShapeData &data)
 {
-    physx::PxRigidDynamic *rigDin = gPhysics->createRigidDynamic(physx::PxTransform(0, 0, 0));
-	physx::PxShape * shape = gPhysics->createShape(physx::PxBoxGeometry(10, 10, 10), *gMaterial);
+    physx::PxRigidDynamic *rigDin = gPhysics->createRigidDynamic(physx::PxTransform());
+    physx::PxShape *shape = createShape(data);
     rigDin->attachShape(*shape);
-    gScene->addActor(*rigDin);
+    //dejamos la responsabilidad de la memoria de la forma en el rigid body
+    shape->release();
     return rigDin;
+}
+
+VDK_API physx::PxShape *vdk_physics::PhysicsManager::createShape(const ShapeData &data)
+{
+    physx::PxShape * shape= nullptr;
+    switch(data.type)
+    {
+        case ShapeType::BOX:
+            shape = gPhysics->createShape(physx::PxBoxGeometry(data.box.hx,data.box.hy,data.box.hz), *gMaterial);
+            break;
+        case ShapeType::CAPSULE:
+            shape = gPhysics->createShape(physx::PxCapsuleGeometry(data.capsule.radious,data.capsule.halfHeight), *gMaterial);
+            break;
+        case ShapeType::SPHERE:
+            shape = gPhysics->createShape(physx::PxSphereGeometry(data.sphere.radious), *gMaterial);
+            break;
+        default:
+            break;
+    }
+    return shape;
 }
 
 //vdk_physics::RigidBody* vdk_physics::PhysicsManager::createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB, float mass)

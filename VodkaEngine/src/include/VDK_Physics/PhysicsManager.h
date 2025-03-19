@@ -21,6 +21,7 @@ class PxPhysics;
 class PxMaterial;
 class PxRigidDynamic;
 class PxRigidBody;
+class PxShape;
 
 class PxPvd;
 class PxScene;
@@ -39,28 +40,31 @@ VDK_API class PhysicsManager
 public:
     struct ShapeData
     {
-        ShapeType type;
+        ShapeType type = BOX;
 
         union
         {
             struct
             {
-                float w;
-                float h;
-                float d;
+                float hx = 1;
+                float hy = 1;
+                float hz = 1;
             } box;
 
             struct
             {
-                float radious;
+                float radious = 1;
             } sphere;
 
             struct
             {
-                float radious;
-                float halfHeight;
+                float radious = 1;
+                float halfHeight = 1;
             } capsule;
         };
+
+        ShapeData() {
+        }
     };
 
     VDK_API PhysicsManager();
@@ -87,8 +91,13 @@ public:
      */
     VDK_API void freePhysicScene(int id);
 
-
-    VDK_API physx::PxRigidBody *createRigidbody();
+    /**
+     * @brief Crea un rigidbody segun los datos inidcados 
+     * no aniade nada a la escena y pone el rigidbody en la posicon (0,0,0)
+     * @param data 
+     * @return Rigidbody 
+     */
+    VDK_API physx::PxRigidBody *createRigidbody(const ShapeData& data);
 
 
     /*VDK_API RigidBody* createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB,
@@ -97,6 +106,8 @@ public:
     
 
 private:
+    VDK_API physx::PxShape *createShape(const ShapeData& data);
+
     physx::PxFoundation *gFoundation;
     physx::PxPhysics *gPhysics;
     physx::PxScene *gScene; // Escena de fisicas
