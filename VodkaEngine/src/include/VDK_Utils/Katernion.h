@@ -1,15 +1,14 @@
 #pragma once
-#define _USE_MATH_DEFINES
 
+#define _USE_MATH_DEFINES
+#ifndef KATERNION_H
+#define KATERNION_H
+#include <foundation/PxQuat.h>
 namespace Ogre
 {
 class Quaternion;
-} // namespace Ogre
+} 
 
-namespace physx
-{
-class PxQuat;
-}
 
 namespace vdk_Utils
 {
@@ -40,3 +39,4 @@ private:
 
 };
 };
+#endif

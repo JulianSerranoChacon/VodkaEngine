@@ -1,6 +1,7 @@
 #include "Katernion.h"
 #include "Vektor.h"
 #include <OgreQuaternion.h>
+//#include <foundation/PxQuat.h>
 #include <PxPhysicsAPI.h>
 
 namespace vdk_Utils
