@@ -62,25 +62,9 @@ namespace vdk_Utils
         //@brief Obtiene el producto cruz entre dos vectores.
         //@param other Vector con el que se va a realizar el producto cruz.
         Vektor3 cross(const Vektor3 &other) const;
-        //@brief Obtiene el producto cruz entre dos vectores.
-        //@param other Vector con el que se va a realizar el producto cruz.
-        //@param normal Vector normal.
-        Vektor3 cross(const Vektor3 &other, const Vektor3 &normal) const;
         //@brief Obtiene el ángulo entre dos vectores, en grados.
         //@param other Vector con el que se va a obtener el ángulo.
         double angle(const Vektor3 &other) const;
-        //@brief Obtiene el ángulo entre dos vectores, en grados.
-        //@param other Vector con el que se va a obtener el ángulo.
-        //@param normal Vector normal.
-        double angle(const Vektor3 &other, const Vektor3 &normal) const;
-        //@brief Obtiene el ángulo de un eje entre dos vectores, en grados.
-        //@param other Vector con el que se va a obtener el ángulo.
-        //@param normal Vector normal.
-        //@param axis Eje con el que se va a obtener el ángulo.
-        double angle(const Vektor3 &other, const Vektor3 &normal, const Vektor3 &axis) const;
-        //@brief Obtiene el vector interpolado entre dos vectores en un paso determinado de tiempo.
-        //@param finalVector Vector final.
-        //@param timeStep Paso de tiempo.
         Vektor3 lerp(const Vektor3 &finalVector, float timeStep) const;      
         //@brief Obtiene el vector interpolado entre dos vectores en un paso determinado de tiempo.
         //@param startVector Vector inicial.
