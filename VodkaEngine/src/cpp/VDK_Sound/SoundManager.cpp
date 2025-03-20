@@ -227,7 +227,7 @@ void SoundManager::defaultChannelSetup()
     _channelGroupList.push_back(sfx);
 
 #ifndef _DEBUG
-    std::cout << _channelGroupList.size()
+    std::cout << _channelGroupList.size();
 #endif // !_DEBUG
 }
 
