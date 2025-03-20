@@ -6,10 +6,14 @@
 #include <SDL_syswm.h>
 #include <SDL_events.h>
 
+#include <SDL_syswm.h>
+
 #include "Action.h"
 #include "DebugMain.h"
 #include "InputManager.h"
 #include "RenderMain.h"
+
+#include "Window.h"
 
 vdk_input::InputManager::InputManager()
 {
@@ -22,8 +26,8 @@ vdk_input::InputManager::~InputManager()
 void vdk_input::InputManager::init()
 {
     vdk_debug::log("Inicializando Modulo de Input");
-    // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hará una
-    // ventana temporal para poder hacer pruebas luego se delegará este trabajo en Ogre
+    // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se harï¿½ una
+    // ventana temporal para poder hacer pruebas luego se delegarï¿½ este trabajo en Ogre
     if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
     {
         vdk_debug::error(SDL_GetError());
@@ -38,9 +42,6 @@ void vdk_input::InputManager::init()
 
     // Save window parameters
     _windowHandle = info.info.win.window;
-
-    
-
 
 
     // Comprobacion y conexion de los mandos conectados al ordenador
@@ -274,4 +275,9 @@ bool vdk_input::InputManager::bindAction(const std::string &name)
     _actionMap.bindAction(*_actionMap.getAction(name));
 
     return true;
+}
+
+VDK_API void *vdk_input::InputManager::getWindowIdentifier()
+{
+    return _windowIdentifier;
 }

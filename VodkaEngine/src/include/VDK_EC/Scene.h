@@ -19,6 +19,9 @@
 
 #include <variant>
 
+//para usar typeid()
+#include <typeinfo>
+
 #include "GameObject.h"
 #include "Component.h"
 
