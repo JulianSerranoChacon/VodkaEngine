@@ -19,7 +19,7 @@
 #include "Window.h"
 #include "RenderObject.h"
 #include "CameraComponent.h"
-#include "GameObject.h"
+//#include "GameObject.h"
 
 namespace vdk_render
 {
@@ -115,7 +115,8 @@ VDK_API void RenderManager::initRender()
     initResourceGroups();
 
     // iniciamos camara
-    _camWrapper = new CameraComponent();
+    //_camWrapper = new CameraComponent();
+    //camara de toda la vida
 }
 
 
@@ -250,6 +251,6 @@ VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
 
 VDK_API void RenderManager::createMainCamera()
 {
-    _mainCamera = ;
+    //_mainCamera = ;
 }
 } // namespace vdk_render

@@ -13,10 +13,6 @@
 #include "VDK_EC/EC_Main.h"
 
 
-
-//Test del wrapper de window
-#include "VDK_Render/Window.h"
-
 //para leer la configuracion
 #include <iostream>
 #include <fstream>

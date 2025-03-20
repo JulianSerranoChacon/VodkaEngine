@@ -52,7 +52,7 @@ class SceneNode;
 
 namespace vdk_EC
 {
-    class GameObject
+class GameObject;
 }
 
 namespace vdk_render

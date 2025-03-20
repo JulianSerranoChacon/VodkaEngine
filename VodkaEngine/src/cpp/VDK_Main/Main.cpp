@@ -17,7 +17,7 @@
 #include "EngineCore.h"
 
 
-bool useMainLoop = true;
+bool useMainLoop = false;
 
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();
@@ -64,23 +64,14 @@ void dirtyTest()
     vdk_scene_loader::helloSceneLoader();
 
 
-    //vdk_input::InputManager input;
 
-    //std::cout << "Hello world from main module (executable)!!!" << '\n';
+    vdk_render::RenderManager* render;
+    render = vdk_render::RenderManager::getInstance();
 
+    input.init(render->getWindow());
 
-    //input.init();
-    //vdk_UI::helloUI();
-
-
-    //vdk_render::RenderManager* render;
-    //render = vdk_render::RenderManager::getInstance();
-
-    ////TEMP: pasa la ventana al render de ogre
-    //render->setWindowHandle(input.getWindowHandle());
-
-    //render->initRender();    //lo inicializamos
-    //render->setUpMockScene();    //solo para q se vea alguna escena
+    render->initRender();    //lo inicializamos
+    render->setUpMockScene();    //solo para q se vea alguna escena
     //vdk_render::helloRender();
 
     ///*
@@ -95,15 +86,14 @@ void dirtyTest()
 
     //vdk_EC::helloEC();
 
-    ////input.init();
-
 
     /*std::ifstream file("Assets/fichero.txt");
     while (true)
     sound.addSound("Assets/Sonidos/afilador.wav", "afilador", vdk_sound::SOUNDMODE::BIDIMENSIONAL,
                    true);
     sound.playSound("afilador");
-    std::ifstream file("Assets/fichero.txt");
+    std::ifstream file("Assets/fichero.txt");*/
+    auto lastTime = std::chrono::high_resolution_clock::now();
     while(!input.getQuit())
     {
         auto currentTime = std::chrono::high_resolution_clock::now();
@@ -114,8 +104,8 @@ void dirtyTest()
 
         input.update();
         render->renderFrame();
-        sound.update();
+        //sound.update();
         render->updateRenderObjects(deltaTime);
     }
-    */
+    
 }
