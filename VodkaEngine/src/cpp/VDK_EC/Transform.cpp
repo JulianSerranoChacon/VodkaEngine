@@ -1,7 +1,7 @@
 #include "Transform.h"
 #include "GameObject.h"
 #include "Scene.h"
-
+//#include "Vektor.h"
 namespace vdk_EC
 {
 VDK_API std::vector<float> Transform::getAbsolutePosition()
@@ -116,8 +116,4 @@ void Transform::setActiveAllChildren(bool active)
     }
 }
 
-void Transform::deleteAllChildren()
-{
-
-}
 } // namespace vdk_EC

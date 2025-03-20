@@ -8,6 +8,15 @@
 
 #include <vector> //podemos cambiarlo por otra cosa, pero por ahora eso
 #include<list>
+
+//de hecho, incluir Utils aqui de alguna manera
+namespace vdk_Utils
+{
+class Vektor;
+class Katernion;
+}
+
+
 namespace vdk_EC
 {
 VDK_API class Transform : public Component
@@ -16,7 +25,7 @@ public:
     /**
      * @brief consulta la posicion
      */
-    VDK_API std::vector<float> getAbsolutePosition();
+    VDK_API vdk_Utils::Vektor& getAbsolutePosition();
     /**
      * @brief consulta la posición relativa al padre
      */
@@ -96,8 +105,8 @@ public:
 
 
 protected:
-    Transform(std::vector<float> &pos)
-        : _position(pos) {}; // Etc etc en cuanto haya vector será pos = vector(0), scale = vector(1)
+    Transform(vdk_Utils::Vektor &pos)
+        : _position(new Vektor()) {}; // Etc etc en cuanto haya vector será pos = vector(0), scale = vector(1)
                             // y los cuaterniones nada
 
 
@@ -106,10 +115,10 @@ private:
     std::list<Transform *> _children;
 
     //por ahora los vectores son vectores literal. cuando esten bien los comento bien
-    std::vector<float> _position = std::vector<float>(3, 0);
-    std::vector<float> _scale = std::vector<float>(3, 1);
+    vdk_Utils::Vektor* _position;
+    vdk_Utils::Vektor* _scale;
     //me voy a cagar encima proximamente
-    std::vector<float> _rotation;
+    vdk_Utils::Katernion* _rotation;
 
 
     /**
@@ -124,7 +133,6 @@ private:
     /**
      * @brief borra todos sus hijos
      */
-    void deleteAllChildren();
 };
 
 
