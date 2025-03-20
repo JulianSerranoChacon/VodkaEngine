@@ -47,6 +47,8 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 		//se cargan las librerias estandar de lua, esto podria ser omitible para lo que vamos a usar la clase
 		luaL_openlibs(L); 
 
+		luaL_openlibs(prefabsL);
+
 		//Se abre el fichero .lua en el estado L creado anteriormente
 		if (luaL_dofile(L, sceneRoute) != LUA_OK) {
 
@@ -56,6 +58,11 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 		else {
 
 			if (luaL_dofile(prefabsL, prefabsRoute) != LUA_OK) {
+
+				std::cout << "No se ha encontrado el archivo: " << prefabsRoute << " \n";
+
+			}
+			else {
 
 				//Se toma la tabla de scene
 				luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
@@ -127,11 +134,6 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					}
 
 				}
-
-			}
-			else {
-
-				std::cout << "No se ha encontrado el archivo: " << prefabsRoute << " \n";
 
 			}
 			
@@ -229,8 +231,6 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadPrefabs(lu
 	}
 	else {
 
-		//En todas estas es necesario hacer una comprobacion del resultado de tableEntity ya que este no lanza excepcion sino que devuelve un TypeResult vacio o lleno
-		//Dependiendo de si el casteo a sido correcto o no
 		auto name = tablePrefabs["name"].cast<std::string>();
 
 		if (name) {
@@ -252,7 +252,7 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadPrefabs(lu
 		}
 
 		//se crea la tabla de componentes
-		luabridge::LuaRef tableComponents = prefabsInformation[name]["Components"];
+		luabridge::LuaRef tableComponents = prefabsInformation[*name]["Components"];
 
 		if (!tableComponents.isTable()) {
 

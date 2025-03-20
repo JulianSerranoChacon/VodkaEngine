@@ -30,6 +30,8 @@ namespace vdk_scene_loader {
 
 		SceneCreator sc = SceneCreator(SCENE_PATH, PREFABS_PATH, scene);
 
+		sc.DeserializeCreateAndInitialitate();
+
 
 		//No borrar
 		//float p = std::get<float>(var);

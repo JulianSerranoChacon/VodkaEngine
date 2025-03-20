@@ -41,7 +41,7 @@ Scene = {
 
         MyPrefab = {
 
-            name = "MyPrefab";
+            name = "MyPrefab",
             id = 3 --Habria que hardcodear el id, no creo
             
         }
