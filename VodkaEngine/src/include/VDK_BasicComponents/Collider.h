@@ -7,10 +7,7 @@
 #include "PxRigidBody.h"
 #include <vector>
 
-namespace vdk_physics
-{
-
-
+namespace physx {
     class PxRigidActor;
     class PxRigidDynamic;
     class PxRigidStatic;
@@ -18,7 +15,10 @@ namespace vdk_physics
     class PxScene;
     class PxMaterial;
     class PxShape;
+}
 
+namespace vdk_physics
+{
     enum class ShapeType;
 
     class Collider : public vdk_EC::Component
@@ -28,7 +28,7 @@ namespace vdk_physics
         ~Collider();
 
         void createCollider(ShapeType form, physx::PxScene* scene, physx::PxPhysics* physics,
-            physx::PxMaterial* material);
+            physx::PxMaterial* material, physx::PxRigidActor* actor);
 
         void initSerializedFields(
             std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override
@@ -43,6 +43,7 @@ namespace vdk_physics
         physx::PxShape* getShape();
 
     private:
+        physx::PxRigidActor* mActor;
         physx::PxShape* shape;
         physx::PxMaterial* mMaterial;
         ShapeType bodyForm;
