@@ -119,11 +119,11 @@ VDK_API physx::PxRigidBody *vdk_physics::PhysicsManager::createRigidbody(const S
 VDK_API physx::PxShape *vdk_physics::PhysicsManager::createShape(const ShapeData &data)
 {
     physx::PxShape * shape= nullptr;
-    physx::PxGeometry &geom = physx::PxBoxGeometry();
+    //physx::PxGeometry &geom = physx::PxBoxGeometry();
     switch(data.type)
     {
         case ShapeType::BOX:
-            geom = physx::PxBoxGeometry(data.box.hx, data.box.hy, data.box.hz);
+            //geom = physx::PxBoxGeometry(data.box.hx, data.box.hy, data.box.hz);
             shape = gPhysics->createShape(physx::PxBoxGeometry(data.box.hx,data.box.hy,data.box.hz), *gMaterial);
             break;
         case ShapeType::CAPSULE:
