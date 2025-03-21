@@ -114,6 +114,9 @@
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
+      <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="cpp.hint" />

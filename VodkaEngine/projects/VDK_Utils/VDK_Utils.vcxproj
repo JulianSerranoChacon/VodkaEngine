@@ -10,6 +10,14 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_Utils\Katernion.h" />
+    <ClInclude Include="..\..\src\include\VDK_Utils\Vektor.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_Utils\Katernion.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_Utils\Vektor.cpp" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
