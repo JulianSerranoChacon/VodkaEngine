@@ -58,6 +58,15 @@ public:
         _z = q.z;
     }
 
+    inline Katernion inverse() const
+    {
+        float normSq = _e * _e + _x * _x + _y * _y + _z * _z;
+        if(normSq == 0)
+            return Katernion(1, 0, 0, 0); // Evitar división por 0
+        float invNorm = 1.0f / normSq;
+        return Katernion(_e * invNorm, -_x * invNorm, -_y * invNorm, -_z * invNorm);
+        
+    }
 
 private:
     float _e, _x, _y, _z;
