@@ -55,7 +55,6 @@ void dirtyTest()
 
 
     //antes de registrar los componentes, crear la instancia del componentFactory
-    vdk_EC::ComponentFactory* cf = new vdk_EC::ComponentFactory();
 
     //AVISO NO QUITAR EL registerEngineComponents de aqui o sino el SceneCreator no funciona
     vdk_basic_components::registerEngineComponents();

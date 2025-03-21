@@ -100,7 +100,7 @@ namespace vdk_EC {
 			if (list != nullptr) {
 
 				//destruir el propio componente con la factoria
-				ComponentFactory::Instance().destroyComponent(comp.second, it->second);
+				ComponentFactory::getInstance()->destroyComponent(comp.second, it->second);
 
 				//eliminarlo de la lista correspondiente
 				list->erase(it);
@@ -419,7 +419,7 @@ namespace vdk_EC {
 		//si el componente no estaba en la lista del gameObject
 
 		//IMPORTANTE: crear el componente usando la factory
-		Component* newComponent =  ComponentFactory::Instance().createComponent(typeName);
+		Component* newComponent =  ComponentFactory::getInstance()->createComponent(typeName);
 
 		CompType compType = getCompType(typeName);
 
