@@ -4,9 +4,21 @@
 #define VEKTOR_H
 #define _USE_MATH_DEFINES
 
-#include <OgreVector.h>
-#include <fmod_common.h>
-#include <foundation/PxVec3.h>
+ #include <OgreVector.h>
+ #include <fmod_common.h>
+ #include <foundation/PxVec3.h>
+
+//namespace Ogre
+//{
+//    class Vector3;
+//}
+//
+//namespace physx
+//{
+//class PxVec3;
+//
+//}
+//class FMOD_VECTOR;
 
 
 namespace vdk_Utils
@@ -70,16 +82,16 @@ namespace vdk_Utils
         //@param startVector Vector inicial.
         //@param finalVector Vector final.
         //@param timeStep Paso de tiempo.
-        Vektor3 lerp(const Vektor3 &startVector, const Vektor3 &finalVector, float timeStep) const;
+        Vektor3 lerp(const Vektor3 &startVector, const Vektor3 &finalVector, float timeStep) const{} //POR IMPLEMENTAR
         //@brief Rota el vector alrededor de un eje en un ángulo determinado, en grados.
         //@param axis Eje con el que se va a rotar el vector.
         //@param angle Ángulo de rotación.
-        Vektor3 rotate(const Vektor3 &axis, double angle) const;
+        Vektor3 rotate(const Vektor3 &axis, double angle) const{} // POR IMPLENTAR
         //@brief Rota el vector alrededor de un punto en un eje en un ángulo determinado, en grados.
         //@param point Punto alrededor del cual se va a rotar el vector.
         //@param axis Eje con el que se va a rotar el vector.
         //@param angle Ángulo de rotación.
-        Vektor3 rotateAround(const Vektor3 &point, const Vektor3 &axis, double angle) const;
+        Vektor3 rotateAround(const Vektor3 &point, const Vektor3 &axis, double angle) const {} // POR IMPLEMENTAR
         //@brief Obtiene el vector perpendicular a dos vectores.
         //@param other Vector con el que se va a obtener el vector perpendicular.
         Vektor3 perpendicular(const Vektor3 &other) const;
