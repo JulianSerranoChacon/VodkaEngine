@@ -10,6 +10,32 @@
 #include "SceneCreator.h"
 
 
+//usamos std::string, para facilitar la macro
+using std::string;
+
+
+//macro para el casting de tipos
+#define LuaTypeCast(typeName)							\
+													\
+	if (type == #typeName) {							\
+													\
+		auto value = values.cast<typeName>();			\
+													\
+		if (value) {								\
+													\
+			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);\
+																		\
+			return sObject;\
+		}\
+		else {\
+			std::cout << "no se puedo castear el " <<#typeName<< " del valor inicial: " << var["name"];\
+		}\
+\
+	}\
+
+
+
+
 #pragma region Constructors/Destructors
 
 vdk_scene_loader::SerializerLua::SerializerLua(){
@@ -362,310 +388,26 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 	//Se saca el valor del tipo para la comparacion
 	std::string type = var[typeFormat];
 
-	if (type == "int") {
+	LuaTypeCast(int)
+	else LuaTypeCast(unsigned int)
+	else LuaTypeCast(float)
+	else LuaTypeCast(double)
+	else LuaTypeCast(long double)
+	else LuaTypeCast(long)
+	else LuaTypeCast(unsigned long)
+	else LuaTypeCast(long long)
+	else LuaTypeCast(unsigned long long)
+	else LuaTypeCast(short)
+	else LuaTypeCast(unsigned short)
+	else LuaTypeCast(bool)
+	else LuaTypeCast(char)
+	else LuaTypeCast(signed char)
+	else LuaTypeCast(unsigned char)
+	else LuaTypeCast(wchar_t)
+	else LuaTypeCast(char16_t)
+	else LuaTypeCast(char32_t)
+	else LuaTypeCast(string)
 
-		auto value = values.cast<int>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el int del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "unsigned int") {
-
-		auto value = values.cast<unsigned int>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el unsigned int del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "float") {
-
-		auto value = values.cast<float>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el float del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "double") {
-
-		auto value = values.cast<double>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el double del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "long double") {
-
-		auto value = values.cast<long double>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el long double del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "long") {
-
-		auto value = values.cast<long>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el long del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "unsigned long") {
-
-		auto value = values.cast<unsigned long>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el unsigned long del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "long long") {
-
-		auto value = values.cast<long long>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el long long del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "unsigned long long") {
-
-		auto value = values.cast<unsigned long long>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el unsigned long long del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "short") {
-
-		auto value = values.cast<short>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el short del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "unsigned short") {
-
-		auto value = values.cast<unsigned short>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el unsigned short del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "bool") {
-
-		auto value = values.cast<bool>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el bool del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "char") {
-
-		auto value = values.cast<char>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el char del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "signed char") {
-
-		auto value = values.cast<signed char>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el signed char del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "unsigned char") {
-
-		auto value = values.cast<unsigned char>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el unsigned char del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "wchar_t") {
-
-		auto value = values.cast<wchar_t>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el wchar_t del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "char16_t") {
-
-		auto value = values.cast<char16_t>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el char16_t del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "char32_t") {
-
-		auto value = values.cast<char32_t>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el char32_t del valor inicial: " << var["name"];
-		}
-
-	}
-	else if (type == "string") {
-
-		auto value = values.cast<std::string>();
-
-		if (value) {
-
-			vdk_EC::SerializedObject sObject(true, *value, std::nullopt);
-
-			return sObject;
-
-		}
-		else {
-			std::cout << "no se puedo castear el string del valor inicial: " << var["name"];
-		}
-
-	}
 	//Es en los tipos complejos donde realmente se usa la recursion, en ellos miramos el tipo secundario e iteramos en los valores, pasandolos como la nueva tabla de value
 	else if (type == "vector" || type == "list" || type == "stack" || type == "queue") {
 
