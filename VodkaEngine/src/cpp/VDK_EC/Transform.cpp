@@ -4,11 +4,11 @@
 //#include "Vektor.h"
 namespace vdk_EC
 {
-VDK_API vdk_Utils::Vektor3& Transform::getAbsolutePosition()
+VDK_API vdk_Utils::Vektor3 Transform::getAbsolutePosition()
 {
     if(_parent != nullptr)
     {
-        // return (position + parent->getPosition()); esto funcionará cuando tengamos los vectores
+        return (_position + _parent->getAbsolutePosition()); 
     }
 
     return _position;
@@ -18,17 +18,17 @@ VDK_API void Transform::setAbsolutePosition(vdk_Utils::Vektor3 &p)
 {
     if(_parent != nullptr)
     {
-        _position = p - _parent->getAbsolutePosition(p);
+        _position = p - _parent->getAbsolutePosition();
 
     } else
         _position = p;
 }
 
-VDK_API vdk_Utils::Vektor3 &Transform::getAbsoluteScale()
+VDK_API vdk_Utils::Vektor3 Transform::getAbsoluteScale()
 {
     if(_parent != nullptr)
     {
-        return (_scale * _parent.getAbsoluteScale());
+        return _scale * _parent->getAbsoluteScale();
     }
     return _scale;
 }
@@ -47,7 +47,7 @@ VDK_API vdk_Utils::Katernion Transform::getAbsoluteRotation()
 {
     if(_parent != nullptr)
     {
-        return _rotation * _parent->getAbsoluteRotation();
+        return _parent->getAbsoluteRotation() * _rotation;
     }
     return _rotation;
 }
@@ -56,7 +56,7 @@ VDK_API void Transform::setAbsoluteRotation(vdk_Utils::Katernion &r)
 {
     if(_parent != nullptr)
     {
-        // rotation = r / parent->getAbsoluteRotation();
+        _rotation = r * _parent->getAbsoluteRotation().inverse();
     } else
         _rotation = r;
 }

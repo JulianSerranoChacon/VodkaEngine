@@ -21,7 +21,7 @@ public:
     /**
      * @brief consulta la posicion
      */
-    VDK_API vdk_Utils::Vektor3& getAbsolutePosition();
+    VDK_API vdk_Utils::Vektor3 getAbsolutePosition();
     /**
      * @brief consulta la posición relativa al padre
      */
@@ -65,7 +65,7 @@ public:
     /**
      * @brief consulta la rotación relativa al padre
      */
-    VDK_API inline vdk_Utils::Katernion getRelativeRotation() {
+    VDK_API inline vdk_Utils::Katernion& getRelativeRotation() {
         return _rotation;
     }
 
