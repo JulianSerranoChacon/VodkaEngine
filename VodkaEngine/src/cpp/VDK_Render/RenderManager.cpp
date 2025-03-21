@@ -243,10 +243,10 @@ namespace vdk_render{
     }
 
     
-    VDK_API void RenderManager::setWindowIdentifier(void* identifier)
+    /*VDK_API void RenderManager::setWindowIdentifier(void* identifier)
     {
         _windowIdentifier = identifier;
-    }
+    }*/
 
     VDK_API void RenderManager::initResourceGroups()
     {

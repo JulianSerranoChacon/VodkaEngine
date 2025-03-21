@@ -277,7 +277,7 @@ bool vdk_input::InputManager::bindAction(const std::string &name)
     return true;
 }
 
-VDK_API void *vdk_input::InputManager::getWindowIdentifier()
-{
-    return _windowIdentifier;
-}
+//VDK_API void *vdk_input::InputManager::getWindowIdentifier()
+//{
+//    return _windowIdentifier;
+//}
