@@ -10,5 +10,6 @@ var searchData=
   ['vdk_5fscene_5floader_7',['vdk_scene_loader',['../da/db6/namespacevdk__scene__loader.html',1,'']]],
   ['vdk_5fscripting_8',['vdk_scripting',['../d3/d0b/namespacevdk__scripting.html',1,'']]],
   ['vdk_5fsound_9',['vdk_sound',['../d3/d43/namespacevdk__sound.html',1,'']]],
-  ['vdk_5fui_10',['vdk_UI',['../db/d6e/namespacevdk__UI.html',1,'']]]
+  ['vdk_5fui_10',['vdk_UI',['../db/d6e/namespacevdk__UI.html',1,'']]],
+  ['vdk_5futils_11',['vdk_Utils',['../d6/df8/namespacevdk__Utils.html',1,'']]]
 ];

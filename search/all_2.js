@@ -9,5 +9,6 @@ var searchData=
   ['comptype_6',['CompType',['../d9/de8/namespacevdk__EC.html#aefed5ab127b90ab310fc18aead7f7dcb',1,'vdk_EC']]],
   ['conscolor_7',['consColor',['../df/deb/namespacevdk__debug.html#ae60569ddef6ea80aa4f1d5fa59d6f905',1,'vdk_debug']]],
   ['controllerbuttontest_8',['controllerButtonTest',['../da/d0a/classvdk__input_1_1InputManager.html#aa2fa40bc7ef28ea504029623bd26674e',1,'vdk_input::InputManager']]],
-  ['createcomponent_9',['createComponent',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#a21b6e790e2bb531d04f0c1815dcb440d',1,'vdk_EC::ComponentFactory']]]
+  ['createcomponent_9',['createComponent',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#a21b6e790e2bb531d04f0c1815dcb440d',1,'vdk_EC::ComponentFactory']]],
+  ['cross_10',['cross',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a927ed66945d07aba7631213b3a1d2219',1,'vdk_Utils::Vektor3']]]
 ];

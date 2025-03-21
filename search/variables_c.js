@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['y_0',['y',['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html#acb7dda79d5210d169b9487810f4b09b9',1,'vdk_input::Action::StickStatus']]]
+  ['width_0',['width',['../dd/d4a/structvdk__render_1_1windowInfo.html#a012b2a77366cc9180953403d8efd2671',1,'vdk_render::windowInfo']]]
 ];

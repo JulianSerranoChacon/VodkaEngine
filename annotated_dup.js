@@ -21,7 +21,8 @@ var annotated_dup =
     ] ],
     [ "vdk_render", "db/d3d/namespacevdk__render.html", [
       [ "RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", "dd/d7b/classvdk__render_1_1RenderManager" ],
-      [ "RenderObject", "dc/d3d/classvdk__render_1_1RenderObject.html", "dc/d3d/classvdk__render_1_1RenderObject" ]
+      [ "RenderObject", "dc/d3d/classvdk__render_1_1RenderObject.html", "dc/d3d/classvdk__render_1_1RenderObject" ],
+      [ "windowInfo", "dd/d4a/structvdk__render_1_1windowInfo.html", "dd/d4a/structvdk__render_1_1windowInfo" ]
     ] ],
     [ "vdk_scene_loader", "da/db6/namespacevdk__scene__loader.html", [
       [ "ComponentData", "db/d3d/structvdk__scene__loader_1_1ComponentData.html", "db/d3d/structvdk__scene__loader_1_1ComponentData" ],
@@ -32,6 +33,10 @@ var annotated_dup =
     ] ],
     [ "vdk_sound", "d3/d43/namespacevdk__sound.html", [
       [ "SoundManager", "d1/ddb/classvdk__sound_1_1SoundManager.html", "d1/ddb/classvdk__sound_1_1SoundManager" ]
+    ] ],
+    [ "vdk_Utils", "d6/df8/namespacevdk__Utils.html", [
+      [ "Katernion", "d1/d44/classvdk__Utils_1_1Katernion.html", "d1/d44/classvdk__Utils_1_1Katernion" ],
+      [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", "d7/d49/classvdk__Utils_1_1Vektor3" ]
     ] ],
     [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ],
     [ "TestComponent", "d6/d0b/classTestComponent.html", null ]

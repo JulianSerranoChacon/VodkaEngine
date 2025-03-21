@@ -10,6 +10,7 @@ var hierarchy =
     [ "vdk_scene_loader::GameObjectData", "d8/de4/structvdk__scene__loader_1_1GameObjectData.html", null ],
     [ "vdk_input::Action::HashFunction", "d4/dbc/structvdk__input_1_1Action_1_1HashFunction.html", null ],
     [ "vdk_input::InputManager", "da/d0a/classvdk__input_1_1InputManager.html", null ],
+    [ "vdk_Utils::Katernion", "d1/d44/classvdk__Utils_1_1Katernion.html", null ],
     [ "Ogre::MaterialManager::Listener", null, [
       [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", null ]
     ] ],
@@ -30,5 +31,7 @@ var hierarchy =
     [ "vdk_sound::SoundManager", "d1/ddb/classvdk__sound_1_1SoundManager.html", null ],
     [ "vdk_input::Action::StickStatus", "d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html", null ],
     [ "vdk_main::Time", "d7/d38/classvdk__main_1_1Time.html", null ],
-    [ "vdk_EC::UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", null ]
+    [ "vdk_EC::UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", null ],
+    [ "vdk_Utils::Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", null ],
+    [ "vdk_render::windowInfo", "dd/d4a/structvdk__render_1_1windowInfo.html", null ]
 ];

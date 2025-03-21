@@ -37,7 +37,7 @@ var NAVTREE =
       [ "Lista de clases", "annotated.html", "annotated_dup" ],
       [ "Jerarquía de la clase", "hierarchy.html", "hierarchy" ],
       [ "Miembros de las clases", "functions.html", [
-        [ "Todo", "functions.html", null ],
+        [ "Todo", "functions.html", "functions_dup" ],
         [ "Funciones", "functions_func.html", null ],
         [ "Variables", "functions_vars.html", null ],
         [ "typedefs", "functions_type.html", null ],
@@ -50,7 +50,8 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"annotated.html"
+"annotated.html",
+"df/db3/classvdk__EC_1_1GameObject.html#a931e6fc058f3160081d88b61bac5c8fc"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';
