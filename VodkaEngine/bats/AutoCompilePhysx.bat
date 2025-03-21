@@ -3,6 +3,12 @@
 @echo off
 setlocal enabledelayedexpansion
 
+if "%1"=="" ( 
+    set CONFIGURATION=Debug
+) else ( 
+    set CONFIGURATION=%1
+)
+
 :: setear el directorio de descarga de packman
 set "PM_PACKAGES_ROOT=%~dp0..\dependencies\packman-repo\"
 

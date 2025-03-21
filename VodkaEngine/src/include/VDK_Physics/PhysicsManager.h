@@ -5,12 +5,14 @@
 
 // Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que
 // queramos exportar
-#include <vector>
 #include <PxSimulationEventCallback.h>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
-#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
+#else // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
@@ -33,12 +35,14 @@ namespace vdk_physics
 {
 VDK_API enum class BodyType { DYNAMIC, KINEMATIC, STATIC };
 
-VDK_API enum class ShapeType {BOX,SPHERE,CAPSULE};
+VDK_API enum class ShapeType { BOX, SPHERE, CAPSULE };
 
-VDK_API class PhysicsManager :public physx::PxSimulationEventCallback
+VDK_API class PhysicsManager : public physx::PxSimulationEventCallback
 {
 
 public:
+    using SceneId = std::string;
+
     struct ShapeData
     {
         ShapeType type = ShapeType::BOX;
@@ -64,9 +68,16 @@ public:
             } capsule;
         };
 
-        ShapeData() {
-        }
+        ShapeData() {}
     };
+
+    struct MaterialData
+    {
+        float staticFriction = 1.f;
+        float dynamicFriction = 1.f;
+        float restitution = 1.f;
+    };
+
 
     VDK_API PhysicsManager();
     //@brief Inicializa la escena o escenas de fisicas de PhysX
@@ -82,50 +93,70 @@ public:
     VDK_API void cleanupPhysics(bool interactive);
 
     /**
-     * @brief Crea una escena fisica donde correr la simulacion 
+     * @brief Crea una escena fisica donde correr la simulacion
      */
-    VDK_API void createPhysicScene(/*vdkvector*/);
+    VDK_API void createPhysicScene(const SceneId& id);
 
     /**
      * @brief Libera una escena física eliminando sus elementos
      * @param id idnetificador de la escena (se establecera mas adelante que tipo usar)
      */
-    VDK_API void freePhysicScene(int id);
+    VDK_API void freePhysicScene(const SceneId& id);
 
     /**
-     * @brief Crea un rigidbody segun los datos inidcados 
+     * @brief Crea un rigidbody dinamico segun los datos inidcados
      * no aniade nada a la escena y pone el rigidbody en la posicon (0,0,0)
-     * @param data 
-     * @return Rigidbody 
+     * @param data
+     * @return Rigidbody
      */
-    VDK_API physx::PxRigidBody *createRigidbody(const ShapeData& data);
+    VDK_API physx::PxRigidActor *createDinamicRigidbody(const ShapeData &data = ShapeData());
+
+    /**
+     * @brief Crea un rigidbody dinamico segun los datos inidcados
+     * no aniade nada a la escena y pone el rigidbody en la posicon (0,0,0)
+     * @param data
+     * @return Rigidbody
+     */
+    VDK_API physx::PxRigidActor *createStaticRigidbody(const ShapeData &data = ShapeData());
+
+    /**
+     * @brief Cambia un Dynamic rigid body a un Static rigid body
+     * @param actor Rigidbody a cambiar
+     */
+    VDK_API void setStaticBody(physx::PxRigidActor *actor) const;
+
+
+    /**
+     * @brief Cambia un Static rigid body a un Dynamic rigid body
+     * @param actor Rigidbody a cambiar 
+     */
+    VDK_API void setDynamicBody(physx::PxRigidActor *actor) const;
 
 
     /*VDK_API RigidBody* createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB,
     float mass); VDK_API RigidBody* createRigidBodyStatic(std::vector<float> pos, std::vector<float>
     geoB);*/
-    
 
 private:
-    VDK_API physx::PxShape *createShape(const ShapeData& data);
+    VDK_API physx::PxShape *createShape(const ShapeData &data, const MaterialData& material = MaterialData());
 
-    physx::PxFoundation *gFoundation;
-    physx::PxPhysics *gPhysics;
-    physx::PxScene *gScene; // Escena de fisicas
-    physx::PxDefaultCpuDispatcher *gDispatcher;
-    physx::PxMaterial *gMaterial;
+    physx::PxFoundation *foundation_;
+    physx::PxPhysics *physics_;
+    std::unordered_map<SceneId, physx::PxScene *> scenes_;
+    physx::PxDefaultCpuDispatcher *dispatcher_;
 
-    void onConstraintBreak(physx::PxConstraintInfo* constraints, physx::PxU32 count) override {};
+    void onConstraintBreak(physx::PxConstraintInfo *constraints, physx::PxU32 count) override {};
 
-    void onWake(physx::PxActor** actors, physx::PxU32 count) override {};
+    void onWake(physx::PxActor **actors, physx::PxU32 count) override {};
 
-    void onSleep(physx::PxActor** actors, physx::PxU32 count) override {};
+    void onSleep(physx::PxActor **actors, physx::PxU32 count) override {};
 
     void onContact(const physx::PxContactPairHeader &pairHeader, const physx::PxContactPair *pairs,
                    physx::PxU32 nbPairs) override;
     void onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count) override;
 
-    void onAdvance(const physx::PxRigidBody* const* bodyBuffer, const physx::PxTransform* poseBuffer, const physx::PxU32 count) override {};
+    void onAdvance(const physx::PxRigidBody *const *bodyBuffer,
+                   const physx::PxTransform *poseBuffer, const physx::PxU32 count) override {};
     // physx::ContactReportCallback* gContactReportCallback;
 };
 } // namespace vdk_physics
