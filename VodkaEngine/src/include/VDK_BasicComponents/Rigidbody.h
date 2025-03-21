@@ -6,17 +6,20 @@
 #include "../VDK_EC/Component.h"
 #include "PxRigidBody.h"
 #include <vector>
+#include <foundation/PxVec3.h>
+
+namespace physx {
+    class PxRigidActor;
+    class PxRigidDynamic;
+    class PxRigidStatic;
+    class PxPhysics;
+    class PxScene;
+    class PxMaterial;
+}
 
 namespace vdk_physics
 {
 
-
-class PxRigidActor;
-class PxRigidDynamic;
-class PxRigidStatic;
-class PxPhysics;
-class PxScene;
-class PxMaterial;
 
 enum class BodyType;
 
@@ -93,11 +96,12 @@ public:
 
     BodyType getBodyType();
 
-    physx::PxRigidDynamic *getDynamic();
+    physx::PxRigidActor *getActor();
 
 private:
-    physx::PxRigidDynamic *rigidBodyDynamic;
-    physx::PxRigidStatic *rigidBodyStatic;
+    physx::PxRigidActor* mActor;
+    /*physx::PxRigidDynamic *rigidBodyDynamic;
+    physx::PxRigidStatic *rigidBodyStatic;*/
     physx::PxMaterial *mMaterial;
     BodyType bodyType;
 };
