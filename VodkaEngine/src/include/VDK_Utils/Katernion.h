@@ -4,10 +4,7 @@
 #ifndef KATERNION_H
 #define KATERNION_H
 #include <foundation/PxQuat.h>
-namespace Ogre
-{
-class Quaternion;
-} 
+#include <OgreQuaternion.h>
 
 
 namespace vdk_Utils
