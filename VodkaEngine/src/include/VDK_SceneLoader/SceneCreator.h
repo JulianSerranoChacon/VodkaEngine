@@ -4,7 +4,6 @@
 
 #include <vector>
 #include <unordered_map>
-#include <variant> //Cambiar esto por serializedObject
 #include <string>
 
 #include "VDK_EC/SerializedObject.h"
@@ -73,9 +72,9 @@ namespace vdk_scene_loader {
 	public:
 
 		/**
-		 * @brief Creador del SceneCreator al cual se le debe pasar la ruta del archivo a cargar y la escena en la que se debe cargar dicha informacion.
-		 * @param route ruta del archivo de la escena a cargar
-		 * @param scene instancia de escena en la que se debe cargar la informacion
+		 * @brief Constructora del SceneCreator la cual se encarga de almacenar las rutas a los archivos de deserializacion pertinentes.
+		 * @param sceneRoute ruta al fichero de texto con la informacion de la escena a cargar
+		 * @param prefabsRoute ruta al fichero de texto con la informacion de los prefabs que se tienen declarados en el proyecto
 		*/
 		VDK_API SceneCreator(const char* sceneRoute, const char* prefabsRoute);
 
@@ -85,15 +84,10 @@ namespace vdk_scene_loader {
 		VDK_API ~SceneCreator();
 
 		/**
-		 * @brief Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador.
+		 * @brief Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. Ademas de esto 
+		 * devuelve la escena que acaba de crear con dicha informacion 
 		*/
-		VDK_API vdk_EC::Scene* DeserializeCreateAndInitialitate();
-
-		/**
-		 * @brief Se encarga de hacer la pasada de awake, start y enable de cada uno de los gameObjects junto a sus componentes. No funcionara su llamada hasta que antes se 
-		 * llame a DeserializeCreateAndInitialitate
-		*/
-		VDK_API void AwakeStartAndEnable();
+		VDK_API vdk_EC::Scene* deserializeCreateAndInitialitate();
 
 	private:
 
@@ -107,21 +101,6 @@ namespace vdk_scene_loader {
 		 * @brief Se encarga de inicializar los componentes mediante el paso de las variables de inicializacion necesarias
 		*/
 		void componetsInitialitation();
-
-		/**
-		 * @brief Llama al awake de todos los componentes creados
-		*/
-		void componentsAwakening();
-
-		/**
-		 * @brief Llama al start de todos los componentes creados
-		*/
-		void componentsStarting();
-
-		/**
-		 * @brief Llama al onEnable de todos los componentes creados
-		*/
-		void componentsEnabling();
 
 		/**
 		 * @brief unordered_map en el cual se almacena el id junto con la informacion de inicializacion y un puntero a cada componente, esto con el objetivo de facilitar el recorrido 
@@ -140,6 +119,8 @@ namespace vdk_scene_loader {
 		const char* _routeScene;
 
 		const char* _routePrefabsInfo;
+
+		vdk_EC::Scene* _currentScene;
 
 	};
 

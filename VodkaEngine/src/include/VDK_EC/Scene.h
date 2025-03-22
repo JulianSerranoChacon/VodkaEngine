@@ -24,6 +24,7 @@
 
 namespace vdk_scene_loader {
 	class SceneCreator;
+	class SceneStarter;
 }
 
 namespace vdk_main {
@@ -318,7 +319,6 @@ private:
 		return comp != list.end();
 	}
 
-
 	//versiones con string en lugar de templates, implementadas en el cpp
 	
 	VDK_API Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
@@ -334,8 +334,6 @@ private:
 
 
 #pragma region Metodos auxiliares compType/compData
-
-
 
 	//obtener el tipo/grupo de componente al que pertence, a partir de la propia clase
 	template<typename T>
@@ -389,6 +387,8 @@ public:
 	//para que pueda llamar a addComponent y a createGameObject
 	friend class vdk_scene_loader::SceneCreator;
 
+	friend class vdk_scene_loader::SceneStarter;
+	
 
 #pragma endregion
 
