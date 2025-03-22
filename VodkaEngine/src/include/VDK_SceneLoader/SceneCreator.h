@@ -77,7 +77,7 @@ namespace vdk_scene_loader {
 		 * @param route ruta del archivo de la escena a cargar
 		 * @param scene instancia de escena en la que se debe cargar la informacion
 		*/
-		VDK_API SceneCreator(const char* sceneRoute, const char* prefabsRoute, vdk_EC::Scene* scene);
+		VDK_API SceneCreator(const char* sceneRoute, const char* prefabsRoute);
 
 		/**
 		 * @brief Destructor de la clase SceneCreator, limpia el map con la informacion de los componentes
@@ -87,7 +87,7 @@ namespace vdk_scene_loader {
 		/**
 		 * @brief Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador.
 		*/
-		VDK_API void DeserializeCreateAndInitialitate();
+		VDK_API vdk_EC::Scene* DeserializeCreateAndInitialitate();
 
 		/**
 		 * @brief Se encarga de hacer la pasada de awake, start y enable de cada uno de los gameObjects junto a sus componentes. No funcionara su llamada hasta que antes se 
@@ -133,11 +133,6 @@ namespace vdk_scene_loader {
 		 * @brief Informacion devuelta por el deserializador pertinente
 		*/
 		SceneData* _deserializedData = nullptr;
-
-		/**
-		 * @brief Puntero a la escena en la que se deserializa la informacion cargada del fichero
-		*/
-		vdk_EC::Scene* _currentScene;
 		
 		/**
 		 * @brief ruta al fichero de texto con la informacion de escena que se debe crear

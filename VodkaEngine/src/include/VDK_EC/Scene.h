@@ -177,11 +177,9 @@ private:
 	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);
 
 
+
+
 #pragma endregion
-
-
-
-
 
 
 #pragma region Gestion de listas de componentes
@@ -198,7 +196,11 @@ private:
 	VDK_API void changeEnableStateComponents(componentList& enabled, componentList& disabled,
 		std::unordered_set<uid_t>& toChangeEnableState);
 
+	VDK_API void awakeAllComponents();
 
+	VDK_API void startAllComponents();
+
+	VDK_API void enableCheckAllComponents();
 
 	//Metodo auxiliar
 

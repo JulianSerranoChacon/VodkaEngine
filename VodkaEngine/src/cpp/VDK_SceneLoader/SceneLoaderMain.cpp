@@ -33,9 +33,6 @@ namespace vdk_scene_loader {
 		sc.DeserializeCreateAndInitialitate();
 
 
-		//No borrar
-		//float p = std::get<float>(var);
-
 	}
 
 }

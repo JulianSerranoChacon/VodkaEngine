@@ -388,28 +388,8 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 	//Se saca el valor del tipo para la comparacion
 	std::string type = var[typeFormat];
 
-	LuaTypeCast(int)
-	else LuaTypeCast(unsigned int)
-	else LuaTypeCast(float)
-	else LuaTypeCast(double)
-	else LuaTypeCast(long double)
-	else LuaTypeCast(long)
-	else LuaTypeCast(unsigned long)
-	else LuaTypeCast(long long)
-	else LuaTypeCast(unsigned long long)
-	else LuaTypeCast(short)
-	else LuaTypeCast(unsigned short)
-	else LuaTypeCast(bool)
-	else LuaTypeCast(char)
-	else LuaTypeCast(signed char)
-	else LuaTypeCast(unsigned char)
-	else LuaTypeCast(wchar_t)
-	else LuaTypeCast(char16_t)
-	else LuaTypeCast(char32_t)
-	else LuaTypeCast(string)
-
 	//Es en los tipos complejos donde realmente se usa la recursion, en ellos miramos el tipo secundario e iteramos en los valores, pasandolos como la nueva tabla de value
-	else if (type == "vector" || type == "list" || type == "stack" || type == "queue") {
+	if (type == "vector" || type == "list" || type == "stack" || type == "queue") {
 
 		luabridge::LuaRef vValues = values;
 
@@ -514,7 +494,26 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 	}
 	else {
 
-		std::cout << "El tipo establecido en la variable " << var["name"] << " no puede ser casteado";
+			LuaTypeCast(int)
+		else LuaTypeCast(unsigned int)
+		else LuaTypeCast(float)
+		else LuaTypeCast(double)
+		else LuaTypeCast(long double)
+		else LuaTypeCast(long)
+		else LuaTypeCast(unsigned long)
+		else LuaTypeCast(long long)
+		else LuaTypeCast(unsigned long long)
+		else LuaTypeCast(short)
+		else LuaTypeCast(unsigned short)
+		else LuaTypeCast(bool)
+		else LuaTypeCast(char)
+		else LuaTypeCast(signed char)
+		else LuaTypeCast(unsigned char)
+		else LuaTypeCast(wchar_t)
+		else LuaTypeCast(char16_t)
+		else LuaTypeCast(char32_t)
+		else LuaTypeCast(string)
+		else std::cout << "No es posible castear el tipo de la variable: " << var["name"];
 
 	}
 

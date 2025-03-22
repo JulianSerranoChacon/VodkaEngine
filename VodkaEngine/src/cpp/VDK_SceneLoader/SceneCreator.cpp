@@ -5,14 +5,16 @@
 #include "VDK_EC/Component.h"
 #include "VDK_EC/ComponentFactory.h"
 
-vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute, vdk_EC::Scene* scene) : 
-	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute), _currentScene(scene) {
+vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute) : 
+	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute) {
 
 	//a futuro si se crean mas deserializadores se hara una distincion para la obtencion de la informacion
 
 }
 
-void vdk_scene_loader::SceneCreator::DeserializeCreateAndInitialitate() {
+vdk_EC::Scene* vdk_scene_loader::SceneCreator::DeserializeCreateAndInitialitate() {
+
+	vdk_EC::Scene* scene = new vdk_EC::Scene();
 
 	SerializerLua deserializer;
 
@@ -21,6 +23,8 @@ void vdk_scene_loader::SceneCreator::DeserializeCreateAndInitialitate() {
 	objectsAndComponentsCreation();
 
 	componetsInitialitation();
+
+	return scene;
 
 }
 
