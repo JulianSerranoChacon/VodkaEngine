@@ -81,6 +81,24 @@ namespace vdk_sound {
 
     public:
 
+        // METODOS BASICOS DE CLASE
+
+        /**
+         * @brief Metodo que inicializa el sistema de audio del motor
+         */
+        VDK_API static void init();
+
+        /**
+         * @brief Metodo que libera el sistema de audio del motor
+         * @return
+         */
+        VDK_API static void free();
+
+        /**
+         * @brief crea la instancia y los recursos que necesite el singleton
+         */
+        VDK_API static SoundManager *getInstance();
+
         /**
          * @brief
          Metodo necesario para actualizar el audio en cada tick         */
@@ -136,22 +154,12 @@ namespace vdk_sound {
 
 
 
-        // METODOS BASICOS DE CLASE
-
-        /**
-         * @brief Metodo que inicializa el sistema de audio del motor
-         */
-        VDK_API void init();
-
-        /**
-         * @brief Metodo que libera el sistema de audio del motor
-         * @return 
-         */
-        VDK_API void free();
-
     private:
 
-        
+        //METODOS
+
+        SoundManager() = default;
+        ~SoundManager() = default;
 
         /**
          * @brief Metodo que traduce un SOUNDMODE propio del motor a un FMODE entendible por Fmod
@@ -165,10 +173,19 @@ namespace vdk_sound {
         */
         void defaultChannelSetup();
 
+
+
+        //PROPIEDADES
+
+        /**
+        * @brief Instancia del singleton de SoundManager
+        */
+        static SoundManager *_instance;
+
         /**
          * @brief Parametro system de Fmod
          */
-        FMOD::System *system = nullptr;
+        FMOD::System *_system = nullptr;
 
         /**
          * @brief Mapa que registra cada sonido con la id con el que fue cargado

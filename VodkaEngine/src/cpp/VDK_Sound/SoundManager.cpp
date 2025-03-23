@@ -16,19 +16,45 @@ namespace vdk_sound{
 * Esto se va a hacer llamando a ErrorCheck, metodo que ya lanzara el correspondiente error.
 */
 
+
+void SoundManager::init()
+{
+    if(_instance == nullptr)
+    {
+        _instance = new SoundManager();
+
+        FMOD_RESULT result;
+        result = FMOD::System_Create(&_instance->_system);
+        errorCheck(result);
+
+        result = _instance->_system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
+        errorCheck(result);
+
+        _instance->defaultChannelSetup();
+    }
+}
+
+void SoundManager::free(){
+
+    if(_instance != nullptr)
+    {
+        FMOD_RESULT result;
+        result = _instance->_system->release();
+        errorCheck(result);
+
+        delete _instance;
+        _instance = nullptr;
+    }
+}
+
 void SoundManager::update(){
     
     FMOD_RESULT result;
-    result = system->update();
+    result = _system->update();
     errorCheck(result);
 
 }
 
-/**
- * @brief Metodo para cargar sonidos
- * @param fileName 
- * @param soundMode 
- */
 void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode, bool loop){
 
     if(_soundMap.count(soundId) > 0)
@@ -36,7 +62,7 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
 
     FMOD_RESULT result;
     FMOD::Sound *sound;
-    result = system->createSound(fileName, translateSoundMode(soundMode), 0, &sound);
+    result = _system->createSound(fileName, translateSoundMode(soundMode), 0, &sound);
     errorCheck(result);
 
     if(loop)
@@ -57,11 +83,11 @@ void SoundManager::playSound(std::string soundId, VDK_Channel **channel, int cha
 
     if(chanGroup < 0){
 
-        result = system->playSound(_soundMap[soundId], _defaultGroup, false, &vchannel->_ch);
+        result = _system->playSound(_soundMap[soundId], _defaultGroup, false, &vchannel->_ch);
 
     } else {
     
-        result = system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &vchannel->_ch);
+        result = _system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &vchannel->_ch);
 
     }
 
@@ -76,7 +102,7 @@ VDK_API void SoundManager::addChannelGroup(const char *name, int parentChannel)
     FMOD_RESULT result;
     FMOD::ChannelGroup *newChannel;
 
-    result = result = system->createChannelGroup(name, &newChannel);
+    result = _system->createChannelGroup(name, &newChannel);
 
     if(parentChannel < 0)
     {
@@ -130,26 +156,10 @@ VDK_API void SoundManager::pauseGroup(bool pause, int channelGroup)
     errorCheck(result);
 }
 
-void SoundManager::init()
+
+VDK_API SoundManager *SoundManager::getInstance()
 {
-
-    FMOD_RESULT result;
-    result = FMOD::System_Create(&system);
-    errorCheck(result);
-
-    result = system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
-    errorCheck(result);
-
-    defaultChannelSetup();
-
-}
-
-void SoundManager::free(){
-
-    FMOD_RESULT result;
-    result = system->release();
-    errorCheck(result);
-
+    return _instance;
 }
 
 static void errorCheck(FMOD_RESULT result){
@@ -202,7 +212,7 @@ void SoundManager::defaultChannelSetup()
     la ejecucion de este metodo 
     */
     // Crea el canal padre para el resto de canales
-    result = system->createChannelGroup("default", &_defaultGroup);
+    result = _system->createChannelGroup("default", &_defaultGroup);
     errorCheck(result);
 
     FMOD::ChannelGroup* music;
@@ -213,9 +223,9 @@ void SoundManager::defaultChannelSetup()
     asi que si podria ser esto un simple warning 
     */
     // Crea los dos grupos por defecto
-    result = system->createChannelGroup("music", &music);
+    result = _system->createChannelGroup("music", &music);
     errorCheck(result);
-    result = system->createChannelGroup("sfx", &sfx);
+    result = _system->createChannelGroup("sfx", &sfx);
     errorCheck(result);
 
     // Agnade los grupos al grupo padre para que tambien se vean afectados 
