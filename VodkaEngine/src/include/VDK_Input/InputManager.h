@@ -70,7 +70,7 @@ public:
     /**
      * @brief Devuelve un puntero a Action si existe una registrada con ese nombre
      * si no devuelve nullptr
-     * @param name nombre de la acción
+     * @param name nombre de la acciï¿½n
      * @return Action con el name. En caso de no existir devuelve nullptr
      */
     VDK_API Action *getAction(const std::string &name);
@@ -144,6 +144,10 @@ private:
      * @brief Mapa de acciones
      */
     ActionMap _actionMap;
+
+    void *_windowIdentifier;
+
+    SDL_Window *_window;
 
     bool _exitRequested=false;
 

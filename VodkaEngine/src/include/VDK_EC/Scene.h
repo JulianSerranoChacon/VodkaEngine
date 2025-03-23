@@ -19,8 +19,13 @@
 
 #include <variant>
 
+//para usar typeid()
+#include <typeinfo>
+
 #include "GameObject.h"
 #include "Component.h"
+
+
 
 namespace vdk_scene_loader {
 	class SceneCreator;

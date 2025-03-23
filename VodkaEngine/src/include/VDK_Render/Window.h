@@ -11,22 +11,22 @@
 //            Window();
 //            ~Window();
 //
-//            //@brief Cambia el tamaño de la ventana
+//            //@brief Cambia el tamaï¿½o de la ventana
 //            //@param width Ancho de la ventana
 //            //@param height Alto de la ventana
 //            void size(int width, int height);
 //
-//            //@brief Cambia la posición de la ventana
-//            //@param pos_x Posición en x
-//            //@param pos_y Posición en y
+//            //@brief Cambia la posiciï¿½n de la ventana
+//            //@param pos_x Posiciï¿½n en x
+//            //@param pos_y Posiciï¿½n en y
 //            void position(int pos_x, int pos_y);
 //
 //            //@brief Cambia la ventana a modo pantalla completa o cambia a modo ventana
 //            //@param fullScreen Modo pantalla completa, true si se quiere poner en pantalla
 //            //completa, false si no
-//            //@param res_x Resolución en x (opcional)
-//            //@param res_y Resolución en y (opcional)
-//            //@note Si no se especifica res_x y res_y, se mantiene la resolución actual
+//            //@param res_x Resoluciï¿½n en x (opcional)
+//            //@param res_y Resoluciï¿½n en y (opcional)
+//            //@note Si no se especifica res_x y res_y, se mantiene la resoluciï¿½n actual
 //            void setFullscreen(bool fullScreen, int res_x = -1, int res_y = -1);
 //
 //            void *getNativeHandle() const;
