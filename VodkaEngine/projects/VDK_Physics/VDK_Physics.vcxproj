@@ -47,7 +47,7 @@
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)src\include\VDK_BasicComponents;$(SolutionDir)src\include\VDK_EC;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)src\include\VDK_Debug;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)src\include\VDK_BasicComponents;$(SolutionDir)src\include\VDK_EC;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)src\include\VDK_Debug;$(SolutionDir)src\include\VDK_Utils;$(IncludePath)</IncludePath>
     <LibraryPath>$(SolutionDir)Dependencies\physx\bin\win.x86_64.vc143.md\debug;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
