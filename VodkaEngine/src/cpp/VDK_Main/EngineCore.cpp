@@ -57,7 +57,7 @@ namespace vdk_main {
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
         //INIT INPUT
-        _input.init();
+        _input.init(window);
 
     }
 
@@ -142,7 +142,7 @@ namespace vdk_main {
         _running = true;
 
         //bucle principal
-        while (_running) {
+        while (_running && !_input.getQuit()) {
 
             lastTime = currTime;
             currTime = std::chrono::high_resolution_clock::now();
