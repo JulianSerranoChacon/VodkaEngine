@@ -1,5 +1,6 @@
 #include <fstream>
 #include <iostream>
+#include <chrono>
 
 #include "VDK_Input/InputManager.h"
 #include "VDK_Physics/PhysicsMain.h"
@@ -171,8 +172,14 @@ void dirtyTest()
                    true);
     sound.playSound("afilador");
     std::ifstream file("Assets/fichero.txt");
-    while(true)
+    while(!input.getQuit())
     {
+        auto currentTime = std::chrono::high_resolution_clock::now();
+        double deltaTime = (currentTime - lastTime).count();
+        // convertimos el tiempo de microsegudnos a segundos
+        deltaTime = deltaTime / 1000000000;
+        lastTime = currentTime; 
+
         input.update();
         render->renderFrame();
         sound.update();

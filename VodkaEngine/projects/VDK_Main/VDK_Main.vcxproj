@@ -125,6 +125,9 @@
     <ProjectReference Include="..\VDK_UI\VDK_UI.vcxproj">
       <Project>{91195aee-b8cb-4912-a6ed-4d8e06aa179c}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Window\VDK_Window.vcxproj">
+      <Project>{de50cf32-2d09-45db-899e-f79458fa8683}</Project>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Main\EngineCore.h" />

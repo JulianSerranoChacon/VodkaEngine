@@ -12,8 +12,9 @@
 #include "DebugMain.h"
 #include "InputManager.h"
 #include "RenderMain.h"
-
 #include "Window.h"
+
+// #include "Window.h"
 
 vdk_input::InputManager::InputManager()
 {
@@ -23,26 +24,16 @@ vdk_input::InputManager::~InputManager()
 {
 }
 
-void vdk_input::InputManager::init()
+void vdk_input::InputManager::init(vdk_render::Window *win)
 {
+    _currentWindow = win;
     vdk_debug::log("Inicializando Modulo de Input");
     // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se har� una
     // ventana temporal para poder hacer pruebas luego se delegar� este trabajo en Ogre
-    if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
+    if(SDL_Init(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
     {
         vdk_debug::error(SDL_GetError());
     }
-    // SDL_CreateWindowFrom(win);
-    SDL_Window *win =  SDL_CreateWindow("TestWindow", 200, 200, 1024, 576, NULL);
-
-    // Get the window id
-    SDL_SysWMinfo info;
-    SDL_VERSION(&info.version);
-    SDL_GetWindowWMInfo(win, &info);
-
-    // Save window parameters
-    _windowHandle = info.info.win.window;
-
 
     // Comprobacion y conexion de los mandos conectados al ordenador
     if(SDL_NumJoysticks() > 0)
@@ -52,7 +43,7 @@ void vdk_input::InputManager::init()
 
     /*Creacion y asignacion de acciones con sus respectivas funciones*/
     Action saluda = Action(Action::eActionType::BUTTON, "Saludo");
-    //saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
+    // saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
     bindActionToFunc(saluda, &InputManager::hello, this);
     Action stick = Action(Action::eActionType::AXIS, "LefStick");
     bindActionToFunc(stick, &InputManager::stickTest, this);
@@ -129,7 +120,7 @@ void vdk_input::InputManager::update()
                 break;
 
             case SDL_CONTROLLERDEVICEADDED:
-                if(_gamePad==nullptr)
+                if(_gamePad == nullptr)
                     _gamePad = SDL_GameControllerOpen(ev.cdevice.which);
                 break;
 
@@ -139,6 +130,15 @@ void vdk_input::InputManager::update()
                     SDL_GameControllerClose(_gamePad);
                     _gamePad = nullptr;
                 }
+                break;
+            case SDL_WINDOWEVENT:
+                if(_currentWindow != nullptr)
+                {
+                    _currentWindow->manageWindowEv(ev.window);
+                }
+                break;
+            case SDL_QUIT:
+                _quit = true;
                 break;
             // case SDL_JOYBUTTONDOWN:
             // case SDL_JOYBUTTONUP:
@@ -158,12 +158,12 @@ void vdk_input::InputManager::update()
 
 void vdk_input::InputManager::free()
 {
+    _currentWindow = nullptr;
     if(_gamePad != nullptr)
     {
         SDL_GameControllerClose(_gamePad);
     }
-    SDL_QuitSubSystem(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_JOYSTICK |
-                      SDL_INIT_GAMECONTROLLER);
+    SDL_QuitSubSystem(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
     vdk_debug::log("Modulo de Input cerrado");
     SDL_Quit();
 }
@@ -185,8 +185,8 @@ void vdk_input::InputManager::hello(const Action::ActionContext &ac)
     if(std::get<bool>(ac.pressed))
     {
         vdk_debug::log("Hola has pulsado una tecla");
-    }
-    else {
+    } else
+    {
         vdk_debug::log("Hola has soltado una tecla");
     }
 }
@@ -276,8 +276,3 @@ bool vdk_input::InputManager::bindAction(const std::string &name)
 
     return true;
 }
-
-//VDK_API void *vdk_input::InputManager::getWindowIdentifier()
-//{
-//    return _windowIdentifier;
-//}
