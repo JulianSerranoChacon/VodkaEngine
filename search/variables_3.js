@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['height_0',['height',['../dd/d4a/structvdk__render_1_1windowInfo.html#af9fdf1e69af728c05e83653048672106',1,'vdk_render::windowInfo']]]
+  ['height_0',['height',['../de/d2d/structvdk__render_1_1WindowInfo.html#a92154277f71ae9f36363e3af036b7178',1,'vdk_render::WindowInfo']]]
 ];

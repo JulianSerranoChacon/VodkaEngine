@@ -22,7 +22,8 @@ var annotated_dup =
     [ "vdk_render", "db/d3d/namespacevdk__render.html", [
       [ "RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", "dd/d7b/classvdk__render_1_1RenderManager" ],
       [ "RenderObject", "dc/d3d/classvdk__render_1_1RenderObject.html", "dc/d3d/classvdk__render_1_1RenderObject" ],
-      [ "windowInfo", "dd/d4a/structvdk__render_1_1windowInfo.html", "dd/d4a/structvdk__render_1_1windowInfo" ]
+      [ "Window", "d1/df0/classvdk__render_1_1Window.html", "d1/df0/classvdk__render_1_1Window" ],
+      [ "WindowInfo", "de/d2d/structvdk__render_1_1WindowInfo.html", "de/d2d/structvdk__render_1_1WindowInfo" ]
     ] ],
     [ "vdk_scene_loader", "da/db6/namespacevdk__scene__loader.html", [
       [ "ComponentData", "db/d3d/structvdk__scene__loader_1_1ComponentData.html", "db/d3d/structvdk__scene__loader_1_1ComponentData" ],

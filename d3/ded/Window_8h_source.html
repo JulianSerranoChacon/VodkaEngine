@@ -93,50 +93,90 @@ $(document).ready(function(){initNavTree('d3/ded/Window_8h_source.html','../../'
   <div class="headertitle"><div class="title">Window.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//#pragma once</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">//</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//namespace vdk_render</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//{</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">//  class RenderManager;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//  class Window</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//        {</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">//        public:</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">//            //@brief Constructor de la clase, busca el RenderManager y la ventana actual y la guarda</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">//            Window();</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">//            ~Window();</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">//</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">//            //@brief Cambia el tama�o de la ventana</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">//            //@param width Ancho de la ventana</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">//            //@param height Alto de la ventana</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">//            void size(int width, int height);</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">//</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">//            //@brief Cambia la posici�n de la ventana</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">//            //@param pos_x Posici�n en x</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">//            //@param pos_y Posici�n en y</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">//            void position(int pos_x, int pos_y);</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">//</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">//            //@brief Cambia la ventana a modo pantalla completa o cambia a modo ventana</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">//            //@param fullScreen Modo pantalla completa, true si se quiere poner en pantalla</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">//            //completa, false si no</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">//            //@param res_x Resoluci�n en x (opcional)</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">//            //@param res_y Resoluci�n en y (opcional)</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">//            //@note Si no se especifica res_x y res_y, se mantiene la resoluci�n actual</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">//            void setFullscreen(bool fullScreen, int res_x = -1, int res_y = -1);</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">//</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">//            void *getNativeHandle() const;</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">//</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">//        private:</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">//            RenderManager *_renderManager;</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">//            void *_windowHandle;</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">//        };</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">//}</span></div>
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#ifndef WINDOW_H</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#define WINDOW_H</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">// #ifdef EXPORTING_LIB // If we are compiling the DLL (exporting functions)</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">// #define VDK_API __declspec(dllexport) // Export functions</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">// #else // If we are using the DLL (importing functions)</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">// #define VDK_API __declspec(dllimport) // Import functions</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">// #endif</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;map&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;SDL_events.h&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">struct </span>SDL_Window;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d1/ddd/namespaceOgre.html">Ogre</a></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">class </span>RenderWindow;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>} <span class="comment">// namespace Ogre</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d7/d54/namespacevdk__input.html">vdk_input</a></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">class </span>InputManager;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../db/d3d/namespacevdk__render.html">vdk_render</a></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>{</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">class </span>RenderManager;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../de/d2d/structvdk__render_1_1WindowInfo.html">   34</a></span><span class="keyword">struct </span><a class="code hl_struct" href="../../de/d2d/structvdk__render_1_1WindowInfo.html">WindowInfo</a></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>{</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#aabf3a5d571c05f06a87046c92ac270ab">   36</a></span>    std::string <a class="code hl_variable" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#aabf3a5d571c05f06a87046c92ac270ab">title</a>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a5d42b9608a8d7be54b3128e10a6a8427">   37</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a5d42b9608a8d7be54b3128e10a6a8427">x</a>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a0ba649e8cb2159a0cfb31765bf73b2bf">   38</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a0ba649e8cb2159a0cfb31765bf73b2bf">y</a>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a27a947849db15e5f61edd4fbd67d3214">   39</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a27a947849db15e5f61edd4fbd67d3214">width</a>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a92154277f71ae9f36363e3af036b7178">   40</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a92154277f71ae9f36363e3af036b7178">height</a>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>};</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="../../d1/df0/classvdk__render_1_1Window.html">   49</a></span><span class="keyword">class </span><a class="code hl_class" href="../../d1/df0/classvdk__render_1_1Window.html">Window</a></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>{</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <a class="code hl_class" href="../../d1/df0/classvdk__render_1_1Window.html">Window</a>(<span class="keyword">const</span> std::string &amp;title, <span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> width, <span class="keywordtype">int</span> height);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_function" href="../../d1/df0/classvdk__render_1_1Window.html#a64d823f366876861e6bab8a369fa2a92">~Window</a>();</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="../../d1/df0/classvdk__render_1_1Window.html#a09b59cd43b57d718a7f6abef5d48a60b">   71</a></span>    <a class="code hl_struct" href="../../de/d2d/structvdk__render_1_1WindowInfo.html">WindowInfo</a> &amp;<a class="code hl_function" href="../../d1/df0/classvdk__render_1_1Window.html#a09b59cd43b57d718a7f6abef5d48a60b">getWindowInfo</a>() { <span class="keywordflow">return</span> _winInfo; }</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/df0/classvdk__render_1_1Window.html#a0ffc65df49194bdc034480fc8efd1c7c">manageWindowEv</a>(SDL_WindowEvent&amp; ev);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <a class="code hl_struct" href="../../de/d2d/structvdk__render_1_1WindowInfo.html">WindowInfo</a> _winInfo;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    Ogre::RenderWindow *_ogreWindow;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    SDL_Window *_window;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">void</span> *_windowHandler;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keyword">static</span> <span class="keywordtype">int</span> _windowCount;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keyword">friend</span> <a class="code hl_class" href="../../dd/d7b/classvdk__render_1_1RenderManager.html">RenderManager</a>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keyword">friend</span> <a class="code hl_class" href="../../da/d0a/classvdk__input_1_1InputManager.html">vdk_input::InputManager</a>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>};</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>} <span class="comment">// namespace vdk_render</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html">vdk_input::InputManager</a></div><div class="ttdoc">Clase encargada de gestionar todos los eventos de input.</div><div class="ttdef"><b>Definition:</b> InputManager.h:47</div></div>
+<div class="ttc" id="aclassvdk__render_1_1RenderManager_html"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html">vdk_render::RenderManager</a></div><div class="ttdef"><b>Definition:</b> RenderManager.h:60</div></div>
+<div class="ttc" id="aclassvdk__render_1_1Window_html"><div class="ttname"><a href="../../d1/df0/classvdk__render_1_1Window.html">vdk_render::Window</a></div><div class="ttdoc">Clase que representa la ventana del juego.</div><div class="ttdef"><b>Definition:</b> Window.h:50</div></div>
+<div class="ttc" id="aclassvdk__render_1_1Window_html_a09b59cd43b57d718a7f6abef5d48a60b"><div class="ttname"><a href="../../d1/df0/classvdk__render_1_1Window.html#a09b59cd43b57d718a7f6abef5d48a60b">vdk_render::Window::getWindowInfo</a></div><div class="ttdeci">WindowInfo &amp; getWindowInfo()</div><div class="ttdoc">Devuele WindowInfo.</div><div class="ttdef"><b>Definition:</b> Window.h:71</div></div>
+<div class="ttc" id="aclassvdk__render_1_1Window_html_a0ffc65df49194bdc034480fc8efd1c7c"><div class="ttname"><a href="../../d1/df0/classvdk__render_1_1Window.html#a0ffc65df49194bdc034480fc8efd1c7c">vdk_render::Window::manageWindowEv</a></div><div class="ttdeci">void manageWindowEv(SDL_WindowEvent &amp;ev)</div><div class="ttdoc">Gestiona los eventos que le pueden llegar a una ventana.</div><div class="ttdef"><b>Definition:</b> Window.cpp:52</div></div>
+<div class="ttc" id="aclassvdk__render_1_1Window_html_a64d823f366876861e6bab8a369fa2a92"><div class="ttname"><a href="../../d1/df0/classvdk__render_1_1Window.html#a64d823f366876861e6bab8a369fa2a92">vdk_render::Window::~Window</a></div><div class="ttdeci">~Window()</div><div class="ttdoc">Destruye la ventana y reduce el contador de ventanas.</div><div class="ttdef"><b>Definition:</b> Window.cpp:41</div></div>
+<div class="ttc" id="anamespaceOgre_html"><div class="ttname"><a href="../../d1/ddd/namespaceOgre.html">Ogre</a></div><div class="ttdef"><b>Definition:</b> InputManager.h:25</div></div>
+<div class="ttc" id="anamespacevdk__input_html"><div class="ttname"><a href="../../d7/d54/namespacevdk__input.html">vdk_input</a></div><div class="ttdef"><b>Definition:</b> Action.h:22</div></div>
+<div class="ttc" id="anamespacevdk__render_html"><div class="ttname"><a href="../../db/d3d/namespacevdk__render.html">vdk_render</a></div><div class="ttdef"><b>Definition:</b> InputManager.h:29</div></div>
+<div class="ttc" id="astructvdk__render_1_1WindowInfo_html"><div class="ttname"><a href="../../de/d2d/structvdk__render_1_1WindowInfo.html">vdk_render::WindowInfo</a></div><div class="ttdoc">Estructura que almacena los datos relevantes de la ventana.</div><div class="ttdef"><b>Definition:</b> Window.h:35</div></div>
+<div class="ttc" id="astructvdk__render_1_1WindowInfo_html_a0ba649e8cb2159a0cfb31765bf73b2bf"><div class="ttname"><a href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a0ba649e8cb2159a0cfb31765bf73b2bf">vdk_render::WindowInfo::y</a></div><div class="ttdeci">int y</div><div class="ttdef"><b>Definition:</b> Window.h:38</div></div>
+<div class="ttc" id="astructvdk__render_1_1WindowInfo_html_a27a947849db15e5f61edd4fbd67d3214"><div class="ttname"><a href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a27a947849db15e5f61edd4fbd67d3214">vdk_render::WindowInfo::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition:</b> Window.h:39</div></div>
+<div class="ttc" id="astructvdk__render_1_1WindowInfo_html_a5d42b9608a8d7be54b3128e10a6a8427"><div class="ttname"><a href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a5d42b9608a8d7be54b3128e10a6a8427">vdk_render::WindowInfo::x</a></div><div class="ttdeci">int x</div><div class="ttdef"><b>Definition:</b> Window.h:37</div></div>
+<div class="ttc" id="astructvdk__render_1_1WindowInfo_html_a92154277f71ae9f36363e3af036b7178"><div class="ttname"><a href="../../de/d2d/structvdk__render_1_1WindowInfo.html#a92154277f71ae9f36363e3af036b7178">vdk_render::WindowInfo::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition:</b> Window.h:40</div></div>
+<div class="ttc" id="astructvdk__render_1_1WindowInfo_html_aabf3a5d571c05f06a87046c92ac270ab"><div class="ttname"><a href="../../de/d2d/structvdk__render_1_1WindowInfo.html#aabf3a5d571c05f06a87046c92ac270ab">vdk_render::WindowInfo::title</a></div><div class="ttdeci">std::string title</div><div class="ttdef"><b>Definition:</b> Window.h:36</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="../../dir_43e0a1f539e00dcfa1a6bc4d4fee4fc2.html">home</a></li><li class="navelem"><a class="el" href="../../dir_1036706e55c22cab35bc1c58ee689f1d.html">runner</a></li><li class="navelem"><a class="el" href="../../dir_629f8151d55d307162ff2d619fb1783d.html">work</a></li><li class="navelem"><a class="el" href="../../dir_3f29a967b73ba68b554ee790ccf01565.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_2a6e863cec69d5062b1bf818037d5e2a.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_63d7b14a32ffc60d76412ecc03b7685b.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_1f547890d06ea047228e8a138592ca9d.html">src</a></li><li class="navelem"><a class="el" href="../../dir_83d9556c9eea021129240814ffa95c8e.html">include</a></li><li class="navelem"><a class="el" href="../../dir_b43574e8ef0282a3d5bf9f9b0dd95436.html">VDK_Render</a></li><li class="navelem"><b>Window.h</b></li>
+    <li class="navelem"><a class="el" href="../../dir_43e0a1f539e00dcfa1a6bc4d4fee4fc2.html">home</a></li><li class="navelem"><a class="el" href="../../dir_1036706e55c22cab35bc1c58ee689f1d.html">runner</a></li><li class="navelem"><a class="el" href="../../dir_629f8151d55d307162ff2d619fb1783d.html">work</a></li><li class="navelem"><a class="el" href="../../dir_3f29a967b73ba68b554ee790ccf01565.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_2a6e863cec69d5062b1bf818037d5e2a.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_63d7b14a32ffc60d76412ecc03b7685b.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_1f547890d06ea047228e8a138592ca9d.html">src</a></li><li class="navelem"><a class="el" href="../../dir_83d9556c9eea021129240814ffa95c8e.html">include</a></li><li class="navelem"><a class="el" href="../../dir_49f62c1c4be5f2df157be747f19becdd.html">VDK_Window</a></li><li class="navelem"><b>Window.h</b></li>
     <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
   </ul>
 </div>

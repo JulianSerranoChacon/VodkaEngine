@@ -33,5 +33,6 @@ var hierarchy =
     [ "vdk_main::Time", "d7/d38/classvdk__main_1_1Time.html", null ],
     [ "vdk_EC::UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", null ],
     [ "vdk_Utils::Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", null ],
-    [ "vdk_render::windowInfo", "dd/d4a/structvdk__render_1_1windowInfo.html", null ]
+    [ "vdk_render::Window", "d1/df0/classvdk__render_1_1Window.html", null ],
+    [ "vdk_render::WindowInfo", "de/d2d/structvdk__render_1_1WindowInfo.html", null ]
 ];
