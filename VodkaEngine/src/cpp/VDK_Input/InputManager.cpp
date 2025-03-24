@@ -3,8 +3,8 @@
 #include <string>
 
 #include <SDL.h>
-#include <SDL_syswm.h>
 #include <SDL_events.h>
+#include <SDL_syswm.h>
 
 #include <SDL_syswm.h>
 
@@ -16,58 +16,54 @@
 
 // #include "Window.h"
 
-vdk_input::InputManager::InputManager()
-{
-}
+vdk_input::InputManager *vdk_input::InputManager::_instance = nullptr;
 
-vdk_input::InputManager::~InputManager()
+vdk_input::InputManager *vdk_input::InputManager::getInstance()
 {
+    return _instance;
 }
 
 void vdk_input::InputManager::init(vdk_render::Window *win)
 {
-    _currentWindow = win;
-    vdk_debug::log("Inicializando Modulo de Input");
-    // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se har� una
-    // ventana temporal para poder hacer pruebas luego se delegar� este trabajo en Ogre
-    if(SDL_Init(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
+    if(_instance == nullptr)
     {
-        vdk_debug::error(SDL_GetError());
-    }
+        _instance = new InputManager();
 
-    // Comprobacion y conexion de los mandos conectados al ordenador
-    if(SDL_NumJoysticks() > 0)
+        // inicializaciones necesarias...
+        getInstance()->_currentWindow = win;
+        vdk_debug::log("Inicializando Modulo de Input");
+        // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se har� una
+        // ventana temporal para poder hacer pruebas luego se delegar� este trabajo en Ogre
+        if(SDL_Init(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
+        {
+            vdk_debug::error(SDL_GetError());
+        }
+
+        // Comprobacion y conexion de los mandos conectados al ordenador
+        if(SDL_NumJoysticks() > 0)
+        {
+            getInstance()->_gamePad = SDL_GameControllerOpen(0);
+        }
+    }
+}
+
+void vdk_input::InputManager::close()
+{
+    if(_instance != nullptr)
     {
-        _gamePad = SDL_GameControllerOpen(0);
+        getInstance()->_currentWindow = nullptr;
+        if(getInstance()->_gamePad != nullptr)
+        {
+            SDL_GameControllerClose(getInstance()->_gamePad);
+        }
+        SDL_QuitSubSystem(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
+        vdk_debug::log("Modulo de Input cerrado");
+        SDL_Quit();
+        // liberaciones necesarias...
+
+        delete _instance;
+        _instance = nullptr;
     }
-
-    /*Creacion y asignacion de acciones con sus respectivas funciones*/
-    Action saluda = Action(Action::eActionType::BUTTON, "Saludo");
-    // saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
-    bindActionToFunc(saluda, &InputManager::hello, this);
-    Action stick = Action(Action::eActionType::AXIS, "LefStick");
-    bindActionToFunc(stick, &InputManager::stickTest, this);
-    Action mouse = Action(Action::eActionType::BUTTON, "Raton");
-    // mouse.suscribe(std::bind(&InputManager::mouseTest, this, std::placeholders::_1));
-    bindActionToFunc(mouse, &InputManager::mouseTest, this);
-    Action jump = Action(Action::eActionType::BUTTON, "Jump");
-    bindActionToFunc(jump, &InputManager::controllerButtonTest, this);
-    // esto es para que julian y pablo testeeen sonido
-    Action sound = Action(Action::eActionType::BUTTON, "TestSound");
-    bindActionToFunc(sound, &InputManager::testSound, this);
-
-    /*Asociacion de acciones con inputs*/
-    _actionMap.bindAction(SDL_SCANCODE_H, saluda);
-    _actionMap.bindAction(1, mouse);
-    _actionMap.bindAction(SDL_CONTROLLER_BUTTON_A, jump);
-
-    // Inputs para el test de equipo sonido PARA SONIDO
-    _actionMap.bindAction(SDL_CONTROLLER_BUTTON_B, sound);
-    //_actionMap.bindAction(SDL_SCANCODE_S, sound);
-    _actionMap.bindAction(3, sound);
-
-    _actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, stick);
-    _actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, stick);
 }
 
 void vdk_input::InputManager::update()
@@ -156,17 +152,6 @@ void vdk_input::InputManager::update()
     _actionMap.updateActions();
 }
 
-void vdk_input::InputManager::free()
-{
-    _currentWindow = nullptr;
-    if(_gamePad != nullptr)
-    {
-        SDL_GameControllerClose(_gamePad);
-    }
-    SDL_QuitSubSystem(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
-    vdk_debug::log("Modulo de Input cerrado");
-    SDL_Quit();
-}
 
 vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
 {
@@ -275,4 +260,35 @@ bool vdk_input::InputManager::bindAction(const std::string &name)
     _actionMap.bindAction(*_actionMap.getAction(name));
 
     return true;
+}
+
+VDK_API void vdk_input::InputManager::generateDefaultActionMap()
+{
+    /*Creacion y asignacion de acciones con sus respectivas funciones*/
+    Action saluda = Action(Action::eActionType::BUTTON, "Saludo");
+    // saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
+    bindActionToFunc(saluda, &InputManager::hello, _instance);
+    Action stick = Action(Action::eActionType::AXIS, "LefStick");
+    bindActionToFunc(stick, &InputManager::stickTest, _instance);
+    Action mouse = Action(Action::eActionType::BUTTON, "Raton");
+    // mouse.suscribe(std::bind(&InputManager::mouseTest, this, std::placeholders::_1));
+    bindActionToFunc(mouse, &InputManager::mouseTest, _instance);
+    Action jump = Action(Action::eActionType::BUTTON, "Jump");
+    bindActionToFunc(jump, &InputManager::controllerButtonTest, _instance);
+    // esto es para que julian y pablo testeeen sonido
+    Action sound = Action(Action::eActionType::BUTTON, "TestSound");
+    bindActionToFunc(sound, &InputManager::testSound, _instance);
+
+    /*Asociacion de acciones con inputs*/
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_H, saluda);
+    getInstance()->_actionMap.bindAction(1, mouse);
+    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_BUTTON_A, jump);
+
+    // Inputs para el test de equipo sonido PARA SONIDO
+    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_BUTTON_B, sound);
+    //_actionMap.bindAction(SDL_SCANCODE_S, sound);
+    getInstance()->_actionMap.bindAction(3, sound);
+
+    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, stick);
+    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, stick);
 }
