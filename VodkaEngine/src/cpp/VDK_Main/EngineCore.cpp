@@ -7,7 +7,7 @@
 #include <chrono>
 
 #include "VDK_Time.h"
-
+#include "VDK_Physics/PhysicsManager.h"
 
 
 
@@ -53,6 +53,8 @@ namespace vdk_main {
         vdk_render::RenderManager::getInstance()->initRender();    //lo inicializamos
         vdk_render::RenderManager::getInstance()->setUpMockScene();    //solo para q se vea alguna escena
         vdk_render::helloRender();
+
+        vdk_physics::PhysicsManager::init();
 
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
@@ -198,6 +200,8 @@ namespace vdk_main {
 
     void EngineCore::freeModules()
     {
+        vdk_physics::PhysicsManager::close();
+
         // free input
         _input.free();
 

@@ -88,10 +88,7 @@ void dirtyTest()
 
     double t = 0; // esto es basura de fisica mientras no tenemos el delta time, hay que borrarlo
 
-    vdk_physics::PhysicsManager *physics =
-        new vdk_physics::PhysicsManager(); // habria que hacer que fuera un singleton pero estamos
-                                           // haciendo pruebas
-    physics->initPhysics();
+    vdk_physics::PhysicsManager::init();
 
 
      vdk_basic_components::helloBasicComponents();
@@ -110,7 +107,8 @@ void dirtyTest()
     {
         input.update();
         render->renderFrame();
-        physics->updatePhyscis(false, t); // pasarle el delta time y no esa guarrada
+        vdk_physics::PhysicsManager::getInstance()->updatePhyscis(
+            false, t); // pasarle el delta time y no esa guarrada
         t += 0.01;
     }
 
@@ -125,5 +123,6 @@ void dirtyTest()
     }
 
     input.free();
+    vdk_physics::PhysicsManager::close();
     delete render;
 }

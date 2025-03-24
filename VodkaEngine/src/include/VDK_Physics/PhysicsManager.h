@@ -35,20 +35,50 @@ namespace vdk_physics
 {
 VDK_API enum class RigidBodyType { DYNAMIC, KINEMATIC, STATIC };
 
-VDK_API enum class ShapeType { BOX, SPHERE, CAPSULE };
+/**
+ * @brief Clasificacion de las formas de la mallas de colision
+ */
+VDK_API enum class ShapeType { 
+    /**
+     * @brief Forma de caja
+     */
+    BOX,
+    /**
+     * @brief Forma de esfera
+     */
+    SPHERE, 
+    /**
+     * @brief Forma de capsula
+     */
+    CAPSULE };
 
-VDK_API class PhysicsManager : public physx::PxSimulationEventCallback
+/**
+ * @brief 
+ */
+VDK_API class PhysicsManager
 {
 
 public:
     using SceneId = std::string;
 
+    /**
+     * @brief Datos para crear las mallas de colison
+     * 
+     * Se debe tratar como una union
+     */
     struct ShapeData
     {
+        /**
+         * @brief Tipo de la figura a describir
+         */
         ShapeType type = ShapeType::BOX;
 
         union
         {
+            /**
+             * @brief Se describe con las distancias del centro de la caja hasta cada uno de los
+             * extremos (hx,hy,hz)
+             */
             struct
             {
                 float hx = 1;
@@ -56,11 +86,18 @@ public:
                 float hz = 1;
             } box;
 
+            /**
+             * @brief Se describe con el radio de la esfera correspondiente
+             */
             struct
             {
                 float radious = 1;
             } sphere;
 
+            /**
+             * @brief Se describe con un radio (de las esferas) y
+             * la mitad de la distnacia los centros de las esferas
+             */
             struct
             {
                 float radious = 1;
@@ -71,6 +108,9 @@ public:
         ShapeData() {}
     };
 
+    /**
+     * @brief Datos para la creacion de materiales fisicos
+     */
     struct MaterialData
     {
         float staticFriction = 1.f;
@@ -78,8 +118,22 @@ public:
         float restitution = 1.f;
     };
 
+    /**
+     * @brief Devuelve la instancia del singleton, si no hay, devuelve nullptr
+     * @return Instancia de singeltone, si no hay, devuelve nullptr
+     */
+    static PhysicsManager *getInstance();
 
-    VDK_API PhysicsManager();
+    /**
+     * @brief inicializa la instancia y los recursos que necesite el singleton
+     */
+    static void init();
+
+    /**
+     * @brief destruye la instancia y libera los recursos que se hayan usado
+     */
+    static void close();
+
     //@brief Inicializa la escena o escenas de fisicas de PhysX
     VDK_API void initPhysics();
 
@@ -132,31 +186,20 @@ public:
      */
     VDK_API void setDynamicBody(physx::PxRigidActor *actor) const;
 
-
-    /*VDK_API RigidBody* createRigidBodyDynamic(std::vector<float> pos, std::vector<float> geoB,
-    float mass); VDK_API RigidBody* createRigidBodyStatic(std::vector<float> pos, std::vector<float>
-    geoB);*/
-
 private:
+    PhysicsManager() = default;
+
+    ~PhysicsManager() = default;
+
     VDK_API physx::PxShape *createShape(const ShapeData &data, const MaterialData& material = MaterialData());
 
-    physx::PxFoundation *foundation_;
-    physx::PxPhysics *physics_;
-    std::unordered_map<SceneId, physx::PxScene *> scenes_;
-    physx::PxDefaultCpuDispatcher *dispatcher_;
+    static PhysicsManager *_instance;
 
-    void onConstraintBreak(physx::PxConstraintInfo *constraints, physx::PxU32 count) override {};
+    physx::PxFoundation *_foundation = nullptr;
+    physx::PxPhysics *_physics = nullptr;
+    std::unordered_map<SceneId, physx::PxScene *> _scenes;
+    physx::PxDefaultCpuDispatcher *_dispatcher = nullptr;
 
-    void onWake(physx::PxActor **actors, physx::PxU32 count) override {};
-
-    void onSleep(physx::PxActor **actors, physx::PxU32 count) override {};
-
-    void onContact(const physx::PxContactPairHeader &pairHeader, const physx::PxContactPair *pairs,
-                   physx::PxU32 nbPairs) override;
-    void onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count) override;
-
-    void onAdvance(const physx::PxRigidBody *const *bodyBuffer,
-                   const physx::PxTransform *poseBuffer, const physx::PxU32 count) override {};
     // physx::ContactReportCallback* gContactReportCallback;
 };
 } // namespace vdk_physics

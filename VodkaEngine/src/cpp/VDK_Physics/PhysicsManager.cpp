@@ -36,86 +36,131 @@
 #include "RigidBody.h"
 #include "DebugMain.h"
 
+
 physx::PxDefaultAllocator gAllocator;
 physx::PxDefaultErrorCallback gErrorCallback;
 
-vdk_physics::PhysicsManager::PhysicsManager()
+
+vdk_physics::PhysicsManager *vdk_physics::PhysicsManager::_instance = nullptr;
+
+
+vdk_physics::PhysicsManager *vdk_physics::PhysicsManager::getInstance()
 {
-    foundation_ = nullptr;
-    physics_ = nullptr;
-    dispatcher_ = nullptr;
+    return _instance;
+}
+
+void vdk_physics::PhysicsManager::init()
+{
+    if(_instance == nullptr)
+    {
+        _instance = new PhysicsManager();
+
+        PX_UNUSED(true);
+
+        _instance->_foundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
+        if(!_instance->_foundation)
+        {
+            vdk_debug::error("Fallo al inicializar foundation");
+        }
+
+        _instance->_physics = PxCreatePhysics(PX_PHYSICS_VERSION, *_instance->_foundation,
+                                              physx::PxTolerancesScale(), true);
+        if(!_instance->_physics)
+        {
+            vdk_debug::error("Fallo al inicializar Physx");
+        }
+
+        _instance->_dispatcher = physx::PxDefaultCpuDispatcherCreate(2);
+        // inicializaciones necesarias...
+    }
+}
+
+
+
+
+void vdk_physics::PhysicsManager::close()
+{
+
+    for(auto sc : _instance->_scenes)
+    {
+        sc.second->release();
+    }
+    _instance->_dispatcher->release();
+    _instance->_physics->release();
+    _instance->_foundation->release();
 }
 
 void vdk_physics::PhysicsManager::initPhysics()
 {
     PX_UNUSED(true);
 
-    foundation_ = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
-    if(!foundation_)
+    _foundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
+    if(!_foundation)
     {
         vdk_debug::error("Fallo al inicializar foundation");
     }
 
 
-    physics_ = PxCreatePhysics(PX_PHYSICS_VERSION, *foundation_, physx::PxTolerancesScale(), true);
-    if(!physics_)
+    _physics = PxCreatePhysics(PX_PHYSICS_VERSION, *_foundation, physx::PxTolerancesScale(), true);
+    if(!_physics)
     {
         vdk_debug::error("Fallo al inicializar Physx");
     }
 
 
-    dispatcher_ = physx::PxDefaultCpuDispatcherCreate(2);
+    _dispatcher = physx::PxDefaultCpuDispatcherCreate(2);
 }
 
 void vdk_physics::PhysicsManager ::updatePhyscis(bool interactive, double t)
 {
     PX_UNUSED(interactive);
 
-    for(auto sc : scenes_)
+    for(auto sc : _scenes)
     {
+        //TODO transform sync
+
         sc.second->simulate(t);
         sc.second->fetchResults(true);
-    }
-}
+        
+        //TODO transform sync
 
-vdk_physics::PhysicsManager::~PhysicsManager()
-{
+    }
 }
 
 void vdk_physics::PhysicsManager::cleanupPhysics(bool interactive)
 {
     PX_UNUSED(interactive);
     // -----------------------------------------------------
-    for(auto sc : scenes_)
+    for(auto sc : _scenes)
     {
         sc.second->release();
     }
-    dispatcher_->release();
+    _dispatcher->release();
     // -----------------------------------------------------
-    physics_->release();
-    foundation_->release();
+    _physics->release();
+    _foundation->release();
 }
 
 VDK_API void vdk_physics::PhysicsManager::createPhysicScene(const SceneId &id)
 {
-    physx::PxSceneDesc sceneDesc(physics_->getTolerancesScale());
+    physx::PxSceneDesc sceneDesc(_physics->getTolerancesScale());
     sceneDesc.gravity = physx::PxVec3(0.f, 9.8f, 0.0f);
-    sceneDesc.cpuDispatcher = dispatcher_;
+    sceneDesc.cpuDispatcher = _dispatcher;
     sceneDesc.filterShader = physx::PxDefaultSimulationFilterShader;
     // sceneDesc.simulationEventCallback = &gContactReportCallback;
-    scenes_.insert(std::pair(id, physics_->createScene(sceneDesc)));
+    _scenes.insert(std::pair(id, _physics->createScene(sceneDesc)));
 }
 
 VDK_API void vdk_physics::PhysicsManager::freePhysicScene(const SceneId &id)
 {
-    scenes_[id]->release();
-    scenes_.erase(id);
+    _scenes[id]->release();
+    _scenes.erase(id);
 }
 
 VDK_API physx::PxRigidActor *
 vdk_physics::PhysicsManager::createDinamicRigidbody(const ShapeData &data)
 {
-    physx::PxRigidDynamic *rigDin = physics_->createRigidDynamic(physx::PxTransform());
+    physx::PxRigidDynamic *rigDin = _physics->createRigidDynamic(physx::PxTransform());
     physx::PxShape *shape = createShape(data);
     rigDin->attachShape(*shape);
     // dejamos la responsabilidad de la memoria de la forma en el rigid body
@@ -126,7 +171,7 @@ vdk_physics::PhysicsManager::createDinamicRigidbody(const ShapeData &data)
 VDK_API physx::PxRigidActor *
 vdk_physics::PhysicsManager::createStaticRigidbody(const ShapeData &data)
 {
-    physx::PxRigidStatic *rigDin = physics_->createRigidStatic(physx::PxTransform());
+    physx::PxRigidStatic *rigDin = _physics->createRigidStatic(physx::PxTransform());
     physx::PxShape *shape = createShape(data);
     rigDin->attachShape(*shape);
     // dejamos la responsabilidad de la memoria de la forma en el rigid body
@@ -140,7 +185,7 @@ VDK_API void vdk_physics::PhysicsManager::setStaticBody(physx::PxRigidActor *act
         return;
 
     //crea un rigid static 
-    physx::PxRigidStatic * rigStatic = physics_->createRigidStatic(actor->getGlobalPose());
+    physx::PxRigidStatic * rigStatic = _physics->createRigidStatic(actor->getGlobalPose());
 
     physx::PxShape *buffer;
     actor->getShapes(&buffer,actor->getNbShapes());
@@ -160,7 +205,7 @@ VDK_API void vdk_physics::PhysicsManager::setDynamicBody(physx::PxRigidActor *ac
         return;
 
     // crea un rigid static
-    physx::PxRigidDynamic *rigDyn = physics_->createRigidDynamic(actor->getGlobalPose());
+    physx::PxRigidDynamic *rigDyn = _physics->createRigidDynamic(actor->getGlobalPose());
 
     physx::PxShape *buffer;
     actor->getShapes(&buffer, actor->getNbShapes());
@@ -195,41 +240,24 @@ VDK_API physx::PxShape *vdk_physics::PhysicsManager::createShape(const ShapeData
             break;
     }
 
-    shape = physics_->createShape(geom, *physics_->createMaterial(material.staticFriction,
+    shape = _physics->createShape(geom, *_physics->createMaterial(material.staticFriction,
                                                                   material.dynamicFriction,
                                                                   material.restitution));
     return shape;
-}
-
-void vdk_physics::PhysicsManager::onContact(const physx::PxContactPairHeader &pairHeader,
-                                            const physx::PxContactPair *pairs, physx::PxU32 nbPairs)
-{
-    bool enter = true;
-    if (pairs[0].events & physx::PxPairFlag::eNOTIFY_TOUCH_FOUND) {
-        //collision enter
-    } else if(pairs[0].events & physx::PxPairFlag::eNOTIFY_TOUCH_LOST)
-    {
-        //collision exit
-    }
-}
-
-void vdk_physics::PhysicsManager::onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count)
-{
-
 }
 
 // vdk_physics::RigidBody* vdk_physics::PhysicsManager::createRigidBodyDynamic(std::vector<float>
 // pos, std::vector<float> geoB, float mass)
 //{
 //	vdk_physics::RigidBody* solidoDinamico = new vdk_physics::RigidBody();
-//	solidoDinamico->createRigidBody(vdk_physics::RigidBodyType::DYNAMIC, scene_, physics_, gMaterial,
+//	solidoDinamico->createRigidBody(vdk_physics::RigidBodyType::DYNAMIC, scene_, _physics, gMaterial,
 // pos, geoB, mass); 	return solidoDinamico;
-//	//solidoDinamico = physics_->createRigidDynamic(physx::PxTransform(0, 0, 0));
+//	//solidoDinamico = _physics->createRigidDynamic(physx::PxTransform(0, 0, 0));
 //
 //	////solidoDinamico->setLinearVelocity({ 0,0,0 });
 //	////solidoDinamico->setAngularVelocity({ 0,0,0 });
 //
-//	//PxShape* shape = physics_->createShape(physx::PxBoxGeometry(10, 10, 10), *gMaterial);
+//	//PxShape* shape = _physics->createShape(physx::PxBoxGeometry(10, 10, 10), *gMaterial);
 //	//solidoDinamico->attachShape(*shape);
 //	////static_cast<physx::PxRigidDynamic*>(solidoDinamico)->;
 //	//physx::PxRigidBodyExt::updateMassAndInertia(*solidoDinamico, 0.15);
@@ -241,10 +269,10 @@ void vdk_physics::PhysicsManager::onTrigger(physx::PxTriggerPair *pairs, physx::
 // pos, std::vector<float> geoB)
 //{
 //	vdk_physics::RigidBody* solidoEstatico = new vdk_physics::RigidBody();
-//	solidoEstatico->createRigidBody(vdk_physics::RigidBodyType::STATIC, scene_, physics_, gMaterial,
+//	solidoEstatico->createRigidBody(vdk_physics::RigidBodyType::STATIC, scene_, _physics, gMaterial,
 //{ 0,-40,0 }, { 100,10,100 }, 0); 	return solidoEstatico;
-//	/*solidoEstatico = physics_->createRigidStatic(physx::PxTransform(0, -40, 0));
-//	PxShape* shape2 = physics_->createShape(physx::PxBoxGeometry(10, 10, 10), *gMaterial);
+//	/*solidoEstatico = _physics->createRigidStatic(physx::PxTransform(0, -40, 0));
+//	PxShape* shape2 = _physics->createShape(physx::PxBoxGeometry(10, 10, 10), *gMaterial);
 //	solidoEstatico->attachShape(*shape2);
 //	scene_->addActor(*solidoEstatico);*/
 // }
