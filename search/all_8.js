@@ -6,7 +6,7 @@ var searchData=
   ['initrender_3',['initRender',['../dd/d7b/classvdk__render_1_1RenderManager.html#a7fcfc4d9f54613e84b0da2f8ead558fb',1,'vdk_render::RenderManager']]],
   ['initserializedfields_4',['initSerializedFields',['../d9/d3a/classvdk__EC_1_1MyComponent.html#ad15868a1eac2a5b1e177010459d6c6d5',1,'vdk_EC::MyComponent::initSerializedFields()'],['../d7/d94/classvdk__EC_1_1Serializable.html#ad1cf9ef3f21af678cc7aabeb69e9a6b8',1,'vdk_EC::Serializable::initSerializedFields()']]],
   ['initvariables_5',['initVariables',['../db/d3d/structvdk__scene__loader_1_1ComponentData.html#ace87eb3f3b68d5377e3856e06a131f92',1,'vdk_scene_loader::ComponentData']]],
-  ['inputmanager_6',['InputManager',['../da/d0a/classvdk__input_1_1InputManager.html#a10631249732ce3de3d1b3ddf6024ac67',1,'vdk_input::InputManager::InputManager()'],['../da/d0a/classvdk__input_1_1InputManager.html',1,'vdk_input::InputManager']]],
+  ['inputmanager_6',['InputManager',['../da/d0a/classvdk__input_1_1InputManager.html',1,'vdk_input']]],
   ['instance_7',['Instance',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#a0a14d6a9190f83f50a19520689aae7de',1,'vdk_EC::ComponentFactory']]],
   ['inverse_8',['inverse',['../d1/d44/classvdk__Utils_1_1Katernion.html#ae3177ee12d8dee318e00839e986a4d91',1,'vdk_Utils::Katernion']]],
   ['isactive_9',['isActive',['../d8/de4/structvdk__scene__loader_1_1GameObjectData.html#ae1512dffaba04d7ae3f31293c4336910',1,'vdk_scene_loader::GameObjectData::isActive()'],['../df/db3/classvdk__EC_1_1GameObject.html#a07a2496fd2b7a78769803344d8893594',1,'vdk_EC::GameObject::isActive() const']]],
