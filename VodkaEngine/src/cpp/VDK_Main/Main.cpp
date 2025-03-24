@@ -21,7 +21,7 @@
 #include "EngineCore.h"
 
 
-bool useMainLoop = true;
+bool useMainLoop = false;
 
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();

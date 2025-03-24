@@ -33,7 +33,7 @@ class PxScene;
 
 namespace vdk_physics
 {
-VDK_API enum class BodyType { DYNAMIC, KINEMATIC, STATIC };
+VDK_API enum class RigidBodyType { DYNAMIC, KINEMATIC, STATIC };
 
 VDK_API enum class ShapeType { BOX, SPHERE, CAPSULE };
 

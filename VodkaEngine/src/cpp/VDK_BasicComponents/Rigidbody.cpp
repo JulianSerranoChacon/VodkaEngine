@@ -16,7 +16,7 @@
 vdk_physics::RigidBody::RigidBody() : Component()
 {
 	mMaterial = nullptr;
-	bodyType = vdk_physics::BodyType::DYNAMIC;
+	bodyType = vdk_physics::RigidBodyType::DYNAMIC;
 	mActor = nullptr;
 	/*rigidBodyDynamic = nullptr;
 	rigidBodyStatic = nullptr;*/

@@ -204,6 +204,7 @@ VDK_API physx::PxShape *vdk_physics::PhysicsManager::createShape(const ShapeData
 void vdk_physics::PhysicsManager::onContact(const physx::PxContactPairHeader &pairHeader,
                                             const physx::PxContactPair *pairs, physx::PxU32 nbPairs)
 {
+    bool enter = true;
     if (pairs[0].events & physx::PxPairFlag::eNOTIFY_TOUCH_FOUND) {
         //collision enter
     } else if(pairs[0].events & physx::PxPairFlag::eNOTIFY_TOUCH_LOST)
@@ -214,13 +215,14 @@ void vdk_physics::PhysicsManager::onContact(const physx::PxContactPairHeader &pa
 
 void vdk_physics::PhysicsManager::onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count)
 {
+
 }
 
 // vdk_physics::RigidBody* vdk_physics::PhysicsManager::createRigidBodyDynamic(std::vector<float>
 // pos, std::vector<float> geoB, float mass)
 //{
 //	vdk_physics::RigidBody* solidoDinamico = new vdk_physics::RigidBody();
-//	solidoDinamico->createRigidBody(vdk_physics::BodyType::DYNAMIC, scene_, physics_, gMaterial,
+//	solidoDinamico->createRigidBody(vdk_physics::RigidBodyType::DYNAMIC, scene_, physics_, gMaterial,
 // pos, geoB, mass); 	return solidoDinamico;
 //	//solidoDinamico = physics_->createRigidDynamic(physx::PxTransform(0, 0, 0));
 //
@@ -239,7 +241,7 @@ void vdk_physics::PhysicsManager::onTrigger(physx::PxTriggerPair *pairs, physx::
 // pos, std::vector<float> geoB)
 //{
 //	vdk_physics::RigidBody* solidoEstatico = new vdk_physics::RigidBody();
-//	solidoEstatico->createRigidBody(vdk_physics::BodyType::STATIC, scene_, physics_, gMaterial,
+//	solidoEstatico->createRigidBody(vdk_physics::RigidBodyType::STATIC, scene_, physics_, gMaterial,
 //{ 0,-40,0 }, { 100,10,100 }, 0); 	return solidoEstatico;
 //	/*solidoEstatico = physics_->createRigidStatic(physx::PxTransform(0, -40, 0));
 //	PxShape* shape2 = physics_->createShape(physx::PxBoxGeometry(10, 10, 10), *gMaterial);

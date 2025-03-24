@@ -2,52 +2,66 @@
 #ifndef COLLIDER_H
 #define COLLIDER_H
 
-// incluir macros de exportacion/importacion
-#include "../VDK_EC/Component.h"
-#include "PxRigidBody.h"
+#include <PxSimulationEventCallback.h>
 #include <vector>
 
-namespace physx {
-    class PxRigidActor;
-    class PxRigidDynamic;
-    class PxRigidStatic;
-    class PxPhysics;
-    class PxScene;
-    class PxMaterial;
-    class PxShape;
-}
+#include "../VDK_EC/Component.h"
+
+// #include "PxRigidBody.h"
+
+// incluir macros de exportacion/importacion
+
+namespace physx
+{
+class PxRigidActor;
+class PxRigidDynamic;
+class PxRigidStatic;
+class PxPhysics;
+class PxScene;
+class PxMaterial;
+class PxShape;
+} // namespace physx
 
 namespace vdk_physics
 {
-    enum class ShapeType;
+enum class ShapeType;
 
-    class Collider : public vdk_EC::Component
+class Collider : public vdk_EC::Component, physx::PxSimulationEventCallback
+{
+public:
+    Collider();
+    ~Collider();
+
+    void createCollider(ShapeType form, physx::PxScene *scene, physx::PxPhysics *physics,
+                        physx::PxMaterial *material, physx::PxRigidActor *actor = nullptr);
+
+    void initSerializedFields(
+        std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override
     {
-    public:
-        Collider();
-        ~Collider();
+    }
 
-        void createCollider(ShapeType form, physx::PxScene* scene, physx::PxPhysics* physics,
-            physx::PxMaterial* material, physx::PxRigidActor* actor);
+    /**
+     * @brief cambia el material del shape asociado al collider
+     */
+    void setMaterial(physx::PxMaterial *material);
 
-        void initSerializedFields(
-            std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override
-        {
-        }
+private:
+    physx::PxRigidActor *_mActor;
+    physx::PxMaterial *_mMaterial;
+    ShapeType bodyForm;
 
-        /**
-         * @brief cambia el material del collider
-         */
-        void setMaterial(physx::PxMaterial* material);
+    bool trigger = false;
 
-        physx::PxShape* getShape();
-
-    private:
-        physx::PxRigidActor* mActor;
-        physx::PxShape* shape;
-        physx::PxMaterial* mMaterial;
-        ShapeType bodyForm;
-    };
+    // Heredado vía PxSimulationEventCallback
+    void onConstraintBreak(physx::PxConstraintInfo *constraints, physx::PxU32 count) override;
+    void onWake(physx::PxActor **actors, physx::PxU32 count) override;
+    void onSleep(physx::PxActor **actors, physx::PxU32 count) override;
+    void onContact(const physx::PxContactPairHeader &pairHeader, const physx::PxContactPair *pairs,
+                   physx::PxU32 nbPairs) override;
+    void onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count) override;
+    void onAdvance(const physx::PxRigidBody *const *bodyBuffer,
+                   const physx::PxTransform *poseBuffer, const physx::PxU32 count) override;
+};
 
 } // namespace vdk_physics
 #endif // !COLLIDER_H
