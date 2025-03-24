@@ -93,7 +93,6 @@ VDK_API void RenderManager::initRender()
     initResourceGroups();
 }
 
-
 VDK_API void RenderManager ::renderFrame()
 {
     _root->renderOneFrame(); // Renderiza un frame
@@ -104,14 +103,6 @@ VDK_API RenderManager::~RenderManager()
     _sceneManager->clearScene();
     _root->destroySceneManager(_sceneManager);
     delete _mainWindow;
-    delete _root;
-    _root = nullptr;
-}
-
-VDK_API void RenderManager::free()
-{
-    _sceneManager->clearScene();
-    _root->destroySceneManager(_sceneManager);
     delete _root;
     _root = nullptr;
 }
@@ -182,33 +173,20 @@ VDK_API void RenderManager::setUpMockScene()
     RenderObject *fish = new RenderObject("fish.mesh");
     fish->setScale(3, 3, 3);
     fish->setPos(-60, 0, -30);
-
-        
-        
-    }
+}
 
 
-    VDK_API void RenderManager ::renderFrame()
-    {
-        _root->renderOneFrame(); // Renderiza un frame
-    }
 
-    VDK_API RenderManager::~RenderManager()
-    {
-        free();
-    }
-
-    VDK_API void RenderManager::free()
-    {
-        //si root es nullptr suponemos que hemos liberado ya la memoria y no hace falta liberar nada
-        if (_root == nullptr) return;
-        _camNode->destroyAllChildrenAndObjects();
-        _root->destroySceneManager(_sceneManager);
-        delete _root;
-        _root = nullptr;
-    }
-
-
+VDK_API void RenderManager::free()
+{
+    // si root es nullptr suponemos que hemos liberado ya la memoria y no hace falta liberar nada
+    if(_root == nullptr)
+        return;
+    _camNode->destroyAllChildrenAndObjects();
+    _root->destroySceneManager(_sceneManager);
+    delete _root;
+    _root = nullptr;
+}
 
 VDK_API void RenderManager::updateRenderObjects(float deltaTime)
 {
@@ -219,8 +197,12 @@ VDK_API void RenderManager::updateRenderObjects(float deltaTime)
     }
 }
 
-    
-
+VDK_API void RenderManager::subscribeRenderObject(RenderObject *renderObject)
+{
+    auto it = std::find(_renderObjects.begin(), _renderObjects.end(), renderObject);
+    if(renderObject && it == _renderObjects.end())
+        _renderObjects.push_back(renderObject);
+}
 
 VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
 {

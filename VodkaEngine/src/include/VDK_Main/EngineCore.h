@@ -15,7 +15,7 @@
 
 
 //Test del wrapper de window
-#include "VDK_Render/Window.h"
+#include "VDK_Window/Window.h"
 
 //para leer la configuracion
 #include <iostream>
