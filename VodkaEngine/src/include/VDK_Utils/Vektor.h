@@ -5,7 +5,7 @@
 #define _USE_MATH_DEFINES
 
  #include <OgreVector.h>
- #include <fmod_common.h>
+ //#include <fmod_common.h>
  #include <foundation/PxVec3.h>
 
 //namespace Ogre
@@ -18,7 +18,7 @@
 //class PxVec3;
 //
 //}
-//class FMOD_VECTOR;
+class FMOD_VECTOR;
 
 
 namespace vdk_Utils

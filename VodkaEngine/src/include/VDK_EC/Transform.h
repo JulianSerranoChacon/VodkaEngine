@@ -77,7 +77,7 @@ public:
     /**
      * @brief asigna una rotación relativa al padre
      */
-    VDK_API inline void setRelativeRotation(vdk_Utils::Vektor3& r) { _rotation = r; }
+    VDK_API inline void setRelativeRotation(vdk_Utils::Katernion& r) { _rotation = r; }
 
     /**
      * @brief añade al gameObject como hijo, pero solo si tiene transform
