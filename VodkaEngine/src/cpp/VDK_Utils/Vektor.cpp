@@ -1,8 +1,9 @@
 #include "Vektor.h"
 //#include <CEGUI/CEGUI.h>
 #include <OgreVector.h>
-#include <PxPhysicsAPI.h>
+//#include <PxPhysicsAPI.h>
 #include <fmod.hpp>
+#include <foundation/PxVec3.h>
 
 #include <cmath>
 
