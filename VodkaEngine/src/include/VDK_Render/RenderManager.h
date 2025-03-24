@@ -97,11 +97,11 @@ public:
     //@brief actualiza los renderObjects de la escena
     VDK_API void updateRenderObjects(float deltaTime);
 
-    //@brief suscribe el RenderObject del vector de actualizacion
-    VDK_API void subscribeRenderObject(RenderObject *);
+    ////@brief suscribe el RenderObject del vector de actualizacion
+    //VDK_API void subscribeRenderObject(RenderObject *);
 
-    //@brief desuscribe el RenderObject del vector de actualizacion
-    VDK_API void desubscribeRenderObject(RenderObject *);
+    ////@brief desuscribe el RenderObject del vector de actualizacion
+    //VDK_API void desubscribeRenderObject(RenderObject *);
 
     //@brief Devuelve el puntero al sceneManager de Ogre
     //@return puntero al sceneManager;

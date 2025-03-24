@@ -17,7 +17,7 @@
 #include <OgreShaderGenerator.h>
 
 #include "Window.h"
-#include "RenderObject.h"
+//#include "RenderObject.h"
 #include "CameraComponent.h"
 //#include "GameObject.h"
 
@@ -178,49 +178,49 @@ VDK_API void RenderManager::setUpMockScene()
     // clear scene PERO en situaciones normales tenemos q controlarlos.
 
     // finally, a silly simbad, altamente movible a un script completamente diferente
-    RenderObject *ogro = new RenderObject("Sinbad.mesh");
-    ogro->setPos(0, 0, 0);
-    ogro->setScale(2, 2, 2);
-    ogro->PlayAnimation("Dance", true);
+    //RenderObject *ogro = new RenderObject("Sinbad.mesh");
+    //ogro->setPos(0, 0, 0);
+    //ogro->setScale(2, 2, 2);
+    //ogro->PlayAnimation("Dance", true);
 
-    // Test:crear una athene
-    RenderObject *athene = new RenderObject("athene.mesh");
-    athene->setPos(0, 0, -90);
+    //// Test:crear una athene
+    //RenderObject *athene = new RenderObject("athene.mesh");
+    //athene->setPos(0, 0, -90);
 
-    // Test: Crear un pez
-    RenderObject *fish = new RenderObject("fish.mesh");
-    fish->setScale(3, 3, 3);
-    fish->setPos(-60, 0, -30);
-    fish->PlayAnimation("swim", true);
+    //// Test: Crear un pez
+    //RenderObject *fish = new RenderObject("fish.mesh");
+    //fish->setScale(3, 3, 3);
+    //fish->setPos(-60, 0, -30);
+    //fish->PlayAnimation("swim", true);
 
-    // crear a la miku
-    RenderObject *miku = new RenderObject("obj5mesh.002.mesh");
-    miku->setPos(60, 0, -30);
-    miku->pitch(90);
-    miku->PlayAnimation("my_animation", true);
+    //// crear a la miku
+    //RenderObject *miku = new RenderObject("obj5mesh.002.mesh");
+    //miku->setPos(60, 0, -30);
+    //miku->pitch(90);
+    //miku->PlayAnimation("my_animation", true);
 
-    // crear al minion
-    RenderObject *minion = new RenderObject("Minion.mesh");
-    minion->setPos(-40, -20, -10);
-    minion->setScale(2, 2, 2);
-    minion->PlayAnimation("my_animation", true); 
+    //// crear al minion
+    //RenderObject *minion = new RenderObject("Minion.mesh");
+    //minion->setPos(-40, -20, -10);
+    //minion->setScale(2, 2, 2);
+    //minion->PlayAnimation("my_animation", true); 
 
-    std::vector<vdk_render::Keyframe> keyframes; 
-    keyframes.push_back({0, new Ogre::Vector3(-40, -20, -10), 
-                            new Ogre::Vector3(2, 2, 2),
-                            new Ogre::Quaternion(minion->getNode()->getOrientation())}); 
-    keyframes.push_back({1, new Ogre::Vector3(40, -20, -10), 
-                            new Ogre::Vector3(2, 2, 2),
-                            new Ogre::Quaternion(minion->getNode()->getOrientation())});
-    keyframes.push_back({2, new Ogre::Vector3(-40, -20, -10), 
-                            new Ogre::Vector3(2, 2, 2),
-                            new Ogre::Quaternion(minion->getNode()->getOrientation())});
-    minion->AddKeyframeAnimation("CustomAnimation", 2, keyframes);
-    minion->PlayAnimation("CustomAnimation", true);
+    //std::vector<vdk_render::Keyframe> keyframes; 
+    //keyframes.push_back({0, new Ogre::Vector3(-40, -20, -10), 
+    //                        new Ogre::Vector3(2, 2, 2),
+    //                        new Ogre::Quaternion(minion->getNode()->getOrientation())}); 
+    //keyframes.push_back({1, new Ogre::Vector3(40, -20, -10), 
+    //                        new Ogre::Vector3(2, 2, 2),
+    //                        new Ogre::Quaternion(minion->getNode()->getOrientation())});
+    //keyframes.push_back({2, new Ogre::Vector3(-40, -20, -10), 
+    //                        new Ogre::Vector3(2, 2, 2),
+    //                        new Ogre::Quaternion(minion->getNode()->getOrientation())});
+    //minion->AddKeyframeAnimation("CustomAnimation", 2, keyframes);
+    //minion->PlayAnimation("CustomAnimation", true);
 
-    RenderObject *shrek = new RenderObject("Ecelon_Ecelon_Shrek.mesh");
-    shrek->setPos(-40, -20, -70);
-    shrek->setScale(0.5, 0.5, 0.5);
+    //RenderObject *shrek = new RenderObject("Ecelon_Ecelon_Shrek.mesh");
+    //shrek->setPos(-40, -20, -70);
+    //shrek->setScale(0.5, 0.5, 0.5);
     //shrek->PlayAnimation("my_animation", true); 
     
 
@@ -228,26 +228,26 @@ VDK_API void RenderManager::setUpMockScene()
 
 VDK_API void RenderManager::updateRenderObjects(float deltaTime)
 {
-    int i = 0;
+    /*int i = 0;
     for(RenderObject *renderObject : _renderObjects)
     {
         renderObject->Update(deltaTime);
-    }
+    }*/
 }
 
-VDK_API void RenderManager::subscribeRenderObject(RenderObject *renderObject)
-{
-    auto it = std::find(_renderObjects.begin(), _renderObjects.end(), renderObject);
-    if(renderObject && it == _renderObjects.end())
-        _renderObjects.push_back(renderObject);
-}
+//VDK_API void RenderManager::subscribeRenderObject(RenderObject *renderObject)
+//{
+//    auto it = std::find(_renderObjects.begin(), _renderObjects.end(), renderObject);
+//    if(renderObject && it == _renderObjects.end())
+//        _renderObjects.push_back(renderObject);
+//}
 
-VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
-{
-    auto it = std::remove(_renderObjects.begin(), _renderObjects.end(), renderObject);
-    if(it != _renderObjects.end())
-        _renderObjects.erase(it, _renderObjects.end());
-}
+//VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
+//{
+//    auto it = std::remove(_renderObjects.begin(), _renderObjects.end(), renderObject);
+//    if(it != _renderObjects.end())
+//        _renderObjects.erase(it, _renderObjects.end());
+//}
 
 VDK_API void RenderManager::createMainCamera()
 {

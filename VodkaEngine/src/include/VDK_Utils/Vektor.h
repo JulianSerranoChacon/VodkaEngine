@@ -96,6 +96,12 @@ namespace vdk_Utils
         //@param other Vector con el que se va a obtener el vector perpendicular.
         Vektor3 perpendicular(const Vektor3 &other) const;
 
+        //para pasar de uno a otro
+        inline Ogre::Vector3 toOgreVec() 
+        {   
+            return Ogre::Vector3(_x, _y, _z);
+        }
+
         // Operadores
 
         // @brief Operador de asignación de vectores.
