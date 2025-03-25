@@ -122,17 +122,17 @@ public:
      * @brief Devuelve la instancia del singleton, si no hay, devuelve nullptr
      * @return Instancia de singeltone, si no hay, devuelve nullptr
      */
-    static PhysicsManager *getInstance();
+    VDK_API static PhysicsManager *getInstance();
 
     /**
      * @brief inicializa la instancia y los recursos que necesite el singleton
      */
-    static void init();
+    VDK_API static void init();
 
     /**
      * @brief destruye la instancia y libera los recursos que se hayan usado
      */
-    static void close();
+    VDK_API static void close();
 
     //@brief Inicializa la escena o escenas de fisicas de PhysX
     VDK_API void initPhysics();

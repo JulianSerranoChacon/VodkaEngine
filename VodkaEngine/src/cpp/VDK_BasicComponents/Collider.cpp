@@ -99,7 +99,7 @@ void vdk_physics::Collider::onContact(const physx::PxContactPairHeader &pairHead
                                    ? other->is<physx::PxRigidDynamic>()->getLinearVelocity()
                                    : physx::PxVec3(physx::PxZero);
 
-        physx::PxVec3 velocity = other->is<physx::PxRigidDynamic>()
+        physx::PxVec3 angular = other->is<physx::PxRigidDynamic>()
                                    ? other->is<physx::PxRigidDynamic>()->getAngularVelocity()
                                    : physx::PxVec3(physx::PxZero);
 
