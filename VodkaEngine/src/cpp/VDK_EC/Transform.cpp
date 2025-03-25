@@ -43,7 +43,7 @@ VDK_API void Transform::setAbsoluteScale(vdk_Utils::Vektor3& s)
         _scale = s;
 }
 
-VDK_API vdk_Utils::Katernion Transform::getAbsoluteRotation()
+ vdk_Utils::Katernion Transform::getAbsoluteRotation()
 {
     if(_parent != nullptr)
     {
@@ -52,7 +52,7 @@ VDK_API vdk_Utils::Katernion Transform::getAbsoluteRotation()
     return _rotation;
 }
 
-VDK_API void Transform::setAbsoluteRotation(vdk_Utils::Katernion &r)
+ void Transform::setAbsoluteRotation(vdk_Utils::Katernion &r)
 {
     if(_parent != nullptr)
     {
@@ -61,7 +61,7 @@ VDK_API void Transform::setAbsoluteRotation(vdk_Utils::Katernion &r)
         _rotation = r;
 }
 
- VDK_API void Transform::addChild(GameObject *g)
+  void Transform::addChild(GameObject *g)
 {
     if(g != nullptr)
     {
@@ -85,7 +85,7 @@ VDK_API void Transform::setAbsoluteRotation(vdk_Utils::Katernion &r)
     }
 }
 
- VDK_API bool Transform::derregisterChild(GameObject *g)
+  bool Transform::derregisterChild(GameObject *g)
 {
     if(g != nullptr && !_children.empty())
     {
@@ -113,7 +113,7 @@ VDK_API void Transform::setAbsoluteRotation(vdk_Utils::Katernion &r)
     return false;
 }
 
-VDK_API void Transform::onDestroy()
+void Transform::onDestroy()
 {
     for(auto t : _children)
     {

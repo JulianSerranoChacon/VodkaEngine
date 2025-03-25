@@ -12,7 +12,8 @@
 #include <string>
 #include <unordered_map>
 #include <OgrePrerequisites.h>
-#include "../VDK_EC/Component.h"
+#include "VDK_EC/Component.h"
+
 namespace Ogre
 {
 class SceneNode;
@@ -61,7 +62,7 @@ public:
     //@brief se actualiza la posición del objeto para el renderizado, cogiéndola del transform
     void lateUpdate() override;
 
-    void onEnable() override;
+    void onEnable() ;
 
     void onDisable() override;
 
