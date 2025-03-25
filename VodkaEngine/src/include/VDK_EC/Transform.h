@@ -93,15 +93,15 @@ public:
      */
     VDK_API inline Transform *getParent() { return _parent; }
 
-    VDK_API inline void onDisable() override { setActiveAllChildren(false); };
+    VDK_API  void onDisable() override { setActiveAllChildren(false); };
 
-    VDK_API inline void onEnable() override { setActiveAllChildren(true); };
+    VDK_API  void onEnable() { };
 
     VDK_API void onDestroy() override;
 
 
 protected:
-    Transform(vdk_Utils::Vektor3 &pos)
+    VDK_API Transform(vdk_Utils::Vektor3 &pos)
         : _position(pos.getX(), pos.getY(), pos.getZ()) {}; // Etc etc en cuanto haya vector será pos = vector(0), scale = vector(1)
                             // y los cuaterniones nada
 
@@ -119,11 +119,11 @@ private:
     /**
      * @brief activa o desactiva a sus hijos en la jerarquía
      */
-    void setActiveAllChildren(bool active);
+    VDK_API void setActiveAllChildren(bool active);
     /**
      * @brief asigna a su padre. Se llama desde setChildren, y no se puede llamar desde fuera.
      */
-    inline void setParent(Transform *t) { _parent = t; };
+    VDK_API inline void setParent(Transform *t) { _parent = t; };
 
     /**
      * @brief borra todos sus hijos

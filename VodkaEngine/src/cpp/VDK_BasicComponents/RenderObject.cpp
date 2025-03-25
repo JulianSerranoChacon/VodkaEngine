@@ -1,5 +1,5 @@
 #include "RenderObject.h"
-#include "../VDK_Render/RenderManager.h"
+#include "VDK_Render/RenderManager.h"
 
 #include <iostream>
 
@@ -11,17 +11,20 @@
 #include <OgreKeyFrame.h>
 
 
-#include <../VDK_Utils/Vektor.h>
-#include <../VDK_Utils/Katernion.h>
-#include <../VDK_EC/GameObject.h>
-#include <../VDK_EC/Transform.h>
+#include <VDK_Utils/Vektor.h>
+#include <VDK_Utils/Katernion.h>
+#include <VDK_EC/Transform.h>
+
+
+#include <VDK_EC/Scene.h>
+
 
 namespace vdk_basic_components
 {
 
 void RenderObject::start()
 {
-    _rdrManager = vdk_render::RenderManager::getInstance();
+    //_rdrManager = vdk_render::RenderManager::getInstance();
     Ogre::SceneManager *sM = _rdrManager->getSceneManager();
 
     _OgreEnt = sM->createEntity(_meshName);

@@ -24,7 +24,17 @@
 namespace vdk_render
 {
 
-RenderManager *RenderManager::instance = nullptr;
+VDK_API RenderManager *RenderManager::instance = nullptr;
+
+VDK_API RenderManager *RenderManager::getInstance()
+{
+    // If the instance doesn't exist, create it
+    if(instance == nullptr)
+    {
+        instance = new RenderManager();
+    }
+    return instance;
+}
 
 VDK_API RenderManager::RenderManager()
 {

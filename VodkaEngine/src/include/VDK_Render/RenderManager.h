@@ -67,15 +67,7 @@ VDK_API class RenderManager
 {
 public:
     //@brief para acceder a la instancia del Singleton
-    VDK_API static RenderManager *getInstance()
-    {
-        // If the instance doesn't exist, create it
-        if(instance == nullptr)
-        {
-            instance = new RenderManager();
-        }
-        return instance;
-    }
+    VDK_API static RenderManager *getInstance();
 
     VDK_API RenderManager();
 
@@ -132,7 +124,7 @@ private:
     vdk_EC::GameObject *_mainCamera;
     Window *_mainWindow;
 
-    static RenderManager *instance;
+    VDK_API static RenderManager *instance;
 };
 } // namespace vdk_render
 
