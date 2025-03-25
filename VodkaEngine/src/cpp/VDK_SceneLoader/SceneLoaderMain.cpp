@@ -28,9 +28,9 @@ namespace vdk_scene_loader {
 
 		const char* PREFABS_PATH = "assets/prefabs/prefabsList.lua";
 
-		SceneCreator sc = SceneCreator(SCENE_PATH, PREFABS_PATH, scene);
+		SceneCreator sc = SceneCreator(SCENE_PATH, PREFABS_PATH);
 
-		sc.DeserializeCreateAndInitialitate();
+		sc.deserializeCreateAndInitialitate();
 
 
 	}
