@@ -26,7 +26,7 @@ vdk_physics::RigidBody::~RigidBody()
 {
 }
 
-void vdk_physics::RigidBody::createRigidBody(BodyType type, physx::PxScene* scene, physx::PxPhysics* physics, physx::PxMaterial* material, std::vector<float> pos, std::vector<float> geoB, float mass)
+void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, physx::PxScene* scene, physx::PxPhysics* physics, physx::PxMaterial* material, std::vector<float> pos, std::vector<float> geoB, float mass)
 {
 
 	/*if (rigidBodyDynamic) {
@@ -44,7 +44,7 @@ void vdk_physics::RigidBody::createRigidBody(BodyType type, physx::PxScene* scen
 	}
 
 	switch (type) {
-	case BodyType::DYNAMIC: {
+	case RigidBodyType::DYNAMIC: {
 		/*rigidBodyDynamic = physics->createRigidDynamic(physx::PxTransform(pos[0], pos[1], pos[2]));
 
 		physx::PxShape* shape = physics->createShape(physx::PxBoxGeometry(geoB[0], geoB[1], geoB[2]), *material);
@@ -63,7 +63,7 @@ void vdk_physics::RigidBody::createRigidBody(BodyType type, physx::PxScene* scen
 		//static_cast<physx::PxRigidDynamic*>(solidoDinamico)->;
 		break;
 		}
-	case BodyType::KINEMATIC: {
+	case RigidBodyType::KINEMATIC: {
 		//rigidBodyDynamic = physics->createRigidDynamic(physx::PxTransform(pos[0], pos[1], pos[2]));
 
 		//physx::PxShape* shape = physics->createShape(physx::PxBoxGeometry(geoB[0], geoB[1], geoB[2]), *material);
@@ -81,7 +81,7 @@ void vdk_physics::RigidBody::createRigidBody(BodyType type, physx::PxScene* scen
 		static_cast<physx::PxRigidDynamic*>(mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eKINEMATIC, true);
 		break;
 		}
-	case BodyType::STATIC: {
+	case RigidBodyType::STATIC: {
 		/*rigidBodyStatic = physics->createRigidStatic(physx::PxTransform(pos[0], pos[1], pos[2]));
 		physx::PxShape* shape = physics->createShape(physx::PxBoxGeometry(geoB[0], geoB[1], geoB[2]), *material);
 		rigidBodyStatic->attachShape(*shape);
@@ -99,13 +99,13 @@ void vdk_physics::RigidBody::createRigidBody(BodyType type, physx::PxScene* scen
 
 void vdk_physics::RigidBody::addForce(float fX, float fY, float fZ)
 {
-	if (bodyType == BodyType::DYNAMIC || bodyType == BodyType::KINEMATIC)
+	if (bodyType == RigidBodyType::DYNAMIC || bodyType == RigidBodyType::KINEMATIC)
 		static_cast<physx::PxRigidDynamic*>(mActor)->addForce({ fX,fY,fZ }, physx::PxForceMode::eIMPULSE);
 }
 
 void vdk_physics::RigidBody::setVelocity(float fX, float fY, float fZ)
 {
-	if (bodyType == BodyType::DYNAMIC || bodyType == BodyType::KINEMATIC)
+	if (bodyType == RigidBodyType::DYNAMIC || bodyType == RigidBodyType::KINEMATIC)
 		static_cast<physx::PxRigidDynamic*>(mActor)->setLinearVelocity({ fX,fY,fZ });
 	else
 		static_cast<physx::PxRigidStatic*>(mActor)->setGlobalPose({ fX,fY,fZ });
@@ -113,13 +113,13 @@ void vdk_physics::RigidBody::setVelocity(float fX, float fY, float fZ)
 
 void vdk_physics::RigidBody::setAngularVelocity(float fX, float fY, float fZ)
 {
-	if (bodyType == BodyType::DYNAMIC || bodyType == BodyType::KINEMATIC)
+	if (bodyType == RigidBodyType::DYNAMIC || bodyType == RigidBodyType::KINEMATIC)
 		static_cast<physx::PxRigidDynamic*>(mActor)->setAngularVelocity({ fX,fY,fZ });
 }
 
 void vdk_physics::RigidBody::setMass(float mass)
 {
-	if (bodyType == BodyType::DYNAMIC || bodyType == BodyType::KINEMATIC)
+	if (bodyType == RigidBodyType::DYNAMIC || bodyType == RigidBodyType::KINEMATIC)
 		static_cast<physx::PxRigidDynamic*>(mActor)->setMass(mass);
 }
 
@@ -128,7 +128,7 @@ void vdk_physics::RigidBody::setMaterial(physx::PxMaterial* material)
 	mMaterial = material;
 }
 
-void vdk_physics::RigidBody::setBodyType(BodyType type)
+void vdk_physics::RigidBody::setBodyType(RigidBodyType type)
 {
 	bodyType = type;
 }
@@ -148,7 +148,7 @@ float vdk_physics::RigidBody::getMass()
 	return static_cast<physx::PxRigidDynamic*>(mActor)->getMass();
 }
 
-vdk_physics::BodyType vdk_physics::RigidBody::getBodyType()
+vdk_physics::RigidBodyType vdk_physics::RigidBody::getBodyType()
 {
 	return bodyType;
 }

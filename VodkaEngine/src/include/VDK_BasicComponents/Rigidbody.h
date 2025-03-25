@@ -21,7 +21,7 @@ namespace vdk_physics
 {
 
 
-enum class BodyType;
+enum class RigidBodyType;
 
 class RigidBody : public vdk_EC::Component
 {
@@ -29,7 +29,7 @@ public:
     RigidBody();
     ~RigidBody();
 
-    void createRigidBody(BodyType type, physx::PxScene* scene, physx::PxPhysics* physics,
+    void createRigidBody(RigidBodyType type, physx::PxScene* scene, physx::PxPhysics* physics,
     physx::PxMaterial* material, std::vector<float> pos, std::vector<float> geoB, float mass);
 
     void initSerializedFields(
@@ -77,7 +77,7 @@ public:
     /**
      * @brief cambia el tipo de cuerpo del rigidBody, después es necesario volver a crear el rigidBody para aplicar los cambios
      */
-    void setBodyType(BodyType type);
+    void setBodyType(RigidBodyType type);
 
     /**
      * @brief devuelve la velocidad lineal del rigidBody en un vector
@@ -94,7 +94,7 @@ public:
      */
     float getMass();
 
-    BodyType getBodyType();
+    RigidBodyType getBodyType();
 
     physx::PxRigidActor *getActor();
 
@@ -103,7 +103,7 @@ private:
     /*physx::PxRigidDynamic *rigidBodyDynamic;
     physx::PxRigidStatic *rigidBodyStatic;*/
     physx::PxMaterial *mMaterial;
-    BodyType bodyType;
+    RigidBodyType bodyType;
 };
 
 } // namespace vdk_physics
