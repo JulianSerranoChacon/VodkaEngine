@@ -19,7 +19,6 @@ namespace vdk_EC {
 //forward declaration
 class Scene;
 class Component;
-class Component_UI;
 
 
 //importante: final, ya que no queremos que se herede de esta clase
@@ -71,7 +70,7 @@ public:
 	/**
 	* @brief devuelve el puntero al componente si el GameObject lo tiene, nullptr en otro caso
 	*/
-	inline Component* getComponent(std::string const& typeName);
+	Component* getComponent(std::string const& typeName);
 
 	/**
 	* @brief devuelve true si el GameObject tiene el componente, false en otro caso
@@ -102,6 +101,14 @@ public:
 	* Cambia el estado de activacion de los hijos de este GameObject (si los tiene)
 	*/
 	inline void setActive(bool b);
+
+	/**
+    * @brief cambia el estado de activacion en jerarquía del GameObject
+    *
+    * Puede llamar a onEnable()/onDisable() de sus componentes
+    * Cambia el estado de activacion en jerarquía de los hijos de este GameObject (si los tiene)
+    */
+	inline void setActiveInHierarchy(bool b);
 
 	/**
 	* @brief devuelve si el objeto esta activado (sin tener en cuenta la jerarquia)
@@ -141,7 +148,7 @@ private:
 	Scene* _scene = nullptr;
 
 	//identificador unico, para busquedas rapidas en la escena
-	const uid_t _uid = UID_Manager::getUID();
+	uid_t _uid = UID_Manager::getUID();
 
 	//alive para eliminar el objeto, active solo lo desactiva en la escena
 	//por defecto los inicializamos con true
@@ -158,8 +165,6 @@ public:
 	//para que pueda acceder a _scene
 	friend Component;
 
-	//para que pueda acceder a _scene
-	friend Component_UI;
 };
 
 

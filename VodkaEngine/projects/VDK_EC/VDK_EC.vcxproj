@@ -92,13 +92,13 @@
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_EC\Component.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\ComponentFactory.h" />
-    <ClInclude Include="..\..\src\include\VDK_EC\Component_UI.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Defs.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\EC_Main.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\GameObject.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Scene.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Serializable.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\SerializedObject.h" />
+    <ClInclude Include="..\..\src\include\VDK_EC\Transform.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\UID_Manager.h" />
   </ItemGroup>
   <ItemGroup>
@@ -107,12 +107,16 @@
     <ClCompile Include="..\..\src\cpp\VDK_EC\GameObject.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\Scene.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\SerializedObject.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_EC\Transform.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\UID_Manager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cpp.hint" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

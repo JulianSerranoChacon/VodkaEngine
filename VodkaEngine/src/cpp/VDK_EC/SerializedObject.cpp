@@ -5,14 +5,17 @@
 
 
 namespace vdk_EC {
+	SerializedObject::SerializedObject()
+		:basic(false){
 
 
-SerializedObject::SerializedObject(bool basic, std::optional<BasicTypes> value, std::optional<AttributesMap> map)
-	:basic(basic), value(value),map(map) //implementar move semantics?
-{
 
-}
+	}
+	SerializedObject::SerializedObject(bool basic, std::optional<BasicTypes> valueAux, std::optional<AttributesMap> map)
+	:basic(basic), value(valueAux), map(map){ //implementar move semantics?
 
+
+	}
 
 
 }
