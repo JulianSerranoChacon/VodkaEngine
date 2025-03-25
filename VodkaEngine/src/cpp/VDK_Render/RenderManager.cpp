@@ -18,7 +18,6 @@
 
 #include "Window.h"
 //#include "RenderObject.h"
-#include "CameraComponent.h"
 //#include "GameObject.h"
 
 namespace vdk_render
