@@ -172,11 +172,13 @@
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsMain.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\CameraComponent.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\LightComponent.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\RenderObject.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\BasicComponentsMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\CameraComponent.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\LightComponent.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\RenderObject.cpp" />
   </ItemGroup>
   <ItemGroup>
