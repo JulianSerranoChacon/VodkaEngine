@@ -9,6 +9,7 @@
 #include "VDK_Time.h"
 
 
+#include "VDK_Sound/SoundManager.h"
 
 
 namespace vdk_main {
@@ -59,6 +60,9 @@ namespace vdk_main {
         //INIT INPUT
         vdk_input::InputManager::init(window);
         vdk_input::InputManager::getInstance()->generateDefaultActionMap();
+
+        vdk_sound::SoundManager::init();
+
     }
 
     void EngineCore::initComponentFactory()
@@ -173,6 +177,7 @@ namespace vdk_main {
             }
             
             handleEvents();
+            vdk_sound::SoundManager::getInstance()->update();
 
             update();
             lateUpdate();
@@ -203,6 +208,8 @@ namespace vdk_main {
 
         // free render
         vdk_render::RenderManager::getInstance()->free();
+
+        vdk_sound::SoundManager::free();
 
     }
 

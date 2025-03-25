@@ -17,6 +17,9 @@ namespace vdk_sound{
 */
 
 
+
+SoundManager* SoundManager::_instance = nullptr;
+
 void SoundManager::init()
 {
     if(_instance == nullptr)
