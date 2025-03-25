@@ -62,14 +62,14 @@
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
     <LibraryPath>$(SolutionDir)lib\VDK_Render;$(LibraryPath)</LibraryPath>
-    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_EC\;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
     <LibraryPath>$(SolutionDir)lib\VDK_Render;$(LibraryPath)</LibraryPath>
-    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_EC\;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -118,7 +118,7 @@
       <PreprocessorDefinitions>EXPORTING_LIB;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(SolutionDir)src\include\$(ProjectName)\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src\include\$(ProjectName)\;$(SolutionDir)src\include\VDK_EC\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
@@ -138,7 +138,7 @@
       <PreprocessorDefinitions>EXPORTING_LIB;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(SolutionDir)src\include\$(ProjectName)\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src\include\$(ProjectName)\;$(SolutionDir)src\include\VDK_EC\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
@@ -152,13 +152,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\src\cpp\VDK_Render\CameraComponent.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Render\OgreSGTechniqueResolverListener.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Render\RenderMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Render\RenderManager.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\src\include\VDK_Render\CameraComponent.h" />
     <ClInclude Include="..\..\src\include\VDK_Render\OgreSGTechniqueResolverListener.h" />
     <ClInclude Include="..\..\src\include\VDK_Render\RenderMain.h" />
     <ClInclude Include="..\..\src\include\VDK_Render\RenderManager.h" />

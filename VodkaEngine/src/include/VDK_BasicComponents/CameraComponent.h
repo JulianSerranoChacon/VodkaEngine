@@ -9,6 +9,8 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include "VDK_EC/Component.h"
+
 namespace Ogre
 {
 class Camera;
@@ -17,24 +19,24 @@ class SceneNode;
 
 namespace vdk_EC
 {
-class Component;
+
 }
 
-namespace vdk_render
+namespace vdk_basic_components
 {
 
-VDK_API class CameraComponent { /*vdk_EC::Component
+VDK_API class CameraComponent : vdk_EC::Component
 {
 public:
-    VDK_API CameraComponent();
+    VDK_API CameraComponent() {}
 
-    VDK_API ~CameraComponent();
+    VDK_API ~CameraComponent() {}
 
-    virtual void update override();
+    //virtual void update override();
 
 private:
     Ogre::Camera *_cam = nullptr;
-    Ogre::SceneNode *_camSceneNode = nullptr;*/
+    Ogre::SceneNode *_camSceneNode = nullptr;
 };
 
 }
