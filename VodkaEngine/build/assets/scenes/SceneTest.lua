@@ -29,26 +29,6 @@ Scene = {
     
                     }
     
-                },
-                C1 = {
-    
-                    className = "class TestComponent",
-                    isEnable = true,
-                    id = 2, --Identificador unico componente
-    
-                    initializationVariables = {
-    
-                        {name = "velocity", value = 22.432, type0 = "float" },
-                        {name = "name", value = "nombreCosa", type0 = "string"},
-                        {name = "isReady", value = false, type0 = "bool"},
-                        {name = "jumpForce", value = 3, type0 = "int"},
-                        {name = "position", value = {12, 45, 67}, type0 = "vector", type1 = "int"},
-                        {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"},
-                        {name = "mapTest", value = {{name = "As", value = 7}, {name = "Bs", value = 8}}, type0 = "map", type1 = "int"},
-                        {name = "characteristics", value = { {name = "high", value = 5, type0 = "int"},{name = "armPosition", value = {4, 6, 7}, type0 = "vector", type1 = "int"}}, type0 = "struct"}
-    
-                    }
-    
                 }
     
             }

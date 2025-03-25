@@ -17,7 +17,7 @@
 #include "EngineCore.h"
 
 
-bool useMainLoop = false;
+bool useMainLoop = true;
 
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();
@@ -52,7 +52,6 @@ void dirtyTest()
 
     vdk_basic_components::helloBasicComponents();
 
-    vdk_input::InputManager input;
     //vdk_EC::helloEC();
 
 
@@ -64,14 +63,23 @@ void dirtyTest()
     vdk_scene_loader::helloSceneLoader();
 
 
+    //vdk_input::InputManager input;
 
-    vdk_render::RenderManager* render;
-    render = vdk_render::RenderManager::getInstance();
+    //std::cout << "Hello world from main module (executable)!!!" << '\n';
 
-    input.init(render->getWindow());
 
-    render->initRender();    //lo inicializamos
-    render->setUpMockScene();    //solo para q se vea alguna escena
+    //input.init();
+    //vdk_UI::helloUI();
+
+
+    //vdk_render::RenderManager* render;
+    //render = vdk_render::RenderManager::getInstance();
+
+    ////TEMP: pasa la ventana al render de ogre
+    //render->setWindowHandle(input.getWindowHandle());
+
+    //render->initRender();    //lo inicializamos
+    //render->setUpMockScene();    //solo para q se vea alguna escena
     //vdk_render::helloRender();
 
     ///*
@@ -86,26 +94,26 @@ void dirtyTest()
 
     //vdk_EC::helloEC();
 
+    ////input.init();
+
 
     /*std::ifstream file("Assets/fichero.txt");
     while (true)
     sound.addSound("Assets/Sonidos/afilador.wav", "afilador", vdk_sound::SOUNDMODE::BIDIMENSIONAL,
                    true);
     sound.playSound("afilador");
-    std::ifstream file("Assets/fichero.txt");*/
-    auto lastTime = std::chrono::high_resolution_clock::now();
+    std::ifstream file("Assets/fichero.txt");
     while(!input.getQuit())
     {
         auto currentTime = std::chrono::high_resolution_clock::now();
         double deltaTime = (currentTime - lastTime).count();
         // convertimos el tiempo de microsegudnos a segundos
-        deltaTime = deltaTime / 1000000000.0f;
+        deltaTime = deltaTime / 1000000000;
         lastTime = currentTime; 
 
         input.update();
         render->renderFrame();
-        //sound.update();
-        render->updateRenderObjects(deltaTime);
+        sound.update();
     }
-    
+    */
 }

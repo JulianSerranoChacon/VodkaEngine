@@ -57,14 +57,14 @@ namespace vdk_main {
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
         //INIT INPUT
-        _input.init(window);
-
+        vdk_input::InputManager::init(window);
+        vdk_input::InputManager::getInstance()->generateDefaultActionMap();
     }
 
     void EngineCore::initComponentFactory()
     {
         //creacion del singleton de ComponentFactory
-        vdk_EC::ComponentFactory::init();
+        _componentFactory = new vdk_EC::ComponentFactory();
     }
 
     void EngineCore::registerEngineComponents()
@@ -142,7 +142,8 @@ namespace vdk_main {
         _running = true;
 
         //bucle principal
-        while (_running) {
+        while(_running && !vdk_input::InputManager::getInstance()->getQuit())
+        {
 
             lastTime = currTime;
             currTime = std::chrono::high_resolution_clock::now();
@@ -187,7 +188,7 @@ namespace vdk_main {
     {
         //borrar el singleton de ComponentFactory
         //IMPORTANTE: debe hacerse antes de liberar la dll
-        vdk_EC::ComponentFactory::close();
+        delete _componentFactory;
     }
 
     void EngineCore::freeDll()
@@ -198,8 +199,7 @@ namespace vdk_main {
 
     void EngineCore::freeModules()
     {
-        // free input
-        _input.free();
+        vdk_input::InputManager::close();
 
         // free render
         vdk_render::RenderManager::getInstance()->free();
@@ -225,11 +225,6 @@ namespace vdk_main {
         vdk_scene_loader::SceneCreator sceneCreator(sceneFile.c_str(), scene);
 
 
-        //inicializar la escena
-        //sceneCreator.DeserializeCreateAndInitialitate();
-        //sceneCreator.AwakeStartAndEnable();
-
-
     }
 
 #pragma region Metodos bucle principal
@@ -237,7 +232,7 @@ namespace vdk_main {
     void EngineCore::handleEvents()
     {
         //llamar al update del input manager
-        _input.update();
+        vdk_input::InputManager::getInstance()->update();
     }
 
     void EngineCore::update()
