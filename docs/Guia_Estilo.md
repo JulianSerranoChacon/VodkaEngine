@@ -279,3 +279,83 @@ En cuanto a los métodos simples , no se usará en métodos recursivos, que cuen
 Se evitará lo máximo posible el uso de las macros, excepto en casos en los que sea estrictamente necesario.
 
 Se toma como referencia la [guia de estilo de C++ de google](https://google.github.io/styleguide/cppguide.html#Friends) realizando ciertas modificaciones que se ajustan al desarrollo de videojuegos
+
+## 12. Singletons
+
+Ejemplo de codigo de singletons basico:
+
+Nota: init() y close() pueden lanzar excepciones en su creacion/liberacion de recursos segun el caso.
+
+``` cpp
+//.h
+
+class SingletonClass{
+
+private: 
+
+  //constructor y destructor privados, es singleton
+  SingletonClass() = default;
+  ~SingletonClass() = default;
+
+  //inicialiazado en el cpp
+  static SingletonClass* _instance;
+
+
+public:
+  
+  /**
+  * @brief devuelve la instancia del singleton, si no hay, devuelve nullptr
+  */
+  static SingletonClass* getInstance();
+
+  /**
+  * @brief crea la instancia y los recursos que necesite el singleton
+  */
+  static void init();
+
+  /**
+  * @brief destruye la instancia y libera los recursos que se hayan usado
+  */
+  static void close();
+
+}
+
+```
+
+
+``` cpp
+//.cpp
+
+//inicializacion en nullptr
+SingletonClass* SingletonClass::_instance = nullptr;
+
+
+SingletonClass* SingletonClass::getInstance()
+{
+  return _instance;
+}
+
+void SingletonClass::init()
+{
+  if (_instance == nullptr) {
+      _instance = new SingletonClass();
+
+      //inicializaciones necesarias...
+  
+  }
+}
+
+void SingletonClass::close()
+{
+  if (_instance != nullptr) {
+
+      //liberaciones necesarias...
+
+
+      delete _instance;
+      _instance = nullptr;
+  } 
+}
+
+
+```
