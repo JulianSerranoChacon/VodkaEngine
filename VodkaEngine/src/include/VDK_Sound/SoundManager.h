@@ -57,7 +57,7 @@ namespace vdk_sound {
         public:
             /**
              * @brief Pausa o reanuda el canal
-             * @param paused Estado de pausa (true = , false = )
+             * @param paused Estado de pausa (true = pausado, false = en ejecucion)
              */
             VDK_API void pauseChannel(bool paused);
 
@@ -139,14 +139,14 @@ namespace vdk_sound {
 
         /**
         * @brief Metodo encargado de modificar el volumen para un grupo de canales
-        * @param newVol Nuevo volumen. En escala [NECESITA INVESTIGACION]
+        * @param newVol Nuevo volumen. En escala logaritmica
         * @param channelGroup Indice del grupo en _channelGroupList. Por defecto su padre es _defaultGroup
         */
         VDK_API void channelGroupVolume(float newVol, int channelGroup = -1);
 
         /**
         * @brief Metodo encargado de pausar grupos de canales
-        * @param pause Estado de pausa (true = , false = )
+        * @param pause Estado de pausa (true = pausado, false = en ejecucion)
         * @param channelGroup Indice del grupo en _channelGroupList. Por defecto su padre es _defaultGroup
         */
         VDK_API void pauseGroup(bool pause, int channelGroup = -1);
