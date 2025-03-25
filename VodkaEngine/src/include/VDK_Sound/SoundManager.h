@@ -55,18 +55,17 @@ namespace vdk_sound {
         friend class SoundManager;
 
         public:
-
             /**
              * @brief Pausa o reanuda el canal
              * @param paused Estado de pausa (true = , false = )
              */
-            void pauseChannel(bool paused);
+            VDK_API void pauseChannel(bool paused);
 
             /**
              * @brief Cambia el sonido del canal 
              * @param newVol Establece el nuevo volumen a este valor
              */
-            void channelVolume(float newVol);
+            VDK_API void channelVolume(float newVol);
         private: 
             VDK_Channel();
             FMOD::Channel* _ch;

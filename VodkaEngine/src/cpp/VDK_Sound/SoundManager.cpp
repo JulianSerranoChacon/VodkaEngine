@@ -82,19 +82,20 @@ void SoundManager::playSound(std::string soundId, VDK_Channel **channel, int cha
         return;
 
     FMOD_RESULT result;
-    VDK_Channel *vchannel = new VDK_Channel();
+    FMOD::Channel* fChannel;
 
     if(chanGroup < 0){
 
-        result = _system->playSound(_soundMap[soundId], _defaultGroup, false, &vchannel->_ch);
+        result = _system->playSound(_soundMap[soundId], _defaultGroup, false, &fChannel);
 
     } else {
     
-        result = _system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &vchannel->_ch);
+        result = _system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &fChannel);
 
     }
 
-    channel = &vchannel;
+    (*channel) = new VDK_Channel();
+    (*channel)->_ch = fChannel;
     
     errorCheck(result);
 
