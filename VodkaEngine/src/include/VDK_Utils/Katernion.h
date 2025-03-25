@@ -22,9 +22,14 @@ public:
     //@brief crea un quaternion a partir de cuatro números
     Katernion(float e, float x, float y, float z) : _e(e), _x(x), _y(y), _z(z) {};
 
+    //@brief crea un quaternion a partir de cuatro números
     Katernion(const Ogre::Quaternion&);
 
+    //@brief crea un quaternion a partir de cuatro números
     Katernion(const physx::PxQuat&);
+
+    //@brief crea un quaternion a partir de un vector de rotaciones de Euler(en grados)
+    Katernion(float roll, float pitch, float yaw);
 
     Ogre::Quaternion toOgreQuat();
 
