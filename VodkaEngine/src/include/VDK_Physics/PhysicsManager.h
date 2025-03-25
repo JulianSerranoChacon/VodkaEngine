@@ -189,8 +189,6 @@ public:
 private:
     PhysicsManager() = default;
 
-    ~PhysicsManager() = default;
-
     VDK_API physx::PxShape *createShape(const ShapeData &data, const MaterialData& material = MaterialData());
 
     static PhysicsManager *_instance;
