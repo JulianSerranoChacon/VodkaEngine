@@ -17,6 +17,7 @@
 
 
 #include <VDK_EC/Scene.h>
+#include<VDK_Utils/VDK_Time.h>
 
 
 namespace vdk_basic_components
@@ -72,7 +73,7 @@ void RenderObject::onDestroy()
 
 void RenderObject::update()
 {
-    float deltaTime = 0; //operación de conseguir el deltatime
+    float deltaTime = vdk_Utils::Time::getDeltaTime(); //operación de conseguir el deltatime
     UpdateAnimations(deltaTime);
 }
 
