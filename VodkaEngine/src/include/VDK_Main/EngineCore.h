@@ -15,7 +15,7 @@
 
 
 //Test del wrapper de window
-#include "VDK_Render/Window.h"
+#include "VDK_Window/Window.h"
 
 //para leer la configuracion
 #include <iostream>
@@ -172,9 +172,6 @@ private:
 
 
 	//GESTION DE MANAGERS DE MODULOS DEL MOTOR
-
-	//input manager
-	vdk_input::InputManager _input;
 
 	//puntero a la componentFactory
 	vdk_EC::ComponentFactory* _componentFactory = nullptr;

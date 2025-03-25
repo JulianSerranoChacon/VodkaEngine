@@ -57,8 +57,8 @@ namespace vdk_main {
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
         //INIT INPUT
-        _input.init();
-
+        vdk_input::InputManager::init(window);
+        vdk_input::InputManager::getInstance()->generateDefaultActionMap();
     }
 
     void EngineCore::initComponentFactory()
@@ -142,7 +142,8 @@ namespace vdk_main {
         _running = true;
 
         //bucle principal
-        while (_running) {
+        while(_running && !vdk_input::InputManager::getInstance()->getQuit())
+        {
 
             lastTime = currTime;
             currTime = std::chrono::high_resolution_clock::now();
@@ -198,8 +199,7 @@ namespace vdk_main {
 
     void EngineCore::freeModules()
     {
-        // free input
-        _input.free();
+        vdk_input::InputManager::close();
 
         // free render
         vdk_render::RenderManager::getInstance()->free();
@@ -234,7 +234,7 @@ namespace vdk_main {
     void EngineCore::handleEvents()
     {
         //llamar al update del input manager
-        _input.update();
+        vdk_input::InputManager::getInstance()->update();
     }
 
     void EngineCore::update()
