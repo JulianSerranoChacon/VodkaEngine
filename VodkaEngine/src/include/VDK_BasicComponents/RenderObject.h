@@ -12,7 +12,7 @@
 #include <string>
 #include <unordered_map>
 #include <OgrePrerequisites.h>
-
+#include "../VDK_EC/Component.h"
 namespace Ogre
 {
 class SceneNode;
@@ -24,32 +24,48 @@ class AnimationState;
 
 namespace vdk_render
 {
-class RenderManager; 
+class RenderManager;
+}
 
+namespace vdk_EC
+{
+class Transform;
+}
 
-/**
+namespace vdk_Utils
+{
+class Vektor3;
+class Katernion;
+}
+
+namespace vdk_basic_components{
+    /**
  * @struct Keyframe
  * @brief Keyframe para poder crear animaciones con keyframe.
  */
 VDK_API struct Keyframe
 {
     float time; /**< Tiempo en segundos del keyframe*/
-    Ogre::Vector3* transform; /**< Posicion en el mundo */
-    Ogre::Vector3* scale; /**< Escala */
-    Ogre::Quaternion* rotation; /** Quaternion de la rotacion */
+    vdk_Utils::Vektor3* position; /**< Posicion en el mundo */
+    vdk_Utils::Vektor3* scale; /**< Escala */
+    vdk_Utils::Katernion* rotation; /** Quaternion de la rotacion */
 };
 
-VDK_API class RenderObject
+VDK_API class RenderObject : public vdk_EC::Component
 {
 public:
-	//@brief constructora de un RenderObject a partir de un nombre. El RenderObject tiene que estar contenido en la carpeta
-    //@brief assets
-    //@string nombre del archivo
-    VDK_API RenderObject(std::string animationName);
 
-    //@brief método para actualizar la posición, rotación y escala del objeto. Llama a UpdateAnimations para las animaciones
-    //@float deltaTime
-    VDK_API void Update(float deltaTime);
+    void start() override;
+    //@brief método para llamar a UpdateAnimations para las animaciones
+    void update() override;
+    //@brief se actualiza la posición del objeto para el renderizado, cogiéndola del transform
+    void lateUpdate() override;
+
+    void onEnable() override;
+
+    void onDisable() override;
+
+    void onDestroy() override;
 
     /**
      * @brief Ejecuta la animacion especificada por el string, puede ser una animacion ya existente o una creada con los keyframes.
@@ -70,30 +86,28 @@ public:
      * @param Vector con todos los keyframe de la animacion.
      * @param Tiempo en segundos de la animación
      */
-    VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_render::Keyframe> keyframes);
+    VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
+    
 
-    VDK_API Ogre::SceneNode *getNode();
+protected:
+    RenderObject() {};
+    ~RenderObject() {};
 
-    //métodos temporales (hasta que tengamos transform)
-    VDK_API void setScale(float x, float y, float z);
-    VDK_API void setPos(float x, float y, float z);
 
-    VDK_API void pitch(float a);
-    ~RenderObject();
 private:
     /**
      * @brief Actualiza el animationState activo.
      * @float deltaTime
      */
-    VDK_API void UpdateAnimations(float deltaTime);
+    void UpdateAnimations(float deltaTime);
 
-
+    std::string _meshName;
     Ogre::Entity *_OgreEnt = nullptr;
     Ogre::SceneNode *_node = nullptr;
     std::unordered_map<std::string, Ogre::AnimationState *> _animationStates;
-    RenderManager *_rdrManager = nullptr;
+    vdk_render::RenderManager *_rdrManager = nullptr;
 
-    //referencia a nuestra entidad tmbbn
+    vdk_EC::Transform *_transform = nullptr;
 
 };
 

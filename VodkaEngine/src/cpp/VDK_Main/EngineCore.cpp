@@ -57,7 +57,7 @@ namespace vdk_main {
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
         //INIT INPUT
-        _input.init();
+        _input.init(window);
 
     }
 

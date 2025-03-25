@@ -84,6 +84,7 @@
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
+    <IncludePath>$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
@@ -164,14 +165,25 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsMain.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\RenderObject.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\BasicComponentsMain.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\RenderObject.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
       <Project>{3e17c880-2cb5-4cbf-8d83-f51b86f4b22c}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Render\VDK_Render.vcxproj">
+      <Project>{4b177e12-0fba-4727-965d-b98a506078c0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
+      <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cpp.hint" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

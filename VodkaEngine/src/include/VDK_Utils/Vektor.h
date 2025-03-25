@@ -4,9 +4,21 @@
 #define VEKTOR_H
 #define _USE_MATH_DEFINES
 
-#include <OgreVector.h>
-#include <fmod_common.h>
-#include <foundation/PxVec3.h>
+ #include <OgreVector.h>
+ //#include <fmod_common.h>
+ #include <foundation/PxVec3.h>
+
+//namespace Ogre
+//{
+//    class Vector3;
+//}
+//
+//namespace physx
+//{
+//class PxVec3;
+//
+//}
+class FMOD_VECTOR;
 
 
 namespace vdk_Utils
@@ -62,43 +74,33 @@ namespace vdk_Utils
         //@brief Obtiene el producto cruz entre dos vectores.
         //@param other Vector con el que se va a realizar el producto cruz.
         Vektor3 cross(const Vektor3 &other) const;
-        //@brief Obtiene el producto cruz entre dos vectores.
-        //@param other Vector con el que se va a realizar el producto cruz.
-        //@param normal Vector normal.
-        Vektor3 cross(const Vektor3 &other, const Vektor3 &normal) const;
         //@brief Obtiene el ángulo entre dos vectores, en grados.
         //@param other Vector con el que se va a obtener el ángulo.
         double angle(const Vektor3 &other) const;
-        //@brief Obtiene el ángulo entre dos vectores, en grados.
-        //@param other Vector con el que se va a obtener el ángulo.
-        //@param normal Vector normal.
-        double angle(const Vektor3 &other, const Vektor3 &normal) const;
-        //@brief Obtiene el ángulo de un eje entre dos vectores, en grados.
-        //@param other Vector con el que se va a obtener el ángulo.
-        //@param normal Vector normal.
-        //@param axis Eje con el que se va a obtener el ángulo.
-        double angle(const Vektor3 &other, const Vektor3 &normal, const Vektor3 &axis) const;
-        //@brief Obtiene el vector interpolado entre dos vectores en un paso determinado de tiempo.
-        //@param finalVector Vector final.
-        //@param timeStep Paso de tiempo.
         Vektor3 lerp(const Vektor3 &finalVector, float timeStep) const;      
         //@brief Obtiene el vector interpolado entre dos vectores en un paso determinado de tiempo.
         //@param startVector Vector inicial.
         //@param finalVector Vector final.
         //@param timeStep Paso de tiempo.
-        Vektor3 lerp(const Vektor3 &startVector, const Vektor3 &finalVector, float timeStep) const;
+        Vektor3 lerp(const Vektor3 &startVector, const Vektor3 &finalVector, float timeStep) const{} //POR IMPLEMENTAR
         //@brief Rota el vector alrededor de un eje en un ángulo determinado, en grados.
         //@param axis Eje con el que se va a rotar el vector.
         //@param angle Ángulo de rotación.
-        Vektor3 rotate(const Vektor3 &axis, double angle) const;
+        Vektor3 rotate(const Vektor3 &axis, double angle) const{} // POR IMPLENTAR
         //@brief Rota el vector alrededor de un punto en un eje en un ángulo determinado, en grados.
         //@param point Punto alrededor del cual se va a rotar el vector.
         //@param axis Eje con el que se va a rotar el vector.
         //@param angle Ángulo de rotación.
-        Vektor3 rotateAround(const Vektor3 &point, const Vektor3 &axis, double angle) const;
+        Vektor3 rotateAround(const Vektor3 &point, const Vektor3 &axis, double angle) const {} // POR IMPLEMENTAR
         //@brief Obtiene el vector perpendicular a dos vectores.
         //@param other Vector con el que se va a obtener el vector perpendicular.
         Vektor3 perpendicular(const Vektor3 &other) const;
+
+        //para pasar de uno a otro
+        inline Ogre::Vector3 toOgreVec() 
+        {   
+            return Ogre::Vector3(_x, _y, _z);
+        }
 
         // Operadores
 
@@ -128,13 +130,6 @@ namespace vdk_Utils
         Vektor3 operator*(const Ogre::Vector3 &other) const;
         //Vektor3 operator*(const CEGUI::Vector3 &other) const;
         Vektor3 operator*(const FMOD_VECTOR &other) const;
-
-        // @brief Operador de división de vectores.
-        Vektor3 operator/(const Vektor3 &other) const;
-        Vektor3 operator/(const Ogre::Vector3 &other) const;
-        //Vektor3 operator/(const CEGUI::Vector3 &other) const;
-        Vektor3 operator/(const FMOD_VECTOR &other) const;
-        Vektor3 operator/(const physx::PxVec3 &other) const;
 
         // @brief Operador de multiplicación de un vector por un escalar.
         Vektor3 operator*(float scalar) const;

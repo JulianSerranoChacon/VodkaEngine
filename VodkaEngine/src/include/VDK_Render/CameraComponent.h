@@ -23,7 +23,7 @@ class Component;
 namespace vdk_render
 {
 
-VDK_API class CameraComponent : vdk_EC::Component
+VDK_API class CameraComponent { /*vdk_EC::Component
 {
 public:
     VDK_API CameraComponent();
@@ -34,7 +34,7 @@ public:
 
 private:
     Ogre::Camera *_cam = nullptr;
-    Ogre::SceneNode *_camSceneNode = nullptr;
+    Ogre::SceneNode *_camSceneNode = nullptr;*/
 };
 
 }

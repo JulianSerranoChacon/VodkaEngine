@@ -1,5 +1,6 @@
 #include <fstream>
 #include <iostream>
+#include <chrono>
 
 #include "VDK_Input/InputManager.h"
 #include "VDK_Physics/PhysicsMain.h"
@@ -16,7 +17,7 @@
 #include "EngineCore.h"
 
 
-bool useMainLoop = true;
+bool useMainLoop = false;
 
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();
@@ -51,33 +52,26 @@ void dirtyTest()
 
     vdk_basic_components::helloBasicComponents();
 
+    vdk_input::InputManager input;
     //vdk_EC::helloEC();
 
 
     //antes de registrar los componentes, crear la instancia del componentFactory
+    vdk_EC::ComponentFactory* cf = new vdk_EC::ComponentFactory();
 
     //AVISO NO QUITAR EL registerEngineComponents de aqui o sino el SceneCreator no funciona
     vdk_basic_components::registerEngineComponents();
     vdk_scene_loader::helloSceneLoader();
 
 
-    //vdk_input::InputManager input;
 
-    //std::cout << "Hello world from main module (executable)!!!" << '\n';
+    vdk_render::RenderManager* render;
+    render = vdk_render::RenderManager::getInstance();
 
+    input.init(render->getWindow());
 
-    //input.init();
-    //vdk_UI::helloUI();
-
-
-    //vdk_render::RenderManager* render;
-    //render = vdk_render::RenderManager::getInstance();
-
-    ////TEMP: pasa la ventana al render de ogre
-    //render->setWindowHandle(input.getWindowHandle());
-
-    //render->initRender();    //lo inicializamos
-    //render->setUpMockScene();    //solo para q se vea alguna escena
+    render->initRender();    //lo inicializamos
+    render->setUpMockScene();    //solo para q se vea alguna escena
     //vdk_render::helloRender();
 
     ///*
@@ -92,20 +86,26 @@ void dirtyTest()
 
     //vdk_EC::helloEC();
 
-    ////input.init();
-
 
     /*std::ifstream file("Assets/fichero.txt");
     while (true)
     sound.addSound("Assets/Sonidos/afilador.wav", "afilador", vdk_sound::SOUNDMODE::BIDIMENSIONAL,
                    true);
     sound.playSound("afilador");
-    std::ifstream file("Assets/fichero.txt");
-    while(true)
+    std::ifstream file("Assets/fichero.txt");*/
+    auto lastTime = std::chrono::high_resolution_clock::now();
+    while(!input.getQuit())
     {
+        auto currentTime = std::chrono::high_resolution_clock::now();
+        double deltaTime = (currentTime - lastTime).count();
+        // convertimos el tiempo de microsegudnos a segundos
+        deltaTime = deltaTime / 1000000000.0f;
+        lastTime = currentTime; 
+
         input.update();
         render->renderFrame();
-        sound.update();
+        //sound.update();
+        render->updateRenderObjects(deltaTime);
     }
-    */
+    
 }
