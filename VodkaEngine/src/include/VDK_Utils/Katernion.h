@@ -22,11 +22,11 @@ public:
     //@brief crea un quaternion a partir de cuatro números
     Katernion(float e, float x, float y, float z) : _e(e), _x(x), _y(y), _z(z) {};
 
-    //Katernion(const Ogre::Quaternion&);
+    Katernion(const Ogre::Quaternion&);
 
     Katernion(const physx::PxQuat&);
 
-    //Ogre::Quaternion toOgreQuat();
+    Ogre::Quaternion toOgreQuat();
 
     physx::PxQuat toPhysixQuat();
 

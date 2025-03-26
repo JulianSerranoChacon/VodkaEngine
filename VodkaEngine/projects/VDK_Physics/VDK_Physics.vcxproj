@@ -71,8 +71,8 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ImportLibrary>$(SolutionDir)lib\$(ProjectName)\$(TargetName).lib</ImportLibrary>
-      <AdditionalLibraryDirectories>$(SolutionDir)\lib\physx;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>LowLevel_static_d.lib;LowLevelAABB_static_d.lib;LowLevelDynamics_static_d.lib;PhysX_d.lib;PhysXTask_static_d.lib;SceneQuery_static_d.lib;PhysXPvdSDK_static_d.lib;PhysXFoundation_d.lib;PhysXCommon_d.lib;SimulationController_static_d.lib;PhysXExtensions_static_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration);$(SolutionDir)\lib\physx;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>OgreMain_d.lib;LowLevel_static_d.lib;LowLevelAABB_static_d.lib;LowLevelDynamics_static_d.lib;PhysX_d.lib;PhysXTask_static_d.lib;SceneQuery_static_d.lib;PhysXPvdSDK_static_d.lib;PhysXFoundation_d.lib;PhysXCommon_d.lib;SimulationController_static_d.lib;PhysXExtensions_static_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
