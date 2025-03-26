@@ -64,7 +64,7 @@ namespace vdk_main {
     void EngineCore::initComponentFactory()
     {
         //creacion del singleton de ComponentFactory
-        _componentFactory = new vdk_EC::ComponentFactory();
+        vdk_EC::ComponentFactory::init();
     }
 
     void EngineCore::registerEngineComponents()
@@ -188,7 +188,7 @@ namespace vdk_main {
     {
         //borrar el singleton de ComponentFactory
         //IMPORTANTE: debe hacerse antes de liberar la dll
-        delete _componentFactory;
+        vdk_EC::ComponentFactory::close();
     }
 
     void EngineCore::freeDll()
