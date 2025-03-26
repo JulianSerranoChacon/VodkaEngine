@@ -5,7 +5,8 @@
 #include <PxSimulationEventCallback.h>
 #include <vector>
 
-#include "../VDK_EC/Component.h"
+#include "VDK_EC/Scene.h"
+#include "VDK_Physics/PhysicDefs.h"
 
 // #include "PxRigidBody.h"
 
@@ -22,18 +23,21 @@ class PxMaterial;
 class PxShape;
 } // namespace physx
 
+namespace vdk_main
+{
+class EngineCore;
+}
+
 namespace vdk_physics
 {
-enum class ShapeType;
 
-class Collider : public vdk_EC::Component, physx::PxSimulationEventCallback
+class Collider : public vdk_EC::Component
 {
 public:
     Collider();
     ~Collider();
 
-    void createCollider(ShapeType form, physx::PxScene *scene, physx::PxPhysics *physics,
-                        physx::PxMaterial *material, physx::PxRigidActor *actor = nullptr);
+    void createCollider(const ShapeData& form,const MaterialData& material, bool isTrigger);
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override
@@ -46,21 +50,15 @@ public:
     void setMaterial(physx::PxMaterial *material);
 
 private:
-    physx::PxRigidActor *_mActor;
+    VDK_API void manageCollision(const vdk_physics::CollisionData &coll);
+
+    physx::PxRigidActor * _mActor;
     physx::PxMaterial *_mMaterial;
-    ShapeType bodyForm;
+    vdk_physics::ShapeData _shape;
 
     bool trigger = false;
 
-    // Heredado vía PxSimulationEventCallback
-    void onConstraintBreak(physx::PxConstraintInfo *constraints, physx::PxU32 count) override;
-    void onWake(physx::PxActor **actors, physx::PxU32 count) override;
-    void onSleep(physx::PxActor **actors, physx::PxU32 count) override;
-    void onContact(const physx::PxContactPairHeader &pairHeader, const physx::PxContactPair *pairs,
-                   physx::PxU32 nbPairs) override;
-    void onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count) override;
-    void onAdvance(const physx::PxRigidBody *const *bodyBuffer,
-                   const physx::PxTransform *poseBuffer, const physx::PxU32 count) override;
+    friend vdk_main::EngineCore;
 };
 
 } // namespace vdk_physics

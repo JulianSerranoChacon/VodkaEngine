@@ -8,7 +8,9 @@
 #include <PxSimulationEventCallback.h>
 #include <string>
 #include <unordered_map>
-#include <vector>
+#include <queue>
+
+#include "PhysicDefs.h"
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
@@ -31,92 +33,25 @@ class PxScene;
 // class ContactReportCallback;
 } // namespace physx
 
+namespace vdk_main
+{
+class EngineCore;
+}
+
 namespace vdk_physics
 {
-VDK_API enum class RigidBodyType { DYNAMIC, KINEMATIC, STATIC };
 
-/**
- * @brief Clasificacion de las formas de la mallas de colision
- */
-VDK_API enum class ShapeType { 
-    /**
-     * @brief Forma de caja
-     */
-    BOX,
-    /**
-     * @brief Forma de esfera
-     */
-    SPHERE, 
-    /**
-     * @brief Forma de capsula
-     */
-    CAPSULE };
 
 /**
  * @brief 
  */
-VDK_API class PhysicsManager
+VDK_API class PhysicsManager : physx::PxSimulationEventCallback
 {
 
 public:
     using SceneId = std::string;
 
-    /**
-     * @brief Datos para crear las mallas de colison
-     * 
-     * Se debe tratar como una union
-     */
-    struct ShapeData
-    {
-        /**
-         * @brief Tipo de la figura a describir
-         */
-        ShapeType type = ShapeType::BOX;
 
-        union
-        {
-            /**
-             * @brief Se describe con las distancias del centro de la caja hasta cada uno de los
-             * extremos (hx,hy,hz)
-             */
-            struct
-            {
-                float hx = 1;
-                float hy = 1;
-                float hz = 1;
-            } box;
-
-            /**
-             * @brief Se describe con el radio de la esfera correspondiente
-             */
-            struct
-            {
-                float radious = 1;
-            } sphere;
-
-            /**
-             * @brief Se describe con un radio (de las esferas) y
-             * la mitad de la distnacia los centros de las esferas
-             */
-            struct
-            {
-                float radious = 1;
-                float halfHeight = 1;
-            } capsule;
-        };
-
-        ShapeData() {}
-    };
-
-    /**
-     * @brief Datos para la creacion de materiales fisicos
-     */
-    struct MaterialData
-    {
-        float staticFriction = 1.f;
-        float dynamicFriction = 1.f;
-        float restitution = 1.f;
-    };
 
     /**
      * @brief Devuelve la instancia del singleton, si no hay, devuelve nullptr
@@ -139,9 +74,6 @@ public:
 
     //@brief Actualiza la escena o escenas de fisicas
     VDK_API void updatePhyscis(bool interactive, double t);
-
-    //@brief Destructor de PhysicsManager
-    VDK_API ~PhysicsManager();
 
     //@brief Libera los recursos de PhysX
     VDK_API void cleanupPhysics(bool interactive);
@@ -186,10 +118,49 @@ public:
      */
     VDK_API void setDynamicBody(physx::PxRigidActor *actor) const;
 
-private:
-    PhysicsManager() = default;
 
     VDK_API physx::PxShape *createShape(const ShapeData &data, const MaterialData& material = MaterialData());
+
+
+    VDK_API void scaleShape(physx::PxShape *shape, physx::PxVec3 scale);
+
+private:
+    PhysicsManager() = default;
+    ~PhysicsManager() = default;
+
+    /**
+     * @brief genera los datos de la colison que seran procesados
+     * @param object objeto base
+     * @param other objetos con el que se colisona
+     * @param flags flags para saber que tipo de colision es
+     * @return 
+     */
+    CollisionData generateCollisonData(physx::PxActor *object, physx::PxActor *other , physx::PxPairFlags flags);
+
+    /**
+     * @brief genera los datos de la colison del trigger que seran procesados
+     * @param trigger objeto que contiene el trigger
+     * @param other objeto que interactura con el trigger
+     * @param flag flag para saber si es enter o exit
+     * @return 
+     */
+    CollisionData generateTriggerData(physx::PxActor *trigger, physx::PxActor *other, physx::PxPairFlag::Enum flag);
+
+
+// Heredado vía PxSimulationEventCallback
+    void onConstraintBreak(physx::PxConstraintInfo *constraints, physx::PxU32 count) override;
+
+    void onWake(physx::PxActor **actors, physx::PxU32 count) override;
+
+    void onSleep(physx::PxActor **actors, physx::PxU32 count) override;
+
+    void onContact(const physx::PxContactPairHeader &pairHeader, const physx::PxContactPair *pairs,
+                   physx::PxU32 nbPairs) override;
+
+    void onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count) override;
+
+    void onAdvance(const physx::PxRigidBody *const *bodyBuffer,
+                   const physx::PxTransform *poseBuffer, const physx::PxU32 count) override;
 
     static PhysicsManager *_instance;
 
@@ -198,7 +169,9 @@ private:
     std::unordered_map<SceneId, physx::PxScene *> _scenes;
     physx::PxDefaultCpuDispatcher *_dispatcher = nullptr;
 
-    // physx::ContactReportCallback* gContactReportCallback;
+    std::queue<CollisionData> collisionBuffer;
+
+    friend vdk_main::EngineCore;
 };
 } // namespace vdk_physics
 

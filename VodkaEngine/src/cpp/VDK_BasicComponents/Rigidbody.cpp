@@ -99,8 +99,10 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, physx::PxScene*
 
 void vdk_physics::RigidBody::addForce(float fX, float fY, float fZ)
 {
-	if (bodyType == RigidBodyType::DYNAMIC || bodyType == RigidBodyType::KINEMATIC)
+    if(bodyType == RigidBodyType::DYNAMIC || bodyType == RigidBodyType::KINEMATIC)
+    {
 		static_cast<physx::PxRigidDynamic*>(mActor)->addForce({ fX,fY,fZ }, physx::PxForceMode::eIMPULSE);
+	}
 }
 
 void vdk_physics::RigidBody::setVelocity(float fX, float fY, float fZ)

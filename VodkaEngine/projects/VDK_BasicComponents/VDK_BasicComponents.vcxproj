@@ -183,6 +183,9 @@
     <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
       <Project>{3e17c880-2cb5-4cbf-8d83-f51b86f4b22c}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Physics\VDK_Physics.vcxproj">
+      <Project>{e92ee3ad-6036-4741-93ff-692cb8917a0d}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
       <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>
     </ProjectReference>

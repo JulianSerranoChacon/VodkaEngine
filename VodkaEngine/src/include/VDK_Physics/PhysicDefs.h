@@ -1,0 +1,129 @@
+#pragma once
+#ifndef PHYSIC_DEFS_H
+#define PHYSIC_DEFS_H
+
+
+#include <foundation/PxVec3.h>
+
+namespace vdk_physics
+{
+enum class RigidBodyType { DYNAMIC, KINEMATIC, STATIC };
+
+/**
+ * @brief Clasificacion de las formas de la mallas de colision
+ */
+enum class ShapeType {
+    /**
+     * @brief Forma de caja
+     */
+    BOX,
+    /**
+     * @brief Forma de esfera
+     */
+    SPHERE,
+    /**
+     * @brief Forma de capsula
+     */
+    CAPSULE
+};
+
+
+enum class CollisonType { 
+    COLLISON_ENTER, 
+    COLLISON_EXIT, 
+    TRIGGER_ENTER, 
+    TRIGGER_EXIT 
+};
+
+
+/**
+ * @brief Datos para crear las mallas de colison
+ *
+ * Se debe tratar como una union
+ */
+struct ShapeData
+{
+    /**
+     * @brief Tipo de la figura a describir
+     */
+    ShapeType type = ShapeType::BOX;
+
+    union
+    {
+        /**
+         * @brief Se describe con las distancias del centro de la caja hasta cada uno de los
+         * extremos (hx,hy,hz)
+         */
+        struct
+        {
+            float hx = 1;
+            float hy = 1;
+            float hz = 1;
+        } box;
+
+        /**
+         * @brief Se describe con el radio de la esfera correspondiente
+         */
+        struct
+        {
+            float radious = 1;
+        } sphere;
+
+        /**
+         * @brief Se describe con un radio (de las esferas) y
+         * la mitad de la distnacia los centros de las esferas
+         */
+        struct
+        {
+            float radious = 1;
+            float halfHeight = 1;
+        } capsule;
+    };
+
+    ShapeData() {}
+};
+
+/**
+ * @brief Datos para la creacion de materiales fisicos
+ */
+struct MaterialData
+{
+    float staticFriction = 1.f;
+    float dynamicFriction = 1.f;
+    float restitution = 1.f;
+};
+
+/**
+ * @brief Datos necesarios para que un collider pueda generar un objeto Collision
+ */
+struct CollisionData
+{
+    /**
+     * @brief Tipo de colison
+     */
+    CollisonType type;
+    /**
+     * @brief Identificador de la escena en la que ocurre la colison
+     */
+    std::string sceneId;
+    /**
+     * @brief Identificador del objeto base de la colison
+     */
+    uint32_t objectUid;
+    /**
+     * @brief Identificador del objeto con el que se colisona
+     */
+    uint32_t otherUid;
+    /**
+     * @brief Velocidad lineal del objeto entrante
+     */
+    physx::PxVec3 linearVelocity;
+    /**
+     * @brief Velocidad angular del objeto entrante
+     */
+    physx::PxVec3 angularVelocity;
+};
+}
+
+
+#endif

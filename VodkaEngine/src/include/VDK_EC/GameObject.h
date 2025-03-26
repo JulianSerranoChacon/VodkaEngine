@@ -112,6 +112,9 @@ public:
 	*/
 	inline bool isActiveInHierarchy() const { return _activeInHierarchy; }
 
+
+	inline   uid_t getUId() const { return _uid; }
+
 private:
 
 	//constructor y destructor privados para que solo el scene los pueda crear y destruir
