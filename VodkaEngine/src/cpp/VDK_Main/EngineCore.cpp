@@ -216,25 +216,20 @@ namespace vdk_main {
     {
         _toLoadScenes.push_back(sceneName);
 
-        vdk_EC::Scene* scene = new vdk_EC::Scene();
+        std::string sceneFile = _configData["scenesPath"] + sceneName;
+        std::string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
+
+        vdk_scene_loader::SceneCreator sceneCreator = vdk_scene_loader::SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
+
+        vdk_EC::Scene* scene;  
+        scene = sceneCreator.deserializeCreateAndInitialitate();
         scene->_name = sceneName;
 
         _scenes.insert({ sceneName,scene });
 
-        std::string sceneFile = _configData["scenesPath"] + sceneName;
-
-        std::string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
-
-
-        vdk_scene_loader::SceneCreator sceneCreator = vdk_scene_loader::SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
-
-        scene = sceneCreator.deserializeCreateAndInitialitate();
-
         //inicializar la escena
         //sceneCreator.DeserializeCreateAndInitialitate();
         //sceneCreator.AwakeStartAndEnable();
-
-
     }
 
 #pragma region Metodos bucle principal
