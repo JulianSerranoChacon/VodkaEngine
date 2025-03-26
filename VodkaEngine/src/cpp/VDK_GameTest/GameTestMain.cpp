@@ -11,6 +11,9 @@
 
 void registerComponents(){
 
+	
+	//std::cout << typeid(TestComponent).name() << std::endl;
+
 
 	std::cout << "Registrando componentes ..." << std::endl;
 
