@@ -25,7 +25,6 @@
 #include "GameObject.h"
 #include "Component.h"
 
-#include <typeinfo>
 
 namespace vdk_scene_loader {
 	class SceneCreator;
@@ -418,7 +417,7 @@ inline void GameObject::removeComponent() {
 }
 
 template<typename T>
-T* GameObject::getComponent() {
+inline T* GameObject::getComponent() {
 	return _scene->getComponent<T>(this);
 }
 
