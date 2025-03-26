@@ -120,7 +120,7 @@ namespace vdk_scene_loader {
 
 		const char* _routePrefabsInfo;
 
-		vdk_EC::Scene* _currentScene;
+		vdk_EC::Scene* _currentScene = nullptr;
 
 	};
 

@@ -6,7 +6,7 @@
 #include "VDK_EC/ComponentFactory.h"
 
 vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute) : 
-	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute), _currentScene(nullptr) {
+	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute) {
 
 
 
