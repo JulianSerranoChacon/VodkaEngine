@@ -3,6 +3,8 @@
 #include <iostream>
 #include "VDK_EC/ComponentFactory.h"
 #include "VDK_EC/EC_Main.h"
+#include "Rigidbody.h"
+#include "Collider.h"
 
 namespace vdk_basic_components {
 
@@ -15,5 +17,7 @@ namespace vdk_basic_components {
 	void registerEngineComponents()
 	{
 		vdk_EC::ComponentFactory::Instance().registerComponent<vdk_EC::MyComponent>();
+		vdk_EC::ComponentFactory::Instance().registerComponent<vdk_physics::Collider>();
+		
 	}
 }

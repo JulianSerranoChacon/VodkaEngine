@@ -24,25 +24,33 @@ vdk_physics::Collider::~Collider()
 {
 }
 
-void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData &form,
+void vdk_physics::Collider::createCollider(const vdk_Utils::Vektor3 &pos,
+                                           const vdk_Utils::Katernion &rot,
+                                           const vdk_physics::ShapeData &form,
                                            const vdk_physics::MaterialData &material,
                                            bool isTrigger)
 {
     vdk_physics::PhysicsManager *phMan = vdk_physics::PhysicsManager::getInstance();
 
-    _mActor = phMan->createStaticRigidbody();
+    //TODO permitir que los componentes sepan a que escena pertenecen
+    _mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid(), pos, rot);
 
-    _mActor->userData = (void*) getGameObject()->getUId();
-
-    _shape = form;
+    _mActor->userData = (void *)getGameObject()->getUId();
 
     // creacion de la forma correspondiente
     physx::PxShape *shape = phMan->createShape(form, material);
+
     // establecemos si es un trigger o no
     shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !isTrigger);
     shape->setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, isTrigger);
-
     _mActor->attachShape(*shape);
+    //la responsabilidad se queda ligada al rigidbody
+    shape->release();
+}
+
+void vdk_physics::Collider::initSerializedFields(
+    std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+{
 }
 
 void vdk_physics::Collider::setMaterial(physx::PxMaterial *material)
@@ -56,50 +64,59 @@ void vdk_physics::Collider::setMaterial(physx::PxMaterial *material)
     }
 }
 
-void vdk_physics::Collider::manageCollision(const vdk_physics::CollisionData &coll)
+void vdk_physics::Collider::scale(vdk_Utils::Vektor3 scale)
 {
-    //TODO obtener la lista de los componentes para informar del enter o exit pertinente
+    physx::PxShape *shapes;
+    _mActor->getShapes(&shapes, _mActor->getNbShapes());
+
+    // TODO invertir la escala del transform
+    vdk_Utils::Vektor3 scaleConversor;
+
+    for(int i = 0; i < _mActor->getNbShapes(); i++)
+    {
+        // escala 1
+        vdk_physics::PhysicsManager::getInstance()->scaleShape(shapes[i], scaleConversor);
+        // nueva escala
+        vdk_physics::PhysicsManager::getInstance()->scaleShape(shapes[i], scale);
+    }
 }
 
+void vdk_physics::Collider::changeRigidBody(physx::PxRigidActor *act)
+{
+    _mActor = act;
+}
 
-//void vdk_physics::Collider::onContact(const physx::PxContactPairHeader &pairHeader,
-//                                      const physx::PxContactPair *pairs, physx::PxU32 nbPairs)
-//{
-//    // Comprobamos si el contacto el interesa a este collider
-//    if(pairHeader.actors[0] == _mActor || pairHeader.actors[1] == _mActor)
-//    {
-//        physx::PxActor *other =
-//            pairHeader.actors[0] == _mActor ? pairHeader.actors[1] : pairHeader.actors[0];
-//
-//        physx::PxVec3 velocity = other->is<physx::PxRigidDynamic>()
-//                                   ? other->is<physx::PxRigidDynamic>()->getLinearVelocity()
-//                                   : physx::PxVec3(physx::PxZero);
-//
-//        physx::PxVec3 angular = other->is<physx::PxRigidDynamic>()
-//                                  ? other->is<physx::PxRigidDynamic>()->getAngularVelocity()
-//                                  : physx::PxVec3(physx::PxZero);
-//
-//        if(pairs[0].events & physx::PxPairFlag::eNOTIFY_TOUCH_FOUND)
-//        {
-//            // OnCollisionEnter
-//
-//        } else if(pairs[0].events & physx::PxPairFlag::eNOTIFY_TOUCH_LOST)
-//        {
-//            // OnCollisonExit
-//        }
-//    }
-//}
+void vdk_physics::Collider::setTrigger(bool trigger)
+{
+    physx::PxShape *shapes;
+    _mActor->getShapes(&shapes, _mActor->getNbShapes());
 
-//void vdk_physics::Collider::onTrigger(physx::PxTriggerPair *pairs, physx::PxU32 count)
-//{
-//    if(pairs->triggerActor == _mActor)
-//    {
-//        if(pairs->status == physx::PxPairFlag::eNOTIFY_TOUCH_FOUND)
-//        {
-//            // OnTriggerEnter
-//        } else if(pairs->status == physx::PxPairFlag::eNOTIFY_TOUCH_LOST)
-//        {
-//            // OnTriggerExit
-//        }
-//    }
-//}
+    for(int i = 0; i < _mActor->getNbShapes(); i++)
+    {
+        // establecemos si es un trigger o no
+        shapes[i].setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !trigger);
+        shapes[i].setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, trigger);
+    }
+}
+
+void vdk_physics::Collider::manageCollision(const vdk_physics::CollisionData &coll)
+{
+    // TODO obtener la lista de los componentes para informar del enter o exit pertinente
+    switch(coll.type)
+    {
+        case vdk_physics::CollisonType::COLLISON_ENTER:
+
+            break;
+        case vdk_physics::CollisonType::COLLISON_EXIT:
+
+            break;
+        case vdk_physics::CollisonType::TRIGGER_ENTER:
+
+            break;
+        case vdk_physics::CollisonType::TRIGGER_EXIT:
+
+            break;
+        default:
+            break;
+    }
+}

@@ -5,8 +5,10 @@
 #include <PxSimulationEventCallback.h>
 #include <vector>
 
+#include "Katernion.h"
 #include "VDK_EC/Scene.h"
 #include "VDK_Physics/PhysicDefs.h"
+#include "Vektor.h"
 
 // #include "PxRigidBody.h"
 
@@ -30,6 +32,7 @@ class EngineCore;
 
 namespace vdk_physics
 {
+class Rigidbody;
 
 class Collider : public vdk_EC::Component
 {
@@ -37,28 +40,44 @@ public:
     Collider();
     ~Collider();
 
-    void createCollider(const ShapeData& form,const MaterialData& material, bool isTrigger);
+    void createCollider(const vdk_Utils::Vektor3 &pos, const vdk_Utils::Katernion &rot,
+                        const ShapeData &form, const MaterialData &material, bool isTrigger);
 
     void initSerializedFields(
-        std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override
-    {
-    }
+        std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
     /**
      * @brief cambia el material del shape asociado al collider
      */
     void setMaterial(physx::PxMaterial *material);
 
+    /**
+     * @brief Actualiza la escala del collider
+     * @param scale
+     */
+    void scale(vdk_Utils::Vektor3 scale);
+
+    /**
+     * @brief Cambia el rigidbody al que esta asignado el collider
+     * @param act 
+     */
+    void changeRigidBody(physx::PxRigidActor* act);
+
+    void setTrigger(bool trigger);
+
+    bool isTrigger() const{ return _trigger; }
+
 private:
     VDK_API void manageCollision(const vdk_physics::CollisionData &coll);
 
-    physx::PxRigidActor * _mActor;
+    physx::PxRigidActor *_mActor;
     physx::PxMaterial *_mMaterial;
-    vdk_physics::ShapeData _shape;
 
-    bool trigger = false;
+    bool _trigger = false;
 
+    // puente seguramente tempolar
     friend vdk_main::EngineCore;
+    friend vdk_physics::Rigidbody;
 };
 
 } // namespace vdk_physics

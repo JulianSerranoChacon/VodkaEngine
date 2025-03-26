@@ -115,7 +115,9 @@ public:
 
 	inline   uid_t getUId() const { return _uid; }
 
-private:
+	VDK_API const std::string &getSceneUid() const;
+
+    private:
 
 	//constructor y destructor privados para que solo el scene los pueda crear y destruir
 

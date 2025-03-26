@@ -70,16 +70,21 @@ namespace vdk_Utils
         //@param startVector Vector inicial.
         //@param finalVector Vector final.
         //@param timeStep Paso de tiempo.
-        Vektor3 lerp(const Vektor3 &startVector, const Vektor3 &finalVector, float timeStep) const;
+        Vektor3 lerp(const Vektor3 &startVector, const Vektor3 &finalVector, float timeStep) const
+        {
+        }
         //@brief Rota el vector alrededor de un eje en un ángulo determinado, en grados.
         //@param axis Eje con el que se va a rotar el vector.
         //@param angle Ángulo de rotación.
-        Vektor3 rotate(const Vektor3 &axis, double angle) const;
+        Vektor3 rotate(const Vektor3& axis, double angle) const {
+
+        }
         //@brief Rota el vector alrededor de un punto en un eje en un ángulo determinado, en grados.
         //@param point Punto alrededor del cual se va a rotar el vector.
         //@param axis Eje con el que se va a rotar el vector.
         //@param angle Ángulo de rotación.
-        Vektor3 rotateAround(const Vektor3 &point, const Vektor3 &axis, double angle) const;
+        Vektor3 rotateAround(const Vektor3 &point, const Vektor3 &axis, double angle) const {
+        }
         //@brief Obtiene el vector perpendicular a dos vectores.
         //@param other Vector con el que se va a obtener el vector perpendicular.
         Vektor3 perpendicular(const Vektor3 &other) const;
@@ -123,7 +128,7 @@ namespace vdk_Utils
         // @brief Operador de desigualdad de vectores.
         bool operator!=(const Vektor3 &other) const;
 
-
+        inline physx::PxVec3 toPhysxVec() { return physx::PxVec3(_x, _y, _z); }
 
     private:
         float _x;

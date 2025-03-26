@@ -109,12 +109,8 @@ void vdk_physics::PhysicsManager ::updatePhyscis(bool interactive, double t)
 
     for(auto sc : _scenes)
     {
-        // TODO transform sync
-
         sc.second->simulate(t);
         sc.second->fetchResults(true);
-
-        // TODO transform sync
     }
 }
 
@@ -152,25 +148,23 @@ VDK_API void vdk_physics::PhysicsManager::freePhysicScene(const SceneId &id)
 }
 
 VDK_API physx::PxRigidActor *
-vdk_physics::PhysicsManager::createDinamicRigidbody(const ShapeData &data)
+vdk_physics::PhysicsManager::createDinamicRigidbody(const SceneId &id, vdk_Utils::Vektor3 pos,
+                                                    vdk_Utils::Katernion rot)
 {
-    physx::PxRigidDynamic *rigDin = _physics->createRigidDynamic(physx::PxTransform());
-    physx::PxShape *shape = createShape(data);
-    rigDin->attachShape(*shape);
-    // dejamos la responsabilidad de la memoria de la forma en el rigid body
-    shape->release();
+    physx::PxRigidDynamic *rigDin =
+        _physics->createRigidDynamic(physx::PxTransform(pos.toPhysxVec(), rot.toPhysixQuat()));
+    _scenes[id]->addActor(*rigDin);
     return rigDin;
 }
 
 VDK_API physx::PxRigidActor *
-vdk_physics::PhysicsManager::createStaticRigidbody(const ShapeData &data)
+vdk_physics::PhysicsManager::createStaticRigidbody(const SceneId &id, vdk_Utils::Vektor3 pos,
+                                                   vdk_Utils::Katernion rot)
 {
-    physx::PxRigidStatic *rigDin = _physics->createRigidStatic(physx::PxTransform());
-    physx::PxShape *shape = createShape(data);
-    rigDin->attachShape(*shape);
-    // dejamos la responsabilidad de la memoria de la forma en el rigid body
-    shape->release();
-    return rigDin;
+    physx::PxRigidStatic *rigStat =
+        _physics->createRigidStatic(physx::PxTransform(pos.toPhysxVec(), rot.toPhysixQuat()));
+    _scenes[id]->addActor(*rigStat);
+    return rigStat;
 }
 
 VDK_API void vdk_physics::PhysicsManager::setStaticBody(physx::PxRigidActor *actor) const
@@ -187,9 +181,11 @@ VDK_API void vdk_physics::PhysicsManager::setStaticBody(physx::PxRigidActor *act
     for(int i = 0; i < actor->getNbShapes(); i++)
     {
         rigStatic->attachShape(buffer[i]);
+        actor->detachShape(buffer[i]);
     }
 
     // eliminamos el rigid body anterior
+    actor->getScene()->removeActor(*actor);
     actor->release();
 }
 
@@ -207,8 +203,10 @@ VDK_API void vdk_physics::PhysicsManager::setDynamicBody(physx::PxRigidActor *ac
     for(int i = 0; i < actor->getNbShapes(); i++)
     {
         rigDyn->attachShape(buffer[i]);
+        actor->detachShape(buffer[i]);
     }
     // eliminamos el rigid body anterior
+    actor->getScene()->removeActor(*actor);
     actor->release();
 }
 
@@ -239,25 +237,26 @@ VDK_API physx::PxShape *vdk_physics::PhysicsManager::createShape(const ShapeData
     return shape;
 }
 
-VDK_API void vdk_physics::PhysicsManager::scaleShape(physx::PxShape *shape, physx::PxVec3 scale)
+VDK_API void vdk_physics::PhysicsManager::scaleShape(physx::PxShape &shape,
+                                                     vdk_Utils::Vektor3 scale)
 {
-    physx::PxGeometryHolder h = shape->getGeometry();
+    physx::PxGeometryHolder h = shape.getGeometry();
 
     switch(h.getType())
     {
         case physx::PxGeometryType::eSPHERE:
-            h.sphere().radius *= scale.maxElement();
+            h.sphere().radius *= scale.toPhysxVec().maxElement();
             break;
         case physx::PxGeometryType::ePLANE:
             break;
         case physx::PxGeometryType::eCAPSULE:
-            h.capsule().halfHeight *= scale.y / 2;
-            h.capsule().radius *= std::max(scale.x, scale.z);
+            h.capsule().halfHeight *= scale.toPhysxVec().y / 2;
+            h.capsule().radius *= std::max(scale.toPhysxVec().x, scale.toPhysxVec().z);
             break;
         case physx::PxGeometryType::eBOX:
-            h.box().halfExtents.x *= scale.x;
-            h.box().halfExtents.y *= scale.y;
-            h.box().halfExtents.z *= scale.z;
+            h.box().halfExtents.x *= scale.toPhysxVec().x;
+            h.box().halfExtents.y *= scale.toPhysxVec().y;
+            h.box().halfExtents.z *= scale.toPhysxVec().z;
             break;
         case physx::PxGeometryType::eINVALID:
         case physx::PxGeometryType::eGEOMETRY_COUNT:

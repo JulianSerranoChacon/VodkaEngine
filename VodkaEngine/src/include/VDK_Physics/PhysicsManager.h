@@ -6,11 +6,13 @@
 // Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que
 // queramos exportar
 #include <PxSimulationEventCallback.h>
+#include <queue>
 #include <string>
 #include <unordered_map>
-#include <queue>
 
+#include "Katernion.h"
 #include "PhysicDefs.h"
+#include "Vektor.h"
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
@@ -41,17 +43,14 @@ class EngineCore;
 namespace vdk_physics
 {
 
-
 /**
- * @brief 
+ * @brief
  */
 VDK_API class PhysicsManager : physx::PxSimulationEventCallback
 {
 
 public:
     using SceneId = std::string;
-
-
 
     /**
      * @brief Devuelve la instancia del singleton, si no hay, devuelve nullptr
@@ -81,29 +80,35 @@ public:
     /**
      * @brief Crea una escena fisica donde correr la simulacion
      */
-    VDK_API void createPhysicScene(const SceneId& id);
+    VDK_API void createPhysicScene(const SceneId &id);
 
     /**
      * @brief Libera una escena física eliminando sus elementos
      * @param id idnetificador de la escena (se establecera mas adelante que tipo usar)
      */
-    VDK_API void freePhysicScene(const SceneId& id);
+    VDK_API void freePhysicScene(const SceneId &id);
 
     /**
-     * @brief Crea un rigidbody dinamico segun los datos inidcados
-     * no aniade nada a la escena y pone el rigidbody en la posicon (0,0,0)
-     * @param data
-     * @return Rigidbody
+     * @brief Crea un rigidbody dinamico en la escena inicada
+     * @param id identificador de la escena
+     * @param pos Posicion inicial del rigidbody
+     * @param rot Rotacion inicial del rigidbody
+     * @return
      */
-    VDK_API physx::PxRigidActor *createDinamicRigidbody(const ShapeData &data = ShapeData());
+    VDK_API physx::PxRigidActor *
+    createDinamicRigidbody(const SceneId &id, vdk_Utils::Vektor3 pos = vdk_Utils::Vektor3(),
+                           vdk_Utils::Katernion rot = vdk_Utils::Katernion());
 
     /**
-     * @brief Crea un rigidbody dinamico segun los datos inidcados
-     * no aniade nada a la escena y pone el rigidbody en la posicon (0,0,0)
-     * @param data
-     * @return Rigidbody
+     * @brief Crea un rigidbody estatico en la escena inicada
+     * @param id identificador de la escena
+     * @param pos Posicion del rigidbody
+     * @param rot Rotacion del rigidbody
+     * @return 
      */
-    VDK_API physx::PxRigidActor *createStaticRigidbody(const ShapeData &data = ShapeData());
+    VDK_API physx::PxRigidActor *
+    createStaticRigidbody(const SceneId &id, vdk_Utils::Vektor3 pos = vdk_Utils::Vektor3(),
+                          vdk_Utils::Katernion rot = vdk_Utils::Katernion());
 
     /**
      * @brief Cambia un Dynamic rigid body a un Static rigid body
@@ -111,18 +116,16 @@ public:
      */
     VDK_API void setStaticBody(physx::PxRigidActor *actor) const;
 
-
     /**
      * @brief Cambia un Static rigid body a un Dynamic rigid body
-     * @param actor Rigidbody a cambiar 
+     * @param actor Rigidbody a cambiar
      */
     VDK_API void setDynamicBody(physx::PxRigidActor *actor) const;
 
+    VDK_API physx::PxShape *createShape(const ShapeData &data,
+                                        const MaterialData &material = MaterialData());
 
-    VDK_API physx::PxShape *createShape(const ShapeData &data, const MaterialData& material = MaterialData());
-
-
-    VDK_API void scaleShape(physx::PxShape *shape, physx::PxVec3 scale);
+    VDK_API void scaleShape(physx::PxShape &shape, vdk_Utils::Vektor3 scale);
 
 private:
     PhysicsManager() = default;
@@ -133,21 +136,22 @@ private:
      * @param object objeto base
      * @param other objetos con el que se colisona
      * @param flags flags para saber que tipo de colision es
-     * @return 
+     * @return
      */
-    CollisionData generateCollisonData(physx::PxActor *object, physx::PxActor *other , physx::PxPairFlags flags);
+    CollisionData generateCollisonData(physx::PxActor *object, physx::PxActor *other,
+                                       physx::PxPairFlags flags);
 
     /**
      * @brief genera los datos de la colison del trigger que seran procesados
      * @param trigger objeto que contiene el trigger
      * @param other objeto que interactura con el trigger
      * @param flag flag para saber si es enter o exit
-     * @return 
+     * @return
      */
-    CollisionData generateTriggerData(physx::PxActor *trigger, physx::PxActor *other, physx::PxPairFlag::Enum flag);
+    CollisionData generateTriggerData(physx::PxActor *trigger, physx::PxActor *other,
+                                      physx::PxPairFlag::Enum flag);
 
-
-// Heredado vía PxSimulationEventCallback
+    // Heredado vía PxSimulationEventCallback
     void onConstraintBreak(physx::PxConstraintInfo *constraints, physx::PxU32 count) override;
 
     void onWake(physx::PxActor **actors, physx::PxU32 count) override;
