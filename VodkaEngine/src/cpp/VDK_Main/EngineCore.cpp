@@ -97,6 +97,8 @@ namespace vdk_main {
         std::cout << "gameDllName: " << _configData["gameDllName"] << std::endl;
         std::cout << "firstSceneName: " << _configData["firstSceneName"] << std::endl;
         std::cout << "scenesPath: " << _configData["scenesPath"] << std::endl;
+        std::cout << "prefabsPath: " << _configData["prefabsPath"] << std::endl;
+
     }
 
     void EngineCore::loadDll()
@@ -221,7 +223,7 @@ namespace vdk_main {
 
         std::string sceneFile = _configData["scenesPath"] + sceneName;
 
-        std::string prefabsFile = _configData["prefabsPath"] + sceneName;
+        std::string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
 
 
         vdk_scene_loader::SceneCreator sceneCreator = vdk_scene_loader::SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
