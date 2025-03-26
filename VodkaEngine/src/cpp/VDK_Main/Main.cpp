@@ -103,7 +103,7 @@ void dirtyTest()
     vdk_scene_loader::helloSceneLoader();
 
     std::ifstream file("Assets/fichero.txt");
-    while(true)
+    while(!input.getQuit())
     {
         input.update();
         render->renderFrame();

@@ -113,7 +113,7 @@ public:
 	inline bool isActiveInHierarchy() const { return _activeInHierarchy; }
 
 
-	inline   uid_t getUId() const { return _uid; }
+	inline  const uid_t & const getUId() const { return _uid; }
 
 	VDK_API const std::string &getSceneUid() const;
 

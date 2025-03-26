@@ -40,6 +40,8 @@ public:
     Collider();
     ~Collider();
 
+    void awake() override;
+
     void createCollider(const vdk_Utils::Vektor3 &pos, const vdk_Utils::Katernion &rot,
                         const ShapeData &form, const MaterialData &material, bool isTrigger);
 

@@ -15,6 +15,7 @@
 #include "VDK_EC/GameObject.h"
 #include "VDK_Physics/PhysicsManager.h"
 #include "Vektor.h"
+#include "Rigidbody.h"
 
 vdk_physics::Collider::Collider() : Component()
 {
@@ -22,6 +23,14 @@ vdk_physics::Collider::Collider() : Component()
 
 vdk_physics::Collider::~Collider()
 {
+}
+
+void vdk_physics::Collider::awake()
+{
+    if(!getGameObject()->hasComponent<vdk_physics::RigidBody>())
+    {
+        //actualizar transform
+    }
 }
 
 void vdk_physics::Collider::createCollider(const vdk_Utils::Vektor3 &pos,
@@ -35,7 +44,7 @@ void vdk_physics::Collider::createCollider(const vdk_Utils::Vektor3 &pos,
     //TODO permitir que los componentes sepan a que escena pertenecen
     _mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid(), pos, rot);
 
-    _mActor->userData = (void *)getGameObject()->getUId();
+    _mActor->userData = (void *)&getGameObject()->getUId();
 
     // creacion de la forma correspondiente
     physx::PxShape *shape = phMan->createShape(form, material);
