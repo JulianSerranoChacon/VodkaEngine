@@ -10,6 +10,8 @@
 #define OGRE_DEBUG_NS_BEGIN namespace DEBUG_BUILD_REQUIRED {
 #define OGRE_DEBUG_NS_END }
 
+#include <string>
+#include <map>
 namespace Ogre
 {
 namespace DEBUG_BUILD_REQUIRED
@@ -43,10 +45,24 @@ class RenderSystem;
 class RenderWindow;
 class SceneManager;
 class SceneNode;
+//class NameValuePairList;
 } // namespace Ogre
+
+
 
 namespace vdk_render
 {
+
+struct windowInfo
+{
+    std::string title;
+    int x;
+    int y;
+    int width;
+    int height;
+    std::map<std::string, std::string> params;
+};
+
 VDK_API class RenderManager
 {
 
@@ -65,11 +81,13 @@ public:
 
     //@brief Inicializa el render de Ogre
     VDK_API void initRender();
+
+    VDK_API void initRenderFromWindow(windowInfo* winInfo);
     
     //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
     VDK_API void setUpMockScene();
 
-    //@brief renderiza un único frame
+    //@brief renderiza un ï¿½nico frame
     VDK_API void renderFrame();
 
     //@brief Devuelve el puntero al sceneManager de Ogre
@@ -90,17 +108,17 @@ public:
         return _window; 
     }
 
-    //@brief Cambia el tamaño de la ventana
+    //@brief Cambia el tamaï¿½o de la ventana
     //@param width ancho de la ventana
     //@param height alto de la ventana
     VDK_API void changeWindowSize(int width, int height);
 
-    //@brief Mueve la ventana a una posición
-    //@param pos_x posición en x
-    //@param pos_y posición en y
+    //@brief Mueve la ventana a una posiciï¿½n
+    //@param pos_x posiciï¿½n en x
+    //@param pos_y posiciï¿½n en y
     VDK_API void moveWindowTo(int pos_x, int pos_y);
 
-    //@brief Pone la ventana en pantalla completa con una resolución específica
+    //@brief Pone la ventana en pantalla completa con una resoluciï¿½n especï¿½fica
     //@param fullScreen true si se quiere poner en pantalla completa, false si no
     //@param width ancho de la ventana
     //@param height alto de la ventana
@@ -119,7 +137,7 @@ private:
 
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la carpeta dependencies/ogre
     VDK_API void initResourceGroups();
-    //guarrada rápida
+    //guarrada rï¿½pida
     VDK_API RenderManager() { 
     }
     
@@ -129,6 +147,9 @@ private:
     Ogre::RenderWindow *_window;
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;
+
+    void* _windowIdentifier;
+
     // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
     static RenderManager *instance;
 
