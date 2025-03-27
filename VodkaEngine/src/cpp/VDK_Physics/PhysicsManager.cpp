@@ -151,7 +151,7 @@ VDK_API physx::PxRigidActor *
 vdk_physics::PhysicsManager::createDinamicRigidbody(const SceneId &id)
 {
     physx::PxRigidDynamic *rigDin =
-        _physics->createRigidDynamic(physx::PxTransform());
+        _physics->createRigidDynamic(physx::PxTransform(physx::PxIDENTITY()));
     _scenes[id]->addActor(*rigDin);
     return rigDin;
 }
@@ -160,7 +160,7 @@ VDK_API physx::PxRigidActor *
 vdk_physics::PhysicsManager::createStaticRigidbody(const SceneId &id)
 {
     physx::PxRigidStatic *rigStat =
-        _physics->createRigidStatic(physx::PxTransform());
+        _physics->createRigidStatic(physx::PxTransform(physx::PxIDENTITY()));
     _scenes[id]->addActor(*rigStat);
     return rigStat;
 }

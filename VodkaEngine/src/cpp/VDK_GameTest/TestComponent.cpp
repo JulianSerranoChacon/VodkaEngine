@@ -14,6 +14,6 @@ void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC:
 
 void TestComponent::update()
 {
-	std::cout << "TestComponent update" << std::endl;
+	//std::cout << "TestComponent update" << std::endl;
 
 }

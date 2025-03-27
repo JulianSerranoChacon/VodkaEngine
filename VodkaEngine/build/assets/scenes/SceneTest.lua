@@ -29,15 +29,43 @@ Scene = {
     
                     }
     
+                },
+                {
+                    className = "class vdk_physics::Collider",
+                    isEnable = true,
+                    id = 2, --Identificador unico componente
+    
+                    initializationVariables = {
+                        trigger = {name = "isTrigger", value = false, type0 = "bool"},
+
+                        shape = {
+                            name = "shapeData", 
+                            value = { 
+                                {name = "type", value = 0, type0 = "int"},
+                                {name = "hx", value = 1, type0 = "float"},
+                                {name = "hy", value = 1, type0 = "float"},
+                                {name = "hz", value = 1, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },                        
+                        
+                        material ={
+                            name = "materialData", 
+                            value = { 
+                                {name = "staticFriction", value = 1, type0 = "float"},
+                                {name = "dynamicFriction", value = 1, type0 = "float"},
+                                {name = "restitution", value = 1, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        }
+    
+                    }
                 }
     
             }
     
         }
 
-        
-
     }
     
-
 }

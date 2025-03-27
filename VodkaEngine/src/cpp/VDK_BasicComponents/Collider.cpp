@@ -16,6 +16,7 @@
 #include "VDK_EC/GameObject.h"
 #include "VDK_Physics/PhysicsManager.h"
 #include "Vektor.h"
+#include "DebugMain.h"
 
 namespace vdk_EC
 {
@@ -63,6 +64,42 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData &form,
 void vdk_physics::Collider::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+    vdk_debug::log("Inicializando Campos de Collider");
+
+    auto shape = map.at("shapeData").getMap().value();
+    
+    ShapeData shapeData;
+
+    shapeData.type = (ShapeType) std::get<int>(shape.at("type").getBasicValue().value());
+
+    switch(shapeData.type)
+    {
+        case ShapeType::BOX:
+            shapeData.box.hx = std::get<float>(shape.at("hx").getBasicValue().value());
+            shapeData.box.hy = std::get<float>(shape.at("hy").getBasicValue().value());
+            shapeData.box.hz = std::get<float>(shape.at("hz").getBasicValue().value());
+            break;
+        case ShapeType::SPHERE:
+            shapeData.sphere.radious = std::get<float>(shape.at("radious").getBasicValue().value());
+            break;
+        case ShapeType::CAPSULE:
+            shapeData.capsule.radious = std::get<float>(shape.at("radious").getBasicValue().value());
+            shapeData.capsule.halfHeight = std::get<float>(shape.at("halfHeight").getBasicValue().value());
+            break;
+        default:
+            break;
+    }
+
+    MaterialData material;
+    auto materialData = map.at("materialData").getMap().value();
+    material.staticFriction =
+        std::get<float>(materialData.at("staticFriction").getBasicValue().value());
+    material.dynamicFriction =
+        std::get<float>(materialData.at("dynamicFriction").getBasicValue().value());
+    material.restitution = std::get<float>(materialData.at("restitution").getBasicValue().value());
+
+
+    createCollider(shapeData, material, std::get<bool>(map.at("isTrigger").getBasicValue().value()));
 }
 
 void vdk_physics::Collider::setMaterial(physx::PxMaterial *material)
@@ -109,7 +146,7 @@ void vdk_physics::Collider::setTrigger(bool trigger)
 
 void vdk_physics::Collider::updatePhysicTransform()
 {
-    getGameObject()->getComponent<vdk_EC::Transform>();
+    //getGameObject()->getComponent<vdk_EC::Transform>();
 
     // update position
 
@@ -120,7 +157,7 @@ void vdk_physics::Collider::updatePhysicTransform()
 
 void vdk_physics::Collider::updateTrasform()
 {
-    getGameObject()->getComponent<vdk_EC::Transform>();
+    //getGameObject()->getComponent<vdk_EC::Transform>();
 
     physx::PxTransform tr = _mActor->getGlobalPose();
 }
