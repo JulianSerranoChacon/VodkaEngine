@@ -148,6 +148,101 @@ El motor estará preparado para poder usar carga en “caliente” de los juegos
 
 Para la compilación automática , se subirán todos los archivos de código fuente tanto del motor como de las dependencias del motor al repositorio. El script se encargará de compilar primero todas las dependencias y después los módulos del motor, en sus correspondientes carpetas para dejar la configuración lista para el programador.
 
+### **8-Creacion y cargado de Componentes**
+
+En este punto vamos a ver como crear, guardar y cargar un componente en el motor de VodkaEngine.
+
+1º Creacion del componente
+
+![alt text](img\image.png)
+
+Un Componente debe tener las siguientes caracteristicas obligatoriamente. 
+
+La primera es heredar de vdk_EC::Component
+
+La segunda es hacer un override de initSerializedFirlds, en donde se debe declarar la inicializacion, pasando de un unordermap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar a 
+![alt text](img\image-1.png)
+
+En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.
+
+La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.
+
+2º Declaracion en el bucle principal
+
+Una vez tienes tu componente montado debes registrarlo para el correcto funcionamiento.
+
+Para ello dentro de la clase BasicComponentsMain.cpp en el metodo registerEngineComponents() añade la siguiente linea de codigo con tu componente concreto.
+
+![alt text](img\image-2.png)
+
+Es importante que no borres el registro del resto de componentes o fallaran. (Ese es el error que sale del gameObject, TestComponent no estaba declarado ahi y por tanto aparecia ese error al no reconocerse el componente.)
+![alt text](img\image-3.png)
+
+3º 'Momentaneo' Harcodear el componente en la escena de prueba
+
+Ahora mismo no esta implementado el guardado de escenas, por lo tanto se debe harcodear la informacion del componente y las entidades en el fichero .lua. Para ello lo primero es entender cada uno de los campos del fichero:
+
+``` LUA
+Scene = {
+
+    GameObjects = {
+
+        {
+
+            name = "GameObjectX", --Nombre del GameObject
+            isActive = true, --Indica si el gameObject esta activo o no
+            id = 0, --Identificador unico entidad
+    
+            Components = {
+    
+                {
+    
+                    className = "class vdk_EC::MyComponent", -- Nombre del componente, es importante añadir el class vdk_X:: o no funcionara correctamente el cargado, en un futuro esto se facilitara
+                    isEnable = true, --Indica si el componente debe estar activado al inicio
+                    id = 0, --Identificador unico componente
+    
+                    --Todas las variables las cuales se necesiten para inicializar el componente, esto incluye referencias que por ahora se escribiran en formato string.
+
+                    --name es el nombre de la variable que se buscara, sirve para diferenciar variables de un mismo tipo pero que representen datos distintos
+                    --value, es el valor con el que se inicializa dicha variable en el componente
+                    --typeX, es el tipo del componente al que se casteara Una vez se cargue. El numero de X se utiliza para los valores complejos, indicando asi el tipo de los datos internos en el, por ejemplo un vector de enteros seria type0=vector type1=int.
+
+                    --Condiciones especiales
+                        --Los vectores tendran en value una tabla con valores en lugar de un valor
+                        --Los map y unorderedMap tendran en value una tabla en la que se indique esplicitamente el name (key) y el value
+                        --Los structs deben definir para cada valor en el value su name, value y type, casi como si se declarara todo desde 0
+                    initializationVariables = {
+    
+                        {name = "velocity", value = 22.432, type0 = "float" }, 
+                        {name = "name", value = "nombreCosa", type0 = "string"},
+                        {name = "isReady", value = false, type0 = "bool"},
+                        {name = "jumpForce", value = 3, type0 = "int"},
+                        {name = "position", value = {12, 45, 67}, type0 = "vector", type1 = "int"},
+                        {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"},
+                        {name = "mapTest", value = {{name = "As", value = 7}, {name = "Bs", value = 8}}, type0 = "map", type1 = "int"},
+                        {name = "characteristics", value = { {name = "high", value = 5, type0 = "int"},{name = "armPosition", value = {4, 6, 7}, type0 = "vector", type1 = "int"}}, type0 = "struct"}
+    
+                    }
+    
+                }
+    
+            }
+    
+        }
+
+    }
+    
+
+}
+
+```
+
+Una vez entendemos el funcionamiento del fichero ya solo queda crear una nueva instancia y hardcodear los valores segun lo necesitemos. Una vez acabado este paso deberia funcionar perfectamente el cargado del componente establecido. Si no funcionase revisar la consola en busca de errores comunes (Fallo al escribir un nombre, tipo a castear no implementado en el casteo, ruta erronea del archivo, Componente no registrado...).
+
+Si no se es capaz de detectar el bug contactar con Adrian o Samuel en su defecto.
+
+Para mas informacion revisar el MyComponent en la clase EC_Main.h en donde esta declarado.
+
 ## **3-Deployment**
 
 Platform-Specific Builds: Windows.

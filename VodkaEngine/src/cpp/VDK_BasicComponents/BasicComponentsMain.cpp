@@ -3,6 +3,7 @@
 #include <iostream>
 #include "VDK_EC/ComponentFactory.h"
 #include "VDK_EC/EC_Main.h"
+#include "VDK_GameTest/TestComponent.h"
 
 namespace vdk_basic_components {
 
