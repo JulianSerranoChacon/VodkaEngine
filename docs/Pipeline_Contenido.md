@@ -154,14 +154,14 @@ En este punto vamos a ver como crear, guardar y cargar un componente en el motor
 
 1º Creacion del componente
 
-![alt text](img\image.png)
+![alt text](img\declaracionComponente.png)
 
 Un Componente debe tener las siguientes caracteristicas obligatoriamente. 
 
 La primera es heredar de vdk_EC::Component
 
 La segunda es hacer un override de initSerializedFirlds, en donde se debe declarar la inicializacion, pasando de un unordermap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar a 
-![alt text](img\image-1.png)
+![alt text](img\casteoIntermedio.png)
 
 En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.
 
@@ -173,10 +173,10 @@ Una vez tienes tu componente montado debes registrarlo para el correcto funciona
 
 Para ello dentro de la clase BasicComponentsMain.cpp en el metodo registerEngineComponents() añade la siguiente linea de codigo con tu componente concreto.
 
-![alt text](img\image-2.png)
+![alt text](img\registrarComponente.png)
 
 Es importante que no borres el registro del resto de componentes o fallaran. (Ese es el error que sale del gameObject, TestComponent no estaba declarado ahi y por tanto aparecia ese error al no reconocerse el componente.)
-![alt text](img\image-3.png)
+![alt text](img\errorFaltaDeRegistro.png)
 
 3º 'Momentaneo' Harcodear el componente en la escena de prueba
 
