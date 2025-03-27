@@ -13,9 +13,9 @@
 #endif
 
 
-namespace vdk_UI {
-
-
+namespace vdk_UI
+{
+	
 VDK_API void helloUI();
 
 }
