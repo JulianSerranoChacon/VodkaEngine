@@ -248,14 +248,14 @@ VDK_API void RenderManager::setUpMockScene()
 
 }
 
-VDK_API void RenderManager::updateRenderObjects(float deltaTime)
-{
-    /*int i = 0;
-    for(RenderObject *renderObject : _renderObjects)
-    {
-        renderObject->Update(deltaTime);
-    }*/
-}
+//VDK_API void RenderManager::updateRenderObjects(float deltaTime)
+//{
+//    /*int i = 0;
+//    for(RenderObject *renderObject : _renderObjects)
+//    {
+//        renderObject->Update(deltaTime);
+//    }*/
+//}
 
 //VDK_API void RenderManager::subscribeRenderObject(RenderObject *renderObject)
 //{

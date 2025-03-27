@@ -85,7 +85,7 @@ public:
     VDK_API void renderFrame();
 
     //@brief actualiza los renderObjects de la escena
-    VDK_API void updateRenderObjects(float deltaTime);
+    //VDK_API void updateRenderObjects(float deltaTime);
 
     ////@brief suscribe el RenderObject del vector de actualizacion
     //VDK_API void subscribeRenderObject(RenderObject *);
@@ -97,13 +97,9 @@ public:
     //@return puntero al sceneManager;
     VDK_API inline Ogre::SceneManager *getSceneManager() { return _sceneManager; }
 
-    //@brief Devuelve el GameObject de la cámara principal que tiene el componente CameraComponent
-    //@return puntero GameObject de mainCamera
-    VDK_API vdk_EC::GameObject *getMainCamera() { return _mainCamera; }
-
     // @brief Devuelve el puntero a Window gestionada por el RenderManager
     // @return puntero a Window
-    VDK_API Window *getWindow() { return _mainWindow; }
+    VDK_API inline Window *getWindow() { return _mainWindow; }
 
 private:
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la
@@ -122,9 +118,7 @@ private:
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;
 
-    std::vector<RenderObject *> _renderObjects; /** Vector de renderObjects subscritos a la escena que se actualizar�n*/
-
-    vdk_EC::GameObject *_mainCamera;
+    //vdk_EC::GameObject *_mainCamera;  //esto aqui no no hombre no no guardes el gameobject
     Window *_mainWindow;
 
     VDK_API static RenderManager *instance;
