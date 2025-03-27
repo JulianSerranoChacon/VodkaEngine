@@ -27,20 +27,33 @@ VDK_API RenderManager *RenderManager::instance = nullptr;
 
 VDK_API RenderManager *RenderManager::getInstance()
 {
-    // If the instance doesn't exist, create it
-    if(instance == nullptr)
-    {
-        instance = new RenderManager();
-    }
     return instance;
 }
 
-VDK_API RenderManager::RenderManager()
+VDK_API void RenderManager::init()
 {
+    if (instance == nullptr)
+    {
+        instance = new RenderManager();
+    }
+}
+
+VDK_API void RenderManager::close()
+{
+    if (instance != nullptr)
+    {
+        delete instance;
+        instance = nullptr;
+    }
+}
+
+RenderManager::RenderManager()
+{
+    initRender();
 
 }
 
-VDK_API RenderManager::~RenderManager()
+RenderManager::~RenderManager()
 {
     _sceneManager->clearScene();
     _root->destroySceneManager(_sceneManager);
@@ -57,7 +70,7 @@ VDK_API void RenderManager::free()
     _root = nullptr;
 }
 
-VDK_API void RenderManager::initRender()
+void RenderManager::initRender()
 {
     Ogre::NameValuePairList params;
 

@@ -49,10 +49,11 @@ namespace vdk_main {
     void EngineCore::initModules()
     {
         //INIT RENDER
+        if(vdk_render::RenderManager::getInstance() == nullptr)
+            vdk_render::RenderManager::init();   //lo inicializamos (se inicializa en la cnstructora claro)
 
-        vdk_render::RenderManager::getInstance()->initRender();    //lo inicializamos
-        vdk_render::RenderManager::getInstance()->setUpMockScene();    //solo para q se vea alguna escena
-        vdk_render::helloRender();
+        vdk_render::RenderManager::getInstance()->setUpMockScene();    //esto ya casi no hace nada
+        //vdk_render::helloRender();    //esto es solo un cout
 
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 

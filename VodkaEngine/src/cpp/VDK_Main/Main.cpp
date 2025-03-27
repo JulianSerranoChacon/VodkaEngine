@@ -71,10 +71,10 @@ void dirtyTest()
     vdk_render::RenderManager* render;
     render = vdk_render::RenderManager::getInstance();
 
-    ////TEMP: pasa la ventana al render de ogre
-    //render->setWindowHandle(input.getWindowHandle());
+    
+    if(vdk_render::RenderManager::getInstance() == nullptr)
+        vdk_render::RenderManager::init();
 
-    render->initRender();    //lo inicializamos
     render->setUpMockScene();    //solo para q se vea alguna escena
     //vdk_render::helloRender();
 

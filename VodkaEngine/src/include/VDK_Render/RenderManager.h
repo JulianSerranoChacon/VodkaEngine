@@ -69,16 +69,14 @@ public:
     //@brief para acceder a la instancia del Singleton
     VDK_API static RenderManager *getInstance();
 
-    VDK_API RenderManager();
+    //@brief crea e inicializa la instancia del Singleton
+    VDK_API static void init();
 
-    //@brief Destructor de RenderManager
-    VDK_API ~RenderManager();
+    //destruye la instancia del Singleton
+    VDK_API static void close();
 
     //@brief Libera los recursos de Ogre
     VDK_API void free();
-
-    //@brief Inicializa el render de Ogre
-    VDK_API void initRender();
 
     //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
     VDK_API void setUpMockScene();
@@ -111,6 +109,11 @@ private:
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la
     //carpeta dependencies/ogre
     VDK_API void initResourceGroups();
+    RenderManager();
+    ~RenderManager();
+
+    //@brief Inicializa el render de Ogre
+    VDK_API void initRender();
 
     VDK_API void createMainCamera();
 
