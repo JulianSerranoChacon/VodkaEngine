@@ -96,8 +96,7 @@ public:
      * @return
      */
     VDK_API physx::PxRigidActor *
-    createDinamicRigidbody(const SceneId &id, vdk_Utils::Vektor3 pos = vdk_Utils::Vektor3(),
-                           vdk_Utils::Katernion rot = vdk_Utils::Katernion());
+    createDinamicRigidbody(const SceneId &id);
 
     /**
      * @brief Crea un rigidbody estatico en la escena inicada
@@ -107,8 +106,7 @@ public:
      * @return 
      */
     VDK_API physx::PxRigidActor *
-    createStaticRigidbody(const SceneId &id, vdk_Utils::Vektor3 pos = vdk_Utils::Vektor3(),
-                          vdk_Utils::Katernion rot = vdk_Utils::Katernion());
+    createStaticRigidbody(const SceneId &id);
 
     /**
      * @brief Cambia un Dynamic rigid body a un Static rigid body

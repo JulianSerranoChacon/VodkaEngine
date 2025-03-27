@@ -148,21 +148,19 @@ VDK_API void vdk_physics::PhysicsManager::freePhysicScene(const SceneId &id)
 }
 
 VDK_API physx::PxRigidActor *
-vdk_physics::PhysicsManager::createDinamicRigidbody(const SceneId &id, vdk_Utils::Vektor3 pos,
-                                                    vdk_Utils::Katernion rot)
+vdk_physics::PhysicsManager::createDinamicRigidbody(const SceneId &id)
 {
     physx::PxRigidDynamic *rigDin =
-        _physics->createRigidDynamic(physx::PxTransform(pos.toPhysxVec(), rot.toPhysixQuat()));
+        _physics->createRigidDynamic(physx::PxTransform());
     _scenes[id]->addActor(*rigDin);
     return rigDin;
 }
 
 VDK_API physx::PxRigidActor *
-vdk_physics::PhysicsManager::createStaticRigidbody(const SceneId &id, vdk_Utils::Vektor3 pos,
-                                                   vdk_Utils::Katernion rot)
+vdk_physics::PhysicsManager::createStaticRigidbody(const SceneId &id)
 {
     physx::PxRigidStatic *rigStat =
-        _physics->createRigidStatic(physx::PxTransform(pos.toPhysxVec(), rot.toPhysixQuat()));
+        _physics->createRigidStatic(physx::PxTransform());
     _scenes[id]->addActor(*rigStat);
     return rigStat;
 }

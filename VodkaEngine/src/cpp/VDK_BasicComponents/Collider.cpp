@@ -12,10 +12,15 @@
 #include <PxRigidActor.h>
 #include <PxScene.h>
 
+#include "Rigidbody.h"
 #include "VDK_EC/GameObject.h"
 #include "VDK_Physics/PhysicsManager.h"
 #include "Vektor.h"
-#include "Rigidbody.h"
+
+namespace vdk_EC
+{
+class Transform;
+}
 
 vdk_physics::Collider::Collider() : Component()
 {
@@ -29,20 +34,18 @@ void vdk_physics::Collider::awake()
 {
     if(!getGameObject()->hasComponent<vdk_physics::RigidBody>())
     {
-        //actualizar transform
+        // actualizar transform
     }
 }
 
-void vdk_physics::Collider::createCollider(const vdk_Utils::Vektor3 &pos,
-                                           const vdk_Utils::Katernion &rot,
-                                           const vdk_physics::ShapeData &form,
+void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData &form,
                                            const vdk_physics::MaterialData &material,
                                            bool isTrigger)
 {
     vdk_physics::PhysicsManager *phMan = vdk_physics::PhysicsManager::getInstance();
 
-    //TODO permitir que los componentes sepan a que escena pertenecen
-    _mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid(), pos, rot);
+    // TODO permitir que los componentes sepan a que escena pertenecen
+    _mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid());
 
     _mActor->userData = (void *)&getGameObject()->getUId();
 
@@ -53,7 +56,7 @@ void vdk_physics::Collider::createCollider(const vdk_Utils::Vektor3 &pos,
     shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !isTrigger);
     shape->setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, isTrigger);
     _mActor->attachShape(*shape);
-    //la responsabilidad se queda ligada al rigidbody
+    // la responsabilidad se queda ligada al rigidbody
     shape->release();
 }
 
@@ -90,11 +93,6 @@ void vdk_physics::Collider::scale(vdk_Utils::Vektor3 scale)
     }
 }
 
-void vdk_physics::Collider::changeRigidBody(physx::PxRigidActor *act)
-{
-    _mActor = act;
-}
-
 void vdk_physics::Collider::setTrigger(bool trigger)
 {
     physx::PxShape *shapes;
@@ -106,6 +104,25 @@ void vdk_physics::Collider::setTrigger(bool trigger)
         shapes[i].setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !trigger);
         shapes[i].setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, trigger);
     }
+    _trigger = trigger;
+}
+
+void vdk_physics::Collider::updatePhysicTransform()
+{
+    getGameObject()->getComponent<vdk_EC::Transform>();
+
+    // update position
+
+    // update rotation
+
+    _mActor->setGlobalPose(physx::PxTransform());
+}
+
+void vdk_physics::Collider::updateTrasform()
+{
+    getGameObject()->getComponent<vdk_EC::Transform>();
+
+    physx::PxTransform tr = _mActor->getGlobalPose();
 }
 
 void vdk_physics::Collider::manageCollision(const vdk_physics::CollisionData &coll)

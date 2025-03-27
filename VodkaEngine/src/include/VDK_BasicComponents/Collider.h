@@ -34,22 +34,23 @@ namespace vdk_physics
 {
 class Rigidbody;
 
+/**
+ * @brief
+ */
 class Collider : public vdk_EC::Component
 {
 public:
     Collider();
     ~Collider();
 
+    // Heredado de Component
     void awake() override;
-
-    void createCollider(const vdk_Utils::Vektor3 &pos, const vdk_Utils::Katernion &rot,
-                        const ShapeData &form, const MaterialData &material, bool isTrigger);
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
     /**
-     * @brief cambia el material del shape asociado al collider
+     * @brief Cambia el material del shape asociado al collider
      */
     void setMaterial(physx::PxMaterial *material);
 
@@ -60,17 +61,31 @@ public:
     void scale(vdk_Utils::Vektor3 scale);
 
     /**
-     * @brief Cambia el rigidbody al que esta asignado el collider
-     * @param act 
+     * @brief Cambia el comportamiento del collider para ser trigger o collider
+     * @param trigger Indica si va a ser trigger
      */
-    void changeRigidBody(physx::PxRigidActor* act);
-
     void setTrigger(bool trigger);
 
-    bool isTrigger() const{ return _trigger; }
+    /**
+     * @brief Indica si el collider es trigger
+     * @return Valor de _trigger
+     */
+    bool isTrigger() const { return _trigger; }
+
+    /**
+     * @brief Metodo que debe ser llamado antes de la actualización de las fisicas
+     */
+    void updatePhysicTransform();
+
+    /**
+     * @brief Metodo que debe ser llamado despues de la actualización de las fisicas
+     */
+    void updateTrasform();
 
 private:
     VDK_API void manageCollision(const vdk_physics::CollisionData &coll);
+
+    void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger);
 
     physx::PxRigidActor *_mActor;
     physx::PxMaterial *_mMaterial;
