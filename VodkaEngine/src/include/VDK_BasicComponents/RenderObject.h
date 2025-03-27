@@ -57,9 +57,9 @@ VDK_API class RenderObject : public vdk_EC::Component
 public:
 
     void start() override;
-    //@brief método para llamar a UpdateAnimations para las animaciones
+    //@brief metodo para llamar a UpdateAnimations para las animaciones
     void update() override;
-    //@brief se actualiza la posición del objeto para el renderizado, cogiéndola del transform
+    //@brief se actualiza la posicion del objeto para el renderizado, cogiendola del transform
     void lateUpdate() override;
 
     void onEnable() ;
@@ -75,7 +75,7 @@ public:
      */
     VDK_API void PlayAnimation(std::string animationName, bool loop);
     /**
-     * @brief Detiene la animación dada un nombre
+     * @brief Detiene la animacion dada un nombre
      * @string Nombre de la animacion
      */
     VDK_API void StopAnimation(std::string animationName);
@@ -83,9 +83,9 @@ public:
     /**
      * @brief Crea un animationState en base a keyframes de movimiento de la entidad, sirve para animaciones sin input, cutscenes o movimientos de cámara principalmente.
      * 
-     * @param Nombre de la animación
+     * @param Nombre de la animacion
      * @param Vector con todos los keyframe de la animacion.
-     * @param Tiempo en segundos de la animación
+     * @param Tiempo en segundos de la animacion
      */
     VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
     

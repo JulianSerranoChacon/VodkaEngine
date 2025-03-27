@@ -25,23 +25,27 @@ namespace vdk_basic_components
 
 void RenderObject::start()
 {
-    //_rdrManager = vdk_render::RenderManager::getInstance();
-    Ogre::SceneManager *sM = _rdrManager->getSceneManager();
-
-    _OgreEnt = sM->createEntity(_meshName);
-    _node = sM->getRootSceneNode()->createChildSceneNode();
-    _node->attachObject(_OgreEnt);
-
-    _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-    if (_transform == nullptr)
+    if(vdk_render::RenderManager::getInstance() != nullptr)
     {
-        //lanzar excepción o algo por favor
+        _rdrManager = vdk_render::RenderManager::getInstance();
+        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
+
+        _OgreEnt = sM->createEntity(_meshName);
+        _node = sM->getRootSceneNode()->createChildSceneNode();
+        _node->attachObject(_OgreEnt);
+
+        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        if(_transform == nullptr)
+        {
+            // lanzar excepcion o algo por favor
+        }
     }
+    // aqui lanzar una exceptcion aqui tmbn probablemente
 }
 
 void RenderObject::lateUpdate()
 {
-    //posiblemente lanzar una excepción aqui
+    //posiblemente lanzar una excepcion aqui
     if (_transform != nullptr)
     {
         _node->setPosition(_transform->getAbsolutePosition().toOgreVec());
@@ -62,13 +66,16 @@ void RenderObject::onDisable()
 
 void RenderObject::onDestroy()
 {
-    // cuidado con este método, xq ogre se caga encima en ocasiones
-    Ogre::SceneManager *sM = _rdrManager->getSceneManager();
-    //_rdrManager->desubscribeRenderObject(this);
+    // cuidado con este metodo, xq ogre se caga encima en ocasiones
+    if(_rdrManager != nullptr)
+    {
+        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
 
-    sM->destroyEntity(_OgreEnt);
-    _node->getParentSceneNode()->removeChild(_node);
-    sM->destroySceneNode(_node);
+        sM->destroyEntity(_OgreEnt);
+        _node->getParentSceneNode()->removeChild(_node);
+        sM->destroySceneNode(_node);
+    }
+    //si no hay instancia pues excepcion supongo
 }
 
 void RenderObject::update()
