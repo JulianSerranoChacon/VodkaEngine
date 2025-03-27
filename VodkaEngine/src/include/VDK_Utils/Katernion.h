@@ -17,25 +17,40 @@ public:
     //
     //@brief inicializa al quaternion identidad (1, 0, 0, 0)
     Katernion() : _e(1), _x(0), _y(0), _z(0) {};
-    //@brief crea un quaternion a partir de un número y un vector
+
+    //@brief crea un quaternion a partir de un numero y un vector
+    //@param e el valor de la parte real
+    //@param vec el vector
     Katernion(float e, Vektor3 vec);
-    //@brief crea un quaternion a partir de cuatro números
+
+    //@brief crea un quaternion a partir de cuatro numeros
+    //@param e la parte real
+    //@param x el valor de la coordenada x del vector
+    //@param y el valor de la coordenada y del vector
+    //@param z el valor de la coordenada z del vector
     Katernion(float e, float x, float y, float z) : _e(e), _x(x), _y(y), _z(z) {};
 
-    //@brief crea un quaternion a partir de cuatro números
-    Katernion(const Ogre::Quaternion&);
+    //@brief crea un quaternion a partir de un quaternion de ogre
+    //@param q el quaternion de ogre
+    Katernion(const Ogre::Quaternion& q);
 
-    //@brief crea un quaternion a partir de cuatro números
-    Katernion(const physx::PxQuat&);
+    //@brief crea un quaternion a partir de un quaternion de phisix
+    //@param 1 el quaternion de physix
+    Katernion(const physx::PxQuat&q);
 
     //@brief crea un quaternion a partir de un vector de rotaciones de Euler(en grados)
+    //@param roll la rotación en el eje x
+    //@param pitch la rotación en el eje y
+    //@param yaw la rotación en el eje z
     Katernion(float roll, float pitch, float yaw);
 
+    //@brief convierte el quaternion en un quaternion de ogre
     Ogre::Quaternion toOgreQuat();
 
+    //@brief convierte el quaternion en un quaternion de physix
     physx::PxQuat toPhysixQuat();
 
-    inline Katernion operator*(Katernion other) 
+    const inline Katernion operator*(Katernion other) 
     { 
         //esto es largo de cojones asiq vais a tener q confiar en mi
         return Katernion(_e * other._e - _x * other._x - _y * other._y - _z * other._z, //e
@@ -60,7 +75,8 @@ public:
         _z = q.z;
     }
 
-    inline Katernion inverse() const
+    //@brief convierte el quaternion en el quaternion inverso
+    const inline Katernion inverse() const
     {
         float normSq = _e * _e + _x * _x + _y * _y + _z * _z;
         if(normSq == 0)

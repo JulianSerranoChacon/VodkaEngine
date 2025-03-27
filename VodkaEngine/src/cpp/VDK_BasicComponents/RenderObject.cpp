@@ -80,7 +80,7 @@ void RenderObject::onDestroy()
 
 void RenderObject::update()
 {
-    float deltaTime = vdk_Utils::Time::getDeltaTime(); //operación de conseguir el deltatime
+    float deltaTime = vdk_Utils::Time::getDeltaTime(); //operacion de conseguir el deltatime
     UpdateAnimations(deltaTime);
 }
 
