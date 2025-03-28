@@ -12,7 +12,7 @@ Scene = {
                     isEnable = true,
                     id = 0,
                     initializationVariables = {
-                        { name = "position", value = {0.0, 0.0, 300.0}, type0 = "vector", type1= "float" }
+                        { name = "position", value = {0.0, 0.0, 200.0}, type0 = "vector", type1= "float" }
                     }
                 },
                 {
@@ -20,13 +20,15 @@ Scene = {
                     isEnable = true,
                     id = 1,
                     initializationVariables = {
-                        
+                        { name = "nearClipDistance", value = 5, type0="int"},
+                        { name = "farClipDistance", value = 999999, type0="int"},
+                        { name = "fov", value = 90, type0="int"}
                     }
                 }
             }
         },
         {
-            name = "simbad",
+            name = "sinbad",
             isActive = true,
             id = 1, --Identificador unico entidad
     

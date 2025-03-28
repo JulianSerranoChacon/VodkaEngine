@@ -67,6 +67,8 @@ VDK_API class RenderObject : public vdk_EC::Component
 {
 public:
 
+    void awake() override;
+
     void start() override;
     //@brief metodo para llamar a UpdateAnimations para las animaciones y actualizar la posción del objetos
     void update() override;

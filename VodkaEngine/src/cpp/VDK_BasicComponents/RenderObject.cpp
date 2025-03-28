@@ -30,28 +30,10 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
     if(iteratorMesh != map.end())
         _meshName = iteratorMesh->second.getCastedBasicValue<std::string>();
     else
-        std::cout << "Error inicializando RenderObject, no encontrado inicializacion de mesh";
+        throw new std::runtime_error("Error inicializando RenderObject, no encontrado valor de mesh");
 
-    if(vdk_render::RenderManager::getInstance() != nullptr)
-    {
-        _rdrManager = vdk_render::RenderManager::getInstance();
-        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
 
-        // comprobamos si malla existe
-        if(!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
-            throw new std::runtime_error("Malla " + _meshName + "no existe");
-
-        _OgreEnt = sM->createEntity(_meshName);
-        _node = sM->getRootSceneNode()->createChildSceneNode();
-        _node->attachObject(_OgreEnt);
-
-        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-        if(_transform == nullptr)
-        {
-            // lanzar excepcion o algo por favor
-        }
-    }
-    // aqui lanzar una exceptcion aqui tmbn probablemente
+    
 }
 
 
@@ -72,6 +54,30 @@ void RenderObject::update()
     float deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
     UpdateAnimations(deltaTime);
     
+}
+
+void RenderObject::awake()
+{
+    if(vdk_render::RenderManager::getInstance() != nullptr)
+    {
+        _rdrManager = vdk_render::RenderManager::getInstance();
+        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
+
+        // comprobamos si malla existe
+        if(!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
+            throw new std::runtime_error("Malla " + _meshName + "no existe");
+
+        _OgreEnt = sM->createEntity(_meshName);
+        _node = sM->getRootSceneNode()->createChildSceneNode();
+        _node->attachObject(_OgreEnt);
+
+        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        if(_transform == nullptr)
+        {
+            // lanzar excepcion o algo por favor
+        }
+    }
+    // aqui lanzar una exceptcion aqui tmbn probablemente
 }
 
 void RenderObject::onEnable()
