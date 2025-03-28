@@ -175,6 +175,62 @@ namespace vdk_EC {
 
 	}
 
+	void Scene::awakeAllComponents() {
+
+		for (CompTypeData listComp : _compTypeDataList) {
+
+			for (auto& it : listComp.enabledComponents) {
+
+				it.second->awake();
+
+			}
+
+			for (auto& it : listComp.disabledComponents) {
+
+				it.second->awake();
+
+			}
+
+		}
+
+	}
+
+	void Scene::startAllComponents() {
+
+		for (CompTypeData listComp : _compTypeDataList) {
+
+			for (auto& it : listComp.enabledComponents) {
+
+				it.second->start();
+
+			}
+
+			for (auto& it : listComp.disabledComponents) {
+
+				it.second->start();
+
+			}
+
+		}
+
+	}
+
+	void Scene::enableCheckAllComponents() {
+
+		for (CompTypeData listComp : _compTypeDataList) {
+
+			for (auto& it : listComp.enabledComponents) {
+
+				it.second->onEnable();
+
+			}
+
+		}
+
+	}
+
+
+
 #pragma endregion
 
 
@@ -393,6 +449,7 @@ namespace vdk_EC {
 	{
 		component->initSerializedFields(map);
 	}
+
 
 #pragma endregion
 

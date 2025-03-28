@@ -25,9 +25,9 @@
 #include "GameObject.h"
 #include "Component.h"
 
-
 namespace vdk_scene_loader {
 	class SceneCreator;
+	class SceneStarter;
 }
 
 namespace vdk_main {
@@ -182,11 +182,9 @@ private:
 	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);
 
 
+
+
 #pragma endregion
-
-
-
-
 
 
 #pragma region Gestion de listas de componentes
@@ -203,7 +201,11 @@ private:
 	VDK_API void changeEnableStateComponents(componentList& enabled, componentList& disabled,
 		std::unordered_set<uid_t>& toChangeEnableState);
 
+	VDK_API void awakeAllComponents();
 
+	VDK_API void startAllComponents();
+
+	VDK_API void enableCheckAllComponents();
 
 	//Metodo auxiliar
 
@@ -321,7 +323,6 @@ private:
 		return comp != list.end();
 	}
 
-
 	//versiones con string en lugar de templates, implementadas en el cpp
 	
 	VDK_API Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
@@ -337,8 +338,6 @@ private:
 
 
 #pragma region Metodos auxiliares compType/compData
-
-
 
 	//obtener el tipo/grupo de componente al que pertence, a partir de la propia clase
 	template<typename T>
@@ -392,6 +391,8 @@ public:
 	//para que pueda llamar a addComponent y a createGameObject
 	friend class vdk_scene_loader::SceneCreator;
 
+	friend class vdk_scene_loader::SceneStarter;
+	
 
 #pragma endregion
 

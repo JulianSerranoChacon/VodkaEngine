@@ -17,6 +17,5 @@ namespace vdk_EC {
 
 	}
 
-
 }
 

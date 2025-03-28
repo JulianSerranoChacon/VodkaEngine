@@ -14,7 +14,7 @@ VDK_API vdk_Utils::Vektor3 Transform::getAbsolutePosition()
     return _position;
 }
 
-VDK_API void Transform::setAbsolutePosition(vdk_Utils::Vektor3 &p)
+VDK_API void Transform::setAbsolutePosition(const vdk_Utils::Vektor3 &p)
 {
     if(_parent != nullptr)
     {
@@ -33,7 +33,7 @@ VDK_API vdk_Utils::Vektor3 Transform::getAbsoluteScale()
     return _scale;
 }
 
-VDK_API void Transform::setAbsoluteScale(vdk_Utils::Vektor3& s)
+VDK_API void Transform::setAbsoluteScale(const vdk_Utils::Vektor3& s)
 {
     if(_parent != nullptr)
     {
@@ -126,6 +126,23 @@ void Transform::setActiveAllChildren(bool active)
     for (auto t : _children)
     {
         t->getGameObject()->setActiveInHierarchy(active);
+    }
+}
+
+void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+{
+    auto iteratorPosition = map.find("position");
+    if(iteratorPosition != map.end())
+    {
+        auto it = (*iteratorPosition->second.getMap()).begin();
+        
+        float x = it->second.getCastedBasicValue<float>();
+        it++;
+
+        float y = it->second.getCastedBasicValue<float>();
+        it++;
+
+        float z = it->second.getCastedBasicValue<float>();
     }
 }
 

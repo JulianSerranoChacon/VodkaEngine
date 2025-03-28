@@ -50,7 +50,7 @@ public:
     //@brief convierte el quaternion en un quaternion de physix
     physx::PxQuat toPhysixQuat();
 
-    const inline Katernion operator*(Katernion other) 
+    const inline Katernion operator*(const Katernion other) 
     { 
         //esto es largo de cojones asiq vais a tener q confiar en mi
         return Katernion(_e * other._e - _x * other._x - _y * other._y - _z * other._z, //e
@@ -76,7 +76,7 @@ public:
     }
 
     //@brief convierte el quaternion en el quaternion inverso
-    const inline Katernion inverse() const
+    inline Katernion inverse() 
     {
         float normSq = _e * _e + _x * _x + _y * _y + _z * _z;
         if(normSq == 0)

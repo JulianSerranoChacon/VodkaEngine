@@ -57,16 +57,16 @@ VDK_API class RenderObject : public vdk_EC::Component
 public:
 
     void start() override;
-    //@brief metodo para llamar a UpdateAnimations para las animaciones
+    //@brief metodo para llamar a UpdateAnimations para las animaciones y actualizar la posción del objetos
     void update() override;
-    //@brief se actualiza la posicion del objeto para el renderizado, cogiendola del transform
-    void lateUpdate() override;
 
-    void onEnable() ;
+    void onEnable() override;
 
     void onDisable() override;
 
     void onDestroy() override;
+
+    void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
     /**
      * @brief Ejecuta la animacion especificada por el string, puede ser una animacion ya existente o una creada con los keyframes.
@@ -89,8 +89,6 @@ public:
      */
     VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
     
-
-protected:
     RenderObject() {};
     ~RenderObject() {};
 
@@ -113,6 +111,6 @@ private:
 };
 
 }
- #endif
+#endif
 
 

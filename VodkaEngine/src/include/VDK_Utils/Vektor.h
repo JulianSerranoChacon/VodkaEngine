@@ -65,20 +65,38 @@ namespace vdk_Utils
 
         #pragma region getters y setters
         // @brief Obtiene el valor de x.
-        inline float getX() const { return _x; }
+        inline float getX() const 
+        { 
+            return _x; 
+        }
         // @brief Obtiene el valor de y.
-        inline float getY() const { return _y; }
+        inline float getY() const 
+        { 
+            return _y; 
+        }
         // @brief Obtiene el valor de z.
-        inline float getZ() const { return _z; }
+        inline float getZ() const 
+        { 
+            return _z; 
+        }
         // @brief Establece el valor de x.
         // @param x Valor de x.
-        inline void setX(float x) { _x = x; }
+        inline void setX(float x) 
+        { 
+            _x = x; 
+        }
         // @brief Establece el valor de y.
         // @param y Valor de y.
-        inline void setY(float y) { _y = y; }
+        inline void setY(float y) 
+        { 
+            _y = y; 
+        }
         // @brief Establece el valor de z.
         // @param z Valor de z.
-        inline void setZ(float z) { _z = z; }   
+        inline void setZ(float z) 
+        {
+            _z = z; 
+        }   
         #pragma endregion
 
 
