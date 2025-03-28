@@ -209,7 +209,7 @@ namespace vdk_main {
         // free render
         vdk_render::RenderManager::getInstance()->free();
 
-        vdk_sound::SoundManager::free();
+        vdk_sound::SoundManager::close();
 
     }
 

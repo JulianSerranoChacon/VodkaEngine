@@ -1,23 +1,34 @@
 #pragma once
+#ifndef VDK_CHANNEL_H
+#define VDK_CHANNEL_H
 
-
-#include <fmod.hpp>
-#include <fmod_errors.h>
-
-#ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
+ #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
 #else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
+
+namespace FMOD
+{
+class Channel;
+
+}; // namespace FMOD
+
+namespace vdk_sound
+{
     /**
  * @brief Clase wrapper de canales que permite directamente pausar y cambiar volumen
  */
 VDK_API class VDK_Channel
 {
-
-    friend class SoundManager;
+    //friend class SoundManager;
 
 public:
+    VDK_API VDK_Channel();
+    VDK_API VDK_Channel(FMOD::Channel *ch);
+
+    VDK_API ~VDK_Channel();
+    
     /**
      * @brief Pausa o reanuda el canal
      * @param paused Estado de pausa (true = pausado, false = en ejecucion)
@@ -31,6 +42,8 @@ public:
     VDK_API void channelVolume(float newVol);
 
 private:
-    VDK_Channel();
-    FMOD::Channel *_ch;
+    FMOD::Channel *_ch = nullptr;
 };
+
+} // namespace vdk_sound
+#endif

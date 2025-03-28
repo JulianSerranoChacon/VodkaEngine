@@ -1,10 +1,11 @@
 #pragma once
 
-#ifndef SOUND_MAIN_H
-#define SOUND_MAIN_H
+#ifndef SOUND_MANAGER_H
+#define SOUND_MANAGER_H
 
 #include <unordered_map>
 #include <string>
+
 #include "VDK_Channel.h"
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
@@ -28,12 +29,13 @@ class ChannelGroup;
 };
 
 namespace vdk_sound {
+    //class VDK_Channel;
 
     /**
     * @brief Metodo interno que comprueba errores
     * @param result Resultado de una operacion realizada usando fmod
     */
-    static void errorCheck(FMOD_RESULT result);
+    VDK_API void errorCheck(FMOD_RESULT result);
 
     /**
      * @brief Enum que define el tipo de sonido que se desea lanzar, puede ser 2D(BIDIMENSIONAL)
@@ -67,7 +69,7 @@ namespace vdk_sound {
          * @brief Metodo que libera el sistema de audio del motor
          * @return
          */
-        VDK_API static void free();
+        VDK_API static void close();
 
         /**
          * @brief crea la instancia y los recursos que necesite el singleton
