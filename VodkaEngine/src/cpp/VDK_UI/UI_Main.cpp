@@ -3,7 +3,12 @@
 #include <iostream>
 #include "OgreSingleton.h"
 #include "OgreOverlayManager.h"
+#include <OgreOverlaySystem.h> 
 class OverlayManager;
+class OverlaySystem;
+
+
+
 //class SceneManager;
 
 namespace vdk_UI {
@@ -16,7 +21,9 @@ void helloUI() {
 	Ogre::OverlayElement *panel;
         Ogre::Overlay *overlay;
 
-		panel = static_cast<Ogre::OverlayElement *>(Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel"));
+
+		Ogre::OverlaySystem* mOverlaySystem = new Ogre::OverlaySystem();
+		//panel = static_cast<Ogre::OverlayElement *>(Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel"));
 
 	//Ogre::OverlayManager *mOverlay = &(Ogre::OverlayManager::getSingleton());
         //Ogre::OverlayManager *mOverlay = new Ogre::OverlayManager();
