@@ -16,7 +16,7 @@
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
-#else // Si estamos usando la DLL (vamos a importar sus funciones)
+#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
@@ -42,6 +42,7 @@ class EngineCore;
 
 namespace vdk_physics
 {
+
 
 /**
  * @brief
@@ -95,18 +96,16 @@ public:
      * @param rot Rotacion inicial del rigidbody
      * @return
      */
-    VDK_API physx::PxRigidActor *
-    createDinamicRigidbody(const SceneId &id);
+    VDK_API physx::PxRigidActor *createDinamicRigidbody(const SceneId &id);
 
     /**
      * @brief Crea un rigidbody estatico en la escena inicada
      * @param id identificador de la escena
      * @param pos Posicion del rigidbody
      * @param rot Rotacion del rigidbody
-     * @return 
+     * @return
      */
-    VDK_API physx::PxRigidActor *
-    createStaticRigidbody(const SceneId &id);
+    VDK_API physx::PxRigidActor *createStaticRigidbody(const SceneId &id);
 
     /**
      * @brief Cambia un Dynamic rigid body a un Static rigid body

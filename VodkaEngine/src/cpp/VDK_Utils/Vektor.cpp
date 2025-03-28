@@ -138,14 +138,6 @@ Vektor3 &Vektor3::operator=(const FMOD_VECTOR &other)
     return *this;
 }
 
-Vektor3 &Vektor3::operator=(const physx::PxVec3 &other)
-{
-    _x = other.x;
-    _y = other.y;
-    _z = other.z;
-    return *this;
-}
-
 Vektor3 Vektor3::operator+(const Vektor3 &other) const
 {
     return Vektor3(_x + other._x, _y + other._y, _z + other._z);
@@ -161,11 +153,6 @@ Vektor3 Vektor3::operator+(const FMOD_VECTOR &other) const
     return Vektor3(_x + other.x, _y + other.y, _z + other.z);
 }
 
-Vektor3 Vektor3::operator+(const physx::PxVec3 &other) const
-{
-    return Vektor3(_x + other.x, _y + other.y, _z + other.z);
-}
-
 Vektor3 Vektor3::operator-(const Vektor3 &other) const
 {
     return Vektor3(_x - other._x, _y - other._y, _z - other._z);
@@ -177,11 +164,6 @@ Vektor3 Vektor3::operator-(const Ogre::Vector3 &other) const
 }
 
 Vektor3 Vektor3::operator-(const FMOD_VECTOR &other) const
-{
-    return Vektor3(_x - other.x, _y - other.y, _z - other.z);
-}
-
-Vektor3 Vektor3::operator-(const physx::PxVec3 &other) const
 {
     return Vektor3(_x - other.x, _y - other.y, _z - other.z);
 }

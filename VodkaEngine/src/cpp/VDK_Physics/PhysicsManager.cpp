@@ -243,18 +243,18 @@ VDK_API void vdk_physics::PhysicsManager::scaleShape(physx::PxShape &shape,
     switch(h.getType())
     {
         case physx::PxGeometryType::eSPHERE:
-            h.sphere().radius *= scale.toPhysxVec().maxElement();
+            h.sphere().radius *= toPxVec(scale).maxElement();
             break;
         case physx::PxGeometryType::ePLANE:
             break;
         case physx::PxGeometryType::eCAPSULE:
-            h.capsule().halfHeight *= scale.toPhysxVec().y / 2;
-            h.capsule().radius *= std::max(scale.toPhysxVec().x, scale.toPhysxVec().z);
+            h.capsule().halfHeight *= toPxVec(scale).y / 2;
+            h.capsule().radius *= std::max(toPxVec(scale).x, toPxVec(scale).z);
             break;
         case physx::PxGeometryType::eBOX:
-            h.box().halfExtents.x *= scale.toPhysxVec().x;
-            h.box().halfExtents.y *= scale.toPhysxVec().y;
-            h.box().halfExtents.z *= scale.toPhysxVec().z;
+            h.box().halfExtents.x *= toPxVec(scale).x;
+            h.box().halfExtents.y *= toPxVec(scale).y;
+            h.box().halfExtents.z *= toPxVec(scale).z;
             break;
         case physx::PxGeometryType::eINVALID:
         case physx::PxGeometryType::eGEOMETRY_COUNT:

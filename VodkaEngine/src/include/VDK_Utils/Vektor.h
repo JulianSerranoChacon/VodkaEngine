@@ -6,7 +6,6 @@
 
 #include <OgreVector.h>
 #include <fmod_common.h>
-#include <foundation/PxVec3.h>
 
 
 namespace vdk_Utils
@@ -96,21 +95,18 @@ namespace vdk_Utils
         Vektor3 &operator=(const Ogre::Vector3 &other);
         //Vektor3 &operator=(const CEGUI::Vector3 &other);
         Vektor3 &operator=(const FMOD_VECTOR &other);
-        Vektor3 &operator=(const physx::PxVec3 &other);
 
         // @brief Operador de suma de vectores.
         Vektor3 operator+(const Vektor3 &other) const;
         Vektor3 operator+(const Ogre::Vector3 &other) const;
         //Vektor3 operator+(const CEGUI::Vector3 &other) const;
         Vektor3 operator+(const FMOD_VECTOR &other) const;
-        Vektor3 operator+(const physx::PxVec3 &other) const;
 
         // @brief Operador de resta de vectores.
         Vektor3 operator-(const Vektor3 &other) const;
         Vektor3 operator-(const Ogre::Vector3 &other) const;
         //Vektor3 operator-(const CEGUI::Vector3 &other) const;
         Vektor3 operator-(const FMOD_VECTOR &other) const;
-        Vektor3 operator-(const physx::PxVec3 &other) const;
 
         // @brief Operador de multiplicación de vectores.
         Vektor3 operator*(const Vektor3 &other) const;
@@ -127,8 +123,6 @@ namespace vdk_Utils
         bool operator==(const Vektor3 &other) const;
         // @brief Operador de desigualdad de vectores.
         bool operator!=(const Vektor3 &other) const;
-
-        inline physx::PxVec3 toPhysxVec() { return physx::PxVec3(_x, _y, _z); }
 
     private:
         float _x;
