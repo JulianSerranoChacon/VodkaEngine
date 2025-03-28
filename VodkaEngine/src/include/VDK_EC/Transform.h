@@ -114,12 +114,7 @@ public:
 
     VDK_API void onDestroy() override;
 
-
-protected:
-    VDK_API Transform(vdk_Utils::Vektor3 &pos)
-        : _position(pos.getX(), pos.getY(), pos.getZ()) {}; // Etc etc en cuanto haya vector será pos = vector(0), scale = vector(1)
-                            // y los cuaterniones nada
-
+    VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
 private:
     Transform *_parent = nullptr;

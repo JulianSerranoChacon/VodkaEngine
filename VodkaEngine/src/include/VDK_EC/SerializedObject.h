@@ -71,7 +71,7 @@ public:
 	}
 	
 	template<typename T>
-	inline T getCastedBasicValue() {
+	inline T getCastedBasicValue() const {
 
 		if (basic) {
 			return std::get<T>(value.value());

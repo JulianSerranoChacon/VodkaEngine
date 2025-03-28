@@ -129,4 +129,21 @@ void Transform::setActiveAllChildren(bool active)
     }
 }
 
+void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+{
+    auto iteratorPosition = map.find("position");
+    if(iteratorPosition != map.end())
+    {
+        auto it = (*iteratorPosition->second.getMap()).begin();
+        
+        float x = it->second.getCastedBasicValue<float>();
+        it++;
+
+        float y = it->second.getCastedBasicValue<float>();
+        it++;
+
+        float z = it->second.getCastedBasicValue<float>();
+    }
+}
+
 } // namespace vdk_EC

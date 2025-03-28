@@ -66,6 +66,8 @@ public:
 
     void onDestroy() override;
 
+    void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
+
     /**
      * @brief Ejecuta la animacion especificada por el string, puede ser una animacion ya existente o una creada con los keyframes.
      * @string Nombre de la animacion
@@ -87,8 +89,6 @@ public:
      */
     VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
     
-
-protected:
     RenderObject() {};
     ~RenderObject() {};
 
@@ -111,6 +111,6 @@ private:
 };
 
 }
- #endif
+#endif
 
 

@@ -23,6 +23,17 @@
 namespace vdk_basic_components
 {
 
+
+void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+{
+    auto iteratorMesh = map.find("mesh");
+    if(iteratorMesh != map.end())
+        _meshName = iteratorMesh->second.getCastedBasicValue<std::string>();
+    else
+        std::cout << "Error inicializando RenderObject, no encontrado inicializacion de mesh";
+}
+
+
 void RenderObject::start()
 {
     if(vdk_render::RenderManager::getInstance() != nullptr)
