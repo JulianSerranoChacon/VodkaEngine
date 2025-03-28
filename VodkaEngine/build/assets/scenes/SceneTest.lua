@@ -20,7 +20,7 @@ Scene = {
                     isEnable = true,
                     id = 1,
                     initializationVariables = {
-
+                        
                     }
                 }
             }
@@ -34,7 +34,7 @@ Scene = {
                 {
                     className = "class vdk_EC::Transform",
                     isEnable = true,
-                    id = 0,
+                    id = 3,
                     initializationVariables = {
                         { name = "position", value = {0.0, 0.0, 0.0}, type0 = "vector", type1= "float" }
                     }
@@ -42,9 +42,9 @@ Scene = {
                 {
                     className = "class vdk_basic_components::RenderObject",
                     isEnable = true,
-                    id = 1, --Identificador unico componente
+                    id = 4, --Identificador unico componente
                     initializationVariables = {
-                        {name = "mesh", value = "sinbad.mesh", type0="string"}
+                        {name = "mesh", value = "Sinbad.mesh", type0="string"}
                     }
                 }
             }

@@ -52,6 +52,17 @@ VDK_API struct Keyframe
     vdk_Utils::Katernion* rotation; /** Quaternion de la rotacion */
 };
 
+/* PLANTILLA RENDEROBJECT 
+{
+    className = "class vdk_basic_components::RenderObject",
+    isEnable = true,
+    id = X --Identificador unico componente
+    initializationVariables = {
+        {name = "mesh", value = "-MESHNAME-", type0="string"}
+    }
+}
+*/
+
 VDK_API class RenderObject : public vdk_EC::Component
 {
 public:

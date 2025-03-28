@@ -14,8 +14,9 @@
 namespace Ogre
 {
 class Camera;
-class SceneNode;
 class Viewport;
+class SceneNode;
+class Entity;
 }
 
 namespace vdk_EC

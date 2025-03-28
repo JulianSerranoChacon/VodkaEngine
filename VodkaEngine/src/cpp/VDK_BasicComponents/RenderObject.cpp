@@ -9,7 +9,7 @@
 #include <OgreAnimationState.h>
 #include <OgreAnimationTrack.h>
 #include <OgreKeyFrame.h>
-
+#include <OgreMeshManager.h>
 
 #include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>
@@ -31,15 +31,15 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
         _meshName = iteratorMesh->second.getCastedBasicValue<std::string>();
     else
         std::cout << "Error inicializando RenderObject, no encontrado inicializacion de mesh";
-}
 
-
-void RenderObject::start()
-{
     if(vdk_render::RenderManager::getInstance() != nullptr)
     {
         _rdrManager = vdk_render::RenderManager::getInstance();
         Ogre::SceneManager *sM = _rdrManager->getSceneManager();
+
+        // comprobamos si malla existe
+        if(!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
+            throw new std::runtime_error("Malla " + _meshName + "no existe");
 
         _OgreEnt = sM->createEntity(_meshName);
         _node = sM->getRootSceneNode()->createChildSceneNode();
@@ -52,6 +52,12 @@ void RenderObject::start()
         }
     }
     // aqui lanzar una exceptcion aqui tmbn probablemente
+}
+
+
+void RenderObject::start()
+{
+    
 }
 
 void RenderObject::update()

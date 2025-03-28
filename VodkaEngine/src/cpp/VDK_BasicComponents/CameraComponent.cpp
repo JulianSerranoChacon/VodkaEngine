@@ -2,6 +2,7 @@
 
 #include <OgreCamera.h>
 #include <OgreSceneNode.h>
+#include <OgreEntity.h>
 #include <OgreSceneManager.h>
 #include <OgreRenderWindow.h>
 #include <OgreViewport.h>
@@ -30,16 +31,13 @@ void CameraComponent::initSerializedFields(
     _camSceneNode->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
 
     _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
-    _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.8, 0.4));
-
-    //sceneManager->getRootSceneNode()->createChildSceneNode();
+    _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
 
 }
 
 
 void CameraComponent::start()
 {
-
     
     
    
