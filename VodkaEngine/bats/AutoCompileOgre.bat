@@ -48,7 +48,7 @@ cmake "%OGRE_SOURCE_DIR%" -B "%OGRE_BUILD_DIR%" --preset=%PRESET%
 
 :: Compilar OGRE
 echo Compilando OGRE...
-cmake --build "%OGRE_BUILD_DIR%" --config %CONFIGURATION% --target install
+cmake --build "%OGRE_BUILD_DIR%" --config %CONFIGURATION% --target ALL_BUILD
 
 :: Copiar dlls al bin
 echo Copiando dlls al bin...

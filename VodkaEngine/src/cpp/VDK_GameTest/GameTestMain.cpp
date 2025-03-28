@@ -14,7 +14,7 @@ void registerComponents(){
 
 	std::cout << "Registrando componentes ..." << std::endl;
 
-	vdk_EC::ComponentFactory::Instance().registerComponent<TestComponent>();
+	vdk_EC::ComponentFactory::getInstance()->registerComponent<TestComponent>();
 
 	std::cout << "Test Component registrado" << std::endl;
 

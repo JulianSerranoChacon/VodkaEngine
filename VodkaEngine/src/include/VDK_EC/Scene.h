@@ -26,7 +26,6 @@
 #include "Component.h"
 
 
-
 namespace vdk_scene_loader {
 	class SceneCreator;
 	class SceneStarter;
@@ -158,6 +157,7 @@ private:
 	void destroyGameObject(GameObject* gameObject);
 
 	VDK_API void setActive(GameObject* gameObject, bool active);
+	VDK_API  void setActiveInHierarchy(GameObject *gameObject, bool active);
 
 	VDK_API void setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active);
 
@@ -465,7 +465,20 @@ inline void GameObject::Destroy()
 inline void GameObject::setActive(bool b)
 {
 	_scene->setActive(this, b);
+	
 }
+
+
+
+
+
+inline void GameObject::setActiveInHierarchy(bool b)
+{
+    _scene->setActiveInHierarchy(this, b);
+}
+
+
+
 
 
 #pragma endregion
@@ -473,7 +486,8 @@ inline void GameObject::setActive(bool b)
 
 #pragma region Component setEnabled/changeLayer
 
-inline void Component::setEnabled(bool b) {
+inline void Component::setEnabled(bool b)
+{
 	_gameObject->_scene->setEnable(this, b);
 }
 
