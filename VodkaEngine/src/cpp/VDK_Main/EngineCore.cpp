@@ -203,7 +203,7 @@ namespace vdk_main {
         vdk_input::InputManager::close();
 
         // free render
-        vdk_render::RenderManager::getInstance()->free();
+        vdk_render::RenderManager::close();
 
     }
 

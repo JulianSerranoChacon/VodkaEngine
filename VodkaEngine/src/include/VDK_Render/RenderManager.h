@@ -75,9 +75,6 @@ public:
     //destruye la instancia del Singleton
     VDK_API static void close();
 
-    //@brief Libera los recursos de Ogre
-    VDK_API void free();
-
     //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
     VDK_API void setUpMockScene();
 

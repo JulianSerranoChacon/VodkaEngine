@@ -62,14 +62,6 @@ RenderManager::~RenderManager()
     _root = nullptr;
 }
 
-VDK_API void RenderManager::free()
-{
-    _sceneManager->clearScene();
-    _root->destroySceneManager(_sceneManager);
-    delete _root;
-    _root = nullptr;
-}
-
 void RenderManager::initRender()
 {
     Ogre::NameValuePairList params;
