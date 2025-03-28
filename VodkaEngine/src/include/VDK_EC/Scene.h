@@ -168,6 +168,17 @@ private:
 	
 	VDK_API void setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled);
 
+
+	//instanciacion de GameObjects 
+
+
+	VDK_API GameObject* instantiate(GameObject* original);
+
+	//instantiate en una posicion y rotacion  
+	// 
+	//GameObject* instantiate(GameObject* original, Vecktor position, Katernion rotation);
+
+
 #pragma endregion
 
 #pragma region Metodos de inicializacion
@@ -371,6 +382,10 @@ private:
 	//nombre de la escena, necesario para la gestion de carga y descarga de escenas
 	std::string _name;
 
+	//lista de prefabs 
+	std::unordered_map<uid_t, GameObject*> _prefabsList;
+
+
 #pragma endregion
 
 
@@ -490,6 +505,11 @@ inline void GameObject::setActiveInHierarchy(bool b)
 inline void Component::setEnabled(bool b)
 {
 	_gameObject->_scene->setEnable(this, b);
+}
+
+inline GameObject* Component::instantiate(GameObject* original)
+{
+	return _gameObject->_scene->instantiate(original);
 }
 
 

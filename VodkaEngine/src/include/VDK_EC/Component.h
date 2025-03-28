@@ -92,7 +92,18 @@ public:
 	*/
 	virtual inline bool isEnabled() const final { return _enabled; }
 
+	/**
+	* @brief metodo virtual para hacer clonaciones de los componentes,
+	*	
+	* cada componente debera sobreescribirlo para que las clonaciones de GameObjects y Componentes 
+	*/
+	VDK_API virtual Component* clone() const { return new Component(*this); }
 
+
+	/**
+	* @brief instancia una copia de un objeto , copiando todos sus componentes y toda su jerarquia 
+	*/
+	VDK_API inline GameObject* instantiate(GameObject* original);
 
 protected:
 

@@ -428,6 +428,11 @@ namespace vdk_EC {
 
 	}
 
+	GameObject* Scene::instantiate(GameObject* original)
+	{
+		return nullptr;
+	}
+
 
 #pragma endregion
 
