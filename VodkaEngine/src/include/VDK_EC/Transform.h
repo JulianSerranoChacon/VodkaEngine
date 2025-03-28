@@ -110,7 +110,7 @@ public:
 
     VDK_API  void onDisable() override { setActiveAllChildren(false); };
 
-    VDK_API  void onEnable() { };
+    VDK_API  void onEnable() override { };
 
     VDK_API void onDestroy() override;
 

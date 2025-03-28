@@ -60,7 +60,7 @@ public:
     //@brief metodo para llamar a UpdateAnimations para las animaciones y actualizar la posción del objetos
     void update() override;
 
-    void onEnable() ;
+    void onEnable() override;
 
     void onDisable() override;
 
