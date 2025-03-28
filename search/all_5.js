@@ -3,7 +3,7 @@ var searchData=
   ['fixedupdate_0',['fixedUpdate',['../d1/d2e/classvdk__EC_1_1Component.html#a66f18600ef838166e02aff3ace9f9bdb',1,'vdk_EC::Component']]],
   ['fmod_1',['FMOD',['../d9/dc6/namespaceFMOD.html',1,'']]],
   ['fmod_5fmode_2',['FMOD_MODE',['../d9/dc6/namespaceFMOD.html#a5ce9d433c67d9bb5f09369c33f6d2e65',1,'FMOD']]],
-  ['free_3',['free',['../dd/d7b/classvdk__render_1_1RenderManager.html#a104cd06a17df7b5fa0be3bc9eeb40d64',1,'vdk_render::RenderManager::free()'],['../d1/ddb/classvdk__sound_1_1SoundManager.html#a756473feac7394beb27b556ba409d322',1,'vdk_sound::SoundManager::free()']]],
+  ['free_3',['free',['../d1/ddb/classvdk__sound_1_1SoundManager.html#a756473feac7394beb27b556ba409d322',1,'vdk_sound::SoundManager']]],
   ['freeengine_4',['freeEngine',['../d4/d8b/classvdk__main_1_1EngineCore.html#acff0a6e9a4f6a8fe5c6d971f9d348417',1,'vdk_main::EngineCore']]],
   ['freegame_5',['freeGame',['../d4/d8b/classvdk__main_1_1EngineCore.html#a72a72aa1a31346919dcafdee96aaf484',1,'vdk_main::EngineCore']]]
 ];
