@@ -5,32 +5,23 @@ using UnityEngine;
 public class GameObjectInfo : MonoBehaviour
 {
 
-    [SerializeField] private bool _autoComplete = false;
+    private string _name;
 
-    [SerializeField] private string _name;
+    private int _id;
 
-    [SerializeField] private int _id;
-
-    [SerializeField] private bool _isActive;
+    private bool _isActive;
 
     // Start is called before the first frame update
     void Start()
     {
-        if (_autoComplete)
-        {
 
-            _name = gameObject.name;
+        _name = gameObject.name;
 
-            _isActive = gameObject.activeSelf;
+        _isActive = gameObject.activeSelf;
 
-            _id = SaverManager.Instance.getId();
-
-        }
+        _id = SaverManager.Instance.getId();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
+
+//Getid para los serializefield

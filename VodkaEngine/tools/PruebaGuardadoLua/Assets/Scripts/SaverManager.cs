@@ -40,3 +40,6 @@ public class SaverManager : MonoBehaviour
         return id;
     }
 }
+
+
+//TODO traduccion a lua
