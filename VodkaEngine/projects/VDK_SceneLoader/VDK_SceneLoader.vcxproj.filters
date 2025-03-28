@@ -24,6 +24,9 @@
     <ClInclude Include="..\..\src\include\VDK_SceneLoader\SceneCreator.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\src\include\VDK_SceneLoader\SceneStarter.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SceneLoaderMain.cpp">
@@ -33,6 +36,9 @@
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SceneCreator.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SceneStarter.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>

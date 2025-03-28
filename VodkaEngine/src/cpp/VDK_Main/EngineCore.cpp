@@ -98,6 +98,8 @@ namespace vdk_main {
         std::cout << "gameDllName: " << _configData["gameDllName"] << std::endl;
         std::cout << "firstSceneName: " << _configData["firstSceneName"] << std::endl;
         std::cout << "scenesPath: " << _configData["scenesPath"] << std::endl;
+        std::cout << "prefabsPath: " << _configData["prefabsPath"] << std::endl;
+
     }
 
     void EngineCore::loadDll()
@@ -215,17 +217,20 @@ namespace vdk_main {
     {
         _toLoadScenes.push_back(sceneName);
 
-        vdk_EC::Scene* scene = new vdk_EC::Scene();
+        std::string sceneFile = _configData["scenesPath"] + sceneName;
+        std::string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
+
+        vdk_scene_loader::SceneCreator sceneCreator = vdk_scene_loader::SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
+
+        vdk_EC::Scene* scene;  
+        scene = sceneCreator.deserializeCreateAndInitialitate();
         scene->_name = sceneName;
 
         _scenes.insert({ sceneName,scene });
 
-        std::string sceneFile = _configData["scenesPath"] + sceneName;
-
-
-        vdk_scene_loader::SceneCreator sceneCreator(sceneFile.c_str(), scene);
-
-
+        //inicializar la escena
+        //sceneCreator.DeserializeCreateAndInitialitate();
+        //sceneCreator.AwakeStartAndEnable();
     }
 
 #pragma region Metodos bucle principal

@@ -3,7 +3,6 @@ Scene = {
     GameObjects = {
 
         {
-
             name = "GameObjectX",
             isActive = true,
             id = 0, --Identificador unico entidad
@@ -11,7 +10,6 @@ Scene = {
             Components = {
     
                 {
-    
                     className = "class vdk_EC::MyComponent",
                     isEnable = true,
                     id = 1, --Identificador unico componente
@@ -30,12 +28,22 @@ Scene = {
                     }
     
                 }
-    
+                
             }
     
         }
 
         
+
+    },
+    Prefabs = {
+
+        MyPrefab = {
+
+            name = "MyPrefab",
+            id = 3 --Habria que hardcodear el id, no creo
+            
+        }
 
     }
     

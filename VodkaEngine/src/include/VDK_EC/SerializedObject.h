@@ -70,6 +70,14 @@ public:
 		return map;
 	}
 	
+	template<typename T>
+	inline T getCastedBasicValue() {
+
+		if (basic) {
+			return std::get<T>(value.value());
+		}
+
+	}
 	
 
 private:
