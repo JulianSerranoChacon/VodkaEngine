@@ -96,12 +96,12 @@
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsMain.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\Collider.h" />
-    <ClInclude Include="..\..\src\include\VDK_BasicComponents\Rigidbody.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\RigidBody.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\BasicComponentsMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\Collider.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\Rigidbody.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\RigidBody.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">

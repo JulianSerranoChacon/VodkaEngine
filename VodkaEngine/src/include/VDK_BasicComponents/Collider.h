@@ -2,6 +2,7 @@
 #ifndef COLLIDER_H
 #define COLLIDER_H
 
+// incluir macros de exportacion/importacion
 #include <PxSimulationEventCallback.h>
 #include <vector>
 
@@ -9,10 +10,10 @@
 #include "VDK_EC/Scene.h"
 #include "VDK_Physics/PhysicDefs.h"
 #include "Vektor.h"
+#include "RigidBody.h" //Luis, esto no me gusta mucho pero si lo quito no reconoce RigidBody como parte de
+                       // vdk_physics en la linea donde lo haces friend de Collider
 
 // #include "PxRigidBody.h"
-
-// incluir macros de exportacion/importacion
 
 namespace physx
 {

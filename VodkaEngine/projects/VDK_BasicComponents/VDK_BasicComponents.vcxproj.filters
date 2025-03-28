@@ -18,7 +18,7 @@
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsMain.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\include\VDK_BasicComponents\Rigidbody.h">
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\RigidBody.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\Collider.h">
@@ -29,7 +29,7 @@
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\BasicComponentsMain.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\Rigidbody.cpp">
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\RigidBody.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\Collider.cpp">

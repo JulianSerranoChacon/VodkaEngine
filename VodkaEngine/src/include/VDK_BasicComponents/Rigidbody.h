@@ -17,7 +17,6 @@ namespace physx {
 namespace vdk_physics
 {
 
-
 enum class RigidBodyType;
 
 class RigidBody : public vdk_EC::Component

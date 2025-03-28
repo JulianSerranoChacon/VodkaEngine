@@ -3,7 +3,7 @@
 #include <iostream>
 #include "VDK_EC/ComponentFactory.h"
 #include "VDK_EC/EC_Main.h"
-#include "Rigidbody.h"
+#include "RigidBody.h"
 #include "Collider.h"
 
 namespace vdk_basic_components {
