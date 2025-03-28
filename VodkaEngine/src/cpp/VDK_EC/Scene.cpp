@@ -268,7 +268,7 @@ namespace vdk_EC {
 
 	}
 
-
+	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
     VDK_API void Scene::setActiveInHierarchy(GameObject *gameObject, bool active)
     {
         // si el gameObject esta muerto, no hacer nada
@@ -319,7 +319,6 @@ namespace vdk_EC {
         gameObject->_activeInHierarchy = active;
     }
 
-	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
     VDK_API void Scene::setActiveWithoutOnEnableOnDisable(GameObject *gameObject, bool active)
 	{
 		//si el gameObject esta muerto, no hacer nada
