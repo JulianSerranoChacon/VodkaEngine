@@ -36,12 +36,12 @@ int main(int argc, char **argv)
 
     engineCore.loadGame();
 
+    vdk_UI::helloUI();
     engineCore.runEngine();
 
     engineCore.freeGame();
 
     engineCore.freeEngine();
-
     return 0;
 }
 
