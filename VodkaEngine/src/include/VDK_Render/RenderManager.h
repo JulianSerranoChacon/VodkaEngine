@@ -49,30 +49,34 @@ class SceneNode;
 // class NameValuePairList;
 } // namespace Ogre
 
+
+namespace vdk_EC
+{
+class GameObject;
+}
+
 namespace vdk_render
 {
 class RenderObject;
+class CameraComponent;
 
 struct WindowInfo;
 class Window;
 
 VDK_API class RenderManager
 {
-
 public:
     //@brief para acceder a la instancia del Singleton
-    VDK_API static RenderManager *getInstance()
-    {
-        // If the instance doesn't exist, create it
-        if(instance == nullptr)
-        {
-            instance = new RenderManager();
-        }
-        return instance;
-    }
+    VDK_API static RenderManager *getInstance();
 
-    //@brief Inicializa el render de Ogre
-    VDK_API void initRender();
+    //@brief crea e inicializa la instancia del Singleton
+    VDK_API static void init();
+
+    //destruye la instancia del Singleton
+    VDK_API static void close();
+
+    //@brief Libera los recursos de Ogre
+    VDK_API void free();
 
     //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
     VDK_API void setUpMockScene();
@@ -81,56 +85,44 @@ public:
     VDK_API void renderFrame();
 
     //@brief actualiza los renderObjects de la escena
-    VDK_API void updateRenderObjects(float deltaTime);
+    //VDK_API void updateRenderObjects(float deltaTime);
 
-    //@brief suscribe el RenderObject del vector de actualizacion
-    VDK_API void subscribeRenderObject(RenderObject *);
+    ////@brief suscribe el RenderObject del vector de actualizacion
+    //VDK_API void subscribeRenderObject(RenderObject *);
 
-    //@brief desuscribe el RenderObject del vector de actualizacion
-    VDK_API void desubscribeRenderObject(RenderObject *);
+    ////@brief desuscribe el RenderObject del vector de actualizacion
+    //VDK_API void desubscribeRenderObject(RenderObject *);
 
     //@brief Devuelve el puntero al sceneManager de Ogre
     //@return puntero al sceneManager;
     VDK_API inline Ogre::SceneManager *getSceneManager() { return _sceneManager; }
 
-    //@brief Destructor de RenderManager
-    VDK_API ~RenderManager();
-
-    //@brief Libera los recursos de Ogre
-    VDK_API void free();
-
     // @brief Devuelve el puntero a Window gestionada por el RenderManager
     // @return puntero a Window
-    VDK_API Window *getWindow() { return _mainWindow; }
-
-    //TEMP: coge la ventana de sdl y la pone como param
-    VDK_API inline void setWindowHandle(void *win) { _windowHandle = win; }
+    VDK_API inline Window *getWindow() { return _mainWindow; }
 
 private:
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la
     //carpeta dependencies/ogre
     VDK_API void initResourceGroups();
-    //guarrada r�pida
-    VDK_API RenderManager() { 
-    }
-    
+    RenderManager();
+    ~RenderManager();
+
+    //@brief Inicializa el render de Ogre
+    VDK_API void initRender();
+
+    VDK_API void createMainCamera();
 
     Ogre::Root *_root; /**< Root de Ogre */
     Ogre::RenderSystem *_renderSystem;
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;
 
-    std::vector<RenderObject *> _renderObjects; /** Vector de renderObjects subscritos a la escena que se actualizar�n*/
-
+    //vdk_EC::GameObject *_mainCamera;  //esto aqui no no hombre no no guardes el gameobject
     Window *_mainWindow;
 
-    // podemos incluir un vector de sceneNodes, o iterar sobre los hijos supongo
-    static RenderManager *instance;
-
-    void *_windowHandle;
+    VDK_API static RenderManager *instance;
 };
 } // namespace vdk_render
-
-// RenderManager *RenderManager::instance = nullptr;
 
 #endif

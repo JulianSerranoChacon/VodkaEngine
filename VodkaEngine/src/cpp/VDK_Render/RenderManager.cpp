@@ -16,16 +16,61 @@
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
 
-#include "RenderObject.h"
-
 #include "Window.h"
+//#include "RenderObject.h"
+//#include "GameObject.h"
 
 namespace vdk_render
 {
 
-RenderManager *RenderManager::instance = nullptr;
+VDK_API RenderManager *RenderManager::instance = nullptr;
 
-VDK_API void RenderManager::initRender()
+VDK_API RenderManager *RenderManager::getInstance()
+{
+    return instance;
+}
+
+VDK_API void RenderManager::init()
+{
+    if (instance == nullptr)
+    {
+        instance = new RenderManager();
+    }
+}
+
+VDK_API void RenderManager::close()
+{
+    if (instance != nullptr)
+    {
+        delete instance;
+        instance = nullptr;
+    }
+}
+
+RenderManager::RenderManager()
+{
+    initRender();
+
+}
+
+RenderManager::~RenderManager()
+{
+    _sceneManager->clearScene();
+    _root->destroySceneManager(_sceneManager);
+    delete _mainWindow;
+    delete _root;
+    _root = nullptr;
+}
+
+VDK_API void RenderManager::free()
+{
+    _sceneManager->clearScene();
+    _root->destroySceneManager(_sceneManager);
+    delete _root;
+    _root = nullptr;
+}
+
+void RenderManager::initRender()
 {
     Ogre::NameValuePairList params;
 
@@ -57,7 +102,6 @@ VDK_API void RenderManager::initRender()
     _root->initialise(false);
 
     _mainWindow = new Window("Game", 300, 300, 1080, 720);
-
     params["FSAA"] = "4";     // Anti-aliasing
     params["vsync"] = "true"; // Sincronizacion vertical
 
@@ -91,20 +135,16 @@ VDK_API void RenderManager::initRender()
     Ogre::MaterialManager::getSingleton().addListener(listener);
 
     initResourceGroups();
+
+    // iniciamos camara
+    //_camWrapper = new CameraComponent();
+    //camara de toda la vida
 }
+
 
 VDK_API void RenderManager ::renderFrame()
 {
     _root->renderOneFrame(); // Renderiza un frame
-}
-
-VDK_API RenderManager::~RenderManager()
-{
-    _sceneManager->clearScene();
-    _root->destroySceneManager(_sceneManager);
-    delete _mainWindow;
-    delete _root;
-    _root = nullptr;
 }
 
 VDK_API void RenderManager::initResourceGroups()
@@ -143,14 +183,14 @@ VDK_API void RenderManager::setUpMockScene()
 
     // crear camara, movible a su propio metodo crearCamara
     _camNode = _sceneManager->getRootSceneNode()->createChildSceneNode();
-    _camNode->setPosition(0, 0, 15);
+    _camNode->setPosition(0, 0, 50);
     _camNode->lookAt(Ogre::Vector3(0, 0, -1), Ogre::Node::TS_PARENT);
 
     // creamos la camara en si
     Ogre::Camera *cam = _sceneManager->createCamera("myCam");
     cam->setNearClipDistance(5);
     cam->setAutoAspectRatio(true);
-    cam->setFOVy(Ogre::Radian(Ogre::Degree(130)));
+    cam->setFOVy(Ogre::Radian(Ogre::Degree(90)));
     _camNode->attachObject(cam);
 
     // notificamos a la ventana para que renderize la camara
@@ -160,54 +200,79 @@ VDK_API void RenderManager::setUpMockScene()
     // clear scene PERO en situaciones normales tenemos q controlarlos.
 
     // finally, a silly simbad, altamente movible a un script completamente diferente
-    RenderObject *ogro = new RenderObject("Sinbad.mesh");
-    ogro->setPos(0, 0, 0);
-    ogro->setScale(2, 2, 2);
-    ogro->PlayAnimation("Dance", true);
+    //RenderObject *ogro = new RenderObject("Sinbad.mesh");
+    //ogro->setPos(0, 0, 0);
+    //ogro->setScale(2, 2, 2);
+    //ogro->PlayAnimation("Dance", true);
 
-    // Test:crear una athene
-    RenderObject *athene = new RenderObject("athene.mesh");
-    athene->setPos(0, 0, -90);
+    //// Test:crear una athene
+    //RenderObject *athene = new RenderObject("athene.mesh");
+    //athene->setPos(0, 0, -90);
 
-    // Test: Crear un pez
-    RenderObject *fish = new RenderObject("fish.mesh");
-    fish->setScale(3, 3, 3);
-    fish->setPos(-60, 0, -30);
+    //// Test: Crear un pez
+    //RenderObject *fish = new RenderObject("fish.mesh");
+    //fish->setScale(3, 3, 3);
+    //fish->setPos(-60, 0, -30);
+    //fish->PlayAnimation("swim", true);
+
+    //// crear a la miku
+    //RenderObject *miku = new RenderObject("obj5mesh.002.mesh");
+    //miku->setPos(60, 0, -30);
+    //miku->pitch(90);
+    //miku->PlayAnimation("my_animation", true);
+
+    //// crear al minion
+    //RenderObject *minion = new RenderObject("Minion.mesh");
+    //minion->setPos(-40, -20, -10);
+    //minion->setScale(2, 2, 2);
+    //minion->PlayAnimation("my_animation", true); 
+
+    //std::vector<vdk_render::Keyframe> keyframes; 
+    //keyframes.push_back({0, new Ogre::Vector3(-40, -20, -10), 
+    //                        new Ogre::Vector3(2, 2, 2),
+    //                        new Ogre::Quaternion(minion->getNode()->getOrientation())}); 
+    //keyframes.push_back({1, new Ogre::Vector3(40, -20, -10), 
+    //                        new Ogre::Vector3(2, 2, 2),
+    //                        new Ogre::Quaternion(minion->getNode()->getOrientation())});
+    //keyframes.push_back({2, new Ogre::Vector3(-40, -20, -10), 
+    //                        new Ogre::Vector3(2, 2, 2),
+    //                        new Ogre::Quaternion(minion->getNode()->getOrientation())});
+    //minion->AddKeyframeAnimation("CustomAnimation", 2, keyframes);
+    //minion->PlayAnimation("CustomAnimation", true);
+
+    //RenderObject *shrek = new RenderObject("Ecelon_Ecelon_Shrek.mesh");
+    //shrek->setPos(-40, -20, -70);
+    //shrek->setScale(0.5, 0.5, 0.5);
+    //shrek->PlayAnimation("my_animation", true); 
+    
+
 }
 
+//VDK_API void RenderManager::updateRenderObjects(float deltaTime)
+//{
+//    /*int i = 0;
+//    for(RenderObject *renderObject : _renderObjects)
+//    {
+//        renderObject->Update(deltaTime);
+//    }*/
+//}
 
+//VDK_API void RenderManager::subscribeRenderObject(RenderObject *renderObject)
+//{
+//    auto it = std::find(_renderObjects.begin(), _renderObjects.end(), renderObject);
+//    if(renderObject && it == _renderObjects.end())
+//        _renderObjects.push_back(renderObject);
+//}
 
-VDK_API void RenderManager::free()
+//VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
+//{
+//    auto it = std::remove(_renderObjects.begin(), _renderObjects.end(), renderObject);
+//    if(it != _renderObjects.end())
+//        _renderObjects.erase(it, _renderObjects.end());
+//}
+
+VDK_API void RenderManager::createMainCamera()
 {
-    // si root es nullptr suponemos que hemos liberado ya la memoria y no hace falta liberar nada
-    if(_root == nullptr)
-        return;
-    _camNode->destroyAllChildrenAndObjects();
-    _root->destroySceneManager(_sceneManager);
-    delete _root;
-    _root = nullptr;
-}
-
-VDK_API void RenderManager::updateRenderObjects(float deltaTime)
-{
-    int i = 0;
-    for(RenderObject *renderObject : _renderObjects)
-    {
-        renderObject->Update(deltaTime);
-    }
-}
-
-VDK_API void RenderManager::subscribeRenderObject(RenderObject *renderObject)
-{
-    auto it = std::find(_renderObjects.begin(), _renderObjects.end(), renderObject);
-    if(renderObject && it == _renderObjects.end())
-        _renderObjects.push_back(renderObject);
-}
-
-VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
-{
-    auto it = std::remove(_renderObjects.begin(), _renderObjects.end(), renderObject);
-    if(it != _renderObjects.end())
-        _renderObjects.erase(it, _renderObjects.end());
+    //_mainCamera = ;
 }
 } // namespace vdk_render
