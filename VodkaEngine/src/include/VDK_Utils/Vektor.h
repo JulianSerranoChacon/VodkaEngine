@@ -4,10 +4,41 @@
 #define VEKTOR_H
 #define _USE_MATH_DEFINES
 
- #include <OgreVector.h>
- //#include <fmod_common.h>
- #include <foundation/PxVec3.h>
+#include <OgreVector.h>
+//#include <fmod_common.h>
+#include <foundation/PxVec3.h>
 class FMOD_VECTOR;
+
+
+/*
+Lista de includes necesarios para no crear dependencias 
+en VDK_EC, VDK_Physics y demas modulos 
+(se crea una depencencia al usar el vector ya que se necesita codigo de Ogre y de Physx)
+
+
+------OGRE------
+
+OgreMath
+OgreVector
+OgreQuaternion
+
+OgrePrerequisites
+OgrePlatform
+OgreHeaderPrefix
+
+OgreConfig
+OgreExports
+OgreBuildSettings
+
+------PHYSX------
+
+
+PxVec3
+PxMath
+PxConstructor
+PxPreprocessor
+
+*/
 
 
 namespace vdk_Utils
