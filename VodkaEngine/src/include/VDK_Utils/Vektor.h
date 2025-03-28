@@ -130,11 +130,6 @@ namespace vdk_Utils
         Vektor3 perpendicular(const Vektor3 &other) const;
 
 
-        /*inline Ogre::Vector3 toOgreVec() const
-        {   
-            return Ogre::Vector3(_x, _y, _z);
-        }*/
-
         /*inline physx::PxVec3 toPhysixVec() const 
         { 
             return physx::PxVec3(_x, _y, _z); 

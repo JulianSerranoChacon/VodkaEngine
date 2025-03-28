@@ -16,7 +16,9 @@
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
 
+
 #include "Window.h"
+
 //#include "RenderObject.h"
 //#include "GameObject.h"
 
