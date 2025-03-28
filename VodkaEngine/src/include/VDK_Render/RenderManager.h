@@ -49,12 +49,10 @@ class SceneNode;
 // class NameValuePairList;
 } // namespace Ogre
 
+#include <VDK_Utils/checkML.h>
 
-namespace vdk_EC
-{
-class GameObject;
-}
 
+class SGTechniqueResolverListener;
 namespace vdk_render
 {
 class RenderObject;
@@ -114,6 +112,7 @@ private:
     Ogre::RenderSystem *_renderSystem;
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;
+    SGTechniqueResolverListener *_listener;
 
     //vdk_EC::GameObject *_mainCamera;  //esto aqui no no hombre no no guardes el gameobject
     Window *_mainWindow;
