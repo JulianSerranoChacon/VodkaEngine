@@ -91,15 +91,17 @@ public:
     * @param attenuation Struct con los parámetros de atenuación de la luz, en orden: range,
     * constant, linear, quadratic. Cuenta con valores por defecto: 1000, 1, 0, 0.
     */
+    /*
     VDK_API LightComponent(Ogre::LightTypes lightType = Ogre::LightTypes::LT_POINT,
                            LightAttenuation attenuation);
+    */
 
 
 
    /*
     * @brief destructor por defecto. Elimina la luz y el nodo de escena.
     */
-   VDK_API ~LightComponent() {}
+    VDK_API ~LightComponent();
 
 
    /*

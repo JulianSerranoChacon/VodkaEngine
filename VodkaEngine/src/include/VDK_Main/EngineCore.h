@@ -211,6 +211,8 @@ private:
 	const int MAX_FIXED_UPDATE_PER_FRAME = 5;
 
 
+	// modulos 
+	vdk_render::RenderManager *_renderManager;
 #pragma endregion
 
 };

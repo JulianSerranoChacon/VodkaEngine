@@ -50,10 +50,12 @@ namespace vdk_main {
     {
         //INIT RENDER
         if(vdk_render::RenderManager::getInstance() == nullptr)
+        {
             vdk_render::RenderManager::init();   //lo inicializamos (se inicializa en la cnstructora claro)
+        }
+        _renderManager = vdk_render::RenderManager::getInstance();
 
-        vdk_render::RenderManager::getInstance()->setUpMockScene();    //esto ya casi no hace nada
-        //vdk_render::helloRender();    //esto es solo un cout
+
 
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
@@ -286,10 +288,9 @@ namespace vdk_main {
             renderUIScene(it.second);
         }
 
+        _renderManager->renderFrame();
+
         //TODO: Conexion UI-RENDER ?
-
-        //TODO: llamar al tick del modulo de render
-
     }
 
     void EngineCore::refresh()

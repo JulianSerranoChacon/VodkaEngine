@@ -15,6 +15,7 @@ namespace Ogre
 {
 class Camera;
 class SceneNode;
+class Viewport;
 }
 
 namespace vdk_EC
@@ -25,18 +26,28 @@ namespace vdk_EC
 namespace vdk_basic_components
 {
 
-VDK_API class CameraComponent : vdk_EC::Component
+/**
+ * @brief Componente que añade la cámara hacia adonde apunta el gameObject al que esta asignado..
+ */
+VDK_API class CameraComponent : public vdk_EC::Component
 {
 public:
-    VDK_API CameraComponent() {}
+    void start() override;
 
-    VDK_API ~CameraComponent() {}
+    void update() override;
 
-    //virtual void update override();
+    //void onEnable() override;
+
+    //void onDisable() override;
+
+    void onDestroy() override;
+
+    void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
 private:
     Ogre::Camera *_cam = nullptr;
     Ogre::SceneNode *_camSceneNode = nullptr;
+    Ogre::Viewport *_viewport = nullptr;
 };
 
 }

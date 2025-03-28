@@ -46,7 +46,6 @@ class RenderSystem;
 class RenderWindow;
 class SceneManager;
 class SceneNode;
-// class NameValuePairList;
 } // namespace Ogre
 
 
@@ -101,6 +100,9 @@ public:
     // @return puntero a Window
     VDK_API inline Window *getWindow() { return _mainWindow; }
 
+    // @brief Devuelve el puntero a la RenderWindow, ventana de la escena de Ogre
+    // @breif puntero a Ogre::RenderWindow
+    VDK_API inline Ogre::RenderWindow *getOgreWindow() { return _mainOgreWindow; }
 private:
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la
     //carpeta dependencies/ogre
@@ -118,8 +120,9 @@ private:
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;
 
-    //vdk_EC::GameObject *_mainCamera;  //esto aqui no no hombre no no guardes el gameobject
-    Window *_mainWindow;
+    Window *_mainWindow; /**< Ventana SDL */
+    Ogre::RenderWindow *_mainOgreWindow; /**< Ventana Ogre */
+        
 
     VDK_API static RenderManager *instance;
 };

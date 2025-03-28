@@ -112,5 +112,3 @@ private:
 
 }
 #endif
-
-

@@ -11,10 +11,11 @@ LightComponent::LightComponent()
     refreshLight();
 }
 
+/*
 LightComponent::LightComponent(Ogre::LightTypes lightType, LightAttenuation attenuation)
 {
 }
-
+*/
 
 LightComponent::~LightComponent()
 {
