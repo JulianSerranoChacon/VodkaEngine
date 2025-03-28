@@ -7,7 +7,7 @@
 
 namespace vdk_physics
 {
-enum class RigidBodyType { DYNAMIC, KINEMATIC, STATIC };
+enum class RigidBodyType { DYNAMIC, STATIC };
 
 /**
  * @brief Clasificacion de las formas de la mallas de colision

@@ -10,11 +10,8 @@
 
 namespace physx {
     class PxRigidActor;
-    class PxRigidDynamic;
-    class PxRigidStatic;
     class PxPhysics;
     class PxScene;
-    class PxMaterial;
 }
 
 namespace vdk_physics
@@ -29,8 +26,7 @@ public:
     RigidBody();
     ~RigidBody();
 
-    void createRigidBody(RigidBodyType type, physx::PxScene* scene, physx::PxPhysics* physics,
-    physx::PxMaterial* material, std::vector<float> pos, std::vector<float> geoB, float mass);
+    void createRigidBody(RigidBodyType type, physx::PxScene* scene, physx::PxPhysics* physics, float mass);
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override
@@ -70,11 +66,6 @@ public:
     void setMass(float mass);
 
     /**
-     * @brief cambia el material del rigidBody, después es necesario volver a crear el rigidBody para aplicar los cambios
-     */
-    void setMaterial(physx::PxMaterial* material);
-
-    /**
      * @brief cambia el tipo de cuerpo del rigidBody, después es necesario volver a crear el rigidBody para aplicar los cambios
      */
     void setBodyType(RigidBodyType type);
@@ -99,11 +90,8 @@ public:
     physx::PxRigidActor *getActor();
 
 private:
-    physx::PxRigidActor* mActor;
-    /*physx::PxRigidDynamic *rigidBodyDynamic;
-    physx::PxRigidStatic *rigidBodyStatic;*/
-    physx::PxMaterial *mMaterial;
-    RigidBodyType bodyType;
+    physx::PxRigidActor* _mActor;
+    RigidBodyType _bodyType;
 };
 
 } // namespace vdk_physics

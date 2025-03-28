@@ -94,7 +94,7 @@ private:
 
     // puente seguramente tempolar
     friend vdk_main::EngineCore;
-    friend vdk_physics::Rigidbody;
+    friend vdk_physics::RigidBody;
 };
 
 } // namespace vdk_physics
