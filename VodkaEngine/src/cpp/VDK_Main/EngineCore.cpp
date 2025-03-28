@@ -36,6 +36,7 @@ namespace vdk_main {
     {
         freeComponentFactory();
         freeDll();
+        freeScenes();
     }
     void EngineCore::freeEngine()
     {
@@ -203,13 +204,21 @@ namespace vdk_main {
         vdk_input::InputManager::close();
 
         // free render
-        vdk_render::RenderManager::getInstance()->free();
+        vdk_render::RenderManager::close();
 
     }
 
-
-
-
+    void EngineCore::freeScenes()
+    {
+        std::cout << "deleting scenes..\n";
+        for(auto &pair : _scenes)
+        {
+            std::cout << "deleting scene" << pair.second->_name << "\n";
+            delete pair.second; // Libera el objeto en memoria
+        }
+        _scenes.clear();
+        std::cout << "scenes deleted\n";
+    }
 
     void EngineCore::loadScene(std::string sceneName)
     {
