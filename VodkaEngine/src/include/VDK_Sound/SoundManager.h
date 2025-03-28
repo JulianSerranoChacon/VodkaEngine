@@ -5,6 +5,7 @@
 
 #include <unordered_map>
 #include <string>
+#include "VDK_Channel.h"
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
 
@@ -44,31 +45,6 @@ namespace vdk_sound {
         DEFAULT, 
         BIDIMENSIONAL, 
         TRIDIMENSIONAL, 
-
-    };
-
-    /**
-     * @brief Clase wrapper de canales que permite directamente pausar y cambiar volumen
-     */
-    VDK_API class VDK_Channel {
-
-        friend class SoundManager;
-
-        public:
-            /**
-             * @brief Pausa o reanuda el canal
-             * @param paused Estado de pausa (true = pausado, false = en ejecucion)
-             */
-            VDK_API void pauseChannel(bool paused);
-
-            /**
-             * @brief Cambia el sonido del canal 
-             * @param newVol Establece el nuevo volumen a este valor
-             */
-            VDK_API void channelVolume(float newVol);
-        private: 
-            VDK_Channel();
-            FMOD::Channel* _ch;
 
     };
 
