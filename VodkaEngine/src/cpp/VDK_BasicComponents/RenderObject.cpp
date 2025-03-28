@@ -43,7 +43,7 @@ void RenderObject::start()
     // aqui lanzar una exceptcion aqui tmbn probablemente
 }
 
-void RenderObject::lateUpdate()
+void RenderObject::update()
 {
     //posiblemente lanzar una excepcion aqui
     if (_transform != nullptr)
@@ -51,6 +51,9 @@ void RenderObject::lateUpdate()
         _node->setPosition(_transform->getAbsolutePosition().toOgreVec());
         _node->setOrientation(_transform->getAbsoluteRotation().toOgreQuat());
     }
+
+    float deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
+    UpdateAnimations(deltaTime);
     
 }
 
@@ -78,11 +81,6 @@ void RenderObject::onDestroy()
     //si no hay instancia pues excepcion supongo
 }
 
-void RenderObject::update()
-{
-    float deltaTime = vdk_Utils::Time::getDeltaTime(); //operacion de conseguir el deltatime
-    UpdateAnimations(deltaTime);
-}
 
 VDK_API void RenderObject::PlayAnimation(std::string animationName, bool loop)
 {
