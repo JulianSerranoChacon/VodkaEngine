@@ -105,11 +105,17 @@ $(document).ready(function(){initNavTree('dc/df0/classvdk__scene__loader_1_1Scen
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:ade0635f2f1f764b164d57c1b0d4bc81f"><td class="memItemLeft" align="right" valign="top">VDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#ade0635f2f1f764b164d57c1b0d4bc81f">SceneCreator</a> (const char *route, <a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> *scene)</td></tr>
-<tr class="memdesc:ade0635f2f1f764b164d57c1b0d4bc81f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creador del <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a> al cual se le debe pasar la ruta del archivo a cargar y la escena en la que se debe cargar dicha informacion. Cabe destacar que el creador esta abierto a cambios una vez se implementen nuevos formatos de guardado de escenas.  <br /></td></tr>
+<tr class="memdesc:ade0635f2f1f764b164d57c1b0d4bc81f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creador del <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a> al cual se le debe pasar la ruta del archivo a cargar y la escena en la que se debe cargar dicha informacion.  <br /></td></tr>
 <tr class="separator:ade0635f2f1f764b164d57c1b0d4bc81f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac816fa5b880e267468b17a502294f300"><td class="memItemLeft" align="right" valign="top">VDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#ac816fa5b880e267468b17a502294f300">~SceneCreator</a> ()</td></tr>
 <tr class="memdesc:ac816fa5b880e267468b17a502294f300"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor de la clase <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a>, limpia el map con la informacion de los componentes.  <br /></td></tr>
 <tr class="separator:ac816fa5b880e267468b17a502294f300"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54664c29552e697d5198c426b850f3b4"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a54664c29552e697d5198c426b850f3b4">DeserializeCreateAndInitialitate</a> ()</td></tr>
+<tr class="memdesc:a54664c29552e697d5198c426b850f3b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador.  <br /></td></tr>
+<tr class="separator:a54664c29552e697d5198c426b850f3b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83fd418f1a469ddd60ca236889638a72"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a83fd418f1a469ddd60ca236889638a72">AwakeStartAndEnable</a> ()</td></tr>
+<tr class="memdesc:a83fd418f1a469ddd60ca236889638a72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se encarga de hacer la pasada de awake, start y enable de cada uno de los gameObjects junto a sus componentes. No funcionara su llamada hasta que antes se llame a DeserializeCreateAndInitialitate.  <br /></td></tr>
+<tr class="separator:a83fd418f1a469ddd60ca236889638a72"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a su vez de inicializarlas mas adelante. Para ello utilizara los datos obtenidos de los serializers que deben venir en el formato struct especificado arriba. </p>
@@ -140,7 +146,7 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Creador del <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a> al cual se le debe pasar la ruta del archivo a cargar y la escena en la que se debe cargar dicha informacion. Cabe destacar que el creador esta abierto a cambios una vez se implementen nuevos formatos de guardado de escenas. </p>
+<p>Creador del <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a> al cual se le debe pasar la ruta del archivo a cargar y la escena en la que se debe cargar dicha informacion. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">route</td><td>ruta del archivo de la escena a cargar </td></tr>
@@ -167,6 +173,45 @@ Métodos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Destructor de la clase <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a>, limpia el map con la informacion de los componentes. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de las funciones miembro</h2>
+<a id="a83fd418f1a469ddd60ca236889638a72" name="a83fd418f1a469ddd60ca236889638a72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83fd418f1a469ddd60ca236889638a72">&#9670;&#160;</a></span>AwakeStartAndEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_scene_loader::SceneCreator::AwakeStartAndEnable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Se encarga de hacer la pasada de awake, start y enable de cada uno de los gameObjects junto a sus componentes. No funcionara su llamada hasta que antes se llame a DeserializeCreateAndInitialitate. </p>
+
+</div>
+</div>
+<a id="a54664c29552e697d5198c426b850f3b4" name="a54664c29552e697d5198c426b850f3b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54664c29552e697d5198c426b850f3b4">&#9670;&#160;</a></span>DeserializeCreateAndInitialitate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_scene_loader::SceneCreator::DeserializeCreateAndInitialitate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. </p>
 
 </div>
 </div>

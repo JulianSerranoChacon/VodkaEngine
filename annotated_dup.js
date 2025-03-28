@@ -1,5 +1,10 @@
 var annotated_dup =
 [
+    [ "vdk_basic_components", "d3/d18/namespacevdk__basic__components.html", [
+      [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", "db/d27/classvdk__basic__components_1_1CameraComponent" ],
+      [ "Keyframe", "db/ddb/structvdk__basic__components_1_1Keyframe.html", "db/ddb/structvdk__basic__components_1_1Keyframe" ],
+      [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", "df/dd6/classvdk__basic__components_1_1RenderObject" ]
+    ] ],
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", "d1/d2e/classvdk__EC_1_1Component" ],
       [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", "d2/d39/classvdk__EC_1_1ComponentFactory" ],
@@ -8,6 +13,7 @@ var annotated_dup =
       [ "Scene", "df/d75/classvdk__EC_1_1Scene.html", "df/d75/classvdk__EC_1_1Scene" ],
       [ "Serializable", "d7/d94/classvdk__EC_1_1Serializable.html", "d7/d94/classvdk__EC_1_1Serializable" ],
       [ "SerializedObject", "db/dd4/classvdk__EC_1_1SerializedObject.html", "db/dd4/classvdk__EC_1_1SerializedObject" ],
+      [ "Transform", "d0/d5b/classvdk__EC_1_1Transform.html", "d0/d5b/classvdk__EC_1_1Transform" ],
       [ "UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", "d2/df2/classvdk__EC_1_1UID__Manager" ]
     ] ],
     [ "vdk_input", "d7/d54/namespacevdk__input.html", [
@@ -16,12 +22,10 @@ var annotated_dup =
       [ "InputManager", "da/d0a/classvdk__input_1_1InputManager.html", "da/d0a/classvdk__input_1_1InputManager" ]
     ] ],
     [ "vdk_main", "d4/d39/namespacevdk__main.html", [
-      [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", "d4/d8b/classvdk__main_1_1EngineCore" ],
-      [ "Time", "d7/d38/classvdk__main_1_1Time.html", "d7/d38/classvdk__main_1_1Time" ]
+      [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", "d4/d8b/classvdk__main_1_1EngineCore" ]
     ] ],
     [ "vdk_render", "db/d3d/namespacevdk__render.html", [
       [ "RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", "dd/d7b/classvdk__render_1_1RenderManager" ],
-      [ "RenderObject", "dc/d3d/classvdk__render_1_1RenderObject.html", "dc/d3d/classvdk__render_1_1RenderObject" ],
       [ "Window", "d1/df0/classvdk__render_1_1Window.html", "d1/df0/classvdk__render_1_1Window" ],
       [ "WindowInfo", "de/d2d/structvdk__render_1_1WindowInfo.html", "de/d2d/structvdk__render_1_1WindowInfo" ]
     ] ],
@@ -37,6 +41,7 @@ var annotated_dup =
     ] ],
     [ "vdk_Utils", "d6/df8/namespacevdk__Utils.html", [
       [ "Katernion", "d1/d44/classvdk__Utils_1_1Katernion.html", "d1/d44/classvdk__Utils_1_1Katernion" ],
+      [ "Time", "d0/d70/classvdk__Utils_1_1Time.html", "d0/d70/classvdk__Utils_1_1Time" ],
       [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", "d7/d49/classvdk__Utils_1_1Vektor3" ]
     ] ],
     [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ],

@@ -105,10 +105,6 @@ $(document).ready(function(){initNavTree('d2/d39/classvdk__EC_1_1ComponentFactor
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:a6354979d50fb0e414dc57da3862fc008"><td class="memItemLeft" align="right" valign="top">VDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#a6354979d50fb0e414dc57da3862fc008">ComponentFactory</a> ()</td></tr>
-<tr class="separator:a6354979d50fb0e414dc57da3862fc008"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab8e577f2b3781ddbf0b22187541b8a61"><td class="memItemLeft" align="right" valign="top">VDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#ab8e577f2b3781ddbf0b22187541b8a61">~ComponentFactory</a> ()</td></tr>
-<tr class="separator:ab8e577f2b3781ddbf0b22187541b8a61"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aee3dbb30d6555ca82dddbd6705516037"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:aee3dbb30d6555ca82dddbd6705516037"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#aee3dbb30d6555ca82dddbd6705516037">registerComponent</a> ()</td></tr>
 <tr class="memdesc:aee3dbb30d6555ca82dddbd6705516037"><td class="mdescLeft">&#160;</td><td class="mdescRight">registra la constructora y destructora del componente  <br /></td></tr>
@@ -120,49 +116,47 @@ Métodos públicos</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Métodos públicos estáticos</h2></td></tr>
-<tr class="memitem:a0a14d6a9190f83f50a19520689aae7de"><td class="memItemLeft" align="right" valign="top">static VDK_API <a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html">ComponentFactory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#a0a14d6a9190f83f50a19520689aae7de">Instance</a> ()</td></tr>
-<tr class="memdesc:a0a14d6a9190f83f50a19520689aae7de"><td class="mdescLeft">&#160;</td><td class="mdescRight">singleton de la clase  <br /></td></tr>
-<tr class="separator:a0a14d6a9190f83f50a19520689aae7de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2494d2e5f49efb5219c219127bb275c5"><td class="memItemLeft" align="right" valign="top">static VDK_API <a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html">ComponentFactory</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#a2494d2e5f49efb5219c219127bb275c5">getInstance</a> ()</td></tr>
+<tr class="memdesc:a2494d2e5f49efb5219c219127bb275c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve la instancia del singleton, si no hay, devuelve nullptr  <br /></td></tr>
+<tr class="separator:a2494d2e5f49efb5219c219127bb275c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b4260650ccecbe413b4a5a12da1537f"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#a9b4260650ccecbe413b4a5a12da1537f">init</a> ()</td></tr>
+<tr class="memdesc:a9b4260650ccecbe413b4a5a12da1537f"><td class="mdescLeft">&#160;</td><td class="mdescRight">crea la instancia y los recursos que necesite el singleton  <br /></td></tr>
+<tr class="separator:a9b4260650ccecbe413b4a5a12da1537f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9750127332f3e89553b5a656d62af3e"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#aa9750127332f3e89553b5a656d62af3e">close</a> ()</td></tr>
+<tr class="memdesc:aa9750127332f3e89553b5a656d62af3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">destruye la instancia y libera los recursos que se hayan usado  <br /></td></tr>
+<tr class="separator:aa9750127332f3e89553b5a656d62af3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>clase para poder crear y destruir componentes </p>
 <p>todos los componetes que se vayan a usar (tanto del motor como del juego) , deben registrarse en esta clase </p>
-</div><h2 class="groupheader">Documentación del constructor y destructor</h2>
-<a id="a6354979d50fb0e414dc57da3862fc008" name="a6354979d50fb0e414dc57da3862fc008"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6354979d50fb0e414dc57da3862fc008">&#9670;&#160;</a></span>ComponentFactory()</h2>
+</div><h2 class="groupheader">Documentación de las funciones miembro</h2>
+<a id="aa9750127332f3e89553b5a656d62af3e" name="aa9750127332f3e89553b5a656d62af3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9750127332f3e89553b5a656d62af3e">&#9670;&#160;</a></span>close()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">vdk_EC::ComponentFactory::ComponentFactory </td>
+          <td class="memname">void vdk_EC::ComponentFactory::close </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="ab8e577f2b3781ddbf0b22187541b8a61" name="ab8e577f2b3781ddbf0b22187541b8a61"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab8e577f2b3781ddbf0b22187541b8a61">&#9670;&#160;</a></span>~ComponentFactory()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">vdk_EC::ComponentFactory::~ComponentFactory </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
+<p>destruye la instancia y libera los recursos que se hayan usado </p>
 
 </div>
 </div>
-<h2 class="groupheader">Documentación de las funciones miembro</h2>
 <a id="a21b6e790e2bb531d04f0c1815dcb440d" name="a21b6e790e2bb531d04f0c1815dcb440d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a21b6e790e2bb531d04f0c1815dcb440d">&#9670;&#160;</a></span>createComponent()</h2>
 
@@ -225,8 +219,8 @@ Métodos públicos estáticos</h2></td></tr>
 
 </div>
 </div>
-<a id="a0a14d6a9190f83f50a19520689aae7de" name="a0a14d6a9190f83f50a19520689aae7de"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0a14d6a9190f83f50a19520689aae7de">&#9670;&#160;</a></span>Instance()</h2>
+<a id="a2494d2e5f49efb5219c219127bb275c5" name="a2494d2e5f49efb5219c219127bb275c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2494d2e5f49efb5219c219127bb275c5">&#9670;&#160;</a></span>getInstance()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -235,7 +229,7 @@ Métodos públicos estáticos</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html">ComponentFactory</a> &amp; vdk_EC::ComponentFactory::Instance </td>
+          <td class="memname"><a class="el" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html">ComponentFactory</a> * vdk_EC::ComponentFactory::getInstance </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -248,7 +242,34 @@ Métodos públicos estáticos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>singleton de la clase </p>
+<p>devuelve la instancia del singleton, si no hay, devuelve nullptr </p>
+
+</div>
+</div>
+<a id="a9b4260650ccecbe413b4a5a12da1537f" name="a9b4260650ccecbe413b4a5a12da1537f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b4260650ccecbe413b4a5a12da1537f">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_EC::ComponentFactory::init </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>crea la instancia y los recursos que necesite el singleton </p>
 
 </div>
 </div>

@@ -37,5 +37,7 @@ var classvdk__Utils_1_1Vektor3 =
     [ "rotateAround", "d7/d49/classvdk__Utils_1_1Vektor3.html#a33063d8a512fe777ef6b6b3d9314ea94", null ],
     [ "setX", "d7/d49/classvdk__Utils_1_1Vektor3.html#a575fd0cd42e0266bf56d511dcc2a2d79", null ],
     [ "setY", "d7/d49/classvdk__Utils_1_1Vektor3.html#a43001fdb5a3eb5560e2a55929657519b", null ],
-    [ "setZ", "d7/d49/classvdk__Utils_1_1Vektor3.html#a25c3e9d11c86154b14b0cf1efecb421f", null ]
+    [ "setZ", "d7/d49/classvdk__Utils_1_1Vektor3.html#a25c3e9d11c86154b14b0cf1efecb421f", null ],
+    [ "toOgreVec", "d7/d49/classvdk__Utils_1_1Vektor3.html#a98bd6bcdfdbc78a1c5a51cf6ef6b0033", null ],
+    [ "toPhysixVec", "d7/d49/classvdk__Utils_1_1Vektor3.html#a208b751b1ce5bf90e7bcabe83ea39481", null ]
 ];
