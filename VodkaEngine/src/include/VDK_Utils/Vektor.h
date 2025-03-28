@@ -4,11 +4,6 @@
 #define VEKTOR_H
 #define _USE_MATH_DEFINES
 
-#include <OgreVector.h>
-//#include <fmod_common.h>
-#include <foundation/PxVec3.h>
-class FMOD_VECTOR;
-
 
 /*
 Lista de includes necesarios para no crear dependencias 
@@ -135,23 +130,20 @@ namespace vdk_Utils
         Vektor3 perpendicular(const Vektor3 &other) const;
 
 
-        //@brief convierte de un vektor a un vector de ogre
-        inline Ogre::Vector3 toOgreVec() const
+        /*inline Ogre::Vector3 toOgreVec() const
         {   
             return Ogre::Vector3(_x, _y, _z);
-        }
+        }*/
 
-        //@brief convierte de vektor aun vecor de physix
-        inline physx::PxVec3 toPhysixVec() const 
+        /*inline physx::PxVec3 toPhysixVec() const 
         { 
             return physx::PxVec3(_x, _y, _z); 
         
-        }
+        }*/
 
         // Operadores
 
         // @brief Operador de asignacion de vectores.
-        #pragma region operadores de asignacion
         inline Vektor3 &operator=(const Vektor3 &other)
         {
             _x = other.getX();
@@ -161,62 +153,18 @@ namespace vdk_Utils
             return *this;
         }
 
-        inline Vektor3 &operator=(const Ogre::Vector3 &other)
-        {
-            _x = other.x;
-            _y = other.y;
-            _z = other.z;
-            return *this;
-        }
-
-        Vektor3 &operator=(const FMOD_VECTOR &other);
-        inline Vektor3 &operator=(const physx::PxVec3 &other)
-        {
-            _x = other.x;
-            _y = other.y;
-            _z = other.z;
-            return *this;
-        }
-
-        #pragma endregion
 
         // @brief Operador de suma de vectores.
-        #pragma region operadores de suma
         inline Vektor3 operator+(const Vektor3 &other) const
         {
             return Vektor3(_x + other._x, _y + other._y, _z + other._z);
         }
-        inline Vektor3 operator+(const Ogre::Vector3& other) const
-        {
-            return Vektor3(_x + other.x, _y + other.y, _z + other.z);
-        }
-
-        Vektor3 operator+(const FMOD_VECTOR &other) const;
-        
-        inline Vektor3 operator+(const physx::PxVec3 &other) const
-        {
-            return Vektor3(_x + other.x, _y + other.y, _z + other.z);
-        }
-
-        #pragma endregion
 
         // @brief Operador de resta de vectores.
-        #pragma region operadores de resta
         inline Vektor3 operator-(const Vektor3 &other) const
         {
             return Vektor3(_x - other._x, _y - other._y, _z - other._z);
         }
-        inline Vektor3 operator-(const Ogre::Vector3 &other) const
-        {
-            return Vektor3(_x - other.x, _y - other.y, _z - other.z);
-        }
-        //Vektor3 operator-(const CEGUI::Vector3 &other) const;
-        Vektor3 operator-(const FMOD_VECTOR &other) const;
-        inline Vektor3 operator-(const physx::PxVec3 &other) const
-        {
-            return Vektor3(_x - other.x, _y - other.y, _z - other.z);
-        }
-        #pragma endregion
 
         #pragma region operadores de multiplicacion
         // @brief Operador de multiplicación de vectores.
@@ -225,13 +173,6 @@ namespace vdk_Utils
             return Vektor3(_y * other._z - _z * other._y, -_x * other._z - _z * other._x,
                            _x * other._y - _y * other._x);
         }
-        inline Vektor3 operator*(const Ogre::Vector3 &other) const
-        {
-            return Vektor3(_y * other.z - _z * other.y, -_x * other.z - _z * other.x,
-                           _x * other.y - _y * other.x);
-        }
-        
-        Vektor3 operator*(const FMOD_VECTOR &other) const;
 
         // @brief Operador de multiplicación de un vector por un escalar.
         inline Vektor3 operator*(float scalar) const

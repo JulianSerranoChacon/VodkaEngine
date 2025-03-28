@@ -3,8 +3,6 @@
 #define _USE_MATH_DEFINES
 #ifndef KATERNION_H
 #define KATERNION_H
-#include <foundation/PxQuat.h>
-#include <OgreQuaternion.h>
 
 
 namespace vdk_Utils
@@ -30,25 +28,12 @@ public:
     //@param z el valor de la coordenada z del vector
     Katernion(float e, float x, float y, float z) : _e(e), _x(x), _y(y), _z(z) {};
 
-    //@brief crea un quaternion a partir de un quaternion de ogre
-    //@param q el quaternion de ogre
-    Katernion(const Ogre::Quaternion& q);
-
-    //@brief crea un quaternion a partir de un quaternion de phisix
-    //@param 1 el quaternion de physix
-    Katernion(const physx::PxQuat&q);
-
     //@brief crea un quaternion a partir de un vector de rotaciones de Euler(en grados)
     //@param roll la rotación en el eje x
     //@param pitch la rotación en el eje y
     //@param yaw la rotación en el eje z
     Katernion(float roll, float pitch, float yaw);
 
-    //@brief convierte el quaternion en un quaternion de ogre
-    Ogre::Quaternion toOgreQuat();
-
-    //@brief convierte el quaternion en un quaternion de physix
-    physx::PxQuat toPhysixQuat();
 
     const inline Katernion operator*(const Katernion other) 
     { 
@@ -59,7 +44,7 @@ public:
                          _e * other._z + _z * other._e + _x * other._y - _y * other._x);//z
     }
 
-    inline void operator=(Ogre::Quaternion q)
+   /* inline void operator=(Ogre::Quaternion q)
     { 
         _e = q.w;
         _x = q.x;
@@ -73,7 +58,7 @@ public:
         _x = q.x;
         _y = q.y;
         _z = q.z;
-    }
+    }*/
 
     //@brief convierte el quaternion en el quaternion inverso
     inline Katernion inverse() 
