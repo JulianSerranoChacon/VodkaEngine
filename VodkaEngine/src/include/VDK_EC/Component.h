@@ -16,6 +16,7 @@ namespace vdk_EC {
 class GameObject;
 class Scene;
 
+class MyComponent;
 
 /**
 * @class Component
@@ -24,6 +25,34 @@ class Scene;
 VDK_API class Component : public Serializable{
 
 public:
+
+	class ReferenceVDK_Object {
+
+	protected:
+		Component* _ownerC;
+		GameObject* _ownerG;
+	};
+	
+	template<typename T>
+	class Reference : public ReferenceVDK_Object{
+
+	private:
+
+		T* _ptr;
+
+	public: 
+
+		Reference(Component* owner) {
+			_ownerC = owner;
+			_ownerC->_references.clear();
+			_ownerC->_references.push_back(static_cast<ReferenceVDK_Object*>(this));
+		}
+
+	};
+
+
+	Reference<Component> r = Reference<Component>(this);
+	Reference<MyComponent> myComponent = Reference<MyComponent>(this);
 
 	/** 
 	* @brief se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)
@@ -95,9 +124,12 @@ public:
 	/**
 	* @brief metodo virtual para hacer clonaciones de los componentes,
 	*	
-	* cada componente debera sobreescribirlo para que las clonaciones de GameObjects y Componentes 
+	* cada componente debera sobreescribirlo para que las clonaciones de GameObjects y Componentes.
+	* Este metodo se llama al ejecutar un instantiate de un objeto/prefab
 	*/
-	VDK_API virtual Component* clone() const { return new Component(*this); }
+	VDK_API virtual Component* clone() const {
+		return new Component(*this);
+	}
 
 
 	/**
@@ -156,6 +188,9 @@ public:
 	//para que scene pueda acceder a atributos de la clase
 	friend Scene;
 
+	//lista de referencias en este script
+	//son punteros para modificar las mismas variables que use el programador
+	std::vector<ReferenceVDK_Object*> _references;
 };
 
 

@@ -430,6 +430,42 @@ namespace vdk_EC {
 
 	GameObject* Scene::instantiate(GameObject* original)
 	{
+		//copiar el GameObject
+
+		//asignarle un nuevo UID y limpiar su lista de componentes
+
+
+		//para cada componente, llamar al clone del component
+
+		//asignarle un nuevo UID y asignarle el GameObject que acabamos de crear
+
+
+		//si el GameObject original tiene hijos, repetir el proceso recursivamente con todos los gameObjects hijos
+
+
+		//despues de haber creado todos los componentes (y agregarlos a las listas correspondientes)
+		//ejecutar el awake de todos, y despues ejecutar el start de todos
+
+		/*
+		estamos copiando el estado actual del objeto, para los objetos vivos se copian todos los atributos 
+		en el instante de la copia, (lo esperado), el unico problema son las referencias a GameObjects/Components las cuales
+		como tambien se estan copiando, en el caso de las referencias "internas" genera problemas
+
+		en los prefabs, el problema de referencias internas es aun mas grave , ya que habria punteros a componentes del prefab
+		cosa que no queremos en ningun caso porque podriamos modificarlos sin querer
+		
+		*/
+
+
+		/*
+		para la gestion de referencias, los componentes deben tener una lista de referencias
+		hay una clase template Reference<T> para crear Component* o GameObject* y que se agregen a esa lista inmediatamente
+		cuando se copia un objeto, se recorre esa lista y si la referencia era interna se cambia su valor
+
+		la clase reference es solo un wrapper que tiene el UID y tiene el * operator sobrecargado para acceder al elemento en cuestion
+
+		*/
+
 		return nullptr;
 	}
 
