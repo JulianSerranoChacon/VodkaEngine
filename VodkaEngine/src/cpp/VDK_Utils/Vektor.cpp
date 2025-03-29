@@ -1,8 +1,7 @@
 #include "Vektor.h"
 //#include <CEGUI/CEGUI.h>
-#include <OgreVector.h>
-#include <PxPhysicsAPI.h>
 #include <fmod.hpp>
+//#include <foundation/PxVec3.h>
 
 #include <cmath>
 
@@ -22,37 +21,6 @@ Vektor3::~Vektor3()
 {
 }
 
-// Getters
-float Vektor3::getX() const
-{
-    return _x;
-}
-
-float Vektor3::getY() const
-{
-    return _y;
-}
-
-float Vektor3::getZ() const
-{
-    return _z;
-}
-
-// Setters
-void Vektor3::setX(float x)
-{
-    _x = x;
-}
-
-void Vektor3::setY(float y)
-{
-    _y = y;
-}
-
-void Vektor3::setZ(float z)
-{
-    _z = z;
-}
 
 // Métodos
 float Vektor3::magnitude() const
@@ -83,6 +51,7 @@ Vektor3 Vektor3::cross(const Vektor3 &other) const
                    _x * other._y - _y * other._x);
 }
 
+
 double Vektor3::angle(const Vektor3 &other) const
 {
     float dotProduct = dot(other);
@@ -96,33 +65,10 @@ Vektor3 Vektor3::lerp(const Vektor3 &finalVector, float timeStep) const
                    _z + (finalVector._z - _z) * timeStep);
 }
 
-Vektor3 &Vektor3::operator=(const Vektor3 &other)
+Vektor3 Vektor3::perpendicular(const Vektor3 &other) const
 {
-    _x = other.getX();
-    _y = other.getY();
-    _z = other.getZ();
-
-    return *this;
-
-
+    return cross(other);
 }
-
-Vektor3 &Vektor3::operator=(const Ogre::Vector3 &other)
-{
-    _x = other.x;
-    _y = other.y;
-    _z = other.z;
-    return *this;
-}
-//
-//Vektor3 &Vektor3::operator=(const CEGUI::Vector3 &other)
-//{
-//    _x = other.d_x;
-//    _y = other.d_y;
-//    _z = other.d_z;
-//    return *this;
-//}
-
 Vektor3 &Vektor3::operator=(const FMOD_VECTOR &other)
 {
     _x = other.x;
@@ -131,41 +77,19 @@ Vektor3 &Vektor3::operator=(const FMOD_VECTOR &other)
     return *this;
 }
 
-Vektor3 &Vektor3::operator=(const physx::PxVec3 &other)
+Vektor3 Vektor3::operator+(const FMOD_VECTOR &other) const
 {
-    _x = other.x;
-    _y = other.y;
-    _z = other.z;
-    return *this;
+    return Vektor3(_x + other.x, _y + other.y, _z + other.z);
 }
 
-Vektor3 Vektor3::operator+(const Vektor3 &other) const
+Vektor3 Vektor3::operator-(const FMOD_VECTOR &other) const
 {
-    return Vektor3(_x + other._x, _y + other._y, _z + other._z);
+    return Vektor3(_x - other.x, _y - other.y, _z - other.z);
 }
 
-Vektor3 Vektor3::operator-(const Vektor3 &other) const
+Vektor3 Vektor3::operator*(const FMOD_VECTOR &other) const
 {
-    return Vektor3(_x - other._x, _y - other._y, _z - other._z);
+    return Vektor3(_y * other.z - _z * other.y, -_x * other.z - _z * other.x,_x * other.y - _y * other.x);
 }
 
-Vektor3 Vektor3::operator*(float scalar) const
-{
-    return Vektor3(_x * scalar, _y * scalar, _z * scalar);
-}
-
-Vektor3 Vektor3::operator/(float scalar) const
-{
-    return Vektor3(_x / scalar, _y / scalar, _z / scalar);
-}
-
-bool Vektor3::operator==(const Vektor3 &other) const
-{
-    return _x == other._x && _y == other._y && _z == other._z;
-}
-
-bool Vektor3::operator!=(const Vektor3 &other) const
-{
-    return !(*this == other);
-}
 } // namespace vdk_Utils

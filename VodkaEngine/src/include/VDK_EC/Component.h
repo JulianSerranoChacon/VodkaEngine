@@ -15,7 +15,6 @@ namespace vdk_EC {
 //forward declaration
 class GameObject;
 class Scene;
-class Component_UI;
 
 
 /**
@@ -29,34 +28,34 @@ public:
 	/** 
 	* @brief se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)
 	*/
-	virtual void awake() {};
+    VDK_API virtual void awake() {};
 
 	/**
 	* @brief se llama 1 sola vez al crear el componente (despues de todos los awake)
 	*/
-	virtual void start() {};
+    VDK_API virtual void start() {};
 
 	/**
 	* @brief se llama todos los frames
 	*/
-	virtual void update() {};
+    VDK_API virtual void update() {};
 
 	/**
 	* @brief se llama todos los frames, (despues de todos los update)
 	*/
-	virtual void lateUpdate() {};
+    VDK_API virtual void lateUpdate() {};
 	
 	/**
 	* @brief se llama cada un intervalo fijo de tiempo FIXED_DELTA_TIME, al inicio del frame antes que update
 	*/
-	virtual void fixedUpdate() {};
+    VDK_API virtual void fixedUpdate() {};
 
 	/**
 	* @brief se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)
 	* 
 	* si el componente se crea activo, se llama despues de el start
 	*/
-	virtual void onEnable() {};
+    VDK_API void onEnable() {};
 
 	
 	/**
@@ -65,19 +64,19 @@ public:
 	* si el componente no se crea activo, NO se llama al inicio
 	* se llama antes de onDestroy , cuando se destruye el objeto
 	*/
-	virtual void onDisable() {};
+    VDK_API virtual void onDisable() {};
 
 	/**
 	* @brief se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen
 	* 
 	* se llama despues de onDisable en la llamada a Destroy
 	*/
-	virtual void onDestroy() {};
+    VDK_API virtual void onDestroy() {};
 
 	/**
 	* @brief devuelve el gameObject que contiene este componente
 	*/
-	virtual GameObject* getGameObject() final { return _gameObject; }
+    VDK_API virtual GameObject *getGameObject() final { return _gameObject; }
 
 
 
@@ -86,12 +85,12 @@ public:
 	/**
 	* @brief cambia el estado de enabled del componente, puede llamar a onEnable/onDisable
 	*/
-	inline void setEnabled(bool b);
+    VDK_API void setEnabled(bool b);
 	
 	/**
 	* @brief consulta si el componente esta enabled
 	*/
-	virtual inline bool isEnabled() const final { return _enabled; }
+    VDK_API virtual inline bool isEnabled() const final { return _enabled; }
 
 
 
@@ -146,8 +145,6 @@ public:
 	//para que scene pueda acceder a atributos de la clase
 	friend Scene;
 
-	//para que pueda acceder a _gameObject
-	friend Component_UI;
 };
 
 

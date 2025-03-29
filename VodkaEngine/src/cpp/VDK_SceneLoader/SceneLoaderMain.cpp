@@ -2,11 +2,15 @@
 
 #include <iostream>
 #include <string>
+#include <filesystem>
+
 #include "lua.hpp"
 #include "LuaBridge.h"
 
 #include "SerializerLua.h"
-#include "../VDK_EC/SerializedObject.h"
+#include "SceneCreator.h"
+#include "VDK_EC/SerializedObject.h"
+#include "VDK_EC/Scene.h"
 
 namespace vdk_scene_loader {
 
@@ -15,15 +19,19 @@ namespace vdk_scene_loader {
 
 		std::cout << "Hello from sceneLoader module !!!" << '\n';
 
-		SerializerLua myScene = SerializerLua();
+		
 
-		SceneData data = myScene.loadScene("../../build/assets/scenes/SceneTest.lua");
+		//ATENCION, LA RUTA RELATIVA NO FUNCIONA QUIZA DEBIDO A LAS RUTAS DEL VINCULADOR, PARA TESTEAR ESCRIBIR LA RUTA ABSOLUTA
+		vdk_EC::Scene* scene = new vdk_EC::Scene();
 
-		vdk_EC::SerializedObject::BasicTypes var = data.entities[0].components[0].initVariables["velocity"].getBasicValue().value();
+		const char* SCENE_PATH = "assets/scenes/SceneTest.lua";
 
-		float p = std::get<float>(var);
+		SceneCreator sc = SceneCreator(SCENE_PATH, scene);
 
-		//std::cout << ;
+
+		//No borrar
+		//float p = std::get<float>(var);
+
 	}
 
 }
