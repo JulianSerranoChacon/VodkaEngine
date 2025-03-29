@@ -3,9 +3,9 @@
 #include <iostream>
 #include "OgreSingleton.h"
 #include "OgreOverlayManager.h"
-#include <OgreOverlaySystem.h> 
+//#include <OgreOverlaySystem.h> 
 class OverlayManager;
-class OverlaySystem;
+//class OverlaySystem;
 
 
 
@@ -22,7 +22,7 @@ void helloUI() {
         Ogre::Overlay *overlay;
 
 
-		Ogre::OverlaySystem* mOverlaySystem = new Ogre::OverlaySystem();
+		//Ogre::OverlaySystem* mOverlaySystem = new Ogre::OverlaySystem();
 		//panel = static_cast<Ogre::OverlayElement *>(Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel"));
 
 	//Ogre::OverlayManager *mOverlay = &(Ogre::OverlayManager::getSingleton());

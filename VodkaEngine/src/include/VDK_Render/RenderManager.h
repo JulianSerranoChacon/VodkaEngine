@@ -41,6 +41,7 @@ namespace Ogre
 {
 OGRE_DEBUG_NS_BEGIN
 class Root;
+class OverlaySystem;
 OGRE_DEBUG_NS_END
 class RenderSystem;
 class RenderWindow;
@@ -119,6 +120,8 @@ private:
     Ogre::RenderSystem *_renderSystem;
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;
+
+    Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
 
     std::vector<RenderObject *> _renderObjects; /** Vector de renderObjects subscritos a la escena que se actualizar�n*/
 

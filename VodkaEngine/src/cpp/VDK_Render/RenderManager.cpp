@@ -15,6 +15,7 @@
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
+#include <OgreOverlaySystem.h> 
 
 #include "RenderObject.h"
 
@@ -36,6 +37,12 @@ VDK_API void RenderManager::initRender()
 
     // Muestra la ruta actual en consola
     std::cout << "RUTA: " << std::filesystem::current_path() << std::endl;
+
+    // Crea el OverlaySystem para la UI
+    _overlaySystem = new Ogre::OverlaySystem();
+    //_overlaySystem = Ogre::OverlaySystem::getSingletonPtr();
+
+
 
     // OPENGL3
     _renderSystem = _root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
@@ -103,6 +110,8 @@ VDK_API RenderManager::~RenderManager()
     _sceneManager->clearScene();
     _root->destroySceneManager(_sceneManager);
     delete _mainWindow;
+    delete _overlaySystem;
+    _overlaySystem = nullptr;
     delete _root;
     _root = nullptr;
 }
@@ -184,6 +193,8 @@ VDK_API void RenderManager::free()
         return;
     _camNode->destroyAllChildrenAndObjects();
     _root->destroySceneManager(_sceneManager);
+    delete _overlaySystem;
+    _overlaySystem = nullptr;
     delete _root;
     _root = nullptr;
 }
