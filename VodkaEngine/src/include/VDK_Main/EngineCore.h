@@ -157,6 +157,11 @@ private:
 
 	void changeScenes();
 
+	//estos metodos se deben llamar solo despues de cargar la escena,
+	// asumen que todos los componentes estan en la lista de "newComponents"
+	void awakeComponentsInScene(vdk_EC::Scene* scene);
+	void startComponentsInScene(vdk_EC::Scene* scene);
+
 
 #pragma region Variables
 

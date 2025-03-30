@@ -230,6 +230,10 @@ namespace vdk_main {
 
         _scenes.insert({ sceneName,scene });
 
+        awakeComponentsInScene(scene);
+        startComponentsInScene(scene);
+
+
         //inicializar la escena
         //sceneCreator.DeserializeCreateAndInitialitate();
         //sceneCreator.AwakeStartAndEnable();
@@ -423,6 +427,27 @@ namespace vdk_main {
 
     void EngineCore::changeScenes()
     {
+    }
+
+    void EngineCore::awakeComponentsInScene(vdk_EC::Scene* scene)
+    {
+        for (auto& list : scene->_compTypeDataList) {
+
+            for (auto& c : list.newComponents) {
+                c->awake();
+            }
+        }
+
+    }
+
+    void EngineCore::startComponentsInScene(vdk_EC::Scene* scene)
+    {
+        for (auto& list : scene->_compTypeDataList) {
+
+            for (auto& c : list.newComponents) {
+                c->start();
+            }
+        }
     }
 
 
