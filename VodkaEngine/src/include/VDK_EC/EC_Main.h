@@ -38,12 +38,22 @@ namespace vdk_EC {
             x++;
         }
         int x = 0;
+
+        //Reference<int> myComponent2 = Reference<int>(this);
+
+    };
+
+    class AAA : public Component{
+        int x;
+
+        Reference<MyComponent> myComponent22 = Component::Reference<MyComponent>(nullptr);
+        Reference<MyComponent> myComponent{this};
+        //Component::Reference<int> xx;
+        //Component::Reference<int> myComponent222 = Component::Reference<int>(nullptr);
     };
 
 
-
 	VDK_API void helloEC();
-
 
 
 }

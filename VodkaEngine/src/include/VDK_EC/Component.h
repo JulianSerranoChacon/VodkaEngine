@@ -9,6 +9,18 @@
 #include "UID_Manager.h"
 #include "Serializable.h"
 
+
+
+/* Macro para declarar referencias sin poner "= Refecente<T>(this)"
+* Resulta un poco incomodo usar la macro porque cambia la forma de declarar variables
+* T (type) name (attribute name)
+#ifndef VDK_REF_DECL(T, name, ...)
+#define VDK_REF_DECL(T,name) \
+Reference<T> name = Reference<T>(this); 
+#endif
+*/
+
+
 namespace vdk_EC {
 
 
@@ -16,7 +28,6 @@ namespace vdk_EC {
 class GameObject;
 class Scene;
 
-class MyComponent;
 
 /**
 * @class Component
@@ -29,8 +40,7 @@ public:
 	class ReferenceVDK_Object {
 
 	protected:
-		Component* _ownerC;
-		GameObject* _ownerG;
+		Component* _owner;
 	};
 	
 	template<typename T>
@@ -38,21 +48,104 @@ public:
 
 	private:
 
-		T* _ptr;
+		T* _ptr = nullptr;
 
 	public: 
 
-		Reference(Component* owner) {
-			_ownerC = owner;
-			_ownerC->_references.clear();
-			_ownerC->_references.push_back(static_cast<ReferenceVDK_Object*>(this));
+		//garantizamos que el template solo se usa con tipos que hereden de component
+		//static_assert(std::is_base_of_v<Component, T>, "T debe heredar de Component");
+
+
+		Reference(Component* owner, T* ptr = nullptr) {
+			_owner = owner;
+			_owner->_references.push_back(static_cast<ReferenceVDK_Object*>(this));
 		}
 
+		Reference() : Reference(static_cast<Component*>(this), nullptr) {}
+
+		// Operador de asignación desde T*
+		//permite: reference = T*;
+		Reference& operator=(T* ptr) {
+			_ptr = ptr;
+			return *this;
+		}
+
+		// permite usar reference donde se espera T*
+		// permite: T* v = reference
+		operator T* () const {
+			return _ptr;
+		}
+
+		// permite usar reference-> como si fuera el _ptr
+		T* operator->() const {
+			return _ptr;
+		}
+
+		// permite: T& v = *reference
+		T& operator*() const {
+			return *_ptr;
+		}
+
+
+
+		//comparacion Reference con Reference
+		bool operator==(const Reference& other) const {
+			return _ptr == other._ptr;
+		}
+
+		//comparacion Reference con T*
+		bool operator==(T* ptr) const {
+			return _ptr == ptr;
+		}
+
+		//comparacion Reference con Reference
+		bool operator!=(const Reference& other) const {
+			return _ptr != other._ptr;
+		}
+
+		//comparacion Reference con T*
+		bool operator!=(T* ptr) const {
+			return _ptr != ptr;
+		}
+
+		//Asignar Reference con Reference 
+		Reference& operator=(const Reference& other) {
+			_ptr = other._ptr;
+			return *this;
+		}
+
+		//para resetear el puntero, equivalente a hacer: reference = nullprt;
+		void reset() {
+			_ptr = nullptr;
+		}
+
+		//para saber si esta apuntando a algo que no sea nullptr
+		bool isValid() const {
+			return _ptr != nullptr;
+		}
+
+		//para usar : if(reference) 
+		explicit operator bool() const {
+			return _ptr != nullptr;
+		}
+
+		//devuelve el puntero T* _ptr
+		T* get() const {
+			return _ptr;
+		}
 	};
 
 
 	Reference<Component> r = Reference<Component>(this);
-	Reference<MyComponent> myComponent = Reference<MyComponent>(this);
+	//Reference<MyComponent> myComponent = Reference<MyComponent>(this);
+
+	void foo() {
+		if (r == nullptr) {
+			int a = 0;
+			a++;
+			_references.clear();
+		}
+	}
 
 	/** 
 	* @brief se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)

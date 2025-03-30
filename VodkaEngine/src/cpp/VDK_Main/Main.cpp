@@ -16,7 +16,7 @@
 #include "EngineCore.h"
 
 
-bool useMainLoop = true;
+bool useMainLoop = false;
 
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();
@@ -48,6 +48,10 @@ int main(int argc, char **argv)
 //de momento tiene lo que tenia antes el main, editar a gusto
 void dirtyTest()
 {
+    vdk_EC::AAA a;
+
+
+    return;
 
     vdk_basic_components::helloBasicComponents();
 
