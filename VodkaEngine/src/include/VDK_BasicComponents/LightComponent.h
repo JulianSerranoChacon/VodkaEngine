@@ -23,7 +23,12 @@ class SceneNode;
 
 namespace vdk_EC
 {
+    class Transform;
+}
 
+namespace vdk_Utils
+{
+    class Vektor3;
 }
 
 namespace vdk_basic_components
@@ -91,10 +96,10 @@ public:
     * @param attenuation Struct con los parámetros de atenuación de la luz, en orden: range,
     * constant, linear, quadratic. Cuenta con valores por defecto: 1000, 1, 0, 0.
     */
-    /*
+    
     VDK_API LightComponent(Ogre::LightTypes lightType = Ogre::LightTypes::LT_POINT,
                            LightAttenuation attenuation);
-    */
+    
 
 
 
@@ -108,22 +113,20 @@ public:
     * @brief Cambia el tipo de luz.
     * @param lightType Tipo de luz a elegir entre LT_POINT, LT_DIRECTIONAL, LT_SPOTLIGHT
     */
-    VDK_API void setLightType(Ogre::LightTypes lightType)
-    {
-        _lightType = lightType;
-        refreshLight();
-    }
+    VDK_API void setLightType(Ogre::LightTypes lightType);
 
    /*
     * @brief Cambia los parámetros de atenuación de la luz.
     * @param attenuation Struct con los parámetros de atenuación de la luz, en orden: range,
     * constant, linear, quadratic. Cuenta con valores por defecto: 1000, 1, 0, 0.
     */
-    VDK_API void setAttenuation(LightAttenuation attenuation)
-    {
-        _attenuation = attenuation;
-        refreshLight();
-    }
+    VDK_API void setAttenuation(LightAttenuation attenuation);
+
+    /*
+    * @brief Apunta la luz hacia una posición.
+     * @param pos Posición a la que apuntar.
+    */
+    VDK_API void pointAt(vdk_Utils::Vektor3 pos);
 
     /*
     *   @brief Cambia el color de difusión de la luz.
@@ -132,11 +135,7 @@ public:
     *   @param blue Valor de azul (0-1).
     */
 
-    VDK_API void setDiffuseColor(float red, float green, float blue)
-    { 
-        _diffuseColor = {red, green, blue};
-        refreshLight();
-    }
+    VDK_API void setDiffuseColor(float red, float green, float blue);
 
     /*
      *  @brief Cambia el color de especular de la luz.
@@ -145,11 +144,7 @@ public:
      *  @param blue Valor de azul (0-1).
      */
 
-    VDK_API void setSpecularColor(float red, float green, float blue)
-    {
-        _specularColor = {red, green, blue};
-        refreshLight();
-    }
+    VDK_API void setSpecularColor(float red, float green, float blue);
 
     /*
      * @brief Configura los parametros de la luz de tipo spotlight. Solo se aplica a este tipo de luz.
@@ -158,21 +153,14 @@ public:
      * @param falloff Factor de atenuación de la luz.
      */
     
-    VDK_API void setSpotLightParams(float innerAngle, float outerAngle, float falloff)
-    {
-        _spotLightParams = {innerAngle, outerAngle, falloff};
-        refreshLight();
-    }
+    VDK_API void setSpotLightParams(float innerAngle, float outerAngle, float falloff);
 
     /*
      * @brief Activa o desactiva la luz.
      * @param active True para activar la luz, false para desactivarla.
      */
 
-    VDK_API void setActive(bool active) {
-        _active = active;
-        refreshLight();
-    }
+    VDK_API void setActive(bool active);
 
 
     /*
@@ -180,11 +168,7 @@ public:
      * @param castShadows True para activar las sombras, false para desactivarlas.
      */
 
-    VDK_API void setCastShadows(bool castShadows)
-    {
-        _castShadows = castShadows;
-        refreshLight();
-    }
+    VDK_API void setCastShadows(bool castShadows);
 
 
 
@@ -195,7 +179,7 @@ private:
 
     /*
      * @brief Actualiza la luz con los parámetros actuales. Se llama al crear la luz y al cambiar
-     * sus parámetros.
+     * sus parámetros. Contiene lógica para el uso de LT_SPOTLIGHT.
      */
     VDK_API void refreshLight();
 
