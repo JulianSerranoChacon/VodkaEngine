@@ -149,8 +149,10 @@ private:
 	GameObject(const GameObject& other)
 		: 
 		_scene(nullptr),//se debera asignar desde fuera
+		_activeInHierarchy(other._activeInHierarchy),
 		_active(other._active),
 		_alive(other._alive)
+
 	{}
 
 

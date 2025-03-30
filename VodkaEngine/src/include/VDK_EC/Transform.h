@@ -10,6 +10,10 @@
 #include<list>
 namespace vdk_EC
 {
+
+class Scene;
+
+
 VDK_API class Transform : public Component
 {
 public:
@@ -94,11 +98,13 @@ public:
 
     VDK_API void onDestroy() override;
 
+    VDK_API Component* clone() const override { return new Transform(*this); }
 
 protected:
     Transform(std::vector<float> &pos)
         : _position(pos) {}; // Etc etc en cuanto haya vector será pos = vector(0), scale = vector(1)
                             // y los cuaterniones nada
+
 
 
 private:
@@ -125,6 +131,10 @@ private:
      * @brief borra todos sus hijos
      */
     void deleteAllChildren();
+
+
+public:
+    friend Scene;
 };
 
 

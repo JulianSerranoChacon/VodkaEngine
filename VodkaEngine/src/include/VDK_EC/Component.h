@@ -70,6 +70,18 @@ public:
 
 			UID_Manager::getLastComponentCreated()->_references.push_back(ref);
 		}
+
+		virtual VDK_Object* getVDK_Object() {
+			return nullptr;
+		}
+
+		virtual void setVDK_Object(VDK_Object* object) {
+		
+		}
+
+		friend Scene;
+
+
 	};
 	
 
@@ -222,10 +234,18 @@ public:
 			return _ptr;
 		}
 
+		VDK_Object* getVDK_Object() override {
+			return _ptr;
+		}
 
+
+		virtual void setVDK_Object(VDK_Object* object) override {
+
+			_ptr = static_cast<T*>(object);
+
+		}
 
 		#pragma endregion
-
 
 	};
 
@@ -398,7 +418,9 @@ protected:
 	Component(const Component& other) 
 		:
 		_gameObject(nullptr),//se debera asignar desde fuera
-		_enabled(other._enabled)
+		_enabled(other._enabled),
+		_alive(other._alive),
+		_myType(other._myType)
 
 	{
 		//indicamos que el ultimo componente creado es this

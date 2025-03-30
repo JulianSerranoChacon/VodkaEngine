@@ -5,6 +5,7 @@
 #include "Scene.h"
 #include "ComponentFactory.h"
 
+#include "Transform.h"
 
 namespace vdk_EC {
 
@@ -428,24 +429,128 @@ namespace vdk_EC {
 
 	}
 
-	GameObject* Scene::instantiate(GameObject* original)
-	{
-		//copiar el GameObject
+	GameObject* Scene::instantiate(
+		GameObject* original, Transform* copyParent,
+		std::unordered_map<uid_t, uid_t>& copiedObjectsList,
+		std::unordered_map<uid_t,VDK_Object*>& newObjectsList, 
+		std::vector<Component*>& newComponentsList) {
 		
+		//copiar el GameObject
+		GameObject* copy = new GameObject(*original);
+
 		//asignarle un nuevo UID y limpiar su lista de componentes
+		copy->_components.clear();
+
+		//insertar el nuevo elemento a la lista
+		newObjectsList.insert({ copy->getUID(),copy });
 
 
-		//para cada componente, llamar al clone del component
+		copiedObjectsList.insert({ original->getUID(),copy->getUID() });
 
-		//asignarle un nuevo UID y asignarle el GameObject que acabamos de crear
 
+		for (auto& comp : original->_components) {
+
+			//para cada componente, llamar al clone del component
+			Component* compCopy = comp.second->clone();
+
+			//asignarle un nuevo UID y asignarle el GameObject que acabamos de crear
+			compCopy->_gameObject = copy;
+
+			//agregar el componente a la lista de componentes del gameObject
+			copy->_components.insert({ comp.first,compCopy });
+
+			//insertar el nuevo elemento a la lista
+			newObjectsList.insert({ compCopy->getUID(),compCopy });
+
+			//insertar en la lista de nuevos componentes
+			newComponentsList.push_back(compCopy);
+
+
+			copiedObjectsList.insert({ comp.second->getUID(),compCopy->getUID()});
+		}
+
+
+		Transform* copyTransform = copy->getComponent<Transform>();
+		Transform* originalTransform = original->getComponent<Transform>();
 
 		//si el GameObject original tiene hijos, repetir el proceso recursivamente con todos los gameObjects hijos
+		if (copyTransform != nullptr) {
+
+			//actualizamos el padre de nuestro transform
+			copyTransform->setParent(copyParent);
+
+			//limpiamos la lista de hijos
+			copyTransform->_children.clear();
+
+			//para cada hijo del original
+			for (auto& hijo : originalTransform->_children) {
+
+				//copiar el objeto hijo
+				GameObject* gameObjectHijoCopia = instantiate(hijo->getGameObject(), copyTransform,copiedObjectsList, newObjectsList,newComponentsList);
+
+				//agregar la copia como hijo nuestro
+				copyTransform->addChild(gameObjectHijoCopia);
+			}
+		}
+
+		//devolver el gameObject copiado
+		return copy;
+	}
+
+
+	GameObject* Scene::instantiate(GameObject* original)
+	{
+		std::unordered_map<uid_t, VDK_Object*> newObjectsList;
+		std::unordered_map<uid_t, uid_t> copiedObjectsList;
+
+		std::vector<Component*> newComponentsList;
+
+		//copiamos el orignal, con padre nullptr
+		GameObject* copy = instantiate(original,nullptr,copiedObjectsList, newObjectsList,newComponentsList);
 
 
 		//despues de haber creado todos los componentes (y agregarlos a las listas correspondientes)
 		//ejecutar el awake de todos, y despues ejecutar el start de todos
 
+		//arreglar referencias
+		for (auto& comp : newComponentsList) {
+
+			for (auto& ref : comp->_references) {
+
+				if (ref->getVDK_Object()->getUID() == 0) {
+					ref->setVDK_Object(comp);
+				}
+
+			}
+
+
+		}
+
+		/*
+		//copiar el GameObject
+		GameObject* copy = new GameObject(*original);
+
+		//asignarle un nuevo UID y limpiar su lista de componentes
+		copy->_components.clear();
+
+
+		for (auto& comp : original->_components) {
+
+			//para cada componente, llamar al clone del component
+
+			Component* compCopy =  comp.second->clone();
+
+			//asignarle un nuevo UID y asignarle el GameObject que acabamos de crear
+			compCopy->_gameObject = copy;
+
+			//agregar el componente a la lista de componentes del gameObject
+			copy->_components.insert({comp.first,compCopy});
+		}
+		*/
+		
+		
+
+		
 		/*
 		estamos copiando el estado actual del objeto, para los objetos vivos se copian todos los atributos 
 		en el instante de la copia, (lo esperado), el unico problema son las referencias a GameObjects/Components las cuales

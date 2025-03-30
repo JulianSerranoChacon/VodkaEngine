@@ -38,6 +38,9 @@ class EngineCore;
 
 namespace vdk_EC {
 
+
+class Transform;
+
 /**
 * @class Scene
 * @brief clase que gestiona una escena de juego
@@ -48,6 +51,8 @@ namespace vdk_EC {
 * No realiza ninguna llamada a update, lateUpdate o fixedUpdate
 */
 VDK_API class Scene {
+
+
 
 
 public:
@@ -171,6 +176,12 @@ private:
 
 	//instanciacion de GameObjects 
 
+	
+	VDK_API GameObject* instantiate(
+		GameObject* original, Transform* copyParent,
+		std::unordered_map<uid_t, uid_t>& copiedObjectsList,
+		std::unordered_map<uid_t, VDK_Object*>& newObjectsList,
+		std::vector<Component*>& newComponentsList );
 
 	VDK_API GameObject* instantiate(GameObject* original);
 
