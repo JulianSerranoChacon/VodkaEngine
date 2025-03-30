@@ -14,6 +14,11 @@ inline physx::PxVec3 toPxVec(const vdk_Utils::Vektor3 &vec)
     return physx::PxVec3(vec.getX(), vec.getY(), vec.getZ());
 }
 
+inline vdk_Utils::Vektor3 toVektor(const physx::PxVec3& vec)
+{
+    return vdk_Utils::Vektor3(vec.x, vec.y, vec.z);
+}
+
 enum class RigidBodyType { DYNAMIC, STATIC };
 
 /**
@@ -129,6 +134,29 @@ struct CollisionData
      * @brief Velocidad angular del objeto entrante
      */
     physx::PxVec3 angularVelocity;
+};
+
+/**
+ * @brief Datos que devuelve el hit de un Raycast
+ */
+struct RaycastHitData
+{
+    /**
+    * @brief Posicion en el mundo en la que el raycast ha hecho hit
+    */
+    vdk_Utils::Vektor3 position;
+    /**
+    * @brief Vector normal de la superficie en el punto que el raycast ha hecho hit
+    */
+    vdk_Utils::Vektor3 normal;
+    /**
+    * @brief Distancia al punto en el que el raycast ha hecho hit
+    */
+    float distance;
+    /**
+     * @brief Identificador del objeto con el que el raycast ha hecho hit
+     */
+    uint32_t objectUid;
 };
 }
 

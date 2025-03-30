@@ -124,6 +124,15 @@ public:
 
     VDK_API void scaleShape(physx::PxShape &shape, vdk_Utils::Vektor3 scale);
 
+    /**
+     * @brief Lanza un Raycast en la escena especificada, devuelve true si se produce un hit y false en el caso contrario
+     * @param sceneId Id de la escena en la que se quiere lanzar el Raycast
+     * @param origin Punto de origen del Raycast
+     * @param direction Vector de direccion del Raycast
+     * @param distance Distancia maxima del Raycast
+     * @param hit Datos de salida del hit del Raycast
+     */
+    VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit);
 private:
     PhysicsManager() = default;
     ~PhysicsManager() = default;

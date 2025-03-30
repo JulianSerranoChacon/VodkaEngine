@@ -261,6 +261,19 @@ VDK_API void vdk_physics::PhysicsManager::scaleShape(physx::PxShape &shape,
     }
 }
 
+VDK_API bool vdk_physics::PhysicsManager::raycast(const SceneId &sceneId, const vdk_Utils::Vektor3 &origin, const vdk_Utils::Vektor3 &direction, float distance, RaycastHitData &hit)
+{
+    physx::PxRaycastBuffer hitData;
+    bool hitResult = _scenes[sceneId]->raycast(toPxVec(origin), toPxVec(direction), distance, hitData);
+
+    hit.position = toVektor(hitData.block.position);
+    hit.normal = toVektor(hitData.block.normal);
+    hit.distance = hitData.block.distance;
+    hit.objectUid = *static_cast<uint32_t *>(hitData.block.actor->userData);
+
+    return hitResult;
+}
+
 vdk_physics::CollisionData
 vdk_physics::PhysicsManager::generateCollisonData(physx::PxActor *object, physx::PxActor *other,
                                                   physx::PxPairFlags flags)
