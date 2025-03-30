@@ -14,12 +14,10 @@
 namespace Ogre
 {
 class Light;
+
 class SceneNode;
-   enum LightTypes
-   {
-    LT_POINT = 0, // Definido para que sea el valor por defecto
-   };
 }
+
 
 namespace vdk_EC
 {
@@ -79,41 +77,27 @@ struct SpotLightParams
 };
 
 
+/*
+ * @brief Struct que contiene los parámetros de la luz de tipo rectangular.
+ */
+
+struct RectLightParams
+{
+    float width = 1.0f;
+    float height = 1.0f;
+};
+
+
 VDK_API class LightComponent : public vdk_EC::Component
 {
 
 public:
-   /*
-    * @brief constructor por defecto. Setea el tipo de componente a Light, y genera un UID.
-    * Setea el tipo de luz a PointLight por defecto, con una intensidad de 1, y crea un nuevo nodo de escena para la luz.
-   */
-    VDK_API LightComponent();
-   
-
-    /*
-     * @brief constructor con parametros. Setea el tipo de componente a Light, y genera un UID.
-    * @param lightType Tipo de luz a crear. A elegir entre LT_POINT (por defecto), LT_DIRECTIONAL, LT_SPOTLIGHT
-    * @param attenuation Struct con los parámetros de atenuación de la luz, en orden: range,
-    * constant, linear, quadratic. Cuenta con valores por defecto: 1000, 1, 0, 0.
-    */
-    
-    VDK_API LightComponent(Ogre::LightTypes lightType = Ogre::LightTypes::LT_POINT,
-                           LightAttenuation attenuation);
-    
-
-
-
-   /*
-    * @brief destructor por defecto. Elimina la luz y el nodo de escena.
-    */
-    VDK_API ~LightComponent();
-
 
    /*
     * @brief Cambia el tipo de luz.
     * @param lightType Tipo de luz a elegir entre LT_POINT, LT_DIRECTIONAL, LT_SPOTLIGHT
     */
-    VDK_API void setLightType(Ogre::LightTypes lightType);
+    VDK_API void setLightType(uint8_t lightType);
 
    /*
     * @brief Cambia los parámetros de atenuación de la luz.
@@ -126,7 +110,7 @@ public:
     * @brief Apunta la luz hacia una posición.
      * @param pos Posición a la que apuntar.
     */
-    VDK_API void pointAt(vdk_Utils::Vektor3 pos);
+    VDK_API void pointAt(vdk_Utils::Vektor3 dir);
 
     /*
     *   @brief Cambia el color de difusión de la luz.
@@ -171,9 +155,20 @@ public:
     VDK_API void setCastShadows(bool castShadows);
 
 
+    // OVERRIDES DE COMPONENTE
 
 
-   // virtual void update override();
+   void update() override;
+
+   void awake() override;
+
+   void start() override;
+
+   void onDestroy() override;
+
+   void initSerializedFields(
+       std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
+
 
 private:
 
@@ -183,16 +178,20 @@ private:
      */
     VDK_API void refreshLight();
 
+    // Variables de la clase
+    vdk_EC::Transform *_transform;
 
-   Ogre::Light *_light = nullptr;
-   Ogre::SceneNode *_lightSceneNode = nullptr;
-   Ogre::LightTypes _lightType = Ogre::LightTypes::LT_POINT;
-   SpotLightParams _spotLightParams;
-   LightAttenuation _attenuation;
-   RGBColor _diffuseColor;
-   RGBColor _specularColor;
-   bool _active = true;
-   bool _castShadows = false;
+    Ogre::Light *_light = nullptr;
+    Ogre::SceneNode *_lightSceneNode = nullptr;
+    uint8_t _lightType = 0;
+    vdk_Utils::Vektor3* _direction;
+    SpotLightParams _spotLightParams;
+    RectLightParams _rectLightParams;
+    LightAttenuation _attenuation;
+    RGBColor _diffuseColor;
+    RGBColor _specularColor;
+    bool _active = true;
+    bool _castShadows = false;
 
 
 };
