@@ -39,8 +39,6 @@ namespace vdk_EC {
         }
         int x = 0;
 
-        //Reference<int> myComponent2 = Reference<int>(this);
-
     };
 
     class AAA : public Component{
@@ -48,6 +46,23 @@ namespace vdk_EC {
 
         Reference<MyComponent> myComponent22 = Component::Reference<MyComponent>(nullptr);
         Reference<MyComponent> myComponent{this};
+        Reference<AAA>* a = new Reference<AAA>(this);
+        //Reference<AAA*> aptr;
+
+    public:
+        void aaa() {
+            //a->isValid();
+            //myComponent.
+
+            MyComponent* m;
+            m->awake();
+
+            myComponent->awake();
+
+            a->get()->awake();
+
+
+        }
         //Component::Reference<int> xx;
         //Component::Reference<int> myComponent222 = Component::Reference<int>(nullptr);
     };

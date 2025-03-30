@@ -37,36 +37,75 @@ VDK_API class Component : public Serializable{
 
 public:
 
+	/**
+	* @brief Clase base de la que heredan las referencias a objetos VDK
+	* 
+	* Contiene un puntero al componente que es "propietario" de dicha referencia
+	*/
 	class ReferenceVDK_Object {
 
 	protected:
 		Component* _owner;
+
+
 	};
 	
+
+
+	/**
+	* @brief Clase template wrapper de referencias a GameObjects o a Components
+	* 
+	* Contiene un puntero al tipo en concreto que se quiera referenciar y sobrecarga varios operadores 
+	* para facilitar el uso de la clase
+	*/
 	template<typename T>
 	class Reference : public ReferenceVDK_Object{
 
 	private:
 
+		//puntero al objeto en si
 		T* _ptr = nullptr;
 
 	public: 
 
 		//garantizamos que el template solo se usa con tipos que hereden de component
-		//static_assert(std::is_base_of_v<Component, T>, "T debe heredar de Component");
+		static_assert(std::is_base_of_v<Component, T>, "T debe heredar de Component");
 
 
 		Reference(Component* owner, T* ptr = nullptr) {
+
+
+			//garantizamos que owner no es nullptr
+			if (owner == nullptr) {
+
+				//TODO: Manejar el error
+				
+				//no se puede usar static_assert ya que el valor no se conoce en tiempo de compilacion
+				//static_assert(owner != nullptr,"Al crear una referencia usando owner, owner debe ser distinto de nullprt");
+			}
+
+
+			//asignar owrner y prt 
 			_owner = owner;
+			_ptr = ptr;
+
+			//agregar la referencia a la lista de referencias del componente
 			_owner->_references.push_back(static_cast<ReferenceVDK_Object*>(this));
 		}
 
-		Reference() : Reference(static_cast<Component*>(this), nullptr) {}
+		#pragma region Sobrecarga de operadores
+
 
 		// Operador de asignación desde T*
 		//permite: reference = T*;
 		Reference& operator=(T* ptr) {
 			_ptr = ptr;
+			return *this;
+		}
+
+		//Asignar Reference con Reference 
+		Reference& operator=(const Reference& other) {
+			_ptr = other._ptr;
 			return *this;
 		}
 
@@ -88,31 +127,39 @@ public:
 
 
 
-		//comparacion Reference con Reference
-		bool operator==(const Reference& other) const {
-			return _ptr == other._ptr;
+		#pragma region Operadores de comparacion
+
+				//comparacion Reference con Reference
+				bool operator==(const Reference& other) const {
+					return _ptr == other._ptr;
+				}
+
+				//comparacion Reference con T*
+				bool operator==(T* ptr) const {
+					return _ptr == ptr;
+				}
+
+				//comparacion Reference con Reference
+				bool operator!=(const Reference& other) const {
+					return _ptr != other._ptr;
+				}
+
+				//comparacion Reference con T*
+				bool operator!=(T* ptr) const {
+					return _ptr != ptr;
+				}
+
+		#pragma endregion
+
+
+		//para usar : if(reference) 
+		explicit operator bool() const {
+			return _ptr != nullptr;
 		}
 
-		//comparacion Reference con T*
-		bool operator==(T* ptr) const {
-			return _ptr == ptr;
-		}
+		#pragma endregion
 
-		//comparacion Reference con Reference
-		bool operator!=(const Reference& other) const {
-			return _ptr != other._ptr;
-		}
-
-		//comparacion Reference con T*
-		bool operator!=(T* ptr) const {
-			return _ptr != ptr;
-		}
-
-		//Asignar Reference con Reference 
-		Reference& operator=(const Reference& other) {
-			_ptr = other._ptr;
-			return *this;
-		}
+		#pragma region Metodos
 
 		//para resetear el puntero, equivalente a hacer: reference = nullprt;
 		void reset() {
@@ -124,28 +171,18 @@ public:
 			return _ptr != nullptr;
 		}
 
-		//para usar : if(reference) 
-		explicit operator bool() const {
-			return _ptr != nullptr;
-		}
-
 		//devuelve el puntero T* _ptr
 		T* get() const {
 			return _ptr;
 		}
+
+
+
+		#pragma endregion
+
+
 	};
 
-
-	Reference<Component> r = Reference<Component>(this);
-	//Reference<MyComponent> myComponent = Reference<MyComponent>(this);
-
-	void foo() {
-		if (r == nullptr) {
-			int a = 0;
-			a++;
-			_references.clear();
-		}
-	}
 
 	/** 
 	* @brief se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)
@@ -278,12 +315,18 @@ private:
 
 public:
 
-	//para que scene pueda acceder a atributos de la clase
-	friend Scene;
-
 	//lista de referencias en este script
 	//son punteros para modificar las mismas variables que use el programador
 	std::vector<ReferenceVDK_Object*> _references;
+
+
+
+
+
+
+	//para que scene pueda acceder a atributos de la clase
+	friend Scene;
+
 };
 
 
