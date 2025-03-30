@@ -61,7 +61,19 @@ namespace vdk_main {
         vdk_input::InputManager::init(window);
         vdk_input::InputManager::getInstance()->generateDefaultActionMap();
 
+        //INIT SOUND
         vdk_sound::SoundManager::init();
+
+
+        vdk_sound::SoundManager::getInstance()->addSound("C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/sonidos/Basilisco.mp3", "mp3Test", 
+            vdk_sound::SOUNDMODE::TRIDIMENSIONAL, true);
+
+        vdk_sound::VDK_Channel* testCh;
+
+        vdk_sound::SoundManager::getInstance()->playSound("mp3Test", &testCh);
+
+        testCh->channelVolume(0.3);
+        
 
     }
 
