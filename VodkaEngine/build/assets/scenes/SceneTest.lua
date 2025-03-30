@@ -57,7 +57,7 @@ Scene = {
             id = 2,
     
             Components = {
-                {
+                {   
                     className = "class vdk_EC::Transform",
                     isEnable = true,
                     id = 5,
@@ -69,14 +69,14 @@ Scene = {
                     className = "class vdk_basic_components::LightComponent",
                     isEnable = true,
                     id = 6,
-                    initializationVariables = {
+                    initializationVariables = { --en teoria si lo dejamos vacío se inicializa con defaults excepto la dirección.
                         {name = "lightType", value = "SPOT", type0="string"},
                         {name = "castShadows", value = true, type0="bool"},
                         {name = "direction", value = {0.0, 0.0, -1.0}, type0="vector", type1="float"},
                         {name = "spotLightParams", value = {0.0, 0.0, 0.0}, type0="vector", type1="float"}, --{innerAngle, outerAngle, falloff}
                         {name = "diffuseColor", value = {1.0, 0.5, 0.0}, type0="vector", type1="float"},
                         {name = "specularColor", value = {1.0, 0.5, 0.0}, type0="vector", type1="float"},
-                        {name = "attenuation" , value = {1.0, 0.0, 0.0, 0.0}, type0="vector", type1="float"},
+                        {name = "attenuation" , value = {1.0, 0.0, 0.0, 0.0}, type0="vector", type1="float"}
                     }
                 }
             }

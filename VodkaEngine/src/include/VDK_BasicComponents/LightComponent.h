@@ -166,6 +166,8 @@ public:
 
    void onDestroy() override;
 
+   //LightComponent* clone() override;
+
    void initSerializedFields(
        std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
