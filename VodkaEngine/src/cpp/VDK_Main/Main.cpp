@@ -52,8 +52,6 @@ void dirtyTest()
 {
     vdk_EC::AAA a;
 
-
-
     return;
 
     vdk_basic_components::helloBasicComponents();

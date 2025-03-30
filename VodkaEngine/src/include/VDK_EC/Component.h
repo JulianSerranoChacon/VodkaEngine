@@ -36,10 +36,13 @@ VDK_API class Component : public Serializable , public VDK_Object{
 
 public:
 
+	#pragma region Reference wrapper
+
 	/**
 	* @brief Clase base de la que heredan las referencias a objetos VDK
 	* 
-	* Contiene un puntero al componente que es "propietario" de dicha referencia
+	* Implementa un metodo protected registerReference para registrar una referencia en el ultimo componente
+	* creado, este metodo lo llamaran todos los hijos en su constructora y en su constructora por copia
 	*/
 	class ReferenceVDK_Object {
 
@@ -48,31 +51,59 @@ public:
 		//constructor default
 		ReferenceVDK_Object() {};
 
-		//constructor por copia, reseteamos el bool de control
-		ReferenceVDK_Object(const ReferenceVDK_Object & other) {
-			_registered = false;
-		}
+		//constructor por copia, vacio
+		ReferenceVDK_Object(const ReferenceVDK_Object & other) {}
 
 	protected:
-		bool _registered = false;
 
 		//metodo para registrar la referencia en el ultimo componente creado
 		void registerReference(ReferenceVDK_Object* ref) {
 
-			if (!_registered) {
-				UID_Manager::getLastComponentCreated()->_references.push_back(ref);
-				_registered = true;
+			//garantizamos que lastComponent no es nullptr
+			if (UID_Manager::getLastComponentCreated() == nullptr) {
+
+				//TODO: Manejar el error
+
+				//de momento no hacemos nada, posiblemente podriamos lanzar una excepcion o notificar de alguna manera 
+				return;
 			}
+
+			UID_Manager::getLastComponentCreated()->_references.push_back(ref);
 		}
 	};
 	
-
 
 	/**
 	* @brief Clase template wrapper de referencias a GameObjects o a Components
 	* 
 	* Contiene un puntero al tipo en concreto que se quiera referenciar y sobrecarga varios operadores 
 	* para facilitar el uso de la clase
+	* 
+	* El objetivo principal de esta clase es garantizar que en la instanciacion de prefabs y en la clonacion de objetos
+	* las referencias de componentes a cualquier VDK_Object,siga la siguiente regla:
+	* -Si es una referencia "interna" es decir, el VDK_Object apuntado pertenece al prefab/GameObject original, la referencia se modificara
+	* para apuntar al nuevo VDK_Object, es decir el del nuevo objeto creado
+	* -Si es una referencia "externa" es decir, el VDK_Object apuntado esta "fuera" del prefab/GameObject original 
+	* (en realidad solo aplica a GameObject ya que los prefabs no pueden tener referencias "externas"), la referencia se conservara 
+	* como la original, es decir, seguira apuntando al objeto externo
+	* 
+	* Se debe usar sin punteros, la propia clase ya encapsula un puntero, una declaracion ejemplo seria:
+	* Reference<MyComponent> myComponent;
+	* 
+	* Por comodidad, se recomienda usar esta clase SIEMPRE en lugar de usar directamente punteros a otros VDK_Object, ya que sino, la clonacion
+	* no seguira las reglas anteriores y se pueden dar comportamientos "no intiutivos"/"no esperados" con la copia de referencias.
+	* 
+	* Sin embargo, si la eficiencia es la maxima prioridad, se puede no utilizar esta clase y usar directamente los punteros 
+	* (el programador tendra que asegurarse de que la clonacion no le da problemas), o usar solo esta clase para variables que se seguro
+	* que tendran referencias "internas", o mejor dicho, no usar la clase solo para las variables que se asegura que tendran referencias "externas"
+	* 
+	* Nota: no se permite declarar una referencia a la propia clase de la forma indicada anteriormente
+	* Si se intenta hacer dentro de por ejemplo ShootComponent.h, declarar una variable : Reference<ShootComponent> shootComponent;
+	* Dara un error de compilacion, en estos casos (bastante poco comunes), se deberia declarar: Reference<ShootComponent>* shootComponent;
+	* Sin embargo no se garantiza que la gestion de esa referencia al clonar un objeto sea "lo esperado" como con el resto de referencias,
+	* si por algun motivo el usuario esta obligado a crear una referencia asi a mano, se recomienda no usar la clase Reference y en su lugar
+	* gestionar manualmente la asignacion de referencias (p.e: asignandolas desde el awake/start)
+	* 
 	*/
 	template<typename T>
 	class Reference : public ReferenceVDK_Object{
@@ -88,23 +119,21 @@ public:
 		static_assert(std::is_base_of_v<VDK_Object, T>, "T debe heredar de VDK_Object");
 
 
+		//constructor default, rara vez se asignara ptr en la constructora, pero por si acaso
 		Reference(T* ptr = nullptr) {
-
-
-			//garantizamos que lastComponent no es nullptr
-			if (UID_Manager::getLastComponentCreated() == nullptr) {
-
-				//TODO: Manejar el error
-				
-				//no se puede usar static_assert ya que el valor no se conoce en tiempo de compilacion
-				//static_assert(owner != nullptr,"Al crear una referencia usando owner, owner debe ser distinto de nullprt");
-				
-				return;
-			}
-
 
 			//asignar prt 
 			_ptr = ptr;
+
+			//agregar la referencia a la lista de referencias del componente
+			registerReference(static_cast<ReferenceVDK_Object*>(this));
+		}
+
+		//constructor por copia, igual que el constructor por defecto, para que se llame a registerReference
+		Reference(const T& other) {
+
+			//asignar prt 
+			_ptr = other->_ptr;
 
 			//agregar la referencia a la lista de referencias del componente
 			registerReference(static_cast<ReferenceVDK_Object*>(this));
@@ -200,12 +229,16 @@ public:
 
 	};
 
+	#pragma endregion
+
 
 	#pragma region add/remove/get/has component
 
 	//TEMPLATES PARA COMPONENTES
 	//Se declaran en el scene.h ya que ahi se gestiona las listas de componentes
 	//se declaran inline ya que son bastante sencillos
+	//NOTA: agregados en component simplmente por comodidad, delegan la llamada en los metodos de GameObject
+	//no agregamos el resto de metodos de GameObject ya que conviene saber que los estas llamando explicitamente en una instancia de un GameObject
 
 	/**
 	* @brief agrega un componente al GameObject , llama a awake() y start() del componente
@@ -258,6 +291,7 @@ public:
 	#pragma endregion
 
 
+	#pragma region Metodos bucle principal 
 
 
 	/** 
@@ -308,11 +342,13 @@ public:
 	*/
 	virtual void onDestroy() {};
 
+	#pragma endregion
+
+
 	/**
 	* @brief devuelve el gameObject que contiene este componente
 	*/
 	virtual GameObject* getGameObject() final { return _gameObject; }
-
 
 
 	
@@ -355,6 +391,7 @@ protected:
 		UID_Manager::setLastComponentCreated(this);
 	};
 
+	//destructor virtual para evitar fugas de memoria
 	virtual ~Component() {};
 
 	//constructor por copia
@@ -364,22 +401,14 @@ protected:
 		_enabled(other._enabled)
 
 	{
-
 		//indicamos que el ultimo componente creado es this
 		UID_Manager::setLastComponentCreated(this);
-
-
 
 		//limpiar la lista de referencias, para que la lista tenga solo las nuevas referencias
 		_references.clear();
 	
 	}
 
-
-
-	
-
-	
 
 
 private:
@@ -397,7 +426,6 @@ private:
 	CompType _myType = CompType::UPDATE;
 
 
-
 	//lista de referencias en este script
 	//son punteros para modificar las mismas variables que use el programador
 	std::vector<ReferenceVDK_Object*> _references;
@@ -409,7 +437,6 @@ public:
 	friend Scene;
 
 };
-
 
 
 

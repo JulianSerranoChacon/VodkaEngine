@@ -431,7 +431,7 @@ namespace vdk_EC {
 	GameObject* Scene::instantiate(GameObject* original)
 	{
 		//copiar el GameObject
-
+		
 		//asignarle un nuevo UID y limpiar su lista de componentes
 
 

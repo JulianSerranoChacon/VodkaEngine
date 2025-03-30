@@ -10,10 +10,15 @@ namespace vdk_EC {
 
 class Scene;
 
+/**
+* @class VDK_Object
+* @brief clase base de la que heredan los objetos del motor, en concreto GameObject y Component
+*/
 class VDK_Object {
 
 public:
 
+	//constructor vacio
 	VDK_Object() {};
 
 	//constructor por copia
@@ -39,6 +44,8 @@ private:
 	uid_t _uid = UID_Manager::getUID();
 
 public:
+
+	//para que la escena pueda acceder a los uid
 	friend Scene;
 
 };

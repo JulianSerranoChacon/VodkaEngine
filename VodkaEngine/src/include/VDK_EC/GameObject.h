@@ -24,6 +24,11 @@ class Component;
 
 
 //importante: final, ya que no queremos que se herede de esta clase
+
+/**
+* @class GameObject
+* @brief Clase que actua como contenedor de componentes
+*/
 VDK_API class GameObject final : public VDK_Object {
 
 public:

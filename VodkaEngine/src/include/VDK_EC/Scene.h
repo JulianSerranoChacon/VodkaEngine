@@ -421,7 +421,7 @@ public:
 }; //end class Scene
 
 
-#pragma region Metodos de GameObject , Component y ComponentUI
+#pragma region Metodos de GameObject y Component 
 
 
 #pragma region GameObject add/remove/get/has component

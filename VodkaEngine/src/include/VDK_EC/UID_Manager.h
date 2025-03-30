@@ -37,7 +37,10 @@ private:
 	static Component* _lastComponentCreated;
 
 public:
-	//solo VDK_Object, GameObject y Component pueden llamar al getUID
+
+	//CLASES FRIEND
+
+	//solo VDK_Object, GameObject , Component y Scene pueden llamar al getUID
 	friend VDK_Object;
 	friend GameObject;
 	friend Component;
