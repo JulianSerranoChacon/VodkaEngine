@@ -1,13 +1,17 @@
 #include "RigidBody.h"
-#include <PxPhysicsAPI.h> //Se quitara despues, ahora es para ver si funciona
+
 #include <iostream>
 #include <ctype.h>
 #include <vector>
 #include <list>
-#include "PxPhysics.h"
-#include "PxScene.h"
-#include "PxRigidActor.h"
+
+#include <PxPhysics.h>
+#include <PxScene.h>
+#include <PxRigidActor.h>
 #include <extensions/PxRigidBodyExt.h>
+#include <PxRigidStatic.h>
+#include <PxRigidDynamic.h>
+
 #include "VDK_Physics/PhysicsManager.h"
 #include "VDK_EC/GameObject.h"
 #include "Collider.h"

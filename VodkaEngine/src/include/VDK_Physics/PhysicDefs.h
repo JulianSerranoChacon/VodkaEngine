@@ -9,7 +9,7 @@
 namespace vdk_physics
 {
 
-physx::PxVec3 toPxVec(const vdk_Utils::Vektor3 &vec)
+inline physx::PxVec3 toPxVec(const vdk_Utils::Vektor3 &vec)
 {
     return physx::PxVec3(vec.getX(), vec.getY(), vec.getZ());
 }

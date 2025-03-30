@@ -3,10 +3,10 @@
 #define RIGIDBODY_H
 
 // incluir macros de exportacion/importacion
-#include "../VDK_EC/Component.h"
-#include "PxRigidBody.h"
-#include <vector>
+#include <PxRigidBody.h>
 #include <foundation/PxVec3.h>
+
+#include "VDK_EC/Component.h"
 
 namespace physx {
     class PxRigidActor;

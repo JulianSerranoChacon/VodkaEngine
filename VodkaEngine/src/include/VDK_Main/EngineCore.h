@@ -4,7 +4,7 @@
 
 
 #include "VDK_Input/InputManager.h"
-#include "VDK_Physics/PhysicsMain.h"
+//#include "VDK_Physics/PhysicsMain.h"
 #include "VDK_Render/RenderMain.h"
 #include "VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
@@ -30,7 +30,7 @@
 
 #include <VDK_EC/ComponentFactory.h>
 #include <VDK_EC/Scene.h>
-#include <VDK_Utils/checkML.h>
+//#include <VDK_Utils/checkML.h>
 
 
 namespace vdk_main {

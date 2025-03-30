@@ -166,7 +166,7 @@ void EngineCore::runMainLoop()
         _deltaTime =
             (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count();
 
-        vdk_main::Time::setDeltaTime(_deltaTime);
+        vdk_Utils::Time::setDeltaTime(_deltaTime);
 
         fixedUpdateDelay += _deltaTime;
 
@@ -265,7 +265,7 @@ void EngineCore::freeScenes()
 void EngineCore::handleEvents()
 {
     // llamar al update del input manager
-    _input.update();
+    vdk_input::InputManager::getInstance()->update();
 }
 
 void EngineCore::update()

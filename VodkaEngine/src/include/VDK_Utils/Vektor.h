@@ -5,9 +5,7 @@
 #define _USE_MATH_DEFINES
 
 #include <OgreVector.h>
-#include <fmod_common.h>
 //#include <fmod_common.h>
-#include <foundation/PxVec3.h>
 class FMOD_VECTOR;
 
 
@@ -142,13 +140,6 @@ namespace vdk_Utils
             return Ogre::Vector3(_x, _y, _z);
         }
 
-        //@brief convierte de vektor aun vecor de physix
-        inline physx::PxVec3 toPhysixVec() const 
-        { 
-            return physx::PxVec3(_x, _y, _z); 
-        
-        }
-
         // Operadores
 
         // @brief Operador de asignacion de vectores.
@@ -171,13 +162,6 @@ namespace vdk_Utils
         }
 
         Vektor3 &operator=(const FMOD_VECTOR &other);
-        inline Vektor3 &operator=(const physx::PxVec3 &other)
-        {
-            _x = other.x;
-            _y = other.y;
-            _z = other.z;
-            return *this;
-        }
 
         #pragma endregion
 
@@ -192,12 +176,9 @@ namespace vdk_Utils
             return Vektor3(_x + other.x, _y + other.y, _z + other.z);
         }
 
-        Vektor3 operator+(const FMOD_VECTOR &other) const;
+        //Vektor3 operator+(const FMOD_VECTOR &other) const;
         
-        inline Vektor3 operator+(const physx::PxVec3 &other) const
-        {
-            return Vektor3(_x + other.x, _y + other.y, _z + other.z);
-        }
+
 
         #pragma endregion
 
@@ -212,11 +193,7 @@ namespace vdk_Utils
             return Vektor3(_x - other.x, _y - other.y, _z - other.z);
         }
         //Vektor3 operator-(const CEGUI::Vector3 &other) const;
-        Vektor3 operator-(const FMOD_VECTOR &other) const;
-        inline Vektor3 operator-(const physx::PxVec3 &other) const
-        {
-            return Vektor3(_x - other.x, _y - other.y, _z - other.z);
-        }
+        //Vektor3 operator-(const FMOD_VECTOR &other) const;
         #pragma endregion
 
         #pragma region operadores de multiplicacion
@@ -232,7 +209,7 @@ namespace vdk_Utils
                            _x * other.y - _y * other.x);
         }
         
-        Vektor3 operator*(const FMOD_VECTOR &other) const;
+        //Vektor3 operator*(const FMOD_VECTOR &other) const;
 
         // @brief Operador de multiplicaci�n de un vector por un escalar.
         inline Vektor3 operator*(float scalar) const

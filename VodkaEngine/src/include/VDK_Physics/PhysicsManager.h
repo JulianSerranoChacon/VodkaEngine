@@ -5,10 +5,11 @@
 
 // Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que
 // queramos exportar
-#include <PxSimulationEventCallback.h>
 #include <queue>
 #include <string>
 #include <unordered_map>
+
+#include <PxSimulationEventCallback.h>
 
 #include "Katernion.h"
 #include "PhysicDefs.h"
@@ -16,7 +17,7 @@
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
-#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
+#else // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
@@ -42,7 +43,6 @@ class EngineCore;
 
 namespace vdk_physics
 {
-
 
 /**
  * @brief

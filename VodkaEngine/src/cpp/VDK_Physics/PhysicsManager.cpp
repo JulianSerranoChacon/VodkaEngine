@@ -34,7 +34,6 @@
 #include <iostream>
 
 #include "DebugMain.h"
-#include "RigidBody.h"
 
 physx::PxDefaultAllocator gAllocator;
 physx::PxDefaultErrorCallback gErrorCallback;

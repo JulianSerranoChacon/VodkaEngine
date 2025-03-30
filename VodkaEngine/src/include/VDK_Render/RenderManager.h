@@ -49,7 +49,7 @@ class SceneNode;
 // class NameValuePairList;
 } // namespace Ogre
 
-#include <VDK_Utils/checkML.h>
+//#include <VDK_Utils/checkML.h>
 
 
 class SGTechniqueResolverListener;
