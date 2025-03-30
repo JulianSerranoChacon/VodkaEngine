@@ -100,7 +100,7 @@ namespace vdk_EC {
 			if (list != nullptr) {
 
 				//destruir el propio componente con la factoria
-				ComponentFactory::Instance().destroyComponent(comp.second, it->second);
+				ComponentFactory::getInstance()->destroyComponent(comp.second, it->second);
 
 				//eliminarlo de la lista correspondiente
 				list->erase(it);
@@ -269,7 +269,57 @@ namespace vdk_EC {
 	}
 
 	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
-	void Scene::setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active)
+    VDK_API void Scene::setActiveInHierarchy(GameObject *gameObject, bool active)
+    {
+        // si el gameObject esta muerto, no hacer nada
+
+        if(!gameObject->_alive)
+            return;
+
+        // para cada componente, llamar a onEnable/onDisable si es necesario
+        for(auto compIt : gameObject->_components)
+        {
+
+            Component *comp = compIt.second;
+
+            CompType compType = getCompType(compIt.first); // first es typeName
+
+            CompTypeData &compData = getCompTypeData(compType, comp);
+
+            // si estaba activo
+            if(gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled)
+            {
+
+                // si lo desactiva
+                if(!active)
+                {
+                    comp->onDisable();
+
+                    // agregar a la lista de toEnable/toDisable
+                    compData.toChangeEnableState.insert({comp->_uid});
+                }
+            } else
+            {
+
+                // si estaba desactivado...
+
+                // si con el nuevo cambio estaria activado
+                if(active && gameObject->_active && comp->_enabled)
+                {
+
+                    comp->onEnable();
+
+                    // agregar a la lista de toEnable/toDisable
+                    compData.toChangeEnableState.insert({comp->_uid});
+                }
+            }
+        }
+
+        // setActive
+        gameObject->_activeInHierarchy = active;
+    }
+
+    VDK_API void Scene::setActiveWithoutOnEnableOnDisable(GameObject *gameObject, bool active)
 	{
 		//si el gameObject esta muerto, no hacer nada
 		if (!gameObject->_alive) return;
@@ -278,6 +328,7 @@ namespace vdk_EC {
 		gameObject->_active = active;
 
 	}
+
 
 	void Scene::setEnable(Component* comp, bool enabled)
 	{
@@ -312,7 +363,7 @@ namespace vdk_EC {
 
 	}
 
-	void Scene::setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled)
+	VDK_API void Scene::setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled)
 	{
 
 		//actualizar el estado del componente
@@ -367,7 +418,7 @@ namespace vdk_EC {
 		//si el componente no estaba en la lista del gameObject
 
 		//IMPORTANTE: crear el componente usando la factory
-		Component* newComponent =  ComponentFactory::Instance().createComponent(typeName);
+		Component* newComponent =  ComponentFactory::getInstance()->createComponent(typeName);
 
 		CompType compType = getCompType(typeName);
 

@@ -3,13 +3,14 @@
 #define VDK_TIME_H
 
 
-
-
-
-namespace vdk_main {
-
-
+namespace vdk_main
+{
 class EngineCore;
+}
+namespace vdk_Utils {
+
+
+
 
 
 /**
@@ -43,7 +44,7 @@ private:
 
 
 	//para que el bucle principal asigne el deltaTime cada frame
-	friend EngineCore;
+	friend vdk_main::EngineCore;
 };
 
 

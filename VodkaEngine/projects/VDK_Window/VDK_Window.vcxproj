@@ -17,6 +17,9 @@
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
+      <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Window\Window.h" />
@@ -55,14 +58,14 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)src\include\VDK_Render\;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)src\include\VDK_Render\;$(SolutionDir)src\include\;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
     <OutDir>$(SolutionDir)lib\$(ProjectName)</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
     <LibraryPath>$(SolutionDir)lib\SDL;$(SolutionDir)lib\VDK_Render;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)src\include\VDK_Render\;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)src\include\VDK_Render\;$(SolutionDir)src\include\;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
     <OutDir>$(SolutionDir)lib\$(ProjectName)</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
@@ -75,6 +78,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -93,6 +97,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>

@@ -92,7 +92,6 @@
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_Main\EngineCore.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Main\Main.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_Main\VDK_Time.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_BasicComponents\VDK_BasicComponents.vcxproj">
@@ -134,7 +133,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Main\EngineCore.h" />
-    <ClInclude Include="..\..\src\include\VDK_Main\VDK_Time.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

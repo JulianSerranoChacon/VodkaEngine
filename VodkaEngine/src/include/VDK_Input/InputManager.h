@@ -8,7 +8,7 @@
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
-#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
+#else // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
@@ -26,7 +26,8 @@ namespace Ogre
 class RenderWindow;
 }
 
-namespace vdk_render{
+namespace vdk_render
+{
 class Window;
 }
 
@@ -49,22 +50,23 @@ VDK_API class InputManager
     // otros
 
 public:
-    VDK_API InputManager();
-    VDK_API ~InputManager();
+    VDK_API static vdk_input::InputManager *getInstance();
+
+    /**
+     * @brief Inicializa el sistema de Input
+     *
+     * El sistema de input necesita que exista al menos una ventana para poder inicializarse
+     * @param win Puntero a Window que observar
+     */
+    VDK_API static void init(vdk_render::Window *win);
+
+    VDK_API static void close();
 
     /**
      * @brief indica si se ha llamado al evento de cerrar la ventana
      * @return true si se quiere cerrar el juego
      */
     VDK_API inline bool getQuit() { return _quit; };
-
-    /**
-     * @brief Inicializa el sistema de Input
-     * 
-     * El sistema de input necesita que exista al menos una ventana para poder inicializarse
-     * @param win Puntero a Window que observar
-     */
-    VDK_API void init(vdk_render::Window *win);
 
     /**
      * @brief Actualiza el sistema de input
@@ -74,11 +76,6 @@ public:
      *
      */
     VDK_API void update();
-
-    /**
-     * @brief Cierra y libera el sistema de input
-     */
-    VDK_API void free();
 
     /**
      * @brief Devuelve un puntero a Action si existe una registrada con ese nombre
@@ -143,17 +140,14 @@ public:
      */
     VDK_API bool bindAction(const std::string &name);
 
-private:
-
-
+    VDK_API void generateDefaultActionMap();
 
 private:
+    InputManager() = default;
+    ~InputManager() = default;
 
-private:
+    static vdk_input::InputManager *_instance;
 
-private:
-
-private:
     /**
      * @brief Puntero a SDL_GameController que servira para gestionar la conexion y desconexion de
      * un mando

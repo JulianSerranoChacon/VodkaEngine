@@ -16,8 +16,10 @@ namespace vdk_basic_components {
 
 	void registerEngineComponents()
 	{
-		vdk_EC::ComponentFactory::Instance().registerComponent<vdk_EC::MyComponent>();
-		vdk_EC::ComponentFactory::Instance().registerComponent<vdk_physics::Collider>();
+		//vdk_EC::ComponentFactory::Instance().registerComponent<vdk_EC::MyComponent>();
+		//vdk_EC::ComponentFactory::Instance().registerComponent<vdk_physics::Collider>();
 		
+		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::MyComponent>();
+		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::Collider>();
 	}
 }

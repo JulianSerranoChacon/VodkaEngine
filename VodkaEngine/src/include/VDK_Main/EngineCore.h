@@ -30,6 +30,7 @@
 
 #include <VDK_EC/ComponentFactory.h>
 #include <VDK_EC/Scene.h>
+#include <VDK_Utils/checkML.h>
 
 
 namespace vdk_main {
@@ -111,6 +112,7 @@ private:
 
 	void freeModules();
 
+	void freeScenes();
 
 
 	void loadScene(std::string sceneName);
@@ -172,9 +174,6 @@ private:
 
 
 	//GESTION DE MANAGERS DE MODULOS DEL MOTOR
-
-	//input manager
-	vdk_input::InputManager _input;
 
 	//puntero a la componentFactory
 	vdk_EC::ComponentFactory* _componentFactory = nullptr;

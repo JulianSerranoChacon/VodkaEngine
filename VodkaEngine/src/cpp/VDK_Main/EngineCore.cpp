@@ -10,6 +10,7 @@
 #include "VDK_Physics/PhysicDefs.h"
 #include "VDK_Physics/PhysicsManager.h"
 #include "VDK_Time.h"
+#include <VDK_Utils/VDK_Time.h>
 
 namespace vdk_main
 {
@@ -39,6 +40,7 @@ void EngineCore::freeGame()
 {
     freeComponentFactory();
     freeDll();
+    freeScenes();
 }
 
 void EngineCore::freeEngine()
@@ -50,24 +52,29 @@ void EngineCore::freeEngine()
 
 void EngineCore::initModules()
 {
-    // INIT RENDER
+    //INIT RENDER
 
-    vdk_render::RenderManager::getInstance()->initRender();     // lo inicializamos
-    vdk_render::RenderManager::getInstance()->setUpMockScene(); // solo para q se vea alguna escena
-    vdk_render::helloRender();
+    if(vdk_render::RenderManager::getInstance() == nullptr)
+    vdk_render::RenderManager::init();   //lo inicializamos (se inicializa en la cnstructora claro)
+ 
+    vdk_render::RenderManager::getInstance()->setUpMockScene();    //esto ya casi no hace nada
+    //vdk_render::helloRender();    //esto es solo un cout
 
     vdk_physics::PhysicsManager::init();
 
     auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
     // INIT INPUT
-    _input.init(window);
+    //_input.init(window);
+    vdk_input::InputManager::init(window);
+    vdk_input::InputManager::getInstance()->generateDefaultActionMap();
 }
 
 void EngineCore::initComponentFactory()
 {
     // creacion del singleton de ComponentFactory
-    _componentFactory = new vdk_EC::ComponentFactory();
+    //_componentFactory = new vdk_EC::ComponentFactory();
+    vdk_EC::ComponentFactory::init();
 }
 
 void EngineCore::registerEngineComponents()
@@ -147,7 +154,9 @@ void EngineCore::runMainLoop()
     _running = true;
 
     // bucle principal
-    while(_running && !_input.getQuit())
+    //while(_running && !_input.getQuit())
+    
+    while(_running && !vdk_input::InputManager::getInstance()->getQuit())
     {
 
         lastTime = currTime;
@@ -193,9 +202,10 @@ void EngineCore::runMainLoop()
 
 void EngineCore::freeComponentFactory()
 {
-    // borrar el singleton de ComponentFactory
-    // IMPORTANTE: debe hacerse antes de liberar la dll
-    delete _componentFactory;
+    //borrar el singleton de ComponentFactory
+    //IMPORTANTE: debe hacerse antes de liberar la dll
+    vdk_EC::ComponentFactory::close();
+    //delete _componentFactory;
 }
 
 void EngineCore::freeDll()
@@ -206,13 +216,20 @@ void EngineCore::freeDll()
 
 void EngineCore::freeModules()
 {
+    // free physics
     vdk_physics::PhysicsManager::close();
 
     // free input
-    _input.free();
+    vdk_input::InputManager::close();
 
     // free render
-    vdk_render::RenderManager::getInstance()->free();
+    vdk_render::RenderManager::close();
+
+    // free input
+    //_input.free();
+    
+    // free render
+    //vdk_render::RenderManager::getInstance()->free();
 }
 
 void EngineCore::loadScene(std::string sceneName)
@@ -231,6 +248,18 @@ void EngineCore::loadScene(std::string sceneName)
     vdk_scene_loader::SceneCreator sceneCreator(sceneFile.c_str(), scene);
 }
 
+void EngineCore::freeScenes()
+{
+    std::cout << "deleting scenes..\n";
+    for(auto &pair : _scenes)
+    {
+        std::cout << "deleting scene" << pair.second->_name << "\n";
+        delete pair.second; // Libera el objeto en memoria
+    }
+    _scenes.clear();
+    std::cout << "scenes deleted\n";
+}
+
 #pragma region Metodos bucle principal
 
 void EngineCore::handleEvents()
@@ -244,6 +273,7 @@ void EngineCore::update()
     // llamar al update de todas las escenas
     for(auto &it : _scenes)
     {
+        vdk_input::InputManager::getInstance()->update();
         updateScene(it.second);
     }
 }
