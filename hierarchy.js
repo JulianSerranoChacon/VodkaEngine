@@ -35,6 +35,7 @@ var hierarchy =
     [ "vdk_input::Action::StickStatus", "d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html", null ],
     [ "vdk_Utils::Time", "d0/d70/classvdk__Utils_1_1Time.html", null ],
     [ "vdk_EC::UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", null ],
+    [ "vdk_sound::VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html", null ],
     [ "vdk_Utils::Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", null ],
     [ "vdk_render::Window", "d1/df0/classvdk__render_1_1Window.html", null ],
     [ "vdk_render::WindowInfo", "de/d2d/structvdk__render_1_1WindowInfo.html", null ]

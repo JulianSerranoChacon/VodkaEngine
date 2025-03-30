@@ -51,7 +51,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256c"
+"df/d75/classvdk__EC_1_1Scene.html#a1bd7a828c29f450f13b2a2ba3b350ba6"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';

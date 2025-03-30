@@ -92,6 +92,7 @@ $(document).ready(function(){initNavTree('d1/ddb/classvdk__sound_1_1SoundManager
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Métodos públicos</a> &#124;
+<a href="#pub-static-methods">Métodos públicos estáticos</a> &#124;
 <a href="../../d6/d02/classvdk__sound_1_1SoundManager-members.html">Lista de todos los miembros</a>  </div>
   <div class="headertitle"><div class="title">Referencia de la Clase vdk_sound::SoundManager</div></div>
 </div><!--header-->
@@ -111,19 +112,71 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a9875be05b13017e79eb83bf4c723a230"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a9875be05b13017e79eb83bf4c723a230">addSound</a> (const char *fileName, std::string soundId, <a class="el" href="../../d3/d43/namespacevdk__sound.html#ab09384d1a52f607b67b55bd443ae2877">SOUNDMODE</a> soundMode=<a class="el" href="../../d3/d43/namespacevdk__sound.html#ab09384d1a52f607b67b55bd443ae2877a5b39c8b553c821e7cddc6da64b5bd2ee">SOUNDMODE::DEFAULT</a>, bool loop=false)</td></tr>
 <tr class="memdesc:a9875be05b13017e79eb83bf4c723a230"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo encargado de Cargar un sonido al motor, no permite la duplicidad de IDs.  <br /></td></tr>
 <tr class="separator:a9875be05b13017e79eb83bf4c723a230"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4a80310543a5e037e5258d26b6b4ccda"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a4a80310543a5e037e5258d26b6b4ccda">playSound</a> (std::string soundId)</td></tr>
-<tr class="memdesc:a4a80310543a5e037e5258d26b6b4ccda"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado  <br /></td></tr>
-<tr class="separator:a4a80310543a5e037e5258d26b6b4ccda"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a73769ca9fb34a276ae93ff08bc0bac71"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a73769ca9fb34a276ae93ff08bc0bac71">init</a> ()</td></tr>
+<tr class="memitem:a66c600594c923b6e12f47c507bf4490c"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a66c600594c923b6e12f47c507bf4490c">playSound</a> (std::string soundId, <a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">VDK_Channel</a> **channel, int chanGroup=-1)</td></tr>
+<tr class="memdesc:a66c600594c923b6e12f47c507bf4490c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado.  <br /></td></tr>
+<tr class="separator:a66c600594c923b6e12f47c507bf4490c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c5ceb6be5869b6f0e03cc87caa49774"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a9c5ceb6be5869b6f0e03cc87caa49774">addChannelGroup</a> (const char *name, int parentChannel=-1)</td></tr>
+<tr class="memdesc:a9c5ceb6be5869b6f0e03cc87caa49774"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo encargado de agnadir un grupo de canales a la lista de grupos.  <br /></td></tr>
+<tr class="separator:a9c5ceb6be5869b6f0e03cc87caa49774"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f34f0ce6f986027db92c432cee67369"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a0f34f0ce6f986027db92c432cee67369">channelGroupVolume</a> (float newVol, int channelGroup=-1)</td></tr>
+<tr class="memdesc:a0f34f0ce6f986027db92c432cee67369"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo encargado de modificar el volumen para un grupo de canales.  <br /></td></tr>
+<tr class="separator:a0f34f0ce6f986027db92c432cee67369"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e7f238d99cc10805c5411a8d14f1737"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a6e7f238d99cc10805c5411a8d14f1737">pauseGroup</a> (bool pause, int channelGroup=-1)</td></tr>
+<tr class="memdesc:a6e7f238d99cc10805c5411a8d14f1737"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo encargado de pausar grupos de canales.  <br /></td></tr>
+<tr class="separator:a6e7f238d99cc10805c5411a8d14f1737"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Métodos públicos estáticos</h2></td></tr>
+<tr class="memitem:a73769ca9fb34a276ae93ff08bc0bac71"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a73769ca9fb34a276ae93ff08bc0bac71">init</a> ()</td></tr>
 <tr class="memdesc:a73769ca9fb34a276ae93ff08bc0bac71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que inicializa el sistema de audio del motor.  <br /></td></tr>
 <tr class="separator:a73769ca9fb34a276ae93ff08bc0bac71"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a756473feac7394beb27b556ba409d322"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a756473feac7394beb27b556ba409d322">free</a> ()</td></tr>
-<tr class="memdesc:a756473feac7394beb27b556ba409d322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que libera el sistema de audio del motor.  <br /></td></tr>
-<tr class="separator:a756473feac7394beb27b556ba409d322"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a508d70caea637e24c4327eaf02b4966d"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a508d70caea637e24c4327eaf02b4966d">close</a> ()</td></tr>
+<tr class="memdesc:a508d70caea637e24c4327eaf02b4966d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que libera el sistema de audio del motor.  <br /></td></tr>
+<tr class="separator:a508d70caea637e24c4327eaf02b4966d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86b5a9ae356d646bc5c60772daf3d2d1"><td class="memItemLeft" align="right" valign="top">static VDK_API <a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html">SoundManager</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a86b5a9ae356d646bc5c60772daf3d2d1">getInstance</a> ()</td></tr>
+<tr class="memdesc:a86b5a9ae356d646bc5c60772daf3d2d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">crea la instancia y los recursos que necesite el singleton  <br /></td></tr>
+<tr class="separator:a86b5a9ae356d646bc5c60772daf3d2d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Clase que se encarga de gestionar la carga, reproduccion de sonidos, adem�s de la gestion de los canales que utilizan. </p>
 </div><h2 class="groupheader">Documentación de las funciones miembro</h2>
+<a id="a9c5ceb6be5869b6f0e03cc87caa49774" name="a9c5ceb6be5869b6f0e03cc87caa49774"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c5ceb6be5869b6f0e03cc87caa49774">&#9670;&#160;</a></span>addChannelGroup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void vdk_sound::SoundManager::addChannelGroup </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>parentChannel</em> = <code>-1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Metodo encargado de agnadir un grupo de canales a la lista de grupos. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Nombre del grupo de canales </td></tr>
+    <tr><td class="paramname">parentChannel</td><td>Indice del grupo padre en _channelGroupList. Por defecto su padre es _defaultGroup </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a9875be05b13017e79eb83bf4c723a230" name="a9875be05b13017e79eb83bf4c723a230"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9875be05b13017e79eb83bf4c723a230">&#9670;&#160;</a></span>addSound()</h2>
 
@@ -163,38 +216,107 @@ Métodos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Metodo encargado de Cargar un sonido al motor, no permite la duplicidad de IDs. </p>
-<p>Metodo para cargar sonidos.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">fileName</td><td>Ruta al archivo que se desea cargar </td></tr>
     <tr><td class="paramname">soundId</td><td>Id con el que se identificara al sonido cargado, al que se llamara desde otros metodos, no se puede repetir. </td></tr>
     <tr><td class="paramname">soundMode</td><td>Modo con el que se lanzara el sonido (2D o 3D) </td></tr>
-    <tr><td class="paramname">loop</td><td>booleano que decide si se desea loopear el audio cargado, se puede cambiar sin estar en la craga</td></tr>
-    <tr><td class="paramname">fileName</td><td></td></tr>
-    <tr><td class="paramname">soundMode</td><td></td></tr>
+    <tr><td class="paramname">loop</td><td>booleano que decide si se desea loopear el audio cargado, se puede cambiar sin estar en la craga </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a756473feac7394beb27b556ba409d322" name="a756473feac7394beb27b556ba409d322"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a756473feac7394beb27b556ba409d322">&#9670;&#160;</a></span>free()</h2>
+<a id="a0f34f0ce6f986027db92c432cee67369" name="a0f34f0ce6f986027db92c432cee67369"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f34f0ce6f986027db92c432cee67369">&#9670;&#160;</a></span>channelGroupVolume()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void vdk_sound::SoundManager::free </td>
+          <td class="memname">VDK_API void vdk_sound::SoundManager::channelGroupVolume </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>newVol</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>channelGroup</em> = <code>-1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Metodo encargado de modificar el volumen para un grupo de canales. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">newVol</td><td>Nuevo volumen. En escala logaritmica </td></tr>
+    <tr><td class="paramname">channelGroup</td><td>Indice del grupo en _channelGroupList. Por defecto su padre es _defaultGroup </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a508d70caea637e24c4327eaf02b4966d" name="a508d70caea637e24c4327eaf02b4966d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a508d70caea637e24c4327eaf02b4966d">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vdk_sound::SoundManager::close </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Metodo que libera el sistema de audio del motor. </p>
 <dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
+
+</div>
+</div>
+<a id="a86b5a9ae356d646bc5c60772daf3d2d1" name="a86b5a9ae356d646bc5c60772daf3d2d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86b5a9ae356d646bc5c60772daf3d2d1">&#9670;&#160;</a></span>getInstance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API <a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html">SoundManager</a> * vdk_sound::SoundManager::getInstance </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>crea la instancia y los recursos que necesite el singleton </p>
 
 </div>
 </div>
@@ -203,6 +325,9 @@ Métodos públicos</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void vdk_sound::SoundManager::init </td>
@@ -211,32 +336,92 @@ Métodos públicos</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Metodo que inicializa el sistema de audio del motor. </p>
 
 </div>
 </div>
-<a id="a4a80310543a5e037e5258d26b6b4ccda" name="a4a80310543a5e037e5258d26b6b4ccda"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4a80310543a5e037e5258d26b6b4ccda">&#9670;&#160;</a></span>playSound()</h2>
+<a id="a6e7f238d99cc10805c5411a8d14f1737" name="a6e7f238d99cc10805c5411a8d14f1737"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e7f238d99cc10805c5411a8d14f1737">&#9670;&#160;</a></span>pauseGroup()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void vdk_sound::SoundManager::playSound </td>
+          <td class="memname">VDK_API void vdk_sound::SoundManager::pauseGroup </td>
           <td>(</td>
-          <td class="paramtype">std::string&#160;</td>
-          <td class="paramname"><em>soundId</em></td><td>)</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>pause</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>channelGroup</em> = <code>-1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado </p>
+<p>Metodo encargado de pausar grupos de canales. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pause</td><td>Estado de pausa (true = pausado, false = en ejecucion) </td></tr>
+    <tr><td class="paramname">channelGroup</td><td>Indice del grupo en _channelGroupList. Por defecto su padre es _defaultGroup </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a66c600594c923b6e12f47c507bf4490c" name="a66c600594c923b6e12f47c507bf4490c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66c600594c923b6e12f47c507bf4490c">&#9670;&#160;</a></span>playSound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void vdk_sound::SoundManager::playSound </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>soundId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">VDK_Channel</a> **&#160;</td>
+          <td class="paramname"><em>channel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>chanGroup</em> = <code>-1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">soundId</td><td>Id del audio que se desea lanzar </td></tr>
+    <tr><td class="paramname">channel</td><td>Devuelve un <a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html" title="Clase wrapper de canales que permite directamente pausar y cambiar volumen.">VDK_Channel</a> para metodos que solo afecten a dicho canal </td></tr>
+    <tr><td class="paramname">chanGroup</td><td>Grupo de canal al que se va a agnadir. Por defecto va a _defaultGroup </td></tr>
   </table>
   </dd>
 </dl>
@@ -260,8 +445,6 @@ Métodos públicos</h2></td></tr>
 
 <p>Metodo necesario para actualizar el audio en cada tick <br  />
  </p>
-<p>Nota: Siempre que haya llamada a un m�todo de <a class="el" href="../../d9/dc6/namespaceFMOD.html">FMOD</a> hay que comprobar si dan algun error. <br  />
- Esto se va a hacer llamando a ErrorCheck, metodo que ya lanzara el correspondiente error. </p>
 
 </div>
 </div>

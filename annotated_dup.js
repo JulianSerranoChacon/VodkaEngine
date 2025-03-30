@@ -37,7 +37,8 @@ var annotated_dup =
       [ "SerializerLua", "d5/dec/classvdk__scene__loader_1_1SerializerLua.html", "d5/dec/classvdk__scene__loader_1_1SerializerLua" ]
     ] ],
     [ "vdk_sound", "d3/d43/namespacevdk__sound.html", [
-      [ "SoundManager", "d1/ddb/classvdk__sound_1_1SoundManager.html", "d1/ddb/classvdk__sound_1_1SoundManager" ]
+      [ "SoundManager", "d1/ddb/classvdk__sound_1_1SoundManager.html", "d1/ddb/classvdk__sound_1_1SoundManager" ],
+      [ "VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html", "d9/d71/classvdk__sound_1_1VDK__Channel" ]
     ] ],
     [ "vdk_Utils", "d6/df8/namespacevdk__Utils.html", [
       [ "Katernion", "d1/d44/classvdk__Utils_1_1Katernion.html", "d1/d44/classvdk__Utils_1_1Katernion" ],

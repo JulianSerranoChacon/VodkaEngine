@@ -93,6 +93,7 @@ $(document).ready(function(){initNavTree('d3/d43/namespacevdk__sound.html','../.
   <div class="summary">
 <a href="#nested-classes">Clases</a> &#124;
 <a href="#enum-members">Enumeraciones</a> &#124;
+<a href="#func-members">Funciones</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">Referencia del Namespace vdk_sound</div></div>
 </div><!--header-->
@@ -103,6 +104,9 @@ Clases</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html">SoundManager</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clase que se encarga de gestionar la carga, reproduccion de sonidos, adem�s de la gestion de los canales que utilizan.  <a href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#details">Más...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">VDK_Channel</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clase wrapper de canales que permite directamente pausar y cambiar volumen.  <a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumeraciones</h2></td></tr>
@@ -112,6 +116,12 @@ Enumeraciones</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:ab09384d1a52f607b67b55bd443ae2877"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enum que define el tipo de sonido que se desea lanzar, puede ser 2D(BIDIMENSIONAL) o 3D (TRIDIMENSIONAL). Default es un sonido Bidimensional.  <a href="../../d3/d43/namespacevdk__sound.html#ab09384d1a52f607b67b55bd443ae2877">Más...</a><br /></td></tr>
 <tr class="separator:ab09384d1a52f607b67b55bd443ae2877"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a62192d5fa74d4198064f73c98d8d480c"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d43/namespacevdk__sound.html#a62192d5fa74d4198064f73c98d8d480c">errorCheck</a> (FMOD_RESULT result)</td></tr>
+<tr class="memdesc:a62192d5fa74d4198064f73c98d8d480c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo interno que comprueba errores.  <br /></td></tr>
+<tr class="separator:a62192d5fa74d4198064f73c98d8d480c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -145,6 +155,33 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="ab09384d1a52f607b67b55bd443ae2877a338e8428e5268bb110281a4e57a24114" name="ab09384d1a52f607b67b55bd443ae2877a338e8428e5268bb110281a4e57a24114"></a>BIDIMENSIONAL&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ab09384d1a52f607b67b55bd443ae2877a9bff04f89b10676f6b54f4fcf4fd64ff" name="ab09384d1a52f607b67b55bd443ae2877a9bff04f89b10676f6b54f4fcf4fd64ff"></a>TRIDIMENSIONAL&#160;</td><td class="fielddoc"></td></tr>
 </table>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de las funciones</h2>
+<a id="a62192d5fa74d4198064f73c98d8d480c" name="a62192d5fa74d4198064f73c98d8d480c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62192d5fa74d4198064f73c98d8d480c">&#9670;&#160;</a></span>errorCheck()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void vdk_sound::errorCheck </td>
+          <td>(</td>
+          <td class="paramtype">FMOD_RESULT&#160;</td>
+          <td class="paramname"><em>result</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Metodo interno que comprueba errores. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">result</td><td>Resultado de una operacion realizada usando fmod </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
