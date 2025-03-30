@@ -44,9 +44,10 @@ namespace vdk_EC {
     class AAA : public Component{
         int x;
 
-        Reference<MyComponent> myComponent22 = Component::Reference<MyComponent>(this);
-        Reference<MyComponent> myComponent{this};
-        Reference<AAA>* a = new Reference<AAA>(this);
+        Reference<MyComponent> myComponent22 = Reference<MyComponent>();
+        Reference<MyComponent> myComponent;
+        Reference<AAA>* a = new Reference<AAA>();
+        Reference<GameObject> g;
         //Reference<AAA*> aptr;
 
     public:

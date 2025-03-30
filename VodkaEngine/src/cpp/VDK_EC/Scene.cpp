@@ -519,6 +519,9 @@ namespace vdk_EC {
 		//IMPORTANTE: crear el componente usando la factory
 		Component* newComponent =  ComponentFactory::getInstance()->createComponent(typeName);
 
+		//marcamos el ultimo componente creado porque las referencias ya se han registrado
+		UID_Manager::setLastComponentCreated(nullptr);
+
 		CompType compType = getCompType(typeName);
 
 		newComponent->_gameObject = gameObject;

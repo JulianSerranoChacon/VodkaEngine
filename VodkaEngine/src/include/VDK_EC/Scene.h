@@ -256,7 +256,12 @@ private:
 
 		//crear el componente con su constructora y argumentos
 		Component* newComponent = new T(std::forward<Ts>(args)...);
+
+		//marcamos el ultimo componente creado porque las referencias ya se han registrado
+		UID_Manager::setLastComponentCreated(nullptr);
 		
+		
+
 		CompType compType = getCompType<T>();
 
 		newComponent->_gameObject = gameObject;

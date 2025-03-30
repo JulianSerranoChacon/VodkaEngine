@@ -43,30 +43,27 @@ public:
 	*/
 	class ReferenceVDK_Object {
 
-
 	public:
 
+		//constructor default
 		ReferenceVDK_Object() {};
 
+		//constructor por copia, reseteamos el bool de control
 		ReferenceVDK_Object(const ReferenceVDK_Object & other) {
-			_owner = other._owner;
 			_registered = false;
 		}
 
 	protected:
-		Component* _owner = nullptr;
 		bool _registered = false;
 
+		//metodo para registrar la referencia en el ultimo componente creado
 		void registerReference(ReferenceVDK_Object* ref) {
 
 			if (!_registered) {
-				_owner->_references.push_back(ref);
+				UID_Manager::getLastComponentCreated()->_references.push_back(ref);
 				_registered = true;
 			}
 		}
-
-
-
 	};
 	
 
@@ -87,25 +84,26 @@ public:
 
 	public: 
 
-		//garantizamos que el template solo se usa con tipos que hereden de component
-		static_assert(std::is_base_of_v<Component, T>, "T debe heredar de Component");
+		//garantizamos que el template solo se usa con tipos que hereden de VDK_Object
+		static_assert(std::is_base_of_v<VDK_Object, T>, "T debe heredar de VDK_Object");
 
 
-		Reference(Component* owner, T* ptr = nullptr) {
+		Reference(T* ptr = nullptr) {
 
 
-			//garantizamos que owner no es nullptr
-			if (owner == nullptr) {
+			//garantizamos que lastComponent no es nullptr
+			if (UID_Manager::getLastComponentCreated() == nullptr) {
 
 				//TODO: Manejar el error
 				
 				//no se puede usar static_assert ya que el valor no se conoce en tiempo de compilacion
 				//static_assert(owner != nullptr,"Al crear una referencia usando owner, owner debe ser distinto de nullprt");
+				
+				return;
 			}
 
 
-			//asignar owrner y prt 
-			_owner = owner;
+			//asignar prt 
 			_ptr = ptr;
 
 			//agregar la referencia a la lista de referencias del componente
@@ -292,7 +290,12 @@ protected:
 	//pero para que las hijas puedan llamar correctamente al constructor y destructor
 
 	//ambos vacios, no crean ni destruyen nada
-	Component() {};
+	Component() {
+		
+		//indicamos que el ultimo componente creado es this
+		UID_Manager::setLastComponentCreated(this);
+	};
+
 	virtual ~Component() {};
 
 	//constructor por copia
@@ -302,7 +305,13 @@ protected:
 		_enabled(other._enabled)
 
 	{
-		//limpiar la lista de referencias 
+
+		//indicamos que el ultimo componente creado es this
+		UID_Manager::setLastComponentCreated(this);
+
+
+
+		//limpiar la lista de referencias, para que la lista tenga solo las nuevas referencias
 		_references.clear();
 	
 	}
