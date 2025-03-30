@@ -15,6 +15,7 @@
 #include "VDK_BasicComponents/BasicComponentsMain.h"
 
 #include "EngineCore.h"
+#include <VDK_Utils/checkML.h>
 
 
 bool useMainLoop = true;
@@ -56,31 +57,34 @@ void dirtyTest()
 
 
     //antes de registrar los componentes, crear la instancia del componentFactory
-    vdk_EC::ComponentFactory* cf = new vdk_EC::ComponentFactory();
+    vdk_EC::ComponentFactory::init();
+    vdk_EC::ComponentFactory* cf = vdk_EC::ComponentFactory::getInstance();
 
     //AVISO NO QUITAR EL registerEngineComponents de aqui o sino el SceneCreator no funciona
     vdk_basic_components::registerEngineComponents();
     vdk_scene_loader::helloSceneLoader();
 
 
-    //vdk_input::InputManager input;
-
-    //std::cout << "Hello world from main module (executable)!!!" << '\n';
-
-
-    //input.init();
+    
     //vdk_UI::helloUI();
 
 
-    //vdk_render::RenderManager* render;
-    //render = vdk_render::RenderManager::getInstance();
+    vdk_render::RenderManager* render;
+    render = vdk_render::RenderManager::getInstance();
 
-    ////TEMP: pasa la ventana al render de ogre
-    //render->setWindowHandle(input.getWindowHandle());
+    
+    if(vdk_render::RenderManager::getInstance() == nullptr)
+        vdk_render::RenderManager::init();
 
-    //render->initRender();    //lo inicializamos
-    //render->setUpMockScene();    //solo para q se vea alguna escena
+    render->setUpMockScene();    //solo para q se vea alguna escena
     //vdk_render::helloRender();
+
+    vdk_input::InputManager* input;
+
+    // std::cout << "Hello world from main module (executable)!!!" << '\n';
+
+    vdk_input::InputManager::init(render->getWindow());
+    input = vdk_input::InputManager::getInstance();
 
     ///*
     //vdk_physics::helloPhysics();
@@ -97,13 +101,18 @@ void dirtyTest()
     ////input.init();
 
 
-    /*std::ifstream file("Assets/fichero.txt");
+    //std::ifstream file("Assets/fichero.txt");
+    
+    /*
     while (true)
-    sound.addSound("Assets/Sonidos/afilador.wav", "afilador", vdk_sound::SOUNDMODE::BIDIMENSIONAL,
+        sound.addSound("Assets/Sonidos/afilador.wav", "afilador", vdk_sound::SOUNDMODE::BIDIMENSIONAL,
                    true);
     sound.playSound("afilador");
+    */
+    auto lastTime = std::chrono::high_resolution_clock::now();
+
     std::ifstream file("Assets/fichero.txt");
-    while(!input.getQuit())
+    while(!input->getQuit())
     {
         auto currentTime = std::chrono::high_resolution_clock::now();
         double deltaTime = (currentTime - lastTime).count();
@@ -111,9 +120,9 @@ void dirtyTest()
         deltaTime = deltaTime / 1000000000;
         lastTime = currentTime; 
 
-        input.update();
+        input->update();
         render->renderFrame();
-        sound.update();
+        //sound.update();
     }
-    */
+    
 }

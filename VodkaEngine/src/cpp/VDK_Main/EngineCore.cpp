@@ -6,7 +6,7 @@
 
 #include <chrono>
 
-#include "VDK_Time.h"
+#include <VDK_Utils/VDK_Time.h>
 
 
 #include "VDK_Sound/SoundManager.h"
@@ -37,6 +37,7 @@ namespace vdk_main {
     {
         freeComponentFactory();
         freeDll();
+        freeScenes();
     }
     void EngineCore::freeEngine()
     {
@@ -50,10 +51,11 @@ namespace vdk_main {
     void EngineCore::initModules()
     {
         //INIT RENDER
+        if(vdk_render::RenderManager::getInstance() == nullptr)
+            vdk_render::RenderManager::init();   //lo inicializamos (se inicializa en la cnstructora claro)
 
-        vdk_render::RenderManager::getInstance()->initRender();    //lo inicializamos
-        vdk_render::RenderManager::getInstance()->setUpMockScene();    //solo para q se vea alguna escena
-        vdk_render::helloRender();
+        vdk_render::RenderManager::getInstance()->setUpMockScene();    //esto ya casi no hace nada
+        //vdk_render::helloRender();    //esto es solo un cout
 
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
@@ -80,7 +82,7 @@ namespace vdk_main {
     void EngineCore::initComponentFactory()
     {
         //creacion del singleton de ComponentFactory
-        _componentFactory = new vdk_EC::ComponentFactory();
+        vdk_EC::ComponentFactory::init();
     }
 
     void EngineCore::registerEngineComponents()
@@ -167,7 +169,7 @@ namespace vdk_main {
             //calcular el delta time
             _deltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count();
 
-            vdk_main::Time::setDeltaTime(_deltaTime);
+            vdk_Utils::Time::setDeltaTime(_deltaTime);
 
             fixedUpdateDelay += _deltaTime;
 
@@ -205,7 +207,7 @@ namespace vdk_main {
     {
         //borrar el singleton de ComponentFactory
         //IMPORTANTE: debe hacerse antes de liberar la dll
-        delete _componentFactory;
+        vdk_EC::ComponentFactory::close();
     }
 
     void EngineCore::freeDll()
@@ -219,15 +221,23 @@ namespace vdk_main {
         vdk_input::InputManager::close();
 
         // free render
-        vdk_render::RenderManager::getInstance()->free();
+        vdk_render::RenderManager::close();
 
         vdk_sound::SoundManager::close();
 
     }
 
-
-
-
+    void EngineCore::freeScenes()
+    {
+        std::cout << "deleting scenes..\n";
+        for(auto &pair : _scenes)
+        {
+            std::cout << "deleting scene" << pair.second->_name << "\n";
+            delete pair.second; // Libera el objeto en memoria
+        }
+        _scenes.clear();
+        std::cout << "scenes deleted\n";
+    }
 
     void EngineCore::loadScene(std::string sceneName)
     {

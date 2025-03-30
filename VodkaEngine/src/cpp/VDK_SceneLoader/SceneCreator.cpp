@@ -5,24 +5,41 @@
 #include "VDK_EC/Component.h"
 #include "VDK_EC/ComponentFactory.h"
 
-vdk_scene_loader::SceneCreator::SceneCreator(const char* route, vdk_EC::Scene* scene) : _currentScene(scene) {
+vdk_scene_loader::SceneCreator::SceneCreator(const char* route, vdk_EC::Scene* scene) : _route(route), _currentScene(scene) {
 
 	//a futuro si se crean mas deserializadores se hara una distincion para la obtencion de la informacion
 
+}
+
+void vdk_scene_loader::SceneCreator::DeserializeCreateAndInitialitate() {
+
 	SerializerLua deserializer;
 
-	_deserializedData = deserializer.loadScene(route);
+	//_deserializedData = &deserializer.loadScene(_route);
 
 	objectsAndComponentsCreation();
 
 	componetsInitialitation();
 
-	componentsAwakening();
+}
 
-	componentsStarting();
+void vdk_scene_loader::SceneCreator::AwakeStartAndEnable() {
 
-	componentsEnabling();
+	if (_deserializedData != nullptr) {
 
+		componentsAwakening();
+
+		componentsStarting();
+
+		componentsEnabling();
+
+	}
+	else {
+
+		std::cout << "informacion de la escena no esta deserializada aun";
+
+	}
+	
 }
 
 vdk_scene_loader::SceneCreator::~SceneCreator() {
@@ -34,31 +51,31 @@ vdk_scene_loader::SceneCreator::~SceneCreator() {
 void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {
 
 	//Primero se recorre los datos deserializados
-	for (int i = 0; i < _deserializedData.gameObjects.size(); ++i) {
+	for (int i = 0; i < _deserializedData->gameObjects.size(); ++i) {
 		
 		//Se van a�adiendo los gameObjects vacios a la escena
 		vdk_EC::GameObject* auxGO = _currentScene->addGameObject();
 
-		_currentScene->setGameObjectId(auxGO, _deserializedData.gameObjects[i].id);
+		_currentScene->setGameObjectId(auxGO, _deserializedData->gameObjects[i].id);
 
-		_currentScene->setActiveWithoutOnEnableOnDisable(auxGO, _deserializedData.gameObjects[i].isActive);
+		_currentScene->setActiveWithoutOnEnableOnDisable(auxGO, _deserializedData->gameObjects[i].isActive);
 
 		//Se recorren los componentes de la entidad para ir creandolos sin inicializarlos
-		for (int j = 0; j < _deserializedData.gameObjects[i].components.size(); ++j) {
+		for (int j = 0; j < _deserializedData->gameObjects[i].components.size(); ++j) {
 
-			vdk_EC::Component* auxComp = _currentScene->addComponent(_deserializedData.gameObjects[i].components[j].className, auxGO, false);
+			vdk_EC::Component* auxComp = _currentScene->addComponent(_deserializedData->gameObjects[i].components[j].className, auxGO, false);
 
-			_currentScene->setComponentId(auxComp, _deserializedData.gameObjects[i].components[j].id);
+			_currentScene->setComponentId(auxComp, _deserializedData->gameObjects[i].components[j].id);
 
-			_currentScene->setEnableWithoutOnEnableOnDisable(auxComp, _deserializedData.gameObjects[i].components[j].isEnable);
+			_currentScene->setEnableWithoutOnEnableOnDisable(auxComp, _deserializedData->gameObjects[i].components[j].isEnable);
 
 			//Formato que se sigue para guardar la informacion de los componentes en el unordered_map
 			std::pair<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::Component*>> ComponentData = {
 
-				unsigned(_deserializedData.gameObjects[i].components[j].id),
+				unsigned(_deserializedData->gameObjects[i].components[j].id),
 
 				{
-					_deserializedData.gameObjects[i].components[j].initVariables,
+					_deserializedData->gameObjects[i].components[j].initVariables,
 					auxComp
 				}
 			};

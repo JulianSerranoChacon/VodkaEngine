@@ -6,28 +6,28 @@
 
 namespace vdk_EC {
 
+	//inicializacion en nullptr
 	ComponentFactory* ComponentFactory::_instance = nullptr;
 
-	ComponentFactory::ComponentFactory()
+
+	ComponentFactory* ComponentFactory::getInstance()
+	{
+		return _instance;
+	}
+
+	void ComponentFactory::init()
 	{
 		if (_instance == nullptr) {
-			_instance = this;
-		}
-		else {
-			delete this;
+			_instance = new ComponentFactory();
 		}
 	}
 
-	ComponentFactory::~ComponentFactory()
+	void ComponentFactory::close()
 	{
-		if (_instance == this) {
+		if (_instance != nullptr) {
+			delete _instance;
 			_instance = nullptr;
 		}
-	}
-
-	ComponentFactory& ComponentFactory::Instance()
-	{
-		return *_instance;
 	}
 
 }
