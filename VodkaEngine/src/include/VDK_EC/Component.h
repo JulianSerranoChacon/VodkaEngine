@@ -44,8 +44,26 @@ public:
 	*/
 	class ReferenceVDK_Object {
 
+
+	public:
+
+		ReferenceVDK_Object(const ReferenceVDK_Object & other) {
+			_owner = other._owner;
+			_registered = false;
+		}
+
 	protected:
-		Component* _owner;
+		Component* _owner = nullptr;
+		bool _registered = false;
+
+		void registerReference(ReferenceVDK_Object* ref) {
+
+			if (!_registered) {
+				_owner->_references.push_back(ref);
+				_registered = true;
+			}
+		}
+
 
 
 	};
@@ -90,7 +108,7 @@ public:
 			_ptr = ptr;
 
 			//agregar la referencia a la lista de referencias del componente
-			_owner->_references.push_back(static_cast<ReferenceVDK_Object*>(this));
+			registerReference(static_cast<ReferenceVDK_Object*>(this));
 		}
 
 		#pragma region Sobrecarga de operadores
@@ -129,25 +147,25 @@ public:
 
 		#pragma region Operadores de comparacion
 
-				//comparacion Reference con Reference
-				bool operator==(const Reference& other) const {
-					return _ptr == other._ptr;
-				}
+		//comparacion Reference con Reference
+		bool operator==(const Reference& other) const {
+			return _ptr == other._ptr;
+		}
 
-				//comparacion Reference con T*
-				bool operator==(T* ptr) const {
-					return _ptr == ptr;
-				}
+		//comparacion Reference con T*
+		bool operator==(T* ptr) const {
+			return _ptr == ptr;
+		}
 
-				//comparacion Reference con Reference
-				bool operator!=(const Reference& other) const {
-					return _ptr != other._ptr;
-				}
+		//comparacion Reference con Reference
+		bool operator!=(const Reference& other) const {
+			return _ptr != other._ptr;
+		}
 
-				//comparacion Reference con T*
-				bool operator!=(T* ptr) const {
-					return _ptr != ptr;
-				}
+		//comparacion Reference con T*
+		bool operator!=(T* ptr) const {
+			return _ptr != ptr;
+		}
 
 		#pragma endregion
 
@@ -281,7 +299,12 @@ protected:
 		: _uid(UID_Manager::getUID()),//generamos un nuevo UID
 		_gameObject(nullptr),//se debera asignar desde fuera
 		_enabled(other._enabled)
-	{}
+
+	{
+		//limpiar la lista de referencias 
+		_references.clear();
+	
+	}
 
 
 
@@ -313,16 +336,12 @@ private:
 	//privado para gestionar su asignacion
 	uid_t _uid = UID_Manager::getUID();
 
-public:
-
 	//lista de referencias en este script
 	//son punteros para modificar las mismas variables que use el programador
 	std::vector<ReferenceVDK_Object*> _references;
 
 
-
-
-
+public:
 
 	//para que scene pueda acceder a atributos de la clase
 	friend Scene;
