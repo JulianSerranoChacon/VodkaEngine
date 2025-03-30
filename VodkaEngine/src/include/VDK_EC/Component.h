@@ -6,10 +6,9 @@
 //incluir macros de exportacion/importacion
 #include "Defs.h"
 
-#include "UID_Manager.h"
 #include "Serializable.h"
 
-
+#include "VDK_Object.h"
 
 /* Macro para declarar referencias sin poner "= Refecente<T>(this)"
 * Resulta un poco incomodo usar la macro porque cambia la forma de declarar variables
@@ -33,7 +32,7 @@ class Scene;
 * @class Component
 * @brief clase principal de la que heredaran todos los componentes
 */
-VDK_API class Component : public Serializable{
+VDK_API class Component : public Serializable , public VDK_Object{
 
 public:
 
@@ -46,6 +45,8 @@ public:
 
 
 	public:
+
+		ReferenceVDK_Object() {};
 
 		ReferenceVDK_Object(const ReferenceVDK_Object & other) {
 			_owner = other._owner;
@@ -296,7 +297,7 @@ protected:
 
 	//constructor por copia
 	Component(const Component& other) 
-		: _uid(UID_Manager::getUID()),//generamos un nuevo UID
+		:
 		_gameObject(nullptr),//se debera asignar desde fuera
 		_enabled(other._enabled)
 
@@ -310,11 +311,7 @@ protected:
 
 	
 
-	//para que los componentes puedan acceder a su uid
-	//final para evitar que se pueda sobreescribir, 
-	virtual uid_t getUID() const final {
-		return _uid;
-	}
+	
 
 
 private:
@@ -332,9 +329,6 @@ private:
 	CompType _myType = CompType::UPDATE;
 
 
-	//identificador unico, para busquedas rapidas en la escena
-	//privado para gestionar su asignacion
-	uid_t _uid = UID_Manager::getUID();
 
 	//lista de referencias en este script
 	//son punteros para modificar las mismas variables que use el programador

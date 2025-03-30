@@ -10,6 +10,7 @@ namespace vdk_EC {
 
 class Component;
 class GameObject;
+class VDK_Object;
 
 /**
 * @class UID_Manager
@@ -26,7 +27,8 @@ private:
 	VDK_API static uid_t global_uid;
 
 public:
-	//solo GameObject y Component pueden llamar al getUID
+	//solo VDK_Object, GameObject y Component pueden llamar al getUID
+	friend VDK_Object;
 	friend GameObject;
 	friend Component;
 };

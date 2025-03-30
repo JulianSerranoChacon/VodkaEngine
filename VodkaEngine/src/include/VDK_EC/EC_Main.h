@@ -44,7 +44,7 @@ namespace vdk_EC {
     class AAA : public Component{
         int x;
 
-        Reference<MyComponent> myComponent22 = Component::Reference<MyComponent>(nullptr);
+        Reference<MyComponent> myComponent22 = Component::Reference<MyComponent>(this);
         Reference<MyComponent> myComponent{this};
         Reference<AAA>* a = new Reference<AAA>(this);
         //Reference<AAA*> aptr;

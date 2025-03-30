@@ -11,7 +11,9 @@
 //incluir macros de exportacion/importacion
 #include "Defs.h"
 
-#include "UID_Manager.h"
+#include "VDK_Object.h"
+
+
 
 namespace vdk_EC {
 
@@ -22,7 +24,7 @@ class Component;
 
 
 //importante: final, ya que no queremos que se herede de esta clase
-VDK_API class GameObject final {
+VDK_API class GameObject final : public VDK_Object {
 
 public:
 
@@ -140,7 +142,7 @@ private:
 
 	//constructor por copia
 	GameObject(const GameObject& other)
-		: _uid(UID_Manager::getUID()),//generamos un nuevo UID
+		: 
 		_scene(nullptr),//se debera asignar desde fuera
 		_active(other._active),
 		_alive(other._alive)
@@ -155,8 +157,7 @@ private:
 	//escena a la que pertenece el objeto
 	Scene* _scene = nullptr;
 
-	//identificador unico, para busquedas rapidas en la escena
-	uid_t _uid = UID_Manager::getUID();
+
 
 	//alive para eliminar el objeto, active solo lo desactiva en la escena
 	//por defecto los inicializamos con true
