@@ -476,6 +476,56 @@ inline bool GameObject::hasComponent(std::string const& typeName) const
 #pragma endregion
 
 
+#pragma region  Component add/remove/get/has component
+
+template<typename T, typename ...Ts>
+inline T* Component::addComponent(Ts &&... args) {
+	return _gameObject->_scene->addComponent<T>(_gameObject, true, std::forward<Ts>(args)...);
+}
+
+template<typename T>
+inline void Component::removeComponent() {
+	_gameObject->_scene->removeComponent<T>(_gameObject);
+}
+
+template<typename T>
+T* Component::getComponent() {
+	return _gameObject->_scene->getComponent<T>(_gameObject);
+}
+
+template<typename T>
+inline bool Component::hasComponent() const {
+	return _gameObject->_scene->hasComponent<T>(_gameObject);
+}
+
+//versiones usando strings
+inline Component* Component::addComponent(std::string const& typeName)
+{
+	return _gameObject->_scene->addComponent(typeName, _gameObject,true);
+}
+
+inline void Component::removeComponent(std::string const& typeName)
+{
+	_gameObject->_scene->removeComponent(typeName, _gameObject);
+}
+
+inline Component* Component::getComponent(std::string const& typeName)
+{
+	return _gameObject->_scene->getComponent(typeName, _gameObject);
+}
+
+inline bool Component::hasComponent(std::string const& typeName) const
+{
+	return _gameObject->_scene->hasComponent(typeName, _gameObject);
+}
+
+
+
+
+#pragma endregion
+
+
+
 #pragma region GameObject destroy/setActive
 
 inline void GameObject::Destroy()

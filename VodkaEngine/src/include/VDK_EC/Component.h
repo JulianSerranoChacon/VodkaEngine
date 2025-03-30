@@ -201,6 +201,65 @@ public:
 	};
 
 
+	#pragma region add/remove/get/has component
+
+	//TEMPLATES PARA COMPONENTES
+	//Se declaran en el scene.h ya que ahi se gestiona las listas de componentes
+	//se declaran inline ya que son bastante sencillos
+
+	/**
+	* @brief agrega un componente al GameObject , llama a awake() y start() del componente
+	*/
+	template<typename T, typename ...Ts>
+	inline T* addComponent(Ts &&... args);
+
+	/**
+	* @brief quita un componente del GameObject, llama a onDisable() y onDestroy() del componente
+	*/
+	template<typename T>
+	inline void removeComponent();
+
+	/**
+	* @brief devuelve el puntero al componente si el GameObject lo tiene, nullptr en otro caso
+	*/
+	template<typename T>
+	inline T* getComponent();
+
+	/**
+	* @brief devuelve true si el GameObject tiene el componente, false en otro caso
+	*/
+	template<typename T>
+	inline bool hasComponent() const;
+
+	//versiones con string en lugar de templates
+	//declarados en el scene.h para poder usar inline
+
+	/**
+	* @brief agrega un componente al GameObject , llama a awake() y start() del componente
+	*/
+	inline Component* addComponent(std::string const& typeName);
+
+	/**
+	* @brief quita un componente del GameObject, llama a onDisable() y onDestroy() del componente
+	*/
+	inline void removeComponent(std::string const& typeName);
+
+	/**
+	* @brief devuelve el puntero al componente si el GameObject lo tiene, nullptr en otro caso
+	*/
+	Component* getComponent(std::string const& typeName);
+
+	/**
+	* @brief devuelve true si el GameObject tiene el componente, false en otro caso
+	*/
+	inline bool hasComponent(std::string const& typeName) const;
+
+
+	#pragma endregion
+
+
+
+
 	/** 
 	* @brief se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)
 	*/
