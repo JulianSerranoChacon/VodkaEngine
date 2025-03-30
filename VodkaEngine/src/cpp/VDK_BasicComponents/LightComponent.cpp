@@ -52,12 +52,12 @@ void LightComponent::initSerializedFields(
     if(iteratorDirection != map.end())
     {
         auto it = (*iteratorDirection->second.getMap()).begin();
-
-        float x = it->second.getCastedBasicValue<float>();
+        float x = 0, y = 0, z = 0;
+        x = it->second.getCastedBasicValue<float>();
         it++;
-        float y = it->second.getCastedBasicValue<float>();
+        y = it->second.getCastedBasicValue<float>();
         it++;
-        float z = it->second.getCastedBasicValue<float>();
+        z = it->second.getCastedBasicValue<float>();
 
         _direction = new vdk_Utils::Vektor3(x, y, z);
     } else

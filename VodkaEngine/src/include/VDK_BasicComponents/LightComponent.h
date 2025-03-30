@@ -88,6 +88,31 @@ struct RectLightParams
 };
 
 
+
+
+/**
+ * @brief Componente que añade una fuente de luz a la posición del gameObject que esta asignado, va con
+ transform.
+ * Hay diferentes métods que cambian parámetros en ejecución, como el color, la atenuación, el tipo
+ de luz, etc.
+    @note Puede crearse una luz sin nunguna varaible inicializada: se creará una luz de tipo SPOT,
+ activada y con sombras por defecto.
+ */
+ /* PLANTILLA LIGHT_COMPONENT
+    className = "class vdk_basic_components::LightComponent",
+    isEnable = true,
+    id = 1,
+    initializationVariables = {
+                        {name = "lightType", value = "SPOT", type0="string"},
+                        {name = "active", value = true, type0="bool"},
+                        {name = "castShadows", value = true, type0="bool"},
+                        {name = "direction", value = {0.0, 0.0, -1.0}, type0="vector", type1="float"}, 
+                        {name = "spotLightParams", value = {0.0, 0.0, 0.0}, type0="vector", type1="float"},
+                        {name = "diffuseColor", value = {1.0, 0.5, 0.0}, type0="vector", type1="float"}, 
+                        {name = "specularColor", value = {1.0, 0.5, 0.0}, type0="vector", type1="float"}, 
+                        {name = "attenuation" , value = {1.0, 0.0, 0.0, 0.0}, type0="vector", type1="float"}
+    }
+ */
 VDK_API class LightComponent : public vdk_EC::Component
 {
 
