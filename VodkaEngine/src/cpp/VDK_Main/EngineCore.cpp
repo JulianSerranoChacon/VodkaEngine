@@ -67,7 +67,7 @@ namespace vdk_main {
         vdk_sound::SoundManager::init();
 
 
-        vdk_sound::SoundManager::getInstance()->addSound("C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/sonidos/hombreOceano.mp3", "mp3Test", 
+        vdk_sound::SoundManager::getInstance()->addSound("../build/assets/sonidos/hombreOceano.mp3", "mp3Test", 
             vdk_sound::SOUNDMODE::TRIDIMENSIONAL, true);
 
         vdk_sound::VDK_Channel* testCh;
