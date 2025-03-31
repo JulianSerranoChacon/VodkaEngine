@@ -123,13 +123,13 @@ public:
      * @brief Cambia un Dynamic rigid body a un Static rigid body
      * @param actor Rigidbody a cambiar
      */
-    VDK_API void setStaticBody(physx::PxRigidActor *actor) const;
+    VDK_API void setStaticBody(physx::PxRigidActor * &actor) const;
 
     /**
      * @brief Cambia un Static rigid body a un Dynamic rigid body
      * @param actor Rigidbody a cambiar
      */
-    VDK_API void setDynamicBody(physx::PxRigidActor *actor) const;
+    VDK_API void setDynamicBody(physx::PxRigidActor *&actor) const;
 
     VDK_API physx::PxShape *createShape(const ShapeData &data,
                                         const MaterialData &material = MaterialData());

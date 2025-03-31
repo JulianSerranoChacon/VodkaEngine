@@ -108,30 +108,42 @@ void vdk_physics::Collider::initSerializedFields(
 
 void vdk_physics::Collider::setMaterial(physx::PxMaterial* material)
 {
-	physx::PxShape* shapes;
-	_mActor->getShapes(&shapes, _mActor->getNbShapes());
+	physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());
+	_mActor->getShapes(shapes, _mActor->getNbShapes());
 
-	for (int i = 0; i < _mActor->getNbShapes(); i++)
-	{
-		shapes[i].setMaterials(&material, 1);
+	if (shapes != nullptr) {
+
+		for (int i = 0; i < _mActor->getNbShapes(); i++)
+		{
+			shapes[i]->setMaterials(&material, 1);
+		}
 	}
+	free(shapes);
 }
 
 void vdk_physics::Collider::scale(vdk_Utils::Vektor3 scale)
 {
-	physx::PxShape* shapes;
-	_mActor->getShapes(&shapes, _mActor->getNbShapes());
+	physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());
+	_mActor->getShapes(shapes, _mActor->getNbShapes());
 
 	// TODO invertir la escala del transform
-	vdk_Utils::Vektor3 scaleConversor;
+	vdk_Utils::Vektor3 scaleConversor = getGameObject()->getComponent<vdk_EC::Transform>()->getAbsoluteScale();
+	
+	scaleConversor.setX(1/scaleConversor.getX());
+	scaleConversor.setY(1/scaleConversor.getY());
+	scaleConversor.setZ(1/scaleConversor.getZ());
 
-	for (int i = 0; i < _mActor->getNbShapes(); i++)
-	{
-		// escala 1
-		vdk_physics::PhysicsManager::getInstance()->scaleShape(shapes[i], scaleConversor);
-		// nueva escala
-		vdk_physics::PhysicsManager::getInstance()->scaleShape(shapes[i], scale);
+	if (shapes != nullptr) {
+		for (int i = 0; i < _mActor->getNbShapes(); i++)
+		{
+			// escala 1
+			vdk_physics::PhysicsManager::getInstance()->scaleShape(*shapes[i], scaleConversor);
+			// nueva escala
+			vdk_physics::PhysicsManager::getInstance()->scaleShape(*shapes[i], scale);
+		}
 	}
+
+	free(shapes);
 }
 
 void vdk_physics::Collider::setTrigger(bool trigger)
@@ -173,10 +185,10 @@ void vdk_physics::Collider::updateTrasform()
 
 void vdk_physics::Collider::manageCollision(const vdk_physics::CollisionData& coll)
 {
-	
+
 	vdk_EC::GameObject* const A = getGameObject();
 	vdk_EC::GameObject* const B = getGameObject()->findObjectByUid(coll.otherUid);
-	
+
 	Collision c;
 	c.other = B;
 	c.transform = B->getComponent<vdk_EC::Transform>();

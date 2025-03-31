@@ -164,7 +164,7 @@ vdk_physics::PhysicsManager::createStaticRigidbody(const SceneId& id)
 	return rigStat;
 }
 
-VDK_API void vdk_physics::PhysicsManager::setStaticBody(physx::PxRigidActor* actor) const
+VDK_API void vdk_physics::PhysicsManager::setStaticBody(physx::PxRigidActor* & actor) const
 {
 	if (actor->getType() == physx::PxActorType::eRIGID_STATIC)
 		return;
@@ -172,21 +172,26 @@ VDK_API void vdk_physics::PhysicsManager::setStaticBody(physx::PxRigidActor* act
 	// crea un rigid static
 	physx::PxRigidStatic* rigStatic = _physics->createRigidStatic(actor->getGlobalPose());
 
-	physx::PxShape* buffer;
-	actor->getShapes(&buffer, actor->getNbShapes());
+	physx::PxShape** buffer = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * actor->getNbShapes());
+	actor->getShapes(buffer, actor->getNbShapes());
 
-	for (int i = 0; i < actor->getNbShapes(); i++)
-	{
-		rigStatic->attachShape(buffer[i]);
-		actor->detachShape(buffer[i]);
+	if (buffer != nullptr) {
+		for (int i = 0; i < actor->getNbShapes(); i++)
+		{
+			rigStatic->attachShape(*buffer[i]);
+			actor->detachShape(*buffer[i]);
+		}
 	}
 
 	// eliminamos el rigid body anterior
 	actor->getScene()->removeActor(*actor);
 	actor->release();
+
+	actor = rigStatic;
+	free(buffer);
 }
 
-VDK_API void vdk_physics::PhysicsManager::setDynamicBody(physx::PxRigidActor* actor) const
+VDK_API void vdk_physics::PhysicsManager::setDynamicBody(physx::PxRigidActor* & actor) const
 {
 	if (actor->getType() == physx::PxActorType::eRIGID_DYNAMIC)
 		return;
@@ -194,17 +199,22 @@ VDK_API void vdk_physics::PhysicsManager::setDynamicBody(physx::PxRigidActor* ac
 	// crea un rigid static
 	physx::PxRigidDynamic* rigDyn = _physics->createRigidDynamic(actor->getGlobalPose());
 
-	physx::PxShape* buffer;
-	actor->getShapes(&buffer, actor->getNbShapes());
+	physx::PxShape** buffer = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * actor->getNbShapes());
+	actor->getShapes(buffer, actor->getNbShapes());
 
-	for (int i = 0; i < actor->getNbShapes(); i++)
-	{
-		rigDyn->attachShape(buffer[i]);
-		actor->detachShape(buffer[i]);
+	if (buffer != nullptr) {
+		for (int i = 0; i < actor->getNbShapes(); i++)
+		{
+			rigDyn->attachShape(*buffer[i]);
+			actor->detachShape(*buffer[i]);
+		}
 	}
 	// eliminamos el rigid body anterior
 	actor->getScene()->removeActor(*actor);
 	actor->release();
+
+	actor = rigDyn;
+	free(buffer);
 }
 
 VDK_API physx::PxShape* vdk_physics::PhysicsManager::createShape(const ShapeData& data,
