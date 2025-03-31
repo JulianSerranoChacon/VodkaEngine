@@ -42,6 +42,8 @@ Cada punto representa un directorio, si está entre parentesis se debe interpret
 
 Este módulo se encargará de gestionar tanto la **ventana** como de gestionar el pintado de los **modelos 3D y Texturas** que necesite el juego, así como también del procesado de la imagen (**shaders**).
 
+---
+
 ### Input 🎮
 
 Este módulo se encargará de gestionar la entrada para la interacción en los juegos. Idealmente este módulo permitirá crear eventos que lanzarán funciones asociadas, se podrá leer la entrada tanto de teclado como de ratón como (idealmente) de mando.
@@ -59,7 +61,7 @@ La clase **`Action`** contiene tambien una esctructura especial para el estado d
 
 Tras haber consumido todos los eventos que ha captado `SDL_PollEvents` indicará as **`Action`** que actualicen su estado a las **`ActionCall`** asociadas y que estén marcadas como pendientes de actualizar
 
-
+##### Flujo de datos del Input
 ```mermaid
 sequenceDiagram
     SDL_Poll-->>ActionMap: SDL_Event, Binding
@@ -68,15 +70,31 @@ sequenceDiagram
 
 
 ```
-
+---
 ### Física 🚀
 
-Este módulo gestionará la **simulación** en caso de que un juego lo requiera y hará la gestión de **colisiones** y enviará mensajes en caso de estas últimas.
-El modulo estará formado por dos clases principales **PhysicsManager** y **Rigidbody**.
-La clase **PhysicsManager**, un singleton que se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de escenas de Physx y de sus simulaciones físicas, con soporte para tener varias escenas.
-La clase **Rigidbody** es un wrapper de los propios rigidbodies de Physx, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc.
-La clase **Collider** encargada de lanzar eventos cuando se detecten colisiones y con colliders de diferentes formas. 
+Este módulo gestionará la **simulación** en caso de que un juego lo requiera y hará la gestión de **colisiones**.
+El modulo estará formado por tres clases principales `PhysicsManager` , `Rigidbody` y `Collider`.
 
+- `PhysicsManager`, un singleton que se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de escenas de Physx y de sus simulaciones físicas, con soporte para tener varias escenas. Se encarga de recibir en primera instancia los eventos de colision detectados por **Physx** como son ``onCollide`` y ``onTrigger``  como se explica en la seccion [Gestión de colisiones](#gestión-de-colisiones)
+- La clase `Rigidbody` es un wrapper de los propios rigidbodies de **Physx**, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc. Cabe destacar que no permite manipular de forma directa la posición del RigidBody en la simulación ya que eso se hará de forma automatica atraves del collider antes de cada paso de siulación.
+- La clase `Collider` se encargará de mantener la cohesion entre simulación física y lógica de juego, además de estar encargada de comunicar a los componentes de su objeto cuando se detecten colisiones con su objeto.
+
+#### Gestión de colisiones
+Las colisiones en el motor van a basarse en una cadena de responsabilidad donde en cada fase se obtendrá todos los datos necesarios para procesar la colisión. Primero el ``PhysicsManager`` recibirá la pareja de objetos que han colisionado y se generará un paquete de datos que se colocará en una cola de datos de colisión, este paquete contiene los integrantes de la colisión, las velocidades angular y lineal de uno de los objetos y el identificador de la escena donde ha sucedido la colisión. 
+
+Una vez realizada la simualción física se procesarán las colisiones que estén en la cola de colisiones. Para ello el ``EngineCore`` obtendrá la cola de colisiones e irá notificando al collider que haga falta en cada escena de que tiene que procesar una colisión. Cuando un collider recibe los datos de la colision los convierte en un objeto **Collision** que contiene las _velocidades lineal y angular_ del objeto con el que colisiona, el ``RigidBody``, el ``Transform`` y el ``GameObject`` entrante de la colisión.
+
+```mermaid
+sequenceDiagram
+    Physx-->>PhysicsManager: pairHeader,pairs
+    PhysicsManager -->>PhysicsManager: CollisionData
+    PhysicsManager-->>Collider: CollisionData
+    Collider-->>On__Enter/Exit: Collision
+
+```
+
+---
 ### EC 👾
 
 Sobre este módulo se fundamenta el paradigma sobre el que se
@@ -116,18 +134,24 @@ Los datos de inicializacion estan dentro de un objeto de la clase `SerializedObj
 la cual puede contener o un valor basico, o un map(nombreVariable/`SerializedObject`),
 con el objetivo de poder serializar structs propios y acceder a ellos en cascada.
 
-
+---
 ### UI 📲
 
 Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como botones y texto en pantalla son competencia de este módulo.
+
+---
 
 ### Sonido 🎧
 
 Este módulo se encagará de gestionar todo lo referente al sonido, tanto su emisión como la forma en la que lo recibe el jugador. Además, gestionará la presencia de los recursos de audio en memoria pudiendo descartarlos si es necesario.
 
+---
+
 ### Scripting 📜
 
 Para poder facilitar el uso del motor a otros usuarios este motor dará soporte para que se puedan desarrollar juegos usando el lenguaje de alto nivel LUA.
+
+---
 
 ### Cargador de escenas
 
@@ -195,15 +219,21 @@ Scene = {
 2. SceneCreator
 - SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador y finalmente llamar a su awake, start y onEnable de cada entidad. 
 
+---
+
 ### Utils 🔨
 
-Dentro de este módulo se generarán clases y métdos para el apyo del desarrollo como un metodo para generar trazas de debug y clasas abstractas como una clase singletone si fuera necesario.
+Dentro de este módulo se generarán clases generales que serán usadas por todo el motor como son ``Vektor3`` y ``Katernion``.
+
+---
 
 ### Main 💡
 
 Módulo donde se ejecuta el bucle principal del motor. Además de ser el módulo desde donde se inicializan y se desactivan el resto.
 
 El bucle del motor llamará a las actualizaciones de los módulos pertinentes estos son: **Físicas, Render, EC, Input y UI**.
+
+---
 
 ## Software necesario
 

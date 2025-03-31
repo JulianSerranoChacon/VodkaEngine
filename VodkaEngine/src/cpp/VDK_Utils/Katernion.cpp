@@ -52,7 +52,7 @@ Ogre::Quaternion Katernion::toOgreQuat()
     return Ogre::Quaternion(_e, _x, _y, _z);
 }
 
-physx::PxQuat Katernion::toPhysixQuat()
+physx::PxQuat Katernion::toPhysixQuat() const
 {
     return physx::PxQuat(_x, _y, _z, _e);
 }

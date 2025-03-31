@@ -12,16 +12,13 @@
 #include <PxRigidActor.h>
 #include <PxScene.h>
 
+#include "DebugMain.h"
 #include "RigidBody.h"
 #include "VDK_EC/GameObject.h"
 #include "VDK_Physics/PhysicsManager.h"
 #include "Vektor.h"
-#include "DebugMain.h"
-
-namespace vdk_EC
-{
-class Transform;
-}
+#include "Transform.h"
+#include "BasicComponentsDefs.h"
 
 vdk_physics::Collider::Collider() : Component()
 {
@@ -33,153 +30,176 @@ vdk_physics::Collider::~Collider()
 
 void vdk_physics::Collider::awake()
 {
-    if(!getGameObject()->hasComponent<vdk_physics::RigidBody>())
-    {
-        // actualizar transform
-    }
+	vdk_EC::GameObject* object = getGameObject();
+
+	// actualizar transform
+	vdk_EC::Transform* tr = object->getComponent<vdk_EC::Transform>();
+
+	_mActor->setGlobalPose(physx::PxTransform(
+		toPxVec(tr->getAbsolutePosition()),
+		tr->getAbsoluteRotation().toPhysixQuat()
+	));
+
+
 }
 
-void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData &form,
-                                           const vdk_physics::MaterialData &material,
-                                           bool isTrigger)
+void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
+	const vdk_physics::MaterialData& material,
+	bool isTrigger)
 {
-    vdk_physics::PhysicsManager *phMan = vdk_physics::PhysicsManager::getInstance();
+	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
 
-    // TODO permitir que los componentes sepan a que escena pertenecen
-    _mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid());
+	// TODO permitir que los componentes sepan a que escena pertenecen
+	_mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid());
 
-    _mActor->userData = (void *)&getGameObject()->getUId();
+	_mActor->userData = (void*)&getGameObject()->getUId();
 
-    // creacion de la forma correspondiente
-    physx::PxShape *shape = phMan->createShape(form, material);
+	// creacion de la forma correspondiente
+	physx::PxShape* shape = phMan->createShape(form, material);
 
-    // establecemos si es un trigger o no
-    shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !isTrigger);
-    shape->setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, isTrigger);
-    _mActor->attachShape(*shape);
-    // la responsabilidad se queda ligada al rigidbody
-    shape->release();
+	// establecemos si es un trigger o no
+	shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !isTrigger);
+	shape->setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, isTrigger);
+	_mActor->attachShape(*shape);
+	// la responsabilidad se queda ligada al rigidbody
+	shape->release();
 }
 
 void vdk_physics::Collider::initSerializedFields(
-    std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
-    vdk_debug::log("Inicializando Campos de Collider");
+	vdk_debug::log("Inicializando Campos de Collider");
 
-    auto shape = map.at("shapeData").getMap().value();
-    
-    ShapeData shapeData;
+	auto shape = map.at("shapeData").getMap().value();
 
-    shapeData.type = (ShapeType) std::get<int>(shape.at("type").getBasicValue().value());
+	ShapeData shapeData;
 
-    switch(shapeData.type)
-    {
-        case ShapeType::BOX:
-            shapeData.box.hx = std::get<float>(shape.at("hx").getBasicValue().value());
-            shapeData.box.hy = std::get<float>(shape.at("hy").getBasicValue().value());
-            shapeData.box.hz = std::get<float>(shape.at("hz").getBasicValue().value());
-            break;
-        case ShapeType::SPHERE:
-            shapeData.sphere.radious = std::get<float>(shape.at("radious").getBasicValue().value());
-            break;
-        case ShapeType::CAPSULE:
-            shapeData.capsule.radious = std::get<float>(shape.at("radious").getBasicValue().value());
-            shapeData.capsule.halfHeight = std::get<float>(shape.at("halfHeight").getBasicValue().value());
-            break;
-        default:
-            break;
-    }
+	shapeData.type = (ShapeType)std::get<int>(shape.at("type").getBasicValue().value());
 
-    MaterialData material;
-    auto materialData = map.at("materialData").getMap().value();
-    material.staticFriction =
-        std::get<float>(materialData.at("staticFriction").getBasicValue().value());
-    material.dynamicFriction =
-        std::get<float>(materialData.at("dynamicFriction").getBasicValue().value());
-    material.restitution = std::get<float>(materialData.at("restitution").getBasicValue().value());
+	switch (shapeData.type)
+	{
+	case ShapeType::BOX:
+		shapeData.box.hx = std::get<float>(shape.at("hx").getBasicValue().value());
+		shapeData.box.hy = std::get<float>(shape.at("hy").getBasicValue().value());
+		shapeData.box.hz = std::get<float>(shape.at("hz").getBasicValue().value());
+		break;
+	case ShapeType::SPHERE:
+		shapeData.sphere.radious = std::get<float>(shape.at("radious").getBasicValue().value());
+		break;
+	case ShapeType::CAPSULE:
+		shapeData.capsule.radious = std::get<float>(shape.at("radious").getBasicValue().value());
+		shapeData.capsule.halfHeight = std::get<float>(shape.at("halfHeight").getBasicValue().value());
+		break;
+	default:
+		break;
+	}
+
+	MaterialData material;
+	auto materialData = map.at("materialData").getMap().value();
+	material.staticFriction =
+		std::get<float>(materialData.at("staticFriction").getBasicValue().value());
+	material.dynamicFriction =
+		std::get<float>(materialData.at("dynamicFriction").getBasicValue().value());
+	material.restitution = std::get<float>(materialData.at("restitution").getBasicValue().value());
 
 
-    createCollider(shapeData, material, std::get<bool>(map.at("isTrigger").getBasicValue().value()));
+	createCollider(shapeData, material, std::get<bool>(map.at("isTrigger").getBasicValue().value()));
 }
 
-void vdk_physics::Collider::setMaterial(physx::PxMaterial *material)
+void vdk_physics::Collider::setMaterial(physx::PxMaterial* material)
 {
-    physx::PxShape *shapes;
-    _mActor->getShapes(&shapes, _mActor->getNbShapes());
+	physx::PxShape* shapes;
+	_mActor->getShapes(&shapes, _mActor->getNbShapes());
 
-    for(int i = 0; i < _mActor->getNbShapes(); i++)
-    {
-        shapes[i].setMaterials(&material, 1);
-    }
+	for (int i = 0; i < _mActor->getNbShapes(); i++)
+	{
+		shapes[i].setMaterials(&material, 1);
+	}
 }
 
 void vdk_physics::Collider::scale(vdk_Utils::Vektor3 scale)
 {
-    physx::PxShape *shapes;
-    _mActor->getShapes(&shapes, _mActor->getNbShapes());
+	physx::PxShape* shapes;
+	_mActor->getShapes(&shapes, _mActor->getNbShapes());
 
-    // TODO invertir la escala del transform
-    vdk_Utils::Vektor3 scaleConversor;
+	// TODO invertir la escala del transform
+	vdk_Utils::Vektor3 scaleConversor;
 
-    for(int i = 0; i < _mActor->getNbShapes(); i++)
-    {
-        // escala 1
-        vdk_physics::PhysicsManager::getInstance()->scaleShape(shapes[i], scaleConversor);
-        // nueva escala
-        vdk_physics::PhysicsManager::getInstance()->scaleShape(shapes[i], scale);
-    }
+	for (int i = 0; i < _mActor->getNbShapes(); i++)
+	{
+		// escala 1
+		vdk_physics::PhysicsManager::getInstance()->scaleShape(shapes[i], scaleConversor);
+		// nueva escala
+		vdk_physics::PhysicsManager::getInstance()->scaleShape(shapes[i], scale);
+	}
 }
 
 void vdk_physics::Collider::setTrigger(bool trigger)
 {
-    physx::PxShape *shapes;
-    _mActor->getShapes(&shapes, _mActor->getNbShapes());
+	physx::PxShape* shapes;
+	_mActor->getShapes(&shapes, _mActor->getNbShapes());
 
-    for(int i = 0; i < _mActor->getNbShapes(); i++)
-    {
-        // establecemos si es un trigger o no
-        shapes[i].setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !trigger);
-        shapes[i].setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, trigger);
-    }
-    _trigger = trigger;
+	for (int i = 0; i < _mActor->getNbShapes(); i++)
+	{
+		// establecemos si es un trigger o no
+		shapes[i].setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !trigger);
+		shapes[i].setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, trigger);
+	}
+	_trigger = trigger;
 }
 
 void vdk_physics::Collider::updatePhysicTransform()
 {
-    //getGameObject()->getComponent<vdk_EC::Transform>();
 
-    // update position
+	vdk_EC::Transform* tr = getGameObject()->getComponent<vdk_EC::Transform>();
 
-    // update rotation
-
-    _mActor->setGlobalPose(physx::PxTransform());
+	_mActor->setGlobalPose(physx::PxTransform(
+		toPxVec(tr->getAbsolutePosition()),
+		tr->getAbsoluteRotation().toPhysixQuat()
+	));
 }
 
 void vdk_physics::Collider::updateTrasform()
 {
-    //getGameObject()->getComponent<vdk_EC::Transform>();
 
-    physx::PxTransform tr = _mActor->getGlobalPose();
+	physx::PxTransform pxTr = _mActor->getGlobalPose();
+
+	vdk_EC::Transform* tr = getGameObject()->getComponent<vdk_EC::Transform>();
+
+	tr->setAbsolutePosition(toVektor(pxTr.p));
+	vdk_Utils::Katernion qu = toKaternion(pxTr.q);
+	tr->setAbsoluteRotation(qu);
 }
 
-void vdk_physics::Collider::manageCollision(const vdk_physics::CollisionData &coll)
+void vdk_physics::Collider::manageCollision(const vdk_physics::CollisionData& coll)
 {
-    // TODO obtener la lista de los componentes para informar del enter o exit pertinente
-    switch(coll.type)
-    {
-        case vdk_physics::CollisonType::COLLISON_ENTER:
+	
+	vdk_EC::GameObject* const A = getGameObject();
+	vdk_EC::GameObject* const B = getGameObject()->findObjectByUid(coll.otherUid);
+	
+	Collision c;
+	c.other = B;
+	c.transform = B->getComponent<vdk_EC::Transform>();
+	c.rigidBody = B->getComponent<vdk_physics::RigidBody>();
+	c.angularVelocity = coll.angularVelocity;
+	c.linearVelocity = coll.linearVelocity;
 
-            break;
-        case vdk_physics::CollisonType::COLLISON_EXIT:
+	// TODO obtener la lista de los componentes para informar del enter o exit pertinente
+	switch (coll.type)
+	{
+	case vdk_physics::CollisonType::COLLISON_ENTER:
 
-            break;
-        case vdk_physics::CollisonType::TRIGGER_ENTER:
+		break;
+	case vdk_physics::CollisonType::COLLISON_EXIT:
 
-            break;
-        case vdk_physics::CollisonType::TRIGGER_EXIT:
+		break;
+	case vdk_physics::CollisonType::TRIGGER_ENTER:
 
-            break;
-        default:
-            break;
-    }
+		break;
+	case vdk_physics::CollisonType::TRIGGER_EXIT:
+
+		break;
+	default:
+		break;
+	}
 }

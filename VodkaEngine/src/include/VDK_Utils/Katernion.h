@@ -48,7 +48,7 @@ public:
     Ogre::Quaternion toOgreQuat();
 
     //@brief convierte el quaternion en un quaternion de physix
-    physx::PxQuat toPhysixQuat();
+    physx::PxQuat toPhysixQuat() const;
 
     const inline Katernion operator*(const Katernion other) 
     { 

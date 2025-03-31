@@ -125,6 +125,8 @@ public:
 
 	VDK_API const std::string &getSceneUid() const;
 
+	VDK_API GameObject *const findObjectByUid(uid_t id) const;
+
     private:
 
 	//constructor y destructor privados para que solo el scene los pueda crear y destruir

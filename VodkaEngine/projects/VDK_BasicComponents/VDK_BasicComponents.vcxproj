@@ -97,6 +97,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsDefs.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsMain.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\Collider.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\RigidBody.h" />
@@ -121,7 +122,7 @@
     </ProjectReference>
     <ProjectReference Include="..\VDK_Physics\VDK_Physics.vcxproj">
       <Project>{e92ee3ad-6036-4741-93ff-692cb8917a0d}</Project>
-     </ProjectReference>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_Render\VDK_Render.vcxproj">
       <Project>{4b177e12-0fba-4727-965d-b98a506078c0}</Project>
     </ProjectReference>

@@ -4,7 +4,9 @@
 
 
 #include <foundation/PxVec3.h>
+#include <foundation/PxQuat.h>
 #include "Vektor.h"
+#include "Katernion.h"
 
 namespace vdk_physics
 {
@@ -14,9 +16,17 @@ inline physx::PxVec3 toPxVec(const vdk_Utils::Vektor3 &vec)
     return physx::PxVec3(vec.getX(), vec.getY(), vec.getZ());
 }
 
+inline physx::PxQuat toPxQuat(const vdk_Utils::Katernion &quat) {
+    return quat.toPhysixQuat();
+}
+
 inline vdk_Utils::Vektor3 toVektor(const physx::PxVec3& vec)
 {
     return vdk_Utils::Vektor3(vec.x, vec.y, vec.z);
+}
+
+inline vdk_Utils::Katernion toKaternion(const physx::PxQuat& quat) {
+    return vdk_Utils::Katernion(quat.w,quat.x, quat.y, quat.z);
 }
 
 enum class RigidBodyType { DYNAMIC, STATIC };
@@ -129,11 +139,11 @@ struct CollisionData
     /**
      * @brief Velocidad lineal del objeto entrante
      */
-    physx::PxVec3 linearVelocity;
+    vdk_Utils::Vektor3 linearVelocity;
     /**
      * @brief Velocidad angular del objeto entrante
      */
-    physx::PxVec3 angularVelocity;
+    vdk_Utils::Vektor3 angularVelocity;
 };
 
 /**
