@@ -87,10 +87,7 @@ public:
 	/*
 	lista de prefabs global?
 
-	gestion de referencias
 	destroy (invalidar referencias?) wrapper de referencias?
-	gestion de agregar y destruir al instanciar/destruir objetos
-	gestion de layers de UI
 	
 	*/
 

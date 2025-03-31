@@ -106,8 +106,8 @@ public:
 	* no seguira las reglas anteriores y se pueden dar comportamientos "no intiutivos"/"no esperados" con la copia de referencias.
 	* 
 	* Sin embargo, si la eficiencia es la maxima prioridad, se puede no utilizar esta clase y usar directamente los punteros 
-	* (el programador tendra que asegurarse de que la clonacion no le da problemas), o usar solo esta clase para variables que se seguro
-	* que tendran referencias "internas", o mejor dicho, no usar la clase solo para las variables que se asegura que tendran referencias "externas"
+	* (el programador tendra que asegurarse de que la clonacion no le da problemas), o usar solo esta clase para variables que sea seguro
+	* que tendran referencias "internas", o mejor dicho, no usar la clase solo para las variables que se asegura que solo tendran referencias "externas"
 	* 
 	* Nota: no se permite declarar una referencia a la propia clase de la forma indicada anteriormente
 	* Si se intenta hacer dentro de por ejemplo ShootComponent.h, declarar una variable : Reference<ShootComponent> shootComponent;

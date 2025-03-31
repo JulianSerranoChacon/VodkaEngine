@@ -51,7 +51,7 @@ int main(int argc, char **argv)
 void dirtyTest()
 {
     vdk_EC::AAA a;
-
+    a.aaa();
     return;
 
     vdk_basic_components::helloBasicComponents();

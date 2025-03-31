@@ -444,7 +444,7 @@ namespace vdk_EC {
 		//insertar el nuevo elemento a la lista
 		newObjectsList.insert({ copy->getUID(),copy });
 
-
+		//insertar el nuevo elemento a la lista
 		copiedObjectsList.insert({ original->getUID(),copy->getUID() });
 
 
@@ -466,7 +466,17 @@ namespace vdk_EC {
 			newComponentsList.push_back(compCopy);
 
 
+			//insertar el nuevo elemento a la lista
 			copiedObjectsList.insert({ comp.second->getUID(),compCopy->getUID()});
+
+
+			//agregar el componente a la lista de objetos de la escena
+			CompType compType = compCopy->_myType;
+
+			CompTypeData& compData = getCompTypeData(compType, compCopy);
+
+			compData.newComponents.push_back(compCopy);
+
 		}
 
 
@@ -493,6 +503,13 @@ namespace vdk_EC {
 			}
 		}
 
+
+		//agregar el gameObject a la lista de gameObject de la escena
+
+		//de momento lo insertamos directamente
+		_gameObjectList.insert({ copy->_uid, copy });
+
+
 		//devolver el gameObject copiado
 		return copy;
 	}
@@ -500,10 +517,16 @@ namespace vdk_EC {
 
 	GameObject* Scene::instantiate(GameObject* original)
 	{
+		//listas para guardar la informacion de los nuevos elementos creados
+		//necesarias para arreglar referencias
+
+		//nuevo UID-> nuevo VDK_Object*
 		std::unordered_map<uid_t, VDK_Object*> newObjectsList;
 
+		//antiguo UID -> nuevo UID
 		std::unordered_map<uid_t, uid_t> copiedObjectsList;
 
+		//nuevos Component* 
 		std::vector<Component*> newComponentsList;
 
 

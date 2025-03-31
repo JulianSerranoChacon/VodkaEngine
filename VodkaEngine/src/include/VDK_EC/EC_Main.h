@@ -55,14 +55,12 @@ namespace vdk_EC {
             //a->isValid();
             //myComponent.
 
-            MyComponent* m;
-            m->awake();
 
-            myComponent->awake();
+            //myComponent->awake();
 
-            a->get()->awake();
+            //a->get()->awake();
 
-
+            instantiate(getGameObject());
         }
         //Component::Reference<int> xx;
         //Component::Reference<int> myComponent222 = Component::Reference<int>(nullptr);
