@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['testcomponent_0',['TestComponent',['../d6/d0b/classTestComponent.html',1,'']]],
-  ['time_1',['Time',['../d0/d70/classvdk__Utils_1_1Time.html',1,'vdk_Utils']]],
-  ['transform_2',['Transform',['../d0/d5b/classvdk__EC_1_1Transform.html',1,'vdk_EC']]]
+  ['rectlightparams_0',['RectLightParams',['../dd/d7f/structvdk__basic__components_1_1RectLightParams.html',1,'vdk_basic_components']]],
+  ['rendermanager_1',['RenderManager',['../dd/d7b/classvdk__render_1_1RenderManager.html',1,'vdk_render']]],
+  ['renderobject_2',['RenderObject',['../df/dd6/classvdk__basic__components_1_1RenderObject.html',1,'vdk_basic_components']]],
+  ['rgbcolor_3',['RGBColor',['../d9/d2f/structvdk__basic__components_1_1RGBColor.html',1,'vdk_basic_components']]]
 ];

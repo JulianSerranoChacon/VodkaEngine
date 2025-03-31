@@ -1,5 +1,6 @@
 var searchData=
 [
   ['vdk_5fchannel_0',['VDK_Channel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#a522e229c97d572036534b7aaf633a637',1,'vdk_sound::VDK_Channel::VDK_Channel()'],['../d9/d71/classvdk__sound_1_1VDK__Channel.html#aadef592792549afbee740725a215fe0e',1,'vdk_sound::VDK_Channel::VDK_Channel(FMOD::Channel *ch)']]],
-  ['vektor3_1',['Vektor3',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181',1,'vdk_Utils::Vektor3::Vektor3()'],['../d7/d49/classvdk__Utils_1_1Vektor3.html#afb01c2bcf1265e96f9f86dce3e474686',1,'vdk_Utils::Vektor3::Vektor3(float x, float y, float z)']]]
+  ['vdkexception_1',['VdkException',['../d6/d47/classvdk__Utils_1_1VdkException.html#a941eaefe2dea00000492051c719e0007',1,'vdk_Utils::VdkException']]],
+  ['vektor3_2',['Vektor3',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181',1,'vdk_Utils::Vektor3::Vektor3()'],['../d7/d49/classvdk__Utils_1_1Vektor3.html#afb01c2bcf1265e96f9f86dce3e474686',1,'vdk_Utils::Vektor3::Vektor3(float x, float y, float z)']]]
 ];

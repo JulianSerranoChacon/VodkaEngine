@@ -20,6 +20,12 @@ var hierarchy =
     [ "RectLightParams", "dd/d7f/structvdk__basic__components_1_1RectLightParams.html", null ],
     [ "RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", null ],
     [ "RGBColor", "d9/d2f/structvdk__basic__components_1_1RGBColor.html", null ],
+    [ "runtime_error", null, [
+      [ "VdkException", "d6/d47/classvdk__Utils_1_1VdkException.html", [
+        [ "BadLuaFormat", "db/dde/classvdk__Utils_1_1BadLuaFormat.html", null ],
+        [ "FatalVdkError", "d3/d72/classvdk__Utils_1_1FatalVdkError.html", null ]
+      ] ]
+    ] ],
     [ "Scene", "df/d75/classvdk__EC_1_1Scene.html", null ],
     [ "SceneCreator", "dc/df0/classvdk__scene__loader_1_1SceneCreator.html", null ],
     [ "SceneData", "dc/dde/structvdk__scene__loader_1_1SceneData.html", null ],

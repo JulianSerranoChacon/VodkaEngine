@@ -46,8 +46,11 @@ var annotated_dup =
       [ "VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html", "d9/d71/classvdk__sound_1_1VDK__Channel" ]
     ] ],
     [ "vdk_Utils", "d6/df8/namespacevdk__Utils.html", [
+      [ "BadLuaFormat", "db/dde/classvdk__Utils_1_1BadLuaFormat.html", "db/dde/classvdk__Utils_1_1BadLuaFormat" ],
+      [ "FatalVdkError", "d3/d72/classvdk__Utils_1_1FatalVdkError.html", "d3/d72/classvdk__Utils_1_1FatalVdkError" ],
       [ "Katernion", "d1/d44/classvdk__Utils_1_1Katernion.html", "d1/d44/classvdk__Utils_1_1Katernion" ],
       [ "Time", "d0/d70/classvdk__Utils_1_1Time.html", "d0/d70/classvdk__Utils_1_1Time" ],
+      [ "VdkException", "d6/d47/classvdk__Utils_1_1VdkException.html", "d6/d47/classvdk__Utils_1_1VdkException" ],
       [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", "d7/d49/classvdk__Utils_1_1Vektor3" ]
     ] ],
     [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ],
