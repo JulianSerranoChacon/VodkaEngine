@@ -24,6 +24,7 @@
 */
 var menudata={children:[
 {text:"Página principal",url:"index.html"},
+{text:"Páginas relacionadas",url:"pages.html"},
 {text:"Módulos",url:"modules.html"},
 {text:"Clases",url:"annotated.html",children:[
 {text:"Lista de clases",url:"annotated.html"},
@@ -93,5 +94,4 @@ var menudata={children:[
 {text:"x",url:"functions_vars.html#index_x"},
 {text:"y",url:"functions_vars.html#index_y"}]},
 {text:"typedefs",url:"functions_type.html"},
-{text:"Enumeraciones",url:"functions_enum.html"},
-{text:"Funciones relacionadas",url:"functions_rela.html"}]}]}]}
+{text:"Enumeraciones",url:"functions_enum.html"}]}]}]}

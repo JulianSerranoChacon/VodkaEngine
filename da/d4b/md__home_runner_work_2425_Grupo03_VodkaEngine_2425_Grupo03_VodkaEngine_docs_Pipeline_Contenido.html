@@ -1,0 +1,381 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VodkaEngine: Pipeline de generación de contenido</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../vke.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">VodkaEngine
+   </div>
+   <div id="projectbrief">Vodka Engine: Motor de videojuegos desarrollado como parte de la asignatura Proyectos III en el grado de Desarrollo de Videojuegos de la UCM 24/25</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('../../',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html','../../'); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Pipeline de generación de contenido </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><em>Tabla resumen del pipeline para juegos, organizado por tipo de contenido y fase</em></p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"><b>FASE</b>   </th><th class="markdownTableHeadNone"><b>ARTE 2D</b>   </th><th class="markdownTableHeadNone"><b>MODELADO/</b><br  />
+<br  />
+<b>ANIMACIÓN</b>   </th><th class="markdownTableHeadNone"><b>SCRIPTING</b>   </th><th class="markdownTableHeadNone"><b>DOCUMENTACIÓN</b>    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Preproducción</b>   </td><td class="markdownTableBodyNone">Definición del estilo visual en el GDD. Bocetos de texturas y elementos 2D.   </td><td class="markdownTableBodyNone">Diseño de modelos 3D y animaciones en el GDD.   </td><td class="markdownTableBodyNone">Definición de mecánicas y comportamientos en el GDD.   </td><td class="markdownTableBodyNone">Estructura inicial de la documentación en el GDD.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Creación</b>   </td><td class="markdownTableBodyNone">Creación manual con Photoshop o recursos de internet (OpenGameArt, etc.).   </td><td class="markdownTableBodyNone">Modelado en Blender o descarga de Sketchfab. Animaciones en Mixamo.   </td><td class="markdownTableBodyNone">Escritura de scripts en Lua usando un IDE compatible.   </td><td class="markdownTableBodyNone">Redacción de documentación técnica y de diseño.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Formato de salida</b>   </td><td class="markdownTableBodyNone">Texturas en formato .png.   </td><td class="markdownTableBodyNone">Modelos en .mesh, animaciones en .mesh o .skeleton.   </td><td class="markdownTableBodyNone">Scripts en archivos .lua.   </td><td class="markdownTableBodyNone">Documentación en formato Doxygen.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Integración</b>   </td><td class="markdownTableBodyNone">Importación al módulo de renderizado (OGRE).   </td><td class="markdownTableBodyNone">Importación al motor para renderizado y animación (OGRE).   </td><td class="markdownTableBodyNone">Procesamiento por el módulo de scripting y traducción a C + +.   </td><td class="markdownTableBodyNone">Automatización de la generación de documentación mediante GitHub Actions.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Herramientas</b>   </td><td class="markdownTableBodyNone">Photoshop, Polyhaven, OpenGameArt.   </td><td class="markdownTableBodyNone">Blender, Mixamo, Sketchfab.   </td><td class="markdownTableBodyNone">IDE compatible con Lua (Visual Studio Code, etc.).   </td><td class="markdownTableBodyNone">Doxygen, GitHub Actions.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Control de calidad</b>   </td><td class="markdownTableBodyNone">Revisión de coherencia visual con el estilo definido.   </td><td class="markdownTableBodyNone">Verificación de animaciones y modelos en el motor.   </td><td class="markdownTableBodyNone">Pruebas de funcionalidad y depuración de scripts.   </td><td class="markdownTableBodyNone">Revisión de la documentación generada y actualización constante.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Automatización</b>   </td><td class="markdownTableBodyNone">No aplica.   </td><td class="markdownTableBodyNone">No aplica.   </td><td class="markdownTableBodyNone">No aplica.   </td><td class="markdownTableBodyNone">Automatización de la generación de documentación con Doxygen y GitHub Actions.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Notas adicionales</b>   </td><td class="markdownTableBodyNone">Texturas pueden ser reutilizadas o modificadas según necesidades del juego.   </td><td class="markdownTableBodyNone">Animaciones y modelos pueden requerir ajustes para optimización.   </td><td class="markdownTableBodyNone">Los scripts deben ser compatibles con el módulo de scripting del motor.   </td><td class="markdownTableBodyNone">La documentación debe ser clara y estar vinculada a una página web para consulta.   </td></tr>
+</table>
+<p><em>Tabla resumen del pipeline para el motor, organizado por tipo de contenido y fase</em></p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"><b>FASE</b>   </th><th class="markdownTableHeadNone"><b>PREPRODUCCIÓN</b>   </th><th class="markdownTableHeadNone"><b>ORG. DEL GRUPO</b>   </th><th class="markdownTableHeadNone"><b>ORG. DEL PROYECTO</b>   </th><th class="markdownTableHeadNone"><b>DOCUMENTACIÓN</b>    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Descripción</b>   </td><td class="markdownTableBodyNone">Diseño de la arquitectura del motor, división de módulos y componentes.   </td><td class="markdownTableBodyNone">División en equipos de 2-4 personas para desarrollar módulos específicos del motor.   </td><td class="markdownTableBodyNone">Estructura de directorios y automatización de la organización del proyecto.   </td><td class="markdownTableBodyNone">Generación de documentación automática y vinculación a una página web.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Actividades clave</b>   </td><td class="markdownTableBodyNone">- Diseño de módulos (Render, Física, UI, Sonido, Scripting, EC).<br  />
+<br  />
+- Definición de wrappers y componentes.   </td><td class="markdownTableBodyNone">- Weekly meetings para revisar avances.<br  />
+<br  />
+- División de trabajo en sprints.   </td><td class="markdownTableBodyNone">- Creación de directorios (Dependencias, Src, Tmp, Projects, Bin, Libs).<br  />
+<br  />
+- Automatización de organización de carpetas mediante scripts.   </td><td class="markdownTableBodyNone">- Uso de Doxygen para documentación automática.<br  />
+<br  />
+- Vinculación de la documentación a una página web.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Herramientas</b>   </td><td class="markdownTableBodyNone">- Diseño de arquitectura en documentos o diagramas.   </td><td class="markdownTableBodyNone">- GitHub para control de versiones.<br  />
+<br  />
+- GitHub Actions para verificación de compilación.   </td><td class="markdownTableBodyNone">- Scripts para automatización de carpetas y compilación.<br  />
+<br  />
+- Visual Studio para gestión de proyectos.   </td><td class="markdownTableBodyNone">- Doxygen para generación de documentación.<br  />
+<br  />
+- GitHub Actions para automatización de la documentación.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Resultados</b>   </td><td class="markdownTableBodyNone">- Arquitectura inicial del motor con módulos definidos.   </td><td class="markdownTableBodyNone">- Equipos organizados y trabajo distribuido eficientemente.   </td><td class="markdownTableBodyNone">- Estructura de directorios clara y automatizada.   </td><td class="markdownTableBodyNone">- Documentación técnica actualizada y accesible en línea.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Notas adicionales</b>   </td><td class="markdownTableBodyNone">- La arquitectura está sujeta a cambios durante el desarrollo.   </td><td class="markdownTableBodyNone">- Cada equipo es responsable de documentar su código y explicar avances en reuniones.   </td><td class="markdownTableBodyNone">- Los directorios Bin y Libs contienen ejecutables y bibliotecas necesarias para el motor.   </td><td class="markdownTableBodyNone">- La documentación debe ser clara y mantenerse actualizada durante todo el desarrollo.   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md57"></a>
+&lt;strong&gt;1-Motor&lt;/strong&gt;</h1>
+<h2><a class="anchor" id="autotoc_md58"></a>
+&lt;strong&gt;1.1-Preproducción:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Diseño de arquitectura</b></li>
+</ul>
+<p>Antes de comenzar el desarrollo se hará un diseño de la arquitectura del propio motor, dividiendo los módulos necesarios y planteando distintos componentes y wrappers necesarios para el funcionamiento del motor, todo ello estando abierto al cambio una vez iniciado el desarrollo.</p>
+<h2><a class="anchor" id="autotoc_md59"></a>
+&lt;strong&gt;1.2-Organización del grupo&lt;/strong&gt;</h2>
+<ul>
+<li><b>División en equipos</b></li>
+</ul>
+<p>En el grupo se harán equipos de entre 2 y 4 personas los cuales desarrollarán e implementarán los distintos módulos, wrappers y componentes relacionados a cada apartado del motor (Render, Física, UI, Interfaz, Sonido, Scripting, EC).</p>
+<p>Cabe destacar que no todos estos elementos se desarrollarán al mismo tiempo, ni tampoco tendrán el mismo peso, por lo que un equipo puede que desarrolle dos de ellos en distintas fechas. Estos grupos iran cambiando de integrantes en fución de las necesidades del equipo y de los módulos.</p>
+<ul>
+<li><b>Weekly meetings y división de trabajo dentro del equipo</b></li>
+</ul>
+<p>Cada equipo deberá repartir el trabajo entre sus miembros durante sprints. Está división del trabajo es individual en cada equipo y externa al resto de equipos. Se define la unidad del sprint en 1 semana por sprint.</p>
+<p>No obstante un día a la semana los equipos deberán explicar al resto de integrantes del grupo las implementaciones que hayan realizado durante esa semana, tanto diciendo que han desarrollado como explicando su funcionamiento por encima si fuese necesario para la comprensión del resto del equipo. A esto le acompañará una correcta documentación del código que deberá ser observada por los integrantes del equipo.</p>
+<ul>
+<li><b>Organización global y GitHub</b></li>
+</ul>
+<p>Se utilizará GitHub como sistema de control de versiones, dividiendo el trabajo del grupo en ramas que representarán cada uno de los módulos anteriormente mencionados. Sin embargo, cabe la posibilidad de usar más de una rama por módulo.</p>
+<p>Por otro lado se usará github actions para automatizar algunos controles sobre la subida de código en todas las ramas, como por ejemplo verificar la compilación exitosa en todas las configuraciones</p>
+<h2><a class="anchor" id="autotoc_md60"></a>
+&lt;strong&gt;1.3-Organización del proyecto&lt;/strong&gt;</h2>
+<ul>
+<li><b>Directorios</b></li>
+</ul>
+<p>Para el motor se crearán distintos Directorios con objetivos específicos. Dichas Directorios son:</p>
+<ul>
+<li>Dependencias: en este directorio se encontrará el código fuente de los distintos deployments que utilicemos para el desarrollo de los módulos del motor.</li>
+<li>Src: directorio donde se crearan los distintos .cpp y .h referentes al proyecto.</li>
+<li>Tmp: directorio donde se enviaran los archivos generados por VS los cuales deban ser eliminados para el lanzamiento final del motor y los juegos.</li>
+<li>Projects: directorio que contendrá los datos de la solución de VS, siendo estos el .vcxproj, el .filters y el .user.</li>
+<li>Bin: directorio donde se encontrarán los ejecutables en los distintos sistemas y configuraciones, en él también se podrá encontrar una subcarpeta de assets que serán utilizados en los distintos juegos.</li>
+<li>Libs: directorio en el cual se localizaron las libs necesarias para los distintos módulos del motor. Cabe destacar que están libs no son las creadas por el equipo, por lo que la carpeta internamente no estará subdividida al no ser consultada por los miembros del equipo.</li>
+<li>Bats: directorio que contiene todos los .bat de compilación automática tanto de dependencias como del motor.</li>
+<li><b>Automatización</b></li>
+</ul>
+<p>Más adelante se usará un script automatizado para la organización de carpetas del juego, incluyendo en la carpeta correspondiente los .h que sean necesarios del motor, así como los .lib, y generando una carpeta con el ejecutable del motor,las dll del motor y la dll del juego para poder ejecutar correctamente el juego.</p>
+<h2><a class="anchor" id="autotoc_md61"></a>
+&lt;strong&gt;1.4-Documentación del código&lt;/strong&gt;</h2>
+<p>Para la documentación del código, se usará <b>doxygen</b>, una herramienta mediante la cual siguiendo unos criterios en los comentarios se puede obtener una documentación de calidad y automática del motor al mismo tiempo que se van desarrollando los elementos del mismo. Es posible que también se vincule la documentación a una página web para poder consultar la documentación desde internet.</p>
+<h1><a class="anchor" id="autotoc_md62"></a>
+&lt;strong&gt;2-Juegos&lt;/strong&gt;</h1>
+<h2><a class="anchor" id="autotoc_md63"></a>
+&lt;strong&gt;2.1-Preproducción:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Diseño de juego</b></li>
+</ul>
+<p>Creación del GDD donde se definan todas las mecánicas que se quieran implementar dentro del juego (sujeto a cambios durante el desarrollo), y donde se defina el tipo de estilo visual que tendrá junto con qué historia se va a contar (si es que la tiene y es primordial para el arte).</p>
+<ul>
+<li><b>Diseño de niveles</b></li>
+</ul>
+<p>Creación de bocetos de la estructura de los niveles sobre cómo el jugador los puede recorrer, qué enemigos se posicionan en qué parte del mapa, y qué ítems se posicionan en el mapa del nivel. Además de definir en estos las condiciones de victoria y derrota para ver cómo el jugador se puede pasar el juego.</p>
+<p><a href="https://app.dungeonscrawl.com/">https://app.dungeonscrawl.com/</a></p>
+<h2><a class="anchor" id="autotoc_md64"></a>
+&lt;strong&gt;2.2-Organización:&lt;/strong&gt;</h2>
+<p>El <b>equipo se dividirá en dos grupos</b>, cada uno de ellos <b>encargado</b> de desarrollar <b>uno de los juegos</b>.</p>
+<p><b>Entre dichos equipos</b> se asegurará la presencia de <b>al menos uno</b> de los <b>integrantes</b> que hayan <b>desarrollado cada módulo del motor</b>, para así asegurar un <b>mayor pulido</b> en cada característica <b>independientemente</b> de los <b>conocimientos generales</b> que tendrá el propio equipo de todos los módulos.</p>
+<p>(Quizá hacer esto?)A pesar de esto se intentará enfocar cada miembro del equipo en implementar en el juego características haciendo uso de los módulos y componentes que no haya hecho el mismo, esto sirviendo como un test final para el motor.</p>
+<h2><a class="anchor" id="autotoc_md65"></a>
+&lt;strong&gt;2.2-Creación de Assets:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Modelos 3D</b></li>
+</ul>
+<p>Se crea el modelo en blender o sacados de internet (mediante páginas como Sketchfab), se exporta en **_.mesh_**, se incluye en la carpeta Assets y <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a> carga la malla en el juego.</p>
+<ul>
+<li><b>Texturas 2D / Imágenes</b></li>
+</ul>
+<p>Se utilizarán recursos sacados de internet, además de crearse manualmente con programas como photoshop, Polyheaven, luego se exportan en formato **_.png,_** y se carga en el módulo correspondiente del motor (UI/Render)</p>
+<ul>
+<li><b>Animaciones</b></li>
+</ul>
+<p>Las animaciones serán sacadas de Internet(p.e : Mixamo) o creadas en blender, se exportan en formato **.mesh** / **.skeleton** y <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a> se encarga de cargarlas</p>
+<ul>
+<li><b>Sonidos</b></li>
+</ul>
+<p>Internet/ sonidos propios que se exportan en formato **_.mp3, .ogg_** y los carga el módulo de sonido (<a class="el" href="../../d9/dc6/namespaceFMOD.html">FMOD</a>)</p>
+<ul>
+<li><b>Webs de donde sacar assets</b></li>
+</ul>
+<p><a href="https://opengameart.org/">https://opengameart.org/</a></p>
+<p><a href="https://free3d.com/3d-models/blender">https://free3d.com/3d-models/blender</a></p>
+<p><a href="https://sketchfab.com/feed">https://sketchfab.com/feed</a></p>
+<h1><a class="anchor" id="autotoc_md66"></a>
+Cómo exportar de Blender a Ogre</h1>
+<ul>
+<li>1- Primero bajarse el siguiente repo de github: <a href="https://github.com/OGRECave/blender2ogre">https://github.com/OGRECave/blender2ogre</a></li>
+<li>2- Coger la carpeta io_ogre del repo y ponerla en el directorio de tu instalación de <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a> en <code>/scripts/addons_core</code> <br  />
+</li>
+<li>3- Hacer doble clic en el .bat compilarToolsOgre.bat y copiar el XMLConverter.exe que ha sacado y moverlo a un lugar seguro. Además necesitas el OgreMain.dll en version release en la misma ubicacion que el XMLConverter.</li>
+<li>4- En blender, entrar a <code>Edit &gt; Preferences &gt; Add-Ons</code> y activar el addon de <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a>. Además en su configuración en la sección <code>OGRETOOLS_XML_CONVERTER</code> ponemos la ubicación de nuestro XMLConverter.exe <br  />
+</li>
+<li>5- Ahora queda exportar, importante notar que si son varios meshes exportará como varios meshes por lo que se debe hacer varios CTRL-J para unirlo todo a un solo mesh antes. <br  />
+ Al hacer CTRL-J es importante que compartan nombre de UV MAP, sino se rompen los UV de textura y salen mal, se puede comprobar el nombre en la sección UV maps en el símbolo del triangulo verde al seleccionar objeto. Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre.</li>
+<li>6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md67"></a>
+Cómo exportar de Unity a Ogre</h1>
+<ul>
+<li>1- En el package manager de unity bajarse el paquete <code>fbx exporter</code></li>
+<li>2- Meter todo el modelo en un GameObject padre, hacer doble clic en él y darle a export as fbx. En el ajuste de <code>export format</code> poner binary en vez de ascii.</li>
+<li>3- Arrastrar el fbx a blender y hacer el mismo procedimiento que arriba.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md68"></a>
+&lt;strong&gt;2.3-Integración con el motor:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Importación de assets</b></li>
+</ul>
+<p>Dependiendo del módulo del motor a usar (renderizado, sonido, etc), los assets se importarán al formato que el módulo pueda usar, una vez esté el módulo del motor terminado.</p>
+<h2><a class="anchor" id="autotoc_md69"></a>
+&lt;strong&gt;2.4-Programación de gameplay:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Scripting</b></li>
+</ul>
+<p>Se crean los script en cualquier IDE que soporte lua, serán procesados por el módulo de scripting y traducidos a código en c++</p>
+<h2><a class="anchor" id="autotoc_md70"></a>
+&lt;strong&gt;2.5-Edición/Creación de escenas:&lt;/strong&gt;</h2>
+<p>Las escenas del juego se editaran usando el editor de unity (versión por definir) colocando objetos 3D con un componente que guardará la información que nos interese para el motor (componentes, datos de dichos componentes…), luego un script se ocupará de parsear la información para adaptarla a un formato propio, a partir del cual el propio motor ya será capaz de cargar la escena.</p>
+<h2><a class="anchor" id="autotoc_md71"></a>
+&lt;strong&gt;6-Creación de build/instalador:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Debug y Release:</b></li>
+</ul>
+<p>Tendremos dos carpetas para almacenar las build de debug y release, y dentro de cada una la versión 32 bits y 64 bits.</p>
+<h2><a class="anchor" id="autotoc_md72"></a>
+&lt;strong&gt;7-Otros apuntes&lt;/strong&gt;</h2>
+<p>El motor estará preparado para poder usar carga en “caliente” de los juegos, evitando la carga innecesaria de las .dll del motor entre varias ejecuciones del juego, recompilando solo el código del juego.</p>
+<p>Para la compilación automática , se subirán todos los archivos de código fuente tanto del motor como de las dependencias del motor al repositorio. El script se encargará de compilar primero todas las dependencias y después los módulos del motor, en sus correspondientes carpetas para dejar la configuración lista para el programador.</p>
+<h2><a class="anchor" id="autotoc_md73"></a>
+&lt;strong&gt;8-Creacion y cargado de Componentes&lt;/strong&gt;</h2>
+<p>En este punto vamos a ver como crear, guardar y cargar un componente en el motor de VodkaEngine.</p>
+<p>1º Creacion del componente</p>
+<p><img src="../../img\declaracionComponente.png" alt="alt text" class="inline"/></p>
+<p>Un Componente debe tener las siguientes caracteristicas obligatoriamente.</p>
+<p>La primera es heredar de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html" title="clase principal de la que heredaran todos los componentes">vdk_EC::Component</a></p>
+<p>La segunda es hacer un override de initSerializedFirlds, en donde se debe declarar la inicializacion, pasando de un unordermap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar a <img src="../../img\casteoIntermedio.png" alt="alt text" class="inline"/></p>
+<p>En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.</p>
+<p>La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.</p>
+<p>2º Declaracion en el bucle principal</p>
+<p>Una vez tienes tu componente montado debes registrarlo para el correcto funcionamiento.</p>
+<p>Para ello dentro de la clase BasicComponentsMain.cpp en el metodo registerEngineComponents() añade la siguiente linea de codigo con tu componente concreto.</p>
+<p><img src="../../img\registrarComponente.png" alt="alt text" class="inline"/></p>
+<p>Es importante que no borres el registro del resto de componentes o fallaran. (Ese es el error que sale del gameObject, <a class="el" href="../../d6/d0b/classTestComponent.html">TestComponent</a> no estaba declarado ahi y por tanto aparecia ese error al no reconocerse el componente.) <img src="../../img\errorFaltaDeRegistro.png" alt="alt text" class="inline"/></p>
+<p>3º 'Momentaneo' Harcodear el componente en la escena de prueba</p>
+<p>Ahora mismo no esta implementado el guardado de escenas, por lo tanto se debe harcodear la informacion del componente y las entidades en el fichero .lua. Para ello lo primero es entender cada uno de los campos del fichero:</p>
+<div class="fragment"><div class="line">Scene = {</div>
+<div class="line"> </div>
+<div class="line">    GameObjects = {</div>
+<div class="line"> </div>
+<div class="line">        {</div>
+<div class="line"> </div>
+<div class="line">            name = &quot;GameObjectX&quot;, --Nombre del GameObject</div>
+<div class="line">            isActive = true, --Indica si el gameObject esta activo o no</div>
+<div class="line">            id = 0, --Identificador unico entidad</div>
+<div class="line">    </div>
+<div class="line">            Components = {</div>
+<div class="line">    </div>
+<div class="line">                {</div>
+<div class="line">    </div>
+<div class="line">                    className = &quot;class vdk_EC::MyComponent&quot;, -- Nombre del componente, es importante añadir el class vdk_X:: o no funcionara correctamente el cargado, en un futuro esto se facilitara</div>
+<div class="line">                    isEnable = true, --Indica si el componente debe estar activado al inicio</div>
+<div class="line">                    id = 0, --Identificador unico componente</div>
+<div class="line">    </div>
+<div class="line">                    --Todas las variables las cuales se necesiten para inicializar el componente, esto incluye referencias que por ahora se escribiran en formato string.</div>
+<div class="line"> </div>
+<div class="line">                    --name es el nombre de la variable que se buscara, sirve para diferenciar variables de un mismo tipo pero que representen datos distintos</div>
+<div class="line">                    --value, es el valor con el que se inicializa dicha variable en el componente</div>
+<div class="line">                    --typeX, es el tipo del componente al que se casteara Una vez se cargue. El numero de X se utiliza para los valores complejos, indicando asi el tipo de los datos internos en el, por ejemplo un vector de enteros seria type0=vector type1=int.</div>
+<div class="line"> </div>
+<div class="line">                    --Condiciones especiales</div>
+<div class="line">                        --Los vectores tendran en value una tabla con valores en lugar de un valor</div>
+<div class="line">                        --Los map y unorderedMap tendran en value una tabla en la que se indique esplicitamente el name (key) y el value</div>
+<div class="line">                        --Los structs deben definir para cada valor en el value su name, value y type, casi como si se declarara todo desde 0</div>
+<div class="line">                    initializationVariables = {</div>
+<div class="line">    </div>
+<div class="line">                        {name = &quot;velocity&quot;, value = 22.432, type0 = &quot;float&quot; }, </div>
+<div class="line">                        {name = &quot;name&quot;, value = &quot;nombreCosa&quot;, type0 = &quot;string&quot;},</div>
+<div class="line">                        {name = &quot;isReady&quot;, value = false, type0 = &quot;bool&quot;},</div>
+<div class="line">                        {name = &quot;jumpForce&quot;, value = 3, type0 = &quot;int&quot;},</div>
+<div class="line">                        {name = &quot;position&quot;, value = {12, 45, 67}, type0 = &quot;vector&quot;, type1 = &quot;int&quot;},</div>
+<div class="line">                        {name = &quot;test&quot;, value = {{4, 6, 7}, {5, 7}, {67}}, type0 = &quot;vector&quot;, type1 = &quot;vector&quot;, type2 = &quot;int&quot;},</div>
+<div class="line">                        {name = &quot;mapTest&quot;, value = {{name = &quot;As&quot;, value = 7}, {name = &quot;Bs&quot;, value = 8}}, type0 = &quot;map&quot;, type1 = &quot;int&quot;},</div>
+<div class="line">                        {name = &quot;characteristics&quot;, value = { {name = &quot;high&quot;, value = 5, type0 = &quot;int&quot;},{name = &quot;armPosition&quot;, value = {4, 6, 7}, type0 = &quot;vector&quot;, type1 = &quot;int&quot;}}, type0 = &quot;struct&quot;}</div>
+<div class="line">    </div>
+<div class="line">                    }</div>
+<div class="line">    </div>
+<div class="line">                }</div>
+<div class="line">    </div>
+<div class="line">            }</div>
+<div class="line">    </div>
+<div class="line">        }</div>
+<div class="line"> </div>
+<div class="line">    }</div>
+<div class="line">    </div>
+<div class="line"> </div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Una vez entendemos el funcionamiento del fichero ya solo queda crear una nueva instancia y hardcodear los valores segun lo necesitemos. Una vez acabado este paso deberia funcionar perfectamente el cargado del componente establecido. Si no funcionase revisar la consola en busca de errores comunes (Fallo al escribir un nombre, tipo a castear no implementado en el casteo, ruta erronea del archivo, Componente no registrado...).</p>
+<p>Si no se es capaz de detectar el bug contactar con Adrian o Samuel en su defecto.</p>
+<p>Para mas informacion revisar el MyComponent en la clase <a class="el" href="../../d1/d21/EC__Main_8h_source.html">EC_Main.h</a> en donde esta declarado.</p>
+<h1><a class="anchor" id="autotoc_md74"></a>
+&lt;strong&gt;3-Deployment&lt;/strong&gt;</h1>
+<p>Platform-Specific Builds: Windows.</p>
+<p>Version Control: Git</p>
+<p>Dependencias de render: OGRE</p>
+<p>Dependencias de input: SDL2</p>
+<p>Dependencias de interfaz: SDL2</p>
+<p>Dependencias de físicas: PHYSX</p>
+<p>Dependencias de sonido: <a class="el" href="../../d9/dc6/namespaceFMOD.html">FMOD</a></p>
+<p>Project Management: GitHub Proyects, Discord.</p>
+<p>Documentación: Doxygen (Automatizada através de github actions)</p>
+<h1><a class="anchor" id="autotoc_md75"></a>
+&lt;strong&gt;4-Modulo gameTest&lt;/strong&gt;</h1>
+<p>El modulo gameTest es un modulo provisional para agilizar y facilitar el testeo del motor en la propia solucion de VS del motor.</p>
+<p>En este modulo estarán todos los componentes de testeo que necesiten usar todas las ramas, con lo cual no debería haber conflictos ya que cada rama tiene sus clases que tienen nombres distintos.</p>
+<p>En el main del modulo, tiene que haber un metodo register component (implementado en el cpp), el cual incluye todos los componentes de testeo y llama al correspondiente registerComponent, para registrar cada componente en la componentFactory</p>
+<p>Ademas en la carpeta assets/scenes/ estarán todas las escenas de testing, siguiendo el formato especificado en el sceneLoader, la idea es que cada rama tenga una escena distinta</p>
+<p>Con respecto al formato del scene loader, cabe destacar que el nombre del tipo de componente especificado en los ficheros .lua, debe ser exactamente el devuelto por "typeid(T).name()", donde T es el tipo de componente</p>
+<p>En la carpeta build hay un archivo vdk_engine.cfg , el cual tiene variables de configuracion del motor, entre las cuales se encuentra el nombre de la escena inicial, cada rama tendra que indicar el nombre de su escena en este fichero </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>

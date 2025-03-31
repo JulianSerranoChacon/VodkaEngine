@@ -1,8 +1,8 @@
 var classvdk__sound_1_1VDK__Channel =
 [
-    [ "VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#a8c3224d54947ebe514761e57bbece86e", null ],
-    [ "VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#abcbc79effdb08fc2999eb5aeca94e9b8", null ],
-    [ "~VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#a3bcccffacfd1551d90cffee36236414b", null ],
-    [ "channelVolume", "d9/d71/classvdk__sound_1_1VDK__Channel.html#ad74810777d3a226d624ef7359d071097", null ],
-    [ "pauseChannel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#a78a4224f0ae9c99a9c1cc3926c354c85", null ]
+    [ "VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#a522e229c97d572036534b7aaf633a637", null ],
+    [ "VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#aadef592792549afbee740725a215fe0e", null ],
+    [ "~VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#afba055e8080cb2fa83b13b09c36f3a79", null ],
+    [ "channelVolume", "d9/d71/classvdk__sound_1_1VDK__Channel.html#ac72edc3cfca8b390708232c5adf1ff2d", null ],
+    [ "pauseChannel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#a615d3df591d7039c767f056b54b864d9", null ]
 ];

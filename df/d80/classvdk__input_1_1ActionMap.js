@@ -1,24 +1,24 @@
 var classvdk__input_1_1ActionMap =
 [
-    [ "eButtonAxis", "df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256c", [
-      [ "LEFT_STICK", "df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256cabcf59fe9ee049f6f98b006fdeb561608", null ],
-      [ "RIGHT_STICK", "df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256ca9db352d269e5eb7d00365ab2f6e985b3", null ],
-      [ "LEFT_TRIGGER", "df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256ca87cefa1bf6e203cee834747ea138e766", null ],
-      [ "RIGT_TRILGGER", "df/d80/classvdk__input_1_1ActionMap.html#a57abc39c6042abdac1366c9a45af256ca9b2340fd4ab54eb21a843b33f57b28c0", null ]
+    [ "eButtonAxis", "df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5d", [
+      [ "LEFT_STICK", "df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5dabcf59fe9ee049f6f98b006fdeb561608", null ],
+      [ "RIGHT_STICK", "df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5da9db352d269e5eb7d00365ab2f6e985b3", null ],
+      [ "LEFT_TRIGGER", "df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5da87cefa1bf6e203cee834747ea138e766", null ],
+      [ "RIGT_TRILGGER", "df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5da9b2340fd4ab54eb21a843b33f57b28c0", null ]
     ] ],
-    [ "ActionMap", "df/d80/classvdk__input_1_1ActionMap.html#a5744908aef1ac97901e96d09eeeb7cd3", null ],
-    [ "~ActionMap", "df/d80/classvdk__input_1_1ActionMap.html#a48262170c90f332f145d47a70d2e9c3f", null ],
-    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#ad156549df4ac1b74af5765aa267ddc3b", null ],
-    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#ac52ff2d9004cfd641f68b917cfe73716", null ],
-    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#a7fa49af08122a6ef173300753400399a", null ],
-    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#a9671d16549080c17f3f3e1348a2e3765", null ],
-    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#a7771141bcca60f86c22cd9d56e56c4ac", null ],
-    [ "getAction", "df/d80/classvdk__input_1_1ActionMap.html#a07dc8c32a740055312e64da650be9f26", null ],
-    [ "removeAction", "df/d80/classvdk__input_1_1ActionMap.html#ac7c83438ae97c8ac737bc612cb6ecd2f", null ],
-    [ "updateActions", "df/d80/classvdk__input_1_1ActionMap.html#af51e7071c18926bda977a158416ff762", null ],
-    [ "updateButton", "df/d80/classvdk__input_1_1ActionMap.html#ab57a781da19ebf1a24d2a24877b66a12", null ],
-    [ "updateControllerAxis", "df/d80/classvdk__input_1_1ActionMap.html#ac3f6c07d2582ed90f91973f998aeee0a", null ],
-    [ "updateControllerButton", "df/d80/classvdk__input_1_1ActionMap.html#a0a1dcbcc50e3a57a4adef01894cb2199", null ],
-    [ "updateKey", "df/d80/classvdk__input_1_1ActionMap.html#a3cd75f767978d12c47a6c6606c9edc88", null ],
-    [ "updateMouseMotion", "df/d80/classvdk__input_1_1ActionMap.html#a3ec3342d1966097e02fb89fd6313ae33", null ]
+    [ "ActionMap", "df/d80/classvdk__input_1_1ActionMap.html#a9176ecc5cc756d62e59089552e03c719", null ],
+    [ "~ActionMap", "df/d80/classvdk__input_1_1ActionMap.html#a11218324c9ac3d6f2b6b60b5a6fa8d16", null ],
+    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#af3d46b6afa5f37c8af8d2912f19308a2", null ],
+    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#aa49040f98f1b9c5c1ff9640fc20ce762", null ],
+    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#a3b9d1c54e14f336397322002a750ef56", null ],
+    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#a613c8e9e47b5003b00e807a56648b422", null ],
+    [ "bindAction", "df/d80/classvdk__input_1_1ActionMap.html#a9530c2688110ad6442616fd82f9a6f0d", null ],
+    [ "getAction", "df/d80/classvdk__input_1_1ActionMap.html#a389e17770cc1965a27b61fb5fc969fd3", null ],
+    [ "removeAction", "df/d80/classvdk__input_1_1ActionMap.html#ab04ab01d7e5a30cf860aa19f8a902a7e", null ],
+    [ "updateActions", "df/d80/classvdk__input_1_1ActionMap.html#a1aeea95493e6f5d814b9ae40575fac52", null ],
+    [ "updateButton", "df/d80/classvdk__input_1_1ActionMap.html#ad7f82e9dd6cddfd6a8e4bf038bc75c4a", null ],
+    [ "updateControllerAxis", "df/d80/classvdk__input_1_1ActionMap.html#a789b8d146d3de625a12ecf490d2cdb6b", null ],
+    [ "updateControllerButton", "df/d80/classvdk__input_1_1ActionMap.html#a7cdaff7d13675ad457649c3d780d9b04", null ],
+    [ "updateKey", "df/d80/classvdk__input_1_1ActionMap.html#a34199461c1c2565f0e6f3860c9444529", null ],
+    [ "updateMouseMotion", "df/d80/classvdk__input_1_1ActionMap.html#a777ab54a4820c7275ca5957ad9613e36", null ]
 ];

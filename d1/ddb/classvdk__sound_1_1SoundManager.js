@@ -1,12 +1,12 @@
 var classvdk__sound_1_1SoundManager =
 [
-    [ "addChannelGroup", "d1/ddb/classvdk__sound_1_1SoundManager.html#a9c5ceb6be5869b6f0e03cc87caa49774", null ],
-    [ "addSound", "d1/ddb/classvdk__sound_1_1SoundManager.html#a9875be05b13017e79eb83bf4c723a230", null ],
-    [ "channelGroupVolume", "d1/ddb/classvdk__sound_1_1SoundManager.html#a0f34f0ce6f986027db92c432cee67369", null ],
-    [ "close", "d1/ddb/classvdk__sound_1_1SoundManager.html#a508d70caea637e24c4327eaf02b4966d", null ],
-    [ "getInstance", "d1/ddb/classvdk__sound_1_1SoundManager.html#a86b5a9ae356d646bc5c60772daf3d2d1", null ],
-    [ "init", "d1/ddb/classvdk__sound_1_1SoundManager.html#a73769ca9fb34a276ae93ff08bc0bac71", null ],
-    [ "pauseGroup", "d1/ddb/classvdk__sound_1_1SoundManager.html#a6e7f238d99cc10805c5411a8d14f1737", null ],
-    [ "playSound", "d1/ddb/classvdk__sound_1_1SoundManager.html#a66c600594c923b6e12f47c507bf4490c", null ],
-    [ "update", "d1/ddb/classvdk__sound_1_1SoundManager.html#ac136df490448073d1a7bd8053137eddb", null ]
+    [ "addChannelGroup", "d1/ddb/classvdk__sound_1_1SoundManager.html#a98ebcc209d17277f5384c4961dabdaf3", null ],
+    [ "addSound", "d1/ddb/classvdk__sound_1_1SoundManager.html#a5561525626405b402107dfe1e5be1789", null ],
+    [ "channelGroupVolume", "d1/ddb/classvdk__sound_1_1SoundManager.html#a06fb168fd3468816533e01a88c367d8b", null ],
+    [ "close", "d1/ddb/classvdk__sound_1_1SoundManager.html#a5ae591df94fc66ccb85cbb6565368bca", null ],
+    [ "getInstance", "d1/ddb/classvdk__sound_1_1SoundManager.html#ab350faabbfa5f9aeef67d94496639673", null ],
+    [ "init", "d1/ddb/classvdk__sound_1_1SoundManager.html#a02fd73d861ef2e4aabb38c0c9ff82947", null ],
+    [ "pauseGroup", "d1/ddb/classvdk__sound_1_1SoundManager.html#ac2edb6e1b7d61904f868c5551737d9b0", null ],
+    [ "playSound", "d1/ddb/classvdk__sound_1_1SoundManager.html#ab3cae2bc778607b593d026b4b8d87c4b", null ],
+    [ "update", "d1/ddb/classvdk__sound_1_1SoundManager.html#ac5c54df7ed3b930268c8d7752c101725", null ]
 ];

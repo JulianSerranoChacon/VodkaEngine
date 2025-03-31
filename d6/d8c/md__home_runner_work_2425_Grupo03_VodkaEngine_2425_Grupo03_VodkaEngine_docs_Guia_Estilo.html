@@ -1,0 +1,385 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VodkaEngine: GUIA DE ESTILO</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../vke.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">VodkaEngine
+   </div>
+   <div id="projectbrief">Vodka Engine: Motor de videojuegos desarrollado como parte de la asignatura Proyectos III en el grado de Desarrollo de Videojuegos de la UCM 24/25</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('../../',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html','../../'); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">GUIA DE ESTILO </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1><a class="anchor" id="autotoc_md21"></a>
+1. Lenguaje</h1>
+<p>Se usará el inglés para nombres de clases, métodos, funciones y variables junto a todo lo referente a la programación Se usará el español para los comentarios, no obstante se evitaran caracteres especiales comunes al lenguaje, mediante omisión o sustitución: Tildes: total omisión de estas <b>…</b>: se sustituirá por etc. <b>Ñ</b>: se sustituirá por ny</p>
+<h1><a class="anchor" id="autotoc_md22"></a>
+2. Comentarios del código</h1>
+<p>Para los comentarios externos al interior de las funciones y métodos usaremos el formato doxygen <code>/***/</code> ya que nos permitirá generar una página donde poder leer la documentación de la API del motor de manera más fácil. Los comentarios se harán en el archivo .h de la clase</p>
+<h2><a class="anchor" id="autotoc_md23"></a>
+Cómo comentar para que doxygen lo reconozca:</h2>
+<h3><a class="anchor" id="autotoc_md24"></a>
+Comentarios de Función:</h3>
+<div class="fragment"><div class="line"><span class="comment">/*</span></div>
+<div class="line"><span class="comment">* @brief Suma dos números enteros.</span></div>
+<div class="line"><span class="comment">* </span></div>
+<div class="line"><span class="comment">* Esta función toma dos números enteros y devuelve su suma.</span></div>
+<div class="line"><span class="comment">* </span></div>
+<div class="line"><span class="comment">* @param a Primer número entero.</span></div>
+<div class="line"><span class="comment">* @param b Segundo número entero.</span></div>
+<div class="line"><span class="comment">* @return La suma de los dos números.</span></div>
+<div class="line"><span class="comment">*/</span></div>
+<div class="line">  <span class="keywordtype">int</span> sumar(<span class="keywordtype">int</span> a, <span class="keywordtype">int</span> b) {</div>
+<div class="line">  <span class="keywordflow">return</span> a + b;</div>
+<div class="line">  }</div>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md25"></a>
+Comentarios de Clase:</h3>
+<div class="fragment"><div class="line">  <span class="comment">/*</span></div>
+<div class="line"><span class="comment">* @brief Una clase de ejemplo.</span></div>
+<div class="line"><span class="comment">* </span></div>
+<div class="line"><span class="comment">* Esta clase es un ejemplo de cómo documentar una clase con Doxygen.</span></div>
+<div class="line"><span class="comment">  */</span></div>
+<div class="line">  <span class="keyword">class </span>Ejemplo {</div>
+<div class="line">  <span class="keyword">public</span>:</div>
+<div class="line">  <span class="comment">/*</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">  * @brief Constructor por defecto.</span></div>
+<div class="line"><span class="comment">    */</span></div>
+<div class="line">    Ejemplo();</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/*</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">  * @brief Imprime un mensaje.</span></div>
+<div class="line"><span class="comment">  * </span></div>
+<div class="line"><span class="comment">  * @param mensaje El mensaje a imprimir.</span></div>
+<div class="line"><span class="comment">    */</span></div>
+<div class="line">    <span class="keywordtype">void</span> imprimir(<span class="keyword">const</span> std::string&amp; mensaje);</div>
+<div class="line">    };</div>
+<div class="line">    Comentarios de Variable:</div>
+<div class="line">    <span class="keywordtype">int</span> contador; </div>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md26"></a>
+Comentar dentro de métodos/funciones:</h2>
+<p>Comentarios de variables locales:</p>
+<div class="fragment"><div class="line"><span class="comment">//Contador para la repetición del bucle while encargado de…</span></div>
+<div class="line"><span class="keywordtype">int</span> n</div>
+</div><!-- fragment --><p>Comentarios para indicar final de estructura: estos solo se realizaran en caso de un gran número de estructuras anidadas que puedan conllevar confusión.</p>
+<div class="fragment"><div class="line"><span class="keywordflow">while</span>(...){</div>
+<div class="line">…</div>
+<div class="line">} <span class="comment">//WHILE</span></div>
+</div><!-- fragment --><p>Comentarios para definir bloque de código complejo:</p>
+<div class="fragment"><div class="line"><span class="comment">/*</span></div>
+<div class="line"><span class="comment">*Este código sirve para…</span></div>
+<div class="line"><span class="comment">*Qué hace mediante el uso de…</span></div>
+<div class="line"><span class="comment">*Con el objetivo final de…</span></div>
+<div class="line"><span class="comment">*/</span></div>
+<div class="line"><span class="keywordflow">while</span>(){</div>
+<div class="line">…</div>
+<div class="line">}</div>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md27"></a>
+3. Espaciado</h1>
+<p>El espacio que se reservara seguirá el siguiente criterio:</p>
+<ul>
+<li><b>Espaciado entre variables de clase</b>: se definirá una variable por línea, sin dejar ningún espacio entre ellas</li>
+<li><b>Espaciado entre métodos</b>: Entre los distintos métodos se dejará un espacio de una línea respecto al método siguiente o en su defecto el inicio del comentario del método siguiente.</li>
+<li><b>Espaciado entre estructuras</b>: Se dejará un espacio de una línea entre los fragmentos de instrucciones que no estén relacionados entre sí.</li>
+<li><b>Espaciado dentro de estructuras</b>: la siguiente línea tras una apertura de <code>{</code> añadirá un nivel de indentación a excepción de los espacios de nombres</li>
+<li><b>Espaciado por rebase de caracteres</b>: si una línea rebasa los 100 caracteres esta se dividirá, dejando en la segunda tanto espacio a la izquierda como espacio hubiera al inicio de la declaración de dicha parte. Por ejemplo:</li>
+</ul>
+<div class="fragment"><div class="line">miMetodo(<span class="keywordtype">int</span> a, <span class="keywordtype">int</span> b,</div>
+<div class="line">        <span class="keywordtype">int</span> c)</div>
+</div><!-- fragment --><ul>
+<li><b>Espaciado entre caracteres</b>: se dejará un espacio en blanco entre cada caracter de operación y los valores y variables, por ejemplo:</li>
+</ul>
+<div class="fragment"><div class="line">a = b + 2</div>
+</div><!-- fragment --><ul>
+<li><b>Espaciado en ()</b>: no se dejará ningún espacio entre el nombre de la estructura y el () que la conforma.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md28"></a>
+4. Llaves</h1>
+<p>Las llaves que conforman el inicio de ciertas estructuras seguirán el siguiente criterio: La llave inicial se colocará en la misma línea que la declaración de la estructura y la final se colocará en una línea posterior. Entre las llaves y el código en el interior de una estructura se dejará una línea de espaciado con ambas. En caso de que una estructura solo cuente con una línea en su interior se omitirá el uso de llaves y se pondrá el código en una línea inferior a la declaración con un espacio de un tab respecto a ella.</p>
+<h1><a class="anchor" id="autotoc_md29"></a>
+5. Nomenclaturas</h1>
+<p>Todos los nombres (de cualquier tipo de datos) deberán tener significado, prohibido nombrar variables “cosa”, los nombres deben ser descriptivos y ayudar a entender el código.</p>
+<h2><a class="anchor" id="autotoc_md30"></a>
+Convenciones de nombres</h2>
+<ul>
+<li><b>Variables locales</b>: <em>lower camelcase</em> <code>int unNumero = 0;</code></li>
+<li><b>Variables privadas/protegidas de clase</b>: _ + <em>lower camelcase</em> <code>int _unNumero = 0;</code></li>
+<li><b>Clases/Structs</b>: <em>upper camelcase</em> <code>class UnaClase{...}</code></li>
+<li><b>Funciones</b>: <em>lower camelcase</em> <code>void miFuncion(){...}</code></li>
+<li><b>Namespaces</b>: <em>lower snake case</em> <code>namespace vodka_render{...}</code></li>
+<li><b>Constantes, enums y macros</b>: <em>upper snake case</em><ul>
+<li><code>const int WINDOW_WIDTH = 1080</code></li>
+<li><code>enum class eMiEnum { TIPO_UNO, TIPO_DOS,TIPO_TRES };</code></li>
+<li><code>#define MAX_LIFES 3</code></li>
+</ul>
+</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md31"></a>
+Nombres cortos aceptables:</h2>
+<p>No obstante se pueden utilizar caracteres para variables de uso común índices: i, j, k. contadores: n iteradores: it</p>
+<h2><a class="anchor" id="autotoc_md32"></a>
+Nombres de archivo(código, recursos…)</h2>
+<ul>
+<li><b>Archivos de código</b>: si son archivos de clase, usarán el propio nombre de clase(MiClase.h/MiClase.cpp) con el mismo formato (<em>upper camelcase</em>). Si no son archivos de clase, deberán tener un nombre descriptivo de su contenido</li>
+<li><b>Archivos de recursos</b>: se usará el formato snake case (<em>mi_foto_chula.png</em>), para todos los tipos de archivos (*.mp3 , .png , …*)</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md33"></a>
+6. Variables y Estructuras</h1>
+<h2><a class="anchor" id="autotoc_md34"></a>
+Uso de variables</h2>
+<p>Siempre que se pueda se inicializarán las variables locales una vez declaradas.</p>
+<p>Respecto a las variables empleadas para estructuras de iteración se anima a realizar la declaración del iterador dentro de la declaración del bucle. Para así poder utilizar el mismo nombre de variable en bucles distintos consecutivos (no anidados)</p>
+<div class="fragment"><div class="line"><span class="keywordflow">while</span>(<span class="keywordtype">int</span> i=0){</div>
+<div class="line">    …</div>
+<div class="line">    i++;</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>En la medida de lo posible evitar el uso de variables globales o constantes, solo usarlas con causa justificada.</p>
+<h2><a class="anchor" id="autotoc_md35"></a>
+Uso de enum</h2>
+<p>Se usará <code>enum class</code> para definir los distintos enums dentro del código</p>
+<p>Esto debido a que nos evita conflictos de nombre, nos ayudará a tener el código más legible y además se recomienda su uso desde su implementación en el estándar de C++11</p>
+<h2><a class="anchor" id="autotoc_md36"></a>
+Smart pointers</h2>
+<p>No se usarán smart pointers, teniendo nosotros el control completo de la creación y liberación de memoria, <code>new/delete</code> explícito, siendo responsabilidad del programador liberar la memoria en el momento deseado.</p>
+<h1><a class="anchor" id="autotoc_md37"></a>
+7. Clases</h1>
+<h2><a class="anchor" id="autotoc_md38"></a>
+Uso de clases y structs</h2>
+<p>Se usarán structs para cualquier objeto que se encargue únicamente de almacenar datos(sin ningún tipo de método). Si se necesita implementar métodos, se usarán clases</p>
+<h2><a class="anchor" id="autotoc_md39"></a>
+Uso de herencia</h2>
+<p>Se usará la herencia que sea necesaria (private/protected/public) en cada caso, según las necesidades de la arquitectura, pero por lo general se suele usar public, en casos donde sea necesario usar otro tipo de herencia, comentar y justificar su uso.</p>
+<h2><a class="anchor" id="autotoc_md40"></a>
+Orden de métodos/atributos de las clases</h2>
+<p>Los atributos de las clases se expondrán en orden de accesibiliad a los miembros de la calse por otra externa, vease de lo más publico a los más privados (public/protected/private). Dentro de cada uno de los bloques se escribirá en orden:</p>
+<ol type="1">
+<li>La constructora</li>
+<li>Getters</li>
+<li>Setters</li>
+<li>El resto de métodos</li>
+<li>Variables.</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md41"></a>
+Uso de funciones virtuales</h2>
+<p>Se recomienda muy fuertemente el uso de las palabras reservadas “override” y “final” para indicar respectivamente, cuando una función virtual sobreescribe a una función de una clase padre y cuando una función no será sobreescrita por clases hijas.</p>
+<p><b>Recordatorio</b>: los destructores de clases que tendrán clases hijas, deben ser siempre <code>virtual</code>, de lo contrario puede haber MEMORY LEAKS.</p>
+<h1><a class="anchor" id="autotoc_md42"></a>
+8. Cabeceras y Directivas</h1>
+<h2><a class="anchor" id="autotoc_md43"></a>
+Directiva para evitar la inclusión múltiple</h2>
+<p>Se utilizará la directiva <code>#ifndef/#define/#endif</code> en lugar de la <code>#pragma</code> once en las clases ya que es un formato estandarizado soportado por todos los IDEs cosa que no sucede con la directiva <code>#pragma</code></p>
+<h2><a class="anchor" id="autotoc_md44"></a>
+&lt;tt&gt;#include&lt;/tt&gt;</h2>
+<p>El fichero <code>.cpp</code> contiene la mayoría de los includes, dejando al <code>.h</code> con los mínimos necesarios. Se evitará emplear cabeceras de inclusión generales de las librerías. En su lugar se usarán includes específicos. Vease evitar <code>#include&lt;SDL.h&gt;</code> en favor de <code>#include&lt;SDL_main.h&gt;</code></p>
+<p>Exceptuando los casos en los cuales se necesite incluir un <code>.h</code> para la implementación de alguna función en otro <code>.h</code>, se priorizará el uso de <em>forward declaration</em>.</p>
+<h2><a class="anchor" id="autotoc_md45"></a>
+Orden de inclusiones</h2>
+<p>El orden de las inclusiones junto a los símbolos para su inclusión será el siguiente:</p>
+<ol type="1">
+<li>cabeceras de librerías de C/C++. <code>&lt;&gt;</code></li>
+</ol>
+<ol type="1">
+<li>cabeceras de librerías externas (OGRE, PHYSIX, SDL ...). <code>&lt;&gt;</code></li>
+</ol>
+<ol type="1">
+<li>cabeceras de archivo de proyecto (nuestras propias clases). <code>“”</code></li>
+</ol>
+<ol type="1">
+<li>defines necesarios</li>
+</ol>
+<ol type="1">
+<li>los alias (using que hagan falta)</li>
+</ol>
+<p>Entre cada bloque indicado en el orden de inclusiones se añadirá <b>obligatoriamente</b> al menos un salto de línea para facilitar la diferenciación.</p>
+<p>Es usar <code>&lt;&gt;</code> solo para inclusiones de código que no sea generado por nosotros y <code>“”</code> para el que sí, de esta forma nos será más fácil poder saber y reconocer de donde proceden las dependencias</p>
+<p>Es recomendable añadir comentarios en las inclusiones siempre que ayuden a la legibilidad del código y a la comprensión de las dependencias del fichero.</p>
+<h2><a class="anchor" id="autotoc_md46"></a>
+Uso de &lt;tt&gt;#region&lt;/tt&gt;</h2>
+<p>Se hará uso del <code>#region</code> dentro del código para agrupar metodos y funciones del mismo, siguiendo el criterio de:</p>
+<ul>
+<li>Agrupar métodos y funciones que compartan una misma finalidad y/o estructura, por ejemplo los setters o los getters</li>
+<li>Agrupar métodos y funciones que actúan sobre una misma variable o estructura dentro de una clase, por ejemplo todos los métodos que accedan y editen una lista dentro de una clase. El uso de #region NO sustituye al comentado del código, es sólo una ayuda más.</li>
+</ul>
+<p>El empleo de la directiva <code>#region</code> es con la intención de facilitar la estructuración del código</p>
+<h2><a class="anchor" id="autotoc_md47"></a>
+Uso de alias &lt;tt&gt;using aliasName = original name;&lt;/tt&gt;</h2>
+<p>Se realizará en el ámbito en el que se vayan a usar las variables con el alias, es decir, si se usa para variables o métodos de la clase, que vayan a ser consultados desde fuera, deberán ir en el <code>.h</code> (siempre que sea dentro de una clase y no en el scope global), si se usa para facilitar implementaciones internas de la clase, pueden ir en el <code>.cpp</code></p>
+<h1><a class="anchor" id="autotoc_md48"></a>
+9. &lt;tt&gt;namespace&lt;/tt&gt;</h1>
+<h2><a class="anchor" id="autotoc_md49"></a>
+Uso de &lt;tt&gt;using namespace&lt;/tt&gt;</h2>
+<p>Queda totalmente prohibido usar “using namespace = …” en los ficheros <code>.h</code>.</p>
+<p>En los ficheros <code>.cpp</code>, se permite su uso, siempre y cuando esté bien comentado y teniendo mucho cuidado de no generar conflictos de nombres.</p>
+<h2><a class="anchor" id="autotoc_md50"></a>
+Uso de &lt;tt&gt;namespace&lt;/tt&gt;</h2>
+<p>Usar al menos 1 namespace por módulo, dependiendo del módulo puede ser necesario usar más namespaces internos.</p>
+<p>Los namespaces deberán usarse en los .h así como en los .cpp que contengan implementación de código dentro del namespace</p>
+<h2><a class="anchor" id="autotoc_md51"></a>
+Indentación en &lt;tt&gt;namespace&lt;/tt&gt;</h2>
+<p>No indendar namespaces: El código dentro del namespace no tendrá otro nivel de indentación. Esto se hace ya que la gran parte del código estrá dentro de un namespace y añade un nivel de identación que no aporta a la legibilidad del código.</p>
+<h1><a class="anchor" id="autotoc_md52"></a>
+10. Implementación en &lt;tt&gt;.h&lt;/tt&gt;</h1>
+<p>Se realizan implementaciones en los .h sólo cuando sea estrictamente necesario, por lo general las implementaciones deben ir en los .cpp.</p>
+<p>Se permite esta práctica en los siguientes casos especiales, en los cuales además se debe acompañar de la directiva inline: Getters y setters Métodos simples de menos de 5 líneas no recursivos</p>
+<p>En cuanto a los métodos simples , no se usará en métodos recursivos, que cuenten con un switch o con un bucle, ya que en estos casos es ineficiente para el compilador.</p>
+<h1><a class="anchor" id="autotoc_md53"></a>
+11. Macros</h1>
+<h2><a class="anchor" id="autotoc_md54"></a>
+Uso de macros</h2>
+<p>Se evitará lo máximo posible el uso de las macros, excepto en casos en los que sea estrictamente necesario.</p>
+<p>Se toma como referencia la <a href="https://google.github.io/styleguide/cppguide.html#Friends">guia de estilo de C++ de google</a> realizando ciertas modificaciones que se ajustan al desarrollo de videojuegos</p>
+<h1><a class="anchor" id="autotoc_md55"></a>
+12. Singletons</h1>
+<p>Ejemplo de codigo de singletons basico:</p>
+<p>Nota: init() y close() pueden lanzar excepciones en su creacion/liberacion de recursos segun el caso.</p>
+<div class="fragment"><div class="line"><span class="comment">//.h</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">class </span>SingletonClass{</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">private</span>: </div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">//constructor y destructor privados, es singleton</span></div>
+<div class="line">  SingletonClass() = <span class="keywordflow">default</span>;</div>
+<div class="line">  ~SingletonClass() = <span class="keywordflow">default</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">//inicialiazado en el cpp</span></div>
+<div class="line">  <span class="keyword">static</span> SingletonClass* _instance;</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">public</span>:</div>
+<div class="line">  </div>
+<div class="line">  <span class="keyword">static</span> SingletonClass* getInstance();</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">static</span> <span class="keywordtype">void</span> init();</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">static</span> <span class="keywordtype">void</span> close();</div>
+<div class="line"> </div>
+<div class="line">}</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="comment">//.cpp</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">//inicializacion en nullptr</span></div>
+<div class="line">SingletonClass* SingletonClass::_instance = <span class="keyword">nullptr</span>;</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">SingletonClass* SingletonClass::getInstance()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">return</span> _instance;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> SingletonClass::init()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">if</span> (_instance == <span class="keyword">nullptr</span>) {</div>
+<div class="line">      _instance = <span class="keyword">new</span> SingletonClass();</div>
+<div class="line"> </div>
+<div class="line">      <span class="comment">//inicializaciones necesarias...</span></div>
+<div class="line">  </div>
+<div class="line">  }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> SingletonClass::close()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">if</span> (_instance != <span class="keyword">nullptr</span>) {</div>
+<div class="line"> </div>
+<div class="line">      <span class="comment">//liberaciones necesarias...</span></div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">      <span class="keyword">delete</span> _instance;</div>
+<div class="line">      _instance = <span class="keyword">nullptr</span>;</div>
+<div class="line">  } </div>
+<div class="line">}</div>
+</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>

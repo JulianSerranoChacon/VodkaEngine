@@ -1,8 +1,8 @@
 var structvdk__render_1_1WindowInfo =
 [
-    [ "height", "de/d2d/structvdk__render_1_1WindowInfo.html#a92154277f71ae9f36363e3af036b7178", null ],
-    [ "title", "de/d2d/structvdk__render_1_1WindowInfo.html#aabf3a5d571c05f06a87046c92ac270ab", null ],
-    [ "width", "de/d2d/structvdk__render_1_1WindowInfo.html#a27a947849db15e5f61edd4fbd67d3214", null ],
-    [ "x", "de/d2d/structvdk__render_1_1WindowInfo.html#a5d42b9608a8d7be54b3128e10a6a8427", null ],
-    [ "y", "de/d2d/structvdk__render_1_1WindowInfo.html#a0ba649e8cb2159a0cfb31765bf73b2bf", null ]
+    [ "height", "de/d2d/structvdk__render_1_1WindowInfo.html#ad12fc34ce789bce6c8a05d8a17138534", null ],
+    [ "title", "de/d2d/structvdk__render_1_1WindowInfo.html#ac30fed21fe991cc8475ce543929f8b72", null ],
+    [ "width", "de/d2d/structvdk__render_1_1WindowInfo.html#a2474a5474cbff19523a51eb1de01cda4", null ],
+    [ "x", "de/d2d/structvdk__render_1_1WindowInfo.html#a6150e0515f7202e2fb518f7206ed97dc", null ],
+    [ "y", "de/d2d/structvdk__render_1_1WindowInfo.html#a0a2f84ed7838f07779ae24c5a9086d33", null ]
 ];

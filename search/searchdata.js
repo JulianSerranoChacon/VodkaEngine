@@ -8,8 +8,8 @@ var indexSectionsWithContent =
   5: "abfu",
   6: "ces",
   7: "abdlprtuv",
-  8: "v",
-  9: "bo"
+  8: "bo",
+  9: "gpv"
 };
 
 var indexSectionNames =
@@ -22,8 +22,8 @@ var indexSectionNames =
   5: "typedefs",
   6: "enums",
   7: "enumvalues",
-  8: "related",
-  9: "groups"
+  8: "groups",
+  9: "pages"
 };
 
 var indexSectionLabels =
@@ -36,7 +36,7 @@ var indexSectionLabels =
   5: "typedefs",
   6: "Enumeraciones",
   7: "Valores de enumeraciones",
-  8: "Amigas",
-  9: "Grupos"
+  8: "Grupos",
+  9: "Páginas"
 };
 

@@ -1,5 +1,5 @@
 var classvdk__basic__components_1_1CameraComponent =
 [
-    [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html#add956c5d5eb2177c18b1a70c582d7ea3", null ],
-    [ "~CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html#a19594773fb50fcfebe3523969f4f6fee", null ]
+    [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html#ae461a64e59c185c3b6b5ac65af37c472", null ],
+    [ "~CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html#a0878f84eca14b538e797d805f9a1c821", null ]
 ];
