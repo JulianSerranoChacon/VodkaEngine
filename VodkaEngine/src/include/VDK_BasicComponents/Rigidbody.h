@@ -8,6 +8,10 @@
 
 #include "VDK_EC/Component.h"
 
+/** \addtogroup Fisica
+*  @{
+*/
+
 namespace physx {
     class PxRigidActor;
     class PxPhysics;

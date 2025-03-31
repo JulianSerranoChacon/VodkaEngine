@@ -8,6 +8,10 @@
 #include "Vektor.h"
 #include "Katernion.h"
 
+/** \addtogroup Fisica
+*  @{
+*/
+
 namespace vdk_physics
 {
 

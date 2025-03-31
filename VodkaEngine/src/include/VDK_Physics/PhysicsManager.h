@@ -41,11 +41,23 @@ namespace vdk_main
 class EngineCore;
 }
 
+/** \addtogroup Fisica
+*  @{hola creo que aqui va la descripcion
+*/
+
+
 namespace vdk_physics
 {
 
 /**
- * @brief
+ * @brief Engargado de gestionar y ofrecer los servicios que esten relacionados con la fisica como son:
+ * 
+ * - La creacion y destruccion de RigidBodys
+ * 
+ * - Las scene queries(raycast y overlaps)
+ * 
+ * - La detecccion de colisiones durante la simulacion fisica
+ * 
  */
 VDK_API class PhysicsManager : physx::PxSimulationEventCallback
 {
