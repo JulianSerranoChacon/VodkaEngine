@@ -9,7 +9,6 @@ namespace vdk_EC
 	const std::string& GameObject::getSceneUid() const
 	{
 		return _scene->_name;
-		// TODO: Insertar una instrucci�n "return" aqu�
 	}
 
 	VDK_API GameObject* const GameObject::findObjectByUid(uid_t id) const

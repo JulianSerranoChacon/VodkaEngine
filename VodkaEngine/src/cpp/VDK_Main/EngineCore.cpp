@@ -78,6 +78,8 @@ namespace vdk_main
 
         testCh->channelVolume(0.3);
         
+        //INIT PHISIC
+        vdk_physics::PhysicsManager::init();
 
     }
 
@@ -231,6 +233,8 @@ namespace vdk_main
 
         vdk_sound::SoundManager::close();
 
+        vdk_physics::PhysicsManager::close();
+
     }
 
     void EngineCore::freeScenes()
@@ -258,10 +262,10 @@ namespace vdk_main
         scene = sceneCreator.deserializeCreateAndInitialitate();
         scene->_name = sceneName;
 
-    vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
 
-    _scenes.insert({sceneName, scene});
+        _scenes.insert({sceneName, scene});
 
+        vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
         awakeComponentsInScene(scene);
         startComponentsInScene(scene);
         enableComponentsInScene(scene);
