@@ -12,6 +12,7 @@
 #include <map>
 #include <string>
 #include <SDL_events.h>
+
 struct SDL_Window;
 
 namespace Ogre
