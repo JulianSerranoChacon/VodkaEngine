@@ -295,7 +295,12 @@ Cómo exportar de Unity a Ogre</h1>
 </div><!-- fragment --><p>Tambien existe otro metodo definido en el propio SerializedObject, que es el que se muestra a continuación, no se recomienda su uso ya que no tiene control de errores (aunque lanzara una excepcion si el tipo es invalido, del tipo std::bad_variant_access)</p>
 <p><img src="../../img\casteoIntermedio.png" alt="alt text" class="inline"/></p>
 <p>En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.</p>
-<p>La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.</p>
+<p>Ademas hay que hacer un override del metodo clone(), para que las copias de objetos funcionen correctamente:</p>
+<div class="fragment"><div class="line">//T es el nombre del componente creado</div>
+<div class="line">virtual Component* clone() const override {</div>
+<div class="line">    return new T(*this);</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.</p>
 <p>2º Declaracion en el bucle principal</p>
 <p>Una vez tienes tu componente montado debes registrarlo para el correcto funcionamiento.</p>
 <p>Para ello dentro de la clase BasicComponentsMain.cpp en el metodo registerEngineComponents() añade la siguiente linea de codigo con tu componente concreto.</p>
