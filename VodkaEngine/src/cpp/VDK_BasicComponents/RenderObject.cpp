@@ -63,7 +63,6 @@ void RenderObject::awake()
         _rdrManager = vdk_render::RenderManager::getInstance();
         Ogre::SceneManager *sM = _rdrManager->getSceneManager();
 
-        /*
         // cargamos la malla si no está en memoria, si no existe, excepcion
         if(!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
         {
@@ -74,7 +73,7 @@ void RenderObject::awake()
             {
                 throw new std::runtime_error("Malla " + _meshName + "no existe");
             }
-        }*/
+        }
 
         _OgreEnt = sM->createEntity(_meshName);
         _node = sM->getRootSceneNode()->createChildSceneNode();
@@ -85,6 +84,9 @@ void RenderObject::awake()
         {
             // lanzar excepcion o algo por favor
         }
+
+        _node->setPosition(_transform->getAbsolutePosition().toOgreVec());
+        _node->setOrientation(_transform->getAbsoluteRotation().toOgreQuat());
     }
     // aqui lanzar una exceptcion aqui tmbn probablemente
 }
