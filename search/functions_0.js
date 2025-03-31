@@ -9,6 +9,5 @@ var searchData=
   ['addsound_6',['addSound',['../d1/ddb/classvdk__sound_1_1SoundManager.html#a5561525626405b402107dfe1e5be1789',1,'vdk_sound::SoundManager']]],
   ['afterilluminationpassescreated_7',['afterIlluminationPassesCreated',['../d9/d47/classSGTechniqueResolverListener.html#a52606acaa43d63da3e9c81d9e5e03102',1,'SGTechniqueResolverListener']]],
   ['angle_8',['angle',['../d7/d49/classvdk__Utils_1_1Vektor3.html#aba5eff6f9ca7028c02d8955b5aee00a3',1,'vdk_Utils::Vektor3']]],
-  ['awake_9',['awake',['../d1/d2e/classvdk__EC_1_1Component.html#a91a49d3df4da2065bb31da5913936bf5',1,'vdk_EC::Component']]],
-  ['awakestartandenable_10',['AwakeStartAndEnable',['../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a43cf19f3dbc163aa38f31b80a9f14dce',1,'vdk_scene_loader::SceneCreator']]]
+  ['awake_9',['awake',['../db/d27/classvdk__basic__components_1_1CameraComponent.html#a576175f76e03f3500424c9cf5e319bf4',1,'vdk_basic_components::CameraComponent::awake()'],['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a576175f76e03f3500424c9cf5e319bf4',1,'vdk_basic_components::LightComponent::awake()'],['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a576175f76e03f3500424c9cf5e319bf4',1,'vdk_basic_components::RenderObject::awake()'],['../d1/d2e/classvdk__EC_1_1Component.html#a91a49d3df4da2065bb31da5913936bf5',1,'vdk_EC::Component::awake()']]]
 ];

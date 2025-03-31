@@ -3,7 +3,12 @@ var annotated_dup =
     [ "vdk_basic_components", "d3/d18/namespacevdk__basic__components.html", [
       [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", "db/d27/classvdk__basic__components_1_1CameraComponent" ],
       [ "Keyframe", "db/ddb/structvdk__basic__components_1_1Keyframe.html", "db/ddb/structvdk__basic__components_1_1Keyframe" ],
-      [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", "df/dd6/classvdk__basic__components_1_1RenderObject" ]
+      [ "LightAttenuation", "db/dc3/structvdk__basic__components_1_1LightAttenuation.html", "db/dc3/structvdk__basic__components_1_1LightAttenuation" ],
+      [ "LightComponent", "d7/db6/classvdk__basic__components_1_1LightComponent.html", "d7/db6/classvdk__basic__components_1_1LightComponent" ],
+      [ "RectLightParams", "dd/d7f/structvdk__basic__components_1_1RectLightParams.html", "dd/d7f/structvdk__basic__components_1_1RectLightParams" ],
+      [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", "df/dd6/classvdk__basic__components_1_1RenderObject" ],
+      [ "RGBColor", "d9/d2f/structvdk__basic__components_1_1RGBColor.html", "d9/d2f/structvdk__basic__components_1_1RGBColor" ],
+      [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ]
     ] ],
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", "d1/d2e/classvdk__EC_1_1Component" ],

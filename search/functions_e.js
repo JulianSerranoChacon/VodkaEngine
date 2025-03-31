@@ -5,5 +5,6 @@ var searchData=
   ['perpendicular_2',['perpendicular',['../d7/d49/classvdk__Utils_1_1Vektor3.html#adfb6e1a5601540912005138683197a04',1,'vdk_Utils::Vektor3']]],
   ['playanimation_3',['PlayAnimation',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a39dce076fd382d192033d9b7f1aa713c',1,'vdk_basic_components::RenderObject']]],
   ['playsound_4',['playSound',['../d1/ddb/classvdk__sound_1_1SoundManager.html#ab3cae2bc778607b593d026b4b8d87c4b',1,'vdk_sound::SoundManager']]],
-  ['processevent_5',['processEvent',['../db/d8e/classvdk__input_1_1Action.html#aab5378effc2eeaec81d362ae5a0abeec',1,'vdk_input::Action']]]
+  ['pointat_5',['pointAt',['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a70160792515a32b7d3e87a2a004f590f',1,'vdk_basic_components::LightComponent']]],
+  ['processevent_6',['processEvent',['../db/d8e/classvdk__input_1_1Action.html#aab5378effc2eeaec81d362ae5a0abeec',1,'vdk_input::Action']]]
 ];

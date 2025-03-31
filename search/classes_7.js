@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['mousestatus_0',['MouseStatus',['../d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html',1,'vdk_input::Action']]],
-  ['mycomponent_1',['MyComponent',['../d9/d3a/classvdk__EC_1_1MyComponent.html',1,'vdk_EC']]]
+  ['lightattenuation_0',['LightAttenuation',['../db/dc3/structvdk__basic__components_1_1LightAttenuation.html',1,'vdk_basic_components']]],
+  ['lightcomponent_1',['LightComponent',['../d7/db6/classvdk__basic__components_1_1LightComponent.html',1,'vdk_basic_components']]]
 ];

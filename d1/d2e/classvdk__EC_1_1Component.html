@@ -110,12 +110,13 @@ Diagrama de herencias de Component</div>
  <div class="center">
   <img src="../../d1/d2e/classvdk__EC_1_1Component.png" usemap="#Component_map" alt=""/>
   <map id="Component_map" name="Component_map">
-<area href="../../d7/d94/classvdk__EC_1_1Serializable.html" title="interfaz para clases que sean serializables" alt="Serializable" shape="rect" coords="258,0,377,24"/>
+<area href="../../d7/d94/classvdk__EC_1_1Serializable.html" title="interfaz para clases que sean serializables" alt="Serializable" shape="rect" coords="322,0,441,24"/>
 <area href="../../d6/d0b/classTestComponent.html" alt="TestComponent" shape="rect" coords="0,112,119,136"/>
 <area href="../../d9/d3a/classvdk__EC_1_1MyComponent.html" alt="MyComponent" shape="rect" coords="129,112,248,136"/>
 <area href="../../d0/d5b/classvdk__EC_1_1Transform.html" alt="Transform" shape="rect" coords="258,112,377,136"/>
-<area href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html" alt="CameraComponent" shape="rect" coords="387,112,506,136"/>
-<area href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html" alt="RenderObject" shape="rect" coords="516,112,635,136"/>
+<area href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html" title="Componente que aÒade la c·mara a la posiciÛn del gameObject que esta asignado, va con transform...." alt="CameraComponent" shape="rect" coords="387,112,506,136"/>
+<area href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html" title="Componente que aÒade una fuente de luz a la posiciÛn del gameObject que esta asignado, va con transform...." alt="LightComponent" shape="rect" coords="516,112,635,136"/>
+<area href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html" alt="RenderObject" shape="rect" coords="645,112,764,136"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -136,9 +137,9 @@ M√©todos p√∫blicos</h2></td></tr>
 <tr class="memitem:ae3e8ea04decc2765f946442b6f1c3372"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#ae3e8ea04decc2765f946442b6f1c3372">fixedUpdate</a> ()</td></tr>
 <tr class="memdesc:ae3e8ea04decc2765f946442b6f1c3372"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cada un intervalo fijo de tiempo FIXED_DELTA_TIME, al inicio del frame antes que update  <br /></td></tr>
 <tr class="separator:ae3e8ea04decc2765f946442b6f1c3372"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa29a7329935fcb03be490b8d3e713a08"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa29a7329935fcb03be490b8d3e713a08">onEnable</a> ()</td></tr>
-<tr class="memdesc:aa29a7329935fcb03be490b8d3e713a08"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)  <br /></td></tr>
-<tr class="separator:aa29a7329935fcb03be490b8d3e713a08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a616aeb5609f6ccb64a9527e0a1147ef1"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a616aeb5609f6ccb64a9527e0a1147ef1">onEnable</a> ()</td></tr>
+<tr class="memdesc:a616aeb5609f6ccb64a9527e0a1147ef1"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)  <br /></td></tr>
+<tr class="separator:a616aeb5609f6ccb64a9527e0a1147ef1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa1c0098ca337cc923ebf5b97e4ecbaff"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff">onDisable</a> ()</td></tr>
 <tr class="memdesc:aa1c0098ca337cc923ebf5b97e4ecbaff"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)  <br /></td></tr>
 <tr class="separator:aa1c0098ca337cc923ebf5b97e4ecbaff"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -174,6 +175,9 @@ M√©todos protegidos</h2></td></tr>
 <tr class="memitem:a649fa8e5aeb73f8905fbd0229877251b inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a649fa8e5aeb73f8905fbd0229877251b">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; const &amp;map)</td></tr>
 <tr class="memdesc:a649fa8e5aeb73f8905fbd0229877251b inherit pro_methods_classvdk__EC_1_1Serializable"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
 <tr class="separator:a649fa8e5aeb73f8905fbd0229877251b inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5b5f3654ecc51700d49d9cc288056fa inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:ae5b5f3654ecc51700d49d9cc288056fa inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#ae5b5f3654ecc51700d49d9cc288056fa">getValue</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName)</td></tr>
+<tr class="separator:ae5b5f3654ecc51700d49d9cc288056fa inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 Otros miembros heredados</h2></td></tr>
@@ -285,6 +289,8 @@ Otros miembros heredados</h2></td></tr>
 </div><div class="memdoc">
 
 <p>se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias) </p>
+
+<p>Reimplementado en <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#a576175f76e03f3500424c9cf5e319bf4">CameraComponent</a>, <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#a576175f76e03f3500424c9cf5e319bf4">LightComponent</a> y <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a576175f76e03f3500424c9cf5e319bf4">RenderObject</a>.</p>
 
 </div>
 </div>
@@ -447,7 +453,7 @@ Otros miembros heredados</h2></td></tr>
 <p>se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen </p>
 <p>se llama despues de onDisable en la llamada a Destroy </p>
 
-<p>Reimplementado en <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#aee7be93617a6078496df31830d454990">RenderObject</a> y <a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#aee7be93617a6078496df31830d454990">Transform</a>.</p>
+<p>Reimplementado en <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#aee7be93617a6078496df31830d454990">CameraComponent</a>, <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#aee7be93617a6078496df31830d454990">LightComponent</a>, <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#aee7be93617a6078496df31830d454990">RenderObject</a> y <a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#aee7be93617a6078496df31830d454990">Transform</a>.</p>
 
 </div>
 </div>
@@ -481,8 +487,8 @@ Otros miembros heredados</h2></td></tr>
 
 </div>
 </div>
-<a id="aa29a7329935fcb03be490b8d3e713a08" name="aa29a7329935fcb03be490b8d3e713a08"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa29a7329935fcb03be490b8d3e713a08">&#9670;&#160;</a></span>onEnable()</h2>
+<a id="a616aeb5609f6ccb64a9527e0a1147ef1" name="a616aeb5609f6ccb64a9527e0a1147ef1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a616aeb5609f6ccb64a9527e0a1147ef1">&#9670;&#160;</a></span>onEnable()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -491,7 +497,7 @@ Otros miembros heredados</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">VDK_API void onEnable </td>
+          <td class="memname">virtual VDK_API void onEnable </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -499,13 +505,15 @@ Otros miembros heredados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra) </p>
 <p>si el componente se crea activo, se llama despues de el start </p>
+
+<p>Reimplementado en <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a2992e4007d8d98088d435881998a51b6">RenderObject</a> y <a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#a6e17b02c63b2a70deff49e2d72b49157">Transform</a>.</p>
 
 </div>
 </div>
@@ -562,7 +570,7 @@ Otros miembros heredados</h2></td></tr>
 
 <p>se llama 1 sola vez al crear el componente (despues de todos los awake) </p>
 
-<p>Reimplementado en <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97">RenderObject</a>.</p>
+<p>Reimplementado en <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97">CameraComponent</a>, <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97">LightComponent</a> y <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97">RenderObject</a>.</p>
 
 </div>
 </div>
@@ -591,7 +599,7 @@ Otros miembros heredados</h2></td></tr>
 
 <p>se llama todos los frames </p>
 
-<p>Reimplementado en <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a44137bb65de2396875934e48a6ee5099">RenderObject</a> y <a class="el" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#a44137bb65de2396875934e48a6ee5099">MyComponent</a>.</p>
+<p>Reimplementado en <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#a44137bb65de2396875934e48a6ee5099">CameraComponent</a>, <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#a44137bb65de2396875934e48a6ee5099">LightComponent</a>, <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a44137bb65de2396875934e48a6ee5099">RenderObject</a> y <a class="el" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#a44137bb65de2396875934e48a6ee5099">MyComponent</a>.</p>
 
 </div>
 </div>

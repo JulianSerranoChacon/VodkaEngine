@@ -3,6 +3,7 @@ var classvdk__EC_1_1GameObject =
     [ "addComponent", "df/db3/classvdk__EC_1_1GameObject.html#a80fde911e8d802c750cebc568d24e774", null ],
     [ "addComponent", "df/db3/classvdk__EC_1_1GameObject.html#a122d53c1dcff20171d944f4f38f39e8c", null ],
     [ "Destroy", "df/db3/classvdk__EC_1_1GameObject.html#ac919a991060ede6983343719401686de", null ],
+    [ "getAllComponents", "df/db3/classvdk__EC_1_1GameObject.html#acb56e1d47c594e19f43a86d3ecc054de", null ],
     [ "getComponent", "df/db3/classvdk__EC_1_1GameObject.html#af3fc709644a6ee3ffe6496d8fe2fe521", null ],
     [ "getComponent", "df/db3/classvdk__EC_1_1GameObject.html#a51321ae854f4623d5992bb86f155d089", null ],
     [ "hasComponent", "df/db3/classvdk__EC_1_1GameObject.html#a1d503eaf8fbc53de98896c8579878198", null ],

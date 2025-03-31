@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['vdk_5fchannel_0',['VDK_Channel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html',1,'vdk_sound']]],
-  ['vektor3_1',['Vektor3',['../d7/d49/classvdk__Utils_1_1Vektor3.html',1,'vdk_Utils']]]
+  ['uid_5fmanager_0',['UID_Manager',['../d2/df2/classvdk__EC_1_1UID__Manager.html',1,'vdk_EC']]]
 ];

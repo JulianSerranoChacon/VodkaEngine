@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['width_0',['width',['../de/d2d/structvdk__render_1_1WindowInfo.html#a2474a5474cbff19523a51eb1de01cda4',1,'vdk_render::WindowInfo']]]
+  ['quadratic_0',['quadratic',['../db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a5b54f49bd3fd03eee682575ba830cf99',1,'vdk_basic_components::LightAttenuation']]]
 ];

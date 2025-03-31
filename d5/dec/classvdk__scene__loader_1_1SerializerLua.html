@@ -109,9 +109,9 @@ Métodos públicos</h2></td></tr>
 <tr class="separator:a5afb7f63db8be7e9f3a853519027542f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3a2330f2565ce31ee10bfb064cd1d0cf"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a3a2330f2565ce31ee10bfb064cd1d0cf">~SerializerLua</a> ()</td></tr>
 <tr class="separator:a3a2330f2565ce31ee10bfb064cd1d0cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4fc9cb585aabb9f6be90c38216ebe4ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html">SceneData</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a4fc9cb585aabb9f6be90c38216ebe4ae">loadScene</a> (const char *route)</td></tr>
-<tr class="memdesc:a4fc9cb585aabb9f6be90c38216ebe4ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">deserializa una escena definida en un fichero .lua  <br /></td></tr>
-<tr class="separator:a4fc9cb585aabb9f6be90c38216ebe4ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0915e183279bd708b07e77baf78e93d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html">SceneData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a0915e183279bd708b07e77baf78e93d8">loadScene</a> (const char *sceneRoute, const char *prefabsRoute)</td></tr>
+<tr class="memdesc:a0915e183279bd708b07e77baf78e93d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">deserializa una escena definida en un fichero .lua  <br /></td></tr>
+<tr class="separator:a0915e183279bd708b07e77baf78e93d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Deserializa una escena guardada en formato lua a un conjunto de datos interpretables por el creador de la escena. </p>
@@ -152,18 +152,28 @@ Métodos públicos</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Documentación de las funciones miembro</h2>
-<a id="a4fc9cb585aabb9f6be90c38216ebe4ae" name="a4fc9cb585aabb9f6be90c38216ebe4ae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4fc9cb585aabb9f6be90c38216ebe4ae">&#9670;&#160;</a></span>loadScene()</h2>
+<a id="a0915e183279bd708b07e77baf78e93d8" name="a0915e183279bd708b07e77baf78e93d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0915e183279bd708b07e77baf78e93d8">&#9670;&#160;</a></span>loadScene()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html">vdk_scene_loader::SceneData</a> loadScene </td>
+          <td class="memname"><a class="el" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html">vdk_scene_loader::SceneData</a> * loadScene </td>
           <td>(</td>
           <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>route</em></td><td>)</td>
+          <td class="paramname"><em>sceneRoute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>prefabsRoute</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -109,12 +109,13 @@ Diagrama de herencias de Serializable</div>
  <div class="center">
   <img src="../../d7/d94/classvdk__EC_1_1Serializable.png" usemap="#Serializable_map" alt=""/>
   <map id="Serializable_map" name="Serializable_map">
-<area href="../../d1/d2e/classvdk__EC_1_1Component.html" title="clase principal de la que heredaran todos los componentes" alt="Component" shape="rect" coords="258,56,377,80"/>
+<area href="../../d1/d2e/classvdk__EC_1_1Component.html" title="clase principal de la que heredaran todos los componentes" alt="Component" shape="rect" coords="322,56,441,80"/>
 <area href="../../d6/d0b/classTestComponent.html" alt="TestComponent" shape="rect" coords="0,112,119,136"/>
 <area href="../../d9/d3a/classvdk__EC_1_1MyComponent.html" alt="MyComponent" shape="rect" coords="129,112,248,136"/>
 <area href="../../d0/d5b/classvdk__EC_1_1Transform.html" alt="Transform" shape="rect" coords="258,112,377,136"/>
-<area href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html" alt="CameraComponent" shape="rect" coords="387,112,506,136"/>
-<area href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html" alt="RenderObject" shape="rect" coords="516,112,635,136"/>
+<area href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html" title="Componente que aÒade la c·mara a la posiciÛn del gameObject que esta asignado, va con transform...." alt="CameraComponent" shape="rect" coords="387,112,506,136"/>
+<area href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html" title="Componente que aÒade una fuente de luz a la posiciÛn del gameObject que esta asignado, va con transform...." alt="LightComponent" shape="rect" coords="516,112,635,136"/>
+<area href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html" alt="RenderObject" shape="rect" coords="645,112,764,136"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -123,6 +124,9 @@ M√©todos protegidos</h2></td></tr>
 <tr class="memitem:a649fa8e5aeb73f8905fbd0229877251b"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a649fa8e5aeb73f8905fbd0229877251b">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; const &amp;map)</td></tr>
 <tr class="memdesc:a649fa8e5aeb73f8905fbd0229877251b"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
 <tr class="separator:a649fa8e5aeb73f8905fbd0229877251b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5b5f3654ecc51700d49d9cc288056fa"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:ae5b5f3654ecc51700d49d9cc288056fa"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#ae5b5f3654ecc51700d49d9cc288056fa">getValue</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName)</td></tr>
+<tr class="separator:ae5b5f3654ecc51700d49d9cc288056fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Atributos protegidos</h2></td></tr>
@@ -133,6 +137,42 @@ Atributos protegidos</h2></td></tr>
 <div class="textblock"><p>interfaz para clases que sean serializables </p>
 <p>Todos los componentes heredan de esta clase Si el usuario quiere declarar structs propios que sean serializables, debe hacer que hereden de esta clase </p>
 </div><h2 class="groupheader">Documentaci√≥n de las funciones miembro</h2>
+<a id="ae5b5f3654ecc51700d49d9cc288056fa" name="ae5b5f3654ecc51700d49d9cc288056fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5b5f3654ecc51700d49d9cc288056fa">&#9670;&#160;</a></span>getValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T getValue </td>
+          <td>(</td>
+          <td class="paramtype">std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt;&#160;</td>
+          <td class="paramname"><em>map</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>variableName</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a649fa8e5aeb73f8905fbd0229877251b" name="a649fa8e5aeb73f8905fbd0229877251b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a649fa8e5aeb73f8905fbd0229877251b">&#9670;&#160;</a></span>initSerializedFields()</h2>
 
@@ -166,7 +206,7 @@ Atributos protegidos</h2></td></tr>
   </dd>
 </dl>
 
-<p>Reimplementado en <a class="el" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#a87f11e8fc2acc3d54bc888bf379509a3">MyComponent</a>.</p>
+<p>Reimplementado en <a class="el" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#a87f11e8fc2acc3d54bc888bf379509a3">MyComponent</a>, <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#aed1db928b427056b0ce4b3c51a0df3b1">CameraComponent</a>, <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#aed1db928b427056b0ce4b3c51a0df3b1">LightComponent</a> y <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#aed1db928b427056b0ce4b3c51a0df3b1">RenderObject</a>.</p>
 
 </div>
 </div>
