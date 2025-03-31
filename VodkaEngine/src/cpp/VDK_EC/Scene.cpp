@@ -21,6 +21,8 @@ namespace vdk_EC {
 	{
 		//borrar todos los elementos de la escena
 
+		//TODO: cambiar borrado para que use la component factory
+
 		//borrar los componentes
 		for (auto& it : _compTypeDataList) {
 
