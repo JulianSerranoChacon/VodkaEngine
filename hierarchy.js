@@ -6,7 +6,6 @@ var hierarchy =
     [ "ComponentData", "db/d3d/structvdk__scene__loader_1_1ComponentData.html", null ],
     [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", null ],
     [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", null ],
-    [ "GameObject", "df/db3/classvdk__EC_1_1GameObject.html", null ],
     [ "GameObjectData", "d8/de4/structvdk__scene__loader_1_1GameObjectData.html", null ],
     [ "Action::HashFunction", "d4/dbc/structvdk__input_1_1Action_1_1HashFunction.html", null ],
     [ "InputManager", "da/d0a/classvdk__input_1_1InputManager.html", null ],
@@ -18,6 +17,9 @@ var hierarchy =
     ] ],
     [ "Action::MouseStatus", "d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html", null ],
     [ "RectLightParams", "dd/d7f/structvdk__basic__components_1_1RectLightParams.html", null ],
+    [ "Component::ReferenceVDK_Object", "d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html", [
+      [ "Component::Reference< T >", "db/da8/classvdk__EC_1_1Component_1_1Reference.html", null ]
+    ] ],
     [ "RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", null ],
     [ "RGBColor", "d9/d2f/structvdk__basic__components_1_1RGBColor.html", null ],
     [ "runtime_error", null, [
@@ -32,6 +34,7 @@ var hierarchy =
     [ "Serializable", "d7/d94/classvdk__EC_1_1Serializable.html", [
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", [
         [ "TestComponent", "d6/d0b/classTestComponent.html", null ],
+        [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", null ],
         [ "MyComponent", "d9/d3a/classvdk__EC_1_1MyComponent.html", null ],
         [ "Transform", "d0/d5b/classvdk__EC_1_1Transform.html", null ],
         [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", null ],
@@ -47,6 +50,10 @@ var hierarchy =
     [ "Time", "d0/d70/classvdk__Utils_1_1Time.html", null ],
     [ "UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", null ],
     [ "VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html", null ],
+    [ "VDK_Object", "d5/d54/classvdk__EC_1_1VDK__Object.html", [
+      [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", null ],
+      [ "GameObject", "df/db3/classvdk__EC_1_1GameObject.html", null ]
+    ] ],
     [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", null ],
     [ "Window", "d1/df0/classvdk__render_1_1Window.html", null ],
     [ "WindowInfo", "de/d2d/structvdk__render_1_1WindowInfo.html", null ]

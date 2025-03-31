@@ -1,7 +1,7 @@
 var searchData=
 [
   ['handleschemenotfound_0',['handleSchemeNotFound',['../d9/d47/classSGTechniqueResolverListener.html#afe3fe772a9c581b39105dbf376308b0d',1,'SGTechniqueResolverListener']]],
-  ['hascomponent_1',['hasComponent',['../df/db3/classvdk__EC_1_1GameObject.html#a1d503eaf8fbc53de98896c8579878198',1,'vdk_EC::GameObject::hasComponent() const'],['../df/db3/classvdk__EC_1_1GameObject.html#a5ed6f506ac31b1b9a3ab82a3397ab6b1',1,'vdk_EC::GameObject::hasComponent(std::string const &amp;typeName) const']]],
+  ['hascomponent_1',['hasComponent',['../d1/d2e/classvdk__EC_1_1Component.html#a1d503eaf8fbc53de98896c8579878198',1,'vdk_EC::Component::hasComponent() const'],['../d1/d2e/classvdk__EC_1_1Component.html#a5ed6f506ac31b1b9a3ab82a3397ab6b1',1,'vdk_EC::Component::hasComponent(std::string const &amp;typeName) const'],['../df/db3/classvdk__EC_1_1GameObject.html#a1d503eaf8fbc53de98896c8579878198',1,'vdk_EC::GameObject::hasComponent() const'],['../df/db3/classvdk__EC_1_1GameObject.html#a5ed6f506ac31b1b9a3ab82a3397ab6b1',1,'vdk_EC::GameObject::hasComponent(std::string const &amp;typeName) const']]],
   ['hello_2',['hello',['../da/d0a/classvdk__input_1_1InputManager.html#aff4b4eca902ef5c47b6c9482b45ed4e5',1,'vdk_input::InputManager']]],
   ['hellobasiccomponents_3',['helloBasicComponents',['../d3/d18/namespacevdk__basic__components.html#a1c6f6c107775c57fbcc1f7d65673f467',1,'vdk_basic_components']]],
   ['hellodebug_4',['helloDebug',['../df/deb/namespacevdk__debug.html#a5f4bb67ae70f4fdf44b0964631267183',1,'vdk_debug']]],

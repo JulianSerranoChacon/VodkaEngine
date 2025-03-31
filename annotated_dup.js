@@ -11,6 +11,7 @@ var annotated_dup =
       [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ]
     ] ],
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
+      [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", "d3/d0e/classvdk__EC_1_1AAA" ],
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", "d1/d2e/classvdk__EC_1_1Component" ],
       [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", "d2/d39/classvdk__EC_1_1ComponentFactory" ],
       [ "GameObject", "df/db3/classvdk__EC_1_1GameObject.html", "df/db3/classvdk__EC_1_1GameObject" ],
@@ -19,7 +20,8 @@ var annotated_dup =
       [ "Serializable", "d7/d94/classvdk__EC_1_1Serializable.html", "d7/d94/classvdk__EC_1_1Serializable" ],
       [ "SerializedObject", "db/dd4/classvdk__EC_1_1SerializedObject.html", "db/dd4/classvdk__EC_1_1SerializedObject" ],
       [ "Transform", "d0/d5b/classvdk__EC_1_1Transform.html", "d0/d5b/classvdk__EC_1_1Transform" ],
-      [ "UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", "d2/df2/classvdk__EC_1_1UID__Manager" ]
+      [ "UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", "d2/df2/classvdk__EC_1_1UID__Manager" ],
+      [ "VDK_Object", "d5/d54/classvdk__EC_1_1VDK__Object.html", "d5/d54/classvdk__EC_1_1VDK__Object" ]
     ] ],
     [ "vdk_input", "d7/d54/namespacevdk__input.html", [
       [ "Action", "db/d8e/classvdk__input_1_1Action.html", "db/d8e/classvdk__input_1_1Action" ],

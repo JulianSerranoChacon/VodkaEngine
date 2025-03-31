@@ -20,12 +20,13 @@ var searchData=
   ['setspecularcolor_17',['setSpecularColor',['../d7/db6/classvdk__basic__components_1_1LightComponent.html#af7379ebaf684887375360ad2132eeae1',1,'vdk_basic_components::LightComponent']]],
   ['setspotlightparams_18',['setSpotLightParams',['../d7/db6/classvdk__basic__components_1_1LightComponent.html#aec5882510856e3fd43884a41f873e6d9',1,'vdk_basic_components::LightComponent']]],
   ['setupmockscene_19',['setUpMockScene',['../dd/d7b/classvdk__render_1_1RenderManager.html#a10d58463322910dfbb0e166c1331a33e',1,'vdk_render::RenderManager']]],
-  ['setx_20',['setX',['../d7/d49/classvdk__Utils_1_1Vektor3.html#aa81471deead2614fe7cd120071a03683',1,'vdk_Utils::Vektor3']]],
-  ['sety_21',['setY',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a13358a3eda5f348a4e7c5c06299f787c',1,'vdk_Utils::Vektor3']]],
-  ['setz_22',['setZ',['../d7/d49/classvdk__Utils_1_1Vektor3.html#aab42d4a84f982a8e2eec6718c55c80b3',1,'vdk_Utils::Vektor3']]],
-  ['sgtechniqueresolverlistener_23',['SGTechniqueResolverListener',['../d9/d47/classSGTechniqueResolverListener.html#a6ed9c173660ae91bf09055378ee92e21',1,'SGTechniqueResolverListener']]],
-  ['start_24',['start',['../db/d27/classvdk__basic__components_1_1CameraComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::CameraComponent::start()'],['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::LightComponent::start()'],['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::RenderObject::start()'],['../d1/d2e/classvdk__EC_1_1Component.html#a49dd2b51e3ce315608afc3497a00cf17',1,'vdk_EC::Component::start()']]],
-  ['sticktest_25',['stickTest',['../da/d0a/classvdk__input_1_1InputManager.html#a6466b1da6f90e7c64c266ba9c8be1cd6',1,'vdk_input::InputManager']]],
-  ['stopanimation_26',['StopAnimation',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#aa3e4f1d49f6e66504e214e51218bb276',1,'vdk_basic_components::RenderObject']]],
-  ['suscribe_27',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#a7bfd2eb5fee711b7f01376c81a2dfad8',1,'vdk_input::Action']]]
+  ['setvdk_5fobject_20',['setVDK_Object',['../d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#abb08ca1177cdc9b5a45c77519ace6fd2',1,'vdk_EC::Component::ReferenceVDK_Object::setVDK_Object()'],['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#ae094a4f92396511b38739f4fcfc88071',1,'vdk_EC::Component::Reference::setVDK_Object()']]],
+  ['setx_21',['setX',['../d7/d49/classvdk__Utils_1_1Vektor3.html#aa81471deead2614fe7cd120071a03683',1,'vdk_Utils::Vektor3']]],
+  ['sety_22',['setY',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a13358a3eda5f348a4e7c5c06299f787c',1,'vdk_Utils::Vektor3']]],
+  ['setz_23',['setZ',['../d7/d49/classvdk__Utils_1_1Vektor3.html#aab42d4a84f982a8e2eec6718c55c80b3',1,'vdk_Utils::Vektor3']]],
+  ['sgtechniqueresolverlistener_24',['SGTechniqueResolverListener',['../d9/d47/classSGTechniqueResolverListener.html#a6ed9c173660ae91bf09055378ee92e21',1,'SGTechniqueResolverListener']]],
+  ['start_25',['start',['../db/d27/classvdk__basic__components_1_1CameraComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::CameraComponent::start()'],['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::LightComponent::start()'],['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::RenderObject::start()'],['../d1/d2e/classvdk__EC_1_1Component.html#a49dd2b51e3ce315608afc3497a00cf17',1,'vdk_EC::Component::start()']]],
+  ['sticktest_26',['stickTest',['../da/d0a/classvdk__input_1_1InputManager.html#a6466b1da6f90e7c64c266ba9c8be1cd6',1,'vdk_input::InputManager']]],
+  ['stopanimation_27',['StopAnimation',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#aa3e4f1d49f6e66504e214e51218bb276',1,'vdk_basic_components::RenderObject']]],
+  ['suscribe_28',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#a7bfd2eb5fee711b7f01376c81a2dfad8',1,'vdk_input::Action']]]
 ];

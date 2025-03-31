@@ -2,6 +2,7 @@ var classvdk__basic__components_1_1CameraComponent =
 [
     [ "awake", "db/d27/classvdk__basic__components_1_1CameraComponent.html#a576175f76e03f3500424c9cf5e319bf4", null ],
     [ "changeFov", "db/d27/classvdk__basic__components_1_1CameraComponent.html#aed95e9cb43fc205bee70aef5a643f717", null ],
+    [ "clone", "db/d27/classvdk__basic__components_1_1CameraComponent.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0", null ],
     [ "initSerializedFields", "db/d27/classvdk__basic__components_1_1CameraComponent.html#aed1db928b427056b0ce4b3c51a0df3b1", null ],
     [ "onDestroy", "db/d27/classvdk__basic__components_1_1CameraComponent.html#aee7be93617a6078496df31830d454990", null ],
     [ "start", "db/d27/classvdk__basic__components_1_1CameraComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97", null ],

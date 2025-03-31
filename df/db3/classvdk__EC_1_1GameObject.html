@@ -99,40 +99,52 @@ $(document).ready(function(){initNavTree('df/db3/classvdk__EC_1_1GameObject.html
 </div><!--header-->
 <div class="contents">
 
+<p>Clase que actua como contenedor de componentes.  
+ <a href="../../df/db3/classvdk__EC_1_1GameObject.html#details">Más...</a></p>
+
 <p><code>#include &lt;<a class="el" href="../../d2/de5/GameObject_8h_source.html">GameObject.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de herencias de GameObject</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="../../df/db3/classvdk__EC_1_1GameObject.png" usemap="#GameObject_map" alt=""/>
+  <map id="GameObject_map" name="GameObject_map">
+<area href="../../d5/d54/classvdk__EC_1_1VDK__Object.html" title="clase base de la que heredan los objetos del motor, en concreto GameObject y Component" alt="VDK_Object" shape="rect" coords="0,0,82,24"/>
+  </map>
+</div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:acb56e1d47c594e19f43a86d3ecc054de"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#acb56e1d47c594e19f43a86d3ecc054de">getAllComponents</a> ()</td></tr>
-<tr class="memdesc:acb56e1d47c594e19f43a86d3ecc054de"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve un vector con todos los componentes que pertenecen a este <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a>  <br /></td></tr>
+<tr class="memdesc:acb56e1d47c594e19f43a86d3ecc054de"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve un vector con todos los componentes que pertenecen a este <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a>  <br /></td></tr>
 <tr class="separator:acb56e1d47c594e19f43a86d3ecc054de"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a122d53c1dcff20171d944f4f38f39e8c"><td class="memTemplParams" colspan="2">template&lt;typename T , typename ... Ts&gt; </td></tr>
 <tr class="memitem:a122d53c1dcff20171d944f4f38f39e8c"><td class="memTemplItemLeft" align="right" valign="top">T *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a122d53c1dcff20171d944f4f38f39e8c">addComponent</a> (Ts &amp;&amp;... args)</td></tr>
-<tr class="memdesc:a122d53c1dcff20171d944f4f38f39e8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">agrega un componente al <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> , llama a awake() y start() del componente  <br /></td></tr>
+<tr class="memdesc:a122d53c1dcff20171d944f4f38f39e8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">agrega un componente al <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> , llama a awake() y start() del componente  <br /></td></tr>
 <tr class="separator:a122d53c1dcff20171d944f4f38f39e8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e3a4076579262cdc6d8b88ee4e609d8"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:a7e3a4076579262cdc6d8b88ee4e609d8"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a7e3a4076579262cdc6d8b88ee4e609d8">removeComponent</a> ()</td></tr>
-<tr class="memdesc:a7e3a4076579262cdc6d8b88ee4e609d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">quita un componente del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a>, llama a onDisable() y onDestroy() del componente  <br /></td></tr>
+<tr class="memdesc:a7e3a4076579262cdc6d8b88ee4e609d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">quita un componente del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a>, llama a onDisable() y onDestroy() del componente  <br /></td></tr>
 <tr class="separator:a7e3a4076579262cdc6d8b88ee4e609d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af3fc709644a6ee3ffe6496d8fe2fe521"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:af3fc709644a6ee3ffe6496d8fe2fe521"><td class="memTemplItemLeft" align="right" valign="top">T *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#af3fc709644a6ee3ffe6496d8fe2fe521">getComponent</a> ()</td></tr>
-<tr class="memdesc:af3fc709644a6ee3ffe6496d8fe2fe521"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el puntero al componente si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> lo tiene, nullptr en otro caso  <br /></td></tr>
+<tr class="memdesc:af3fc709644a6ee3ffe6496d8fe2fe521"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el puntero al componente si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> lo tiene, nullptr en otro caso  <br /></td></tr>
 <tr class="separator:af3fc709644a6ee3ffe6496d8fe2fe521"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d503eaf8fbc53de98896c8579878198"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:a1d503eaf8fbc53de98896c8579878198"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a1d503eaf8fbc53de98896c8579878198">hasComponent</a> () const</td></tr>
-<tr class="memdesc:a1d503eaf8fbc53de98896c8579878198"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve true si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> tiene el componente, false en otro caso  <br /></td></tr>
+<tr class="memdesc:a1d503eaf8fbc53de98896c8579878198"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve true si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> tiene el componente, false en otro caso  <br /></td></tr>
 <tr class="separator:a1d503eaf8fbc53de98896c8579878198"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a80fde911e8d802c750cebc568d24e774"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a80fde911e8d802c750cebc568d24e774">addComponent</a> (std::string const &amp;typeName)</td></tr>
-<tr class="memdesc:a80fde911e8d802c750cebc568d24e774"><td class="mdescLeft">&#160;</td><td class="mdescRight">agrega un componente al <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> , llama a awake() y start() del componente  <br /></td></tr>
+<tr class="memdesc:a80fde911e8d802c750cebc568d24e774"><td class="mdescLeft">&#160;</td><td class="mdescRight">agrega un componente al <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> , llama a awake() y start() del componente  <br /></td></tr>
 <tr class="separator:a80fde911e8d802c750cebc568d24e774"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a11ef9115cf81640146d036d0d1cff0e4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a11ef9115cf81640146d036d0d1cff0e4">removeComponent</a> (std::string const &amp;typeName)</td></tr>
-<tr class="memdesc:a11ef9115cf81640146d036d0d1cff0e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">quita un componente del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a>, llama a onDisable() y onDestroy() del componente  <br /></td></tr>
+<tr class="memdesc:a11ef9115cf81640146d036d0d1cff0e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">quita un componente del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a>, llama a onDisable() y onDestroy() del componente  <br /></td></tr>
 <tr class="separator:a11ef9115cf81640146d036d0d1cff0e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a51321ae854f4623d5992bb86f155d089"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a51321ae854f4623d5992bb86f155d089">getComponent</a> (std::string const &amp;typeName)</td></tr>
-<tr class="memdesc:a51321ae854f4623d5992bb86f155d089"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el puntero al componente si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> lo tiene, nullptr en otro caso  <br /></td></tr>
+<tr class="memdesc:a51321ae854f4623d5992bb86f155d089"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el puntero al componente si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> lo tiene, nullptr en otro caso  <br /></td></tr>
 <tr class="separator:a51321ae854f4623d5992bb86f155d089"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ed6f506ac31b1b9a3ab82a3397ab6b1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a5ed6f506ac31b1b9a3ab82a3397ab6b1">hasComponent</a> (std::string const &amp;typeName) const</td></tr>
-<tr class="memdesc:a5ed6f506ac31b1b9a3ab82a3397ab6b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve true si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> tiene el componente, false en otro caso  <br /></td></tr>
+<tr class="memdesc:a5ed6f506ac31b1b9a3ab82a3397ab6b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve true si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> tiene el componente, false en otro caso  <br /></td></tr>
 <tr class="separator:a5ed6f506ac31b1b9a3ab82a3397ab6b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac919a991060ede6983343719401686de"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#ac919a991060ede6983343719401686de">Destroy</a> ()</td></tr>
 <tr class="memdesc:ac919a991060ede6983343719401686de"><td class="mdescLeft">&#160;</td><td class="mdescRight">LIFE.  <br /></td></tr>
@@ -143,7 +155,7 @@ Métodos públicos</h2></td></tr>
 <tr class="memdesc:ae24edc30d5392498e092ab6b82282d44"><td class="mdescLeft">&#160;</td><td class="mdescRight">ACTIVE.  <br /></td></tr>
 <tr class="separator:ae24edc30d5392498e092ab6b82282d44"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0090d5d72002a011895718191bd245da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a0090d5d72002a011895718191bd245da">setActiveInHierarchy</a> (bool b)</td></tr>
-<tr class="memdesc:a0090d5d72002a011895718191bd245da"><td class="mdescLeft">&#160;</td><td class="mdescRight">cambia el estado de activacion en jerarqu�a del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a>  <br /></td></tr>
+<tr class="memdesc:a0090d5d72002a011895718191bd245da"><td class="mdescLeft">&#160;</td><td class="mdescRight">cambia el estado de activacion en jerarqu�a del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a>  <br /></td></tr>
 <tr class="separator:a0090d5d72002a011895718191bd245da"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a354c7d206ec624b9bdbb81f3b788f826"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a354c7d206ec624b9bdbb81f3b788f826">isActive</a> () const</td></tr>
 <tr class="memdesc:a354c7d206ec624b9bdbb81f3b788f826"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve si el objeto esta activado (sin tener en cuenta la jerarquia)  <br /></td></tr>
@@ -151,6 +163,11 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:ae29ff1928c9ccf772dee5613db72f283"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#ae29ff1928c9ccf772dee5613db72f283">isActiveInHierarchy</a> () const</td></tr>
 <tr class="memdesc:ae29ff1928c9ccf772dee5613db72f283"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve si el objeto esta activado en la jerarquia (sin tener en cuenta el propio objeto)  <br /></td></tr>
 <tr class="separator:ae29ff1928c9ccf772dee5613db72f283"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classvdk__EC_1_1VDK__Object"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classvdk__EC_1_1VDK__Object')"><img src="../../closed.png" alt="-"/>&#160;Métodos públicos heredados desde <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a></td></tr>
+<tr class="memitem:af230ceb5f94514865111018261c0967a inherit pub_methods_classvdk__EC_1_1VDK__Object"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html#af230ceb5f94514865111018261c0967a">VDK_Object</a> ()</td></tr>
+<tr class="separator:af230ceb5f94514865111018261c0967a inherit pub_methods_classvdk__EC_1_1VDK__Object"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b6023c43791b2fb0515d0a56b8e9a68 inherit pub_methods_classvdk__EC_1_1VDK__Object"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html#a1b6023c43791b2fb0515d0a56b8e9a68">VDK_Object</a> (const <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a> &amp;other)</td></tr>
+<tr class="separator:a1b6023c43791b2fb0515d0a56b8e9a68 inherit pub_methods_classvdk__EC_1_1VDK__Object"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Atributos públicos</h2></td></tr>
@@ -158,8 +175,19 @@ Atributos públicos</h2></td></tr>
 <tr class="separator:ad7d380f4d575a5f22a55d694777fa534"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6a659a69894a06923fd0e54ee22dafd4"><td class="memItemLeft" align="right" valign="top">friend&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html#a6a659a69894a06923fd0e54ee22dafd4">Component</a></td></tr>
 <tr class="separator:a6a659a69894a06923fd0e54ee22dafd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_attribs_classvdk__EC_1_1VDK__Object"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classvdk__EC_1_1VDK__Object')"><img src="../../closed.png" alt="-"/>&#160;Atributos públicos heredados desde <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a></td></tr>
+<tr class="memitem:ad7d380f4d575a5f22a55d694777fa534 inherit pub_attribs_classvdk__EC_1_1VDK__Object"><td class="memItemLeft" align="right" valign="top">friend&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html#ad7d380f4d575a5f22a55d694777fa534">Scene</a></td></tr>
+<tr class="separator:ad7d380f4d575a5f22a55d694777fa534 inherit pub_attribs_classvdk__EC_1_1VDK__Object"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+Otros miembros heredados</h2></td></tr>
+<tr class="inherit_header pro_methods_classvdk__EC_1_1VDK__Object"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classvdk__EC_1_1VDK__Object')"><img src="../../closed.png" alt="-"/>&#160;Métodos protegidos heredados desde <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a></td></tr>
+<tr class="memitem:af371ef831aace689deb7b50711a3577f inherit pro_methods_classvdk__EC_1_1VDK__Object"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="../../d9/de8/namespacevdk__EC.html#a6eeab206b440f088c314eb3e039f0942">uid_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html#af371ef831aace689deb7b50711a3577f">getUID</a> () const final</td></tr>
+<tr class="separator:af371ef831aace689deb7b50711a3577f inherit pro_methods_classvdk__EC_1_1VDK__Object"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Documentación de las funciones miembro</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Clase que actua como contenedor de componentes. </p>
+</div><h2 class="groupheader">Documentación de las funciones miembro</h2>
 <a id="a80fde911e8d802c750cebc568d24e774" name="a80fde911e8d802c750cebc568d24e774"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a80fde911e8d802c750cebc568d24e774">&#9670;&#160;</a></span>addComponent() <span class="overload">[1/2]</span></h2>
 
@@ -184,7 +212,7 @@ Atributos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>agrega un componente al <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> , llama a awake() y start() del componente </p>
+<p>agrega un componente al <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> , llama a awake() y start() del componente </p>
 
 </div>
 </div>
@@ -212,7 +240,7 @@ Atributos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>agrega un componente al <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> , llama a awake() y start() del componente </p>
+<p>agrega un componente al <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> , llama a awake() y start() del componente </p>
 
 </div>
 </div>
@@ -240,8 +268,8 @@ Atributos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>LIFE. </p>
-<p>destruye el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a></p>
-<p>Destruye todos los componentes del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> Destruye todos los <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> hijos de este (si los tiene) </p>
+<p>destruye el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a></p>
+<p>Destruye todos los componentes del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> Destruye todos los <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> hijos de este (si los tiene) </p>
 
 </div>
 </div>
@@ -260,8 +288,8 @@ Atributos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>devuelve un vector con todos los componentes que pertenecen a este <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> </p>
-<p>coste: O(n) siendo n el numero de componentes en el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> </p>
+<p>devuelve un vector con todos los componentes que pertenecen a este <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> </p>
+<p>coste: O(n) siendo n el numero de componentes en el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> </p>
 
 </div>
 </div>
@@ -285,7 +313,7 @@ Atributos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>devuelve el puntero al componente si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> lo tiene, nullptr en otro caso </p>
+<p>devuelve el puntero al componente si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> lo tiene, nullptr en otro caso </p>
 
 </div>
 </div>
@@ -313,7 +341,7 @@ Atributos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>devuelve el puntero al componente si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> lo tiene, nullptr en otro caso </p>
+<p>devuelve el puntero al componente si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> lo tiene, nullptr en otro caso </p>
 
 </div>
 </div>
@@ -337,7 +365,7 @@ Atributos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>devuelve true si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> tiene el componente, false en otro caso </p>
+<p>devuelve true si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> tiene el componente, false en otro caso </p>
 
 </div>
 </div>
@@ -365,7 +393,7 @@ Atributos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>devuelve true si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> tiene el componente, false en otro caso </p>
+<p>devuelve true si el <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> tiene el componente, false en otro caso </p>
 
 </div>
 </div>
@@ -468,7 +496,7 @@ Atributos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>quita un componente del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a>, llama a onDisable() y onDestroy() del componente </p>
+<p>quita un componente del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a>, llama a onDisable() y onDestroy() del componente </p>
 
 </div>
 </div>
@@ -496,7 +524,7 @@ Atributos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>quita un componente del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a>, llama a onDisable() y onDestroy() del componente </p>
+<p>quita un componente del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a>, llama a onDisable() y onDestroy() del componente </p>
 
 </div>
 </div>
@@ -525,8 +553,8 @@ Atributos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>ACTIVE. </p>
-<p>cambia el estado de activacion del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a></p>
-<p>Puede llamar a onEnable()/onDisable() de sus componentes Cambia el estado de activacion de los hijos de este <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> (si los tiene) </p>
+<p>cambia el estado de activacion del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a></p>
+<p>Puede llamar a onEnable()/onDisable() de sus componentes Cambia el estado de activacion de los hijos de este <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> (si los tiene) </p>
 
 </div>
 </div>
@@ -554,8 +582,8 @@ Atributos públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>cambia el estado de activacion en jerarqu�a del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> </p>
-<p>Puede llamar a onEnable()/onDisable() de sus componentes Cambia el estado de activacion en jerarqu�a de los hijos de este <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> (si los tiene) </p>
+<p>cambia el estado de activacion en jerarqu�a del <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> </p>
+<p>Puede llamar a onEnable()/onDisable() de sus componentes Cambia el estado de activacion en jerarqu�a de los hijos de este <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html" title="Clase que actua como contenedor de componentes.">GameObject</a> (si los tiene) </p>
 
 </div>
 </div>
