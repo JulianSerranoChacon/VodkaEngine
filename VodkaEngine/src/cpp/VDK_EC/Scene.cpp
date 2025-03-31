@@ -39,6 +39,8 @@ namespace vdk_EC {
 
 		//borrar GameObjects
 		for (auto& it : _gameObjectList) {
+			//false para que el gameObject no intente destruir los componentes
+			it.second->_alive = false;
 			delete it.second;
 		}
 

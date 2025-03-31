@@ -18,7 +18,7 @@
 #include <VDK_Utils/checkML.h>
 
 
-bool useMainLoop = false;
+bool useMainLoop = true;
 
 // !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
 void dirtyTest();

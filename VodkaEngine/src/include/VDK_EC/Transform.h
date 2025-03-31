@@ -126,10 +126,6 @@ public:
     VDK_API Component* clone() const override { return new Transform(*this); }
 
 protected:
-    Transform(std::vector<float> &pos)
-        : _position(pos) {}; // Etc etc en cuanto haya vector ser� pos = vector(0), scale = vector(1)
-                            // y los cuaterniones nada
-
 
     VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 

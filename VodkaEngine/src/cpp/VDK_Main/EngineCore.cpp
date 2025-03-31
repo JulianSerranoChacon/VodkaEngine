@@ -35,9 +35,9 @@ namespace vdk_main {
     }
     void EngineCore::freeGame()
     {
+        freeScenes();
         freeComponentFactory();
         freeDll();
-        freeScenes();
     }
     void EngineCore::freeEngine()
     {
