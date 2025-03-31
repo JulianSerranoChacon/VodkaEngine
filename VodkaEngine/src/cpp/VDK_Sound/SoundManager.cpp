@@ -77,11 +77,11 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
     _soundMap[soundId] = sound;
 }
 
-VDK_API void SoundManager::playSound(std::string soundId, VDK_Channel **channel, int chanGroup)
+VDK_API VDK_Channel* SoundManager::playSound(std::string soundId, int chanGroup)
 {
 
     if(_soundMap.count(soundId) == 0)
-        return;
+        return nullptr;
 
     FMOD_RESULT result;
     FMOD::Channel *fChannel;
@@ -98,10 +98,9 @@ VDK_API void SoundManager::playSound(std::string soundId, VDK_Channel **channel,
             _system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &fChannel);
     }
 
-    (*channel) = new VDK_Channel(fChannel);
-    //(*channel)->_ch = fChannel;
-
     errorCheck(result);
+    
+    return new VDK_Channel(fChannel);
 }
 
 VDK_API void SoundManager::addChannelGroup(const char *name, int parentChannel)
