@@ -24,12 +24,10 @@
 
 #include "GameObject.h"
 #include "Component.h"
-
-
+#include "../VDK_Utils/checkML.h"
 
 namespace vdk_scene_loader {
 	class SceneCreator;
-	class SceneStarter;
 }
 
 namespace vdk_main {
@@ -231,12 +229,7 @@ private:
 	VDK_API void changeEnableStateComponents(componentList& enabled, componentList& disabled,
 		std::unordered_set<uid_t>& toChangeEnableState);
 
-	VDK_API void awakeAllComponents();
-
-	VDK_API void startAllComponents();
-
-	VDK_API void enableCheckAllComponents();
-
+	
 	//Metodo auxiliar
 
 	//devuelve true si el componente esta activo en la escena
@@ -430,8 +423,6 @@ public:
 	//para que pueda llamar a addComponent y a createGameObject
 	friend class vdk_scene_loader::SceneCreator;
 
-	friend class vdk_scene_loader::SceneStarter;
-	
 
 #pragma endregion
 
@@ -457,7 +448,7 @@ inline void GameObject::removeComponent() {
 }
 
 template<typename T>
-T* GameObject::getComponent() {
+inline T* GameObject::getComponent() {
 	return _scene->getComponent<T>(this);
 }
 

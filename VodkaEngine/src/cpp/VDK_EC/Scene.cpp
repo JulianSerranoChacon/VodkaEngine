@@ -176,60 +176,6 @@ namespace vdk_EC {
 
 	}
 
-	void Scene::awakeAllComponents() {
-
-		for (CompTypeData listComp : _compTypeDataList) {
-
-			for (auto& it : listComp.enabledComponents) {
-
-				it.second->awake();
-
-			}
-
-			for (auto& it : listComp.disabledComponents) {
-
-				it.second->awake();
-
-			}
-
-		}
-
-	}
-
-	void Scene::startAllComponents() {
-
-		for (CompTypeData listComp : _compTypeDataList) {
-
-			for (auto& it : listComp.enabledComponents) {
-
-				it.second->start();
-
-			}
-
-			for (auto& it : listComp.disabledComponents) {
-
-				it.second->start();
-
-			}
-
-		}
-
-	}
-
-	void Scene::enableCheckAllComponents() {
-
-		for (CompTypeData listComp : _compTypeDataList) {
-
-			for (auto& it : listComp.enabledComponents) {
-
-				it.second->onEnable();
-
-			}
-
-		}
-
-	}
-
 
 
 #pragma endregion
@@ -325,7 +271,7 @@ namespace vdk_EC {
 
 	}
 
-
+	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
     VDK_API void Scene::setActiveInHierarchy(GameObject *gameObject, bool active)
     {
         // si el gameObject esta muerto, no hacer nada
@@ -376,7 +322,6 @@ namespace vdk_EC {
         gameObject->_activeInHierarchy = active;
     }
 
-	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
     VDK_API void Scene::setActiveWithoutOnEnableOnDisable(GameObject *gameObject, bool active)
 	{
 		//si el gameObject esta muerto, no hacer nada

@@ -33,8 +33,6 @@ namespace vdk_EC {
 
 		std::cout << (g->getComponent<MyComponent>() == nullptr)  << std::endl;*/
 
-
-
 		std::cout << "Hello from EC module !!!" << '\n';
 	}
 

@@ -1,0 +1,187 @@
+#include "RenderObject.h"
+#include "VDK_Render/RenderManager.h"
+
+#include <iostream>
+
+#include <OgreSceneNode.h>
+#include <OgreEntity.h>
+#include <OgreSceneManager.h>
+#include <OgreAnimationState.h>
+#include <OgreAnimationTrack.h>
+#include <OgreKeyFrame.h>
+#include <OgreMeshManager.h>
+
+#include <VDK_Utils/Vektor.h>
+#include <VDK_Utils/Katernion.h>
+#include <VDK_EC/Transform.h>
+
+
+#include <VDK_EC/Scene.h>
+#include<VDK_Utils/VDK_Time.h>
+
+
+namespace vdk_basic_components
+{
+
+
+void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+{
+    _meshName = getValue<std::string>(map, "mesh");
+
+    /*
+    auto iteratorMesh = map.find("mesh");
+    if(iteratorMesh != map.end())
+        _meshName = iteratorMesh->second.getCastedBasicValue<std::string>();
+    else
+        throw new std::runtime_error("Error inicializando RenderObject, no encontrado valor de mesh");
+    */
+
+    
+}
+
+
+void RenderObject::start()
+{
+    
+}
+
+void RenderObject::update()
+{
+    //posiblemente lanzar una excepcion aqui
+    if (_transform != nullptr)
+    {
+        _node->setPosition(_transform->getAbsolutePosition().toOgreVec());
+        _node->setOrientation(_transform->getAbsoluteRotation().toOgreQuat());
+    }
+
+    float deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
+    UpdateAnimations(deltaTime);
+    
+}
+
+void RenderObject::awake()
+{
+    if(vdk_render::RenderManager::getInstance() != nullptr)
+    {
+        _rdrManager = vdk_render::RenderManager::getInstance();
+        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
+
+        // cargamos la malla si no está en memoria, si no existe, excepcion
+        if(!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
+        {
+            try
+            {
+                Ogre::MeshManager::getSingleton().load(_meshName, "General");
+            } catch(const Ogre::Exception &e)
+            {
+                throw new std::runtime_error("Malla " + _meshName + "no existe");
+            }
+        }
+
+        _OgreEnt = sM->createEntity(_meshName);
+        _node = sM->getRootSceneNode()->createChildSceneNode();
+        _node->attachObject(_OgreEnt);
+
+        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        if(_transform == nullptr)
+        {
+            // lanzar excepcion o algo por favor
+        }
+
+        _node->setPosition(_transform->getAbsolutePosition().toOgreVec());
+        _node->setOrientation(_transform->getAbsoluteRotation().toOgreQuat());
+    }
+    // aqui lanzar una exceptcion aqui tmbn probablemente
+}
+
+void RenderObject::onEnable()
+{
+    _node->setVisible(true);
+}
+
+void RenderObject::onDisable()
+{
+    _node->setVisible(false);
+}
+
+void RenderObject::onDestroy()
+{
+    // cuidado con este metodo, xq ogre se caga encima en ocasiones
+    if(_rdrManager != nullptr)
+    {
+        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
+
+        sM->destroyEntity(_OgreEnt);
+        _node->getParentSceneNode()->removeChild(_node);
+        sM->destroySceneNode(_node);
+    }
+    //si no hay instancia pues excepcion supongo
+}
+
+
+VDK_API void RenderObject::PlayAnimation(std::string animationName, bool loop)
+{
+    auto it = _animationStates.find(animationName);
+    // no esta la anim, buscar en entidad y en escena y añadir
+    Ogre::AnimationState *animationState = nullptr;
+    if(it == _animationStates.end())
+    {
+        if(_OgreEnt->hasAnimationState(animationName))
+            animationState = _OgreEnt->getAnimationState(animationName);
+        else if(_rdrManager->getSceneManager()->hasAnimationState(animationName))
+            animationState = _rdrManager->getSceneManager()->getAnimationState(animationName);
+
+        if(animationState != nullptr)
+        {
+            _animationStates.emplace(animationName, animationState);
+            auto it = _animationStates.find(animationName);
+        }
+
+    } else
+        animationState = it->second;
+
+    if(animationState != nullptr)
+    {
+        animationState->setEnabled(true);
+        animationState->setLoop(loop);
+    }
+}
+
+VDK_API void RenderObject::StopAnimation(std::string animationName)
+{
+    auto it = _animationStates.find(animationName);
+    if(it != _animationStates.end())
+        it->second->setEnabled(false);
+}
+
+void RenderObject::UpdateAnimations(float deltaTime)
+{
+    for(auto animState : _animationStates)
+    {
+        if(animState.second->getEnabled())
+            animState.second->addTime(deltaTime);
+    }
+}
+
+VDK_API void RenderObject::AddKeyframeAnimation(std::string name, float time,
+                                                std::vector<vdk_basic_components::Keyframe> keyframes)
+{
+    Ogre::Animation *animation = _rdrManager->getSceneManager()->createAnimation(name, time);
+    animation->setInterpolationMode(Ogre::Animation::IM_LINEAR);
+
+    Ogre::NodeAnimationTrack *track = animation->createNodeTrack(0, _node);
+
+    for(const Keyframe& keyframe : keyframes)
+    {
+        Ogre::TransformKeyFrame *frame = track->createNodeKeyFrame(keyframe.time);
+
+        frame->setTranslate((keyframe.position)->toOgreVec());
+        frame->setRotation((keyframe.rotation)->toOgreQuat());
+        frame->setScale((keyframe.scale)->toOgreVec());
+    }
+
+    _rdrManager->getSceneManager()->createAnimationState(name);
+}
+
+
+} 

@@ -15,7 +15,7 @@
 
 
 //Test del wrapper de window
-#include "VDK_Render/Window.h"
+#include "VDK_Window/Window.h"
 
 //para leer la configuracion
 #include <iostream>
@@ -30,6 +30,7 @@
 
 #include <VDK_EC/ComponentFactory.h>
 #include <VDK_EC/Scene.h>
+#include <VDK_Utils/checkML.h>
 
 
 namespace vdk_main {
@@ -111,6 +112,7 @@ private:
 
 	void freeModules();
 
+	void freeScenes();
 
 
 	void loadScene(std::string sceneName);
@@ -157,6 +159,14 @@ private:
 
 	void changeScenes();
 
+	//estos metodos se deben llamar solo despues de cargar la escena,
+	// asumen que todos los componentes estan en la lista de "newComponents"
+	void awakeComponentsInScene(vdk_EC::Scene* scene);
+	void startComponentsInScene(vdk_EC::Scene* scene);
+
+	//llama a enable solo si el componente esta activo, su gameObject tambien lo esta y el gameObject esta activo en la jerarquia
+	void enableComponentsInScene(vdk_EC::Scene* scene);
+
 
 #pragma region Variables
 
@@ -172,9 +182,6 @@ private:
 
 
 	//GESTION DE MANAGERS DE MODULOS DEL MOTOR
-
-	//input manager
-	vdk_input::InputManager _input;
 
 	//puntero a la componentFactory
 	vdk_EC::ComponentFactory* _componentFactory = nullptr;
@@ -214,6 +221,8 @@ private:
 	const int MAX_FIXED_UPDATE_PER_FRAME = 5;
 
 
+	// modulos 
+	vdk_render::RenderManager *_renderManager;
 #pragma endregion
 
 };
