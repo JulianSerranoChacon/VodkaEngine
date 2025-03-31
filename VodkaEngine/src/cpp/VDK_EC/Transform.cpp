@@ -1,7 +1,7 @@
 #include "Transform.h"
 #include "GameObject.h"
 #include "Scene.h"
-//#include "Vektor.h"
+
 namespace vdk_EC
 {
 VDK_API vdk_Utils::Vektor3 Transform::getAbsolutePosition()
@@ -131,19 +131,24 @@ void Transform::setActiveAllChildren(bool active)
 
 void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+    float x, y, z = 0;
+
     auto iteratorPosition = map.find("position");
     if(iteratorPosition != map.end())
     {
         auto it = (*iteratorPosition->second.getMap()).begin();
         
-        float x = it->second.getCastedBasicValue<float>();
+        x = it->second.getCastedBasicValue<float>();
         it++;
 
-        float y = it->second.getCastedBasicValue<float>();
+        y = it->second.getCastedBasicValue<float>();
         it++;
 
-        float z = it->second.getCastedBasicValue<float>();
+        z = it->second.getCastedBasicValue<float>();
+
     }
+
+    _position = vdk_Utils::Vektor3(x,y,z);
 }
 
 } // namespace vdk_EC
