@@ -24,6 +24,7 @@
 
 #include "GameObject.h"
 #include "Component.h"
+#include "../VDK_Utils/checkML.h"
 
 
 namespace vdk_scene_loader {

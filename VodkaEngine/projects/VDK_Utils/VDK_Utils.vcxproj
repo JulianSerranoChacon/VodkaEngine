@@ -11,6 +11,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_Utils\checkML.h" />
     <ClInclude Include="..\..\src\include\VDK_Utils\Katernion.h" />
     <ClInclude Include="..\..\src\include\VDK_Utils\VDK_Time.h" />
     <ClInclude Include="..\..\src\include\VDK_Utils\Vektor.h" />

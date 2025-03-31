@@ -9,6 +9,7 @@
 #include <VDK_Utils/VDK_Time.h>
 
 
+#include "VDK_Sound/SoundManager.h"
 
 
 namespace vdk_main {
@@ -36,6 +37,7 @@ namespace vdk_main {
     {
         freeComponentFactory();
         freeDll();
+        freeScenes();
     }
     void EngineCore::freeEngine()
     {
@@ -60,6 +62,21 @@ namespace vdk_main {
         //INIT INPUT
         vdk_input::InputManager::init(window);
         vdk_input::InputManager::getInstance()->generateDefaultActionMap();
+
+        //INIT SOUND
+        vdk_sound::SoundManager::init();
+
+
+        vdk_sound::SoundManager::getInstance()->addSound("C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/sonidos/hombreOceano.mp3", "mp3Test", 
+            vdk_sound::SOUNDMODE::TRIDIMENSIONAL, true);
+
+        vdk_sound::VDK_Channel* testCh;
+
+        vdk_sound::SoundManager::getInstance()->playSound("mp3Test", &testCh);
+
+        testCh->channelVolume(0.3);
+        
+
     }
 
     void EngineCore::initComponentFactory()
@@ -174,6 +191,7 @@ namespace vdk_main {
             }
             
             handleEvents();
+            vdk_sound::SoundManager::getInstance()->update();
 
             update();
             lateUpdate();
@@ -203,13 +221,23 @@ namespace vdk_main {
         vdk_input::InputManager::close();
 
         // free render
-        vdk_render::RenderManager::getInstance()->free();
+        vdk_render::RenderManager::close();
+
+        vdk_sound::SoundManager::close();
 
     }
 
-
-
-
+    void EngineCore::freeScenes()
+    {
+        std::cout << "deleting scenes..\n";
+        for(auto &pair : _scenes)
+        {
+            std::cout << "deleting scene" << pair.second->_name << "\n";
+            delete pair.second; // Libera el objeto en memoria
+        }
+        _scenes.clear();
+        std::cout << "scenes deleted\n";
+    }
 
     void EngineCore::loadScene(std::string sceneName)
     {

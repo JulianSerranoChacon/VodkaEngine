@@ -40,11 +40,13 @@ VDK_API void RenderManager::init()
 
 VDK_API void RenderManager::close()
 {
+    std::cout << "cerrando Render Manager..\n";
     if (instance != nullptr)
     {
         delete instance;
         instance = nullptr;
     }
+    std::cout << "Render Manager cerrado ..\n";
 }
 
 RenderManager::RenderManager()
@@ -55,17 +57,19 @@ RenderManager::RenderManager()
 
 RenderManager::~RenderManager()
 {
+    Ogre::MaterialManager::getSingleton().removeListener(_listener);
+    delete _listener;
+    _listener = nullptr;
+    if(Ogre::RTShader::ShaderGenerator::getSingletonPtr())
+    {
+        Ogre::RTShader::ShaderGenerator::destroy();
+    }
+    Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
     _sceneManager->clearScene();
     _root->destroySceneManager(_sceneManager);
-    delete _mainWindow;
-    delete _root;
-    _root = nullptr;
-}
-
-VDK_API void RenderManager::free()
-{
-    _sceneManager->clearScene();
-    _root->destroySceneManager(_sceneManager);
+    if(_mainWindow)
+        delete _mainWindow;
+    
     delete _root;
     _root = nullptr;
 }
@@ -131,8 +135,8 @@ void RenderManager::initRender()
     shadergen->addSceneManager(_sceneManager);
 
     // Listener para los shaders. Se encarga de resolver los shaders al no especificarlos
-    SGTechniqueResolverListener *listener = new SGTechniqueResolverListener(shadergen);
-    Ogre::MaterialManager::getSingleton().addListener(listener);
+    _listener = new SGTechniqueResolverListener(shadergen);
+    Ogre::MaterialManager::getSingleton().addListener(_listener);
 
     initResourceGroups();
 

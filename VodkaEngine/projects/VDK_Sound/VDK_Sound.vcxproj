@@ -99,9 +99,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Sound\SoundManager.h" />
+    <ClInclude Include="..\..\src\include\VDK_Sound\VDK_Channel.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_Sound\SoundManager.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_Sound\VDK_Channel.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
