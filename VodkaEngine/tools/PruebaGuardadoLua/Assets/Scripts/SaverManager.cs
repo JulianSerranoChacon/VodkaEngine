@@ -1,9 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.IO;
 
 public class SaverManager : MonoBehaviour
 {
+
+    [SerializeField]
+    private string _savePath = "Assets/DefaultData/DefaultSave.lua";
 
     private int _idIndex = 0;
 
@@ -29,6 +33,17 @@ public class SaverManager : MonoBehaviour
     void Update()
     {
         
+    }
+
+    private void saveDataIntoLuaFile()
+    {
+
+        
+    }
+
+    private void addGameObjectInfo(GameObject go, StreamWriter scene)
+    {
+
     }
 
     public int getId()

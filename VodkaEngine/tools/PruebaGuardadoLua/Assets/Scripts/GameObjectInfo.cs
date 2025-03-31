@@ -22,6 +22,20 @@ public class GameObjectInfo : MonoBehaviour
         _id = SaverManager.Instance.getId();
     }
 
+    public string getName()
+    {
+        return _name;
+    }
+
+    public int getId()
+    {
+        return _id;
+    }
+
+    public bool getActive()
+    {
+        return _isActive;
+    }
 }
 
 //Getid para los serializefield
