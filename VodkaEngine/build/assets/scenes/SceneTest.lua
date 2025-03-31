@@ -60,6 +60,18 @@ Scene = {
                         }
     
                     }
+                },
+                {
+                    className = "class vdk_physics::RigidBody",
+                    isEnable = true,
+                    id = 3, --Identificador unico componente
+    
+                    initializationVariables = {
+                        
+                        float = {name = "mass", value = 20.0, type0 = "float"},
+                        int = {name = "myBodyType", value = 0, type0 = "int"}
+    
+                    }
                 }
     
             }

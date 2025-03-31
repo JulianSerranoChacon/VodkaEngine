@@ -32,9 +32,7 @@ public:
     void createRigidBody(RigidBodyType type, physx::PxScene* scene, physx::PxPhysics* physics, float mass);
 
     void initSerializedFields(
-        std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override
-    {
-    }
+        std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
 
     /**
      * @brief metodos para manipular el rigidbody, basandose en la clase de Unity, he escogido los

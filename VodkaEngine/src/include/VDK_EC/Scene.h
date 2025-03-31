@@ -106,7 +106,7 @@ private:
 	* de los modulos correspondientes del motor
 	*/
 	std::vector<std::set<std::string>> compNames = {
-		{"class vdk_physics::Rigidbody"},//PHYSICS
+		{"class vdk_physics::RigidBody"},//PHYSICS
 		{"class vdk_render::Mesh3D","class vdk_render::Animator"},//RENDER
 		{"class vdk_UI::Button"},//UI
 		//else : UPDATE

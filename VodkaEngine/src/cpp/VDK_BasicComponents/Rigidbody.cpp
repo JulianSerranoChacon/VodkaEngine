@@ -15,6 +15,7 @@
 #include "VDK_Physics/PhysicsManager.h"
 #include "VDK_EC/GameObject.h"
 #include "Collider.h"
+#include "DebugMain.h"
 
 vdk_physics::RigidBody::RigidBody() : Component()
 {
@@ -30,6 +31,9 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, physx::PxScene*
 {
 	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
 
+	
+
+
 	if (_mActor) {
 		scene->removeActor(*_mActor);
 		_mActor->release();
@@ -42,9 +46,15 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, physx::PxScene*
 	case RigidBodyType::DYNAMIC: {
 		phMan->setDynamicBody(getGameObject()->getComponent<vdk_physics::Collider>()->_mActor);
 		_mActor = getGameObject()->getComponent<vdk_physics::Collider>()->_mActor;
-
-		static_cast<physx::PxRigidDynamic*>(_mActor)->setMass(mass);
-		static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eKINEMATIC, false);
+		if (/*_mActor->is<physx::PxRigidDynamic>() || */_mActor->getType() == physx::PxActorType::eRIGID_DYNAMIC) {
+			vdk_debug::log("_mActor es DINAMICO");
+		}
+		else {
+			vdk_debug::log("_mActor NO es DINAMICO");
+		}
+		setMass(mass);
+		//static_cast<physx::PxRigidDynamic*>(_mActor)->setMass(mass);
+		//static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eKINEMATIC, false);
 		physx::PxRigidBodyExt::updateMassAndInertia(*static_cast<physx::PxRigidDynamic*>(_mActor), 0.15);
 		break;
 		}
@@ -55,8 +65,36 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, physx::PxScene*
 		}
 	}
 
-	scene->addActor(*_mActor);
+	//scene->addActor(*_mActor);
 }
+
+void vdk_physics::RigidBody::initSerializedFields(
+	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
+{
+	vdk_debug::log("Inicializando Campos de RigidBody");
+
+	//auto massData = map.at("mass").getMap().value();
+
+	float mass = std::get<float>(map.at("mass").getBasicValue().value());
+
+	int type = std::get<int>(map.at("myBodyType").getBasicValue().value());
+
+	RigidBodyType rbType;
+
+	switch (type) {
+	case 0:{
+		rbType = RigidBodyType::DYNAMIC;
+		break;
+	}
+	default: {
+		rbType = RigidBodyType::STATIC;
+		break;
+	}
+	}
+
+	createRigidBody(rbType, nullptr, nullptr, mass);
+}
+
 
 void vdk_physics::RigidBody::addForce(float fX, float fY, float fZ)
 {
@@ -82,7 +120,7 @@ void vdk_physics::RigidBody::setAngularVelocity(float fX, float fY, float fZ)
 
 void vdk_physics::RigidBody::setMass(float mass)
 {
-	if (_bodyType == RigidBodyType::DYNAMIC)
+	if (_bodyType == RigidBodyType::DYNAMIC && _mActor->is<physx::PxRigidDynamic>())
 		static_cast<physx::PxRigidDynamic*>(_mActor)->setMass(mass);
 }
 
