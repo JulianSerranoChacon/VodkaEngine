@@ -70,6 +70,7 @@ namespace vdk_main {
         vdk_sound::SoundManager::getInstance()->addSound("../build/assets/sonidos/hombreOceano.mp3", "mp3Test", 
             vdk_sound::SOUNDMODE::TRIDIMENSIONAL, true);
 
+        //esto da memory leaks, tenemos q manejar los canales de otra manera
         vdk_sound::VDK_Channel* testCh;
 
         vdk_sound::SoundManager::getInstance()->playSound("mp3Test", &testCh);
