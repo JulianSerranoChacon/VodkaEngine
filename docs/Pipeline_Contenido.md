@@ -200,6 +200,20 @@ Tambien existe otro metodo definido en el propio SerializedObject, que es el que
 
 En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.
 
+
+Ademas hay que hacer un override del metodo clone(), para que las copias de objetos funcionen correctamente:
+
+
+``` cpp
+//T es el nombre del componente creado
+virtual Component* clone() const override {
+    return new T(*this);
+}
+
+
+```
+
+
 La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.
 
 2º Declaracion en el bucle principal
