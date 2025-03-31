@@ -176,13 +176,22 @@ private:
 
 	//instanciacion de GameObjects 
 
-	
+	/**
+	* @brief metodo recursivo que instancia un GameObject y todos sus hijos
+	* 
+	* Rellena varias listas para gestionar las referencias de dichos objetos
+	*/
 	VDK_API GameObject* instantiate(
 		GameObject* original, Transform* copyParent,
 		std::unordered_map<uid_t, uid_t>& copiedObjectsList,
 		std::unordered_map<uid_t, VDK_Object*>& newObjectsList,
 		std::vector<Component*>& newComponentsList );
 
+	/**
+	* @brief metodo expuesto al usuario que instancia un GameObject y todos sus hijos
+	* 
+	* Llama al metodo recursivo instantiate
+	*/
 	VDK_API GameObject* instantiate(GameObject* original);
 
 	//instantiate en una posicion y rotacion  

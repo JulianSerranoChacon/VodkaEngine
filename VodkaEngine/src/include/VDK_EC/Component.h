@@ -234,15 +234,15 @@ public:
 			return _ptr;
 		}
 
+
 		VDK_Object* getVDK_Object() override {
+
 			return _ptr;
 		}
-
 
 		virtual void setVDK_Object(VDK_Object* object) override {
 
 			_ptr = static_cast<T*>(object);
-
 		}
 
 		#pragma endregion

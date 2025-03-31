@@ -501,9 +501,11 @@ namespace vdk_EC {
 	GameObject* Scene::instantiate(GameObject* original)
 	{
 		std::unordered_map<uid_t, VDK_Object*> newObjectsList;
+
 		std::unordered_map<uid_t, uid_t> copiedObjectsList;
 
 		std::vector<Component*> newComponentsList;
+
 
 		//copiamos el orignal, con padre nullptr
 		GameObject* copy = instantiate(original,nullptr,copiedObjectsList, newObjectsList,newComponentsList);
@@ -513,65 +515,43 @@ namespace vdk_EC {
 		//ejecutar el awake de todos, y despues ejecutar el start de todos
 
 		//arreglar referencias
+
+		//para cada componente nuevo
 		for (auto& comp : newComponentsList) {
 
+			//para cada referencia 
 			for (auto& ref : comp->_references) {
 
-				if (ref->getVDK_Object()->getUID() == 0) {
-					ref->setVDK_Object(comp);
+				//si la referencia era "interna"
+				
+				//buscar la referencia en la lista de objetos copiados
+				auto it = copiedObjectsList.find(ref->getVDK_Object()->getUID());
+
+				//si existe
+				if (it != copiedObjectsList.end()) {
+
+					//setear la referencia, en el nuevo VDK_Object que tenia el nuevo id del VDK_Object original
+					ref->setVDK_Object(newObjectsList.find(it->second)->second);
 				}
 
+
+				//sino, no hacemos nada (la referencia es externa)
+
 			}
-
-
 		}
 
-		/*
-		//copiar el GameObject
-		GameObject* copy = new GameObject(*original);
-
-		//asignarle un nuevo UID y limpiar su lista de componentes
-		copy->_components.clear();
-
-
-		for (auto& comp : original->_components) {
-
-			//para cada componente, llamar al clone del component
-
-			Component* compCopy =  comp.second->clone();
-
-			//asignarle un nuevo UID y asignarle el GameObject que acabamos de crear
-			compCopy->_gameObject = copy;
-
-			//agregar el componente a la lista de componentes del gameObject
-			copy->_components.insert({comp.first,compCopy});
+		//llamar a awake de todos los componentes nuevos
+		for (auto& comp : newComponentsList) {
+			comp->awake();
 		}
-		*/
-		
-		
 
-		
-		/*
-		estamos copiando el estado actual del objeto, para los objetos vivos se copian todos los atributos 
-		en el instante de la copia, (lo esperado), el unico problema son las referencias a GameObjects/Components las cuales
-		como tambien se estan copiando, en el caso de las referencias "internas" genera problemas
+		//llamar a start de todos los componentes nuevos
+		for (auto& comp : newComponentsList) {
+			comp->start();
+		}
 
-		en los prefabs, el problema de referencias internas es aun mas grave , ya que habria punteros a componentes del prefab
-		cosa que no queremos en ningun caso porque podriamos modificarlos sin querer
-		
-		*/
-
-
-		/*
-		para la gestion de referencias, los componentes deben tener una lista de referencias
-		hay una clase template Reference<T> para crear Component* o GameObject* y que se agregen a esa lista inmediatamente
-		cuando se copia un objeto, se recorre esa lista y si la referencia era interna se cambia su valor
-
-		la clase reference es solo un wrapper que tiene el UID y tiene el * operator sobrecargado para acceder al elemento en cuestion
-
-		*/
-
-		return nullptr;
+		//devolvemos el objeto nuevo creado
+		return copy;
 	}
 
 
