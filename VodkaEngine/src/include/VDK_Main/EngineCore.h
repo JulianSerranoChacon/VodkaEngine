@@ -162,6 +162,9 @@ private:
 	void awakeComponentsInScene(vdk_EC::Scene* scene);
 	void startComponentsInScene(vdk_EC::Scene* scene);
 
+	//llama a enable solo si el componente esta activo, su gameObject tambien lo esta y el gameObject esta activo en la jerarquia
+	void enableComponentsInScene(vdk_EC::Scene* scene);
+
 
 #pragma region Variables
 

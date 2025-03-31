@@ -232,7 +232,7 @@ namespace vdk_main {
 
         awakeComponentsInScene(scene);
         startComponentsInScene(scene);
-
+        enableComponentsInScene(scene);
 
         //inicializar la escena
         //sceneCreator.DeserializeCreateAndInitialitate();
@@ -446,6 +446,20 @@ namespace vdk_main {
 
             for (auto& c : list.newComponents) {
                 c->start();
+            }
+        }
+    }
+
+    void EngineCore::enableComponentsInScene(vdk_EC::Scene* scene)
+    {
+        for (auto& list : scene->_compTypeDataList) {
+
+            for (auto& c : list.newComponents) {
+
+                if (c->isEnabled() && c->getGameObject()->isActive() && c->getGameObject()->isActiveInHierarchy()) {
+
+                    c->onEnable();
+                }
             }
         }
     }
