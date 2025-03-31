@@ -1,6 +1,6 @@
 #pragma once
-#ifndef FILE_LOADER_H
-#define FILE_LOADER_H
+#ifndef SERIALIZER_LUA_H
+#define SERIALIZER_LUA_H
 
 
 #include "lua.hpp"
@@ -32,7 +32,7 @@ namespace vdk_scene_loader {
 		 * @param route texto con la ruta al archivo .lua a deserializar.
 		 * @return devuelve el struct especifico SceneData definido en el SceneCreator que contiene la informacion necesaria para crear una sola escena.
 		*/
-		SceneData loadScene(const char* route);
+		SceneData* loadScene(const char* sceneRoute, const char* prefabsRoute);
 
 	private:
 		
@@ -42,6 +42,8 @@ namespace vdk_scene_loader {
 		 * @return devuelve un struct especifico EntityData definido en el SceneCreator que contiene la informacion necesaria para crear una sola entidad
 		*/
 		GameObjectData loadEntity(luabridge::LuaRef);
+
+		GameObjectData loadPrefabs(luabridge::LuaRef tablePrefabs, luabridge::LuaRef prefabsInformation);
 
 		/**
 		 * @brief deserializa un componente especificado

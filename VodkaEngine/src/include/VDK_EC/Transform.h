@@ -76,7 +76,7 @@ public:
     /**
      * @brief consulta la rotación relativa al padre
      */
-    VDK_API inline const vdk_Utils::Katernion& getRelativeRotation() 
+    VDK_API inline vdk_Utils::Katernion& getRelativeRotation() 
     {
         return _rotation;
     }
@@ -94,6 +94,10 @@ public:
         _rotation = r; 
     }
 
+    
+    //@brief Apunta hacia la dirección pasada como argumento
+    VDK_API void lookAt(const vdk_Utils::Vektor3 pos);
+
     /**
      * @brief añade al gameObject como hijo, pero solo si tiene transform
      */
@@ -110,16 +114,11 @@ public:
 
     VDK_API  void onDisable() override { setActiveAllChildren(false); };
 
-    VDK_API  void onEnable() { };
+    VDK_API  void onEnable() override { };
 
     VDK_API void onDestroy() override;
 
-
-protected:
-    VDK_API Transform(vdk_Utils::Vektor3 &pos)
-        : _position(pos.getX(), pos.getY(), pos.getZ()) {}; // Etc etc en cuanto haya vector será pos = vector(0), scale = vector(1)
-                            // y los cuaterniones nada
-
+    VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
 private:
     Transform *_parent = nullptr;

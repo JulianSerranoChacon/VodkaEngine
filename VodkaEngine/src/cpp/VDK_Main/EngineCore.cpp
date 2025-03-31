@@ -10,6 +10,7 @@
 #include "VDK_Physics/PhysicDefs.h"
 #include "VDK_Physics/PhysicsManager.h"
 #include "VDK_Time.h"
+#include "VDK_Sound/SoundManager.h"
 #include <VDK_Utils/VDK_Time.h>
 
 namespace vdk_main
@@ -17,79 +18,87 @@ namespace vdk_main
 
 #pragma region Metodos publicos
 
-void EngineCore::initEngine()
-{
-    initModules();
-    initComponentFactory();
-    registerEngineComponents();
-    loadConfig();
-}
-
-void EngineCore::loadGame()
-{
-    loadDll();
-    loadFirstScene();
-}
-
-void EngineCore::runEngine()
-{
-    runMainLoop();
-}
-
-void EngineCore::freeGame()
-{
-    freeComponentFactory();
-    freeDll();
-    freeScenes();
-}
-
-void EngineCore::freeEngine()
-{
-    freeModules();
-}
+    void EngineCore::initEngine()
+    {
+        initModules();
+        initComponentFactory();
+        registerEngineComponents();
+        loadConfig();
+    }
+    void EngineCore::loadGame()
+    {
+        loadDll();
+        loadFirstScene();
+    }
+    void EngineCore::runEngine()
+    {
+        runMainLoop();
+    }
+    void EngineCore::freeGame()
+    {
+        freeComponentFactory();
+        freeDll();
+        freeScenes();
+    }
+    void EngineCore::freeEngine()
+    {
+        freeModules();
+    }
 
 #pragma endregion
 
-void EngineCore::initModules()
-{
-    //INIT RENDER
-
-    if(vdk_render::RenderManager::getInstance() == nullptr)
-    vdk_render::RenderManager::init();   //lo inicializamos (se inicializa en la cnstructora claro)
- 
-    vdk_render::RenderManager::getInstance()->setUpMockScene();    //esto ya casi no hace nada
-    //vdk_render::helloRender();    //esto es solo un cout
-
-    vdk_physics::PhysicsManager::init();
-
-    auto window = vdk_render::RenderManager::getInstance()->getWindow();
-
-    // INIT INPUT
-    //_input.init(window);
-    vdk_input::InputManager::init(window);
-    vdk_input::InputManager::getInstance()->generateDefaultActionMap();
-}
-
-void EngineCore::initComponentFactory()
-{
-    // creacion del singleton de ComponentFactory
-    //_componentFactory = new vdk_EC::ComponentFactory();
-    vdk_EC::ComponentFactory::init();
-}
-
-void EngineCore::registerEngineComponents()
-{
-    vdk_basic_components::registerEngineComponents();
-}
-
-void EngineCore::loadConfig()
-{
-    std::ifstream file(CONFIG_FILE);
-
-    if(!file)
+  
+    void EngineCore::initModules()
     {
-        std::cerr << "No se pudo abrir el archivo de configuracion." << std::endl;
+        //INIT RENDER
+        if(vdk_render::RenderManager::getInstance() == nullptr)
+        {
+            vdk_render::RenderManager::init();   //lo inicializamos (se inicializa en la cnstructora claro)
+        }
+        _renderManager = vdk_render::RenderManager::getInstance();
+
+
+
+        auto window = vdk_render::RenderManager::getInstance()->getWindow();
+
+        //INIT INPUT
+        vdk_input::InputManager::init(window);
+        vdk_input::InputManager::getInstance()->generateDefaultActionMap();
+
+        //INIT SOUND
+        vdk_sound::SoundManager::init();
+
+
+        vdk_sound::SoundManager::getInstance()->addSound("../build/assets/sonidos/hombreOceano.mp3", "mp3Test", 
+            vdk_sound::SOUNDMODE::TRIDIMENSIONAL, true);
+
+        vdk_sound::VDK_Channel* testCh;
+
+        vdk_sound::SoundManager::getInstance()->playSound("mp3Test", &testCh);
+
+        testCh->channelVolume(0.3);
+        
+
     }
+
+    void EngineCore::initComponentFactory()
+    {
+        //creacion del singleton de ComponentFactory
+        vdk_EC::ComponentFactory::init();
+    }
+
+    void EngineCore::registerEngineComponents()
+    {
+        vdk_basic_components::registerEngineComponents();
+    }
+
+    void EngineCore::loadConfig()
+    {
+        std::ifstream file(CONFIG_FILE); 
+        
+        if (!file) {
+            std::cerr << "No se pudo abrir el archivo de configuracion." << std::endl;
+        }
 
     std::string line;
 
@@ -106,186 +115,185 @@ void EngineCore::loadConfig()
 
     file.close();
 
-    // Acceder a los valores leidos
-    std::cout << "gameDllName: " << _configData["gameDllName"] << std::endl;
-    std::cout << "firstSceneName: " << _configData["firstSceneName"] << std::endl;
-    std::cout << "scenesPath: " << _configData["scenesPath"] << std::endl;
-}
+        // Acceder a los valores leidos
+        std::cout << "gameDllName: " << _configData["gameDllName"] << std::endl;
+        std::cout << "firstSceneName: " << _configData["firstSceneName"] << std::endl;
+        std::cout << "scenesPath: " << _configData["scenesPath"] << std::endl;
+        std::cout << "prefabsPath: " << _configData["prefabsPath"] << std::endl;
 
-void EngineCore::loadDll()
-{
-    _hModule = LoadLibraryA(_configData["gameDllName"].c_str());
-
-    if(!_hModule)
-    {
-        std::cerr << "Error al cargar la dll del juego con nombre: " << _configData["gameDllName"]
-                  << " CodigoError: " << GetLastError() << std::endl;
-
-        return;
     }
 
-    auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(_hModule, "registerComponents"));
-
-    if(!miFuncion)
+    void EngineCore::loadDll()
     {
-        std::cerr << "Error al obtener la funcion. Codigo: " << GetLastError() << std::endl;
-        FreeLibrary(_hModule);
-        return;
-    }
-    miFuncion();
-}
+        _hModule = LoadLibraryA(_configData["gameDllName"].c_str());
 
-void EngineCore::loadFirstScene()
-{
-    loadScene(_configData["firstSceneName"]);
-}
+        if (!_hModule) {
+            std::cerr << "Error al cargar la dll del juego con nombre: " << _configData["gameDllName"]
+                << " CodigoError: " << GetLastError() << std::endl;
 
-void EngineCore::runMainLoop()
-{
-    // para medir el tiempo
-    std::chrono::time_point<std::chrono::high_resolution_clock> lastTime;
-    std::chrono::time_point<std::chrono::high_resolution_clock> currTime;
-
-    // obtener el tiempoActual
-    currTime = std::chrono::high_resolution_clock::now();
-
-    double fixedUpdateDelay = 0;
-
-    _running = true;
-
-    // bucle principal
-    //while(_running && !_input.getQuit())
-    
-    while(_running && !vdk_input::InputManager::getInstance()->getQuit())
-    {
-
-        lastTime = currTime;
-        currTime = std::chrono::high_resolution_clock::now();
-
-        // calcular el delta time
-        _deltaTime =
-            (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count();
-
-        vdk_Utils::Time::setDeltaTime(_deltaTime);
-
-        fixedUpdateDelay += _deltaTime;
-
-        uint8_t fixedUpdateCount = 0;
-
-        // ejecutar los fixedUpdate que esten atrasados
-        while(fixedUpdateDelay >= FIXED_DELTA_TIME)
-        {
-
-            fixedUpdateDelay -= FIXED_DELTA_TIME;
-            fixedUpdateCount++;
-
-            fixedUpdate();
-
-            // si hemos llegado al maximo de fixed update por frame
-            if(fixedUpdateCount > MAX_FIXED_UPDATE_PER_FRAME)
-            {
-                // salir del bucle
-                fixedUpdateDelay = 0;
-            }
+            return;
         }
 
-        handleEvents();
+        auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(_hModule, "registerComponents"));
 
-        update();
-        lateUpdate();
-        render();
+        if (!miFuncion) {
+            std::cerr << "Error al obtener la funcion. Codigo: " << GetLastError() << std::endl;
+            FreeLibrary(_hModule);
+            return;
+        }
+        miFuncion();
 
-        // agrega/quita objetos, actualiza las listas de las escenas, carga/descarga escenas ...
-        refresh();
+
+
     }
-}
 
-void EngineCore::freeComponentFactory()
-{
-    //borrar el singleton de ComponentFactory
-    //IMPORTANTE: debe hacerse antes de liberar la dll
-    vdk_EC::ComponentFactory::close();
-    //delete _componentFactory;
-}
+    void EngineCore::loadFirstScene()
+    {
+        loadScene(_configData["firstSceneName"]);
+    }
 
-void EngineCore::freeDll()
-{
-    // Liberar la DLL
-    FreeLibrary(_hModule);
-}
+    void EngineCore::runMainLoop()
+    {
+        //para medir el tiempo
+        std::chrono::time_point<std::chrono::high_resolution_clock> lastTime;
+        std::chrono::time_point<std::chrono::high_resolution_clock> currTime;
 
-void EngineCore::freeModules()
-{
-    // free physics
-    vdk_physics::PhysicsManager::close();
+        //obtener el tiempoActual
+        currTime = std::chrono::high_resolution_clock::now();
 
-    // free input
-    vdk_input::InputManager::close();
+        double fixedUpdateDelay = 0;
 
-    // free render
-    vdk_render::RenderManager::close();
+        _running = true;
 
-    // free input
-    //_input.free();
-    
-    // free render
-    //vdk_render::RenderManager::getInstance()->free();
-}
+        //bucle principal
+        while(_running && !vdk_input::InputManager::getInstance()->getQuit())
+        {
 
-void EngineCore::loadScene(std::string sceneName)
-{
-    _toLoadScenes.push_back(sceneName);
+            lastTime = currTime;
+            currTime = std::chrono::high_resolution_clock::now();
 
-    vdk_EC::Scene *scene = new vdk_EC::Scene();
-    scene->_name = sceneName;
+            //calcular el delta time
+            _deltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count();
+
+            vdk_Utils::Time::setDeltaTime(_deltaTime);
+
+            fixedUpdateDelay += _deltaTime;
+
+            uint8_t fixedUpdateCount = 0;
+            
+            //ejecutar los fixedUpdate que esten atrasados
+            while(fixedUpdateDelay >= FIXED_DELTA_TIME) {
+
+                fixedUpdateDelay -= FIXED_DELTA_TIME;
+                fixedUpdateCount++;
+
+                fixedUpdate();
+
+                //si hemos llegado al maximo de fixed update por frame
+                if (fixedUpdateCount > MAX_FIXED_UPDATE_PER_FRAME) {
+                    //salir del bucle 
+                    fixedUpdateDelay = 0;
+                }
+            }
+            
+            handleEvents();
+            vdk_sound::SoundManager::getInstance()->update();
+
+            update();
+            lateUpdate();
+            render();
+
+            //agrega/quita objetos, actualiza las listas de las escenas, carga/descarga escenas ...
+            refresh();
+        }
+
+    }
+
+    void EngineCore::freeComponentFactory()
+    {
+        //borrar el singleton de ComponentFactory
+        //IMPORTANTE: debe hacerse antes de liberar la dll
+        vdk_EC::ComponentFactory::close();
+    }
+
+    void EngineCore::freeDll()
+    {
+        // Liberar la DLL
+        FreeLibrary(_hModule);
+    }
+
+    void EngineCore::freeModules()
+    {
+        vdk_input::InputManager::close();
+
+        // free render
+        vdk_render::RenderManager::close();
+
+        vdk_sound::SoundManager::close();
+
+    }
+
+    void EngineCore::freeScenes()
+    {
+        std::cout << "deleting scenes..\n";
+        for(auto &pair : _scenes)
+        {
+            std::cout << "deleting scene" << pair.second->_name << "\n";
+            delete pair.second; // Libera el objeto en memoria
+        }
+        _scenes.clear();
+        std::cout << "scenes deleted\n";
+    }
+
+    void EngineCore::loadScene(std::string sceneName)
+    {
+        _toLoadScenes.push_back(sceneName);
+
+        std::string sceneFile = _configData["scenesPath"] + sceneName;
+        std::string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
+
+        vdk_scene_loader::SceneCreator sceneCreator = vdk_scene_loader::SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
+
+        vdk_EC::Scene* scene;  
+        scene = sceneCreator.deserializeCreateAndInitialitate();
+        scene->_name = sceneName;
 
     vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
 
     _scenes.insert({sceneName, scene});
 
-    std::string sceneFile = _configData["scenesPath"] + sceneName;
+        awakeComponentsInScene(scene);
+        startComponentsInScene(scene);
+        enableComponentsInScene(scene);
 
-    vdk_scene_loader::SceneCreator sceneCreator(sceneFile.c_str(), scene);
-}
-
-void EngineCore::freeScenes()
-{
-    std::cout << "deleting scenes..\n";
-    for(auto &pair : _scenes)
-    {
-        std::cout << "deleting scene" << pair.second->_name << "\n";
-        delete pair.second; // Libera el objeto en memoria
+        //inicializar la escena
+        //sceneCreator.DeserializeCreateAndInitialitate();
+        //sceneCreator.AwakeStartAndEnable();
     }
-    _scenes.clear();
-    std::cout << "scenes deleted\n";
-}
 
 #pragma region Metodos bucle principal
 
-void EngineCore::handleEvents()
-{
-    // llamar al update del input manager
-    vdk_input::InputManager::getInstance()->update();
-}
-
-void EngineCore::update()
-{
-    // llamar al update de todas las escenas
-    for(auto &it : _scenes)
+    void EngineCore::handleEvents()
     {
+        //llamar al update del input manager
         vdk_input::InputManager::getInstance()->update();
-        updateScene(it.second);
     }
-}
 
-void EngineCore::lateUpdate()
-{
-    // llamar al update de todas las escenas
-    for(auto &it : _scenes)
+    void EngineCore::update()
     {
-        lateUpdateScene(it.second);
+        //llamar al update de todas las escenas
+        for (auto& it : _scenes) {
+            updateScene(it.second);
+        }
     }
-}
+
+    void EngineCore::lateUpdate()
+    {
+        //llamar al update de todas las escenas
+        for (auto& it : _scenes) {
+            lateUpdateScene(it.second);
+        }
+    }
 
 void EngineCore::fixedUpdate()
 {
@@ -318,172 +326,191 @@ void EngineCore::fixedUpdate()
     }
 }
 
-void EngineCore::render()
-{
-    // llamar al render de todas las escenas
-    for(auto &it : _scenes)
+    void EngineCore::render()
     {
-        // llamar al update de todos los componentes RENDER
-        renderScene(it.second);
+        //llamar al render de todas las escenas
+        for (auto& it : _scenes) {
+            //llamar al update de todos los componentes RENDER
+            renderScene(it.second);
+        }
+
+        //llamar al update de todos los componentes UI 
+        for (auto& it : _scenes) {
+            //llamar al update de todos los componentes RENDER
+            renderUIScene(it.second);
+        }
+
+        _renderManager->renderFrame();
+
+        //TODO: Conexion UI-RENDER ?
     }
-
-    // llamar al update de todos los componentes UI
-    for(auto &it : _scenes)
-    {
-        // llamar al update de todos los componentes RENDER
-        renderUIScene(it.second);
-    }
-
-    // TODO: Conexion UI-RENDER ?
-
-    // TODO: llamar al tick del modulo de render
-}
 
 void EngineCore::refresh()
 {
 
-    // agregar nuevos componentes
-    for(auto &it : _scenes)
-    {
-        addComponentsInScene(it.second);
-    }
-    // eliminar componentes
-    for(auto &it : _scenes)
-    {
-        deleteComponentsInScene(it.second);
-    }
-    // cambiar de listas los componentes
-    for(auto &it : _scenes)
-    {
-        changeComponentsEnableStateInScene(it.second);
-    }
+        //agregar nuevos componentes
+        for (auto& it : _scenes) {
+            addComponentsInScene(it.second);
+        }
+        //eliminar componentes
+        for (auto& it : _scenes) {
+            deleteComponentsInScene(it.second);
+        }
+        //cambiar de listas los componentes 
+        for (auto& it : _scenes) {
+            changeComponentsEnableStateInScene(it.second);
+        }
 
-    // No hace falta hacer flush/refresh en los GameObjects, ya que al no estar recorriendo su lista
-    // se agregan y se quitan inmediatamente al llamar a un Destroy/Instantiate
+        //No hace falta hacer flush/refresh en los GameObjects, ya que al no estar recorriendo su lista
+        //se agregan y se quitan inmediatamente al llamar a un Destroy/Instantiate
 
-    // gestion de cambios de escenas
-    changeScenes();
-}
+
+        //gestion de cambios de escenas
+        changeScenes();
+    }
 
 #pragma endregion
 
 #pragma region Metodos de gestion de escenas
 
-// llama al update de los componentes UPDATE
-void EngineCore::updateScene(vdk_EC::Scene *scene)
-{
-    // obtener la lista de componentes activos de tipo UPDATE
-    auto &enabledComponents =
-        scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
-
-    // ejecutar el update de todos los componentes activos
-    for(auto &it : enabledComponents)
+    //llama al update de los componentes UPDATE
+    void EngineCore::updateScene(vdk_EC::Scene* scene)
     {
-        it.second->update();
+        //obtener la lista de componentes activos de tipo UPDATE
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+
+        //ejecutar el update de todos los componentes activos
+        for (auto& it : enabledComponents) {
+            it.second->update();
+        }
     }
-}
 
-// llama al lateUpdate de los componentes UPDATE
-void EngineCore::lateUpdateScene(vdk_EC::Scene *scene)
-{
-    // obtener la lista de componentes activos de tipo UPDATE
-    auto &enabledComponents =
-        scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
-
-    // ejecutar el update de todos los componentes activos
-    for(auto &it : enabledComponents)
+    //llama al lateUpdate de los componentes UPDATE
+    void EngineCore::lateUpdateScene(vdk_EC::Scene* scene)
     {
-        it.second->lateUpdate();
+        //obtener la lista de componentes activos de tipo UPDATE
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+
+        //ejecutar el update de todos los componentes activos
+        for (auto& it : enabledComponents) {
+            it.second->lateUpdate();
+        }
     }
-}
 
-// llama al fixedUpdate de los componentes UPDATE
-void EngineCore::fixedUpdateScene(vdk_EC::Scene *scene)
-{
-    // obtener la lista de componentes activos de tipo UPDATE
-    auto &enabledComponents =
-        scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
-
-    // ejecutar el fixedUpdate de todos los componentes activos
-    for(auto &it : enabledComponents)
+    //llama al fixedUpdate de los componentes UPDATE
+    void EngineCore::fixedUpdateScene(vdk_EC::Scene* scene)
     {
-        it.second->fixedUpdate();
+        //obtener la lista de componentes activos de tipo UPDATE
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+
+        //ejecutar el fixedUpdate de todos los componentes activos
+        for (auto& it : enabledComponents) {
+            it.second->fixedUpdate();
+        }
     }
-}
 
-void EngineCore::updatePhysicsComponentsInScene(vdk_EC::Scene *scene)
-{
-    // obtener la lista de componentes activos de tipo PHYSICS
-    auto &enabledComponents =
-        scene->_compTypeDataList[(int)vdk_EC::CompType::PHYSICS].enabledComponents;
-
-    // ejecutar el fixedUpdate de todos los componentes activos
-    for(auto &it : enabledComponents)
+    void EngineCore::updatePhysicsComponentsInScene(vdk_EC::Scene* scene)
     {
-        it.second->update();
+        //obtener la lista de componentes activos de tipo PHYSICS
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::PHYSICS].enabledComponents;
+
+        //ejecutar el fixedUpdate de todos los componentes activos
+        for (auto& it : enabledComponents) {
+            it.second->update();
+        }
     }
-}
 
-// llama al tick de todos los componentes de RENDER
-void EngineCore::renderScene(vdk_EC::Scene *scene)
-{
-    // obtener la lista de componentes activos de tipo RENDER
-    auto &enabledComponents =
-        scene->_compTypeDataList[(int)vdk_EC::CompType::RENDER].enabledComponents;
-
-    // ejecutar el update de todos los componentes activos
-    for(auto &it : enabledComponents)
+    //llama al tick de todos los componentes de RENDER
+    void EngineCore::renderScene(vdk_EC::Scene* scene)
     {
-        it.second->update();
+        //obtener la lista de componentes activos de tipo RENDER
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::RENDER].enabledComponents;
+
+        //ejecutar el update de todos los componentes activos
+        for (auto& it : enabledComponents) {
+            it.second->update();
+        }
     }
-}
 
-// llama al tick de todos los componentes de UI
-void EngineCore::renderUIScene(vdk_EC::Scene *scene)
-{
-    // obtener la lista de componentes activos de tipo UI
-    auto &enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::UI].enabledComponents;
-
-    // ejecutar el update de todos los componentes activos
-    for(auto &it : enabledComponents)
+    //llama al tick de todos los componentes de UI
+    void EngineCore::renderUIScene(vdk_EC::Scene* scene)
     {
-        it.second->update();
+        //obtener la lista de componentes activos de tipo UI
+        auto& enabledComponents = scene->_compTypeDataList[(int)vdk_EC::CompType::UI].enabledComponents;
+
+        //ejecutar el update de todos los componentes activos
+        for (auto& it : enabledComponents) {
+            it.second->update();
+        }
     }
-}
 
-// REFRESH
 
-void EngineCore::addComponentsInScene(vdk_EC::Scene *scene)
-{
-    for(auto &it : scene->_compTypeDataList)
+    //REFRESH
+
+    void EngineCore::addComponentsInScene(vdk_EC::Scene* scene)
     {
-        scene->addComponents(it.enabledComponents, it.disabledComponents, it.newComponents);
-        it.newComponents.clear();
+        for (auto& it : scene->_compTypeDataList) {
+            scene->addComponents(it.enabledComponents, it.disabledComponents, it.newComponents);
+            it.newComponents.clear();
+        }
     }
-}
 
-void EngineCore::deleteComponentsInScene(vdk_EC::Scene *scene)
-{
-    for(auto &it : scene->_compTypeDataList)
+    void EngineCore::deleteComponentsInScene(vdk_EC::Scene* scene)
     {
-        scene->deleteComponents(it.enabledComponents, it.disabledComponents, it.toBeDeleted);
-        it.toBeDeleted.clear();
+        for (auto& it : scene->_compTypeDataList) {
+            scene->deleteComponents(it.enabledComponents, it.disabledComponents,it.toBeDeleted);
+            it.toBeDeleted.clear();
+        }
     }
-}
 
-void EngineCore::changeComponentsEnableStateInScene(vdk_EC::Scene *scene)
-{
-    for(auto &it : scene->_compTypeDataList)
+    void EngineCore::changeComponentsEnableStateInScene(vdk_EC::Scene* scene)
     {
-        scene->changeEnableStateComponents(it.enabledComponents, it.disabledComponents,
-                                           it.toChangeEnableState);
-        it.toChangeEnableState.clear();
+        for (auto& it : scene->_compTypeDataList) {
+            scene->changeEnableStateComponents(it.enabledComponents, it.disabledComponents,it.toChangeEnableState);
+            it.toChangeEnableState.clear();
+        }
     }
-}
 
-void EngineCore::changeScenes()
-{
-}
+   
+
+    void EngineCore::changeScenes()
+    {
+    }
+
+    void EngineCore::awakeComponentsInScene(vdk_EC::Scene* scene)
+    {
+        for (auto& list : scene->_compTypeDataList) {
+
+            for (auto& c : list.newComponents) {
+                c->awake();
+            }
+        }
+
+    }
+
+    void EngineCore::startComponentsInScene(vdk_EC::Scene* scene)
+    {
+        for (auto& list : scene->_compTypeDataList) {
+
+            for (auto& c : list.newComponents) {
+                c->start();
+            }
+        }
+    }
+
+    void EngineCore::enableComponentsInScene(vdk_EC::Scene* scene)
+    {
+        for (auto& list : scene->_compTypeDataList) {
+
+            for (auto& c : list.newComponents) {
+
+                if (c->isEnabled() && c->getGameObject()->isActive() && c->getGameObject()->isActiveInHierarchy()) {
+
+                    c->onEnable();
+                }
+            }
+        }
+    }
 
 #pragma endregion
 
