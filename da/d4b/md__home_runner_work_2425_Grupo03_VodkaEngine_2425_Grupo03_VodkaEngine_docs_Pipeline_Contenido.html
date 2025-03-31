@@ -285,7 +285,15 @@ Cómo exportar de Unity a Ogre</h1>
 <p><img src="../../img\declaracionComponente.png" alt="alt text" class="inline"/></p>
 <p>Un Componente debe tener las siguientes caracteristicas obligatoriamente.</p>
 <p>La primera es heredar de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html" title="clase principal de la que heredaran todos los componentes">vdk_EC::Component</a></p>
-<p>La segunda es hacer un override de initSerializedFirlds, en donde se debe declarar la inicializacion, pasando de un unordermap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar a <img src="../../img\casteoIntermedio.png" alt="alt text" class="inline"/></p>
+<p>La segunda es hacer un override de initSerializedFields, en donde se debe declarar la inicializacion, pasando de un unorderedmap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar al siguiente metodo, el cual comprueba que la variable exista en el mapa y sea del tipo correcto, implementando control de errores y lanzando una excepción si algo falla. Dicho metodo esta definido en Serializable</p>
+<div class="fragment"><div class="line">//Serializable.h</div>
+<div class="line"> </div>
+<div class="line">template&lt;typename T&gt;</div>
+<div class="line">T getValue(std::unordered_map&lt;std::string, SerializedObject&gt; map, std::string variableName) {}</div>
+</div><!-- fragment --><p> Ejemplo de uso :</p>
+<div class="fragment"><div class="line">_meshName = getValue&lt;std::string&gt;(map, &quot;mesh&quot;);</div>
+</div><!-- fragment --><p>Tambien existe otro metodo definido en el propio SerializedObject, que es el que se muestra a continuación, no se recomienda su uso ya que no tiene control de errores (aunque lanzara una excepcion si el tipo es invalido, del tipo std::bad_variant_access)</p>
+<p><img src="../../img\casteoIntermedio.png" alt="alt text" class="inline"/></p>
 <p>En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.</p>
 <p>La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.</p>
 <p>2º Declaracion en el bucle principal</p>
