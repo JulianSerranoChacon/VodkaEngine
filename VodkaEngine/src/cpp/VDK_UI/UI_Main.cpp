@@ -3,6 +3,9 @@
 #include <iostream>
 #include "OgreSingleton.h"
 #include "OgreOverlayManager.h"
+#include "OgreOverlay.h"
+#include "OgreMaterial.h"
+#include "OgreMaterialManager.h"
 //#include <OgreOverlaySystem.h> 
 class OverlayManager;
 //class OverlaySystem;
@@ -18,35 +21,38 @@ void helloUI() {
 
 	std::cout << "Hello from UI module !!!" << '\n';    	
 
-	Ogre::OverlayElement *panel;
+        /*
+	Ogre::OverlayContainer *panel;
+	Ogre::OverlayContainer *imagen;
+	//Ogre::OverlayElement *panel;
         Ogre::Overlay *overlay;
 
-
-		//Ogre::OverlaySystem* mOverlaySystem = new Ogre::OverlaySystem();
-		//panel = static_cast<Ogre::OverlayElement *>(Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel"));
-
-	//Ogre::OverlayManager *mOverlay = &(Ogre::OverlayManager::getSingleton());
-        //Ogre::OverlayManager *mOverlay = new Ogre::OverlayManager();
-        int i = 0;
-        /*
-		mOverlay = mOverlay.getSingletonPtr();    //Línea 82 RendererManager.cpp    Ogre::RTShader::ShaderGenerator *shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
-		OverlayManager::getSingletonPtr()._restoreManualHardwareResources();	//Opcion 2
-        SceneManager::createOverlay();		//Opcion 3    No estoy seguro siquiera de si este método existe :|
 		
-		mOverlay.createOverlayElement(const String& typeName, const String& instanceName, bool);
 
-		//Hacer subclases de OverlayElement?		
+		//panel = static_cast<Ogre::OverlayElement *>(Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel"));
+        panel = Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel");
+        //panel->SetMetricsMode(Ogre::GMM_PIXELS);
+        panel->SetPosition(0, 0);
+        //panel->SetDimensions(700.0f, 700.0f);
+        panel->SetDimensions(0.1f, 0.1f);
+        panel->show();
 
-		*/        
-	//mOverlay->createOverlayElement("Panel", "myNewPanel2");
-	//Ogre::OverlayManager::getSingleton().createOverlayElement("Panel", "myNewPanel");    //Este método debería funcionar, pero salta un error del tamaño de una casa
-        //Ogre::Overlay *a = Ogre::OverlayManager::getSingleton().getByName("myNsddshjewPanel");
-        /*
-		if(Ogre::OverlayManager::getSingleton().hasOverlayElement("myNewPanel"))            
-        {            
-            std::cout << "a\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n" << '\n';   
-		}
-		*/
+        Ogre::MaterialPtr material = Ogre::MaterialManager::getSingleton().create("NombreImagen", Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+        material->getTechnique(0)->getPass(0)->createTextureUnitState("../dependencies/ogre/src/Samples/Media/materials/textures/Cookie2.png");
+
+		imagen = Ogre::OverlayManager::getSingleton().createOverlayElement("Image", "myImage");
+        imagen->setMaterialName("NombreImagen", Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+        imagen->SetDimensions(1.0f, 1.0f);
+
+        panel->addChild(imagen);
+
+
+		overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
+        overlay->add2D(panel);
+        overlay->show();
+
+
+        */
 }
 
 }
