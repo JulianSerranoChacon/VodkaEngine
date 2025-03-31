@@ -289,20 +289,22 @@ void EngineCore::lateUpdate()
 
 void EngineCore::fixedUpdate()
 {
-
+    // llamar al fixedUpdate de todas las escenas
+    for(auto &it : _scenes)
+    {
+        fixedUpdateScene(it.second);
+    }
     // TODO actualizar posiciones de rigidbodies
 
-    // TODO simular la fisica
+    vdk_physics::PhysicsManager::getInstance()->updatePhyscis(true,FIXED_DELTA_TIME);
 
     // TODO actualizar posiciones de los transforms
 
-    // TODO procesar colisiones
     auto &collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
     while(!collBuffer.empty())
     {
         vdk_physics::CollisionData coll = collBuffer.front();
         collBuffer.pop();
-        // TODO propagar los datos de la colison a la escena
         _scenes[coll.sceneId]
             ->_gameObjectList.at(coll.objectUid)
             ->getComponent<vdk_physics::Collider>()
@@ -314,14 +316,6 @@ void EngineCore::fixedUpdate()
     {
         updatePhysicsComponentsInScene(it.second);
     }
-
-    // llamar al fixedUpdate de todas las escenas
-    for(auto &it : _scenes)
-    {
-        fixedUpdateScene(it.second);
-    }
-
-    // TODO: llamar al tick del modulo de fisicas
 }
 
 void EngineCore::render()

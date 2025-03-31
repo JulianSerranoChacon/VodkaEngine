@@ -31,16 +31,8 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, physx::PxScene*
 {
 	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
 
-	
-
-
-	if (_mActor) {
-		scene->removeActor(*_mActor);
-		_mActor->release();
-	}
-
 	//TODO assert
-	getGameObject()->hasComponent<vdk_physics::Collider>();
+	assert(getGameObject()->hasComponent<vdk_physics::Collider>() && "Un RigidBody debe tener un Collider para funcionar");
 
 	switch (type) {
 	case RigidBodyType::DYNAMIC: {
@@ -53,8 +45,6 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, physx::PxScene*
 			vdk_debug::log("_mActor NO es DINAMICO");
 		}
 		setMass(mass);
-		//static_cast<physx::PxRigidDynamic*>(_mActor)->setMass(mass);
-		//static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eKINEMATIC, false);
 		physx::PxRigidBodyExt::updateMassAndInertia(*static_cast<physx::PxRigidDynamic*>(_mActor), 0.15);
 		break;
 		}
