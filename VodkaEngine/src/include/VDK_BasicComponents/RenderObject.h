@@ -53,19 +53,34 @@ VDK_API struct Keyframe
     vdk_Utils::Katernion* rotation; /** Quaternion de la rotacion */
 };
 
+/* PLANTILLA RENDEROBJECT 
+{
+    className = "class vdk_basic_components::RenderObject",
+    isEnable = true,
+    id = X --Identificador unico componente
+    initializationVariables = {
+        {name = "mesh", value = "-MESHNAME-", type0="string"}
+    }
+}
+*/
+
 VDK_API class RenderObject : public vdk_EC::Component
 {
 public:
+
+    void awake() override;
 
     void start() override;
     //@brief metodo para llamar a UpdateAnimations para las animaciones y actualizar la posción del objetos
     void update() override;
 
-    void onEnable() ;
+    void onEnable() override;
 
     void onDisable() override;
 
     void onDestroy() override;
+
+    void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
     /**
      * @brief Ejecuta la animacion especificada por el string, puede ser una animacion ya existente o una creada con los keyframes.
@@ -88,8 +103,6 @@ public:
      */
     VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
     
-
-protected:
     RenderObject() {};
     ~RenderObject() {};
 
@@ -112,6 +125,4 @@ private:
 };
 
 }
- #endif
-
-
+#endif

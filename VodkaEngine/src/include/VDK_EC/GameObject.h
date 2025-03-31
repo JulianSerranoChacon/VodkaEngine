@@ -26,6 +26,14 @@ VDK_API class GameObject final {
 
 public:
 
+	/**
+	* @brief devuelve un vector con todos los componentes que pertenecen a este GameObject
+	* 
+	* coste: O(n) siendo n el numero de componentes en el GameObject
+	*/
+	std::vector<Component*> getAllComponents();
+
+
 	//TEMPLATES PARA COMPONENTES
 	//Se declaran en el scene.h ya que ahi se gestiona las listas de componentes
 	//se declaran inline ya que son bastante sencillos

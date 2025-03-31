@@ -9,20 +9,220 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include "VDK_EC/Component.h"
+
 namespace Ogre
 {
-	class Light;
-	class SceneNode;
+class Light;
 
-
-
-
-
-
+class SceneNode;
 }
 
 
+namespace vdk_EC
+{
+    class Transform;
+}
+
+namespace vdk_Utils
+{
+    class Vektor3;
+}
+
+namespace vdk_basic_components
+{
+/*
+ *   @brief Struct que contiene los parámetros de atenuación de la luz.
+ *   @details La atenuación de la luz se calcula con la fórmula 1.0 / (constant + linear * d +
+ * quadratic * d^2)
+ *  @param range Rango de la luz. Cuanto más grande, más lejos llega la luz.
+ *  @param constant Constante de atenuación. No depende de la distancia.
+ *  @param linear Lineal de atenuación. Depende de la distancia, aumenta la atenuación de manera lineal 
+ *   (la distancia no afecta a la intensidad de cambio atenuación)
+ *  @param quadratic Cuadrática de atenuación. Depende de la distancia, aumenta la atenuación de manera cuadrática 
+ *   (cuanto más lejos, más drástico el cambio de atenuación)
+ */
+struct LightAttenuation
+{
+    float range = 1000.0f;
+    float constant = 1.0f;
+    float linear = 0.0f;
+    float quadratic = 0.0f;
+};
+
+/*
+ * @brief Struct que contiene los valores de color RGB.
+ * @param red Valor de rojo (0-1).
+ * @param green Valor de verde (0-1).
+ * @param blue Valor de azul (0-1).
+ */
+struct RGBColor
+{
+    float red = 1.0f;
+    float green = 1.0f;
+    float blue = 1.0f;
+};
+
+/*
+ * @brief Struct que contiene los parámetros de la luz de tipo spotlight.
+ * @param innerAngle Ángulo interior de la luz.
+ * @param outerAngle Ángulo exterior de la luz.
+ * @param falloff Factor de atenuación de la luz.
+ */
+struct SpotLightParams
+{
+    float innerAngle = 30.0f;
+    float outerAngle = 40.0f;
+    float falloff = 1.0f;
+};
 
 
+/*
+ * @brief Struct que contiene los parámetros de la luz de tipo rectangular.
+ */
+
+struct RectLightParams
+{
+    float width = 1.0f;
+    float height = 1.0f;
+};
+
+
+
+
+/**
+ * @brief Componente que añade una fuente de luz a la posición del gameObject que esta asignado, va con
+ transform.
+ * Hay diferentes métods que cambian parámetros en ejecución, como el color, la atenuación, el tipo
+ de luz, etc.
+    @note Puede crearse una luz sin nunguna varaible inicializada: se creará una luz de tipo SPOT,
+ activada y con sombras por defecto.
+ */
+ /* PLANTILLA LIGHT_COMPONENT
+    className = "class vdk_basic_components::LightComponent",
+    isEnable = true,
+    id = 1,
+    initializationVariables = {
+                        {name = "lightType", value = "SPOT", type0="string"}, --POINT, DIRECTIONAL. SPOT, RECT
+                        {name = "active", value = true, type0="bool"},
+                        {name = "castShadows", value = true, type0="bool"},
+                        {name = "direction", value = {0.0, 0.0, -1.0}, type0="vector", type1="float"}, 
+                        {name = "spotLightParams", value = {0.0, 0.0, 0.0}, type0="vector", type1="float"},
+                        {name = "diffuseColor", value = {1.0, 0.5, 0.0}, type0="vector", type1="float"}, 
+                        {name = "specularColor", value = {1.0, 0.5, 0.0}, type0="vector", type1="float"}, 
+                        {name = "attenuation" , value = {1.0, 0.0, 0.0, 0.0}, type0="vector", type1="float"}
+    }
+ */
+VDK_API class LightComponent : public vdk_EC::Component
+{
+
+public:
+
+   /*
+    * @brief Cambia el tipo de luz.
+    * @param lightType Tipo de luz a elegir entre LT_POINT, LT_DIRECTIONAL, LT_SPOTLIGHT
+    */
+    VDK_API void setLightType(uint8_t lightType);
+
+   /*
+    * @brief Cambia los parámetros de atenuación de la luz.
+    * @param attenuation Struct con los parámetros de atenuación de la luz, en orden: range,
+    * constant, linear, quadratic. Cuenta con valores por defecto: 1000, 1, 0, 0.
+    */
+    VDK_API void setAttenuation(LightAttenuation attenuation);
+
+    /*
+    * @brief Apunta la luz hacia una posición.
+     * @param pos Posición a la que apuntar.
+    */
+    VDK_API void pointAt(vdk_Utils::Vektor3 dir);
+
+    /*
+    *   @brief Cambia el color de difusión de la luz.
+    *   @param red Valor de rojo (0-1).
+    *   @param green Valor de verde (0-1).
+    *   @param blue Valor de azul (0-1).
+    */
+
+    VDK_API void setDiffuseColor(float red, float green, float blue);
+
+    /*
+     *  @brief Cambia el color de especular de la luz.
+     *  @param red Valor de rojo (0-1).
+     *  @param green Valor de verde (0-1).
+     *  @param blue Valor de azul (0-1).
+     */
+
+    VDK_API void setSpecularColor(float red, float green, float blue);
+
+    /*
+     * @brief Configura los parametros de la luz de tipo spotlight. Solo se aplica a este tipo de luz.
+     * @param innerAngle Ángulo interior de la luz.
+     * @param outerAngle Ángulo exterior de la luz.
+     * @param falloff Factor de atenuación de la luz.
+     */
+    
+    VDK_API void setSpotLightParams(float innerAngle, float outerAngle, float falloff);
+
+    /*
+     * @brief Activa o desactiva la luz.
+     * @param active True para activar la luz, false para desactivarla.
+     */
+
+    VDK_API void setActive(bool active);
+
+
+    /*
+     * @brief Activa o desactiva las sombras de la luz.
+     * @param castShadows True para activar las sombras, false para desactivarlas.
+     */
+
+    VDK_API void setCastShadows(bool castShadows);
+
+
+    // OVERRIDES DE COMPONENTE
+
+
+   void update() override;
+
+   void awake() override;
+
+   void start() override;
+
+   void onDestroy() override;
+
+   //LightComponent* clone() override;
+
+   void initSerializedFields(
+       std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
+
+
+private:
+
+    /*
+     * @brief Actualiza la luz con los parámetros actuales. Se llama al crear la luz y al cambiar
+     * sus parámetros. Contiene lógica para el uso de LT_SPOTLIGHT.
+     */
+    VDK_API void refreshLight();
+
+    // Variables de la clase
+    vdk_EC::Transform *_transform;
+
+    Ogre::Light *_light = nullptr;
+    Ogre::SceneNode *_lightSceneNode = nullptr;
+    uint8_t _lightType = 0;
+    vdk_Utils::Vektor3* _direction;
+    SpotLightParams _spotLightParams;
+    RectLightParams _rectLightParams;
+    LightAttenuation _attenuation;
+    RGBColor _diffuseColor;
+    RGBColor _specularColor;
+    bool _active = true;
+    bool _castShadows = false;
+
+
+};
+
+}
 
 #endif

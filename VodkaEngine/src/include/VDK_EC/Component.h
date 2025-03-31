@@ -55,7 +55,7 @@ public:
 	* 
 	* si el componente se crea activo, se llama despues de el start
 	*/
-    VDK_API void onEnable() {};
+    VDK_API virtual void onEnable() {};
 
 	
 	/**

@@ -198,7 +198,8 @@ Es importante que no borres el registro del resto de componentes o fallaran. (Es
 
 Ahora mismo no esta implementado el guardado de escenas, por lo tanto se debe harcodear la informacion del componente y las entidades en el fichero .lua. Para ello lo primero es entender cada uno de los campos del fichero:
 
-```LUA 
+``` LUA
+
 Scene = {
 
     GameObjects = {
