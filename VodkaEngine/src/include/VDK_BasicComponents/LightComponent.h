@@ -103,7 +103,7 @@ struct RectLightParams
     isEnable = true,
     id = 1,
     initializationVariables = {
-                        {name = "lightType", value = "SPOT", type0="string"},
+                        {name = "lightType", value = "SPOT", type0="string"}, --POINT, DIRECTIONAL. SPOT, RECT
                         {name = "active", value = true, type0="bool"},
                         {name = "castShadows", value = true, type0="bool"},
                         {name = "direction", value = {0.0, 0.0, -1.0}, type0="vector", type1="float"}, 
