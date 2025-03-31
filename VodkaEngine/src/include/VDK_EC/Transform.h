@@ -76,7 +76,7 @@ public:
     /**
      * @brief consulta la rotación relativa al padre
      */
-    VDK_API inline const vdk_Utils::Katernion& getRelativeRotation() 
+    VDK_API inline vdk_Utils::Katernion& getRelativeRotation() 
     {
         return _rotation;
     }
@@ -93,6 +93,10 @@ public:
     { 
         _rotation = r; 
     }
+
+    
+    //@brief Apunta hacia la dirección pasada como argumento
+    VDK_API void lookAt(const vdk_Utils::Vektor3 pos);
 
     /**
      * @brief añade al gameObject como hijo, pero solo si tiene transform

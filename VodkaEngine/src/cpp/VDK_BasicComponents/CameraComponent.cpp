@@ -18,11 +18,6 @@
 namespace vdk_basic_components
 {
 
-void CameraComponent::lookAt(vdk_Utils::Vektor3 pos)
-{
-    _camSceneNode->lookAt(Ogre::Vector3(pos.getX(), pos.getY(), pos.getZ()), Ogre::Node::TS_WORLD);
-}
-
 void CameraComponent::changeFov(int newFov)
 {
     _cam->setFOVy(Ogre::Degree(newFov));
@@ -58,10 +53,6 @@ void CameraComponent::initSerializedFields(
     _camSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
     _camSceneNode->attachObject(_cam);
     
-    // default lookat
-    _camSceneNode->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
-
-
     _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
     _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
 }
@@ -70,6 +61,9 @@ void CameraComponent::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
     _camSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
+
+    // default lookat
+    _transform->lookAt(vdk_Utils::Vektor3(0, 0, 0));
 }
 
 void CameraComponent::start()
@@ -81,6 +75,7 @@ void CameraComponent::start()
 void CameraComponent::update()
 {
     _camSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
+    _camSceneNode->setOrientation(_transform->getRelativeRotation().toOgreQuat());
 }
 
 void CameraComponent::onDestroy()

@@ -61,6 +61,25 @@ VDK_API void Transform::setAbsoluteScale(const vdk_Utils::Vektor3& s)
         _rotation = r;
 }
 
+void Transform::lookAt(const vdk_Utils::Vektor3 target)
+{
+    vdk_Utils::Vektor3 direction = target - _position;
+    direction.normalize();
+
+    vdk_Utils::Vektor3 forward(0, 0, -1);
+
+    // eje de rotacion
+    vdk_Utils::Vektor3 axis = forward.cross(direction); 
+    axis.normalize();
+
+    float angle = acos(forward.dot(direction)); // angulo en radianes
+
+    float halfAngle = angle * 0.5f;
+    float s = sin(halfAngle);
+
+    _rotation = vdk_Utils::Katernion(cos(halfAngle), axis.getX() * s, axis.getY() * s, axis.getZ() * s);
+}
+
   void Transform::addChild(GameObject *g)
 {
     if(g != nullptr)
@@ -150,5 +169,6 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
 
     _position = vdk_Utils::Vektor3(x,y,z);
 }
+
 
 } // namespace vdk_EC

@@ -48,9 +48,6 @@ namespace vdk_basic_components
 VDK_API class CameraComponent : public vdk_EC::Component
 {
 public:
-    //@brief Apunta hacia la dirección pasada como argumento
-    void lookAt(vdk_Utils::Vektor3 pos);
-
     //@brief Cambia la amplitud de la cámara
     //@param newFov el nuevo valor en grados
     void changeFov(int newFov);
