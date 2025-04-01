@@ -378,7 +378,7 @@ private:
 	//obtener el tipo/grupo de componente al que pertence, a partir de un string
 	CompType getCompType(std::string name);
 
-	CompTypeData& getCompTypeData(CompType compType, Component* component);
+	VDK_API CompTypeData& getCompTypeData(CompType compType);
 
 #pragma endregion
 

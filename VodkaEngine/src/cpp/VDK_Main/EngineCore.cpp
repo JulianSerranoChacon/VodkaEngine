@@ -323,11 +323,45 @@ namespace vdk_main
         }
 
 
-        // TODO actualizar posiciones de rigidbodies
+        // actualizar posiciones de rigidbodies
+        for (auto& it : _scenes) {
+
+            //TODO: recorrer tambien los inactivos?
+
+            //recorrer los componentes de fisica activos
+            
+            for (auto& comp : it.second->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
+
+                vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
+
+                if (collider != nullptr) {
+                    collider->updatePhysicTransform();
+                }
+            }
+        }
+
+
 
         vdk_physics::PhysicsManager::getInstance()->updatePhyscis(true,FIXED_DELTA_TIME);
 
-        // TODO actualizar posiciones de los transforms
+
+        // actualizar posiciones de transforms
+        for (auto& it : _scenes) {
+
+            //TODO: recorrer tambien los inactivos?
+
+            //recorrer los componentes de fisica activos
+
+            for (auto& comp : it.second->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
+
+                vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
+
+                if (collider != nullptr) {
+                    collider->updateTrasform();
+                }
+            }
+        }
+
 
         auto &collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
         while(!collBuffer.empty())
