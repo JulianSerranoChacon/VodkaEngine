@@ -26,7 +26,7 @@ void helloUI() {
 	//Ogre::OverlayElement *panel;
         Ogre::Overlay *overlay;
 
-		
+		/*
         
 		//panel = static_cast<Ogre::OverlayElement *>(Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel"));
         panel = Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel");
