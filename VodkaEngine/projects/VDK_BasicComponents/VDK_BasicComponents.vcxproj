@@ -101,12 +101,14 @@
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\CameraComponent.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\LightComponent.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\RenderObject.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\SoundEmitter.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\BasicComponentsMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\CameraComponent.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\LightComponent.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\RenderObject.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\SoundEmitter.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
