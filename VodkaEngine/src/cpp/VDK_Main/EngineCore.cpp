@@ -253,7 +253,14 @@ namespace vdk_main {
         vdk_scene_loader::SceneCreator sceneCreator = vdk_scene_loader::SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
 
         vdk_EC::Scene* scene;  
-        scene = sceneCreator.deserializeCreateAndInitialitate();
+
+        scene = sceneCreator.createScene();
+
+        //TODO: agregar escena de fisicas
+
+        sceneCreator.initializeScene();
+
+
         scene->_name = sceneName;
 
         _scenes.insert({ sceneName,scene });
@@ -263,7 +270,6 @@ namespace vdk_main {
         enableComponentsInScene(scene);
 
         //inicializar la escena
-        //sceneCreator.DeserializeCreateAndInitialitate();
         //sceneCreator.AwakeStartAndEnable();
     }
 

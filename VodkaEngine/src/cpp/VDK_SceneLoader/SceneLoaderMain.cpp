@@ -30,7 +30,9 @@ namespace vdk_scene_loader {
 
 		SceneCreator sc = SceneCreator(SCENE_PATH, PREFABS_PATH);
 
-		sc.deserializeCreateAndInitialitate();
+		//sc.deserializeCreateAndInitialitate();
+		sc.createScene();
+		sc.initializeScene();
 
 
 	}
