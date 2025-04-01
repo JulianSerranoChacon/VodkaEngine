@@ -305,38 +305,44 @@ namespace vdk_main
         }
     }
 
-void EngineCore::fixedUpdate()
-{
-    // llamar al fixedUpdate de todas las escenas
-    for(auto &it : _scenes)
+    void EngineCore::fixedUpdate()
     {
-        fixedUpdateScene(it.second);
+
+        //ACTUALIZACION DE COMPONENTES DE ESCENAS
+
+        // llamar al fixedUpdate de todas las escenas
+        for(auto &it : _scenes)
+        {
+            fixedUpdateScene(it.second);
+        }
+
+        // llamar al update de todos los componentes de PHYSICS de todas las escenas
+        for (auto& it : _scenes)
+        {
+            updatePhysicsComponentsInScene(it.second);
+        }
+
+
+        // TODO actualizar posiciones de rigidbodies
+
+        vdk_physics::PhysicsManager::getInstance()->updatePhyscis(true,FIXED_DELTA_TIME);
+
+        // TODO actualizar posiciones de los transforms
+
+        auto &collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
+        while(!collBuffer.empty())
+        {
+            vdk_physics::CollisionData coll = collBuffer.front();
+            collBuffer.pop();
+
+
+            _scenes.at(coll.sceneId)
+                ->_gameObjectList.at(coll.objectUid)
+                ->getComponent<vdk_physics::Collider>()
+                ->manageCollision(coll);
+        }
+
     }
-    // TODO actualizar posiciones de rigidbodies
-
-    vdk_physics::PhysicsManager::getInstance()->updatePhyscis(true,FIXED_DELTA_TIME);
-
-    // TODO actualizar posiciones de los transforms
-
-    auto &collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
-    while(!collBuffer.empty())
-    {
-        vdk_physics::CollisionData coll = collBuffer.front();
-        collBuffer.pop();
-
-
-        _scenes.at(coll.sceneId)
-            ->_gameObjectList.at(coll.objectUid)
-            ->getComponent<vdk_physics::Collider>()
-            ->manageCollision(coll);
-    }
-
-    // llamar al update de todos los componentes de PHYSICS
-    for(auto &it : _scenes)
-    {
-        updatePhysicsComponentsInScene(it.second);
-    }
-}
 
     void EngineCore::render()
     {

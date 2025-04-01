@@ -365,6 +365,21 @@ public:
 	#pragma endregion
 
 
+#pragma region Metodos gestion de colisiones
+
+
+	VDK_API virtual void OnCollisionEnter() {};
+
+	VDK_API virtual void OnCollisionExit() {};
+
+	VDK_API virtual void OnTriggerEnter() {};
+
+	VDK_API virtual void OnTriggerExit() {};
+
+
+#pragma endregion
+
+
 	/**
 	* @brief devuelve el gameObject que contiene este componente
 	*/
