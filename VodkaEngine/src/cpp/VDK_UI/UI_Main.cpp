@@ -19,16 +19,15 @@ namespace vdk_UI {
 
 void helloUI() {
 
-	std::cout << "Hello from UI module !!!" << '\n';    	
+	std::cout << "Hello from UI module !!!\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n" << '\n';    	
 
-        /*
 	Ogre::OverlayContainer *panel;
 	Ogre::OverlayContainer *imagen;
 	//Ogre::OverlayElement *panel;
         Ogre::Overlay *overlay;
 
 		
-
+        
 		//panel = static_cast<Ogre::OverlayElement *>(Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel"));
         panel = Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel");
         //panel->SetMetricsMode(Ogre::GMM_PIXELS);
@@ -51,6 +50,7 @@ void helloUI() {
         overlay->add2D(panel);
         overlay->show();
 
+        /*
 
         */
 }

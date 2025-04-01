@@ -62,7 +62,7 @@
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
     <LibraryPath>$(SolutionDir)lib\VDK_Render;$(LibraryPath)</LibraryPath>
-    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;&lt;opciones diferentes&gt;;$(SolutionDir)Dependencies\ogre\src\Components\Overlay\include</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
