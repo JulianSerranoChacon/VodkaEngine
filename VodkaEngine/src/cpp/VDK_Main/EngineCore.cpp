@@ -11,6 +11,8 @@
 
 #include "VDK_Sound/SoundManager.h"
 
+#include "VDK_Utils/VdkException.h"
+
 
 namespace vdk_main {
 
