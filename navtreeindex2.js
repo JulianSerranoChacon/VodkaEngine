@@ -1,16 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"functions_v.html":[5,2,0,20],
-"functions_vars.html":[5,2,2],
-"functions_w.html":[5,2,0,21],
-"functions_x.html":[5,2,0,22],
-"functions_y.html":[5,2,0,23],
-"functions_~.html":[5,2,0,24],
-"hierarchy.html":[5,1],
-"index.html":[],
-"index.html#autotoc_md1":[0],
-"index.html#autotoc_md10":[0,1,4],
-"index.html#autotoc_md11":[0,1,5],
 "index.html#autotoc_md12":[0,1,6],
 "index.html#autotoc_md13":[0,1,7],
 "index.html#autotoc_md14":[0,1,7,0],

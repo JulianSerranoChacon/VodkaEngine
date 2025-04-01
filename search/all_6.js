@@ -15,7 +15,7 @@ var searchData=
   ['getcomponent_12',['getComponent',['../d1/d2e/classvdk__EC_1_1Component.html#af3fc709644a6ee3ffe6496d8fe2fe521',1,'vdk_EC::Component::getComponent()'],['../d1/d2e/classvdk__EC_1_1Component.html#a51321ae854f4623d5992bb86f155d089',1,'vdk_EC::Component::getComponent(std::string const &amp;typeName)'],['../df/db3/classvdk__EC_1_1GameObject.html#af3fc709644a6ee3ffe6496d8fe2fe521',1,'vdk_EC::GameObject::getComponent()'],['../df/db3/classvdk__EC_1_1GameObject.html#a51321ae854f4623d5992bb86f155d089',1,'vdk_EC::GameObject::getComponent(std::string const &amp;typeName)']]],
   ['getdeltatime_13',['getDeltaTime',['../d0/d70/classvdk__Utils_1_1Time.html#ab8de8802e26e1ddcee90d2e6555e706d',1,'vdk_Utils::Time']]],
   ['getgameobject_14',['getGameObject',['../d1/d2e/classvdk__EC_1_1Component.html#ab2c704ef0501f789e3053f13d73a633a',1,'vdk_EC::Component']]],
-  ['getinstance_15',['getInstance',['../d1/ddb/classvdk__sound_1_1SoundManager.html#ab350faabbfa5f9aeef67d94496639673',1,'vdk_sound::SoundManager::getInstance()'],['../da/d0a/classvdk__input_1_1InputManager.html#aaca81bb89a566c857472822060188ae2',1,'vdk_input::InputManager::getInstance()'],['../d2/d39/classvdk__EC_1_1ComponentFactory.html#af267b118397b0b92e4d95e013a72e23b',1,'vdk_EC::ComponentFactory::getInstance()'],['../dd/d7b/classvdk__render_1_1RenderManager.html#a450443b645664eb94d572ecb1ce55259',1,'vdk_render::RenderManager::getInstance()']]],
+  ['getinstance_15',['getInstance',['../d1/ddb/classvdk__sound_1_1SoundManager.html#ab350faabbfa5f9aeef67d94496639673',1,'vdk_sound::SoundManager::getInstance()'],['../dd/d7b/classvdk__render_1_1RenderManager.html#a450443b645664eb94d572ecb1ce55259',1,'vdk_render::RenderManager::getInstance()'],['../d2/d39/classvdk__EC_1_1ComponentFactory.html#af267b118397b0b92e4d95e013a72e23b',1,'vdk_EC::ComponentFactory::getInstance()'],['../da/d0a/classvdk__input_1_1InputManager.html#aaca81bb89a566c857472822060188ae2',1,'vdk_input::InputManager::getInstance()']]],
   ['getmap_16',['getMap',['../db/dd4/classvdk__EC_1_1SerializedObject.html#a3171f2a1417cb0fe65d3337579050d66',1,'vdk_EC::SerializedObject']]],
   ['getogrewindow_17',['getOgreWindow',['../dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09',1,'vdk_render::RenderManager']]],
   ['getparent_18',['getParent',['../d0/d5b/classvdk__EC_1_1Transform.html#a9b58c1153478f617a36ff6e0dde44b50',1,'vdk_EC::Transform']]],
@@ -27,11 +27,12 @@ var searchData=
   ['getuid_24',['getUID',['../d5/d54/classvdk__EC_1_1VDK__Object.html#af371ef831aace689deb7b50711a3577f',1,'vdk_EC::VDK_Object']]],
   ['getvalue_25',['getValue',['../d7/d94/classvdk__EC_1_1Serializable.html#ae5b5f3654ecc51700d49d9cc288056fa',1,'vdk_EC::Serializable']]],
   ['getvdk_5fobject_26',['getVDK_Object',['../d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#a3edb6d6689b304b581b566e3f50fd716',1,'vdk_EC::Component::ReferenceVDK_Object::getVDK_Object()'],['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#aa4d131630c367849e659dcc24194a1cb',1,'vdk_EC::Component::Reference::getVDK_Object()']]],
-  ['getwindow_27',['getWindow',['../dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d',1,'vdk_render::RenderManager']]],
-  ['getwindowinfo_28',['getWindowInfo',['../d1/df0/classvdk__render_1_1Window.html#a05a4d32347459b6affacd3725470ea09',1,'vdk_render::Window']]],
-  ['getx_29',['getX',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a1da8aa3a43aa06db29c286dc0a87987a',1,'vdk_Utils::Vektor3']]],
-  ['gety_30',['getY',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a0a3f71b2c1cfb1387019fc4c32f9994c',1,'vdk_Utils::Vektor3']]],
-  ['getz_31',['getZ',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a2edb8bc9da8833de796803d1463951af',1,'vdk_Utils::Vektor3']]],
-  ['green_32',['green',['../d9/d2f/structvdk__basic__components_1_1RGBColor.html#af8d69af46156237d69b44a880e4f486e',1,'vdk_basic_components::RGBColor']]],
-  ['guia_20de_20estilo_33',['GUIA DE ESTILO',['../d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html',1,'']]]
+  ['getw_27',['getW',['../d1/d44/classvdk__Utils_1_1Katernion.html#a97ac4384926a343ef4df84d2f3edad8a',1,'vdk_Utils::Katernion']]],
+  ['getwindow_28',['getWindow',['../dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d',1,'vdk_render::RenderManager']]],
+  ['getwindowinfo_29',['getWindowInfo',['../d1/df0/classvdk__render_1_1Window.html#a05a4d32347459b6affacd3725470ea09',1,'vdk_render::Window']]],
+  ['getx_30',['getX',['../d1/d44/classvdk__Utils_1_1Katernion.html#a1da8aa3a43aa06db29c286dc0a87987a',1,'vdk_Utils::Katernion::getX()'],['../d7/d49/classvdk__Utils_1_1Vektor3.html#a1da8aa3a43aa06db29c286dc0a87987a',1,'vdk_Utils::Vektor3::getX()']]],
+  ['gety_31',['getY',['../d1/d44/classvdk__Utils_1_1Katernion.html#a0a3f71b2c1cfb1387019fc4c32f9994c',1,'vdk_Utils::Katernion::getY()'],['../d7/d49/classvdk__Utils_1_1Vektor3.html#a0a3f71b2c1cfb1387019fc4c32f9994c',1,'vdk_Utils::Vektor3::getY()']]],
+  ['getz_32',['getZ',['../d1/d44/classvdk__Utils_1_1Katernion.html#a2edb8bc9da8833de796803d1463951af',1,'vdk_Utils::Katernion::getZ()'],['../d7/d49/classvdk__Utils_1_1Vektor3.html#a2edb8bc9da8833de796803d1463951af',1,'vdk_Utils::Vektor3::getZ()']]],
+  ['green_33',['green',['../d9/d2f/structvdk__basic__components_1_1RGBColor.html#af8d69af46156237d69b44a880e4f486e',1,'vdk_basic_components::RGBColor']]],
+  ['guia_20de_20estilo_34',['GUIA DE ESTILO',['../d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html',1,'']]]
 ];

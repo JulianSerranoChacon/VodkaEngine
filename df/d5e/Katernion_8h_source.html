@@ -99,106 +99,91 @@ $(document).ready(function(){initNavTree('df/d5e/Katernion_8h_source.html','../.
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#define _USE_MATH_DEFINES</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#ifndef KATERNION_H</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#define KATERNION_H</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;foundation/PxQuat.h&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;OgreQuaternion.h&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>{</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">class </span>Vektor3;</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">   14</a></span><span class="keyword">class </span><a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">Katernion</a></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>{</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="comment">//</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="comment">//@brief inicializa al quaternion identidad (1, 0, 0, 0)</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">   19</a></span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>() : _e(1), _x(0), _y(0), _z(0) {};</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="comment">//@brief crea un quaternion a partir de un numero y un vector</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="comment">//@param e el valor de la parte real</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="comment">//@param vec el vector</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(<span class="keywordtype">float</span> e, <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> vec);</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="comment">//@brief crea un quaternion a partir de cuatro numeros</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="comment">//@param e la parte real</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="comment">//@param x el valor de la coordenada x del vector</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="comment">//@param y el valor de la coordenada y del vector</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="comment">//@param z el valor de la coordenada z del vector</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a4a4797f9fe1bf85cb47fb1230e6b57b6">   31</a></span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a4a4797f9fe1bf85cb47fb1230e6b57b6">Katernion</a>(<span class="keywordtype">float</span> e, <span class="keywordtype">float</span> x, <span class="keywordtype">float</span> y, <span class="keywordtype">float</span> z) : _e(e), _x(x), _y(y), _z(z) {};</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="comment">//@brief crea un quaternion a partir de un quaternion de ogre</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="comment">//@param q el quaternion de ogre</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(<span class="keyword">const</span> Ogre::Quaternion&amp; q);</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>{</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">class </span>Vektor3;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">   12</a></span><span class="keyword">class </span><a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">Katernion</a></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>{</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="comment">//@brief inicializa al quaternion identidad (1, 0, 0, 0)</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">   17</a></span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>() : _w(1), _x(0), _y(0), _z(0) {};</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="comment">//@brief crea un quaternion a partir de un numero y un vector</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="comment">//@param e el valor de la parte real</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="comment">//@param vec el vector</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(<span class="keywordtype">float</span> e, <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> vec);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="comment">//@brief crea un quaternion a partir de cuatro numeros</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="comment">//@param e la parte real</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="comment">//@param x el valor de la coordenada x del vector</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="comment">//@param y el valor de la coordenada y del vector</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="comment">//@param z el valor de la coordenada z del vector</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a4a4797f9fe1bf85cb47fb1230e6b57b6">   29</a></span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a4a4797f9fe1bf85cb47fb1230e6b57b6">Katernion</a>(<span class="keywordtype">float</span> e, <span class="keywordtype">float</span> x, <span class="keywordtype">float</span> y, <span class="keywordtype">float</span> z) : _w(e), _x(x), _y(y), _z(z) {};</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="comment">//@brief crea un quaternion a partir de un vector de rotaciones de Euler(en grados)</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="comment">//@param roll la rotación en el eje x</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="comment">//@param pitch la rotación en el eje y</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="comment">//@param yaw la rotación en el eje z</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(<span class="keywordtype">float</span> roll, <span class="keywordtype">float</span> pitch, <span class="keywordtype">float</span> yaw);</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="comment">//@brief crea un quaternion a partir de un quaternion de phisix</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="comment">//@param 1 el quaternion de physix</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(<span class="keyword">const</span> physx::PxQuat&amp;q);</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="comment">//@brief crea un quaternion a partir de un vector de rotaciones de Euler(en grados)</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="comment">//@param roll la rotación en el eje x</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="comment">//@param pitch la rotación en el eje y</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">//@param yaw la rotación en el eje z</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(<span class="keywordtype">float</span> roll, <span class="keywordtype">float</span> pitch, <span class="keywordtype">float</span> yaw);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a6aec3ed3dab50ef0f5b8358eb120c93d">   38</a></span>    <span class="keyword">const</span> <span class="keyword">inline</span> <a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">Katernion</a> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a6aec3ed3dab50ef0f5b8358eb120c93d">operator*</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">Katernion</a> other) </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    { </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="comment">//esto es largo de cojones asiq vais a tener q confiar en mi</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(_w * other._w - _x * other._x - _y * other._y - _z * other._z, <span class="comment">//e</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                         _w * other._x + _x * other._w + _y * other._z - _z * other._y, <span class="comment">//x</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                         _w * other._y + _y * other._w + _z * other._x - _x * other._z, <span class="comment">//y</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>                         _w * other._z + _z * other._w + _x * other._y - _y * other._x);<span class="comment">//z</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    }</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="comment">//@brief convierte el quaternion en un quaternion de ogre</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    Ogre::Quaternion <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a151bb92742aaba95b28c6ddb0700cce6">toOgreQuat</a>();</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="comment">//@brief convierte el quaternion en un quaternion de physix</span></div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    physx::PxQuat <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#ad60f87fb0dc99d07c451cfa32751cdba">toPhysixQuat</a>();</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a6aec3ed3dab50ef0f5b8358eb120c93d">   53</a></span>    <span class="keyword">const</span> <span class="keyword">inline</span> <a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">Katernion</a> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a6aec3ed3dab50ef0f5b8358eb120c93d">operator*</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">Katernion</a> other) </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    { </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="comment">//esto es largo de cojones asiq vais a tener q confiar en mi</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(_e * other._e - _x * other._x - _y * other._y - _z * other._z, <span class="comment">//e</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                         _e * other._x + _x * other._e + _y * other._z - _z * other._y, <span class="comment">//x</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                         _e * other._y + _y * other._e + _z * other._x - _x * other._z, <span class="comment">//y</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                         _e * other._z + _z * other._e + _x * other._y - _y * other._x);<span class="comment">//z</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="comment">//@brief convierte el quaternion en el quaternion inverso</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a304f8b890728fcf1b476a90e59252747">   48</a></span>    <span class="keyword">inline</span> <a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">Katernion</a> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a304f8b890728fcf1b476a90e59252747">inverse</a>() </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordtype">float</span> normSq = _w * _w + _x * _x + _y * _y + _z * _z;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="keywordflow">if</span>(normSq == 0)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(1, 0, 0, 0); <span class="comment">// Evitar división por 0</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordtype">float</span> invNorm = 1.0f / normSq;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(_w * invNorm, -_x * invNorm, -_y * invNorm, -_z * invNorm);   </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a97ac4384926a343ef4df84d2f3edad8a">   57</a></span>    <span class="keyword">inline</span> <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a97ac4384926a343ef4df84d2f3edad8a">getW</a>()<span class="keyword"> const </span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">    </span>{ </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">return</span> _w;</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#ad50e555839b30da09183b028d6a0eb48">   62</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#ad50e555839b30da09183b028d6a0eb48">operator=</a>(Ogre::Quaternion q)</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    { </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        _e = q.w;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        _x = q.x;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        _y = q.y;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        _z = q.z;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a1da8aa3a43aa06db29c286dc0a87987a">   61</a></span>    <span class="keyword">inline</span> <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a1da8aa3a43aa06db29c286dc0a87987a">getX</a>()<span class="keyword"> const </span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">    </span>{ </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">return</span> _x;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    }</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a0a3f71b2c1cfb1387019fc4c32f9994c">   65</a></span>    <span class="keyword">inline</span> <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a0a3f71b2c1cfb1387019fc4c32f9994c">getY</a>()<span class="keyword"> const </span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">    </span>{ </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">return</span> _y;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#abd6ecf8991add3234d38121cd782b18e">   70</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#abd6ecf8991add3234d38121cd782b18e">operator=</a>(physx::PxQuat q)</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        _e = q.w;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        _x = q.x;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        _y = q.y;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        _z = q.z;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a2edb8bc9da8833de796803d1463951af">   69</a></span>    <span class="keyword">inline</span> <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a2edb8bc9da8833de796803d1463951af">getZ</a>()<span class="keyword"> const </span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keyword">    </span>{ </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">return</span> _z;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">float</span> _w, _x, _y, _z;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="comment">//@brief convierte el quaternion en el quaternion inverso</span></div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a304f8b890728fcf1b476a90e59252747">   79</a></span>    <span class="keyword">inline</span> <a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">Katernion</a> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a304f8b890728fcf1b476a90e59252747">inverse</a>() </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordtype">float</span> normSq = _e * _e + _x * _x + _y * _y + _z * _z;</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keywordflow">if</span>(normSq == 0)</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(1, 0, 0, 0); <span class="comment">// Evitar división por 0</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordtype">float</span> invNorm = 1.0f / normSq;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">Katernion</a>(_e * invNorm, -_x * invNorm, -_y * invNorm, -_z * invNorm);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    }</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordtype">float</span> _e, _x, _y, _z;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>};</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>};</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a></div><div class="ttdef"><b>Definition:</b> Katernion.h:15</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a151bb92742aaba95b28c6ddb0700cce6"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a151bb92742aaba95b28c6ddb0700cce6">vdk_Utils::Katernion::toOgreQuat</a></div><div class="ttdeci">Ogre::Quaternion toOgreQuat()</div><div class="ttdef"><b>Definition:</b> Katernion.cpp:52</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a304f8b890728fcf1b476a90e59252747"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a304f8b890728fcf1b476a90e59252747">vdk_Utils::Katernion::inverse</a></div><div class="ttdeci">Katernion inverse()</div><div class="ttdef"><b>Definition:</b> Katernion.h:79</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a47f44f9f1a50b6da68b1fc126cd64cf2"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">vdk_Utils::Katernion::Katernion</a></div><div class="ttdeci">Katernion()</div><div class="ttdef"><b>Definition:</b> Katernion.h:19</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a4a4797f9fe1bf85cb47fb1230e6b57b6"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a4a4797f9fe1bf85cb47fb1230e6b57b6">vdk_Utils::Katernion::Katernion</a></div><div class="ttdeci">Katernion(float e, float x, float y, float z)</div><div class="ttdef"><b>Definition:</b> Katernion.h:31</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a6aec3ed3dab50ef0f5b8358eb120c93d"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a6aec3ed3dab50ef0f5b8358eb120c93d">vdk_Utils::Katernion::operator*</a></div><div class="ttdeci">const Katernion operator*(const Katernion other)</div><div class="ttdef"><b>Definition:</b> Katernion.h:53</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_abd6ecf8991add3234d38121cd782b18e"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#abd6ecf8991add3234d38121cd782b18e">vdk_Utils::Katernion::operator=</a></div><div class="ttdeci">void operator=(physx::PxQuat q)</div><div class="ttdef"><b>Definition:</b> Katernion.h:70</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_ad50e555839b30da09183b028d6a0eb48"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#ad50e555839b30da09183b028d6a0eb48">vdk_Utils::Katernion::operator=</a></div><div class="ttdeci">void operator=(Ogre::Quaternion q)</div><div class="ttdef"><b>Definition:</b> Katernion.h:62</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_ad60f87fb0dc99d07c451cfa32751cdba"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#ad60f87fb0dc99d07c451cfa32751cdba">vdk_Utils::Katernion::toPhysixQuat</a></div><div class="ttdeci">physx::PxQuat toPhysixQuat()</div><div class="ttdef"><b>Definition:</b> Katernion.cpp:57</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a></div><div class="ttdef"><b>Definition:</b> Vektor.h:47</div></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>};</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>};</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a></div><div class="ttdef"><b>Definition:</b> Katernion.h:13</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a0a3f71b2c1cfb1387019fc4c32f9994c"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a0a3f71b2c1cfb1387019fc4c32f9994c">vdk_Utils::Katernion::getY</a></div><div class="ttdeci">float getY() const</div><div class="ttdef"><b>Definition:</b> Katernion.h:65</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a1da8aa3a43aa06db29c286dc0a87987a"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a1da8aa3a43aa06db29c286dc0a87987a">vdk_Utils::Katernion::getX</a></div><div class="ttdeci">float getX() const</div><div class="ttdef"><b>Definition:</b> Katernion.h:61</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a2edb8bc9da8833de796803d1463951af"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a2edb8bc9da8833de796803d1463951af">vdk_Utils::Katernion::getZ</a></div><div class="ttdeci">float getZ() const</div><div class="ttdef"><b>Definition:</b> Katernion.h:69</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a304f8b890728fcf1b476a90e59252747"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a304f8b890728fcf1b476a90e59252747">vdk_Utils::Katernion::inverse</a></div><div class="ttdeci">Katernion inverse()</div><div class="ttdef"><b>Definition:</b> Katernion.h:48</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a47f44f9f1a50b6da68b1fc126cd64cf2"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2">vdk_Utils::Katernion::Katernion</a></div><div class="ttdeci">Katernion()</div><div class="ttdef"><b>Definition:</b> Katernion.h:17</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a4a4797f9fe1bf85cb47fb1230e6b57b6"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a4a4797f9fe1bf85cb47fb1230e6b57b6">vdk_Utils::Katernion::Katernion</a></div><div class="ttdeci">Katernion(float e, float x, float y, float z)</div><div class="ttdef"><b>Definition:</b> Katernion.h:29</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a6aec3ed3dab50ef0f5b8358eb120c93d"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a6aec3ed3dab50ef0f5b8358eb120c93d">vdk_Utils::Katernion::operator*</a></div><div class="ttdeci">const Katernion operator*(const Katernion other)</div><div class="ttdef"><b>Definition:</b> Katernion.h:38</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a97ac4384926a343ef4df84d2f3edad8a"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a97ac4384926a343ef4df84d2f3edad8a">vdk_Utils::Katernion::getW</a></div><div class="ttdeci">float getW() const</div><div class="ttdef"><b>Definition:</b> Katernion.h:57</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a></div><div class="ttdef"><b>Definition:</b> Vektor.h:42</div></div>
 <div class="ttc" id="anamespacevdk__Utils_html"><div class="ttname"><a href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div><div class="ttdef"><b>Definition:</b> CameraComponent.h:28</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
