@@ -16,7 +16,7 @@ var searchData=
   ['vdk_5fsound_13',['vdk_sound',['../d3/d43/namespacevdk__sound.html',1,'']]],
   ['vdk_5fui_14',['vdk_UI',['../db/d6e/namespacevdk__UI.html',1,'']]],
   ['vdk_5futils_15',['vdk_Utils',['../d6/df8/namespacevdk__Utils.html',1,'']]],
-  ['vdkexception_16',['VdkException',['../d6/d47/classvdk__Utils_1_1VdkException.html',1,'VdkException'],['../d6/d47/classvdk__Utils_1_1VdkException.html#a941eaefe2dea00000492051c719e0007',1,'vdk_Utils::VdkException::VdkException()']]],
+  ['vdkexception_16',['VdkException',['../d6/d47/classvdk__Utils_1_1VdkException.html',1,'VdkException'],['../d6/d47/classvdk__Utils_1_1VdkException.html#a27526cfa5498c80b7d25285caa9f0c89',1,'vdk_Utils::VdkException::VdkException()']]],
   ['vektor3_17',['Vektor3',['../d7/d49/classvdk__Utils_1_1Vektor3.html',1,'Vektor3'],['../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181',1,'vdk_Utils::Vektor3::Vektor3()'],['../d7/d49/classvdk__Utils_1_1Vektor3.html#afb01c2bcf1265e96f9f86dce3e474686',1,'vdk_Utils::Vektor3::Vektor3(float x, float y, float z)']]],
   ['vektortoogre_18',['vektorToOgre',['../dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63',1,'vdk_render::RenderManager']]],
   ['vodkaengine_19',['VodkaEngine',['../index.html',1,'']]]

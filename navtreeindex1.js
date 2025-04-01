@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"da/d0a/classvdk__input_1_1InputManager.html#a4836c91c2ccf262adc53fa934c8ae318":[5,0,2,2,12],
 "da/d0a/classvdk__input_1_1InputManager.html#a4f9d4ae8e24ff4f8a2016d511c334e8f":[5,0,2,2,0],
 "da/d0a/classvdk__input_1_1InputManager.html#a5ae591df94fc66ccb85cbb6565368bca":[5,0,2,2,5],
 "da/d0a/classvdk__input_1_1InputManager.html#a5d1f9d10ece1e8d441f47b243b4be1ec":[5,0,2,2,13],
@@ -105,7 +106,7 @@ var NAVTREEINDEX1 =
 "db/ddb/structvdk__basic__components_1_1Keyframe.html#ac7a4b754b9595b629d46a5baa7606b42":[5,0,0,1,0],
 "db/ddb/structvdk__basic__components_1_1Keyframe.html#af313c23ea285c941836cbb7e228afdee":[5,0,0,1,2],
 "db/dde/classvdk__Utils_1_1BadLuaFormat.html":[5,0,7,0],
-"db/dde/classvdk__Utils_1_1BadLuaFormat.html#a972f451f2d6b61206d27238fcea8aeba":[5,0,7,0,0],
+"db/dde/classvdk__Utils_1_1BadLuaFormat.html#a4669f0e6d6a42b47eb6cda0e54543f6e":[5,0,7,0,0],
 "dc/dde/structvdk__scene__loader_1_1SceneData.html":[5,0,5,3],
 "dc/dde/structvdk__scene__loader_1_1SceneData.html#a6840bcb8be7ccea3751568db49c8a97c":[5,0,5,3,0],
 "dc/dde/structvdk__scene__loader_1_1SceneData.html#ae6f818c50ff131e4d46251fd58fee4e9":[5,0,5,3,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "functions_v.html":[5,2,0,20],
 "functions_vars.html":[5,2,2],
 "functions_w.html":[5,2,0,21],
-"functions_x.html":[5,2,0,22],
-"functions_y.html":[5,2,0,23]
+"functions_x.html":[5,2,0,22]
 };

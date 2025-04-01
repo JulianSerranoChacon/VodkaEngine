@@ -103,7 +103,7 @@ var NAVTREEINDEX0 =
 "d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html#a2d82df3067bdc427ef6e7f32f34bf73b":[5,0,2,0,2,0],
 "d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html#ad0da36b2558901e21e7a30f6c227a45e":[5,0,2,0,2,1],
 "d3/d72/classvdk__Utils_1_1FatalVdkError.html":[5,0,7,1],
-"d3/d72/classvdk__Utils_1_1FatalVdkError.html#a6bd6a318d7ba400eebc8be1b0068f7a2":[5,0,7,1,0],
+"d3/d72/classvdk__Utils_1_1FatalVdkError.html#a4aa396bdacc32c67e632466a9b9f7c39":[5,0,7,1,0],
 "d4/d1b/group__Optional.html":[3,0],
 "d4/d8b/classvdk__main_1_1EngineCore.html":[5,0,3,0],
 "d4/d8b/classvdk__main_1_1EngineCore.html#a1f942e1fb3e5ced2a92c1661ddd417dd":[5,0,3,0,0],
@@ -126,7 +126,8 @@ var NAVTREEINDEX0 =
 "d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a5afb7f63db8be7e9f3a853519027542f":[5,0,5,4,0],
 "d6/d0b/classTestComponent.html":[5,0,10],
 "d6/d47/classvdk__Utils_1_1VdkException.html":[5,0,7,4],
-"d6/d47/classvdk__Utils_1_1VdkException.html#a941eaefe2dea00000492051c719e0007":[5,0,7,4,0],
+"d6/d47/classvdk__Utils_1_1VdkException.html#a27526cfa5498c80b7d25285caa9f0c89":[5,0,7,4,0],
+"d6/d47/classvdk__Utils_1_1VdkException.html#a38e3bcfc2afb6a6b589bd43be44faad1":[5,0,7,4,1],
 "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html":[1],
 "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md21":[1,0],
 "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md22":[1,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "da/d0a/classvdk__input_1_1InputManager.html":[5,0,2,2],
 "da/d0a/classvdk__input_1_1InputManager.html#a09c6333fd293240b2a7b6d556c4e1d7a":[5,0,2,2,10],
 "da/d0a/classvdk__input_1_1InputManager.html#a3824404f9935fd3e578633c862431c87":[5,0,2,2,2],
-"da/d0a/classvdk__input_1_1InputManager.html#a389e17770cc1965a27b61fb5fc969fd3":[5,0,2,2,8],
-"da/d0a/classvdk__input_1_1InputManager.html#a4836c91c2ccf262adc53fa934c8ae318":[5,0,2,2,12]
+"da/d0a/classvdk__input_1_1InputManager.html#a389e17770cc1965a27b61fb5fc969fd3":[5,0,2,2,8]
 };

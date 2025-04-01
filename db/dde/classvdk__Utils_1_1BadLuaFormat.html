@@ -98,6 +98,9 @@ $(document).ready(function(){initNavTree('db/dde/classvdk__Utils_1_1BadLuaFormat
 </div><!--header-->
 <div class="contents">
 
+<p>Excepcion para lanzar errores en la carga de escenas o entidades mediante Lua.  
+ <a href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html#details">Más...</a></p>
+
 <p><code>#include &lt;<a class="el" href="../../d4/def/VdkException_8h_source.html">VdkException.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de herencias de BadLuaFormat</div>
@@ -105,18 +108,25 @@ Diagrama de herencias de BadLuaFormat</div>
  <div class="center">
   <img src="../../db/dde/classvdk__Utils_1_1BadLuaFormat.png" usemap="#BadLuaFormat_map" alt=""/>
   <map id="BadLuaFormat_map" name="BadLuaFormat_map">
-<area href="../../d6/d47/classvdk__Utils_1_1VdkException.html" alt="VdkException" shape="rect" coords="0,0,94,24"/>
+<area href="../../d6/d47/classvdk__Utils_1_1VdkException.html" title="Excepcion basica de Vodka Engine." alt="VdkException" shape="rect" coords="0,56,94,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:a972f451f2d6b61206d27238fcea8aeba"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html#a972f451f2d6b61206d27238fcea8aeba">BadLuaFormat</a> (const char *what_arg)</td></tr>
-<tr class="separator:a972f451f2d6b61206d27238fcea8aeba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4669f0e6d6a42b47eb6cda0e54543f6e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html#a4669f0e6d6a42b47eb6cda0e54543f6e">BadLuaFormat</a> (const char *what_arg, const std::source_location &amp;location=std::source_location::current())</td></tr>
+<tr class="separator:a4669f0e6d6a42b47eb6cda0e54543f6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classvdk__Utils_1_1VdkException"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classvdk__Utils_1_1VdkException')"><img src="../../closed.png" alt="-"/>&#160;Métodos públicos heredados desde <a class="el" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">VdkException</a></td></tr>
+<tr class="memitem:a27526cfa5498c80b7d25285caa9f0c89 inherit pub_methods_classvdk__Utils_1_1VdkException"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d6/d47/classvdk__Utils_1_1VdkException.html#a27526cfa5498c80b7d25285caa9f0c89">VdkException</a> (const char *what_arg, const std::source_location &amp;location=std::source_location::current())</td></tr>
+<tr class="separator:a27526cfa5498c80b7d25285caa9f0c89 inherit pub_methods_classvdk__Utils_1_1VdkException"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38e3bcfc2afb6a6b589bd43be44faad1 inherit pub_methods_classvdk__Utils_1_1VdkException"><td class="memItemLeft" align="right" valign="top">VDK_API const std::source_location &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d6/d47/classvdk__Utils_1_1VdkException.html#a38e3bcfc2afb6a6b589bd43be44faad1">locator</a> ()</td></tr>
+<tr class="separator:a38e3bcfc2afb6a6b589bd43be44faad1 inherit pub_methods_classvdk__Utils_1_1VdkException"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Documentación del constructor y destructor</h2>
-<a id="a972f451f2d6b61206d27238fcea8aeba" name="a972f451f2d6b61206d27238fcea8aeba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a972f451f2d6b61206d27238fcea8aeba">&#9670;&#160;</a></span>BadLuaFormat()</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Excepcion para lanzar errores en la carga de escenas o entidades mediante Lua. </p>
+</div><h2 class="groupheader">Documentación del constructor y destructor</h2>
+<a id="a4669f0e6d6a42b47eb6cda0e54543f6e" name="a4669f0e6d6a42b47eb6cda0e54543f6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4669f0e6d6a42b47eb6cda0e54543f6e">&#9670;&#160;</a></span>BadLuaFormat()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -125,8 +135,18 @@ Métodos públicos</h2></td></tr>
           <td class="memname"><a class="el" href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html">BadLuaFormat</a> </td>
           <td>(</td>
           <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>what_arg</em></td><td>)</td>
+          <td class="paramname"><em>what_arg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const std::source_location &amp;&#160;</td>
+          <td class="paramname"><em>location</em> = <code>std::source_location::current()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">

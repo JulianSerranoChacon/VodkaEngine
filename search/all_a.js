@@ -9,6 +9,7 @@ var searchData=
   ['linear_6',['linear',['../db/dc3/structvdk__basic__components_1_1LightAttenuation.html#aa7d568a84fe0f3179836f663743d6be2',1,'vdk_basic_components::LightAttenuation']]],
   ['loadgame_7',['loadGame',['../d4/d8b/classvdk__main_1_1EngineCore.html#ab31643a884d56d21baa151f155d93b26',1,'vdk_main::EngineCore']]],
   ['loadscene_8',['loadScene',['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a0915e183279bd708b07e77baf78e93d8',1,'vdk_scene_loader::SerializerLua']]],
-  ['log_9',['log',['../df/deb/namespacevdk__debug.html#a68693b01360e9c0371f23f14b9c4f8dc',1,'vdk_debug']]],
-  ['lookat_10',['lookAt',['../d0/d5b/classvdk__EC_1_1Transform.html#af2e2c4e23d611be611ce1875848de8d9',1,'vdk_EC::Transform']]]
+  ['locator_9',['locator',['../d6/d47/classvdk__Utils_1_1VdkException.html#a38e3bcfc2afb6a6b589bd43be44faad1',1,'vdk_Utils::VdkException']]],
+  ['log_10',['log',['../df/deb/namespacevdk__debug.html#a68693b01360e9c0371f23f14b9c4f8dc',1,'vdk_debug']]],
+  ['lookat_11',['lookAt',['../d0/d5b/classvdk__EC_1_1Transform.html#af2e2c4e23d611be611ce1875848de8d9',1,'vdk_EC::Transform']]]
 ];

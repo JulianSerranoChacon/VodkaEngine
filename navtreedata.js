@@ -143,8 +143,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"da/d0a/classvdk__input_1_1InputManager.html#a4f9d4ae8e24ff4f8a2016d511c334e8f",
-"functions_~.html"
+"da/d0a/classvdk__input_1_1InputManager.html#a4836c91c2ccf262adc53fa934c8ae318",
+"functions_y.html"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';
