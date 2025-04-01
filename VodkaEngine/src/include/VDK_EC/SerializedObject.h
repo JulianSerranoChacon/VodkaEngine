@@ -58,7 +58,7 @@ public:
 	* Se devuelve un std::optional , el cual puede tener o no un valor asignado
 	*/
 	inline std::optional<BasicTypes> const& getBasicValue() const {
-		return value;
+		return _value;
 	}
 
 	/**
@@ -67,16 +67,18 @@ public:
 	* Se devuelve un std::optional , el cual puede tener o no un valor asignado
 	*/
 	inline std::optional<AttributesMap> const& getMap() const {
-		return map;
+		return _map;
 	}
 	
+
+	//de momento se deja pero se desaconseja su uso,probablemente se quite en el futuro
+	//en su lugar usar getValue<T>() definido en Serializable
 	template<typename T>
-	inline T getCastedBasicValue() {
+	inline T getCastedBasicValue() const {
 
 		if (basic) {
-			return std::get<T>(value.value());
+			return std::get<T>(_value.value());
 		}
-
 	}
 	
 
@@ -89,10 +91,10 @@ private:
 	bool basic;
 
 	//el valor si es un tipo basico
-	std::optional<BasicTypes> value;
+	std::optional<BasicTypes> _value;
 
 	//atributos de un dato complejo
-	std::optional<AttributesMap> map;
+	std::optional<AttributesMap> _map;
 
 public:
 

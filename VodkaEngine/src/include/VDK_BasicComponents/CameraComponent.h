@@ -14,29 +14,69 @@
 namespace Ogre
 {
 class Camera;
+class Viewport;
 class SceneNode;
+class Entity;
 }
 
 namespace vdk_EC
 {
+class Transform;
+}
 
+namespace vdk_Utils
+{
+class Vektor3;
 }
 
 namespace vdk_basic_components
 {
 
-VDK_API class CameraComponent : vdk_EC::Component
+/**
+ * @brief Componente que añade la cámara a la posición del gameObject que esta asignado, va con transform.
+ * Puedes cambiar la dirección de apuntado con lookAt.
+ /* PLANTILLA CAMERA_COMPONENT
+    className = "class vdk_basic_components::CameraComponent",
+    isEnable = true,
+    id = 1,
+    initializationVariables = {
+        { name = "nearClipDistance", value = 5, type0="int"},
+        { name = "farClipDistance", value = 999999, type0="int"},
+        { name = "fov", value = 90, type0="int"}
+    }
+ */
+VDK_API class CameraComponent : public vdk_EC::Component
 {
 public:
-    VDK_API CameraComponent() {}
+    //@brief Cambia la amplitud de la cámara
+    //@param newFov el nuevo valor en grados
+    void changeFov(int newFov);
+    
+    void awake() override;
 
-    VDK_API ~CameraComponent() {}
+    void start() override;
 
-    //virtual void update override();
+    //@brief Actualiza la posición de la cámara para que sea la misma que la del transform
+    void update() override;
+
+    //void onEnable() override;
+
+    //void onDisable() override;
+
+    void onDestroy() override;
+
+    void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
+
+    virtual Component* clone() const override {
+        return new CameraComponent(*this);
+    }
 
 private:
+    vdk_EC::Transform *_transform;
+
     Ogre::Camera *_cam = nullptr;
     Ogre::SceneNode *_camSceneNode = nullptr;
+    Ogre::Viewport *_viewport = nullptr;
 };
 
 }

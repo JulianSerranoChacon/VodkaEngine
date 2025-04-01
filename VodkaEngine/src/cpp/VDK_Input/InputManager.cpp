@@ -272,12 +272,25 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     bindActionToFunc(stick, &InputManager::stickTest, _instance);
     Action mouse = Action(Action::eActionType::BUTTON, "Raton");
     // mouse.suscribe(std::bind(&InputManager::mouseTest, this, std::placeholders::_1));
-    bindActionToFunc(mouse, &InputManager::mouseTest, _instance);
-    Action jump = Action(Action::eActionType::BUTTON, "Jump");
-    bindActionToFunc(jump, &InputManager::controllerButtonTest, _instance);
+    //bindActionToFunc(mouse, &InputManager::mouseTest, _instance);
+    //bindActionToFunc(jump, &InputManager::controllerButtonTest, _instance);
     // esto es para que julian y pablo testeeen sonido
     Action sound = Action(Action::eActionType::BUTTON, "TestSound");
     bindActionToFunc(sound, &InputManager::testSound, _instance);
+
+    // Bindings demo
+    // Movimiento
+    Action moveL = Action(Action::eActionType::BUTTON, "MoveLeft");
+    Action moveR = Action(Action::eActionType::BUTTON, "MoveRight");
+    Action moveF = Action(Action::eActionType::BUTTON, "MoveForward");
+    Action moveB = Action(Action::eActionType::BUTTON, "MoveBackwards");
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_A, moveL);
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_D, moveR);
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_W, moveF);
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_S, moveB);
+    // Salto
+    Action jump = Action(Action::eActionType::BUTTON, "Jump");
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_SPACE, jump);
 
     /*Asociacion de acciones con inputs*/
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_H, saluda);

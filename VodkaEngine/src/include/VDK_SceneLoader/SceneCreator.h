@@ -87,7 +87,12 @@ namespace vdk_scene_loader {
 		 * @brief Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. Ademas de esto 
 		 * devuelve la escena que acaba de crear con dicha informacion 
 		*/
-		VDK_API vdk_EC::Scene* deserializeCreateAndInitialitate();
+
+
+		VDK_API vdk_EC::Scene* createScene();
+
+		VDK_API void initializeScene();
+
 
 	private:
 
@@ -120,7 +125,7 @@ namespace vdk_scene_loader {
 
 		const char* _routePrefabsInfo;
 
-		vdk_EC::Scene* _currentScene;
+		vdk_EC::Scene* _currentScene = nullptr;
 
 	};
 

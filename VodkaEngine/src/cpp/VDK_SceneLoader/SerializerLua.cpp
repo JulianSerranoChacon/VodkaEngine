@@ -78,14 +78,21 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 		//Se abre el fichero .lua en el estado L creado anteriormente
 		if (luaL_dofile(L, sceneRoute) != LUA_OK) {
 
-			std::cout << "No se ha encontrado el archivo: " << sceneRoute << " \n";
+			const char* error_msg = lua_tostring(L, -1);
 
+			std::cout << "No se ha encontrado el archivo de escena o el formato es invalido , archivo con nombre: " << sceneRoute << " \n";
+		
+			std::cout << "Lua error: "<< error_msg << std::endl;
 		}
 		else {
 
 			if (luaL_dofile(prefabsL, prefabsRoute) != LUA_OK) {
 
-				std::cout << "No se ha encontrado el archivo: " << prefabsRoute << " \n";
+				const char* error_msg = lua_tostring(L, -1);
+
+				std::cout << "No se ha encontrado el archivo de prefabs o el formato es invalido , archivo con nombre: " << prefabsRoute << " \n";
+
+				std::cout << "Lua error: "<< error_msg << std::endl;
 
 			}
 			else {

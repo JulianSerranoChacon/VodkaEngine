@@ -137,7 +137,7 @@ Este módulo procesará los ficheros de escena (representados en formato LUA) y 
 
 Cabe destacar que este formato esta abierto a futuros cambios
 
-``` LUA
+```LUA 
 
 Scene = {
 

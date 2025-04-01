@@ -6,14 +6,15 @@
 #include "VDK_EC/ComponentFactory.h"
 
 vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute) : 
-	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute), _currentScene(nullptr) {
+	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute) {
 
 
 
 }
 
-vdk_EC::Scene* vdk_scene_loader::SceneCreator::deserializeCreateAndInitialitate() {
 
+vdk_EC::Scene* vdk_scene_loader::SceneCreator::createScene()
+{
 	//a futuro si se crean mas deserializadores se hara una distincion para la obtencion de la informacion
 
 	_currentScene = new vdk_EC::Scene();
@@ -24,10 +25,13 @@ vdk_EC::Scene* vdk_scene_loader::SceneCreator::deserializeCreateAndInitialitate(
 
 	objectsAndComponentsCreation();
 
-	componetsInitialitation();
-
 	return _currentScene;
 
+}
+
+void vdk_scene_loader::SceneCreator::initializeScene()
+{
+	componetsInitialitation();
 }
 
 vdk_scene_loader::SceneCreator::~SceneCreator() {
