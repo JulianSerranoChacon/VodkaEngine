@@ -10,26 +10,51 @@ public class SaverManager : Editor
     [SerializeField]
     private string _savePath = "Assets/DefaultData/DefaultSave.lua";
 
-    private int _idIndex = 0;
+    private static int _idIndex = 0;
 
-    private GameObject[] _sceneParentObjects;
+    private static GameObject[] _sceneGameObjects;
 
     [MenuItem("VodkaEngine/getGameObject")]
+    private static void createLuaFile()
+    {
+
+        getGameObjects();
+        initGameObjectsAndComponents();
+
+    }
+
     private static void getGameObjects()
     {
 
         Scene scene = SceneManager.GetActiveScene();
         if (!scene.IsValid()) return;
 
-        GameObject[] objetos = scene.GetRootGameObjects();
-
-        objetos[0].GetComponent<GameObjectInfo>().getHola();
+        _sceneGameObjects = scene.GetRootGameObjects();
 
     }
 
-    private void getChildGameObjects()
+    private static void initGameObjectsAndComponents()
     {
-        
+        _idIndex = 0;
+
+        foreach(GameObject go in _sceneGameObjects)
+        {
+            GameObjectInfo goInfo = go.GetComponent<GameObjectInfo>();
+            ComponentBase[] components = go.GetComponents<ComponentBase>();
+
+            goInfo.initData(_idIndex);
+
+            _idIndex++;
+
+            foreach(ComponentBase comp in components)
+            {
+                comp.initData(_idIndex);
+
+                _idIndex++;
+            }
+
+        }
+
     }
 
     private void saveDataIntoLuaFile()

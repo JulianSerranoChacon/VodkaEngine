@@ -11,6 +11,15 @@ public class ComponentBase : MonoBehaviour
 
     private int _id;
 
+    public void initData(int id)
+    {
+
+        _className = gameObject.name;
+        _isEnable = gameObject.activeSelf;
+        _id = id;
+
+    }
+
 }
 
 

@@ -13,10 +13,12 @@ public class GameObjectInfo : MonoBehaviour
 
     // Start is called before the first frame update
 
-    public void getHola()
+    public void initData(int id)
     {
 
-        Debug.Log("Hola desde dinamico");
+        _name = gameObject.name;
+        _isActive = gameObject.activeSelf;
+        _id = id;
 
     }
 
