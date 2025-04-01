@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"da/d0a/classvdk__input_1_1InputManager.html#a4f9d4ae8e24ff4f8a2016d511c334e8f":[5,0,2,2,0],
 "da/d0a/classvdk__input_1_1InputManager.html#a5ae591df94fc66ccb85cbb6565368bca":[5,0,2,2,5],
 "da/d0a/classvdk__input_1_1InputManager.html#a5d1f9d10ece1e8d441f47b243b4be1ec":[5,0,2,2,13],
 "da/d0a/classvdk__input_1_1InputManager.html#a60fe5971d01250e9200e40337990ac94":[5,0,2,2,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "hierarchy.html":[5,1],
 "index.html":[],
 "index.html#autotoc_md1":[0],
-"index.html#autotoc_md10":[0,1,4],
-"index.html#autotoc_md11":[0,1,5]
+"index.html#autotoc_md10":[0,1,4]
 };

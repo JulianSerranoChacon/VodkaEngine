@@ -112,11 +112,14 @@ M√©todos p√∫blicos</h2></td></tr>
 <tr class="memitem:afba055e8080cb2fa83b13b09c36f3a79"><td class="memItemLeft" align="right" valign="top">VDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#afba055e8080cb2fa83b13b09c36f3a79">~VDK_Channel</a> ()</td></tr>
 <tr class="separator:afba055e8080cb2fa83b13b09c36f3a79"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a615d3df591d7039c767f056b54b864d9"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a615d3df591d7039c767f056b54b864d9">pauseChannel</a> (bool paused)</td></tr>
-<tr class="memdesc:a615d3df591d7039c767f056b54b864d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pausa o reanuda el canal.  <br /></td></tr>
+<tr class="memdesc:a615d3df591d7039c767f056b54b864d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pausa o reanuda el canal, no libera la memoria y se puede reactivar.  <br /></td></tr>
 <tr class="separator:a615d3df591d7039c767f056b54b864d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac72edc3cfca8b390708232c5adf1ff2d"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#ac72edc3cfca8b390708232c5adf1ff2d">channelVolume</a> (float newVol)</td></tr>
 <tr class="memdesc:ac72edc3cfca8b390708232c5adf1ff2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia el sonido del canal.  <br /></td></tr>
 <tr class="separator:ac72edc3cfca8b390708232c5adf1ff2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae78c8c68d7d57ea47443fbcc7f433c8a"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a">stopChannel</a> ()</td></tr>
+<tr class="memdesc:ae78c8c68d7d57ea47443fbcc7f433c8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">MÈtodo que detiene la ejecuciÛn de un sonido y libera la memoria que utilizaba.  <br /></td></tr>
+<tr class="separator:ae78c8c68d7d57ea47443fbcc7f433c8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripci√≥n detallada</h2>
 <div class="textblock"><p>Clase wrapper de canales que permite directamente pausar y cambiar volumen. </p>
@@ -216,13 +219,33 @@ M√©todos p√∫blicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Pausa o reanuda el canal. </p>
+<p>Pausa o reanuda el canal, no libera la memoria y se puede reactivar. </p>
 <dl class="params"><dt>Par√°metros</dt><dd>
   <table class="params">
     <tr><td class="paramname">paused</td><td>Estado de pausa (true = pausado, false = en ejecucion) </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ae78c8c68d7d57ea47443fbcc7f433c8a" name="ae78c8c68d7d57ea47443fbcc7f433c8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae78c8c68d7d57ea47443fbcc7f433c8a">&#9670;&#160;</a></span>stopChannel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void stopChannel </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>MÈtodo que detiene la ejecuciÛn de un sonido y libera la memoria que utilizaba. </p>
+<dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
 
 </div>
 </div>

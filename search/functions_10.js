@@ -28,5 +28,6 @@ var searchData=
   ['start_25',['start',['../db/d27/classvdk__basic__components_1_1CameraComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::CameraComponent::start()'],['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::LightComponent::start()'],['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::RenderObject::start()'],['../d1/d2e/classvdk__EC_1_1Component.html#a49dd2b51e3ce315608afc3497a00cf17',1,'vdk_EC::Component::start()']]],
   ['sticktest_26',['stickTest',['../da/d0a/classvdk__input_1_1InputManager.html#a6466b1da6f90e7c64c266ba9c8be1cd6',1,'vdk_input::InputManager']]],
   ['stopanimation_27',['StopAnimation',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#aa3e4f1d49f6e66504e214e51218bb276',1,'vdk_basic_components::RenderObject']]],
-  ['suscribe_28',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#a7bfd2eb5fee711b7f01376c81a2dfad8',1,'vdk_input::Action']]]
+  ['stopchannel_28',['stopChannel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a',1,'vdk_sound::VDK_Channel']]],
+  ['suscribe_29',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#a7bfd2eb5fee711b7f01376c81a2dfad8',1,'vdk_input::Action']]]
 ];

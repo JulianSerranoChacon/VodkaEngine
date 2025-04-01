@@ -36,5 +36,6 @@ var searchData=
   ['stickstatus_33',['StickStatus',['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html',1,'vdk_input::Action']]],
   ['sticktest_34',['stickTest',['../da/d0a/classvdk__input_1_1InputManager.html#a6466b1da6f90e7c64c266ba9c8be1cd6',1,'vdk_input::InputManager']]],
   ['stopanimation_35',['StopAnimation',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#aa3e4f1d49f6e66504e214e51218bb276',1,'vdk_basic_components::RenderObject']]],
-  ['suscribe_36',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#a7bfd2eb5fee711b7f01376c81a2dfad8',1,'vdk_input::Action']]]
+  ['stopchannel_36',['stopChannel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a',1,'vdk_sound::VDK_Channel']]],
+  ['suscribe_37',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#a7bfd2eb5fee711b7f01376c81a2dfad8',1,'vdk_input::Action']]]
 ];

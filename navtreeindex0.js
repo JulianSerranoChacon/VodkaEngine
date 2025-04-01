@@ -72,9 +72,9 @@ var NAVTREEINDEX0 =
 "d1/ddb/classvdk__sound_1_1SoundManager.html#a06fb168fd3468816533e01a88c367d8b":[5,0,6,0,2],
 "d1/ddb/classvdk__sound_1_1SoundManager.html#a5561525626405b402107dfe1e5be1789":[5,0,6,0,1],
 "d1/ddb/classvdk__sound_1_1SoundManager.html#a5ae591df94fc66ccb85cbb6565368bca":[5,0,6,0,3],
+"d1/ddb/classvdk__sound_1_1SoundManager.html#a7ee23629cad5c8cbe6eacc50414a0d05":[5,0,6,0,7],
 "d1/ddb/classvdk__sound_1_1SoundManager.html#a98ebcc209d17277f5384c4961dabdaf3":[5,0,6,0,0],
 "d1/ddb/classvdk__sound_1_1SoundManager.html#ab350faabbfa5f9aeef67d94496639673":[5,0,6,0,4],
-"d1/ddb/classvdk__sound_1_1SoundManager.html#ab3cae2bc778607b593d026b4b8d87c4b":[5,0,6,0,7],
 "d1/ddb/classvdk__sound_1_1SoundManager.html#ac2edb6e1b7d61904f868c5551737d9b0":[5,0,6,0,6],
 "d1/ddb/classvdk__sound_1_1SoundManager.html#ac5c54df7ed3b930268c8d7752c101725":[5,0,6,0,8],
 "d1/df0/classvdk__render_1_1Window.html":[5,0,4,1],
@@ -243,11 +243,11 @@ var NAVTREEINDEX0 =
 "d9/d71/classvdk__sound_1_1VDK__Channel.html#a615d3df591d7039c767f056b54b864d9":[5,0,6,1,4],
 "d9/d71/classvdk__sound_1_1VDK__Channel.html#aadef592792549afbee740725a215fe0e":[5,0,6,1,1],
 "d9/d71/classvdk__sound_1_1VDK__Channel.html#ac72edc3cfca8b390708232c5adf1ff2d":[5,0,6,1,3],
+"d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a":[5,0,6,1,5],
 "d9/d71/classvdk__sound_1_1VDK__Channel.html#afba055e8080cb2fa83b13b09c36f3a79":[5,0,6,1,2],
 "da/d0a/classvdk__input_1_1InputManager.html":[5,0,2,2],
 "da/d0a/classvdk__input_1_1InputManager.html#a09c6333fd293240b2a7b6d556c4e1d7a":[5,0,2,2,10],
 "da/d0a/classvdk__input_1_1InputManager.html#a3824404f9935fd3e578633c862431c87":[5,0,2,2,2],
 "da/d0a/classvdk__input_1_1InputManager.html#a389e17770cc1965a27b61fb5fc969fd3":[5,0,2,2,8],
-"da/d0a/classvdk__input_1_1InputManager.html#a4836c91c2ccf262adc53fa934c8ae318":[5,0,2,2,12],
-"da/d0a/classvdk__input_1_1InputManager.html#a4f9d4ae8e24ff4f8a2016d511c334e8f":[5,0,2,2,0]
+"da/d0a/classvdk__input_1_1InputManager.html#a4836c91c2ccf262adc53fa934c8ae318":[5,0,2,2,12]
 };
