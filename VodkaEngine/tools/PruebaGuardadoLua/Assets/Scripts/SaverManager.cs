@@ -14,7 +14,10 @@ public class SaverManager : Editor
 
     private static GameObject[] _sceneGameObjects;
 
-    [MenuItem("VodkaEngine/getGameObject")]
+
+
+
+    [MenuItem("VodkaEngine/Exportar escena a Lua")]
     private static void createLuaFile()
     {
 
