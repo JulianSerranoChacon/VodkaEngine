@@ -1,9 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System.IO;
+using UnityEngine.SceneManagement;
+using UnityEditor;
 
-public class SaverManager : MonoBehaviour
+public class SaverManager : EditorWindow
 {
 
     [SerializeField]
@@ -11,26 +12,30 @@ public class SaverManager : MonoBehaviour
 
     private int _idIndex = 0;
 
-    static private SaverManager _instance;
+    private GameObject[] _sceneParentObjects;
 
-    static public SaverManager Instance
+    [MenuItem("Herramientas/Recorrer Escena")]
+    public static void MostrarVentana()
     {
-        get { return _instance; }
+        GetWindow<SaverManager>("Recorrer Escena");
     }
 
-    private void Awake()
+    private void OnGUI()
     {
-        _instance = this;
+        if (GUILayout.Button("Recorrer Objetos"))
+        {
+            getGameObjects();
+        }
     }
 
-    // Start is called before the first frame update
-    void Start()
+    private static void getGameObjects()
     {
-        
+
+        Debug.Log("Hola desde Estatico");
+
     }
 
-    // Update is called once per frame
-    void Update()
+    private void getChildGameObjects()
     {
         
     }
@@ -38,10 +43,10 @@ public class SaverManager : MonoBehaviour
     private void saveDataIntoLuaFile()
     {
 
-        
+
     }
 
-    private void addGameObjectInfo(GameObject go, StreamWriter scene)
+    private void addGameObjectInfo()
     {
 
     }

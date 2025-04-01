@@ -11,17 +11,6 @@ public class ComponentBase : MonoBehaviour
 
     private int _id;
 
-    private void Start()
-    {
-        
-        _className = this.GetType().Name;
-
-        _isEnable = this.enabled;
-
-        _id = SaverManager.Instance.getId();
-
-    }
-
 }
 
 

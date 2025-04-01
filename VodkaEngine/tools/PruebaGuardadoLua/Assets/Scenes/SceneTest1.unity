@@ -151,10 +151,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1060155ae01a9419bfc8b56c06d950, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _autoComplete: 1
-  _name: 
-  _id: 0
-  _isActive: 0
 --- !u!4 &415886088
 Transform:
   m_ObjectHideFlags: 0
@@ -179,7 +175,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 426148857}
-  - component: {fileID: 426148856}
   m_Layer: 0
   m_Name: SaverManager
   m_TagString: Untagged
@@ -187,18 +182,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &426148856
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 426148855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eca8f0f2b7b58624e93a1c2acde337f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &426148857
 Transform:
   m_ObjectHideFlags: 0
