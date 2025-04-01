@@ -39,7 +39,9 @@ public:
      * @brief Cambia el sonido del canal
      * @param newVol Establece el nuevo volumen a este valor
      */
-    VDK_API void channelVolume(float newVol);
+    VDK_API void setChannelVolume(float newVol);
+
+    VDK_API float getChannelVolume();
 
     /**
      * @brief Método que detiene la ejecución de un sonido y libera la memoria que utilizaba

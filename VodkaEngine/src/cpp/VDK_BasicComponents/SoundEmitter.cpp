@@ -1,6 +1,73 @@
 #include "SoundEmitter.h"
 
-void vdk_basic_components::SoundEmitter::initSerializedFields(std::string soundPath,std::string soundID, float mindistance,float maxdistance,
+#include "VDK_Sound/SoundManager.h"
+#include "VDK_Sound/VDK_Channel.h"
+
+#include "VDK_EC/Scene.h"
+#include "VDK_EC/GameObject.h"
+
+#include <VDK_EC/Transform.h>
+
+
+void vdk_basic_components::SoundEmitter::play()
+{
+    _soundChannel = _soundManager->playSound(_soundID, _soundGroup);
+}
+
+void vdk_basic_components::SoundEmitter::pause(bool paused)
+{
+    if(_soundChannel != nullptr)
+    {
+        _soundChannel->pauseChannel(paused);
+    }
+}
+
+void vdk_basic_components::SoundEmitter::stop()
+{
+    if(_soundChannel != nullptr)
+    {
+        _soundChannel->stopChannel();
+    }
+}
+
+void vdk_basic_components::SoundEmitter::setVolume(float vol)
+{
+    if(_soundChannel != nullptr)
+    {
+        _soundChannel->setChannelVolume(vol);
+    }
+}
+
+float vdk_basic_components::SoundEmitter::getVolume()
+{
+    if(_soundChannel != nullptr)
+    {
+        return _soundChannel->getChannelVolume();
+    } else
+    {
+        return 0;
+    }
+}
+
+void vdk_basic_components::SoundEmitter::awake()
+{
+    _soundManager = vdk_sound::SoundManager::getInstance();
+    _soundChannel = nullptr;
+}
+
+void vdk_basic_components::SoundEmitter::start()
+{
+    _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+}
+
+void vdk_basic_components::SoundEmitter::update()
+{
+
+}
+
+void vdk_basic_components::SoundEmitter::initSerializedFields(std::string soundPath,
+                                                              std::string soundID,
+                                                              float mindistance, float maxdistance,
                                                               int soundGroup, bool paused, bool loop)
 {
     _soundPath = soundPath;
@@ -10,5 +77,6 @@ void vdk_basic_components::SoundEmitter::initSerializedFields(std::string soundP
     _soundGroup = soundGroup;
     _paused = paused;
     _loop = loop;
-
+    //_soundManager = vdk_sound::SoundManager::getInstance();
+    //_soundChannel = nullptr;
 }

@@ -28,13 +28,26 @@ VDK_API void vdk_sound::VDK_Channel::pauseChannel(bool paused)
     errorCheck(result);
 }
 
-VDK_API void vdk_sound::VDK_Channel::channelVolume(float newVol)
+VDK_API void vdk_sound::VDK_Channel::setChannelVolume(float newVol)
 {
     FMOD_RESULT result;
 
     result = _ch->setVolume(newVol);
 
     errorCheck(result);
+}
+
+VDK_API float vdk_sound::VDK_Channel::getChannelVolume()
+{
+    FMOD_RESULT result;
+
+    float vol;
+
+    result = _ch->getVolume(&vol);
+
+    errorCheck(result);
+
+    return vol;
 }
 
 VDK_API void vdk_sound::VDK_Channel::stopChannel()
