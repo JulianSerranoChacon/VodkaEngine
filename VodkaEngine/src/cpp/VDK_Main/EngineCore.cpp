@@ -166,8 +166,14 @@ namespace vdk_main
         std::chrono::time_point<std::chrono::high_resolution_clock> lastTime;
         std::chrono::time_point<std::chrono::high_resolution_clock> currTime;
 
+
+        std::chrono::time_point<std::chrono::high_resolution_clock> lastFixedTime;
+        std::chrono::time_point<std::chrono::high_resolution_clock> currFixedTime;
+
+
         //obtener el tiempoActual
         currTime = std::chrono::high_resolution_clock::now();
+        currFixedTime = std::chrono::high_resolution_clock::now();
 
         double fixedUpdateDelay = 0;
 
@@ -191,6 +197,17 @@ namespace vdk_main
             
             //ejecutar los fixedUpdate que esten atrasados
             while(fixedUpdateDelay >= FIXED_DELTA_TIME) {
+
+                //actualizacion de tiempos del fixed delta time
+                lastFixedTime = currFixedTime;
+                currFixedTime = std::chrono::high_resolution_clock::now();
+
+                //calcular el fixed delta time
+                _fixedDeltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currFixedTime - lastFixedTime)).count();
+
+                vdk_Utils::Time::setFixedDeltaTime(_fixedDeltaTime);
+
+
 
                 fixedUpdateDelay -= FIXED_DELTA_TIME;
                 fixedUpdateCount++;

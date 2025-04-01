@@ -226,8 +226,11 @@ private:
 
 	bool _running = false;
 	
-	//variable de la clase porque probablemente luego se tenga que acceder a ella, clase Time?
+	//se guarda tambien en Time, para permitir al usuario acceder a ella
 	double _deltaTime = 0;
+
+	//se guarda tambien en Time, para permitir al usuario acceder a ella
+	double _fixedDeltaTime = 0;
 
 	//constantes del fixedUpdate
 	const int FIXED_UPDATE_FRAME_RATE = 60;

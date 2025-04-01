@@ -23,10 +23,17 @@ class Time {
 public:
 
 	/**
-	* @brief devuelve el delta time de el frame actual
+	* @brief devuelve el delta time del frame actual
 	*/
 	inline static double getDeltaTime() {
 		return _deltaTime;
+	}
+
+	/**
+	* @brief devuelve el fixed delta time del frame actual
+	*/
+	inline static double getFixedDeltaTime() {
+		return _fixedDeltaTime;
 	}
 
 
@@ -37,8 +44,15 @@ private:
 		_deltaTime = t;
 	}
 
+	//solo lo llama el EngineCore
+	inline static void setFixedDeltaTime(double t) {
+		_fixedDeltaTime = t;
+	}
+
 
 	static double _deltaTime;
+
+	static double _fixedDeltaTime;
 
 	//TODO: timeScale, realDeltaTime...
 
