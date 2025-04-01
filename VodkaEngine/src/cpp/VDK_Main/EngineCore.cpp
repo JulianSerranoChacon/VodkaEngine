@@ -67,6 +67,7 @@ namespace vdk_main {
 
         //INIT SOUND
         vdk_sound::SoundManager::init();
+
     }
 
     void EngineCore::initComponentFactory()
