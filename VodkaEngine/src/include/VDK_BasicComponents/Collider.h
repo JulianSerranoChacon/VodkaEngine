@@ -112,12 +112,12 @@ public:
     /**
      * @brief Metodo que debe ser llamado antes de la actualización de las fisicas
      */
-    void updatePhysicTransform();
+    VDK_API void updatePhysicTransform();
 
     /**
      * @brief Metodo que debe ser llamado despues de la actualización de las fisicas
      */
-    void updateTrasform();
+    VDK_API void updateTrasform();
 
 private:
     VDK_API void manageCollision(const vdk_physics::CollisionData &coll);

@@ -74,9 +74,9 @@ namespace vdk_main
 
         vdk_sound::VDK_Channel* testCh;
 
-        vdk_sound::SoundManager::getInstance()->playSound("mp3Test", &testCh);
+        //vdk_sound::SoundManager::getInstance()->playSound("mp3Test", &testCh);
 
-        testCh->channelVolume(0.3);
+        //testCh->channelVolume(0.3);
         
         //INIT PHISIC
         vdk_physics::PhysicsManager::init();
