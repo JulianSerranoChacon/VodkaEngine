@@ -261,18 +261,18 @@ namespace vdk_main
         vdk_EC::Scene* scene;  
 
         scene = sceneCreator.createScene();
+        
+        scene->_name = sceneName;
 
-        //TODO: agregar escena de fisicas
+        vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
 
         sceneCreator.initializeScene();
 
 
-        scene->_name = sceneName;
 
 
         _scenes.insert({sceneName, scene});
 
-        vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
         awakeComponentsInScene(scene);
         startComponentsInScene(scene);
         enableComponentsInScene(scene);
@@ -323,7 +323,9 @@ void EngineCore::fixedUpdate()
     {
         vdk_physics::CollisionData coll = collBuffer.front();
         collBuffer.pop();
-        _scenes[coll.sceneId]
+
+
+        _scenes.at(coll.sceneId)
             ->_gameObjectList.at(coll.objectUid)
             ->getComponent<vdk_physics::Collider>()
             ->manageCollision(coll);

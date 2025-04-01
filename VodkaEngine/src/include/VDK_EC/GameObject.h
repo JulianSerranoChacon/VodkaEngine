@@ -118,10 +118,10 @@ public:
 	inline void setActive(bool b);
 
 	/**
-    * @brief cambia el estado de activacion en jerarquía del GameObject
+    * @brief cambia el estado de activacion en jerarquï¿½a del GameObject
     *
     * Puede llamar a onEnable()/onDisable() de sus componentes
-    * Cambia el estado de activacion en jerarquía de los hijos de este GameObject (si los tiene)
+    * Cambia el estado de activacion en jerarquï¿½a de los hijos de este GameObject (si los tiene)
     */
 	inline void setActiveInHierarchy(bool b);
 
@@ -134,9 +134,6 @@ public:
 	* @brief devuelve si el objeto esta activado en la jerarquia (sin tener en cuenta el propio objeto)
 	*/
 	inline bool isActiveInHierarchy() const { return _activeInHierarchy; }
-
-
-	inline  const uid_t & const getUId() const { return getUID(); }
 
 	VDK_API const std::string &getSceneUid() const;
 

@@ -291,4 +291,5 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
 
     getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, stick);
     getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, stick);
+
 }
