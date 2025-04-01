@@ -82,6 +82,10 @@ public:
 
     void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
+    virtual Component* clone() const override {
+        return new RenderObject(*this);
+    }
+
     /**
      * @brief Ejecuta la animacion especificada por el string, puede ser una animacion ya existente o una creada con los keyframes.
      * @string Nombre de la animacion
@@ -106,6 +110,7 @@ public:
     RenderObject() {};
     ~RenderObject() {};
 
+  
 
 private:
     /**

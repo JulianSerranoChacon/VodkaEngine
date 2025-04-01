@@ -40,10 +40,33 @@ namespace vdk_EC {
         //int x = 0;
     };
 
+    class AAA : public Component{
+        int x;
+
+        Reference<MyComponent> myComponent22 = Reference<MyComponent>();
+        Reference<MyComponent> myComponent;
+        Reference<AAA>* a = new Reference<AAA>();
+        Reference<GameObject> g;
+        //Reference<AAA*> aptr;
+
+    public:
+        void aaa() {
+            //a->isValid();
+            //myComponent.
+
+
+            //myComponent->awake();
+
+            //a->get()->awake();
+
+            instantiate(getGameObject());
+        }
+        //Component::Reference<int> xx;
+        //Component::Reference<int> myComponent222 = Component::Reference<int>(nullptr);
+    };
 
 
 	VDK_API void helloEC();
-
 
 
 }

@@ -67,6 +67,10 @@ public:
 
     void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
+    virtual Component* clone() const override {
+        return new CameraComponent(*this);
+    }
+
 private:
     vdk_EC::Transform *_transform;
 

@@ -13,11 +13,13 @@
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Utils\checkML.h" />
     <ClInclude Include="..\..\src\include\VDK_Utils\Katernion.h" />
+    <ClInclude Include="..\..\src\include\VDK_Utils\VdkException.h" />
     <ClInclude Include="..\..\src\include\VDK_Utils\VDK_Time.h" />
     <ClInclude Include="..\..\src\include\VDK_Utils\Vektor.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_Utils\Katernion.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_Utils\VdkException.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Utils\VDK_Time.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Utils\Vektor.cpp" />
   </ItemGroup>
