@@ -23,12 +23,35 @@ namespace vdk_physics
 
 enum class RigidBodyType;
 
+/**
+ * @brief Encargado de manipular el PxRigidActor del Collider
+ *
+ *
+ * Ejemplo formato para LUA:
+ *
+ * ``` LUA
+ * className = "class vdk_physics::RigidBody",
+ * isEnable = true,
+ * id = ---,
+ * initializationVariables = {
+ *      float = {name = "mass", value = 20.0, type0 = "float"},
+ *      int = {name = "myBodyType", value = 0, type0 = "int"} --0 es Dinamico, cualquier otro valor es Estatico
+ * }
+ * ```
+ *
+ **/
 class RigidBody : public vdk_EC::Component
 {
 public:
     RigidBody();
     ~RigidBody();
 
+    /**
+     * @brief Crea un RigidBody para el GameObject, si este ya tiene un Collider.
+     * Concretamente coge el PXRigidActor del Collider como referencia y hace las modificaciones necesarias.
+     * @param type Tipo de cuerpo que sera el RigidBody, si es DYNAMIC o STATIC
+     * @param mass Valor de la masa que será aplicado si el RigidBody va a ser DYNAMIC
+     */
     void createRigidBody(RigidBodyType type, physx::PxScene* scene, physx::PxPhysics* physics, float mass);
 
     void initSerializedFields(
@@ -70,6 +93,13 @@ public:
      * @brief cambia el tipo de cuerpo del rigidBody, después es necesario volver a crear el rigidBody para aplicar los cambios
      */
     void setBodyType(RigidBodyType type);
+
+    /**
+     * @brief los metodos freezeRotation se encargan de restringir o no la rotacion en un eje especifico
+     */
+    void freezeRotationX(bool freezeX);
+    void freezeRotationY(bool freezeY);
+    void freezeRotationZ(bool freezeZ);
 
     /**
      * @brief devuelve la velocidad lineal del rigidBody en un vector
