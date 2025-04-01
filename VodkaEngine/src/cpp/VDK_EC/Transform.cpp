@@ -154,10 +154,10 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
     float y = 0;
     float z = 0;
 
-    auto iteratorPosition = map.find("position");
-    if(iteratorPosition != map.end())
+    auto iterator = map.find("position");
+    if(iterator != map.end())
     {
-        auto it = (*iteratorPosition->second.getMap()).begin();
+        auto it = (*iterator->second.getMap()).begin();
         
         x = it->second.getCastedBasicValue<float>();
         it++;
@@ -166,10 +166,24 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
         it++;
 
         z = it->second.getCastedBasicValue<float>();
+    }
+    _position = vdk_Utils::Vektor3(x,y,z);
 
+    iterator = map.find("scale");
+    if(iterator != map.end())
+    {
+        auto it = (*iterator->second.getMap()).begin();
+
+        x = it->second.getCastedBasicValue<float>();
+        it++;
+
+        y = it->second.getCastedBasicValue<float>();
+        it++;
+
+        z = it->second.getCastedBasicValue<float>();
     }
 
-    _position = vdk_Utils::Vektor3(x,y,z);
+    _scale = vdk_Utils::Vektor3(x, y, z);
 }
 
 
