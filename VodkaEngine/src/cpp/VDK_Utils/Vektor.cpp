@@ -1,7 +1,4 @@
 #include "Vektor.h"
-//#include <CEGUI/CEGUI.h>
-#include <fmod.hpp>
-//#include <foundation/PxVec3.h>
 
 #include <cmath>
 
@@ -69,27 +66,6 @@ Vektor3 Vektor3::perpendicular(const Vektor3 &other) const
 {
     return cross(other);
 }
-Vektor3 &Vektor3::operator=(const FMOD_VECTOR &other)
-{
-    _x = other.x;
-    _y = other.y;
-    _z = other.z;
-    return *this;
-}
 
-Vektor3 Vektor3::operator+(const FMOD_VECTOR &other) const
-{
-    return Vektor3(_x + other.x, _y + other.y, _z + other.z);
-}
-
-Vektor3 Vektor3::operator-(const FMOD_VECTOR &other) const
-{
-    return Vektor3(_x - other.x, _y - other.y, _z - other.z);
-}
-
-Vektor3 Vektor3::operator*(const FMOD_VECTOR &other) const
-{
-    return Vektor3(_y * other.z - _z * other.y, -_x * other.z - _z * other.x,_x * other.y - _y * other.x);
-}
 
 } // namespace vdk_Utils
