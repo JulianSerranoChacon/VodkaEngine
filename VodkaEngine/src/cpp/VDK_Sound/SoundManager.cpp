@@ -169,7 +169,7 @@ VDK_API SoundManager *SoundManager::getInstance()
 
 VDK_API void errorCheck(FMOD_RESULT result)
 {
-
+#ifndef DEBUG
     // ESTE METODO TENEMOS QUE CAMBIARLO A QUE LANZE ERROR CON THROW
     if(result != FMOD_OK)
     {
@@ -179,6 +179,8 @@ VDK_API void errorCheck(FMOD_RESULT result)
 
         exit(-1);
     }
+
+#endif // !DEBUG
 }
 
 FMOD_MODE SoundManager::translateSoundMode(SOUNDMODE soundMode)
