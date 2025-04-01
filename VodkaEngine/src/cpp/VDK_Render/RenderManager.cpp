@@ -16,7 +16,10 @@
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
 
+
 #include "Window.h"
+//#include "RenderObject.h"
+//#include "GameObject.h"
 #include <SDL.h>
 #include <SDL_syswm.h>
 
