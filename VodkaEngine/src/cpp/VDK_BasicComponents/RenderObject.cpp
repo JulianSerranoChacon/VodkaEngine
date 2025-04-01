@@ -9,7 +9,7 @@
 #include <OgreAnimationState.h>
 #include <OgreAnimationTrack.h>
 #include <OgreKeyFrame.h>
-
+#include <OgreMeshManager.h>
 
 #include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>
@@ -23,24 +23,26 @@
 namespace vdk_basic_components
 {
 
+
+void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+{
+    _meshName = getValue<std::string>(map, "mesh");
+
+    /*
+    auto iteratorMesh = map.find("mesh");
+    if(iteratorMesh != map.end())
+        _meshName = iteratorMesh->second.getCastedBasicValue<std::string>();
+    else
+        throw new std::runtime_error("Error inicializando RenderObject, no encontrado valor de mesh");
+    */
+
+    
+}
+
+
 void RenderObject::start()
 {
-    if(vdk_render::RenderManager::getInstance() != nullptr)
-    {
-        _rdrManager = vdk_render::RenderManager::getInstance();
-        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
-
-        _OgreEnt = sM->createEntity(_meshName);
-        _node = sM->getRootSceneNode()->createChildSceneNode();
-        _node->attachObject(_OgreEnt);
-
-        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-        if(_transform == nullptr)
-        {
-            // lanzar excepcion o algo por favor
-        }
-    }
-    // aqui lanzar una exceptcion aqui tmbn probablemente
+    
 }
 
 void RenderObject::update()
@@ -55,6 +57,41 @@ void RenderObject::update()
     float deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
     UpdateAnimations(deltaTime);
     
+}
+
+void RenderObject::awake()
+{
+    if(vdk_render::RenderManager::getInstance() != nullptr)
+    {
+        _rdrManager = vdk_render::RenderManager::getInstance();
+        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
+
+        // cargamos la malla si no está en memoria, si no existe, excepcion
+        if(!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
+        {
+            try
+            {
+                Ogre::MeshManager::getSingleton().load(_meshName, "General");
+            } catch(const Ogre::Exception &e)
+            {
+                throw new std::runtime_error("Malla " + _meshName + "no existe");
+            }
+        }
+
+        _OgreEnt = sM->createEntity(_meshName);
+        _node = sM->getRootSceneNode()->createChildSceneNode();
+        _node->attachObject(_OgreEnt);
+
+        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        if(_transform == nullptr)
+        {
+            // lanzar excepcion o algo por favor
+        }
+
+        _node->setPosition(_transform->getAbsolutePosition().toOgreVec());
+        _node->setOrientation(_transform->getAbsoluteRotation().toOgreQuat());
+    }
+    // aqui lanzar una exceptcion aqui tmbn probablemente
 }
 
 void RenderObject::onEnable()
