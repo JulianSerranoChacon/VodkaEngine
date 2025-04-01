@@ -120,7 +120,6 @@ public:
     VDK_API void updateTrasform();
 
 private:
-    VDK_API void manageCollision(const vdk_physics::CollisionData &coll);
 
     void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger);
 

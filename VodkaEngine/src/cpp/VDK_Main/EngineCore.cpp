@@ -13,6 +13,12 @@
 #include "VDK_Sound/SoundManager.h"
 #include <VDK_Utils/VDK_Time.h>
 
+#include "VDK_BasicComponents/BasicComponentsDefs.h"
+
+#include "VDK_EC/Transform.h"
+#include "VDK_BasicComponents/Rigidbody.h"
+
+
 namespace vdk_main
 {
 
@@ -485,17 +491,90 @@ namespace vdk_main
 
     void EngineCore::pollPhysicsEvents()
     {
+        //obtener el buffer de colisiones
         auto& collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
+
+        //procesar todas las colisiones
         while (!collBuffer.empty())
         {
+            //obtener colision actual
             vdk_physics::CollisionData coll = collBuffer.front();
             collBuffer.pop();
 
+            //TODO: control de errores en los accesos
 
-            _scenes.at(coll.sceneId)
-                ->_gameObjectList.at(coll.objectUid)
-                ->getComponent<vdk_physics::Collider>()
-                ->manageCollision(coll);
+            //obtener los 2 objetos involucrados en la colision
+            vdk_EC::GameObject* const gameObjectA = _scenes.at(coll.sceneId)->_gameObjectList.at(coll.objectUid);
+            vdk_EC::GameObject* const gameObjectB = _scenes.at(coll.sceneId)->_gameObjectList.at(coll.otherUid);
+            
+
+            //obtener la info de la colision para cada objeto
+
+            //objeto colision de A
+            vdk_physics::Collision collisionA;
+            collisionA.other = gameObjectB;
+            collisionA.transform = gameObjectB->getComponent<vdk_EC::Transform>();
+            collisionA.rigidBody = gameObjectB->getComponent<vdk_physics::RigidBody>();
+            collisionA.angularVelocity = coll.angularVelocity;
+            collisionA.linearVelocity = coll.linearVelocity;
+
+            //objeto colision de B
+            vdk_physics::Collision collisionB;
+            collisionB.other = gameObjectA;
+            collisionB.transform = gameObjectA->getComponent<vdk_EC::Transform>();
+            collisionB.rigidBody = gameObjectA->getComponent<vdk_physics::RigidBody>();
+            collisionB.angularVelocity = coll.angularVelocity;
+            collisionB.linearVelocity = coll.linearVelocity;
+
+            //llamar al metodo correspondiente de ambos objetos
+            //NOTA: se les pasa la direccion de la pila de collisionA/B , que se destruira despues, nunca copiarla para uso posterior
+            switch (coll.type)
+            {
+            case vdk_physics::CollisonType::COLLISON_ENTER:
+
+                for (auto& c : gameObjectA->getAllComponents()) {
+                    c->onCollisionEnter(&collisionA);
+                }
+                for (auto& c : gameObjectB->getAllComponents()) {
+                    c->onCollisionEnter(&collisionB);
+                }
+
+                break;
+            case vdk_physics::CollisonType::COLLISON_EXIT:
+
+                for (auto& c : gameObjectA->getAllComponents()) {
+                    c->onCollisionExit(&collisionA);
+                }
+                for (auto& c : gameObjectB->getAllComponents()) {
+                    c->onCollisionExit(&collisionB);
+                }
+
+                break;
+            case vdk_physics::CollisonType::TRIGGER_ENTER:
+
+                for (auto& c : gameObjectA->getAllComponents()) {
+                    c->onTriggerEnter(&collisionA);
+                }
+                for (auto& c : gameObjectB->getAllComponents()) {
+                    c->onTriggerEnter(&collisionB);
+                }
+
+                break;
+            case vdk_physics::CollisonType::TRIGGER_EXIT:
+
+                for (auto& c : gameObjectA->getAllComponents()) {
+                    c->onTriggerExit(&collisionA);
+                }
+                for (auto& c : gameObjectB->getAllComponents()) {
+                    c->onTriggerExit(&collisionB);
+                }
+
+
+                break;
+            default:
+                break;
+            }
+
         }
     }
 

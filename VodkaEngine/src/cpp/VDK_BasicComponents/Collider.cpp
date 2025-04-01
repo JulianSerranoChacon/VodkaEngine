@@ -184,35 +184,3 @@ void vdk_physics::Collider::updateTrasform()
 	tr->setAbsoluteRotation(qu);
 }
 
-void vdk_physics::Collider::manageCollision(const vdk_physics::CollisionData& coll)
-{
-
-	vdk_EC::GameObject* const A = getGameObject();
-	vdk_EC::GameObject* const B = getGameObject()->findObjectByUid(coll.otherUid);
-
-	Collision c;
-	c.other = B;
-	c.transform = B->getComponent<vdk_EC::Transform>();
-	c.rigidBody = B->getComponent<vdk_physics::RigidBody>();
-	c.angularVelocity = coll.angularVelocity;
-	c.linearVelocity = coll.linearVelocity;
-
-	// TODO obtener la lista de los componentes para informar del enter o exit pertinente
-	switch (coll.type)
-	{
-	case vdk_physics::CollisonType::COLLISON_ENTER:
-
-		break;
-	case vdk_physics::CollisonType::COLLISON_EXIT:
-
-		break;
-	case vdk_physics::CollisonType::TRIGGER_ENTER:
-
-		break;
-	case vdk_physics::CollisonType::TRIGGER_EXIT:
-
-		break;
-	default:
-		break;
-	}
-}

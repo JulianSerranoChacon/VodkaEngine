@@ -119,6 +119,8 @@ struct MaterialData
     float restitution = 1.f;
 };
 
+
+//NOTA: los tipos d uint32_t 
 /**
  * @brief Datos necesarios para que un collider pueda generar un objeto Collision
  */

@@ -38,7 +38,7 @@ public:
 	* 
 	* coste: O(n) siendo n el numero de componentes en el GameObject
 	*/
-	std::vector<Component*> getAllComponents();
+	VDK_API std::vector<Component*> getAllComponents();
 
 
 	//TEMPLATES PARA COMPONENTES
@@ -135,8 +135,15 @@ public:
 	*/
 	inline bool isActiveInHierarchy() const { return _activeInHierarchy; }
 
+	/**
+	* @brief devuelve el nombre de la escena en la que esta el GameObject
+	*/
 	VDK_API const std::string &getSceneUid() const;
 
+
+	/**
+	* @brief devuelve el GameObject correspondiente al id indicado en la misma escena del GameObject actual
+	*/
 	VDK_API GameObject *const findObjectByUid(uid_t id) const;
 
     private:
