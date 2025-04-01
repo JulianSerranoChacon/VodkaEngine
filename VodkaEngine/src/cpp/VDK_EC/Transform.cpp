@@ -150,7 +150,9 @@ void Transform::setActiveAllChildren(bool active)
 
 void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
-    float x, y, z = 0;
+    float x = 0;
+    float y = 0;
+    float z = 0;
 
     auto iteratorPosition = map.find("position");
     if(iteratorPosition != map.end())
