@@ -111,9 +111,11 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:aaa85a7f21c00ac4a4e005c4988172bcd"><td class="memItemLeft" align="right" valign="top">VDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#aaa85a7f21c00ac4a4e005c4988172bcd">~SceneCreator</a> ()</td></tr>
 <tr class="memdesc:aaa85a7f21c00ac4a4e005c4988172bcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor de la clase <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a>, limpia el map con la informacion de los componentes.  <br /></td></tr>
 <tr class="separator:aaa85a7f21c00ac4a4e005c4988172bcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6deda0b94190e8cd6a37584c91a5306d"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a6deda0b94190e8cd6a37584c91a5306d">deserializeCreateAndInitialitate</a> ()</td></tr>
-<tr class="memdesc:a6deda0b94190e8cd6a37584c91a5306d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. Ademas de esto devuelve la escena que acaba de crear con dicha informacion.  <br /></td></tr>
-<tr class="separator:a6deda0b94190e8cd6a37584c91a5306d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64d1ad27d414c6d0d941d57a1c0b7eff"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a64d1ad27d414c6d0d941d57a1c0b7eff">createScene</a> ()</td></tr>
+<tr class="memdesc:a64d1ad27d414c6d0d941d57a1c0b7eff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. Ademas de esto devuelve la escena que acaba de crear con dicha informacion.  <br /></td></tr>
+<tr class="separator:a64d1ad27d414c6d0d941d57a1c0b7eff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43821a935520030ea9744da0540d69cc"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a43821a935520030ea9744da0540d69cc">initializeScene</a> ()</td></tr>
+<tr class="separator:a43821a935520030ea9744da0540d69cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a su vez de inicializarlas mas adelante. Para ello utilizara los datos obtenidos de los serializers que deben venir en el formato struct especificado arriba. </p>
@@ -175,14 +177,14 @@ Métodos públicos</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Documentación de las funciones miembro</h2>
-<a id="a6deda0b94190e8cd6a37584c91a5306d" name="a6deda0b94190e8cd6a37584c91a5306d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6deda0b94190e8cd6a37584c91a5306d">&#9670;&#160;</a></span>deserializeCreateAndInitialitate()</h2>
+<a id="a64d1ad27d414c6d0d941d57a1c0b7eff" name="a64d1ad27d414c6d0d941d57a1c0b7eff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64d1ad27d414c6d0d941d57a1c0b7eff">&#9670;&#160;</a></span>createScene()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> * deserializeCreateAndInitialitate </td>
+          <td class="memname"><a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> * createScene </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -191,6 +193,23 @@ Métodos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. Ademas de esto devuelve la escena que acaba de crear con dicha informacion. </p>
+
+</div>
+</div>
+<a id="a43821a935520030ea9744da0540d69cc" name="a43821a935520030ea9744da0540d69cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43821a935520030ea9744da0540d69cc">&#9670;&#160;</a></span>initializeScene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void initializeScene </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>

@@ -124,7 +124,8 @@ var NAVTREEINDEX1 =
 "dc/dde/structvdk__scene__loader_1_1SceneData.html#a6840bcb8be7ccea3751568db49c8a97c":[5,0,5,3,0],
 "dc/dde/structvdk__scene__loader_1_1SceneData.html#ae6f818c50ff131e4d46251fd58fee4e9":[5,0,5,3,1],
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html":[5,0,5,2],
-"dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a6deda0b94190e8cd6a37584c91a5306d":[5,0,5,2,2],
+"dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a43821a935520030ea9744da0540d69cc":[5,0,5,2,3],
+"dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a64d1ad27d414c6d0d941d57a1c0b7eff":[5,0,5,2,2],
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html#aaa85a7f21c00ac4a4e005c4988172bcd":[5,0,5,2,1],
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html#abe196f128256ce3c46ae6fe91306a52d":[5,0,5,2,0],
 "dd/d7b/classvdk__render_1_1RenderManager.html":[5,0,4,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "functions_s.html":[5,2,0,17],
 "functions_t.html":[5,2,0,18],
 "functions_type.html":[5,2,3],
-"functions_u.html":[5,2,0,19],
-"functions_v.html":[5,2,0,20]
+"functions_u.html":[5,2,0,19]
 };
