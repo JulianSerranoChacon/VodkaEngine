@@ -9,6 +9,64 @@
 #include <VDK_EC/Transform.h>
 
 
+void vdk_basic_components::SoundEmitter::awake()
+{
+    _soundManager = vdk_sound::SoundManager::getInstance();
+    _soundChannel = nullptr;
+}
+
+void vdk_basic_components::SoundEmitter::start()
+{
+    _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+}
+
+void vdk_basic_components::SoundEmitter::update()
+{
+}
+
+void vdk_basic_components::SoundEmitter::onEnable()
+{
+}
+
+void vdk_basic_components::SoundEmitter::onDisable()
+{
+}
+
+void vdk_basic_components::SoundEmitter::onDestroy()
+{
+    delete _soundChannel;
+    _soundChannel = nullptr;
+}
+
+/* void vdk_basic_components::SoundEmitter::initSerializedFields(std::string soundPath,
+                                                              std::string soundID,
+                                                              float mindistance, float maxdistance,
+                                                              int soundGroup, bool paused,
+                                                              bool loop)
+{
+    _soundPath = soundPath;
+    _soundID = soundID;
+    _minDistance = mindistance;
+    _maxDistance = maxdistance;
+    _soundGroup = soundGroup;
+    _paused = paused;
+    _loop = loop;
+}*/
+
+
+
+VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
+    std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+{
+    _soundPath = getValue<std::string>(map, "path");
+    _soundID = getValue<std::string>(map, "sId");
+    _minDistance = getValue<float>(map, "maxDis");
+    _maxDistance = getValue<float>(map, "minDis");
+    _soundGroup = getValue<int>(map, "sGroup");
+    _paused = getValue<bool>(map, "paused");
+    _loop = getValue<bool>(map, "loops");
+}
+
 void vdk_basic_components::SoundEmitter::play()
 {
     _soundChannel = _soundManager->playSound(_soundID, _soundGroup);
@@ -47,36 +105,4 @@ float vdk_basic_components::SoundEmitter::getVolume()
     {
         return 0;
     }
-}
-
-void vdk_basic_components::SoundEmitter::awake()
-{
-    _soundManager = vdk_sound::SoundManager::getInstance();
-    _soundChannel = nullptr;
-}
-
-void vdk_basic_components::SoundEmitter::start()
-{
-    _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-}
-
-void vdk_basic_components::SoundEmitter::update()
-{
-
-}
-
-void vdk_basic_components::SoundEmitter::initSerializedFields(std::string soundPath,
-                                                              std::string soundID,
-                                                              float mindistance, float maxdistance,
-                                                              int soundGroup, bool paused, bool loop)
-{
-    _soundPath = soundPath;
-    _soundID = soundID;
-    _minDistance = mindistance;
-    _maxDistance = maxdistance;
-    _soundGroup = soundGroup;
-    _paused = paused;
-    _loop = loop;
-    //_soundManager = vdk_sound::SoundManager::getInstance();
-    //_soundChannel = nullptr;
 }
