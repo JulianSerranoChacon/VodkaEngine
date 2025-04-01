@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEditor;
+using System.IO;
 
 public class SaverManager : Editor
 {
@@ -23,6 +24,8 @@ public class SaverManager : Editor
 
         getGameObjects();
         initGameObjectsAndComponents();
+        testGetId();
+        saveDataIntoLuaFile();
 
     }
 
@@ -60,14 +63,48 @@ public class SaverManager : Editor
 
     }
 
-    private void saveDataIntoLuaFile()
+    private static void testGetId()
     {
 
+        Debug.Log(_sceneGameObjects[0].GetComponent<GameObjectInfo>().getId());
 
     }
 
-    private void addGameObjectInfo()
+    private static void saveDataIntoLuaFile()
     {
+
+        string luaSave = @"Scene = {
+            GameObjects = {
+            ";
+
+        string testGO = @"{
+                name = ""Something"",
+                isActive = true,
+                id = 0,
+            }
+        ";
+
+        string result = luaSave + testGO;
+
+        Debug.Log(result);
+
+    }
+
+    private static string addGameObjectInfo(GameObject go)
+    {
+        GameObjectInfo goInfo = go.GetComponent<GameObjectInfo>();
+
+        string gameObjectInfo = $@"{{ 
+            name = {goInfo.getName()},
+            isActive = {goInfo.getActive()},
+            id = {goInfo.getId()},
+            
+            Components = {{
+        ";
+
+        ComponentBase[] components = go.GetComponents<ComponentBase>();
+
+        return gameObjectInfo;
 
     }
 

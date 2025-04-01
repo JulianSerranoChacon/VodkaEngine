@@ -19,6 +19,9 @@ public class LoaderManager : Editor
     private static void loadLuaFile()
     {
         
+        getGameObjects();
+        initGameObjectsAndComponents();
+
     }
 
     private static void getGameObjects()
@@ -52,11 +55,6 @@ public class LoaderManager : Editor
             }
 
         }
-
-    }
-
-    private void addGameObjectInfo()
-    {
 
     }
 
