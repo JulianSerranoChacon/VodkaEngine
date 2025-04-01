@@ -14,6 +14,7 @@
 #include "Component.h"
 #include "GameObject.h"
 #include "Scene.h"
+#include "DebugMain.h"
 
 
 
@@ -29,12 +30,10 @@ namespace vdk_EC {
 
 
         void initSerializedFields(std::unordered_map<std::string, SerializedObject> const& map) override {
-
-            std::cout << "Inicializando componente del motor" << std::endl;
+            vdk_debug::log("Inicializando componente del motor");
         }
 
         void update() override {
-            std::cout << "Update de componente del motor "<< x << std::endl;
             x++;
         }
         int x = 0;

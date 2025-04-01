@@ -36,3 +36,12 @@ VDK_API void vdk_sound::VDK_Channel::channelVolume(float newVol)
 
     errorCheck(result);
 }
+
+VDK_API void vdk_sound::VDK_Channel::stopChannel()
+{
+    FMOD_RESULT result;
+
+    result = _ch->stop();
+
+    errorCheck(result);
+}
