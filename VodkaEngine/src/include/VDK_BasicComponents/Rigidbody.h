@@ -3,7 +3,6 @@
 #define RIGIDBODY_H
 
 // incluir macros de exportacion/importacion
-#include <PxRigidBody.h>
 #include <foundation/PxVec3.h>
 
 #include "VDK_EC/Component.h"
@@ -46,13 +45,15 @@ public:
     RigidBody();
     ~RigidBody();
 
+    void update() override;
+
     /**
      * @brief Crea un RigidBody para el GameObject, si este ya tiene un Collider.
      * Concretamente coge el PXRigidActor del Collider como referencia y hace las modificaciones necesarias.
      * @param type Tipo de cuerpo que sera el RigidBody, si es DYNAMIC o STATIC
      * @param mass Valor de la masa que será aplicado si el RigidBody va a ser DYNAMIC
      */
-    void createRigidBody(RigidBodyType type, physx::PxScene* scene, physx::PxPhysics* physics, float mass);
+    void createRigidBody(RigidBodyType type, float mass);
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;

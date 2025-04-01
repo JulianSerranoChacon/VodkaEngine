@@ -130,11 +130,12 @@ void vdk_physics::PhysicsManager::cleanupPhysics(bool interactive)
 VDK_API void vdk_physics::PhysicsManager::createPhysicScene(const SceneId& id)
 {
 	physx::PxSceneDesc sceneDesc(_physics->getTolerancesScale());
-	sceneDesc.gravity = physx::PxVec3(0.f, 9.8f, 0.0f);
+	sceneDesc.gravity = physx::PxVec3(0.f, -9.8f, 0.0f);
 	sceneDesc.cpuDispatcher = _dispatcher;
 	sceneDesc.filterShader = physx::PxDefaultSimulationFilterShader;
 	// sceneDesc.simulationEventCallback = &gContactReportCallback;
 	physx::PxScene* scene = _physics->createScene(sceneDesc);
+	scene->setSimulationEventCallback( this );
 	// nos guardamos el id de la escena
 	scene->userData = (void*)&id;
 	_scenes.insert(std::pair(id, scene));
@@ -184,10 +185,11 @@ VDK_API void vdk_physics::PhysicsManager::setStaticBody(physx::PxRigidActor* & a
 	}
 
 	// eliminamos el rigid body anterior
+	physx::PxScene* sc = actor->getScene();
 	actor->getScene()->removeActor(*actor);
 	actor->release();
-
 	actor = rigStatic;
+	sc->addActor( *rigStatic );
 	free(buffer);
 }
 
@@ -210,10 +212,11 @@ VDK_API void vdk_physics::PhysicsManager::setDynamicBody(physx::PxRigidActor* & 
 		}
 	}
 	// eliminamos el rigid body anterior
+	physx::PxScene* sc = actor->getScene();
 	actor->getScene()->removeActor(*actor);
 	actor->release();
-
 	actor = rigDyn;
+	sc->addActor( *actor );
 	free(buffer);
 }
 
