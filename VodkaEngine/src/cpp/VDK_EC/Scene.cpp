@@ -6,6 +6,7 @@
 #include "ComponentFactory.h"
 
 #include "Transform.h"
+#include <iostream>
 
 namespace vdk_EC {
 
@@ -27,16 +28,19 @@ namespace vdk_EC {
 		for (auto& it : _compTypeDataList) {
 
 			for (auto& comp : it.enabledComponents) {
+                std::cout << "deleting " << comp.second->getUID() << "\n";
                 comp.second->onDestroy();
 				delete comp.second;
 			}
 
 			for (auto& comp : it.disabledComponents) {
+				std::cout << "deleting " << comp.second->getUID() << "\n";
                 comp.second->onDestroy();
 				delete comp.second;
 			}
 
 			for (auto& comp : it.newComponents) {
+				std::cout << "deleting " << comp->getUID() << "\n";
                 comp->onDestroy();
 				delete comp;
 			}
