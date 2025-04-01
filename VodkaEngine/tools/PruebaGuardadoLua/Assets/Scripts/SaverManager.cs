@@ -19,6 +19,8 @@ public class SaverManager : Editor
     {
 
         Debug.Log("Hola desde Estatico");
+        GameObjectInfo gameObjectInfo = new GameObjectInfo();
+        gameObjectInfo.getHola();
 
     }
 
