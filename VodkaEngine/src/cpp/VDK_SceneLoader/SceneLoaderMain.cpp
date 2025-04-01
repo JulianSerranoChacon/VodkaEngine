@@ -12,6 +12,8 @@
 #include "VDK_EC/SerializedObject.h"
 #include "VDK_EC/Scene.h"
 
+#include "VDK_Utils/checkML.h"
+
 namespace vdk_scene_loader {
 
 

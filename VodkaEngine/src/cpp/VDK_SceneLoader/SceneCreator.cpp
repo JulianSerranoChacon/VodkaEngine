@@ -5,6 +5,8 @@
 #include "VDK_EC/Component.h"
 #include "VDK_EC/ComponentFactory.h"
 
+#include "VDK_Utils/checkML.h"
+
 vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute) : 
 	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute) {
 
@@ -38,6 +40,7 @@ vdk_scene_loader::SceneCreator::~SceneCreator() {
 
 	//Se asume que la escena se encarga de borrar cada uno de los componentes evitando los memory leaks.
 	_infoObjectsMap.clear();
+    delete _deserializedData;
 }
 
 void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {

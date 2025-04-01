@@ -27,14 +27,17 @@ namespace vdk_EC {
 		for (auto& it : _compTypeDataList) {
 
 			for (auto& comp : it.enabledComponents) {
+                comp.second->onDestroy();
 				delete comp.second;
 			}
 
 			for (auto& comp : it.disabledComponents) {
+                comp.second->onDestroy();
 				delete comp.second;
 			}
 
 			for (auto& comp : it.newComponents) {
+                comp->onDestroy();
 				delete comp;
 			}
 		}
