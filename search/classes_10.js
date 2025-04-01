@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['window_0',['Window',['../d1/df0/classvdk__render_1_1Window.html',1,'vdk_render']]],
-  ['windowinfo_1',['WindowInfo',['../de/d2d/structvdk__render_1_1WindowInfo.html',1,'vdk_render']]]
+  ['vdk_5fchannel_0',['VDK_Channel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html',1,'vdk_sound']]],
+  ['vdk_5fobject_1',['VDK_Object',['../d5/d54/classvdk__EC_1_1VDK__Object.html',1,'vdk_EC']]],
+  ['vdkexception_2',['VdkException',['../d6/d47/classvdk__Utils_1_1VdkException.html',1,'vdk_Utils']]],
+  ['vektor3_3',['Vektor3',['../d7/d49/classvdk__Utils_1_1Vektor3.html',1,'vdk_Utils']]]
 ];

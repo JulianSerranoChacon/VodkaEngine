@@ -124,7 +124,7 @@ var NAVTREEINDEX0 =
 "d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a0915e183279bd708b07e77baf78e93d8":[5,0,5,4,2],
 "d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a3a2330f2565ce31ee10bfb064cd1d0cf":[5,0,5,4,1],
 "d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a5afb7f63db8be7e9f3a853519027542f":[5,0,5,4,0],
-"d6/d0b/classTestComponent.html":[5,0,9],
+"d6/d0b/classTestComponent.html":[5,0,10],
 "d6/d47/classvdk__Utils_1_1VdkException.html":[5,0,7,4],
 "d6/d47/classvdk__Utils_1_1VdkException.html#a941eaefe2dea00000492051c719e0007":[5,0,7,4,0],
 "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html":[1],
