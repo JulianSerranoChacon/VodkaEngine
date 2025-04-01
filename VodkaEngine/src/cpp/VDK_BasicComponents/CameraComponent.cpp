@@ -60,7 +60,7 @@ void CameraComponent::initSerializedFields(
 void CameraComponent::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-    _camSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
+    _camSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
 
     // default lookat
     _transform->lookAt(vdk_Utils::Vektor3(0, 0, 0));
@@ -74,8 +74,8 @@ void CameraComponent::start()
 
 void CameraComponent::update()
 {
-    _camSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
-    _camSceneNode->setOrientation(_transform->getRelativeRotation().toOgreQuat());
+    _camSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+    _camSceneNode->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getRelativeRotation()));
 }
 
 void CameraComponent::onDestroy()

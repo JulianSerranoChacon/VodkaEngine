@@ -89,8 +89,8 @@ void RenderObject::awake()
             // lanzar excepcion o algo por favor
         }
 
-        _node->setPosition(_transform->getAbsolutePosition().toOgreVec());
-        _node->setOrientation(_transform->getAbsoluteRotation().toOgreQuat());
+        _node->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+        _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
     // aqui lanzar una exceptcion aqui tmbn probablemente
 }
