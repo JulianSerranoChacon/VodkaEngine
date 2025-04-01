@@ -9,7 +9,14 @@ Scene = {
             id = 0, --Identificador unico entidad
     
             Components = {
-    
+                {
+                    className = "class vdk_EC::Transform",
+                    isEnable = true,
+                    id = 0,
+                    initializationVariables = {
+                        { name = "position", value = {10.0, 0.0, 10.0}, type0 = "vector", type1= "float" }
+                    }
+                },
                 {
     
                     className = "class vdk_EC::MyComponent",

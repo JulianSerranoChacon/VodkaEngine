@@ -97,8 +97,9 @@ struct RectLightParams
  de luz, etc.
     @note Puede crearse una luz sin nunguna varaible inicializada: se creará una luz de tipo SPOT,
  activada y con sombras por defecto.
- */
- /* PLANTILLA LIGHT_COMPONENT
+ 
+```LUA 
+PLANTILLA LIGHT_COMPONENT
     className = "class vdk_basic_components::LightComponent",
     isEnable = true,
     id = 1,
@@ -112,6 +113,7 @@ struct RectLightParams
                         {name = "specularColor", value = {1.0, 0.5, 0.0}, type0="vector", type1="float"}, 
                         {name = "attenuation" , value = {1.0, 0.0, 0.0, 0.0}, type0="vector", type1="float"}
     }
+ ```
  */
 VDK_API class LightComponent : public vdk_EC::Component
 {
