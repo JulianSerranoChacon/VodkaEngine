@@ -135,9 +135,6 @@ public:
 	*/
 	inline bool isActiveInHierarchy() const { return _activeInHierarchy; }
 
-
-	inline  const uid_t & const getUId() const { return _uid; }
-
 	VDK_API const std::string &getSceneUid() const;
 
 	VDK_API GameObject *const findObjectByUid(uid_t id) const;

@@ -48,11 +48,12 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
 	bool isTrigger)
 {
 	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
-
-	// TODO permitir que los componentes sepan a que escena pertenecen
+	
 	_mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid());
 
-	_mActor->userData = (void*)&getGameObject()->getUId();
+	vdk_EC::Transform* tr = getComponent<vdk_EC::Transform>();
+
+    _mActor->userData = (void*)&getGameObject()->getUID();
 
 	// creacion de la forma correspondiente
 	physx::PxShape* shape = phMan->createShape(form, material);
