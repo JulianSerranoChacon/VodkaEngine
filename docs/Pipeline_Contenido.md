@@ -1,4 +1,4 @@
-# **Pipeline de generación de contenido**
+# Pipeline de generación de contenido
 
 _Tabla resumen del pipeline para juegos, organizado por tipo de contenido y fase_
 
@@ -176,10 +176,43 @@ Un Componente debe tener las siguientes caracteristicas obligatoriamente.
 
 La primera es heredar de vdk_EC::Component
 
-La segunda es hacer un override de initSerializedFirlds, en donde se debe declarar la inicializacion, pasando de un unordermap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar a 
+La segunda es hacer un override de initSerializedFields, en donde se debe declarar la inicializacion, pasando de un unorderedmap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar al siguiente metodo, el cual comprueba que la variable exista en el mapa y sea del tipo correcto, implementando control de errores y lanzando una excepción si algo falla. Dicho metodo esta definido en Serializable
+
+``` cpp
+
+//Serializable.h
+
+template<typename T>
+T getValue(std::unordered_map<std::string, SerializedObject> map, std::string variableName) {}
+
+```
+Ejemplo de uso : 
+
+
+``` cpp
+_meshName = getValue<std::string>(map, "mesh");
+```
+
+
+Tambien existe otro metodo definido en el propio SerializedObject, que es el que se muestra a continuación, no se recomienda su uso ya que no tiene control de errores (aunque lanzara una excepcion si el tipo es invalido, del tipo std::bad_variant_access)
+
 ![alt text](img\casteoIntermedio.png)
 
 En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.
+
+
+Ademas hay que hacer un override del metodo clone(), para que las copias de objetos funcionen correctamente:
+
+
+``` cpp
+//T es el nombre del componente creado
+virtual Component* clone() const override {
+    return new T(*this);
+}
+
+
+```
+
 
 La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.
 
@@ -199,6 +232,7 @@ Es importante que no borres el registro del resto de componentes o fallaran. (Es
 Ahora mismo no esta implementado el guardado de escenas, por lo tanto se debe harcodear la informacion del componente y las entidades en el fichero .lua. Para ello lo primero es entender cada uno de los campos del fichero:
 
 ``` LUA
+
 Scene = {
 
     GameObjects = {

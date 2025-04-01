@@ -5,6 +5,7 @@
 #include "Scene.h"
 #include "ComponentFactory.h"
 
+#include "Transform.h"
 
 namespace vdk_EC {
 
@@ -19,6 +20,8 @@ namespace vdk_EC {
 	Scene::~Scene()
 	{
 		//borrar todos los elementos de la escena
+
+		//TODO: cambiar borrado para que use la component factory
 
 		//borrar los componentes
 		for (auto& it : _compTypeDataList) {
@@ -38,6 +41,8 @@ namespace vdk_EC {
 
 		//borrar GameObjects
 		for (auto& it : _gameObjectList) {
+			//false para que el gameObject no intente destruir los componentes
+			it.second->_alive = false;
 			delete it.second;
 		}
 
@@ -174,6 +179,8 @@ namespace vdk_EC {
 		}
 
 	}
+
+
 
 #pragma endregion
 
@@ -371,6 +378,154 @@ namespace vdk_EC {
 
 	}
 
+	GameObject* Scene::instantiate(
+		GameObject* original, Transform* copyParent,
+		std::unordered_map<uid_t, uid_t>& copiedObjectsList,
+		std::unordered_map<uid_t,VDK_Object*>& newObjectsList, 
+		std::vector<Component*>& newComponentsList) {
+		
+		//copiar el GameObject
+		GameObject* copy = new GameObject(*original);
+
+		//asignarle un nuevo UID y limpiar su lista de componentes
+		copy->_components.clear();
+
+		//insertar el nuevo elemento a la lista
+		newObjectsList.insert({ copy->getUID(),copy });
+
+		//insertar el nuevo elemento a la lista
+		copiedObjectsList.insert({ original->getUID(),copy->getUID() });
+
+
+		for (auto& comp : original->_components) {
+
+			//para cada componente, llamar al clone del component
+			Component* compCopy = comp.second->clone();
+
+			//asignarle un nuevo UID y asignarle el GameObject que acabamos de crear
+			compCopy->_gameObject = copy;
+
+			//agregar el componente a la lista de componentes del gameObject
+			copy->_components.insert({ comp.first,compCopy });
+
+			//insertar el nuevo elemento a la lista
+			newObjectsList.insert({ compCopy->getUID(),compCopy });
+
+			//insertar en la lista de nuevos componentes
+			newComponentsList.push_back(compCopy);
+
+
+			//insertar el nuevo elemento a la lista
+			copiedObjectsList.insert({ comp.second->getUID(),compCopy->getUID()});
+
+
+			//agregar el componente a la lista de objetos de la escena
+			CompType compType = compCopy->_myType;
+
+			CompTypeData& compData = getCompTypeData(compType, compCopy);
+
+			compData.newComponents.push_back(compCopy);
+
+		}
+
+
+		Transform* copyTransform = copy->getComponent<Transform>();
+		Transform* originalTransform = original->getComponent<Transform>();
+
+		//si el GameObject original tiene hijos, repetir el proceso recursivamente con todos los gameObjects hijos
+		if (copyTransform != nullptr) {
+
+			//actualizamos el padre de nuestro transform
+			copyTransform->setParent(copyParent);
+
+			//limpiamos la lista de hijos
+			copyTransform->_children.clear();
+
+			//para cada hijo del original
+			for (auto& hijo : originalTransform->_children) {
+
+				//copiar el objeto hijo
+				GameObject* gameObjectHijoCopia = instantiate(hijo->getGameObject(), copyTransform,copiedObjectsList, newObjectsList,newComponentsList);
+
+				//agregar la copia como hijo nuestro
+				copyTransform->addChild(gameObjectHijoCopia);
+			}
+		}
+
+
+		//agregar el gameObject a la lista de gameObject de la escena
+
+		//de momento lo insertamos directamente
+		_gameObjectList.insert({ copy->_uid, copy });
+
+
+		//devolver el gameObject copiado
+		return copy;
+	}
+
+
+	GameObject* Scene::instantiate(GameObject* original)
+	{
+		//listas para guardar la informacion de los nuevos elementos creados
+		//necesarias para arreglar referencias
+
+		//nuevo UID-> nuevo VDK_Object*
+		std::unordered_map<uid_t, VDK_Object*> newObjectsList;
+
+		//antiguo UID -> nuevo UID
+		std::unordered_map<uid_t, uid_t> copiedObjectsList;
+
+		//nuevos Component* 
+		std::vector<Component*> newComponentsList;
+
+
+		//copiamos el orignal, con padre nullptr
+		GameObject* copy = instantiate(original,nullptr,copiedObjectsList, newObjectsList,newComponentsList);
+
+
+		//despues de haber creado todos los componentes (y agregarlos a las listas correspondientes)
+		//ejecutar el awake de todos, y despues ejecutar el start de todos
+
+		//arreglar referencias
+
+		//para cada componente nuevo
+		for (auto& comp : newComponentsList) {
+
+			//para cada referencia 
+			for (auto& ref : comp->_references) {
+
+				//si la referencia era "interna"
+				
+				//buscar la referencia en la lista de objetos copiados
+				auto it = copiedObjectsList.find(ref->getVDK_Object()->getUID());
+
+				//si existe
+				if (it != copiedObjectsList.end()) {
+
+					//setear la referencia, en el nuevo VDK_Object que tenia el nuevo id del VDK_Object original
+					ref->setVDK_Object(newObjectsList.find(it->second)->second);
+				}
+
+
+				//sino, no hacemos nada (la referencia es externa)
+
+			}
+		}
+
+		//llamar a awake de todos los componentes nuevos
+		for (auto& comp : newComponentsList) {
+			comp->awake();
+		}
+
+		//llamar a start de todos los componentes nuevos
+		for (auto& comp : newComponentsList) {
+			comp->start();
+		}
+
+		//devolvemos el objeto nuevo creado
+		return copy;
+	}
+
 
 #pragma endregion
 
@@ -393,6 +548,7 @@ namespace vdk_EC {
 	{
 		component->initSerializedFields(map);
 	}
+
 
 #pragma endregion
 
@@ -419,6 +575,9 @@ namespace vdk_EC {
 
 		//IMPORTANTE: crear el componente usando la factory
 		Component* newComponent =  ComponentFactory::getInstance()->createComponent(typeName);
+
+		//marcamos el ultimo componente creado porque las referencias ya se han registrado
+		UID_Manager::setLastComponentCreated(nullptr);
 
 		CompType compType = getCompType(typeName);
 
