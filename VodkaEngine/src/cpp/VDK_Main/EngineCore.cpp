@@ -68,17 +68,6 @@ namespace vdk_main {
         //INIT SOUND
         vdk_sound::SoundManager::init();
 
-
-        vdk_sound::SoundManager::getInstance()->addSound("../build/assets/sonidos/hombreOceano.mp3", "mp3Test", 
-            vdk_sound::SOUNDMODE::TRIDIMENSIONAL, true);
-
-        vdk_sound::VDK_Channel* testCh;
-
-        vdk_sound::SoundManager::getInstance()->playSound("mp3Test", &testCh);
-
-        testCh->channelVolume(0.3);
-        
-
     }
 
     void EngineCore::initComponentFactory()
