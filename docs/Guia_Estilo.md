@@ -16,9 +16,8 @@ Para los comentarios externos al interior de las funciones y métodos usaremos e
 
 #### Comentarios de Función:
 
-```
-/**
-
+```CPP
+/*
 * @brief Suma dos números enteros.
 * 
 * Esta función toma dos números enteros y devuelve su suma.
@@ -26,7 +25,7 @@ Para los comentarios externos al interior de las funciones y métodos usaremos e
 * @param a Primer número entero.
 * @param b Segundo número entero.
 * @return La suma de los dos números.
-  */
+*/
   int sumar(int a, int b) {
   return a + b;
   }
@@ -35,20 +34,20 @@ Para los comentarios externos al interior de las funciones y métodos usaremos e
 #### Comentarios de Clase:
 
 ```CPP
-  /**
+  /*
 * @brief Una clase de ejemplo.
 * 
 * Esta clase es un ejemplo de cómo documentar una clase con Doxygen.
   */
   class Ejemplo {
   public:
-  /**
+  /*
 
   * @brief Constructor por defecto.
     */
     Ejemplo();
 
-  /**
+  /*
 
   * @brief Imprime un mensaje.
   * 
@@ -286,7 +285,7 @@ Ejemplo de codigo de singletons basico:
 
 Nota: init() y close() pueden lanzar excepciones en su creacion/liberacion de recursos segun el caso.
 
-``` cpp
+```CPP
 //.h
 
 class SingletonClass{
@@ -323,7 +322,7 @@ public:
 ```
 
 
-``` cpp
+```CPP
 //.cpp
 
 //inicializacion en nullptr

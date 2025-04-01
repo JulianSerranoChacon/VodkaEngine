@@ -9,6 +9,7 @@
 #include <VDK_Utils/VDK_Time.h>
 
 
+#include "VDK_Sound/SoundManager.h"
 
 
 namespace vdk_main {
@@ -34,9 +35,9 @@ namespace vdk_main {
     }
     void EngineCore::freeGame()
     {
+        freeScenes();
         freeComponentFactory();
         freeDll();
-        freeScenes();
     }
     void EngineCore::freeEngine()
     {
@@ -51,16 +52,22 @@ namespace vdk_main {
     {
         //INIT RENDER
         if(vdk_render::RenderManager::getInstance() == nullptr)
+        {
             vdk_render::RenderManager::init();   //lo inicializamos (se inicializa en la cnstructora claro)
+        }
+        _renderManager = vdk_render::RenderManager::getInstance();
 
-        vdk_render::RenderManager::getInstance()->setUpMockScene();    //esto ya casi no hace nada
-        //vdk_render::helloRender();    //esto es solo un cout
+
 
         auto window = vdk_render::RenderManager::getInstance()->getWindow();
 
         //INIT INPUT
         vdk_input::InputManager::init(window);
         vdk_input::InputManager::getInstance()->generateDefaultActionMap();
+
+        //INIT SOUND
+        vdk_sound::SoundManager::init();
+
     }
 
     void EngineCore::initComponentFactory()
@@ -99,6 +106,8 @@ namespace vdk_main {
         std::cout << "gameDllName: " << _configData["gameDllName"] << std::endl;
         std::cout << "firstSceneName: " << _configData["firstSceneName"] << std::endl;
         std::cout << "scenesPath: " << _configData["scenesPath"] << std::endl;
+        std::cout << "prefabsPath: " << _configData["prefabsPath"] << std::endl;
+
     }
 
     void EngineCore::loadDll()
@@ -175,6 +184,7 @@ namespace vdk_main {
             }
             
             handleEvents();
+            vdk_sound::SoundManager::getInstance()->update();
 
             update();
             lateUpdate();
@@ -206,6 +216,8 @@ namespace vdk_main {
         // free render
         vdk_render::RenderManager::close();
 
+        vdk_sound::SoundManager::close();
+
     }
 
     void EngineCore::freeScenes()
@@ -224,17 +236,30 @@ namespace vdk_main {
     {
         _toLoadScenes.push_back(sceneName);
 
-        vdk_EC::Scene* scene = new vdk_EC::Scene();
+        std::string sceneFile = _configData["scenesPath"] + sceneName;
+        std::string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
+
+        vdk_scene_loader::SceneCreator sceneCreator = vdk_scene_loader::SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
+
+        vdk_EC::Scene* scene;  
+
+        scene = sceneCreator.createScene();
+
+        //TODO: agregar escena de fisicas
+
+        sceneCreator.initializeScene();
+
+
         scene->_name = sceneName;
 
         _scenes.insert({ sceneName,scene });
 
-        std::string sceneFile = _configData["scenesPath"] + sceneName;
+        awakeComponentsInScene(scene);
+        startComponentsInScene(scene);
+        enableComponentsInScene(scene);
 
-
-        vdk_scene_loader::SceneCreator sceneCreator(sceneFile.c_str(), scene);
-
-
+        //inicializar la escena
+        //sceneCreator.AwakeStartAndEnable();
     }
 
 #pragma region Metodos bucle principal
@@ -290,10 +315,9 @@ namespace vdk_main {
             renderUIScene(it.second);
         }
 
+        _renderManager->renderFrame();
+
         //TODO: Conexion UI-RENDER ?
-
-        //TODO: llamar al tick del modulo de render
-
     }
 
     void EngineCore::refresh()
@@ -426,6 +450,41 @@ namespace vdk_main {
 
     void EngineCore::changeScenes()
     {
+    }
+
+    void EngineCore::awakeComponentsInScene(vdk_EC::Scene* scene)
+    {
+        for (auto& list : scene->_compTypeDataList) {
+
+            for (auto& c : list.newComponents) {
+                c->awake();
+            }
+        }
+
+    }
+
+    void EngineCore::startComponentsInScene(vdk_EC::Scene* scene)
+    {
+        for (auto& list : scene->_compTypeDataList) {
+
+            for (auto& c : list.newComponents) {
+                c->start();
+            }
+        }
+    }
+
+    void EngineCore::enableComponentsInScene(vdk_EC::Scene* scene)
+    {
+        for (auto& list : scene->_compTypeDataList) {
+
+            for (auto& c : list.newComponents) {
+
+                if (c->isEnabled() && c->getGameObject()->isActive() && c->getGameObject()->isActiveInHierarchy()) {
+
+                    c->onEnable();
+                }
+            }
+        }
     }
 
 

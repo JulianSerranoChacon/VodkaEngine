@@ -15,6 +15,10 @@
 
 namespace vdk_EC
 {
+
+class Scene;
+
+
 VDK_API class Transform : public Component
 {
 public:
@@ -23,7 +27,7 @@ public:
      */
     VDK_API vdk_Utils::Vektor3 getAbsolutePosition();
     /**
-     * @brief consulta la posición relativa al padre
+     * @brief consulta la posiciï¿½n relativa al padre
      */
     VDK_API inline const vdk_Utils::Vektor3& getRelativePosition() const
     { 
@@ -31,12 +35,12 @@ public:
     }
 
     /**
-     * @brief asigna una posición global en el mundo
+     * @brief asigna una posiciï¿½n global en el mundo
      */
     VDK_API void setAbsolutePosition(const vdk_Utils::Vektor3& p);
 
     /**
-     * @brief asigna una posición relativa al padre
+     * @brief asigna una posiciï¿½n relativa al padre
      */
     VDK_API inline void setRelativePosition(const vdk_Utils::Vektor3& p) 
     { 
@@ -70,32 +74,36 @@ public:
     }
 
     /**
-     * @brief consulta la rotación
+     * @brief consulta la rotaciï¿½n
      */
     VDK_API inline vdk_Utils::Katernion getAbsoluteRotation();
     /**
-     * @brief consulta la rotación relativa al padre
+     * @brief consulta la rotaciï¿½n relativa al padre
      */
-    VDK_API inline const vdk_Utils::Katernion& getRelativeRotation() 
+    VDK_API inline vdk_Utils::Katernion& getRelativeRotation() 
     {
         return _rotation;
     }
 
     /**
-     * @brief asigna una rotación absoluta
+     * @brief asigna una rotaciï¿½n absoluta
      */
     VDK_API void setAbsoluteRotation(vdk_Utils::Katernion&);
 
     /**
-     * @brief asigna una rotación relativa al padre
+     * @brief asigna una rotaciï¿½n relativa al padre
      */
     VDK_API inline void setRelativeRotation(const vdk_Utils::Katernion& r) 
     { 
         _rotation = r; 
     }
 
+    
+    //@brief Apunta hacia la direcciï¿½n pasada como argumento
+    VDK_API void lookAt(const vdk_Utils::Vektor3 pos);
+
     /**
-     * @brief añade al gameObject como hijo, pero solo si tiene transform
+     * @brief aï¿½ade al gameObject como hijo, pero solo si tiene transform
      */
     VDK_API void addChild(GameObject *g);
     /**
@@ -110,15 +118,17 @@ public:
 
     VDK_API  void onDisable() override { setActiveAllChildren(false); };
 
-    VDK_API  void onEnable() { };
+    VDK_API  void onEnable() override { };
 
     VDK_API void onDestroy() override;
 
 
+    VDK_API Component* clone() const override { return new Transform(*this); }
+
 protected:
-    VDK_API Transform(vdk_Utils::Vektor3 &pos)
-        : _position(pos.getX(), pos.getY(), pos.getZ()) {}; // Etc etc en cuanto haya vector será pos = vector(0), scale = vector(1)
-                            // y los cuaterniones nada
+
+    VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
+
 
 
 private:
@@ -132,7 +142,7 @@ private:
 
 
     /**
-     * @brief activa o desactiva a sus hijos en la jerarquía
+     * @brief activa o desactiva a sus hijos en la jerarquï¿½a
      */
     VDK_API void setActiveAllChildren(bool active);
     /**
@@ -143,6 +153,13 @@ private:
     /**
      * @brief borra todos sus hijos
      */
+
+    void deleteAllChildren();
+
+
+public:
+    friend Scene;
+
 };
 
 
