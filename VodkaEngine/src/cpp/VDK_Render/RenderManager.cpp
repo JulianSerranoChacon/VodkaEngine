@@ -16,9 +16,12 @@
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
 
+
 #include "Window.h"
 //#include "RenderObject.h"
 //#include "GameObject.h"
+#include <SDL.h>
+#include <SDL_syswm.h>
 
 namespace vdk_render
 {
@@ -116,12 +119,13 @@ void RenderManager::initRender()
 
     WindowInfo &info = _mainWindow->_winInfo;
 
-    _mainWindow->_ogreWindow =
+    _mainOgreWindow =
         _root->createRenderWindow(info.title, info.width, info.height, false, &params);
-    if(!_mainWindow->_ogreWindow)
+    if(!_mainOgreWindow)
     {
         std::cerr << "Error: No se pudo crear la ventana" << std::endl;
     }
+    _mainWindow->_ogreWindow = _mainOgreWindow;
 
     _sceneManager = _root->createSceneManager();
 
@@ -139,14 +143,10 @@ void RenderManager::initRender()
     Ogre::MaterialManager::getSingleton().addListener(_listener);
 
     initResourceGroups();
-
-    // iniciamos camara
-    //_camWrapper = new CameraComponent();
-    //camara de toda la vida
 }
 
 
-VDK_API void RenderManager ::renderFrame()
+VDK_API void RenderManager::renderFrame()
 {
     _root->renderOneFrame(); // Renderiza un frame
 }
@@ -175,6 +175,7 @@ VDK_API void RenderManager::initResourceGroups()
 
 VDK_API void RenderManager::setUpMockScene()
 {
+    /*
     // la mayoria de esto esta documentado desde la pagina de tutoriales de ogree
     //  https://ogrecave.github.io/ogre/api/latest/setup.html
     //  muy recomendable
@@ -198,7 +199,8 @@ VDK_API void RenderManager::setUpMockScene()
     _camNode->attachObject(cam);
 
     // notificamos a la ventana para que renderize la camara
-    _mainWindow->_ogreWindow->addViewport(cam);
+    _mainOgreWindow->addViewport(cam);
+    */
 
     // IMPORTANTE estos punteros no los controlamos xq en el delete de rendermanager se hace
     // clear scene PERO en situaciones normales tenemos q controlarlos.

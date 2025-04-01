@@ -18,9 +18,12 @@ public class SaverManager : Editor
     private static void getGameObjects()
     {
 
-        Debug.Log("Hola desde Estatico");
-        GameObjectInfo gameObjectInfo = new GameObjectInfo();
-        gameObjectInfo.getHola();
+        Scene scene = SceneManager.GetActiveScene();
+        if (!scene.IsValid()) return;
+
+        GameObject[] objetos = scene.GetRootGameObjects();
+
+        objetos[0].GetComponent<GameObjectInfo>().getHola();
 
     }
 

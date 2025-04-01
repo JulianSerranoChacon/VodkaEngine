@@ -1,7 +1,7 @@
 #include "Transform.h"
 #include "GameObject.h"
 #include "Scene.h"
-//#include "Vektor.h"
+
 namespace vdk_EC
 {
 VDK_API vdk_Utils::Vektor3 Transform::getAbsolutePosition()
@@ -59,6 +59,25 @@ VDK_API void Transform::setAbsoluteScale(const vdk_Utils::Vektor3& s)
         _rotation = r * _parent->getAbsoluteRotation().inverse();
     } else
         _rotation = r;
+}
+
+void Transform::lookAt(const vdk_Utils::Vektor3 target)
+{
+    vdk_Utils::Vektor3 direction = target - _position;
+    direction.normalize();
+
+    vdk_Utils::Vektor3 forward(0, 0, -1);
+
+    // eje de rotacion
+    vdk_Utils::Vektor3 axis = forward.cross(direction); 
+    axis.normalize();
+
+    float angle = acos(forward.dot(direction)); // angulo en radianes
+
+    float halfAngle = angle * 0.5f;
+    float s = sin(halfAngle);
+
+    _rotation = vdk_Utils::Katernion(cos(halfAngle), axis.getX() * s, axis.getY() * s, axis.getZ() * s);
 }
 
   void Transform::addChild(GameObject *g)
@@ -128,5 +147,44 @@ void Transform::setActiveAllChildren(bool active)
         t->getGameObject()->setActiveInHierarchy(active);
     }
 }
+
+void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+{
+    float x = 0;
+    float y = 0;
+    float z = 0;
+
+    auto iterator = map.find("position");
+    if(iterator != map.end())
+    {
+        auto it = (*iterator->second.getMap()).begin();
+        
+        x = it->second.getCastedBasicValue<float>();
+        it++;
+
+        y = it->second.getCastedBasicValue<float>();
+        it++;
+
+        z = it->second.getCastedBasicValue<float>();
+    }
+    _position = vdk_Utils::Vektor3(x,y,z);
+
+    iterator = map.find("scale");
+    if(iterator != map.end())
+    {
+        auto it = (*iterator->second.getMap()).begin();
+
+        x = it->second.getCastedBasicValue<float>();
+        it++;
+
+        y = it->second.getCastedBasicValue<float>();
+        it++;
+
+        z = it->second.getCastedBasicValue<float>();
+    }
+
+    _scale = vdk_Utils::Vektor3(x, y, z);
+}
+
 
 } // namespace vdk_EC
