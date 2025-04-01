@@ -30,7 +30,7 @@ public:
     VDK_API ~VDK_Channel();
     
     /**
-     * @brief Pausa o reanuda el canal
+     * @brief Pausa o reanuda el canal, no libera la memoria y se puede reactivar
      * @param paused Estado de pausa (true = pausado, false = en ejecucion)
      */
     VDK_API void pauseChannel(bool paused);
@@ -40,6 +40,12 @@ public:
      * @param newVol Establece el nuevo volumen a este valor
      */
     VDK_API void channelVolume(float newVol);
+
+    /**
+     * @brief Método que detiene la ejecución de un sonido y libera la memoria que utilizaba
+     * @return 
+     */
+    VDK_API void stopChannel();
 
 private:
     FMOD::Channel *_ch = nullptr;
