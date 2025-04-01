@@ -30,7 +30,7 @@ class Vektor3;
 
 namespace vdk_basic_components
 {
-/*
+/**
  *   @brief Struct que contiene los parámetros de atenuación de la luz.
  *   @details La atenuación de la luz se calcula con la fórmula 1.0 / (constant + linear * d +
  * quadratic * d^2)
@@ -49,7 +49,7 @@ struct LightAttenuation
     float quadratic = 0.0f;
 };
 
-/*
+/**
  * @brief Struct que contiene los valores de color RGB.
  * @param red Valor de rojo (0-1).
  * @param green Valor de verde (0-1).
@@ -62,7 +62,7 @@ struct RGBColor
     float blue = 1.0f;
 };
 
-/*
+/**
  * @brief Struct que contiene los parámetros de la luz de tipo spotlight.
  * @param innerAngle Ángulo interior de la luz.
  * @param outerAngle Ángulo exterior de la luz.
@@ -75,7 +75,7 @@ struct SpotLightParams
     float falloff = 1.0f;
 };
 
-/*
+/**
  * @brief Struct que contiene los parámetros de la luz de tipo rectangular.
  */
 
@@ -93,7 +93,8 @@ struct RectLightParams
     @note Puede crearse una luz sin nunguna varaible inicializada: se creará una luz de tipo SPOT,
  activada y con sombras por defecto.
 
- PLANTILLA LIGHT_COMPONENT
+ PLANTILLA LIGHT_COMPONENT:
+ ```LUA
    className = "class vdk_basic_components::LightComponent",
    isEnable = true,
    id = 1,
@@ -107,6 +108,7 @@ struct RectLightParams
    type1="float"}, {name = "attenuation" , value = {1.0, 0.0, 0.0, 0.0}, type0="vector",
    type1="float"}
    }
+```
 */
 VDK_API class LightComponent : public vdk_EC::Component
 {
