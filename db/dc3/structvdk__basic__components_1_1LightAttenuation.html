@@ -98,6 +98,9 @@ $(document).ready(function(){initNavTree('db/dc3/structvdk__basic__components_1_
 </div><!--header-->
 <div class="contents">
 
+<p>Struct que contiene los parámetros de atenuación de la luz.  
+ <a href="../../db/dc3/structvdk__basic__components_1_1LightAttenuation.html#details">MÃ¡s...</a></p>
+
 <p><code>#include &lt;<a class="el" href="../../da/dcc/LightComponent_8h_source.html">LightComponent.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -111,7 +114,18 @@ Atributos pÃºblicos</h2></td></tr>
 <tr class="memitem:a5b54f49bd3fd03eee682575ba830cf99"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a5b54f49bd3fd03eee682575ba830cf99">quadratic</a> = 0.0f</td></tr>
 <tr class="separator:a5b54f49bd3fd03eee682575ba830cf99"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">DocumentaciÃ³n de los datos miembro</h2>
+<a name="details" id="details"></a><h2 class="groupheader">DescripciÃ³n detallada</h2>
+<div class="textblock"><p>Struct que contiene los parámetros de atenuación de la luz. </p>
+<p>La atenuación de la luz se calcula con la fórmula 1.0 / (constant + linear * d + quadratic * d^2) </p><dl class="params"><dt>ParÃ¡metros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">range</td><td>Rango de la luz. Cuanto más grande, más lejos llega la luz. </td></tr>
+    <tr><td class="paramname">constant</td><td>Constante de atenuación. No depende de la distancia. </td></tr>
+    <tr><td class="paramname">linear</td><td>Lineal de atenuación. Depende de la distancia, aumenta la atenuación de manera lineal (la distancia no afecta a la intensidad de cambio atenuación) </td></tr>
+    <tr><td class="paramname">quadratic</td><td>Cuadrática de atenuación. Depende de la distancia, aumenta la atenuación de manera cuadrática (cuanto más lejos, más drástico el cambio de atenuación) </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><h2 class="groupheader">DocumentaciÃ³n de los datos miembro</h2>
 <a id="a88de168fce6d89f37e5ceff0317b9f06" name="a88de168fce6d89f37e5ceff0317b9f06"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a88de168fce6d89f37e5ceff0317b9f06">&#9670;&#160;</a></span>constant</h2>
 
