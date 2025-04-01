@@ -88,7 +88,7 @@ void vdk_physics::RigidBody::initSerializedFields(
 
 void vdk_physics::RigidBody::addForce(float fX, float fY, float fZ)
 {
-    if(_bodyType == RigidBodyType::DYNAMIC)
+    if(_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
     {
 		static_cast<physx::PxRigidDynamic*>(_mActor)->addForce({ fX,fY,fZ }, physx::PxForceMode::eIMPULSE);
 	}
@@ -96,7 +96,7 @@ void vdk_physics::RigidBody::addForce(float fX, float fY, float fZ)
 
 void vdk_physics::RigidBody::setVelocity(float fX, float fY, float fZ)
 {
-	if (_bodyType == RigidBodyType::DYNAMIC)
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
 		static_cast<physx::PxRigidDynamic*>(_mActor)->setLinearVelocity({ fX,fY,fZ });
 	else
 		static_cast<physx::PxRigidStatic*>(_mActor)->setGlobalPose({ fX,fY,fZ });
@@ -104,19 +104,37 @@ void vdk_physics::RigidBody::setVelocity(float fX, float fY, float fZ)
 
 void vdk_physics::RigidBody::setAngularVelocity(float fX, float fY, float fZ)
 {
-	if (_bodyType == RigidBodyType::DYNAMIC)
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
 		static_cast<physx::PxRigidDynamic*>(_mActor)->setAngularVelocity({ fX,fY,fZ });
 }
 
 void vdk_physics::RigidBody::setMass(float mass)
 {
-	if (_bodyType == RigidBodyType::DYNAMIC && _mActor->is<physx::PxRigidDynamic>())
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
 		static_cast<physx::PxRigidDynamic*>(_mActor)->setMass(mass);
 }
 
 void vdk_physics::RigidBody::setBodyType(RigidBodyType type)
 {
 	_bodyType = type;
+}
+
+void vdk_physics::RigidBody::freezeRotationX(bool freezeX)
+{
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
+		static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidDynamicLockFlags(physx::PxRigidDynamicLockFlag::eLOCK_ANGULAR_X);
+}
+
+void vdk_physics::RigidBody::freezeRotationY(bool freezeY)
+{
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
+		static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidDynamicLockFlags(physx::PxRigidDynamicLockFlag::eLOCK_ANGULAR_Y);
+}
+
+void vdk_physics::RigidBody::freezeRotationZ(bool freezeZ)
+{
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
+		static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidDynamicLockFlags(physx::PxRigidDynamicLockFlag::eLOCK_ANGULAR_Z);
 }
 
 physx::PxVec3 vdk_physics::RigidBody::getVelocity()

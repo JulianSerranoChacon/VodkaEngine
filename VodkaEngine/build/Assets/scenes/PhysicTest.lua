@@ -76,7 +76,7 @@ Scene = {
                     initializationVariables = {
                         
                         float = {name = "mass", value = 20.0, type0 = "float"},
-                        int = {name = "myBodyType", value = 0, type0 = "int"}
+                        int = {name = "myBodyType", value = 0, type0 = "int"} --0 es Dinamico, cualquier otro valor es Estatico
     
                     }
                 }
