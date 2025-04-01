@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEditor;
 
-public class SaverManager : EditorWindow
+public class SaverManager : Editor
 {
 
     [SerializeField]
@@ -14,20 +14,7 @@ public class SaverManager : EditorWindow
 
     private GameObject[] _sceneParentObjects;
 
-    [MenuItem("Herramientas/Recorrer Escena")]
-    public static void MostrarVentana()
-    {
-        GetWindow<SaverManager>("Recorrer Escena");
-    }
-
-    private void OnGUI()
-    {
-        if (GUILayout.Button("Recorrer Objetos"))
-        {
-            getGameObjects();
-        }
-    }
-
+    [MenuItem("VodkaEngine/getGameObject")]
     private static void getGameObjects()
     {
 
