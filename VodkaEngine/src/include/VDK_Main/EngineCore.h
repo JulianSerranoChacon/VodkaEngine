@@ -140,7 +140,6 @@ private:
 	void lateUpdateScene(vdk_EC::Scene* scene);
 	void fixedUpdateScene(vdk_EC::Scene* scene);
 
-	void updatePhysicsComponentsInScene(vdk_EC::Scene* scene);
 
 	void renderScene(vdk_EC::Scene* scene);
 	void renderUIScene(vdk_EC::Scene* scene);
@@ -152,12 +151,26 @@ private:
 	void changeComponentsEnableStateInScene(vdk_EC::Scene* scene);
 
 
+	//GESTION DE FISICAS
+
+	void updatePhysicsComponentsInScene(vdk_EC::Scene* scene);
+
+
+	void updatePositionsBeforeFixedUpdate();
+
+	void updatePositionsAfterFixedUpdate();
+
+	void pollPhysicsEvents();
+
 
 #pragma endregion
 
 
 
 	void changeScenes();
+	
+
+	//INICIALIZACION DE ESCENAS
 
 	//estos metodos se deben llamar solo despues de cargar la escena,
 	// asumen que todos los componentes estan en la lista de "newComponents"
@@ -222,7 +235,7 @@ private:
 
 
 	// modulos 
-	vdk_render::RenderManager *_renderManager;
+	vdk_render::RenderManager *_renderManager = nullptr;
 #pragma endregion
 
 };

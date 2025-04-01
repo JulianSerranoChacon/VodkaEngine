@@ -305,6 +305,12 @@ namespace vdk_main
         }
     }
 
+    //primero ejecutamos los update de los componentes necesarios 
+    //despues ejecutamos el tick de fisicas, sincronizando los datos necesarios y consumiendo la cola de eventos (llamando a onCollision/onTrigger)
+    //orden de ejecucion :
+    // 1.fixedUpdate
+    // 2.tick de fisicas
+    // 3.onCollisionEnter/Exit...
     void EngineCore::fixedUpdate()
     {
 
@@ -323,58 +329,22 @@ namespace vdk_main
         }
 
 
-        // actualizar posiciones de rigidbodies
-        for (auto& it : _scenes) {
-
-            //TODO: recorrer tambien los inactivos?
-
-            //recorrer los componentes de fisica activos
-            
-            for (auto& comp : it.second->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
-
-                vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
-
-                if (collider != nullptr) {
-                    collider->updatePhysicTransform();
-                }
-            }
-        }
 
 
+        //EJECUCION DEL TICK DE FISICAS, SINCRONIZANDO DATOS Y PROCESANDO EVENTOS
 
+        //sincronizar posiciones entre escena de VDK y escena de Physx
+        updatePositionsBeforeFixedUpdate();
+
+        //llamar al tick del motor de fisicas
         vdk_physics::PhysicsManager::getInstance()->updatePhyscis(true,FIXED_DELTA_TIME);
 
-
-        // actualizar posiciones de transforms
-        for (auto& it : _scenes) {
-
-            //TODO: recorrer tambien los inactivos?
-
-            //recorrer los componentes de fisica activos
-
-            for (auto& comp : it.second->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
-
-                vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
-
-                if (collider != nullptr) {
-                    collider->updateTrasform();
-                }
-            }
-        }
+        //sincronizar posiciones entre escena de VDK y escena de Physx
+        updatePositionsAfterFixedUpdate();
 
 
-        auto &collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
-        while(!collBuffer.empty())
-        {
-            vdk_physics::CollisionData coll = collBuffer.front();
-            collBuffer.pop();
-
-
-            _scenes.at(coll.sceneId)
-                ->_gameObjectList.at(coll.objectUid)
-                ->getComponent<vdk_physics::Collider>()
-                ->manageCollision(coll);
-        }
+        //procesar los eventos de la cola de phisics
+        pollPhysicsEvents();
 
     }
 
@@ -397,29 +367,29 @@ namespace vdk_main
         //TODO: Conexion UI-RENDER ?
     }
 
-void EngineCore::refresh()
-{
+    void EngineCore::refresh()
+    {
 
-        //agregar nuevos componentes
-        for (auto& it : _scenes) {
-            addComponentsInScene(it.second);
+            //agregar nuevos componentes
+            for (auto& it : _scenes) {
+                addComponentsInScene(it.second);
+            }
+            //eliminar componentes
+            for (auto& it : _scenes) {
+                deleteComponentsInScene(it.second);
+            }
+            //cambiar de listas los componentes 
+            for (auto& it : _scenes) {
+                changeComponentsEnableStateInScene(it.second);
+            }
+
+            //No hace falta hacer flush/refresh en los GameObjects, ya que al no estar recorriendo su lista
+            //se agregan y se quitan inmediatamente al llamar a un Destroy/Instantiate
+
+
+            //gestion de cambios de escenas
+            changeScenes();
         }
-        //eliminar componentes
-        for (auto& it : _scenes) {
-            deleteComponentsInScene(it.second);
-        }
-        //cambiar de listas los componentes 
-        for (auto& it : _scenes) {
-            changeComponentsEnableStateInScene(it.second);
-        }
-
-        //No hace falta hacer flush/refresh en los GameObjects, ya que al no estar recorriendo su lista
-        //se agregan y se quitan inmediatamente al llamar a un Destroy/Instantiate
-
-
-        //gestion de cambios de escenas
-        changeScenes();
-    }
 
 #pragma endregion
 
@@ -469,6 +439,63 @@ void EngineCore::refresh()
         //ejecutar el fixedUpdate de todos los componentes activos
         for (auto& it : enabledComponents) {
             it.second->update();
+        }
+    }
+
+    void EngineCore::updatePositionsBeforeFixedUpdate()
+    {
+
+        // actualizar posiciones de rigidbodies
+        for (auto& it : _scenes) {
+
+            //TODO: recorrer tambien los inactivos?
+
+            //recorrer los componentes de fisica activos
+
+            for (auto& comp : it.second->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
+
+                vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
+
+                if (collider != nullptr) {
+                    collider->updatePhysicTransform();
+                }
+            }
+        }
+    }
+
+    void EngineCore::updatePositionsAfterFixedUpdate()
+    {
+        // actualizar posiciones de transforms
+        for (auto& it : _scenes) {
+
+            //TODO: recorrer tambien los inactivos?
+
+            //recorrer los componentes de fisica activos
+
+            for (auto& comp : it.second->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
+
+                vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
+
+                if (collider != nullptr) {
+                    collider->updateTrasform();
+                }
+            }
+        }
+    }
+
+    void EngineCore::pollPhysicsEvents()
+    {
+        auto& collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
+        while (!collBuffer.empty())
+        {
+            vdk_physics::CollisionData coll = collBuffer.front();
+            collBuffer.pop();
+
+
+            _scenes.at(coll.sceneId)
+                ->_gameObjectList.at(coll.objectUid)
+                ->getComponent<vdk_physics::Collider>()
+                ->manageCollision(coll);
         }
     }
 

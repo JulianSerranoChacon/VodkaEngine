@@ -106,7 +106,7 @@ void vdk_physics::PhysicsManager::updatePhyscis(bool interactive, double t)
 {
 	PX_UNUSED(interactive);
 
-	for (auto sc : _scenes)
+	for (auto& sc : _scenes)
 	{
 		sc.second->simulate(t);
 		sc.second->fetchResults(true);
@@ -117,7 +117,7 @@ void vdk_physics::PhysicsManager::cleanupPhysics(bool interactive)
 {
 	PX_UNUSED(interactive);
 	// -----------------------------------------------------
-	for (auto sc : _scenes)
+	for (auto& sc : _scenes)
 	{
 		sc.second->release();
 	}
