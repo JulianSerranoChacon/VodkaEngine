@@ -12,6 +12,9 @@
 namespace vdk_Utils
 {
 
+/**
+ * @brief Excepcion basica de Vodka Engine
+ */
 VDK_API class VdkException : public std::runtime_error
 {
 public:
@@ -23,6 +26,10 @@ private:
     const std::source_location mLocation;
 };
 
+
+/**
+ * @brief Excepcion para lanzar errores en la carga de escenas o entidades mediante Lua
+ */
 VDK_API class BadLuaFormat : public VdkException
 {
 public:
@@ -30,6 +37,10 @@ public:
                  const std::source_location &location = std::source_location::current());
 };
 
+
+/**
+ * @brief Excepcion para lanzar errores criticos que pueden terminar la ejecucion
+ */
 VDK_API class FatalVdkError : public VdkException
 {
 public:
