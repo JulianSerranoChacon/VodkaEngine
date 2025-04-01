@@ -47,14 +47,14 @@
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\SDL\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\SDL\include;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
     <LibraryPath>$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\SDL\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\SDL\include;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>

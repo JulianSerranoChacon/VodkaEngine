@@ -6,6 +6,7 @@
 #include <fmod_errors.h>
 
 #include "VDK_Channel.h"
+#include "DebugMain.h"
 
 
 namespace vdk_sound
@@ -169,13 +170,12 @@ VDK_API SoundManager *SoundManager::getInstance()
 
 VDK_API void errorCheck(FMOD_RESULT result)
 {
-#ifndef DEBUG
+#ifndef _DEBUG
     // ESTE METODO TENEMOS QUE CAMBIARLO A QUE LANZE ERROR CON THROW
     if(result != FMOD_OK)
     {
 
         printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
-        // std::cout << FMOD_ErrorString(result) << "\n";
 
         exit(-1);
     }
@@ -242,8 +242,8 @@ void SoundManager::defaultChannelSetup()
     _channelGroupList.push_back(music);
     _channelGroupList.push_back(sfx);
 
-#ifndef _DEBUG
-    std::cout << _channelGroupList.size();
+#ifdef _DEBUG
+    vdk_debug::log(std::to_string(_channelGroupList.size()));
 #endif // !_DEBUG
 }
 } // namespace vdk_sound
