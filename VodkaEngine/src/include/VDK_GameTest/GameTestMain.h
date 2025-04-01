@@ -13,26 +13,12 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include "VDK_EC/ComponentFactory.h"
-
-#include "PlayerMovement.h"
-
 extern "C" {
 
-
-//funcion global para registrar componentes, NO hay que registrar los componentes del motor,
-//el motor ya se encarga de eso
+// ESTA DECLARAO EN EL CPP BRO
+// @brief funcion global para registrar componentes, NO hay que registrar los componentes del motor, el motor ya se encarga de eso
 VDK_API void registerComponents();
 
-	auto componentFactory = vdk_EC::ComponentFactory::getInstance();
-
-
-
 }
-
-
-
-
-
 
 #endif // !GAME_TEST_MAIN_H

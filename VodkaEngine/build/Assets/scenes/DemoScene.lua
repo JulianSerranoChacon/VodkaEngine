@@ -2,7 +2,7 @@ Scene = {
 
     GameObjects = {
         {
-            name = "camera",
+            name = "Player",
             isActive = true,
             id = 0,
 
@@ -24,6 +24,14 @@ Scene = {
                         { name = "nearClipDistance", value = 5, type0="int"},
                         { name = "farClipDistance", value = 999999, type0="int"},
                         { name = "fov", value = 90, type0="int"}
+                    }
+                },
+                {
+                    className = "class PlayerMovement",
+                    isEnable = true,
+                    id = 2,
+                    initializationVariables = {
+                        
                     }
                 }
             }
