@@ -179,15 +179,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
-  position:
-  - 0
-  - 0
-  - 10
-  scale:
-  - 1
-  - 1
-  - 1
+  vdk_type: vdk_basic_components
+  _initVarNamesUnique:
+  - position
+  - scale
+  _initVarValuesUnique:
+  - 0, 0, 10
+  - 1, 1, 1
+  _initVarTypesUnique:
+  - vector, float
+  - vector, float
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

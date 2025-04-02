@@ -15,9 +15,6 @@ public class SaverManager : Editor
 
     private static GameObject[] _sceneGameObjects;
 
-
-
-
     [MenuItem("VodkaEngine/Exportar escena a Lua")]
     private static void createLuaFile()
     {
@@ -77,16 +74,11 @@ public class SaverManager : Editor
             GameObjects = {
             ";
 
-        string testGO = @"{
-                name = ""Something"",
-                isActive = true,
-                id = 0,
-            }
-        ";
-
-        string result = luaSave + testGO;
-
-        Debug.Log(result);
+        
+        foreach(GameObject go in _sceneGameObjects)
+        {
+            luaSave += addGameObjectInfo(go);
+        }
 
     }
 
@@ -104,7 +96,36 @@ public class SaverManager : Editor
 
         ComponentBase[] components = go.GetComponents<ComponentBase>();
 
+        foreach (ComponentBase comp in components)
+        {
+
+            gameObjectInfo += getComponentInfo(comp);
+
+        }
+
         return gameObjectInfo;
+
+    }
+
+    private static string getComponentInfo(ComponentBase comp)
+    {
+
+        string componentInfo = $@"{{
+
+            className = {comp.getClassName()},
+            isEnable = {comp.getEnable()},
+            id = {comp.getId()},
+            initializationVariables = {{
+        ";
+
+        for(int i = 0; i < comp.getVarValues().Length; ++i)
+        {
+
+
+
+        }
+
+        return componentInfo;
 
     }
 
@@ -117,6 +138,3 @@ public class SaverManager : Editor
         return id;
     }
 }
-
-
-//TODO traduccion a lua
