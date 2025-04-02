@@ -22,6 +22,9 @@ void vdk_basic_components::SoundEmitter::start()
 
 void vdk_basic_components::SoundEmitter::update()
 {
+    _soundChannel->set3DAtributes(_transform->getAbsolutePosition(),
+                                  _lastPos - _transform->getAbsolutePosition());
+    _lastPos = _transform->getAbsolutePosition();
 }
 
 void vdk_basic_components::SoundEmitter::onEnable()

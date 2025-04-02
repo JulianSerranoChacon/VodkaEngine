@@ -28,6 +28,11 @@ class ChannelGroup;
 
 };
 
+namespace vdk_Utils
+{
+class Vektor3;
+}
+
 namespace vdk_sound {
     //class VDK_Channel;
 
@@ -130,6 +135,11 @@ namespace vdk_sound {
         VDK_API void pauseGroup(bool pause, int channelGroup = -1);
 
 
+
+        // METODOS DE EMITER Y LISTENER
+
+        /* VDK_API void setSoundAtributes(VDK_Channel chan, vdk_Utils::Vektor3 pos,
+                                       vdk_Utils::Vektor3 vel);*/
 
     private:
 

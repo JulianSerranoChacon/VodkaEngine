@@ -14,6 +14,11 @@ class Channel;
 
 }; // namespace FMOD
 
+namespace vdk_Utils
+{
+class Vektor3;
+};
+
 namespace vdk_sound
 {
     /**
@@ -36,11 +41,14 @@ public:
     VDK_API void pauseChannel(bool paused);
 
     /**
-     * @brief Cambia el sonido del canal
+     * @brief Cambia el volumen del canal
      * @param newVol Establece el nuevo volumen a este valor
      */
     VDK_API void setChannelVolume(float newVol);
 
+    /**
+    * @brief Devuelve el volumen del canal
+    */
     VDK_API float getChannelVolume();
 
     /**
@@ -48,6 +56,8 @@ public:
      * @return 
      */
     VDK_API void stopChannel();
+
+    VDK_API void set3DAtributes(vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel);
 
 private:
     FMOD::Channel *_ch = nullptr;

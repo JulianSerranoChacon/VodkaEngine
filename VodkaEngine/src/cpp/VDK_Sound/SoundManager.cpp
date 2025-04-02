@@ -6,6 +6,7 @@
 #include <fmod_errors.h>
 
 #include "VDK_Channel.h"
+#include "../VDK_Utils/Vektor.h"
 
 
 namespace vdk_sound
@@ -161,6 +162,12 @@ VDK_API void SoundManager::pauseGroup(bool pause, int channelGroup)
 
     errorCheck(result);
 }
+
+/* void SoundManager::setSoundAtributes(VDK_Channel chan, vdk_Utils::Vektor3 pos,
+                                             vdk_Utils::Vektor3 vel)
+{
+    
+}*/
 
 VDK_API SoundManager *SoundManager::getInstance()
 {

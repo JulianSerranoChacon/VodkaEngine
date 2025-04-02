@@ -65,7 +65,7 @@ private:
     float _minDistance;
     float _maxDistance;
     vdk_EC::Transform *_transform;
-    vdk_Utils::Vektor3 _pos;
+    vdk_Utils::Vektor3 _lastPos;
 
     vdk_sound::VDK_Channel* _soundChannel;
     int _soundGroup;
