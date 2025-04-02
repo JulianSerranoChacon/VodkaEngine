@@ -143,6 +143,12 @@ namespace vdk_sound {
 
         VDK_API int getNextListenerIndex();
 
+        VDK_API void updateListenerPosition(int index, vdk_Utils::Vektor3 up,
+                                            vdk_Utils::Vektor3 forward, vdk_Utils::Vektor3 pos,
+                                            vdk_Utils::Vektor3 vel);
+
+        VDK_API void removeListener(int index);
+
     private:
 
         //METODOS
@@ -161,6 +167,8 @@ namespace vdk_sound {
         * @brief Inicializa los grupos de canales para que haya 2 - Musica y SFX
         */
         void defaultChannelSetup();
+
+        FMOD_VECTOR toFmodVector(vdk_Utils::Vektor3 vek);
 
 
 

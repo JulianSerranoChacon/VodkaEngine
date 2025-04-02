@@ -22,10 +22,11 @@ void vdk_basic_components::AudioListener::start()
 void vdk_basic_components::AudioListener::update()
 {
     vdk_Utils::Vektor3 pos = _transform->getAbsolutePosition();
+    vdk_Utils::Vektor3 vel = pos - _lastPos;
     vdk_Utils::Vektor3 up = _transform->up();
     vdk_Utils::Vektor3 forward = _transform->forward();
 
-    //Se llama al updateListener
+    _soundManager->updateListenerPosition(_index, up, forward, pos, vel);
 
     _lastPos = pos;
 }
