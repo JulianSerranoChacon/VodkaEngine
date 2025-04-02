@@ -33,6 +33,7 @@ var hierarchy =
     [ "SceneData", "dc/dde/structvdk__scene__loader_1_1SceneData.html", null ],
     [ "Serializable", "d7/d94/classvdk__EC_1_1Serializable.html", [
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", [
+        [ "PlayerCamera", "d8/d20/classPlayerCamera.html", null ],
         [ "PlayerMovement", "de/d0b/classPlayerMovement.html", null ],
         [ "TestComponent", "d6/d0b/classTestComponent.html", null ],
         [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", null ],

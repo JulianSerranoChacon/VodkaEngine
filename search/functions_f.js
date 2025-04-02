@@ -1,16 +1,10 @@
 var searchData=
 [
-  ['reference_0',['Reference',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#ab7f9d57651db87f2193b85d62b5a30a4',1,'vdk_EC::Component::Reference::Reference(const T &amp;other)'],['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a49acb3f6a0a7144f3076e4db57f222c3',1,'vdk_EC::Component::Reference::Reference(T *ptr=nullptr)']]],
-  ['referencevdk_5fobject_1',['ReferenceVDK_Object',['../d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#a19e56c912904d8c692a8e67b66dab61e',1,'vdk_EC::Component::ReferenceVDK_Object::ReferenceVDK_Object()'],['../d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#a2fe13f528d1a0d069a08b0e38d91a046',1,'vdk_EC::Component::ReferenceVDK_Object::ReferenceVDK_Object(const ReferenceVDK_Object &amp;other)']]],
-  ['registercomponent_2',['registerComponent',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#aa5c250a1d583a309287af21ccd991346',1,'vdk_EC::ComponentFactory']]],
-  ['registerenginecomponents_3',['registerEngineComponents',['../d9/de8/namespacevdk__EC.html#a82309f749e13c889a4de1ff6126b8c9a',1,'vdk_EC::registerEngineComponents()'],['../d3/d18/namespacevdk__basic__components.html#a5caada4ba1454158c514a9959000df69',1,'vdk_basic_components::registerEngineComponents()']]],
-  ['registerreference_4',['registerReference',['../d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#ac9577173a6fea11c98eed615c627d054',1,'vdk_EC::Component::ReferenceVDK_Object']]],
-  ['removeaction_5',['removeAction',['../df/d80/classvdk__input_1_1ActionMap.html#ab04ab01d7e5a30cf860aa19f8a902a7e',1,'vdk_input::ActionMap']]],
-  ['removecomponent_6',['removeComponent',['../d1/d2e/classvdk__EC_1_1Component.html#a7e3a4076579262cdc6d8b88ee4e609d8',1,'vdk_EC::Component::removeComponent()'],['../d1/d2e/classvdk__EC_1_1Component.html#a11ef9115cf81640146d036d0d1cff0e4',1,'vdk_EC::Component::removeComponent(std::string const &amp;typeName)'],['../df/db3/classvdk__EC_1_1GameObject.html#a7e3a4076579262cdc6d8b88ee4e609d8',1,'vdk_EC::GameObject::removeComponent()'],['../df/db3/classvdk__EC_1_1GameObject.html#a11ef9115cf81640146d036d0d1cff0e4',1,'vdk_EC::GameObject::removeComponent(std::string const &amp;typeName)']]],
-  ['renderframe_7',['renderFrame',['../dd/d7b/classvdk__render_1_1RenderManager.html#acc15cf4afbb93b81f0b28043f836e427',1,'vdk_render::RenderManager']]],
-  ['renderobject_8',['RenderObject',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a1d357fa7957edf17d9b6458ceae62a57',1,'vdk_basic_components::RenderObject']]],
-  ['reset_9',['reset',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#ad20897c5c8bd47f5d4005989bead0e55',1,'vdk_EC::Component::Reference']]],
-  ['rotate_10',['rotate',['../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a',1,'vdk_Utils::Vektor3']]],
-  ['rotatearound_11',['rotateAround',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515',1,'vdk_Utils::Vektor3']]],
-  ['runengine_12',['runEngine',['../d4/d8b/classvdk__main_1_1EngineCore.html#a6d204bb337d4335868c5f3e2f2ef5a2a',1,'vdk_main::EngineCore']]]
+  ['pausechannel_0',['pauseChannel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#a615d3df591d7039c767f056b54b864d9',1,'vdk_sound::VDK_Channel']]],
+  ['pausegroup_1',['pauseGroup',['../d1/ddb/classvdk__sound_1_1SoundManager.html#ac2edb6e1b7d61904f868c5551737d9b0',1,'vdk_sound::SoundManager']]],
+  ['perpendicular_2',['perpendicular',['../d7/d49/classvdk__Utils_1_1Vektor3.html#adfb6e1a5601540912005138683197a04',1,'vdk_Utils::Vektor3']]],
+  ['playanimation_3',['PlayAnimation',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a39dce076fd382d192033d9b7f1aa713c',1,'vdk_basic_components::RenderObject']]],
+  ['playsound_4',['playSound',['../d1/ddb/classvdk__sound_1_1SoundManager.html#a7ee23629cad5c8cbe6eacc50414a0d05',1,'vdk_sound::SoundManager']]],
+  ['pointat_5',['pointAt',['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a70160792515a32b7d3e87a2a004f590f',1,'vdk_basic_components::LightComponent']]],
+  ['processevent_6',['processEvent',['../db/d8e/classvdk__input_1_1Action.html#aab5378effc2eeaec81d362ae5a0abeec',1,'vdk_input::Action']]]
 ];

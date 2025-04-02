@@ -55,6 +55,7 @@ var annotated_dup =
       [ "VdkException", "d6/d47/classvdk__Utils_1_1VdkException.html", "d6/d47/classvdk__Utils_1_1VdkException" ],
       [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", "d7/d49/classvdk__Utils_1_1Vektor3" ]
     ] ],
+    [ "PlayerCamera", "d8/d20/classPlayerCamera.html", "d8/d20/classPlayerCamera" ],
     [ "PlayerMovement", "de/d0b/classPlayerMovement.html", "de/d0b/classPlayerMovement" ],
     [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ],
     [ "TestComponent", "d6/d0b/classTestComponent.html", null ]
