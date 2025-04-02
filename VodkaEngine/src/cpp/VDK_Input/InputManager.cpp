@@ -258,7 +258,21 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     Action sound = Action(Action::eActionType::BUTTON, "TestSound");
     bindActionToFunc(sound, &InputManager::testSound, _instance);
 
-    // Bindings demo
+    /*Asociacion de acciones con inputs*/
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_H, saluda);
+    getInstance()->_actionMap.bindAction(1, mouse);
+    //getInstance()->_actionMap.bindAction(SDL_CONTROLLER_BUTTON_A, jump);
+
+    // Inputs para el test de equipo sonido PARA SONIDO
+    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_BUTTON_B, sound);
+    //_actionMap.bindAction(SDL_SCANCODE_S, sound);
+    getInstance()->_actionMap.bindAction(3, sound);
+
+    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, stick);
+    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, stick);
+
+
+    // Bindings demo (pasar a lectura de fichero de texto)
     // Movimiento
     Action moveL = Action(Action::eActionType::BUTTON, "MoveLeft");
     Action moveR = Action(Action::eActionType::BUTTON, "MoveRight");
@@ -271,17 +285,8 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     // Salto
     Action jump = Action(Action::eActionType::BUTTON, "Jump");
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_SPACE, jump);
+    // Raton
+    Action look = Action(Action::eActionType::AXIS, "Look");
+    getInstance()->_actionMap.bindAction(SDL_MOUSEMOTION, look);
 
-    /*Asociacion de acciones con inputs*/
-    getInstance()->_actionMap.bindAction(SDL_SCANCODE_H, saluda);
-    getInstance()->_actionMap.bindAction(1, mouse);
-    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_BUTTON_A, jump);
-
-    // Inputs para el test de equipo sonido PARA SONIDO
-    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_BUTTON_B, sound);
-    //_actionMap.bindAction(SDL_SCANCODE_S, sound);
-    getInstance()->_actionMap.bindAction(3, sound);
-
-    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, stick);
-    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, stick);
 }
