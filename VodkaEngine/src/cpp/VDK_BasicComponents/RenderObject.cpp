@@ -48,7 +48,7 @@ void RenderObject::update()
         _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
 
-    float deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
+    double deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
     UpdateAnimations(deltaTime);
     
 }

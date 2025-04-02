@@ -163,8 +163,10 @@ void EngineCore::runMainLoop()
         currTime = std::chrono::high_resolution_clock::now();
 
         // calcular el delta time
-        _deltaTime =
-            (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count();
+        // esto te lo da en milisegundos
+        //_deltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count(); 
+        //esto en segundos (lo q usa ogre)
+        _deltaTime = (std::chrono::duration<float>(currTime - lastTime)).count();
 
         vdk_Utils::Time::setDeltaTime(_deltaTime);
 
