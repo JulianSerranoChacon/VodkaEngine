@@ -169,6 +169,9 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
     }
     _position = vdk_Utils::Vektor3(x,y,z);
 
+    x = 1;
+    y = 1;
+    z = 1;
     iterator = map.find("scale");
     if(iterator != map.end())
     {
