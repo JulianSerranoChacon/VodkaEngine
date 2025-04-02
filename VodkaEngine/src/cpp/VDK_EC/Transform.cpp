@@ -80,6 +80,16 @@ void Transform::lookAt(const vdk_Utils::Vektor3 target)
     _rotation = vdk_Utils::Katernion(cos(halfAngle), axis.getX() * s, axis.getY() * s, axis.getZ() * s);
 }
 
+VDK_API vdk_Utils::Vektor3 Transform::forward()
+{
+    return vdk_Utils::Vektor3();
+}
+
+VDK_API vdk_Utils::Vektor3 Transform::up()
+{
+    return vdk_Utils::Vektor3();
+}
+
   void Transform::addChild(GameObject *g)
 {
     if(g != nullptr)

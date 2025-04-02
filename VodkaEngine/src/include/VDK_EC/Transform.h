@@ -35,12 +35,12 @@ public:
     }
 
     /**
-     * @brief asigna una posici�n global en el mundo
+     * @brief asigna una posicion global en el mundo
      */
     VDK_API void setAbsolutePosition(const vdk_Utils::Vektor3& p);
 
     /**
-     * @brief asigna una posici�n relativa al padre
+     * @brief asigna una posicion relativa al padre
      */
     VDK_API inline void setRelativePosition(const vdk_Utils::Vektor3& p) 
     { 
@@ -74,7 +74,7 @@ public:
     }
 
     /**
-     * @brief consulta la rotaci�n
+     * @brief consulta la rotacion
      */
     VDK_API inline vdk_Utils::Katernion getAbsoluteRotation();
     /**
@@ -86,12 +86,12 @@ public:
     }
 
     /**
-     * @brief asigna una rotaci�n absoluta
+     * @brief asigna una rotacion absoluta
      */
     VDK_API void setAbsoluteRotation(vdk_Utils::Katernion&);
 
     /**
-     * @brief asigna una rotaci�n relativa al padre
+     * @brief asigna una rotacion relativa al padre
      */
     VDK_API inline void setRelativeRotation(const vdk_Utils::Katernion& r) 
     { 
@@ -99,8 +99,13 @@ public:
     }
 
     
-    //@brief Apunta hacia la direcci�n pasada como argumento
+    //@brief Apunta hacia la direccion pasada como argumento
     VDK_API void lookAt(const vdk_Utils::Vektor3 pos);
+
+    VDK_API vdk_Utils::Vektor3 forward();
+
+    VDK_API vdk_Utils::Vektor3 up();
+
 
     /**
      * @brief a�ade al gameObject como hijo, pero solo si tiene transform

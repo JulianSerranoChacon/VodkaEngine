@@ -71,6 +71,8 @@ public:
         return _z;
     }
 
+    Vektor3 toEuler();
+
 private:
     float _w, _x, _y, _z;
 
