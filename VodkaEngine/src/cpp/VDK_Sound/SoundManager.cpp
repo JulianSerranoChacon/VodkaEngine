@@ -34,6 +34,8 @@ void SoundManager::init()
         result = _instance->_system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
         errorCheck(result);
 
+        _instance->_listeners = std::vector<bool>(FMOD_MAX_LISTENERS, false);
+
         _instance->defaultChannelSetup();
     }
 }
@@ -161,6 +163,17 @@ VDK_API void SoundManager::pauseGroup(bool pause, int channelGroup)
     }
 
     errorCheck(result);
+}
+
+VDK_API int SoundManager::getNextListenerIndex()
+{
+    for(int i = 0; i < _listeners.size(); i++)
+    {
+        if(!_listeners[i])
+            _listeners[i] = true;
+        return i;
+    }
+    return -1;
 }
 
 /* void SoundManager::setSoundAtributes(VDK_Channel chan, vdk_Utils::Vektor3 pos,

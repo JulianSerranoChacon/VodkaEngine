@@ -73,5 +73,9 @@ VDK_API void vdk_sound::VDK_Channel::set3DAtributes(vdk_Utils::Vektor3 pos, vdk_
     vell.y = vel.getY();
     vell.z = vel.getZ();
 
-    _ch->set3DAttributes(&poss, &vell);
+    FMOD_RESULT result;
+
+    result = _ch->set3DAttributes(&poss, &vell);
+
+    errorCheck(result);
 }

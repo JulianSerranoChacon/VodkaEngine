@@ -141,6 +141,8 @@ namespace vdk_sound {
         /* VDK_API void setSoundAtributes(VDK_Channel chan, vdk_Utils::Vektor3 pos,
                                        vdk_Utils::Vektor3 vel);*/
 
+        VDK_API int getNextListenerIndex();
+
     private:
 
         //METODOS
@@ -189,6 +191,8 @@ namespace vdk_sound {
          * @brief Por defecto se crean dos grupos: musica [0] y sfx [1]
          */
         std::vector<FMOD::ChannelGroup*> _channelGroupList;
+
+        std::vector<bool> _listeners;
     };
 
 }

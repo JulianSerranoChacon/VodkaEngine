@@ -24,9 +24,30 @@ namespace vdk_basic_components
 class AudioListener : public vdk_EC::Component
 {
 public:
+    void awake() override;
+
+    void start() override;
+
+    void update() override;
+
+    void onEnable() override;
+
+    void onDisable() override;
+
+    void onDestroy() override; 
+
+    VDK_API void initSerializedFields(
+        std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
+
+    inline virtual Component *clone() const override { return new AudioListener(*this); }
 
 private:
+    vdk_EC::Transform *_transform;
 
+    vdk_sound::SoundManager *_soundManager;
+
+    vdk_Utils::Vektor3 _lastPos;
+    int _index;
 };
 }
 
