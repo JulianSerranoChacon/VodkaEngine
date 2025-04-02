@@ -41,8 +41,8 @@ namespace Ogre
 {
 OGRE_DEBUG_NS_BEGIN
 class Root;
-class OverlaySystem;
 OGRE_DEBUG_NS_END
+class OverlaySystem;
 class RenderSystem;
 class RenderWindow;
 class SceneManager;

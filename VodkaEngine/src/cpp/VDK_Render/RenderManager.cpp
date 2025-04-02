@@ -84,6 +84,8 @@ VDK_API void RenderManager::initRender()
 
     _sceneManager = _root->createSceneManager();
 
+    _sceneManager->addRenderQueueListener(_overlaySystem);
+
     // shaders
     Ogre::RTShader::ShaderGenerator::initialize();
     Ogre::RTShader::ShaderGenerator *shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();

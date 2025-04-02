@@ -37,7 +37,7 @@ int main(int argc, char **argv)
     engineCore.loadGame();
 
     //Llamada a helloUI para hacer pruebas sobre Overlay
-    vdk_UI::helloUI();
+    //vdk_UI::helloUI();
     
     
     engineCore.runEngine();
