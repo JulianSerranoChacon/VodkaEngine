@@ -101,6 +101,8 @@ public:
 
     void testSound(const Action::ActionContext &);
 
+    void testMouse(const Action::ActionContext &);
+
     /**
      * @brief Enlaza una accion a una tecla indicado por key
      * @param key Tecla a enlazar
