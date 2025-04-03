@@ -1,19 +1,35 @@
 #include "BasicComponentsMain.h"
 
-#include <iostream>
 #include "VDK_EC/ComponentFactory.h"
 #include "VDK_EC/EC_Main.h"
+#include <iostream>
 
-namespace vdk_basic_components {
+#include "VDK_BasicComponents/CameraComponent.h"
+#include "VDK_BasicComponents/LightComponent.h"
+#include "VDK_BasicComponents/SoundEmitter.h"
+#include "VDK_BasicComponents/AudioListener.h"
+#include "VDK_BasicComponents/RenderObject.h"
+#include "VDK_Debug/DebugMain.h"
+#include "VDK_EC/Transform.h"
+#include "VDK_GameTest/TestComponent.h"
 
 
-	void helloBasicComponents()
-	{
-		std::cout << "Hello from BasicComponents module !!!" << std::endl;
-	}
+namespace vdk_basic_components
+{
 
-	void registerEngineComponents()
-	{
-		vdk_EC::ComponentFactory::Instance().registerComponent<vdk_EC::MyComponent>();
-	}
+void helloBasicComponents()
+{
+    vdk_debug::log("Hello from BasicComponents module !!!");
 }
+
+void registerEngineComponents()
+{
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::MyComponent>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::Transform>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::RenderObject>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::CameraComponent>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::LightComponent>();
+	vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::SoundEmitter>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::AudioListener>();
+}
+} // namespace vdk_basic_components

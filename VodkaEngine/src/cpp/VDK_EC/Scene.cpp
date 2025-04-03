@@ -5,6 +5,7 @@
 #include "Scene.h"
 #include "ComponentFactory.h"
 
+#include "Transform.h"
 
 namespace vdk_EC {
 
@@ -16,21 +17,45 @@ namespace vdk_EC {
 		_compTypeDataList.resize((int)CompType::TYPES_COUNT);
 	}
 
+        /**
+		* @note 
+		*/
 	Scene::~Scene()
 	{
 		//borrar todos los elementos de la escena
+
+		//TODO: cambiar borrado para que use la component factory
+
+		//NOTA: FLUSHEAR LAS LISTAS PARA QUE LOS COMPONENTES ESTEN EN LA LISTA ADECUADA
+
 
 		//borrar los componentes
 		for (auto& it : _compTypeDataList) {
 
 			for (auto& comp : it.enabledComponents) {
+
+				//si el componente esta activado, llamo al onDisable
+                comp.second->onDisable();
+
+				//llamar al onDestroy
+                comp.second->onDestroy();
+
 				delete comp.second;
 			}
 
 			for (auto& comp : it.disabledComponents) {
+
+
+				//si el componente esta desactivado, solo se llama a onDestrot
+
+				// llamar al onDestroy
+                comp.second->onDestroy();
+
 				delete comp.second;
 			}
 
+
+			//deberia estar vacio
 			for (auto& comp : it.newComponents) {
 				delete comp;
 			}
@@ -38,6 +63,8 @@ namespace vdk_EC {
 
 		//borrar GameObjects
 		for (auto& it : _gameObjectList) {
+			//false para que el gameObject no intente destruir los componentes
+			it.second->_alive = false;
 			delete it.second;
 		}
 
@@ -100,7 +127,7 @@ namespace vdk_EC {
 			if (list != nullptr) {
 
 				//destruir el propio componente con la factoria
-				ComponentFactory::Instance().destroyComponent(comp.second, it->second);
+				ComponentFactory::getInstance()->destroyComponent(comp.second, it->second);
 
 				//eliminarlo de la lista correspondiente
 				list->erase(it);
@@ -174,6 +201,8 @@ namespace vdk_EC {
 		}
 
 	}
+
+
 
 #pragma endregion
 
@@ -269,7 +298,57 @@ namespace vdk_EC {
 	}
 
 	//para que sea recursivo, el onEnable/onDisable del transform tiene que hacer llamadas a sus hijos
-	void Scene::setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active)
+    VDK_API void Scene::setActiveInHierarchy(GameObject *gameObject, bool active)
+    {
+        // si el gameObject esta muerto, no hacer nada
+
+        if(!gameObject->_alive)
+            return;
+
+        // para cada componente, llamar a onEnable/onDisable si es necesario
+        for(auto compIt : gameObject->_components)
+        {
+
+            Component *comp = compIt.second;
+
+            CompType compType = getCompType(compIt.first); // first es typeName
+
+            CompTypeData &compData = getCompTypeData(compType, comp);
+
+            // si estaba activo
+            if(gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled)
+            {
+
+                // si lo desactiva
+                if(!active)
+                {
+                    comp->onDisable();
+
+                    // agregar a la lista de toEnable/toDisable
+                    compData.toChangeEnableState.insert({comp->_uid});
+                }
+            } else
+            {
+
+                // si estaba desactivado...
+
+                // si con el nuevo cambio estaria activado
+                if(active && gameObject->_active && comp->_enabled)
+                {
+
+                    comp->onEnable();
+
+                    // agregar a la lista de toEnable/toDisable
+                    compData.toChangeEnableState.insert({comp->_uid});
+                }
+            }
+        }
+
+        // setActive
+        gameObject->_activeInHierarchy = active;
+    }
+
+    VDK_API void Scene::setActiveWithoutOnEnableOnDisable(GameObject *gameObject, bool active)
 	{
 		//si el gameObject esta muerto, no hacer nada
 		if (!gameObject->_alive) return;
@@ -278,6 +357,7 @@ namespace vdk_EC {
 		gameObject->_active = active;
 
 	}
+
 
 	void Scene::setEnable(Component* comp, bool enabled)
 	{
@@ -312,12 +392,160 @@ namespace vdk_EC {
 
 	}
 
-	void Scene::setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled)
+	VDK_API void Scene::setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled)
 	{
 
 		//actualizar el estado del componente
 		comp->_enabled = enabled;
 
+	}
+
+	GameObject* Scene::instantiate(
+		GameObject* original, Transform* copyParent,
+		std::unordered_map<uid_t, uid_t>& copiedObjectsList,
+		std::unordered_map<uid_t,VDK_Object*>& newObjectsList, 
+		std::vector<Component*>& newComponentsList) {
+		
+		//copiar el GameObject
+		GameObject* copy = new GameObject(*original);
+
+		//asignarle un nuevo UID y limpiar su lista de componentes
+		copy->_components.clear();
+
+		//insertar el nuevo elemento a la lista
+		newObjectsList.insert({ copy->getUID(),copy });
+
+		//insertar el nuevo elemento a la lista
+		copiedObjectsList.insert({ original->getUID(),copy->getUID() });
+
+
+		for (auto& comp : original->_components) {
+
+			//para cada componente, llamar al clone del component
+			Component* compCopy = comp.second->clone();
+
+			//asignarle un nuevo UID y asignarle el GameObject que acabamos de crear
+			compCopy->_gameObject = copy;
+
+			//agregar el componente a la lista de componentes del gameObject
+			copy->_components.insert({ comp.first,compCopy });
+
+			//insertar el nuevo elemento a la lista
+			newObjectsList.insert({ compCopy->getUID(),compCopy });
+
+			//insertar en la lista de nuevos componentes
+			newComponentsList.push_back(compCopy);
+
+
+			//insertar el nuevo elemento a la lista
+			copiedObjectsList.insert({ comp.second->getUID(),compCopy->getUID()});
+
+
+			//agregar el componente a la lista de objetos de la escena
+			CompType compType = compCopy->_myType;
+
+			CompTypeData& compData = getCompTypeData(compType, compCopy);
+
+			compData.newComponents.push_back(compCopy);
+
+		}
+
+
+		Transform* copyTransform = copy->getComponent<Transform>();
+		Transform* originalTransform = original->getComponent<Transform>();
+
+		//si el GameObject original tiene hijos, repetir el proceso recursivamente con todos los gameObjects hijos
+		if (copyTransform != nullptr) {
+
+			//actualizamos el padre de nuestro transform
+			copyTransform->setParent(copyParent);
+
+			//limpiamos la lista de hijos
+			copyTransform->_children.clear();
+
+			//para cada hijo del original
+			for (auto& hijo : originalTransform->_children) {
+
+				//copiar el objeto hijo
+				GameObject* gameObjectHijoCopia = instantiate(hijo->getGameObject(), copyTransform,copiedObjectsList, newObjectsList,newComponentsList);
+
+				//agregar la copia como hijo nuestro
+				copyTransform->addChild(gameObjectHijoCopia);
+			}
+		}
+
+
+		//agregar el gameObject a la lista de gameObject de la escena
+
+		//de momento lo insertamos directamente
+		_gameObjectList.insert({ copy->_uid, copy });
+
+
+		//devolver el gameObject copiado
+		return copy;
+	}
+
+
+	GameObject* Scene::instantiate(GameObject* original)
+	{
+		//listas para guardar la informacion de los nuevos elementos creados
+		//necesarias para arreglar referencias
+
+		//nuevo UID-> nuevo VDK_Object*
+		std::unordered_map<uid_t, VDK_Object*> newObjectsList;
+
+		//antiguo UID -> nuevo UID
+		std::unordered_map<uid_t, uid_t> copiedObjectsList;
+
+		//nuevos Component* 
+		std::vector<Component*> newComponentsList;
+
+
+		//copiamos el orignal, con padre nullptr
+		GameObject* copy = instantiate(original,nullptr,copiedObjectsList, newObjectsList,newComponentsList);
+
+
+		//despues de haber creado todos los componentes (y agregarlos a las listas correspondientes)
+		//ejecutar el awake de todos, y despues ejecutar el start de todos
+
+		//arreglar referencias
+
+		//para cada componente nuevo
+		for (auto& comp : newComponentsList) {
+
+			//para cada referencia 
+			for (auto& ref : comp->_references) {
+
+				//si la referencia era "interna"
+				
+				//buscar la referencia en la lista de objetos copiados
+				auto it = copiedObjectsList.find(ref->getVDK_Object()->getUID());
+
+				//si existe
+				if (it != copiedObjectsList.end()) {
+
+					//setear la referencia, en el nuevo VDK_Object que tenia el nuevo id del VDK_Object original
+					ref->setVDK_Object(newObjectsList.find(it->second)->second);
+				}
+
+
+				//sino, no hacemos nada (la referencia es externa)
+
+			}
+		}
+
+		//llamar a awake de todos los componentes nuevos
+		for (auto& comp : newComponentsList) {
+			comp->awake();
+		}
+
+		//llamar a start de todos los componentes nuevos
+		for (auto& comp : newComponentsList) {
+			comp->start();
+		}
+
+		//devolvemos el objeto nuevo creado
+		return copy;
 	}
 
 
@@ -343,6 +571,7 @@ namespace vdk_EC {
 		component->initSerializedFields(map);
 	}
 
+
 #pragma endregion
 
 
@@ -367,7 +596,10 @@ namespace vdk_EC {
 		//si el componente no estaba en la lista del gameObject
 
 		//IMPORTANTE: crear el componente usando la factory
-		Component* newComponent =  ComponentFactory::Instance().createComponent(typeName);
+		Component* newComponent =  ComponentFactory::getInstance()->createComponent(typeName);
+
+		//marcamos el ultimo componente creado porque las referencias ya se han registrado
+		UID_Manager::setLastComponentCreated(nullptr);
 
 		CompType compType = getCompType(typeName);
 

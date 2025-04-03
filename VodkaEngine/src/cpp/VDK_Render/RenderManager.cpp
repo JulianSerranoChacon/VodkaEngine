@@ -17,32 +17,82 @@
 #include <OgreShaderGenerator.h>
 #include <OgreOverlaySystem.h> 
 
-#include "RenderObject.h"
-
 #include "Window.h"
+// #include "RenderObject.h"
+// #include "GameObject.h"
+#include "DebugMain.h"
+#include <SDL.h>
+#include <SDL_syswm.h>
+#include "DebugMain.h"
 
 namespace vdk_render
 {
 
-RenderManager *RenderManager::instance = nullptr;
+VDK_API RenderManager *RenderManager::instance = nullptr;
 
-VDK_API void RenderManager::initRender()
+VDK_API RenderManager *RenderManager::getInstance()
+{
+    return instance;
+}
+
+VDK_API void RenderManager::init()
+{
+    if(instance == nullptr)
+    {
+        instance = new RenderManager();
+    }
+}
+
+VDK_API void RenderManager::close()
+{
+    vdk_debug::log("cerrando Render Manager..");
+    if(instance != nullptr)
+    {
+        delete instance;
+        instance = nullptr;
+    }
+    vdk_debug::log("Render Manager cerrado ..");
+}
+
+RenderManager::RenderManager()
+{
+    initRender();
+
+}
+
+RenderManager::~RenderManager()
+{
+    Ogre::MaterialManager::getSingleton().removeListener(_listener);
+    delete _listener;
+    _listener = nullptr;
+    if(Ogre::RTShader::ShaderGenerator::getSingletonPtr())
+    {
+        Ogre::RTShader::ShaderGenerator::destroy();
+    }
+    Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
+    _sceneManager->clearScene();
+    _root->destroySceneManager(_sceneManager);
+    if(_mainWindow)
+        delete _mainWindow;
+
+    _root->shutdown();
+}
+
+void RenderManager::initRender()
 {
     Ogre::NameValuePairList params;
 
-    std::cout << "\n\nRUTA: " << std::filesystem::current_path() << "\n\n";
+    vdk_debug::log("RUTA: " + std::filesystem::current_path().string());
     // root = Ogre::Root::getSingletonPtr();
 
     _root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
 
     // Muestra la ruta actual en consola
-    std::cout << "RUTA: " << std::filesystem::current_path() << std::endl;
+    vdk_debug::log("RUTA: " + std::filesystem::current_path().string());
 
-    // Crea el OverlaySystem para la UI
+        // Crea el OverlaySystem para la UI
     _overlaySystem = new Ogre::OverlaySystem();
     //_overlaySystem = Ogre::OverlaySystem::getSingletonPtr();
-
-
 
     // OPENGL3
     _renderSystem = _root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
@@ -56,7 +106,8 @@ VDK_API void RenderManager::initRender()
 
         if(!_renderSystem)
         {
-            std::cerr << "Error: Render System no encontrado" << std::endl;
+            // TODO lanzar excepcion
+            vdk_debug::error("Error: Render System no encontrado");
         }
     }
 
@@ -64,7 +115,6 @@ VDK_API void RenderManager::initRender()
     _root->initialise(false);
 
     _mainWindow = new Window("Game", 300, 300, 1080, 720);
-
     params["FSAA"] = "4";     // Anti-aliasing
     params["vsync"] = "true"; // Sincronizacion vertical
 
@@ -75,12 +125,13 @@ VDK_API void RenderManager::initRender()
 
     WindowInfo &info = _mainWindow->_winInfo;
 
-    _mainWindow->_ogreWindow =
+    _mainOgreWindow =
         _root->createRenderWindow(info.title, info.width, info.height, false, &params);
-    if(!_mainWindow->_ogreWindow)
+    if(!_mainOgreWindow)
     {
-        std::cerr << "Error: No se pudo crear la ventana" << std::endl;
+        vdk_debug::error("Error: No se pudo crear la ventana");
     }
+    _mainWindow->_ogreWindow = _mainOgreWindow;
 
     _sceneManager = _root->createSceneManager();
 
@@ -96,26 +147,25 @@ VDK_API void RenderManager::initRender()
     shadergen->addSceneManager(_sceneManager);
 
     // Listener para los shaders. Se encarga de resolver los shaders al no especificarlos
-    SGTechniqueResolverListener *listener = new SGTechniqueResolverListener(shadergen);
-    Ogre::MaterialManager::getSingleton().addListener(listener);
+    _listener = new SGTechniqueResolverListener(shadergen);
+    Ogre::MaterialManager::getSingleton().addListener(_listener);
 
     initResourceGroups();
 }
 
-VDK_API void RenderManager ::renderFrame()
+VDK_API void RenderManager::renderFrame()
 {
     _root->renderOneFrame(); // Renderiza un frame
 }
 
-VDK_API RenderManager::~RenderManager()
+VDK_API bool RenderManager::toggleLockMouse()
 {
-    _sceneManager->clearScene();
-    _root->destroySceneManager(_sceneManager);
-    delete _mainWindow;
-    delete _overlaySystem;
-    _overlaySystem = nullptr;
-    delete _root;
-    _root = nullptr;
+    lockedMouse = !lockedMouse;
+
+    SDL_ShowCursor(lockedMouse ? SDL_DISABLE : SDL_ENABLE);
+    SDL_SetRelativeMouseMode(lockedMouse ? SDL_TRUE : SDL_FALSE);
+
+    return lockedMouse;
 }
 
 VDK_API void RenderManager::initResourceGroups()
@@ -142,6 +192,7 @@ VDK_API void RenderManager::initResourceGroups()
 
 VDK_API void RenderManager::setUpMockScene()
 {
+    /*
     // la mayoria de esto esta documentado desde la pagina de tutoriales de ogree
     //  https://ogrecave.github.io/ogre/api/latest/setup.html
     //  muy recomendable
@@ -154,73 +205,95 @@ VDK_API void RenderManager::setUpMockScene()
 
     // crear camara, movible a su propio metodo crearCamara
     _camNode = _sceneManager->getRootSceneNode()->createChildSceneNode();
-    _camNode->setPosition(0, 0, 15);
+    _camNode->setPosition(0, 0, 50);
     _camNode->lookAt(Ogre::Vector3(0, 0, -1), Ogre::Node::TS_PARENT);
 
     // creamos la camara en si
     Ogre::Camera *cam = _sceneManager->createCamera("myCam");
     cam->setNearClipDistance(5);
     cam->setAutoAspectRatio(true);
-    cam->setFOVy(Ogre::Radian(Ogre::Degree(130)));
+    cam->setFOVy(Ogre::Radian(Ogre::Degree(90)));
     _camNode->attachObject(cam);
 
     // notificamos a la ventana para que renderize la camara
-    _mainWindow->_ogreWindow->addViewport(cam);
+    _mainOgreWindow->addViewport(cam);
+    */
 
     // IMPORTANTE estos punteros no los controlamos xq en el delete de rendermanager se hace
     // clear scene PERO en situaciones normales tenemos q controlarlos.
 
     // finally, a silly simbad, altamente movible a un script completamente diferente
-    RenderObject *ogro = new RenderObject("Sinbad.mesh");
-    ogro->setPos(0, 0, 0);
-    ogro->setScale(2, 2, 2);
-    ogro->PlayAnimation("Dance", true);
+    // RenderObject *ogro = new RenderObject("Sinbad.mesh");
+    // ogro->setPos(0, 0, 0);
+    // ogro->setScale(2, 2, 2);
+    // ogro->PlayAnimation("Dance", true);
 
-    // Test:crear una athene
-    RenderObject *athene = new RenderObject("athene.mesh");
-    athene->setPos(0, 0, -90);
+    //// Test:crear una athene
+    // RenderObject *athene = new RenderObject("athene.mesh");
+    // athene->setPos(0, 0, -90);
 
-    // Test: Crear un pez
-    RenderObject *fish = new RenderObject("fish.mesh");
-    fish->setScale(3, 3, 3);
-    fish->setPos(-60, 0, -30);
+    //// Test: Crear un pez
+    // RenderObject *fish = new RenderObject("fish.mesh");
+    // fish->setScale(3, 3, 3);
+    // fish->setPos(-60, 0, -30);
+    // fish->PlayAnimation("swim", true);
+
+    //// crear a la miku
+    // RenderObject *miku = new RenderObject("obj5mesh.002.mesh");
+    // miku->setPos(60, 0, -30);
+    // miku->pitch(90);
+    // miku->PlayAnimation("my_animation", true);
+
+    //// crear al minion
+    // RenderObject *minion = new RenderObject("Minion.mesh");
+    // minion->setPos(-40, -20, -10);
+    // minion->setScale(2, 2, 2);
+    // minion->PlayAnimation("my_animation", true);
+
+    // std::vector<vdk_render::Keyframe> keyframes;
+    // keyframes.push_back({0, new Ogre::Vector3(-40, -20, -10),
+    //                         new Ogre::Vector3(2, 2, 2),
+    //                         new Ogre::Quaternion(minion->getNode()->getOrientation())});
+    // keyframes.push_back({1, new Ogre::Vector3(40, -20, -10),
+    //                         new Ogre::Vector3(2, 2, 2),
+    //                         new Ogre::Quaternion(minion->getNode()->getOrientation())});
+    // keyframes.push_back({2, new Ogre::Vector3(-40, -20, -10),
+    //                         new Ogre::Vector3(2, 2, 2),
+    //                         new Ogre::Quaternion(minion->getNode()->getOrientation())});
+    // minion->AddKeyframeAnimation("CustomAnimation", 2, keyframes);
+    // minion->PlayAnimation("CustomAnimation", true);
+
+    // RenderObject *shrek = new RenderObject("Ecelon_Ecelon_Shrek.mesh");
+    // shrek->setPos(-40, -20, -70);
+    // shrek->setScale(0.5, 0.5, 0.5);
+    // shrek->PlayAnimation("my_animation", true);
 }
 
+// VDK_API void RenderManager::updateRenderObjects(float deltaTime)
+//{
+//     /*int i = 0;
+//     for(RenderObject *renderObject : _renderObjects)
+//     {
+//         renderObject->Update(deltaTime);
+//     }*/
+// }
 
+// VDK_API void RenderManager::subscribeRenderObject(RenderObject *renderObject)
+//{
+//     auto it = std::find(_renderObjects.begin(), _renderObjects.end(), renderObject);
+//     if(renderObject && it == _renderObjects.end())
+//         _renderObjects.push_back(renderObject);
+// }
 
-VDK_API void RenderManager::free()
+// VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
+//{
+//     auto it = std::remove(_renderObjects.begin(), _renderObjects.end(), renderObject);
+//     if(it != _renderObjects.end())
+//         _renderObjects.erase(it, _renderObjects.end());
+// }
+
+VDK_API void RenderManager::createMainCamera()
 {
-    // si root es nullptr suponemos que hemos liberado ya la memoria y no hace falta liberar nada
-    if(_root == nullptr)
-        return;
-    _camNode->destroyAllChildrenAndObjects();
-    _root->destroySceneManager(_sceneManager);
-    delete _overlaySystem;
-    _overlaySystem = nullptr;
-    delete _root;
-    _root = nullptr;
-}
-
-VDK_API void RenderManager::updateRenderObjects(float deltaTime)
-{
-    int i = 0;
-    for(RenderObject *renderObject : _renderObjects)
-    {
-        renderObject->Update(deltaTime);
-    }
-}
-
-VDK_API void RenderManager::subscribeRenderObject(RenderObject *renderObject)
-{
-    auto it = std::find(_renderObjects.begin(), _renderObjects.end(), renderObject);
-    if(renderObject && it == _renderObjects.end())
-        _renderObjects.push_back(renderObject);
-}
-
-VDK_API void RenderManager::desubscribeRenderObject(RenderObject *renderObject)
-{
-    auto it = std::remove(_renderObjects.begin(), _renderObjects.end(), renderObject);
-    if(it != _renderObjects.end())
-        _renderObjects.erase(it, _renderObjects.end());
+    //_mainCamera = ;
 }
 } // namespace vdk_render

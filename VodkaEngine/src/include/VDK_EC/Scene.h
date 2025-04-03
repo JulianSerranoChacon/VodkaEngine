@@ -24,8 +24,7 @@
 
 #include "GameObject.h"
 #include "Component.h"
-
-
+#include "../VDK_Utils/checkML.h"
 
 namespace vdk_scene_loader {
 	class SceneCreator;
@@ -37,6 +36,9 @@ class EngineCore;
 
 namespace vdk_EC {
 
+
+class Transform;
+
 /**
 * @class Scene
 * @brief clase que gestiona una escena de juego
@@ -47,6 +49,8 @@ namespace vdk_EC {
 * No realiza ninguna llamada a update, lateUpdate o fixedUpdate
 */
 VDK_API class Scene {
+
+
 
 
 public:
@@ -81,10 +85,7 @@ public:
 	/*
 	lista de prefabs global?
 
-	gestion de referencias
 	destroy (invalidar referencias?) wrapper de referencias?
-	gestion de agregar y destruir al instanciar/destruir objetos
-	gestion de layers de UI
 	
 	*/
 
@@ -157,6 +158,7 @@ private:
 	void destroyGameObject(GameObject* gameObject);
 
 	VDK_API void setActive(GameObject* gameObject, bool active);
+	VDK_API  void setActiveInHierarchy(GameObject *gameObject, bool active);
 
 	VDK_API void setActiveWithoutOnEnableOnDisable(GameObject* gameObject, bool active);
 
@@ -165,6 +167,32 @@ private:
 	VDK_API void setEnable(Component* comp, bool enabled);
 	
 	VDK_API void setEnableWithoutOnEnableOnDisable(Component* comp, bool enabled);
+
+
+	//instanciacion de GameObjects 
+
+	/**
+	* @brief metodo recursivo que instancia un GameObject y todos sus hijos
+	* 
+	* Rellena varias listas para gestionar las referencias de dichos objetos
+	*/
+	VDK_API GameObject* instantiate(
+		GameObject* original, Transform* copyParent,
+		std::unordered_map<uid_t, uid_t>& copiedObjectsList,
+		std::unordered_map<uid_t, VDK_Object*>& newObjectsList,
+		std::vector<Component*>& newComponentsList );
+
+	/**
+	* @brief metodo expuesto al usuario que instancia un GameObject y todos sus hijos
+	* 
+	* Llama al metodo recursivo instantiate
+	*/
+	VDK_API GameObject* instantiate(GameObject* original);
+
+	//instantiate en una posicion y rotacion  
+	// 
+	//GameObject* instantiate(GameObject* original, Vecktor position, Katernion rotation);
+
 
 #pragma endregion
 
@@ -182,11 +210,9 @@ private:
 	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);
 
 
+
+
 #pragma endregion
-
-
-
-
 
 
 #pragma region Gestion de listas de componentes
@@ -203,8 +229,7 @@ private:
 	VDK_API void changeEnableStateComponents(componentList& enabled, componentList& disabled,
 		std::unordered_set<uid_t>& toChangeEnableState);
 
-
-
+	
 	//Metodo auxiliar
 
 	//devuelve true si el componente esta activo en la escena
@@ -241,7 +266,12 @@ private:
 
 		//crear el componente con su constructora y argumentos
 		Component* newComponent = new T(std::forward<Ts>(args)...);
+
+		//marcamos el ultimo componente creado porque las referencias ya se han registrado
+		UID_Manager::setLastComponentCreated(nullptr);
 		
+		
+
 		CompType compType = getCompType<T>();
 
 		newComponent->_gameObject = gameObject;
@@ -321,7 +351,6 @@ private:
 		return comp != list.end();
 	}
 
-
 	//versiones con string en lugar de templates, implementadas en el cpp
 	
 	VDK_API Component* addComponent(std::string const& typeName, GameObject* gameObject,bool init);
@@ -337,8 +366,6 @@ private:
 
 
 #pragma region Metodos auxiliares compType/compData
-
-
 
 	//obtener el tipo/grupo de componente al que pertence, a partir de la propia clase
 	template<typename T>
@@ -370,6 +397,10 @@ private:
 	//nombre de la escena, necesario para la gestion de carga y descarga de escenas
 	std::string _name;
 
+	//lista de prefabs 
+	std::unordered_map<uid_t, GameObject*> _prefabsList;
+
+
 #pragma endregion
 
 
@@ -398,7 +429,7 @@ public:
 }; //end class Scene
 
 
-#pragma region Metodos de GameObject , Component y ComponentUI
+#pragma region Metodos de GameObject y Component 
 
 
 #pragma region GameObject add/remove/get/has component
@@ -453,6 +484,56 @@ inline bool GameObject::hasComponent(std::string const& typeName) const
 #pragma endregion
 
 
+#pragma region  Component add/remove/get/has component
+
+template<typename T, typename ...Ts>
+inline T* Component::addComponent(Ts &&... args) {
+	return _gameObject->_scene->addComponent<T>(_gameObject, true, std::forward<Ts>(args)...);
+}
+
+template<typename T>
+inline void Component::removeComponent() {
+	_gameObject->_scene->removeComponent<T>(_gameObject);
+}
+
+template<typename T>
+T* Component::getComponent() {
+	return _gameObject->_scene->getComponent<T>(_gameObject);
+}
+
+template<typename T>
+inline bool Component::hasComponent() const {
+	return _gameObject->_scene->hasComponent<T>(_gameObject);
+}
+
+//versiones usando strings
+inline Component* Component::addComponent(std::string const& typeName)
+{
+	return _gameObject->_scene->addComponent(typeName, _gameObject,true);
+}
+
+inline void Component::removeComponent(std::string const& typeName)
+{
+	_gameObject->_scene->removeComponent(typeName, _gameObject);
+}
+
+inline Component* Component::getComponent(std::string const& typeName)
+{
+	return _gameObject->_scene->getComponent(typeName, _gameObject);
+}
+
+inline bool Component::hasComponent(std::string const& typeName) const
+{
+	return _gameObject->_scene->hasComponent(typeName, _gameObject);
+}
+
+
+
+
+#pragma endregion
+
+
+
 #pragma region GameObject destroy/setActive
 
 inline void GameObject::Destroy()
@@ -463,7 +544,20 @@ inline void GameObject::Destroy()
 inline void GameObject::setActive(bool b)
 {
 	_scene->setActive(this, b);
+	
 }
+
+
+
+
+
+inline void GameObject::setActiveInHierarchy(bool b)
+{
+    _scene->setActiveInHierarchy(this, b);
+}
+
+
+
 
 
 #pragma endregion
@@ -471,8 +565,14 @@ inline void GameObject::setActive(bool b)
 
 #pragma region Component setEnabled/changeLayer
 
-inline void Component::setEnabled(bool b) {
+inline void Component::setEnabled(bool b)
+{
 	_gameObject->_scene->setEnable(this, b);
+}
+
+inline GameObject* Component::instantiate(GameObject* original)
+{
+	return _gameObject->_scene->instantiate(original);
 }
 
 

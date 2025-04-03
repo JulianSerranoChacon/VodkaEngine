@@ -11,7 +11,9 @@
 //incluir macros de exportacion/importacion
 #include "Defs.h"
 
-#include "UID_Manager.h"
+#include "VDK_Object.h"
+
+
 
 namespace vdk_EC {
 
@@ -22,9 +24,22 @@ class Component;
 
 
 //importante: final, ya que no queremos que se herede de esta clase
-VDK_API class GameObject final {
+
+/**
+* @class GameObject
+* @brief Clase que actua como contenedor de componentes
+*/
+VDK_API class GameObject final : public VDK_Object {
 
 public:
+
+	/**
+	* @brief devuelve un vector con todos los componentes que pertenecen a este GameObject
+	* 
+	* coste: O(n) siendo n el numero de componentes en el GameObject
+	*/
+	std::vector<Component*> getAllComponents();
+
 
 	//TEMPLATES PARA COMPONENTES
 	//Se declaran en el scene.h ya que ahi se gestiona las listas de componentes
@@ -103,6 +118,14 @@ public:
 	inline void setActive(bool b);
 
 	/**
+    * @brief cambia el estado de activacion en jerarquía del GameObject
+    *
+    * Puede llamar a onEnable()/onDisable() de sus componentes
+    * Cambia el estado de activacion en jerarquía de los hijos de este GameObject (si los tiene)
+    */
+	inline void setActiveInHierarchy(bool b);
+
+	/**
 	* @brief devuelve si el objeto esta activado (sin tener en cuenta la jerarquia)
 	*/
 	inline bool isActive() const { return _active; }
@@ -124,10 +147,12 @@ private:
 
 	//constructor por copia
 	GameObject(const GameObject& other)
-		: _uid(UID_Manager::getUID()),//generamos un nuevo UID
+		: 
 		_scene(nullptr),//se debera asignar desde fuera
+		_activeInHierarchy(other._activeInHierarchy),
 		_active(other._active),
 		_alive(other._alive)
+
 	{}
 
 
@@ -139,8 +164,7 @@ private:
 	//escena a la que pertenece el objeto
 	Scene* _scene = nullptr;
 
-	//identificador unico, para busquedas rapidas en la escena
-	uid_t _uid = UID_Manager::getUID();
+
 
 	//alive para eliminar el objeto, active solo lo desactiva en la escena
 	//por defecto los inicializamos con true

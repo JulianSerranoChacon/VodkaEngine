@@ -30,13 +30,13 @@ class Component;
 */
 VDK_API class ComponentFactory {
 
-public:
-
-    VDK_API ComponentFactory();
-    VDK_API ~ComponentFactory();
-
-
 private:
+
+    //constructor y destructor privados, es singleton
+    ComponentFactory() = default;
+    ~ComponentFactory() = default;
+
+
     //maps de constructores y destructores
     std::unordered_map<std::string, std::function<Component* ()>> constructorMap;
     
@@ -50,9 +50,20 @@ public:
     //se implementa en en el cpp, para evitar problemas de simbolos entre dlls
     
     /**
-    * @brief singleton de la clase 
+    * @brief devuelve la instancia del singleton, si no hay, devuelve nullptr
     */
-    VDK_API static ComponentFactory& Instance();
+    VDK_API static ComponentFactory* getInstance();
+
+    /**
+    * @brief crea la instancia y los recursos que necesite el singleton
+    */
+    VDK_API static void init();
+
+    /**
+   * @brief destruye la instancia y libera los recursos que se hayan usado
+   */
+    VDK_API static void close();
+
 
     //template para registrar componentes automaticamente, se usara en el init del game
 

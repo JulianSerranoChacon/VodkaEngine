@@ -17,20 +17,6 @@ namespace vdk_scene_loader {
 
 	void helloSceneLoader() {
 
-		std::cout << "Hello from sceneLoader module !!!" << '\n';
-
-		
-
-		//ATENCION, LA RUTA RELATIVA NO FUNCIONA QUIZA DEBIDO A LAS RUTAS DEL VINCULADOR, PARA TESTEAR ESCRIBIR LA RUTA ABSOLUTA
-		vdk_EC::Scene* scene = new vdk_EC::Scene();
-
-		const char* SCENE_PATH = "assets/scenes/SceneTest.lua";
-
-		SceneCreator sc = SceneCreator(SCENE_PATH, scene);
-
-
-		//No borrar
-		//float p = std::get<float>(var);
 
 	}
 

@@ -3,16 +3,23 @@
 #include "GameObject.h"
 #include "Scene.h"
 
+
 namespace vdk_EC {
 
 	GameObject::~GameObject() {
-		//hace una destruccion optimizada que eliminar todos sus componentes con remove
 		_scene->destroyGameObject(this);
 	}
 
+	std::vector<Component*> GameObject::getAllComponents() {
 
-	
+		std::vector<Component*> buffer;
 
+		for (auto c : _components) {
+			buffer.push_back(c.second);
+		}
+
+		return buffer;
+	}
 	
 
 }
