@@ -9,12 +9,6 @@ public class ComponentBase : MonoBehaviour
     [SerializeField]
     private string vdk_type = "vdk_basic_components";
 
-    protected string[] _initVarNames;
-
-    protected string[] _initVarValues;
-
-    protected string[] _initVarTypes;
-
     private string _className;
 
     private bool _isEnable;
@@ -47,18 +41,4 @@ public class ComponentBase : MonoBehaviour
         return _id;
     }
 
-    public string[] getVarNames()
-    {
-        return _initVarNames;
-    }
-
-    public string[] getVarValues()
-    {
-        return _initVarValues;
-    }
-
-    public string[] getVarTypes()
-    {
-        return _initVarTypes;
-    }
 }

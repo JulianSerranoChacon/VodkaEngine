@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEditor;
 using System.IO;
+using System.Reflection;
+using System;
 
 public class SaverManager : SearchableEditorWindow
 {
@@ -22,7 +24,6 @@ public class SaverManager : SearchableEditorWindow
         _savePath = EditorUtility.SaveFilePanel("Guardar la escena .lua en...", "Assets/VdkScenes", "vdkScene", "lua");
         getGameObjects();
         initGameObjectsAndComponents();
-        testGetId();
         saveDataIntoLuaFile();
 
     }
@@ -61,13 +62,6 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
-    private static void testGetId()
-    {
-
-        Debug.Log(_sceneGameObjects[0].GetComponent<GameObjectInfo>().getId());
-
-    }
-
     private static void saveDataIntoLuaFile()
     {
 
@@ -80,6 +74,12 @@ public class SaverManager : SearchableEditorWindow
         {
             luaSave += addGameObjectInfo(go);
         }
+
+        luaSave += @"}
+
+        }";
+
+        Debug.Log(luaSave);
 
     }
 
@@ -100,7 +100,11 @@ public class SaverManager : SearchableEditorWindow
         foreach (ComponentBase comp in components)
         {
 
-            gameObjectInfo += getComponentInfo(comp);
+            Type type = comp.GetType();
+
+            FieldInfo[] fields = type.GetFields(BindingFlags.Public| BindingFlags.Instance);
+
+            gameObjectInfo += getComponentInfo(comp, fields);
 
         }
 
@@ -108,7 +112,7 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
-    private static string getComponentInfo(ComponentBase comp)
+    private static string getComponentInfo(ComponentBase comp, FieldInfo[] initVariables)
     {
 
         string componentInfo = $@"{{
@@ -119,16 +123,22 @@ public class SaverManager : SearchableEditorWindow
             initializationVariables = {{
         ";
 
-        for(int i = 0; i < comp.getVarValues().Length; ++i)
+        for(int i = 0; i < initVariables.Length; ++i)
         {
 
-
+            componentInfo += $"\n {{ name = {initVariables[i].Name}, values = {initVariables[i].GetValue(comp)}, type0 = {initVariables[i].FieldType} }};";
 
         }
+
+        componentInfo += @"}
+
+        }";
 
         return componentInfo;
 
     }
+
+    private string FromSystemToCName()
 
     public int getId()
     {
