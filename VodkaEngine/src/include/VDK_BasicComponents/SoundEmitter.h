@@ -46,34 +46,38 @@ public:
     inline virtual Component *clone() const override { return new SoundEmitter(*this); }
 
     /**
-     * @brief Método que crea un canal por el que reproducir el sonido y lo comienza a reproducir, en caso de ya estar reproduciendose el sonido, se resetea,
-     * borrando la memoria dinámica necesaria
+     * @brief Metodo que crea un canal por el que reproducir el sonido y lo comienza a reproducir, 
+     * en caso de ya estar reproduciendose el sonido, se resetea,
+     * borrando la memoria dinamica necesaria
      * @return 
      */
     VDK_API void play();
 
     /**
-     * @brief Método que detiene la reproducción de un sonido sin liberar su memoria y con la posibilidad de reanudar un sonido pausado
+     * @brief Metodo que detiene la reproduccion de un sonido sin liberar su memoria 
+     * y con la posibilidad de reanudar un sonido pausado
      * @param paused Booleano que indica si se quiere pausaro reanudar
      * @return 
      */
     VDK_API void pause(bool paused);
 
     /**
-     * @brief Método que detiene la reproducción de un sonido liberando su memoria, no se puede recuperar su reproducción sin hacer de nuevo un play
+     * @brief Metodo que detiene la reproduccion de un sonido liberando su memoria, 
+     * no se puede recuperar su reproduccion sin hacer de nuevo un play
      * @return 
      */
     VDK_API void stop();
 
     /**
-     * @brief Método que setea el volumen con el que se quiere reproducir el sonido
+     * @brief Metodo que setea el volumen con el que se quiere reproducir el sonido
      * @param vol Volumen al que se quiere setar el volumen
      * @return 
      */
     VDK_API void setVolume(float vol);
 
     /**
-     * @brief Método quie retorna el volumen del canal asignado al sonido, devuelve -1 en caso de que no haya ningín canal asignado al audio
+     * @brief Metodo quie retorna el volumen del canal asignado al sonido, 
+     * devuelve -1 en caso de que no haya ningun canal asignado al audio
      * @return 
      */
     VDK_API float getVolume();
