@@ -41,8 +41,6 @@ public:
 
     inline virtual Component *clone() const override { return new AudioListener(*this); }
 
-    int getIndex();
-
 private:
     vdk_EC::Transform *_transform;
 

@@ -142,8 +142,8 @@ namespace vdk_sound {
         // METODOS DE EMITER Y LISTENER
 
         /**
-         * @brief Devuelve el indice del primer Listener libre que tiene fmod, si alcanzas el máximo
-         * número de listeners que permite utilizar fmod devuelve -1
+         * @brief Devuelve el indice del primer Listener libre que tiene fmod, si alcanzas el maximo
+         * numero de listeners que permite utilizar fmod devuelve -1
          * @return 
          */
         VDK_API int getNextListenerIndex();

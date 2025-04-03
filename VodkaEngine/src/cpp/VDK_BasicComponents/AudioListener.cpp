@@ -49,8 +49,3 @@ VDK_API void vdk_basic_components::AudioListener::initSerializedFields(
 {
     
 }
-
-int vdk_basic_components::AudioListener::getIndex()
-{
-    return _index;
-}

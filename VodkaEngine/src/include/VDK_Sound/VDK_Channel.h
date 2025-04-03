@@ -52,14 +52,14 @@ public:
     VDK_API float getChannelVolume();
 
     /**
-     * @brief Método que detiene la ejecución de un sonido y libera la memoria que utilizaba
+     * @brief Metodo que detiene la ejecución de un sonido y libera la memoria que utilizaba
      * @return 
      */
     VDK_API void stopChannel();
 
     /**
      * @brief Metodo que setea los valores necesarios para que fmod reproduzca un sonido tridimensional
-     * a partir de una posición y con una velocidad asignada.
+     * a partir de una posicion y con una velocidad asignada.
      * @param pos Posicion del objeto que emite el sonido
      * @param vel velocidad del objeto que emite el sonido
      * @return 
