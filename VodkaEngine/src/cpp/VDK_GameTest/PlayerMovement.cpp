@@ -15,6 +15,7 @@ void PlayerMovement::initSerializedFields(std::unordered_map<std::string, vdk_EC
 
 void PlayerMovement::onEnable()
 {
+    /*
     moveForwardActionIt =  vdk_input::InputManager::getInstance()
         ->getAction("MoveForward")
         ->suscribe(std::bind(&PlayerMovement::moveForward, this, std::placeholders::_1));
@@ -30,17 +31,20 @@ void PlayerMovement::onEnable()
     jumpActionIt = vdk_input::InputManager::getInstance()
         ->getAction("Jump")
         ->suscribe(std::bind(&PlayerMovement::jump, this, std::placeholders::_1));
+    */
 
     _direction = new vdk_Utils::Vektor3(0,0,0);
 }
 
 void PlayerMovement::onDisable()
 {
+    /*
     vdk_input::InputManager::getInstance()->getAction("MoveForward")->unsuscribe(moveForwardActionIt);
     vdk_input::InputManager::getInstance()->getAction("MoveBackwards")->unsuscribe(moveBackwardsActionIt);
     vdk_input::InputManager::getInstance()->getAction("MoveLeft")->unsuscribe(moveLeftActionIt);
     vdk_input::InputManager::getInstance()->getAction("MoveRight")->unsuscribe(moveRightActionIt);
     vdk_input::InputManager::getInstance()->getAction("Jump")->unsuscribe(jumpActionIt);
+    */
 }
 
 void PlayerMovement::awake()

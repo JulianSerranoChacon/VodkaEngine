@@ -17,7 +17,7 @@ void TestComponent::onEnable()
 
 	//inputManager->getAction("LefStick");
 
-    bindActionToFunc(*inputManager->getAction("LefStick"), &TestComponent::getAction, this);
+    //bindActionToFunc(*inputManager->getAction("LefStick"), &TestComponent::getAction, this);
 
 }
 

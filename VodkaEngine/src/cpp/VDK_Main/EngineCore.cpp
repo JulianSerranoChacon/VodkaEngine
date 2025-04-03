@@ -201,6 +201,7 @@ void EngineCore::runMainLoop()
         // agrega/quita objetos, actualiza las listas de las escenas, carga/descarga escenas ...
         refresh();
     }
+
 }
 
 void EngineCore::freeComponentFactory()
