@@ -58,7 +58,7 @@ void vdk_input::InputManager::close()
         }
         SDL_QuitSubSystem(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
         vdk_debug::log("Modulo de Input cerrado");
-        //SDL_Quit();
+        SDL_Quit();
         // liberaciones necesarias...
 
         delete _instance;
@@ -286,9 +286,9 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     // Salto
     Action jump = Action(Action::eActionType::BUTTON, "Jump");
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_SPACE, jump);
+    */
     // Raton
     Action look = Action(Action::eActionType::AXIS, "Look");
     getInstance()->_actionMap.bindAction(SDL_MOUSEMOTION, look);
-    */
 
 }
