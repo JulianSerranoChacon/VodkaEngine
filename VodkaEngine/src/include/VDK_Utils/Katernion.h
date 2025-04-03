@@ -10,9 +10,10 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include "Vektor.h"
+
 namespace vdk_Utils
 {
-class Vektor3;
 
 VDK_API class Katernion
 {
@@ -24,7 +25,7 @@ public:
     //@brief crea un quaternion a partir de un numero y un vector
     //@param e el valor de la parte real
     //@param vec el vector
-    Katernion(float e, Vektor3 vec);
+    Katernion(float e, vdk_Utils::Vektor3 vec);
 
     //@brief crea un quaternion a partir de cuatro numeros
     //@param e la parte real
@@ -59,6 +60,8 @@ public:
         return Katernion(_w * invNorm, -_x * invNorm, -_y * invNorm, -_z * invNorm);   
     }
 
+
+
     inline float getW() const 
     { 
         return _w;
@@ -79,7 +82,16 @@ public:
     /**
     * @brief Devuelve un Vektor3 de angulos
     */
-    Vektor3 toEuler();
+    vdk_Utils::Vektor3 toEuler();
+
+    // Multiplicar por vector3
+    inline vdk_Utils::Vektor3 operator*(const vdk_Utils::Vektor3& v) 
+    {
+        vdk_Utils::Vektor3 qv(_x, _y, _z);
+        vdk_Utils::Vektor3 uv = qv.cross(v);
+        vdk_Utils::Vektor3 uuv = qv.cross(uv);
+        return v + (uv * 2 * _w) + (uuv * 2);
+    }
 
 private:
     float _w, _x, _y, _z;

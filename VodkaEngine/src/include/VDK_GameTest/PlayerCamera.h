@@ -11,6 +11,7 @@ namespace vdk_EC
 class Transform;
 }
 
+
 /*
  * @brief Movimiento de camara en primera persona con el raton.
  */
@@ -33,8 +34,8 @@ public:
 private:
     vdk_EC::Transform *_transform;
 
-    float _sensitivityX = 0.001;
-    float _sensitivityY = 0.001;
+    float _sensitivityX = 0.3;
+    float _sensitivityY = 0.003;
 
     vdk_input::Action::ActionCallList::iterator lookActionIt;
     vdk_input::Action::ActionCallList::iterator escActionIt;

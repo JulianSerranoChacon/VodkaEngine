@@ -23,7 +23,7 @@ Scene = {
                     initializationVariables = {
                         { name = "nearClipDistance", value = 5, type0="int"},
                         { name = "farClipDistance", value = 999999, type0="int"},
-                        { name = "fov", value = 90, type0="int"}
+                        { name = "fov", value = 70, type0="int"}
                     }
                 },
                 {

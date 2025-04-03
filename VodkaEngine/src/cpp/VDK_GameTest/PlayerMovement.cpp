@@ -38,16 +38,17 @@ void PlayerMovement::awake()
 
 void PlayerMovement::update()
 {
-    vdk_Utils::Vektor3 nextPos = _transform->getAbsolutePosition() + ((*_direction) * _movementSpeed);
+    vdk_Utils::Vektor3 nextPos = _transform->getAbsolutePosition() + 
+        ((*_direction) * _movementSpeed);
     _transform->setAbsolutePosition(nextPos);
-
-    
 }
 
 void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 {
-    _direction->setX(std::get<vdk_input::Action::StickStatus>(context.stick).x);
-    _direction->setZ(-std::get<vdk_input::Action::StickStatus>(context.stick).y);
+    float xInput = std::get<vdk_input::Action::StickStatus>(context.stick).x;
+    float yInput = std::get<vdk_input::Action::StickStatus>(context.stick).y;
+
+    *_direction = ((_transform->forward() * yInput) + (_transform->right() * xInput));
 }
 
 void PlayerMovement::jump(const vdk_input::Action::ActionContext &context)

@@ -81,6 +81,8 @@ void Transform::lookAt(const vdk_Utils::Vektor3 target)
     _rotation = vdk_Utils::Katernion(cos(halfAngle), axis.getX() * s, axis.getY() * s, axis.getZ() * s);
 }
 
+
+/*
 VDK_API vdk_Utils::Vektor3 Transform::forward()
 {
     vdk_Utils::Vektor3 rot = _rotation.toEuler();
@@ -114,8 +116,24 @@ VDK_API vdk_Utils::Vektor3 Transform::up()
 
     return up;
 }
+*/
 
-  void Transform::addChild(GameObject *g)
+VDK_API vdk_Utils::Vektor3 Transform::forward()
+{
+    return _rotation * vdk_Utils::Vektor3(0, 0, -1);
+}
+
+VDK_API vdk_Utils::Vektor3 Transform::up()
+{
+    return _rotation * vdk_Utils::Vektor3(0, 1, 0);
+}
+
+VDK_API vdk_Utils::Vektor3 Transform::right()
+{
+    return _rotation * vdk_Utils::Vektor3(1, 0, 0);
+}
+
+void Transform::addChild(GameObject *g)
 {
     if(g != nullptr)
     {

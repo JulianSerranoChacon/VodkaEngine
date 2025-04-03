@@ -1,13 +1,15 @@
 #include "PlayerCamera.h"
 
 #include <iostream>
+#include <algorithm>
 
 #include "VDK_Input/InputManager.h"
 #include "VDK_Debug/DebugMain.h"
 #include "VDK_EC/Scene.h"
 #include "VDK_BasicComponents/CameraComponent.h"
-#include "VDK_EC/Transform.h"
 #include "VDK_Utils/Katernion.h"
+#include "VDK_Utils/Vektor.h"
+#include "VDK_EC/Transform.h"
 
 
 void PlayerCamera::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
@@ -47,12 +49,25 @@ void PlayerCamera::update()
 
 void PlayerCamera::look(const vdk_input::Action::ActionContext &context)
 {
-    vdk_Utils::Katernion yaw =
-        vdk_Utils::Katernion((-context.mouse.relY * _sensitivityY), vdk_Utils::Vektor3(1, 0, 0));
-    vdk_Utils::Katernion pitch = 
-        vdk_Utils::Katernion((-context.mouse.relX * _sensitivityX), vdk_Utils::Vektor3(0, 1, 0));
+    float yawAmount = (-context.mouse.relX * _sensitivityX);
+    float pitchAmount = (-context.mouse.relY * _sensitivityY);
+    // limitamos pitch para evitar flip de camara
+    pitchAmount = std::clamp(pitchAmount, -85.0f, 85.0f);
 
-    vdk_Utils::Katernion newRot = (yaw * _transform->getAbsoluteRotation()) * pitch;
+    vdk_Utils::Katernion currentRot = _transform->getAbsoluteRotation();
+    
+    // aplicar yaw global
+    vdk_Utils::Katernion yawRotation(0.0f, yawAmount, 0.0f);
+    vdk_Utils::Katernion newRot = (_transform->getAbsoluteRotation() * yawRotation);
+
+    /*
+    // aplicar ahora la rotacion local del pitch
+    */
+    /*
+    vdk_Utils::Vektor3 localRight = vdk_Utils::Vektor3(1.0f, 0.0f, 0.0f);
+    vdk_Utils::Katernion pitchRotation(pitchAmount, localRight);
+    newRot = newRot * pitchRotation;
+    */
 
     if(locked)
         _transform->setAbsoluteRotation(newRot);
