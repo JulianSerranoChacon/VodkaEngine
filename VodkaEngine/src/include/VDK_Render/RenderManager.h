@@ -79,6 +79,9 @@ public:
     //@brief renderiza un �nico frame
     VDK_API void renderFrame();
 
+    //@brief bloquea el ratón y lo oculta y lo desbloquea si se vuelve a llamar
+    VDK_API bool toggleLockMouse();
+
     //@brief pasa de vektor a vector de ogre
     //@param v vektor a convertir
     VDK_API inline static const Ogre::Vector3& vektorToOgre(vdk_Utils::Vektor3 v)
@@ -136,6 +139,7 @@ private:
     Window *_mainWindow; /**< Ventana SDL */
     Ogre::RenderWindow *_mainOgreWindow; /**< Ventana Ogre */
         
+    bool lockedMouse = false;
 
     VDK_API static RenderManager *instance;
 };

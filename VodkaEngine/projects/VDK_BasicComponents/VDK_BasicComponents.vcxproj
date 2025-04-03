@@ -97,16 +97,20 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\AudioListener.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsMain.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\CameraComponent.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\LightComponent.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\RenderObject.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\SoundEmitter.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\AudioListener.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\BasicComponentsMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\CameraComponent.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\LightComponent.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\RenderObject.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\SoundEmitter.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
@@ -114,6 +118,9 @@
     </ProjectReference>
     <ProjectReference Include="..\VDK_Render\VDK_Render.vcxproj">
       <Project>{4b177e12-0fba-4727-965d-b98a506078c0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Sound\VDK_Sound.vcxproj">
+      <Project>{3cddbc0e-f926-4172-a96d-f4a85627f604}</Project>
     </ProjectReference>
     <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
       <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>

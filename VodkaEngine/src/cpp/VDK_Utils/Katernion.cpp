@@ -32,6 +32,25 @@ Katernion::Katernion(float roll, float pitch, float yaw)
     _z = cr * cp * sy - sr * sp * cy;
 }
 
+Vektor3 Katernion::toEuler()
+{
+    Vektor3 euler;
+
+    double sin = 2 * (_w * _x + _y * _z);
+    double cos = 1 - 2 * (_w * _x + _y * _z);
+    euler.setX(atan2(sin, cos));
+
+    sin = sqrt(1 + 2 * (_w * _y + _x * _z));
+    cos = sqrt(1 - 2 * (_w * _y + _x * _z));
+    euler.setY(2 * atan2(sin, cos) - M_PI / 2);
+
+    sin = 2 * (_w * _z + _y * _x);
+    cos = 1 - 2 * (_w * _z + _y * _x);
+    euler.setZ(atan2(sin, cos));
+
+    return euler;
+}
+
 //physx::PxQuat Katernion::toPhysixQuat()
 //{
 //    return physx::PxQuat(_x, _y, _z, _e);

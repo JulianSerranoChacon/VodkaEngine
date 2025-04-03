@@ -298,7 +298,9 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_SPACE, jump);
     // Raton
     Action look = Action(Action::eActionType::AXIS, "Look");
-    getInstance()->_actionMap.bindAction(SDL_MOUSEMOTION, look);
+    getInstance()->_actionMap.bindAction(look);
+    Action escape = Action(Action::eActionType::BUTTON, "Escape");
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_ESCAPE, escape);
 
 
 }

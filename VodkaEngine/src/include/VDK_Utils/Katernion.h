@@ -40,7 +40,7 @@ public:
     Katernion(float roll, float pitch, float yaw);
 
 
-    const inline Katernion operator*(const Katernion other) 
+    inline Katernion operator*(const Katernion& other) 
     { 
         //esto es largo de cojones asiq vais a tener q confiar en mi
         return Katernion(_w * other._w - _x * other._x - _y * other._y - _z * other._z, //e
@@ -75,6 +75,11 @@ public:
     { 
         return _z;
     }
+
+    /**
+    * @brief Devuelve un Vektor3 de angulos
+    */
+    Vektor3 toEuler();
 
 private:
     float _w, _x, _y, _z;

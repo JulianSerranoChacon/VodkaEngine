@@ -1,6 +1,7 @@
 #include "Transform.h"
 #include "GameObject.h"
 #include "Scene.h"
+#include <cmath>
 
 namespace vdk_EC
 {
@@ -78,6 +79,40 @@ void Transform::lookAt(const vdk_Utils::Vektor3 target)
     float s = sin(halfAngle);
 
     _rotation = vdk_Utils::Katernion(cos(halfAngle), axis.getX() * s, axis.getY() * s, axis.getZ() * s);
+}
+
+VDK_API vdk_Utils::Vektor3 Transform::forward()
+{
+    vdk_Utils::Vektor3 rot = _rotation.toEuler();
+
+    vdk_Utils::Vektor3 forward;
+
+    rot.setX(rot.getX() * 3.14 / 180);
+    rot.setY(rot.getY() * 3.14 / 180);
+    rot.setZ(rot.getZ() * 3.14 / 180);
+
+    forward.setX(cos(rot.getY()));
+    forward.setY(-tan(rot.getX()));
+    forward.setZ(-sin(rot.getY()));
+
+    return forward;
+}
+
+VDK_API vdk_Utils::Vektor3 Transform::up()
+{
+    vdk_Utils::Vektor3 rot = _rotation.toEuler();
+
+    vdk_Utils::Vektor3 up;
+
+    rot.setX(rot.getX() * 3.14 / 180);
+    rot.setY(rot.getY() * 3.14 / 180);
+    rot.setZ(rot.getZ() * 3.14 / 180);
+
+    up.setX(sin(rot.getX()));
+    up.setY(cos(rot.getX()) * cos(rot.getZ()));
+    up.setZ(cos(rot.getX()) * sin(rot.getZ()));
+
+    return up;
 }
 
   void Transform::addChild(GameObject *g)
