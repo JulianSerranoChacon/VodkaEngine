@@ -8,18 +8,18 @@
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
-#else // Si estamos usando la DLL (vamos a importar sus funciones)
+#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
 #include <SDL_gamecontroller.h>
 
+#include "Action.h"
 #include "ActionMap.h"
 
-// #define bindActionToFunc(Act, func) Act.suscribe(std::bind(func, this, std::placeholders::_1))
+// #define bindActionToFunc(Act, func) Act.suscribe(std::bind(func, , std::placeholders::_1))
 
 // atajo para vincular una accion a una funcion
-#define bindActionToFunc(Act, func, context) (Act).suscribe(std::bind(func, context, std::placeholders::_1))
 
 namespace Ogre
 {
@@ -42,7 +42,7 @@ struct Action::ActionContext;
  * @details Inputs como el teclado, el raton o el mando se procesaran atraves de un ActionMap
  * mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a
  * otros sistemas para responder ante la informacion del evento
- * 
+ *
  * @sa Action, ActionMap
  *
  */
@@ -88,24 +88,6 @@ public:
      */
     VDK_API Action *getAction(const std::string &name);
 
-    // void bindAction(SDL_GameControllerButton button, Action &&action);
-
-    // Funcion de prueba de tecla H
-    void hello(const Action::ActionContext &);
-
-    // Funcion de prueba de stick izquierdo
-    void stickTest(const Action::ActionContext &);
-
-    // Funcion de prueba de boton izquierdo del raton
-    void mouseTest(const Action::ActionContext &);
-
-    // funcion de prueba de boton A del mando
-    void controllerButtonTest(const Action::ActionContext &);
-
-    void testSound(const Action::ActionContext &);
-
-    void testMouse(const Action::ActionContext &);
-
     /**
      * @brief Enlaza una accion a una tecla indicado por key
      * @param key Tecla a enlazar
@@ -145,7 +127,32 @@ public:
      */
     VDK_API bool bindAction(const std::string &name);
 
-    VDK_API void generateDefaultActionMap();
+    /**
+     * @brief Crea en el mapa de acciones una accion con el tipo y nombre indicado
+     * @param type Tipo de procesamiento de la accion
+     * @param name Nombre de la accion
+     * @return
+     */
+    VDK_API vdk_input::Action *addAction(vdk_input::Action::eActionType type,
+                                         const std::string &name);
+
+    /**
+     * @brief Vincula una funcion a una accion para que la accion llame a la funcion
+     * @param name Nombre de la accion
+     * @param func Encapsulacion de la funcion a llamar
+     * @return 
+     */
+    VDK_API void bindActionToFunc(const std::string &name,
+                                  const vdk_input::Action::ActionCall &func);
+
+    /**
+     * @brief Vincula una funcion a una accion para que la accion deje de llamar a la funcion
+     * @param name Nombre de la accion
+     * @param func Encapsulacion de la funcion que se quiere desvincular
+     * @return 
+     */
+    VDK_API void unbindActionToFunc(const std::string &name,
+                                    const vdk_input::Action::ActionCall &func);
 
 private:
     InputManager() = default;
@@ -174,6 +181,21 @@ private:
     vdk_render::Window *_currentWindow;
 };
 
+/**
+@brief Macro empleada para asociar una funcion a una Accion determinada
+@param ActionName nombre de la accion a buscar
+@param func puntero a la funcion que enlazar
+@param context puntero a la instancia de la clase que tiene la funcion a llamar
+*/
+#define bindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->bindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1))
+
+/**
+@brief Macro empleada para desasociar una funcion a una Accion determinada
+@param ActionName nombre de la accion a buscar
+@param func puntero a la funcion que enlazar
+@param context puntero a la instancia de la clase que tiene la funcion a llamar
+*/
+#define unbindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->unbindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1))
 } // namespace vdk_input
 
 #endif

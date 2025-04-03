@@ -20,13 +20,15 @@
 
 namespace vdk_input
 {
+
+class InputManager;
 class ActionMap;
 
 /**
  * @brief Clase que almacena el concepto accion
  * 
  * Una accion relaciona una serie de inputs (Esto se hara mediante uno o varios hashmaps) con una
- * serie de callbacks
+ * serie de callbacks que seran notificados cuando un input cambie su estado
  */
 class Action
 {
@@ -87,6 +89,9 @@ public:
         float y=0.0f;
     };
 
+    /**
+     * @brief Representacion de las teclas que se usaran como un stick
+     */
     struct KeyAxis
     {
         SDL_Scancode up = SDL_Scancode::SDL_NUM_SCANCODES;
@@ -174,18 +179,25 @@ public:
     void updateCalls();
 
     /**
-     * @brief aniade una funcion a la lista de callbacks
-     * @param iterador a la lista de funciones asociadas se recomienda conservar iterador para
-     * liberar la funcion asociada a la accion
+     * @brief anyade una funcion a la lista de callbacks
+     * @param call Encapsulacion de la funcion a enlazar
      */
-    VDK_API ActionCallList::iterator suscribe(ActionCall call);
+    VDK_API void suscribe(ActionCall call);
 
     /**
-     * @brief libera la funcion a la lista de callbacks
-     * @param it Iterador a la lista de funciones de la accion
+     * @brief Elimina una funcion de la lista de callbacks
+     * @param call Encapsulacion de la funcion
      */
-    VDK_API void unsuscribe(vdk_input::Action::ActionCallList::iterator);
+    VDK_API void unsuscribe(ActionCall call);
 
+    /**
+     * @brief Determina las teclas que se usaran para procesar el teclado como si fuera un joystick2D
+     * @param up 
+     * @param down 
+     * @param left 
+     * @param right 
+     * @note Esta funcion es util si la accion se procesa como AXIS y tiene enlazadas las teclas que se van a usar en el ActionMap donde este
+     */
     VDK_API void setKeyAxis(SDL_Scancode up, SDL_Scancode down, SDL_Scancode left, SDL_Scancode right);
 
 private:
@@ -233,6 +245,8 @@ private:
 
 
     KeyAxis _keyAxis;
+
+    friend vdk_input::InputManager;
 };
 } // namespace vdk_input
 

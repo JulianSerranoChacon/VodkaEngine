@@ -2,23 +2,23 @@
 
 #include <iostream>
 
-#include "VDK_Input/InputManager.h"
-#include "VDK_EC/Transform.h"
-#include "VDK_Utils/Vektor.h"
 #include "VDK_Debug/DebugMain.h"
+#include "VDK_EC/Transform.h"
+#include "VDK_Input/InputManager.h"
+#include "VDK_Utils/Vektor.h"
 
-
-
-void PlayerMovement::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+void PlayerMovement::initSerializedFields(
+    std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
-
 }
 
 void PlayerMovement::onEnable()
 {
-    moveActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("Move")
-        ->suscribe(std::bind(&PlayerMovement::move, this, std::placeholders::_1));
+    // moveActionIt = vdk_input::InputManager::getInstance()->getAction("Move")->suscribe(
+    //     std::bind(&PlayerMovement::move, this, std::placeholders::_1));
+
+    bindInputActionToFunc("Move", &PlayerMovement::move, this);
+
     /*
     moveForwardActionIt =  vdk_input::InputManager::getInstance()
         ->getAction("MoveForward")
@@ -37,13 +37,13 @@ void PlayerMovement::onEnable()
         ->suscribe(std::bind(&PlayerMovement::jump, this, std::placeholders::_1));
     */
 
-    _direction = new vdk_Utils::Vektor3(0,0,0);
+    _direction = new vdk_Utils::Vektor3(0, 0, 0);
 }
 
 void PlayerMovement::onDisable()
 {
-    vdk_input::InputManager::getInstance()->getAction("Move")->unsuscribe(moveActionIt);
-
+    //vdk_input::InputManager::getInstance()->getAction("Move")->unsuscribe( std::bind(&PlayerMovement::move, this, std::placeholders::_1));
+    unbindInputActionToFunc("Move", &PlayerMovement::move, this);
     /*
     vdk_input::InputManager::getInstance()->getAction("MoveForward")->unsuscribe(moveForwardActionIt);
     vdk_input::InputManager::getInstance()->getAction("MoveBackwards")->unsuscribe(moveBackwardsActionIt);
@@ -60,26 +60,17 @@ void PlayerMovement::awake()
 
 void PlayerMovement::update()
 {
-    
-    std::cout << (_transform->getAbsolutePosition() + ((*_direction) * _movementSpeed)).getX()
-              << " "
-              << (_transform->getAbsolutePosition() + ((*_direction) * _movementSpeed)).getZ()
-              << "\n";
     _transform->setAbsolutePosition(_transform->getAbsolutePosition() +
                                     ((*_direction) * _movementSpeed));
-
-    
 }
 
 void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 {
-    //std::cout << "X: " << std::get<vdk_input::Action::StickStatus>(context.stick).x << " Y: ";
-    //std::cout << std::get<vdk_input::Action::StickStatus>(context.stick).y << "\n";
-
+    // std::cout << "X: " << std::get<vdk_input::Action::StickStatus>(context.stick).x << " Y: ";
+    // std::cout << std::get<vdk_input::Action::StickStatus>(context.stick).y << "\n";
 
     _direction->setX(-std::get<vdk_input::Action::StickStatus>(context.stick).x);
     _direction->setZ(-std::get<vdk_input::Action::StickStatus>(context.stick).y);
-
 }
 
 void PlayerMovement::jump(const vdk_input::Action::ActionContext &context)

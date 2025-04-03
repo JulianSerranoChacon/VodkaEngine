@@ -10,6 +10,7 @@
 #include "VDK_Debug/DebugMain.h"
 #include "VDK_EC/Transform.h"
 #include "VDK_GameTest/TestComponent.h"
+#include "VDK_Input/InputManager.h"
 
 namespace vdk_basic_components
 {
@@ -26,5 +27,6 @@ void registerEngineComponents()
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::RenderObject>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::CameraComponent>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::LightComponent>();
+
 }
 } // namespace vdk_basic_components
