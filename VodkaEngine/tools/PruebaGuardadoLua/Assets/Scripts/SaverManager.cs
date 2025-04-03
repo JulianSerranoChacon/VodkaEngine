@@ -5,11 +5,11 @@ using UnityEngine.SceneManagement;
 using UnityEditor;
 using System.IO;
 
-public class SaverManager : Editor
+public class SaverManager : SearchableEditorWindow
 {
 
     [SerializeField]
-    private string _savePath = "Assets/DefaultData/DefaultSave.lua";
+    private static string _savePath = "Assets/DefaultData/DefaultSave.lua";
 
     private static int _idIndex = 0;
 
@@ -18,7 +18,8 @@ public class SaverManager : Editor
     [MenuItem("VodkaEngine/Exportar escena a Lua")]
     private static void createLuaFile()
     {
-
+        //Pedir el path del archivo lua al usuario
+        _savePath = EditorUtility.SaveFilePanel("Guardar la escena .lua en...", "Assets/VdkScenes", "vdkScene", "lua");
         getGameObjects();
         initGameObjectsAndComponents();
         testGetId();
