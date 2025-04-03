@@ -76,6 +76,11 @@ public:
         return _z;
     }
 
+    /**
+    * @brief Devuelve un Vektor3 de angulos
+    */
+    Vektor3 toEuler();
+
 private:
     float _w, _x, _y, _z;
 
