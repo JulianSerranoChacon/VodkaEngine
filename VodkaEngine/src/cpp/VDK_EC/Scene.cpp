@@ -17,23 +17,45 @@ namespace vdk_EC {
 		_compTypeDataList.resize((int)CompType::TYPES_COUNT);
 	}
 
+        /**
+		* @note 
+		*/
 	Scene::~Scene()
 	{
 		//borrar todos los elementos de la escena
 
 		//TODO: cambiar borrado para que use la component factory
 
+		//NOTA: FLUSHEAR LAS LISTAS PARA QUE LOS COMPONENTES ESTEN EN LA LISTA ADECUADA
+
+
 		//borrar los componentes
 		for (auto& it : _compTypeDataList) {
 
 			for (auto& comp : it.enabledComponents) {
+
+				//si el componente esta activado, llamo al onDisable
+                comp.second->onDisable();
+
+				//llamar al onDestroy
+                comp.second->onDestroy();
+
 				delete comp.second;
 			}
 
 			for (auto& comp : it.disabledComponents) {
+
+
+				//si el componente esta desactivado, solo se llama a onDestrot
+
+				// llamar al onDestroy
+                comp.second->onDestroy();
+
 				delete comp.second;
 			}
 
+
+			//deberia estar vacio
 			for (auto& comp : it.newComponents) {
 				delete comp;
 			}

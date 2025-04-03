@@ -288,6 +288,7 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_D,stick);
 
 
+    /*
     // Bindings demo (pasar a lectura de fichero de texto)
     // Movimiento
     Action moveL = Action(Action::eActionType::BUTTON, "MoveLeft");
@@ -301,8 +302,13 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     // Salto
     Action jump = Action(Action::eActionType::BUTTON, "Jump");
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_SPACE, jump);
+    */
     // Raton
     Action look = Action(Action::eActionType::AXIS, "Look");
     getInstance()->_actionMap.bindAction(SDL_MOUSEMOTION, look);
 
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_W,stick);
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_S,stick);
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_A,stick);
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_D,stick);
 }

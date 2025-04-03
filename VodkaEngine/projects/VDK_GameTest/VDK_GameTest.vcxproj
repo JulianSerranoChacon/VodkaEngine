@@ -106,6 +106,9 @@
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\TestComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
+      <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
       <Project>{3e17c880-2cb5-4cbf-8d83-f51b86f4b22c}</Project>
     </ProjectReference>
