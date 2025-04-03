@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class TestComponent : ComponentBase
 {
@@ -11,9 +12,9 @@ public class TestComponent : ComponentBase
 
     public string hola = "Hola";
 
-    public float[] pruebaVector = { 10, 45, 6 };
+    public float[] pruebaVector_vector = { 10, 45, 6 };
 
-    public PairKeyValue<float>[] pruebaMap = { 
+    private PairKeyValue<float>[] pruebaMap = { 
         new PairKeyValue<float>("ey", 67), 
         new PairKeyValue<float>("que", 68), 
         new PairKeyValue<float>("tal", 69) 
