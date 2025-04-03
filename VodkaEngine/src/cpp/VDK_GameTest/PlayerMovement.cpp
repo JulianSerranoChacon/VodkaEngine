@@ -71,6 +71,12 @@ void PlayerMovement::update()
     
 }
 
+void PlayerMovement::onDestroy()
+{
+    delete _direction;
+    vdk_debug::log("PlayerMovement destroyed\n");
+}
+
 void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 {
     //std::cout << "X: " << std::get<vdk_input::Action::StickStatus>(context.stick).x << " Y: ";
