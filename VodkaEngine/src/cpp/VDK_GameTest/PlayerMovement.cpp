@@ -5,6 +5,7 @@
 #include "VDK_Input/InputManager.h"
 #include "VDK_EC/Transform.h"
 #include "VDK_Utils/Vektor.h"
+#include "VDK_Debug/DebugMain.h"
 
 
 
@@ -15,6 +16,9 @@ void PlayerMovement::initSerializedFields(std::unordered_map<std::string, vdk_EC
 
 void PlayerMovement::onEnable()
 {
+    moveActionIt = vdk_input::InputManager::getInstance()
+        ->getAction("Move")
+        ->suscribe(std::bind(&PlayerMovement::move, this, std::placeholders::_1));
     /*
     moveForwardActionIt =  vdk_input::InputManager::getInstance()
         ->getAction("MoveForward")
@@ -38,6 +42,8 @@ void PlayerMovement::onEnable()
 
 void PlayerMovement::onDisable()
 {
+    vdk_input::InputManager::getInstance()->getAction("Move")->unsuscribe(moveActionIt);
+
     /*
     vdk_input::InputManager::getInstance()->getAction("MoveForward")->unsuscribe(moveForwardActionIt);
     vdk_input::InputManager::getInstance()->getAction("MoveBackwards")->unsuscribe(moveBackwardsActionIt);
@@ -54,35 +60,26 @@ void PlayerMovement::awake()
 
 void PlayerMovement::update()
 {
-    std::cout << (*_direction).getX() << "\n";
+    
+    std::cout << (_transform->getAbsolutePosition() + ((*_direction) * _movementSpeed)).getX()
+              << " "
+              << (_transform->getAbsolutePosition() + ((*_direction) * _movementSpeed)).getZ()
+              << "\n";
     _transform->setAbsolutePosition(_transform->getAbsolutePosition() +
                                     ((*_direction) * _movementSpeed));
+
     
 }
 
-void PlayerMovement::moveForward(const vdk_input::Action::ActionContext &context)
+void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 {
-    if(std::get<bool>(context.pressed))
-        _direction->setZ(-1);
-    else 
-        _direction->setZ(0);
+    //std::cout << "X: " << std::get<vdk_input::Action::StickStatus>(context.stick).x << " Y: ";
+    //std::cout << std::get<vdk_input::Action::StickStatus>(context.stick).y << "\n";
 
-}
 
-void PlayerMovement::moveBackwards(const vdk_input::Action::ActionContext &context)
-{
-    if(std::get<bool>(context.pressed))
-        _direction->setZ(1);
-    else
-        _direction->setZ(0);
-}
+    _direction->setX(-std::get<vdk_input::Action::StickStatus>(context.stick).x);
+    _direction->setZ(-std::get<vdk_input::Action::StickStatus>(context.stick).y);
 
-void PlayerMovement::moveLeft(const vdk_input::Action::ActionContext &context)
-{
-}
-
-void PlayerMovement::moveRight(const vdk_input::Action::ActionContext &context)
-{
 }
 
 void PlayerMovement::jump(const vdk_input::Action::ActionContext &context)
