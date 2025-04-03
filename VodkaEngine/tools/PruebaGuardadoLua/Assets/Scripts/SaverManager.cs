@@ -126,8 +126,15 @@ public class SaverManager : SearchableEditorWindow
 
         for(int i = 0; i < initVariables.Length; ++i)
         {
+            if (initVariables[i].GetValue(comp) is IEnumerable enumerable && !(initVariables[i].GetValue(comp) is string))
+            {
 
-            sb.AppendLine($"\n                    {{ name = {initVariables[i].Name}, values = {initVariables[i].GetValue(comp)}, type0 = {FromSystemToCName(initVariables[i].FieldType)} }};");
+            }
+            else
+            {
+                sb.AppendLine($"\n                    {{ name = {initVariables[i].Name}, values = {initVariables[i].GetValue(comp)}, type0 = {FromSystemToCName(initVariables[i].FieldType)} }};");
+            }
+            
 
         }
 
