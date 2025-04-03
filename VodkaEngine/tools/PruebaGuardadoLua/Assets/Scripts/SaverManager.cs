@@ -138,7 +138,22 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
-    private string FromSystemToCName()
+    private string FromSystemToCName(Type type)
+    {
+        string result = "";
+
+        switch(type)
+        {
+
+            case Type t when t == typeof(int):
+                result = "int";
+                break;
+
+        }
+
+        return result;
+
+    }
 
     public int getId()
     {
