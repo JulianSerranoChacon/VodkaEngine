@@ -50,8 +50,12 @@ VDK_API class CameraComponent : public vdk_EC::Component
 public:
     //@brief Cambia la amplitud de la cámara
     //@param newFov el nuevo valor en grados
-    void changeFov(int newFov);
+    VDK_API void changeFov(int newFov);
     
+    //@brief alterna entre ocultar el mouse y bloquearlo en mtiad de pantalla y liberarlo
+    //@return devuelve si esta bloqueado o no
+    VDK_API bool toggleLockMouse();
+
     void awake() override;
 
     void start() override;
@@ -62,6 +66,7 @@ public:
     //void onEnable() override;
 
     //void onDisable() override;
+
 
     void onDestroy() override;
 
