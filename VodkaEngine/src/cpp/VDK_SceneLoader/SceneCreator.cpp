@@ -49,7 +49,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 
     // Primero se recorre los datos deserializados
 
-    for(GameObjectData GOD : _deserializedData->gameObjects)
+    for(GameObjectData& GOD : _deserializedData->gameObjects)
     {
         // Se van a�adiendo los gameObjects vacios a la escena
         vdk_EC::GameObject *auxGO = _currentScene->addGameObject();
@@ -58,7 +58,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 
         _currentScene->setActiveWithoutOnEnableOnDisable(auxGO, GOD.isActive);
 
-        for(ComponentData CD : GOD.components)
+        for(ComponentData& CD : GOD.components)
         {
 
             vdk_EC::Component *auxComp = _currentScene->addComponent(CD.className, auxGO, false);
