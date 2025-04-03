@@ -7,6 +7,7 @@
 #include "VDK_BasicComponents/CameraComponent.h"
 #include "VDK_BasicComponents/LightComponent.h"
 #include "VDK_BasicComponents/SoundEmitter.h"
+#include "VDK_BasicComponents/AudioListener.h"
 #include "VDK_BasicComponents/RenderObject.h"
 #include "VDK_Debug/DebugMain.h"
 #include "VDK_EC/Transform.h"
@@ -29,5 +30,6 @@ void registerEngineComponents()
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::CameraComponent>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::LightComponent>();
 	vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::SoundEmitter>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::AudioListener>();
 }
 } // namespace vdk_basic_components
