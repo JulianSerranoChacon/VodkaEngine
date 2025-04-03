@@ -211,7 +211,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 972250736}
-  - component: {fileID: 972250737}
   m_Layer: 0
   m_Name: Test
   m_TagString: Untagged
@@ -235,23 +234,6 @@ Transform:
   - {fileID: 1312160747}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 45.905, z: 0}
---- !u!114 &972250737
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 972250734}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
-  parent: {fileID: 0}
-  position: {x: -1.06, y: 3.66, z: 2.61}
-  rotation: {x: -0, y: 0.38996783, z: -0, w: 0.9208285}
-  scale: {x: 1, y: 1, z: 1}
 --- !u!1 &1312160746
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,7 +315,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   vdk_type: vdk_basic_components
-  parent: {fileID: 972250737}
+  parent: {fileID: 0}
   position: {x: 10.59, y: -0.00000023841858, z: 5.2500014}
   rotation: {x: -0.1374, y: 0.0332821, z: 0.2330554, w: 0.96213245}
   scale: {x: 1, y: 1, z: 1}

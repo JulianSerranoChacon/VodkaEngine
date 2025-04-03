@@ -6,6 +6,7 @@ using UnityEditor;
 using System.IO;
 using System.Reflection;
 using System;
+using System.Text;
 
 public class SaverManager : SearchableEditorWindow
 {
@@ -65,35 +66,35 @@ public class SaverManager : SearchableEditorWindow
     private static void saveDataIntoLuaFile()
     {
 
-        string luaSave = @"Scene = {
-            GameObjects = {
-            ";
+        StringBuilder sb = new StringBuilder();
 
+        sb.AppendLine("Scene = {");
+        sb.AppendLine("    GameObjects = {");
         
         foreach(GameObject go in _sceneGameObjects)
         {
-            luaSave += addGameObjectInfo(go);
+            sb.AppendLine(addGameObjectInfo(go));
         }
 
-        luaSave += @"}
+        sb.AppendLine("    }");
+        sb.AppendLine("}");
 
-        }";
-
-        Debug.Log(luaSave);
+        Debug.Log(sb.ToString());
 
     }
 
     private static string addGameObjectInfo(GameObject go)
     {
+
+        StringBuilder sb = new StringBuilder();
+
         GameObjectInfo goInfo = go.GetComponent<GameObjectInfo>();
 
-        string gameObjectInfo = $@"{{ 
-            name = {goInfo.getName()},
-            isActive = {goInfo.getActive()},
-            id = {goInfo.getId()},
-            
-            Components = {{
-        ";
+        sb.AppendLine("        {");
+        sb.AppendLine($"           name = {goInfo.getName()},");
+        sb.AppendLine($"           isActive = {goInfo.getActive()},");
+        sb.AppendLine($"           id = {goInfo.getId()},");
+        sb.AppendLine($"           Components = {{");
 
         ComponentBase[] components = go.GetComponents<ComponentBase>();
 
@@ -104,54 +105,69 @@ public class SaverManager : SearchableEditorWindow
 
             FieldInfo[] fields = type.GetFields(BindingFlags.Public| BindingFlags.Instance);
 
-            gameObjectInfo += getComponentInfo(comp, fields);
+            sb.AppendLine(getComponentInfo(comp, fields));
 
         }
 
-        return gameObjectInfo;
+        return sb.ToString();
 
     }
 
     private static string getComponentInfo(ComponentBase comp, FieldInfo[] initVariables)
     {
 
-        string componentInfo = $@"{{
+        StringBuilder sb = new StringBuilder();
 
-            className = {comp.getClassName()},
-            isEnable = {comp.getEnable()},
-            id = {comp.getId()},
-            initializationVariables = {{
-        ";
+        sb.AppendLine("                {");
+        sb.AppendLine($"                   className = {comp.getClassName()},");
+        sb.AppendLine($"                   isEnable = {comp.getEnable()},");
+        sb.AppendLine($"                   id = {comp.getId()},");
+        sb.AppendLine($"                   initializationVariables = {{");
 
         for(int i = 0; i < initVariables.Length; ++i)
         {
 
-            componentInfo += $"\n {{ name = {initVariables[i].Name}, values = {initVariables[i].GetValue(comp)}, type0 = {initVariables[i].FieldType} }};";
+            sb.AppendLine($"\n                    {{ name = {initVariables[i].Name}, values = {initVariables[i].GetValue(comp)}, type0 = {FromSystemToCName(initVariables[i].FieldType)} }};");
 
         }
 
-        componentInfo += @"}
+        sb.AppendLine("                }");
+        sb.AppendLine("            }");
 
-        }";
 
-        return componentInfo;
+        return sb.ToString();
 
     }
 
-    private string FromSystemToCName(Type type)
+    private static string FromSystemToCName(Type type)
     {
-        string result = "";
+        //Hay tipos que no se asegura que vayan a ser utilizados ya que no hay una declaracion como tal en C#, en caso de que el usuario necesite si o si dichos 
+        //tipos debera meterse en el fichero .lua el mismo y hardcodearlos.
 
         switch(type)
         {
-
-            case Type t when t == typeof(int):
-                result = "int";
-                break;
+            case Type t when t == typeof(bool): return "bool";
+            case Type t when t == typeof(char): return "char";
+            case Type t when t == typeof(sbyte): return "sbyte";
+            case Type t when t == typeof(byte): return "byte";
+            case Type t when t == typeof(char): return "wchar_t"; //No en C#
+            case Type t when t == typeof(char): return "char16_t"; //No en C#
+            case Type t when t == typeof(char): return "char32_t"; //No en C#
+            case Type t when t == typeof(short): return "short";
+            case Type t when t == typeof(ushort): return "unsigned short";
+            case Type t when t == typeof(int): return "int";
+            case Type t when t == typeof(uint): return "unsigned int";
+            case Type t when t == typeof(long): return "long";
+            case Type t when t == typeof(ulong): return "unsigned long";
+            case Type t when t == typeof(long): return "long long"; //No en C#
+            case Type t when t == typeof(ulong): return "unsigned long long"; //No en C#
+            case Type t when t == typeof(float): return "float";
+            case Type t when t == typeof(double): return "double";
+            case Type t when t == typeof(decimal): return "long double";
+            case Type t when t == typeof(string): return "string";
+            default: return type.Name; // Si no está en la lista, usa el nombre original
 
         }
-
-        return result;
 
     }
 
