@@ -219,7 +219,7 @@ public class LuaParser
     private static string ParseIdentifier(string text, ref int pos)
     {
         int start = pos;
-        while (pos < text.Length && (char.IsLetterOrDigit(text[pos]) || text[pos] == '_' || text[pos] == '.' || text[pos] == ':') pos++;
+        while (pos < text.Length && (char.IsLetterOrDigit(text[pos]) || text[pos] == '_' || text[pos] == '.' || text[pos] == ':')) pos++;
         return text.Substring(start, pos - start);
     }
 
