@@ -49,7 +49,7 @@ void vdk_basic_components::SoundEmitter::onDisable()
 
 void vdk_basic_components::SoundEmitter::onDestroy()
 {
-    delete _soundChannel;
+    stop();
     _soundChannel = nullptr;
 }
 
@@ -67,6 +67,7 @@ VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
 
 void vdk_basic_components::SoundEmitter::play()
 {
+    stop();
     _soundChannel = _soundManager->playSound(_soundID, _soundGroup);
     _paused = false;
 }
@@ -98,6 +99,6 @@ float vdk_basic_components::SoundEmitter::getVolume()
         return _soundChannel->getChannelVolume();
     } else
     {
-        return 0;
+        return -1;
     }
 }
