@@ -36,20 +36,14 @@ public:
 
 
 
-    void moveForward(const vdk_input::Action::ActionContext &context);
-    void moveBackwards(const vdk_input::Action::ActionContext &context);
-    void moveLeft(const vdk_input::Action::ActionContext &context);
-    void moveRight(const vdk_input::Action::ActionContext &context);
+    void move(const vdk_input::Action::ActionContext &context);
     void jump(const vdk_input::Action::ActionContext &context);
 private:
     float _movementSpeed = 0.5;
     vdk_Utils::Vektor3 *_direction;
     vdk_EC::Transform *_transform;
 
-    vdk_input::Action::ActionCallList::iterator moveForwardActionIt;
-    vdk_input::Action::ActionCallList::iterator moveBackwardsActionIt;
-    vdk_input::Action::ActionCallList::iterator moveLeftActionIt;
-    vdk_input::Action::ActionCallList::iterator moveRightActionIt;
+    vdk_input::Action::ActionCallList::iterator moveActionIt;
     vdk_input::Action::ActionCallList::iterator jumpActionIt;
 };
 
