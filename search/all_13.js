@@ -6,8 +6,9 @@ var searchData=
   ['time_3',['time',['../db/ddb/structvdk__basic__components_1_1Keyframe.html#a8b8dfe2335a5bf90695960dc6a1c5d3b',1,'vdk_basic_components::Keyframe']]],
   ['time_4',['Time',['../d0/d70/classvdk__Utils_1_1Time.html',1,'vdk_Utils']]],
   ['title_5',['title',['../de/d2d/structvdk__render_1_1WindowInfo.html#ac30fed21fe991cc8475ce543929f8b72',1,'vdk_render::WindowInfo']]],
-  ['transform_6',['Transform',['../d0/d5b/classvdk__EC_1_1Transform.html',1,'vdk_EC']]],
-  ['tridimensional_7',['TRIDIMENSIONAL',['../d3/d43/namespacevdk__sound.html#a0dcc5cf82a1e97da0be87e0fc9de9bcea9bff04f89b10676f6b54f4fcf4fd64ff',1,'vdk_sound']]],
-  ['type_8',['type',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#acf7afbd4b8f867c99e9815afb46f946e',1,'vdk_input::Action::ActionContext']]],
-  ['types_5fcount_9',['TYPES_COUNT',['../d9/de8/namespacevdk__EC.html#a77b7b3d2b23480b5378dbd65c7af9178a76fbcb0c7c568e78756575c0287e1184',1,'vdk_EC']]]
+  ['togglelockmouse_6',['toggleLockMouse',['../db/d27/classvdk__basic__components_1_1CameraComponent.html#a9d76676cf5ba9a093aba140cb0e48387',1,'vdk_basic_components::CameraComponent::toggleLockMouse()'],['../dd/d7b/classvdk__render_1_1RenderManager.html#a1db306a6d72dc00ad3eda49db8adfe7b',1,'vdk_render::RenderManager::toggleLockMouse()']]],
+  ['transform_7',['Transform',['../d0/d5b/classvdk__EC_1_1Transform.html',1,'vdk_EC']]],
+  ['tridimensional_8',['TRIDIMENSIONAL',['../d3/d43/namespacevdk__sound.html#a0dcc5cf82a1e97da0be87e0fc9de9bcea9bff04f89b10676f6b54f4fcf4fd64ff',1,'vdk_sound']]],
+  ['type_9',['type',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#acf7afbd4b8f867c99e9815afb46f946e',1,'vdk_input::Action::ActionContext']]],
+  ['types_5fcount_10',['TYPES_COUNT',['../d9/de8/namespacevdk__EC.html#a77b7b3d2b23480b5378dbd65c7af9178a76fbcb0c7c568e78756575c0287e1184',1,'vdk_EC']]]
 ];
