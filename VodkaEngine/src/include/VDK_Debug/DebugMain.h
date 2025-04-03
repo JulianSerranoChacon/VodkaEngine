@@ -20,7 +20,6 @@
 namespace vdk_debug
 {
 
-VDK_API void helloDebug();
 
 inline std::string consColor(int id)
 {

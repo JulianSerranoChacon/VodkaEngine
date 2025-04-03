@@ -27,6 +27,9 @@
     <ClInclude Include="..\..\src\include\VDK_Utils\checkML.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\src\include\VDK_Utils\VdkException.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_Utils\Katernion.cpp">
@@ -36,6 +39,9 @@
       <Filter>archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\cpp\VDK_Utils\VDK_Time.cpp">
+      <Filter>archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpp\VDK_Utils\VdkException.cpp">
       <Filter>archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>
