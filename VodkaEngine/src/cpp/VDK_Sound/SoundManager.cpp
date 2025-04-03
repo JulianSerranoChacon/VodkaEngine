@@ -8,6 +8,7 @@
 
 #include "VDK_Channel.h"
 #include "../VDK_Utils/Vektor.h"
+#include "DebugMain.h"
 
 
 namespace vdk_sound
@@ -16,7 +17,7 @@ namespace vdk_sound
 const int DEFAULT_CHANNELS = 128;
 
 /**
- * Nota: Siempre que haya llamada a un método de FMOD hay que comprobar si dan algun error.
+ * Nota: Siempre que haya llamada a un mï¿½todo de FMOD hay que comprobar si dan algun error.
  * Esto se va a hacer llamando a ErrorCheck, metodo que ya lanzara el correspondiente error.
  */
 
@@ -218,7 +219,6 @@ VDK_API void errorCheck(FMOD_RESULT result)
     {
 
         printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
-        // std::cout << FMOD_ErrorString(result) << "\n";
 
         exit(-1);
     }
@@ -286,7 +286,7 @@ void SoundManager::defaultChannelSetup()
     _channelGroupList.push_back(sfx);
 
 #ifdef _DEBUG
-    std::cout << _channelGroupList.size();
+    vdk_debug::log(std::to_string(_channelGroupList.size()));
 #endif // !_DEBUG
 }
 

@@ -4,12 +4,17 @@
 #ifndef KATERNION_H
 #define KATERNION_H
 
+#ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
+#define VDK_API __declspec(dllexport) // Exporta las funciones
+#else // Si estamos usando la DLL (vamos a importar sus funciones)
+#define VDK_API __declspec(dllimport) // Importa las funciones
+#endif
 
 namespace vdk_Utils
 {
 class Vektor3;
 
-class Katernion
+VDK_API class Katernion
 {
 public:
     //

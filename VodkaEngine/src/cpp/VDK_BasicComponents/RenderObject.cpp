@@ -41,11 +41,14 @@ void RenderObject::update()
     if (_transform != nullptr)
     {
         _node->setPosition(vdk_render::RenderManager::vektorToOgre( _transform->getAbsolutePosition()));
-        _node->setScale(vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale()));
+        // al parecer pasandole a pelo peta, asi no peta
+        Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
+        _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);
+        
         _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
 
-    float deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
+    double deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
     UpdateAnimations(deltaTime);
     
 }

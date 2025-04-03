@@ -3,14 +3,12 @@
 #include <iostream>
 
 #include "VDK_Input/InputManager.h"
+#include "VDK_Debug/DebugMain.h"
 
-
-//metodos con cout para testear funcionamiento basico
 
 void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
-	std::cout << "Se llama a initSerializedFiedls" << std::endl;
-
+    vdk_debug::log("Se llama a initSerializedFiedls");
 }
 
 void TestComponent::onEnable()
@@ -25,7 +23,6 @@ void TestComponent::onEnable()
 
 void TestComponent::update()
 {
-	std::cout << "TestComponent update" << std::endl;
 
 }
 
