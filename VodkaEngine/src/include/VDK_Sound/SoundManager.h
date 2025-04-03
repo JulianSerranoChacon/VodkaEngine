@@ -141,15 +141,31 @@ namespace vdk_sound {
 
         // METODOS DE EMITER Y LISTENER
 
-        /* VDK_API void setSoundAtributes(VDK_Channel chan, vdk_Utils::Vektor3 pos,
-                                       vdk_Utils::Vektor3 vel);*/
-
+        /**
+         * @brief Devuelve el indice del primer Listener libre que tiene fmod, si alcanzas el máximo
+         * número de listeners que permite utilizar fmod devuelve -1
+         * @return 
+         */
         VDK_API int getNextListenerIndex();
 
+        /**
+         * @brief 
+         * @param index Indice del listener a actualizar
+         * @param up vector up que apunta hacia arriba del objeto listener
+         * @param forward vector que indica a donde esta mirando el listener en funcion de su rotacion
+         * @param pos Posicion del listener
+         * @param vel velocidad del listener
+         * @return 
+         */
         VDK_API void updateListenerPosition(int index, vdk_Utils::Vektor3 up,
                                             vdk_Utils::Vektor3 forward, vdk_Utils::Vektor3 pos,
                                             vdk_Utils::Vektor3 vel);
 
+        /**
+         * @brief Metodo que borra el listener
+         * @param index indice del listener a eliminar
+         * @return 
+         */
         VDK_API void removeListener(int index);
 
     private:

@@ -57,6 +57,13 @@ public:
      */
     VDK_API void stopChannel();
 
+    /**
+     * @brief Metodo que setea los valores necesarios para que fmod reproduzca un sonido tridimensional
+     * a partir de una posición y con una velocidad asignada.
+     * @param pos Posicion del objeto que emite el sonido
+     * @param vel velocidad del objeto que emite el sonido
+     * @return 
+     */
     VDK_API void set3DAtributes(vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel);
 
 private:
