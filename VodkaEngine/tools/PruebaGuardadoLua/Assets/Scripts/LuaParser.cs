@@ -17,7 +17,8 @@ public class LuaParser
         try
         {
             string luaCode = File.ReadAllText(filePath);
-            Debug.Log("Contenido del archivo Lua: " + luaCode);
+            // Remove comments
+            luaCode = Regex.Replace(luaCode, @"--.*$", "", RegexOptions.Multiline);
             return ParseLuaTable(luaCode);
         }
         catch (Exception ex)
@@ -31,7 +32,7 @@ public class LuaParser
     {
         Dictionary<string, object> map = new Dictionary<string, object>();
         int startIndex = luaCode.IndexOf('{');
-        int endIndex = luaCode.LastIndexOf('}');
+        int endIndex = FindMatchingClosingBrace(luaCode, startIndex);
 
         if (startIndex == -1 || endIndex == -1)
         {
@@ -39,52 +40,74 @@ public class LuaParser
             return null;
         }
 
-        string tableContent = luaCode.Substring(startIndex + 1, endIndex - startIndex - 1);
-        tableContent = Regex.Replace(tableContent, @"\s*--.*$", "", RegexOptions.Multiline); // Quitar comentarios
+        string tableContent = luaCode.Substring(startIndex + 1, endIndex - startIndex - 1).Trim();
+        int pos = 0;
 
-        int currentPos = 0;
-        while (currentPos < tableContent.Length)
+        while (pos < tableContent.Length)
         {
-            string key = ParseKey(tableContent, ref currentPos);
-            if (key == null) break;
+            SkipWhitespace(tableContent, ref pos);
+            if (pos >= tableContent.Length) break;
 
-            object value = ParseValue(tableContent, ref currentPos);
-            map[key] = value;
+            // Parse key
+            string key = null;
+            if (tableContent[pos] == '[')
+            {
+                // Handle [key] = value syntax
+                pos++;
+                int keyStart = pos;
+                while (pos < tableContent.Length && tableContent[pos] != ']') pos++;
+                if (pos >= tableContent.Length) break;
+                key = tableContent.Substring(keyStart, pos - keyStart).Trim('"', '\'', ' ');
+                pos++; // Skip ]
+                SkipWhitespace(tableContent, ref pos);
+                if (pos >= tableContent.Length || tableContent[pos] != '=') break;
+                pos++; // Skip =
+            }
+            else if (char.IsLetterOrDigit(tableContent[pos]) || tableContent[pos] == '_' || tableContent[pos] == '"' || tableContent[pos] == '\'')
+            {
+                // Handle key = value syntax
+                int keyStart = pos;
+                while (pos < tableContent.Length && 
+                      (char.IsLetterOrDigit(tableContent[pos]) || tableContent[pos] == '_' || 
+                       tableContent[pos] == '"' || tableContent[pos] == '\'')) pos++;
+                key = tableContent.Substring(keyStart, pos - keyStart).Trim('"', '\'', ' ');
+                SkipWhitespace(tableContent, ref pos);
+                if (pos >= tableContent.Length || tableContent[pos] != '=') break;
+                pos++; // Skip =
+            }
+            else if (tableContent[pos] == '{')
+            {
+                // Handle array element (no key)
+                object value = ParseValue(tableContent, ref pos);
+                if (value != null)
+                {
+                    // For array elements, use index as key
+                    key = map.Count.ToString();
+                    map[key] = value;
+                }
+                continue;
+            }
+            else
+            {
+                pos++;
+                continue;
+            }
+
+            SkipWhitespace(tableContent, ref pos);
+            if (pos >= tableContent.Length) break;
+
+            // Parse value
+            object value = ParseValue(tableContent, ref pos);
+            if (key != null && value != null)
+            {
+                map[key] = value;
+            }
+
+            SkipWhitespace(tableContent, ref pos);
+            if (pos < tableContent.Length && tableContent[pos] == ',') pos++;
         }
 
         return map;
-    }
-
-    private static string ParseKey(string text, ref int pos)
-    {
-        SkipWhitespace(text, ref pos);
-        if (pos >= text.Length) return null;
-
-        string key = "";
-        if (text[pos] == '[')
-        {
-            pos++;
-            while (pos < text.Length && text[pos] != ']')
-            {
-                key += text[pos++];
-            }
-            if (pos < text.Length) pos++; // Skip ']'
-            SkipWhitespace(text, ref pos);
-            if (pos >= text.Length || text[pos] != '=') return null;
-            pos++; // Skip '='
-        }
-        else
-        {
-            while (pos < text.Length && (char.IsLetterOrDigit(text[pos]) || text[pos] == '_'))
-            {
-                key += text[pos++];
-            }
-            SkipWhitespace(text, ref pos);
-            if (pos >= text.Length || text[pos] != '=') return null;
-            pos++; // Skip '='
-        }
-        SkipWhitespace(text, ref pos);
-        return key.Trim();
     }
 
     private static object ParseValue(string text, ref int pos)
@@ -94,38 +117,40 @@ public class LuaParser
 
         if (text[pos] == '{')
         {
-            return ParseLuaTableOrList(text, ref pos);
-        }
-        else if (text[pos] == '"')
-        {
-            return ParseString(text, ref pos);
-        }
-        else if (char.IsDigit(text[pos]) || text[pos] == '-' || text[pos] == '.')
-        {
-            return ParseNumberOrBool(text, ref pos);
-        }
-        else if (text.Substring(pos, 4) == "true" || text.Substring(pos, 5) == "false")
-        {
-            return ParseNumberOrBool(text, ref pos);
-        }
-        else
-        {
-            return ParseOther(text, ref pos);
-        }
-    }
-
-    private static object ParseLuaTableOrList(string text, ref int pos)
-    {
-        SkipWhitespace(text, ref pos);
-        if (pos >= text.Length) return null;
-
-        if (text[pos] == '{')
-        {
             int start = pos;
-            int end = FindEndOfTableOrList(text, ref pos);
+            int end = FindMatchingClosingBrace(text, start);
+            if (end == -1) return null;
+            
             string tableContent = text.Substring(start, end - start + 1);
+            pos = end + 1;
+            
+            // Check if it's an array (all elements are values without keys)
+            bool isArray = true;
+            int tempPos = 1;
+            while (tempPos < tableContent.Length - 1)
+            {
+                SkipWhitespace(tableContent, ref tempPos);
+                if (tempPos >= tableContent.Length - 1) break;
+                
+                if (tableContent[tempPos] == '[' || 
+                    (char.IsLetterOrDigit(tableContent[tempPos]) && 
+                     tableContent.IndexOf('=', tempPos) < tableContent.IndexOf('{', tempPos) && 
+                     tableContent.IndexOf('=', tempPos) < tableContent.IndexOf(',', tempPos)))
+                {
+                    isArray = false;
+                    break;
+                }
+                
+                // Skip to next element
+                while (tempPos < tableContent.Length - 1 && tableContent[tempPos] != ',' && tableContent[tempPos] != '{') tempPos++;
+                if (tableContent[tempPos] == '{')
+                {
+                    tempPos = FindMatchingClosingBrace(tableContent, tempPos) + 1;
+                }
+                if (tableContent[tempPos] == ',') tempPos++;
+            }
 
-            if (IsList(tableContent))
+            if (isArray)
             {
                 return ParseLuaList(tableContent);
             }
@@ -134,90 +159,104 @@ public class LuaParser
                 return ParseLuaTable(tableContent);
             }
         }
-        return null;
+        else if (text[pos] == '"' || text[pos] == '\'')
+        {
+            return ParseString(text, ref pos);
+        }
+        else if (char.IsDigit(text[pos]) || text[pos] == '-' || text[pos] == '.')
+        {
+            return ParseNumber(text, ref pos);
+        }
+        else if (pos + 4 <= text.Length && text.Substring(pos, 4) == "true")
+        {
+            pos += 4;
+            return true;
+        }
+        else if (pos + 5 <= text.Length && text.Substring(pos, 5) == "false")
+        {
+            pos += 5;
+            return false;
+        }
+        else
+        {
+            return ParseIdentifier(text, ref pos);
+        }
     }
 
-    private static int FindEndOfTableOrList(string text, ref int pos)
+    private static string ParseString(string text, ref int pos)
     {
-        int bracketCount = 0;
-        int startIndex = pos;
-        while (pos < text.Length)
+        char quote = text[pos];
+        pos++;
+        int start = pos;
+        while (pos < text.Length && text[pos] != quote)
         {
-            if (text[pos] == '{') bracketCount++;
-            else if (text[pos] == '}') bracketCount--;
-
-            if (bracketCount == 0 && pos > startIndex)
-            {
-                return pos;
-            }
+            if (text[pos] == '\\') pos++; // Skip escaped characters
             pos++;
         }
-        return -1;
+        string result = text.Substring(start, pos - start);
+        if (pos < text.Length && text[pos] == quote) pos++;
+        return result;
     }
 
-    private static bool IsList(string tableContent)
+    private static object ParseNumber(string text, ref int pos)
     {
-        return !tableContent.Contains("=");
+        int start = pos;
+        if (text[pos] == '-') pos++;
+        while (pos < text.Length && (char.IsDigit(text[pos]) || text[pos] == '.')) pos++;
+        
+        string numStr = text.Substring(start, pos - start);
+        if (numStr.Contains("."))
+        {
+            if (float.TryParse(numStr, out float floatVal)) return floatVal;
+        }
+        else
+        {
+            if (int.TryParse(numStr, out int intVal)) return intVal;
+        }
+        return numStr; // Fallback
+    }
+
+    private static string ParseIdentifier(string text, ref int pos)
+    {
+        int start = pos;
+        while (pos < text.Length && (char.IsLetterOrDigit(text[pos]) || text[pos] == '_' || text[pos] == '.' || text[pos] == ':') pos++;
+        return text.Substring(start, pos - start);
     }
 
     private static List<object> ParseLuaList(string listContent)
     {
         List<object> list = new List<object>();
-        int currentPos = 1; // Skip the initial '{'
-        while (currentPos < listContent.Length - 1) // -1 to skip the final '}'
+        int pos = 1; // Skip opening {
+        
+        while (pos < listContent.Length - 1)
         {
-            object value = ParseValue(listContent, ref currentPos);
+            SkipWhitespace(listContent, ref pos);
+            if (pos >= listContent.Length - 1) break;
+            
+            object value = ParseValue(listContent, ref pos);
             if (value != null)
             {
                 list.Add(value);
             }
-            SkipWhitespace(listContent, ref currentPos);
-            if (currentPos < listContent.Length - 1 && listContent[currentPos] == ',')
-            {
-                currentPos++;
-            }
+            
+            SkipWhitespace(listContent, ref pos);
+            if (pos < listContent.Length - 1 && listContent[pos] == ',') pos++;
         }
+        
         return list;
     }
-    
-    private static string ParseString(string text, ref int pos)
+
+    private static int FindMatchingClosingBrace(string text, int startPos)
     {
-        pos++; // Skip '"'
-        string str = "";
-        while (pos < text.Length && text[pos] != '"')
+        int level = 0;
+        for (int i = startPos; i < text.Length; i++)
         {
-            str += text[pos++];
+            if (text[i] == '{') level++;
+            else if (text[i] == '}') level--;
+            
+            if (level == 0) return i;
         }
-        if (pos < text.Length) pos++; // Skip '"'
-        SkipWhitespace(text, ref pos);
-        if (pos < text.Length && text[pos] == ',') pos++; // Skip ','
-        return str;
-    }
-
-    private static object ParseNumberOrBool(string text, ref int pos)
-    {
-        string numStr = "";
-        while (pos < text.Length && (char.IsDigit(text[pos]) || text[pos] == '-' || text[pos] == '.' || text[pos] == 't' || text[pos] == 'f' || text[pos] == 'r' || text[pos] == 'u' || text[pos] == 'l' || text[pos] == 's' || text[pos] == 'e'))
-        {
-            numStr += text[pos++];
-        }
-        SkipWhitespace(text, ref pos);
-        if (pos < text.Length && text[pos] == ',') pos++; // Skip ','
-
-        if (int.TryParse(numStr, out int intVal)) return intVal;
-        if (float.TryParse(numStr, out float floatVal)) return floatVal;
-        if (bool.TryParse(numStr, out bool boolVal)) return boolVal;
-        return numStr; // Fallback
-    }
-
-    private static string ParseOther(string text, ref int pos){
-        string other = "";
-        while(pos < text.Length && (char.IsLetterOrDigit(text[pos]) || text[pos] == '_')){
-            other+=text[pos++];
-        }
-        SkipWhitespace(text, ref pos);
-        if(pos < text.Length && text[pos] == ',') pos++;
-        return other;
+        return -1;
     }
 
     private static void SkipWhitespace(string text, ref int pos)
@@ -250,7 +289,6 @@ public class LuaParser
                 PrintList(list, indent + "  ");
                 Debug.Log(indent + "]");
             }
-
             else
             {
                 Debug.Log(indent + kvp.Key + ": " + kvp.Value);
