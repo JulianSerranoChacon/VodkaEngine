@@ -10,6 +10,7 @@ var hierarchy =
     [ "Action::HashFunction", "d4/dbc/structvdk__input_1_1Action_1_1HashFunction.html", null ],
     [ "InputManager", "da/d0a/classvdk__input_1_1InputManager.html", null ],
     [ "Katernion", "d1/d44/classvdk__Utils_1_1Katernion.html", null ],
+    [ "Action::KeyAxis", "d2/d00/structvdk__input_1_1Action_1_1KeyAxis.html", null ],
     [ "Keyframe", "db/ddb/structvdk__basic__components_1_1Keyframe.html", null ],
     [ "LightAttenuation", "db/dc3/structvdk__basic__components_1_1LightAttenuation.html", null ],
     [ "Listener", null, [

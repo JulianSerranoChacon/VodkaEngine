@@ -1,5 +1,14 @@
 var NAVTREEINDEX2 =
 {
+"functions_func_v.html":[5,2,1,20],
+"functions_func_w.html":[5,2,1,21],
+"functions_func_~.html":[5,2,1,22],
+"functions_g.html":[5,2,0,6],
+"functions_h.html":[5,2,0,7],
+"functions_i.html":[5,2,0,8],
+"functions_j.html":[5,2,0,9],
+"functions_k.html":[5,2,0,10],
+"functions_l.html":[5,2,0,11],
 "functions_m.html":[5,2,0,12],
 "functions_n.html":[5,2,0,13],
 "functions_o.html":[5,2,0,14],
