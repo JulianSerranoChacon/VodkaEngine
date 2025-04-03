@@ -119,8 +119,7 @@ void RenderManager::initRender()
 
     WindowInfo &info = _mainWindow->_winInfo;
 
-    _mainOgreWindow =
-        _root->createRenderWindow(info.title, info.width, info.height, false, &params);
+    _mainOgreWindow = _root->createRenderWindow(info.title, info.width, info.height, false, &params);
     if(!_mainOgreWindow)
     {
         std::cerr << "Error: No se pudo crear la ventana" << std::endl;

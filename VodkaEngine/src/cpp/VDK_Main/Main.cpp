@@ -35,11 +35,11 @@ int main(int argc, char **argv)
     
     engineCore.initEngine();
 
-   /* engineCore.loadGame();
+    engineCore.loadGame();
 
     engineCore.runEngine();
 
-    engineCore.freeGame();*/
+    engineCore.freeGame();
 
     engineCore.freeEngine();
 
