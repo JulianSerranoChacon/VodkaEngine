@@ -74,8 +74,7 @@ RenderManager::~RenderManager()
     if(_mainWindow)
         delete _mainWindow;
     
-    delete _root;
-    _root = nullptr;
+    _root->shutdown();
 }
 
 void RenderManager::initRender()
