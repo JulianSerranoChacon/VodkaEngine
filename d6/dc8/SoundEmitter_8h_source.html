@@ -1,0 +1,205 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VodkaEngine: Fichero Fuente SoundEmitter.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../vke.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">VodkaEngine
+   </div>
+   <div id="projectbrief">Vodka Engine: Motor de videojuegos desarrollado como parte de la asignatura Proyectos III en el grado de Desarrollo de Videojuegos de la UCM 24/25</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('../../',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('d6/dc8/SoundEmitter_8h_source.html','../../'); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">SoundEmitter.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#ifndef SOUNDEMITTER_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#define SOUNDEMITTER_H</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor"> #ifdef EXPORTING_LIB </span><span class="comment">// Si estamos compilando la DLL (vamos a exportar sus funciones)</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define VDK_API __declspec(dllexport) </span><span class="comment">// Exporta las funciones</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#else </span><span class="comment">// Si estamos usando la DLL (vamos a importar sus funciones)</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define VDK_API __declspec(dllimport) </span><span class="comment">// Importa las funciones</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;VDK_EC/Component.h&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;../VDK_Utils/Vektor.h&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;../VDK_Sound/SoundManager.h&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;../VDK_Sound/VDK_Channel.h&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">class </span>Transform;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">/* namespace vdk_Utils</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">{</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">class Vektor3;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">}*/</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d3/d18/namespacevdk__basic__components.html">vdk_basic_components</a></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>{</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html">   29</a></span><span class="keyword">class </span><a class="code hl_class" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html">SoundEmitter</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a576175f76e03f3500424c9cf5e319bf4">awake</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97">start</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a44137bb65de2396875934e48a6ee5099">update</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a2992e4007d8d98088d435881998a51b6">onEnable</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#af041e206014834233cfef8eaa793530b">onDisable</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#aee7be93617a6078496df31830d454990">onDestroy</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a9e99e026448ac281010d0d8d1b4f4f64">initSerializedFields</a>(std::unordered_map&lt;std::string, vdk_EC::SerializedObject&gt; <span class="keyword">const</span> &amp;map) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0">   46</a></span>    <span class="keyword">inline</span> <span class="keyword">virtual</span> <a class="code hl_function" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> *<a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0">clone</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="keyword">new</span> <a class="code hl_class" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html">SoundEmitter</a>(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a6d58098c6cf63c241ed03bc797256bb1">play</a>();</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a3f845b19504701119f67b047f409527b">pause</a>(<span class="keywordtype">bool</span> paused);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a8c528baf37154d347366083f0f816846">stop</a>();</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a35c7533999826a3706e97f99442d4c7e">setVolume</a>(<span class="keywordtype">float</span> vol);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    VDK_API <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#abc34138b4a6abf14269a6a34e901a5c8">getVolume</a>();</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordtype">float</span> _minDistance;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordtype">float</span> _maxDistance;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_class" href="../../d0/d5b/classvdk__EC_1_1Transform.html">vdk_EC::Transform</a> *_transform;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> _lastPos;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <a class="code hl_class" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">vdk_sound::VDK_Channel</a>* _soundChannel;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordtype">int</span> _soundGroup;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    std::string _soundPath;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    std::string _soundID;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordtype">bool</span> _paused;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordtype">bool</span> _loop;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_class" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html">vdk_sound::SoundManager</a> *_soundManager;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>};</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>}</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="preprocessor">#endif </span><span class="comment">// !SOUNDEMITTER_H</span></div>
+<div class="ttc" id="aclassvdk__EC_1_1Component_html"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div><div class="ttdoc">clase principal de la que heredaran todos los componentes</div><div class="ttdef"><b>Definition:</b> Component.h:35</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1Component_html_a0171e1571f18dc6a27c8b041de55feec"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html#a0171e1571f18dc6a27c8b041de55feec">vdk_EC::Component::Component</a></div><div class="ttdeci">Component()</div><div class="ttdef"><b>Definition:</b> Component.h:408</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1Transform_html"><div class="ttname"><a href="../../d0/d5b/classvdk__EC_1_1Transform.html">vdk_EC::Transform</a></div><div class="ttdef"><b>Definition:</b> Transform.h:23</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a></div><div class="ttdef"><b>Definition:</b> Vektor.h:47</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html">vdk_basic_components::SoundEmitter</a></div><div class="ttdef"><b>Definition:</b> SoundEmitter.h:30</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_a2992e4007d8d98088d435881998a51b6"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a2992e4007d8d98088d435881998a51b6">vdk_basic_components::SoundEmitter::onEnable</a></div><div class="ttdeci">void onEnable() override</div><div class="ttdoc">se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:30</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_a35c7533999826a3706e97f99442d4c7e"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a35c7533999826a3706e97f99442d4c7e">vdk_basic_components::SoundEmitter::setVolume</a></div><div class="ttdeci">VDK_API void setVolume(float vol)</div><div class="ttdoc">Metodo que setea el volumen con el que se quiere reproducir el sonido.</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:89</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_a3f845b19504701119f67b047f409527b"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a3f845b19504701119f67b047f409527b">vdk_basic_components::SoundEmitter::pause</a></div><div class="ttdeci">VDK_API void pause(bool paused)</div><div class="ttdoc">Metodo que detiene la reproduccion de un sonido sin liberar su memoria y con la posibilidad de reanud...</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:75</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_a44137bb65de2396875934e48a6ee5099"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a44137bb65de2396875934e48a6ee5099">vdk_basic_components::SoundEmitter::update</a></div><div class="ttdeci">void update() override</div><div class="ttdoc">se llama todos los frames</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:23</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_a576175f76e03f3500424c9cf5e319bf4"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a576175f76e03f3500424c9cf5e319bf4">vdk_basic_components::SoundEmitter::awake</a></div><div class="ttdeci">void awake() override</div><div class="ttdoc">se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las as...</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:12</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_a5d5d9ebd12cd3a7d268bc98a3fc7bf97"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97">vdk_basic_components::SoundEmitter::start</a></div><div class="ttdeci">void start() override</div><div class="ttdoc">se llama 1 sola vez al crear el componente (despues de todos los awake)</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:18</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_a6d58098c6cf63c241ed03bc797256bb1"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a6d58098c6cf63c241ed03bc797256bb1">vdk_basic_components::SoundEmitter::play</a></div><div class="ttdeci">VDK_API void play()</div><div class="ttdoc">Metodo que crea un canal por el que reproducir el sonido y lo comienza a reproducir,...</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:68</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_a8c528baf37154d347366083f0f816846"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a8c528baf37154d347366083f0f816846">vdk_basic_components::SoundEmitter::stop</a></div><div class="ttdeci">VDK_API void stop()</div><div class="ttdoc">Metodo que detiene la reproduccion de un sonido liberando su memoria, no se puede recuperar su reprod...</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:83</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_a9e99e026448ac281010d0d8d1b4f4f64"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a9e99e026448ac281010d0d8d1b4f4f64">vdk_basic_components::SoundEmitter::initSerializedFields</a></div><div class="ttdeci">VDK_API void initSerializedFields(std::unordered_map&lt; std::string, vdk_EC::SerializedObject &gt; const &amp;map) override</div><div class="ttdoc">metodo que inicializa todos los campos serializados</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:56</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_ab94d0ebee0f560d7f9f4cd7a8fca17e0"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0">vdk_basic_components::SoundEmitter::clone</a></div><div class="ttdeci">virtual Component * clone() const override</div><div class="ttdoc">metodo virtual para hacer clonaciones de los componentes,</div><div class="ttdef"><b>Definition:</b> SoundEmitter.h:46</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_abc34138b4a6abf14269a6a34e901a5c8"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#abc34138b4a6abf14269a6a34e901a5c8">vdk_basic_components::SoundEmitter::getVolume</a></div><div class="ttdeci">VDK_API float getVolume()</div><div class="ttdoc">Metodo quie retorna el volumen del canal asignado al sonido, devuelve -1 en caso de que no haya ningu...</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:95</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_aee7be93617a6078496df31830d454990"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#aee7be93617a6078496df31830d454990">vdk_basic_components::SoundEmitter::onDestroy</a></div><div class="ttdeci">void onDestroy() override</div><div class="ttdoc">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:50</div></div>
+<div class="ttc" id="aclassvdk__basic__components_1_1SoundEmitter_html_af041e206014834233cfef8eaa793530b"><div class="ttname"><a href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#af041e206014834233cfef8eaa793530b">vdk_basic_components::SoundEmitter::onDisable</a></div><div class="ttdeci">void onDisable() override</div><div class="ttdoc">se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...</div><div class="ttdef"><b>Definition:</b> SoundEmitter.cpp:40</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1SoundManager_html"><div class="ttname"><a href="../../d1/ddb/classvdk__sound_1_1SoundManager.html">vdk_sound::SoundManager</a></div><div class="ttdoc">Clase que se encarga de gestionar la carga, reproduccion de sonidos, además de la gestion de los canale...</div><div class="ttdef"><b>Definition:</b> SoundManager.h:65</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">vdk_sound::VDK_Channel</a></div><div class="ttdoc">Clase wrapper de canales que permite directamente pausar y cambiar volumen.</div><div class="ttdef"><b>Definition:</b> VDK_Channel.h:28</div></div>
+<div class="ttc" id="anamespacevdk__EC_html"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a></div><div class="ttdef"><b>Definition:</b> AudioListener.h:18</div></div>
+<div class="ttc" id="anamespacevdk__basic__components_html"><div class="ttname"><a href="../../d3/d18/namespacevdk__basic__components.html">vdk_basic_components</a></div><div class="ttdef"><b>Definition:</b> AudioListener.h:23</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_43e0a1f539e00dcfa1a6bc4d4fee4fc2.html">home</a></li><li class="navelem"><a class="el" href="../../dir_1036706e55c22cab35bc1c58ee689f1d.html">runner</a></li><li class="navelem"><a class="el" href="../../dir_629f8151d55d307162ff2d619fb1783d.html">work</a></li><li class="navelem"><a class="el" href="../../dir_3f29a967b73ba68b554ee790ccf01565.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_2a6e863cec69d5062b1bf818037d5e2a.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_63d7b14a32ffc60d76412ecc03b7685b.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_1f547890d06ea047228e8a138592ca9d.html">src</a></li><li class="navelem"><a class="el" href="../../dir_83d9556c9eea021129240814ffa95c8e.html">include</a></li><li class="navelem"><a class="el" href="../../dir_20a8c36c1f59484b842850d827f4f362.html">VDK_BasicComponents</a></li><li class="navelem"><b>SoundEmitter.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>

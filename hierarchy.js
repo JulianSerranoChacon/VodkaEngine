@@ -40,9 +40,11 @@ var hierarchy =
         [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", null ],
         [ "MyComponent", "d9/d3a/classvdk__EC_1_1MyComponent.html", null ],
         [ "Transform", "d0/d5b/classvdk__EC_1_1Transform.html", null ],
+        [ "AudioListener", "dc/d22/classvdk__basic__components_1_1AudioListener.html", null ],
         [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", null ],
         [ "LightComponent", "d7/db6/classvdk__basic__components_1_1LightComponent.html", null ],
-        [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", null ]
+        [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", null ],
+        [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", null ]
       ] ]
     ] ],
     [ "SerializedObject", "db/dd4/classvdk__EC_1_1SerializedObject.html", null ],

@@ -9,5 +9,6 @@ var classvdk__Utils_1_1Katernion =
     [ "getY", "d1/d44/classvdk__Utils_1_1Katernion.html#a0a3f71b2c1cfb1387019fc4c32f9994c", null ],
     [ "getZ", "d1/d44/classvdk__Utils_1_1Katernion.html#a2edb8bc9da8833de796803d1463951af", null ],
     [ "inverse", "d1/d44/classvdk__Utils_1_1Katernion.html#a304f8b890728fcf1b476a90e59252747", null ],
-    [ "operator*", "d1/d44/classvdk__Utils_1_1Katernion.html#afdc5f00c88386dc0389b1e134de78621", null ]
+    [ "operator*", "d1/d44/classvdk__Utils_1_1Katernion.html#afdc5f00c88386dc0389b1e134de78621", null ],
+    [ "toEuler", "d1/d44/classvdk__Utils_1_1Katernion.html#abacbefd2c424b0f25719293ad44f2949", null ]
 ];

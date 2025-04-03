@@ -1,6 +1,7 @@
 var annotated_dup =
 [
     [ "vdk_basic_components", "d3/d18/namespacevdk__basic__components.html", [
+      [ "AudioListener", "dc/d22/classvdk__basic__components_1_1AudioListener.html", "dc/d22/classvdk__basic__components_1_1AudioListener" ],
       [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", "db/d27/classvdk__basic__components_1_1CameraComponent" ],
       [ "Keyframe", "db/ddb/structvdk__basic__components_1_1Keyframe.html", "db/ddb/structvdk__basic__components_1_1Keyframe" ],
       [ "LightAttenuation", "db/dc3/structvdk__basic__components_1_1LightAttenuation.html", "db/dc3/structvdk__basic__components_1_1LightAttenuation" ],
@@ -8,6 +9,7 @@ var annotated_dup =
       [ "RectLightParams", "dd/d7f/structvdk__basic__components_1_1RectLightParams.html", "dd/d7f/structvdk__basic__components_1_1RectLightParams" ],
       [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", "df/dd6/classvdk__basic__components_1_1RenderObject" ],
       [ "RGBColor", "d9/d2f/structvdk__basic__components_1_1RGBColor.html", "d9/d2f/structvdk__basic__components_1_1RGBColor" ],
+      [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", "d1/da1/classvdk__basic__components_1_1SoundEmitter" ],
       [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ]
     ] ],
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
