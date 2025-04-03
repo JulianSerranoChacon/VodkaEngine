@@ -2,26 +2,26 @@
 
 _Tabla resumen del pipeline para juegos, organizado por tipo de contenido y fase_
 
-| **FASE** | **ARTE 2D** | **MODELADO/**<br><br>**ANIMACIÓN** | **SCRIPTING** | **DOCUMENTACIÓN** |
-| --- | --- | --- | --- | --- |
-| **Preproducción** | Definición del estilo visual en el GDD. Bocetos de texturas y elementos 2D. | Diseño de modelos 3D y animaciones en el GDD. | Definición de mecánicas y comportamientos en el GDD. | Estructura inicial de la documentación en el GDD. |
-| **Creación** | Creación manual con Photoshop o recursos de internet (OpenGameArt, etc.). | Modelado en Blender o descarga de Sketchfab. Animaciones en Mixamo. | Escritura de scripts en Lua usando un IDE compatible. | Redacción de documentación técnica y de diseño. |
-| **Formato de salida** | Texturas en formato .png. | Modelos en .mesh, animaciones en .mesh o .skeleton. | Scripts en archivos .lua. | Documentación en formato Doxygen. |
-| **Integración** | Importación al módulo de renderizado (OGRE). | Importación al motor para renderizado y animación (OGRE). | Procesamiento por el módulo de scripting y traducción a C + +. | Automatización de la generación de documentación mediante GitHub Actions. |
-| **Herramientas** | Photoshop, Polyhaven, OpenGameArt. | Blender, Mixamo, Sketchfab. | IDE compatible con Lua (Visual Studio Code, etc.). | Doxygen, GitHub Actions. |
-| **Control de calidad** | Revisión de coherencia visual con el estilo definido. | Verificación de animaciones y modelos en el motor. | Pruebas de funcionalidad y depuración de scripts. | Revisión de la documentación generada y actualización constante. |
-| **Automatización** | No aplica. | No aplica. | No aplica. | Automatización de la generación de documentación con Doxygen y GitHub Actions. |
-| **Notas adicionales** | Texturas pueden ser reutilizadas o modificadas según necesidades del juego. | Animaciones y modelos pueden requerir ajustes para optimización. | Los scripts deben ser compatibles con el módulo de scripting del motor. | La documentación debe ser clara y estar vinculada a una página web para consulta. |
+| **FASE**               | **ARTE 2D**                                                            | **MODELADO/**`<br><br>`**ANIMACIÓN**                 | **SCRIPTING**                                                      | **DOCUMENTACIÓN**                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| **Preproducción**     | Definición del estilo visual en el GDD. Bocetos de texturas y elementos 2D. | Diseño de modelos 3D y animaciones en el GDD.                      | Definición de mecánicas y comportamientos en el GDD.                   | Estructura inicial de la documentación en el GDD.                                  |
+| **Creación**          | Creación manual con Photoshop o recursos de internet (OpenGameArt, etc.).   | Modelado en Blender o descarga de Sketchfab. Animaciones en Mixamo. | Escritura de scripts en Lua usando un IDE compatible.                    | Redacción de documentación técnica y de diseño.                                 |
+| **Formato de salida**  | Texturas en formato .png.                                                    | Modelos en .mesh, animaciones en .mesh o .skeleton.                 | Scripts en archivos .lua.                                                | Documentación en formato Doxygen.                                                  |
+| **Integración**       | Importación al módulo de renderizado (OGRE).                               | Importación al motor para renderizado y animación (OGRE).         | Procesamiento por el módulo de scripting y traducción a C + +.         | Automatización de la generación de documentación mediante GitHub Actions.        |
+| **Herramientas**       | Photoshop, Polyhaven, OpenGameArt.                                           | Blender, Mixamo, Sketchfab.                                         | IDE compatible con Lua (Visual Studio Code, etc.).                       | Doxygen, GitHub Actions.                                                            |
+| **Control de calidad** | Revisión de coherencia visual con el estilo definido.                       | Verificación de animaciones y modelos en el motor.                 | Pruebas de funcionalidad y depuración de scripts.                       | Revisión de la documentación generada y actualización constante.                 |
+| **Automatización**    | No aplica.                                                                   | No aplica.                                                          | No aplica.                                                               | Automatización de la generación de documentación con Doxygen y GitHub Actions.   |
+| **Notas adicionales**  | Texturas pueden ser reutilizadas o modificadas según necesidades del juego. | Animaciones y modelos pueden requerir ajustes para optimización.   | Los scripts deben ser compatibles con el módulo de scripting del motor. | La documentación debe ser clara y estar vinculada a una página web para consulta. |
 
 _Tabla resumen del pipeline para el motor, organizado por tipo de contenido y fase_
 
-| **FASE** | **PREPRODUCCIÓN** | **ORG. DEL GRUPO** | **ORG. DEL PROYECTO** | **DOCUMENTACIÓN** |
-| --- | --- | --- | --- | --- |
-| **Descripción** | Diseño de la arquitectura del motor, división de módulos y componentes. | División en equipos de 2-4 personas para desarrollar módulos específicos del motor. | Estructura de directorios y automatización de la organización del proyecto. | Generación de documentación automática y vinculación a una página web. |
-| **Actividades clave** | \- Diseño de módulos (Render, Física, UI, Sonido, Scripting, EC).<br><br>\- Definición de wrappers y componentes. | \- Weekly meetings para revisar avances.<br><br>\- División de trabajo en sprints. | \- Creación de directorios (Dependencias, Src, Tmp, Projects, Bin, Libs).<br><br>\- Automatización de organización de carpetas mediante scripts. | \- Uso de Doxygen para documentación automática.<br><br>\- Vinculación de la documentación a una página web. |
-| **Herramientas** | \- Diseño de arquitectura en documentos o diagramas. | \- GitHub para control de versiones.<br><br>\- GitHub Actions para verificación de compilación. | \- Scripts para automatización de carpetas y compilación.<br><br>\- Visual Studio para gestión de proyectos. | \- Doxygen para generación de documentación.<br><br>\- GitHub Actions para automatización de la documentación. |
-| **Resultados** | \- Arquitectura inicial del motor con módulos definidos. | \- Equipos organizados y trabajo distribuido eficientemente. | \- Estructura de directorios clara y automatizada. | \- Documentación técnica actualizada y accesible en línea. |
-| **Notas adicionales** | \- La arquitectura está sujeta a cambios durante el desarrollo. | \- Cada equipo es responsable de documentar su código y explicar avances en reuniones. | \- Los directorios Bin y Libs contienen ejecutables y bibliotecas necesarias para el motor. | \- La documentación debe ser clara y mantenerse actualizada durante todo el desarrollo. |
+| **FASE**              | **PREPRODUCCIÓN**                                                                                                  | **ORG. DEL GRUPO**                                                                              | **ORG. DEL PROYECTO**                                                                                                                             | **DOCUMENTACIÓN**                                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Descripción**      | Diseño de la arquitectura del motor, división de módulos y componentes.                                                | División en equipos de 2-4 personas para desarrollar módulos específicos del motor.                | Estructura de directorios y automatización de la organización del proyecto.                                                                           | Generación de documentación automática y vinculación a una página web.                                            |
+| **Actividades clave** | \- Diseño de módulos (Render, Física, UI, Sonido, Scripting, EC).`<br><br>`\- Definición de wrappers y componentes. | \- Weekly meetings para revisar avances.`<br><br>`\- División de trabajo en sprints.               | \- Creación de directorios (Dependencias, Src, Tmp, Projects, Bin, Libs).`<br><br>`\- Automatización de organización de carpetas mediante scripts. | \- Uso de Doxygen para documentación automática.`<br><br>`\- Vinculación de la documentación a una página web.  |
+| **Herramientas**      | \- Diseño de arquitectura en documentos o diagramas.                                                                     | \- GitHub para control de versiones.`<br><br>`\- GitHub Actions para verificación de compilación. | \- Scripts para automatización de carpetas y compilación.`<br><br>`\- Visual Studio para gestión de proyectos.                                     | \- Doxygen para generación de documentación.`<br><br>`\- GitHub Actions para automatización de la documentación. |
+| **Resultados**        | \- Arquitectura inicial del motor con módulos definidos.                                                                 | \- Equipos organizados y trabajo distribuido eficientemente.                                          | \- Estructura de directorios clara y automatizada.                                                                                                      | \- Documentación técnica actualizada y accesible en línea.                                                          |
+| **Notas adicionales** | \- La arquitectura está sujeta a cambios durante el desarrollo.                                                          | \- Cada equipo es responsable de documentar su código y explicar avances en reuniones.               | \- Los directorios Bin y Libs contienen ejecutables y bibliotecas necesarias para el motor.                                                             | \- La documentación debe ser clara y mantenerse actualizada durante todo el desarrollo.                               |
 
 ## **1-Motor**
 
@@ -84,7 +84,7 @@ Creación del GDD donde se definan todas las mecánicas que se quieran implement
 
 Creación de bocetos de la estructura de los niveles sobre cómo el jugador los puede recorrer, qué enemigos se posicionan en qué parte del mapa, y qué ítems se posicionan en el mapa del nivel. Además de definir en estos las condiciones de victoria y derrota para ver cómo el jugador se puede pasar el juego.
 
-<https://app.dungeonscrawl.com/>
+[https://app.dungeonscrawl.com/](https://app.dungeonscrawl.com/)
 
 ### **2.2-Organización:**
 
@@ -114,27 +114,11 @@ Internet/ sonidos propios que se exportan en formato **_.mp3, .ogg_** y los carg
 
 - **Webs de donde sacar assets**
 
-<https://opengameart.org/>
+[https://opengameart.org/](https://opengameart.org/)
 
-<https://free3d.com/3d-models/blender>
+[https://free3d.com/3d-models/blender](https://free3d.com/3d-models/blender)
 
-<https://sketchfab.com/feed>
-
-
-## Cómo exportar de Blender a Ogre
-- 1- Primero bajarse el siguiente repo de github: https://github.com/OGRECave/blender2ogre
-- 2- Coger la carpeta io_ogre del repo y ponerla en el directorio de tu instalación de Ogre en ```/scripts/addons_core```  
-- 3- Hacer doble clic en el .bat compilarToolsOgre.bat y copiar el XMLConverter.exe que ha sacado y moverlo a un lugar seguro. Además necesitas el OgreMain.dll en version release en la misma ubicacion que el XMLConverter.
-- 4- En blender, entrar a ```Edit > Preferences > Add-Ons``` y activar el addon de Ogre. Además en su configuración en la sección ```OGRETOOLS_XML_CONVERTER``` ponemos la ubicación de nuestro XMLConverter.exe  
-- 5- Ahora queda exportar, importante notar que si son varios meshes exportará como varios meshes por lo que se debe hacer varios CTRL-J para unirlo todo a un solo mesh antes.  
-Al hacer CTRL-J es importante que compartan nombre de UV MAP, sino se rompen los UV de textura y salen mal, se puede comprobar el nombre en la sección UV maps en el símbolo del triangulo verde al seleccionar objeto.
-Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre.
-- 6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.
-
-## Cómo exportar de Unity a Ogre
-- 1- En el package manager de unity bajarse el paquete ```fbx exporter```
-- 2- Meter todo el modelo en un GameObject padre, hacer doble clic en él y darle a export as fbx. En el ajuste de ```export format``` poner binary en vez de ascii.
-- 3- Arrastrar el fbx a blender y hacer el mismo procedimiento que arriba.
+[https://sketchfab.com/feed](https://sketchfab.com/feed)
 
 ### **2.3-Integración con el motor:**
 
@@ -172,13 +156,13 @@ En este punto vamos a ver como crear, guardar y cargar un componente en el motor
 
 ![alt text](img\declaracionComponente.png)
 
-Un Componente debe tener las siguientes caracteristicas obligatoriamente. 
+Un Componente debe tener las siguientes caracteristicas obligatoriamente.
 
 La primera es heredar de vdk_EC::Component
 
 La segunda es hacer un override de initSerializedFields, en donde se debe declarar la inicializacion, pasando de un unorderedmap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar al siguiente metodo, el cual comprueba que la variable exista en el mapa y sea del tipo correcto, implementando control de errores y lanzando una excepción si algo falla. Dicho metodo esta definido en Serializable
 
-``` cpp
+```cpp
 
 //Serializable.h
 
@@ -186,13 +170,12 @@ template<typename T>
 T getValue(std::unordered_map<std::string, SerializedObject> map, std::string variableName) {}
 
 ```
-Ejemplo de uso : 
 
+Ejemplo de uso :
 
-``` cpp
+```cpp
 _meshName = getValue<std::string>(map, "mesh");
 ```
-
 
 Tambien existe otro metodo definido en el propio SerializedObject, que es el que se muestra a continuación, no se recomienda su uso ya que no tiene control de errores (aunque lanzara una excepcion si el tipo es invalido, del tipo std::bad_variant_access)
 
@@ -200,11 +183,9 @@ Tambien existe otro metodo definido en el propio SerializedObject, que es el que
 
 En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.
 
-
 Ademas hay que hacer un override del metodo clone(), para que las copias de objetos funcionen correctamente:
 
-
-``` cpp
+```cpp
 //T es el nombre del componente creado
 virtual Component* clone() const override {
     return new T(*this);
@@ -212,7 +193,6 @@ virtual Component* clone() const override {
 
 
 ```
-
 
 La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.
 
@@ -231,7 +211,7 @@ Es importante que no borres el registro del resto de componentes o fallaran. (Es
 
 Ahora mismo no esta implementado el guardado de escenas, por lo tanto se debe harcodear la informacion del componente y las entidades en el fichero .lua. Para ello lo primero es entender cada uno de los campos del fichero:
 
-``` LUA
+```LUA
 
 Scene = {
 
@@ -242,15 +222,15 @@ Scene = {
             name = "GameObjectX", --Nombre del GameObject
             isActive = true, --Indica si el gameObject esta activo o no
             id = 0, --Identificador unico entidad
-    
+  
             Components = {
-    
+  
                 {
-    
+  
                     className = "class vdk_EC::MyComponent", -- Nombre del componente, es importante añadir el class vdk_X:: o no funcionara correctamente el cargado, en un futuro esto se facilitara
                     isEnable = true, --Indica si el componente debe estar activado al inicio
                     id = 0, --Identificador unico componente
-    
+  
                     --Todas las variables las cuales se necesiten para inicializar el componente, esto incluye referencias que por ahora se escribiran en formato string.
 
                     --name es el nombre de la variable que se buscara, sirve para diferenciar variables de un mismo tipo pero que representen datos distintos
@@ -262,7 +242,7 @@ Scene = {
                         --Los map y unorderedMap tendran en value una tabla en la que se indique esplicitamente el name (key) y el value
                         --Los structs deben definir para cada valor en el value su name, value y type, casi como si se declarara todo desde 0
                     initializationVariables = {
-    
+  
                         {name = "velocity", value = 22.432, type0 = "float" }, 
                         {name = "name", value = "nombreCosa", type0 = "string"},
                         {name = "isReady", value = false, type0 = "bool"},
@@ -271,17 +251,17 @@ Scene = {
                         {name = "test", value = {{4, 6, 7}, {5, 7}, {67}}, type0 = "vector", type1 = "vector", type2 = "int"},
                         {name = "mapTest", value = {{name = "As", value = 7}, {name = "Bs", value = 8}}, type0 = "map", type1 = "int"},
                         {name = "characteristics", value = { {name = "high", value = 5, type0 = "int"},{name = "armPosition", value = {4, 6, 7}, type0 = "vector", type1 = "int"}}, type0 = "struct"}
-    
+  
                     }
-    
+  
                 }
-    
+  
             }
-    
+  
         }
 
     }
-    
+  
 
 }
 
@@ -292,6 +272,86 @@ Una vez entendemos el funcionamiento del fichero ya solo queda crear una nueva i
 Si no se es capaz de detectar el bug contactar con Adrian o Samuel en su defecto.
 
 Para mas informacion revisar el MyComponent en la clase EC_Main.h en donde esta declarado.
+
+
+## Cómo exportar de Blender a Ogre
+
+- 1- Primero bajarse el siguiente repo de github: https://github.com/OGRECave/blender2ogre
+- 2- Coger la carpeta io_ogre del repo y ponerla en el directorio de tu instalación de Ogre en ``/scripts/addons_core``
+- 3- Hacer doble clic en el .bat compilarToolsOgre.bat y copiar el XMLConverter.exe que ha sacado y moverlo a un lugar seguro. Además necesitas el OgreMain.dll en version release en la misma ubicacion que el XMLConverter.
+- 4- En blender, entrar a ``Edit > Preferences > Add-Ons`` y activar el addon de Ogre. Además en su configuración en la sección ``OGRETOOLS_XML_CONVERTER`` ponemos la ubicación de nuestro XMLConverter.exe
+- 5- Ahora queda exportar, importante notar que si son varios meshes exportará como varios meshes por lo que se debe hacer varios CTRL-J para unirlo todo a un solo mesh antes.Al hacer CTRL-J es importante que compartan nombre de UV MAP, sino se rompen los UV de textura y salen mal, se puede comprobar el nombre en la sección UV maps en el símbolo del triangulo verde al seleccionar objeto.
+  Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre.
+- 6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.
+
+## Cómo exportar de Unity a Ogre
+
+- 1- En el package manager de unity bajarse el paquete ``fbx exporter``
+- 2- Meter todo el modelo en un GameObject padre, hacer doble clic en él y darle a export as fbx. En el ajuste de ``export format`` poner binary en vez de ascii.
+- 3- Arrastrar el fbx a blender y hacer el mismo procedimiento que arriba.
+
+## Como gestionar el input
+
+La gestion del input necesita que se definan una serie de acciones que representaran cosas como _saltar_, _moverse_, _mirar_. Una vez creadas las acciones se tienen que asociar a los inputs que haran que sus datos varien. Por ultimo se debe conectar a las acciones funciones atraves de las cuales procesaremos el estado de una accion. 
+
+> Toda la gestion de las acciones se realiza buscando las acciones por su nombre, por lo que es importante no cometer errores de escritura
+
+### Registro de aciones y asociacion a botones
+```CPP
+//Por ahora se hara la creacion y enlazado con botones en el resgister components
+//Idealmente se dara soporte para cargar los mapas de un fichero
+void registerComponents()
+{
+
+//Registro de componentes ...
+
+    vdk_input::InputManager* input = vdk_input::InputManager::getInstance();
+
+    //Se crea una accion que generara datos de ejes xy
+    input->addAction(vdk_input::Action::eActionType::AXIS, "Move");
+    //Establece el comportamiento de ejes para teclas
+    input->getAction("Move")->setKeyAxis(
+        SDL_SCANCODE_W, SDL_SCANCODE_S, SDL_SCANCODE_A, SDL_SCANCODE_D);
+    input->bindAction(SDL_SCANCODE_W, "Move");
+    input->bindAction(SDL_SCANCODE_S, "Move");
+    input->bindAction(SDL_SCANCODE_A, "Move");
+    input->bindAction(SDL_SCANCODE_D, "Move");
+    //Los sticks del mando tienen que enlazarse por una parte con el eje X y por otra con el eje Y
+    input->bindAction(SDL_CONTROLLER_AXIS_LEFTX, "Move");
+    input->bindAction(SDL_CONTROLLER_AXIS_LEFTY, "Move");
+
+    //Se crea una accion que respoondera ante la interaccion con un "boton" ya sea Teclado, mando o del raton
+    input->addAction(vdk_input::Action::eActionType::BUTTON, "Jump");
+    //enlazado con una tecla del teclado
+    input->bindAction(SDL_SCANCODE_SPACE, "Jump");
+    //enlazado con un boton del mando
+    input->bindAction(SDL_CONTROLLER_BUTTON_A, "Jump");
+    //enlazado con un boton del raton
+    input->bindAction(0, "Jump");
+
+}
+```
+>Se recomienda Mirar las opciones de cada tipo de binding 
+### Suscripcion a acciones
+Las acciones solo se asociaran con funciones que sean de al forma `void (const ActionContext &)` para poder informar del estado de la accion. Para ello se empleara una macro para realizar la suscripcion a esa accion y la desuscripcion en los metodos `onEnable` y `onDisable` de los componentes
+
+```CPP
+void MyClass::onEnable()
+{
+    //...
+    bindInputActionToFunc("PlayerMove", &PlayerMovement::move, this);
+    //...
+}
+
+void PlayerMovement::onDisable()
+{
+    //...
+    unbindInputActionToFunc("PlayerMove", &PlayerMovement::move, this);
+    //...
+}
+```
+>Es importante que la suscripcion y la desuscripcion se realicen sobre la mimsa funcion con el mismo nombre de accion
+
 
 ## **3-Deployment**
 
@@ -313,7 +373,6 @@ Project Management: GitHub Proyects, Discord.
 
 Documentación: Doxygen (Automatizada através de github actions)
 
-
 ## **4-Modulo gameTest**
 
 El modulo gameTest es un modulo provisional para agilizar y facilitar el testeo del motor en la propia solucion de VS del motor.
@@ -327,7 +386,3 @@ Ademas en la carpeta assets/scenes/ estarán todas las escenas de testing, sigui
 Con respecto al formato del scene loader, cabe destacar que el nombre del tipo de componente especificado en los ficheros .lua, debe ser exactamente el devuelto por "typeid(T).name()", donde T es el tipo de componente
 
 En la carpeta build hay un archivo vdk_engine.cfg , el cual tiene variables de configuracion del motor, entre las cuales se encuentra el nombre de la escena inicial, cada rama tendra que indicar el nombre de su escena en este fichero
-
-
-
-
