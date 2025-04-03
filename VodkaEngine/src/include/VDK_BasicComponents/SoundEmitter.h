@@ -41,11 +41,6 @@ public:
 
     void onDestroy() override;
 
-    /* VDK_API void initSerializedFields(std::string soundPath, std::string soundID,
-                                           float mindistance,
-                                      float maxdistance, int soundGroup = -1, bool paused = false,
-                                      bool loop = false);*/
-
     VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
     inline virtual Component *clone() const override { return new SoundEmitter(*this); }

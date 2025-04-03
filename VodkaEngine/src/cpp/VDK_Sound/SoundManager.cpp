@@ -195,7 +195,8 @@ VDK_API void SoundManager::updateListenerPosition(int index, vdk_Utils::Vektor3 
 
 VDK_API void SoundManager::removeListener(int index)
 {
-    
+    _listeners[index] = false;
+    updateListenerPosition(index, {999999, 999999, 999999}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0});
 }
 
 /* void SoundManager::setSoundAtributes(VDK_Channel chan, vdk_Utils::Vektor3 pos,

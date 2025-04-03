@@ -29,10 +29,22 @@ void vdk_basic_components::SoundEmitter::update()
 
 void vdk_basic_components::SoundEmitter::onEnable()
 {
+    if(!_paused)
+    {
+        if(_soundChannel != nullptr)
+            _soundChannel->pauseChannel(false);
+    }
+
 }
 
 void vdk_basic_components::SoundEmitter::onDisable()
 {
+    if(!_paused)
+    {
+        if(_soundChannel != nullptr)
+            _soundChannel->pauseChannel(true);
+    }
+
 }
 
 void vdk_basic_components::SoundEmitter::onDestroy()
@@ -40,23 +52,6 @@ void vdk_basic_components::SoundEmitter::onDestroy()
     delete _soundChannel;
     _soundChannel = nullptr;
 }
-
-/* void vdk_basic_components::SoundEmitter::initSerializedFields(std::string soundPath,
-                                                              std::string soundID,
-                                                              float mindistance, float maxdistance,
-                                                              int soundGroup, bool paused,
-                                                              bool loop)
-{
-    _soundPath = soundPath;
-    _soundID = soundID;
-    _minDistance = mindistance;
-    _maxDistance = maxdistance;
-    _soundGroup = soundGroup;
-    _paused = paused;
-    _loop = loop;
-}*/
-
-
 
 VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
@@ -73,30 +68,27 @@ VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
 void vdk_basic_components::SoundEmitter::play()
 {
     _soundChannel = _soundManager->playSound(_soundID, _soundGroup);
+    _paused = false;
 }
 
 void vdk_basic_components::SoundEmitter::pause(bool paused)
 {
+    _paused = paused;
+
     if(_soundChannel != nullptr)
-    {
         _soundChannel->pauseChannel(paused);
-    }
 }
 
 void vdk_basic_components::SoundEmitter::stop()
 {
     if(_soundChannel != nullptr)
-    {
         _soundChannel->stopChannel();
-    }
 }
 
 void vdk_basic_components::SoundEmitter::setVolume(float vol)
 {
     if(_soundChannel != nullptr)
-    {
         _soundChannel->setChannelVolume(vol);
-    }
 }
 
 float vdk_basic_components::SoundEmitter::getVolume()

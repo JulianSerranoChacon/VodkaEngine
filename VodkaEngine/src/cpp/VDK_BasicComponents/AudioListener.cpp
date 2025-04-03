@@ -16,7 +16,6 @@ void vdk_basic_components::AudioListener::awake()
 void vdk_basic_components::AudioListener::start()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-    _index = _soundManager->getNextListenerIndex();
 }
 
 void vdk_basic_components::AudioListener::update()
@@ -33,10 +32,12 @@ void vdk_basic_components::AudioListener::update()
 
 void vdk_basic_components::AudioListener::onEnable()
 {
+    _index = _soundManager->getNextListenerIndex();
 }
 
 void vdk_basic_components::AudioListener::onDisable()
 {
+    _soundManager->removeListener(_index);
 }
 
 void vdk_basic_components::AudioListener::onDestroy()
