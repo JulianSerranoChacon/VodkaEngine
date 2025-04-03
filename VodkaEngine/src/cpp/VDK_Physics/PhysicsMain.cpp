@@ -8,18 +8,6 @@
 namespace vdk_physics {
 
 
-	void helloPhysics() {
-		std::cout << "Hello from physics module!!!" << '\n';
-
-	        static physx::PxDefaultErrorCallback gDefaultErrorCallback;
-                static physx::PxDefaultAllocator gDefaultAllocatorCallback;
-
-                physx::PxFoundation* mFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, gDefaultAllocatorCallback,
-                    gDefaultErrorCallback);
-               /*if(!mFoundation)
-                    fatalError("PxCreateFoundation failed!");*/
-	}
-
 
 
 }

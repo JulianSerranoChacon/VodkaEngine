@@ -6,6 +6,7 @@
 #include <fmod_errors.h>
 
 #include "VDK_Channel.h"
+#include "DebugMain.h"
 
 
 namespace vdk_sound
@@ -78,11 +79,11 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
     _soundMap[soundId] = sound;
 }
 
-VDK_API void SoundManager::playSound(std::string soundId, VDK_Channel **channel, int chanGroup)
+VDK_API VDK_Channel* SoundManager::playSound(std::string soundId, int chanGroup)
 {
 
     if(_soundMap.count(soundId) == 0)
-        return;
+        return nullptr;
 
     FMOD_RESULT result;
     FMOD::Channel *fChannel;
@@ -99,10 +100,9 @@ VDK_API void SoundManager::playSound(std::string soundId, VDK_Channel **channel,
             _system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &fChannel);
     }
 
-    (*channel) = new VDK_Channel(fChannel);
-    //(*channel)->_ch = fChannel;
-
     errorCheck(result);
+    
+    return new VDK_Channel(fChannel);
 }
 
 VDK_API void SoundManager::addChannelGroup(const char *name, int parentChannel)
@@ -171,16 +171,17 @@ VDK_API SoundManager *SoundManager::getInstance()
 
 VDK_API void errorCheck(FMOD_RESULT result)
 {
-
+#ifndef _DEBUG
     // ESTE METODO TENEMOS QUE CAMBIARLO A QUE LANZE ERROR CON THROW
     if(result != FMOD_OK)
     {
 
         printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
-        // std::cout << FMOD_ErrorString(result) << "\n";
 
         exit(-1);
     }
+
+#endif // !DEBUG
 }
 
 FMOD_MODE SoundManager::translateSoundMode(SOUNDMODE soundMode)
@@ -242,8 +243,8 @@ void SoundManager::defaultChannelSetup()
     _channelGroupList.push_back(music);
     _channelGroupList.push_back(sfx);
 
-#ifndef _DEBUG
-    std::cout << _channelGroupList.size();
+#ifdef _DEBUG
+    vdk_debug::log(std::to_string(_channelGroupList.size()));
 #endif // !_DEBUG
 }
 } // namespace vdk_sound

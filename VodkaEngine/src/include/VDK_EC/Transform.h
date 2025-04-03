@@ -7,7 +7,7 @@
 #include "Defs.h"
 
 #include <vector> //podemos cambiarlo por otra cosa, pero por ahora eso
-#include<list>
+#include <list>
 
 #include "../VDK_Utils/Vektor.h"
 #include "../VDK_Utils/Katernion.h"

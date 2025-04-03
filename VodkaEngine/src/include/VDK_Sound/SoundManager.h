@@ -103,7 +103,7 @@ namespace vdk_sound {
          * @param channel Devuelve un VDK_Channel para metodos que solo afecten a dicho canal
          * @param chanGroup Grupo de canal al que se va a agnadir. Por defecto va a _defaultGroup
          */
-        VDK_API void playSound(std::string soundId, VDK_Channel **channel, int chanGroup = -1);
+        VDK_API VDK_Channel* playSound(std::string soundId, int chanGroup = -1);
 
 
 

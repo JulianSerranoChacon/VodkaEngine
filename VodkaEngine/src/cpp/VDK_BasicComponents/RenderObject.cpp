@@ -27,16 +27,6 @@ namespace vdk_basic_components
 void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
     _meshName = getValue<std::string>(map, "mesh");
-
-    /*
-    auto iteratorMesh = map.find("mesh");
-    if(iteratorMesh != map.end())
-        _meshName = iteratorMesh->second.getCastedBasicValue<std::string>();
-    else
-        throw new std::runtime_error("Error inicializando RenderObject, no encontrado valor de mesh");
-    */
-
-    
 }
 
 
@@ -51,11 +41,14 @@ void RenderObject::update()
     if (_transform != nullptr)
     {
         _node->setPosition(vdk_render::RenderManager::vektorToOgre( _transform->getAbsolutePosition()));
-        _node->setScale(vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale()));
+        // al parecer pasandole a pelo peta, asi no peta
+        Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
+        _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);
+        
         _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
 
-    float deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
+    double deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
     UpdateAnimations(deltaTime);
     
 }
