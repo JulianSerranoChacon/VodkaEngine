@@ -14,7 +14,7 @@ var classvdk__Utils_1_1Vektor3 =
     [ "normalize", "d7/d49/classvdk__Utils_1_1Vektor3.html#ab5068053e7758f065a8725c40ab39194", null ],
     [ "operator!=", "d7/d49/classvdk__Utils_1_1Vektor3.html#aea9cb6eb9028edda0fdc836e1c759d4f", null ],
     [ "operator*", "d7/d49/classvdk__Utils_1_1Vektor3.html#a5e8d71e5d0ac3c411606d01eee09624f", null ],
-    [ "operator*", "d7/d49/classvdk__Utils_1_1Vektor3.html#a69ea01109179c29b2ddd28dc9772ec21", null ],
+    [ "operator*", "d7/d49/classvdk__Utils_1_1Vektor3.html#a0df4292414016f95aa9d6d7740d5319f", null ],
     [ "operator+", "d7/d49/classvdk__Utils_1_1Vektor3.html#a56c3b1d5e0f79e3e6f289757047077e9", null ],
     [ "operator-", "d7/d49/classvdk__Utils_1_1Vektor3.html#aa6c68eeb2807a840fdc2f9f0a9580135", null ],
     [ "operator/", "d7/d49/classvdk__Utils_1_1Vektor3.html#a81fceb5413d52fead32415975430bc92", null ],

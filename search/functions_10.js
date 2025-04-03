@@ -11,7 +11,8 @@ var searchData=
   ['renderframe_8',['renderFrame',['../dd/d7b/classvdk__render_1_1RenderManager.html#acc15cf4afbb93b81f0b28043f836e427',1,'vdk_render::RenderManager']]],
   ['renderobject_9',['RenderObject',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a1d357fa7957edf17d9b6458ceae62a57',1,'vdk_basic_components::RenderObject']]],
   ['reset_10',['reset',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#ad20897c5c8bd47f5d4005989bead0e55',1,'vdk_EC::Component::Reference']]],
-  ['rotate_11',['rotate',['../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a',1,'vdk_Utils::Vektor3']]],
-  ['rotatearound_12',['rotateAround',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515',1,'vdk_Utils::Vektor3']]],
-  ['runengine_13',['runEngine',['../d4/d8b/classvdk__main_1_1EngineCore.html#a6d204bb337d4335868c5f3e2f2ef5a2a',1,'vdk_main::EngineCore']]]
+  ['right_11',['right',['../d0/d5b/classvdk__EC_1_1Transform.html#a0dda2dab767ee416051eb9b0e0ece090',1,'vdk_EC::Transform']]],
+  ['rotate_12',['rotate',['../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a',1,'vdk_Utils::Vektor3']]],
+  ['rotatearound_13',['rotateAround',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515',1,'vdk_Utils::Vektor3']]],
+  ['runengine_14',['runEngine',['../d4/d8b/classvdk__main_1_1EngineCore.html#a6d204bb337d4335868c5f3e2f2ef5a2a',1,'vdk_main::EngineCore']]]
 ];
