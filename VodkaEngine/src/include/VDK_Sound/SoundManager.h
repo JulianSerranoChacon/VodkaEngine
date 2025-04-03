@@ -18,6 +18,9 @@
 
 typedef enum FMOD_RESULT;
 
+typedef struct FMOD_VECTOR;
+
+
 namespace FMOD{
 
 class System;

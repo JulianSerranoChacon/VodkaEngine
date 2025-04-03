@@ -4,6 +4,7 @@
 
 #include <fmod.hpp>
 #include <fmod_errors.h>
+#include <fmod_common.h>
 
 #include "VDK_Channel.h"
 #include "../VDK_Utils/Vektor.h"
