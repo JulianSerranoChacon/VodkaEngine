@@ -63,10 +63,11 @@ VDK_API void UIManager::init()
         overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
         VDK_Panel* panel;
         panel = new VDK_Panel("panel");
-        //panel->setPosition(0, 0);
+        panel->setPosition(0.10, 0.30);
         panel->setDimensions(0.1f, 0.1f);
-        panel->show();
-        overlay->add2D(panel->getaPan());
+        panel->setMaterialName("Shrek");
+        panel->registerInOverlay(overlay);
+
         overlay->show();
     }
 }

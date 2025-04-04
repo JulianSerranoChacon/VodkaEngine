@@ -11,21 +11,21 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include "VDK_UIElement.h"
+#include "VDK_UIContainer.h"
 #include <string>
 
 namespace vdk_UI
 {
 
-VDK_API class VDK_Panel : public VDK_UIElement
+VDK_API class VDK_Panel : public VDK_UIContainer
 {
 public:
-    VDK_Panel(std::string name);
-
-    Ogre::OverlayContainer *getaPan() { return panel; }
-
-    private:
-    Ogre::OverlayContainer *panel;
+    /**
+     * @brief Crea un panel dentro de la IU, no puede haber duplicidad de nombres
+     * @param name Nombre del panel, no se puede repetir
+     * @return 
+     */
+    VDK_API VDK_Panel(std::string name);
 };
 } // namespace vdk_UI
 

@@ -8,13 +8,11 @@
 
 namespace vdk_UI
 {
-    VDK_Panel::VDK_Panel(std::string name)
+VDK_Panel::VDK_Panel(std::string name)
 {
-    panel = static_cast<Ogre::OverlayContainer *>(
-        Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel",name));
+    cont = static_cast<Ogre::OverlayContainer *>(
+        Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", name));
 
-    
-        panel->setMaterialName("Shrek");
-    el = panel;
+    el = cont;
 }
 } // namespace vdk_UI
