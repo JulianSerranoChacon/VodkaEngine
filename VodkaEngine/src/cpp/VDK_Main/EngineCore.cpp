@@ -14,6 +14,8 @@
 
 #include "VDK_Utils/VdkException.h"
 
+#include "VDK_UI/UIManager.h"
+
 
 namespace vdk_main
 {
@@ -74,7 +76,8 @@ void EngineCore::initModules()
     vdk_sound::SoundManager::init();
 
     // INIT UI
-    vdk_UI::helloUI();
+    //vdk_UI::helloUI();
+    vdk_UI::UIManager::init();
 }
 
 void EngineCore::initComponentFactory()
@@ -228,6 +231,8 @@ void EngineCore::freeModules()
     vdk_render::RenderManager::close();
 
     vdk_sound::SoundManager::close();
+
+    vdk_UI::UIManager::close();
 }
 
 void EngineCore::freeScenes()

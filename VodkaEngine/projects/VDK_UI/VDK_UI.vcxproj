@@ -98,9 +98,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_UI\UIManager.h" />
     <ClInclude Include="..\..\src\include\VDK_UI\UI_Main.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_UI\UIManager.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_UI\UI_Main.cpp" />
   </ItemGroup>
   <ItemGroup>
