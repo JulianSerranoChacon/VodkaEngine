@@ -12,13 +12,20 @@
 #endif
 
 #include "VDK_UIElement.h"
+#include <string>
 
 namespace vdk_UI
 {
 
 VDK_API class VDK_Panel : public VDK_UIElement
 {
+public:
+    VDK_Panel(std::string name);
 
+    Ogre::OverlayContainer *getaPan() { return panel; }
+
+    private:
+    Ogre::OverlayContainer *panel;
 };
 } // namespace vdk_UI
 

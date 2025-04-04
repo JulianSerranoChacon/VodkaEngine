@@ -11,6 +11,7 @@
 #include <OgreTechnique.h>
 #include "OgreTextureManager.h"
 #include <OgreOverlaySystem.h> 
+#include "VDK_Panel.h"
 
 namespace vdk_UI
 {
@@ -22,8 +23,9 @@ VDK_API void UIManager::init()
     {
         _instance = new UIManager();
 
-        
+        /*
 	Ogre::OverlayContainer *panel;
+
         // Ogre::OverlayElement *panel;
         Ogre::OverlayContainer *imagen;
         // Ogre::OverlayElement *imagen;
@@ -38,8 +40,8 @@ VDK_API void UIManager::init()
             Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel"));
         // panel->SetMetricsMode(Ogre::GMM_PIXELS);
         panel->setPosition(0, 0);
-        // panel->SetDimensions(700.0f, 700.0f);
-        panel->setDimensions(0.1f, 0.1f);
+       // panel->SetDimensions(700.0f, 700.0f);
+       panel->setDimensions(0.1f, 0.1f);
         // panel->show();
 
         // Ogre::MaterialPtr material = Ogre::MaterialManager::getSingleton().getByName("Ogre/try");
@@ -51,10 +53,20 @@ VDK_API void UIManager::init()
         //      imagen->setMaterialName("NombreImagen");
         //      imagen->setDimensions(1.0f, 1.0f);
 
-        // panel->addChild(imagen);
+         panel->addChild(imagen);
         panel->setMaterialName("Shrek");
 
         overlay->add2D(panel);
+        overlay->show();*/
+        Ogre::Overlay *overlay;
+
+        overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
+        VDK_Panel* panel;
+        panel = new VDK_Panel("panel");
+        //panel->setPosition(0, 0);
+        panel->setDimensions(0.1f, 0.1f);
+        panel->show();
+        overlay->add2D(panel->getaPan());
         overlay->show();
     }
 }

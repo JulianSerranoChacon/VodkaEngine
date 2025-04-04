@@ -12,12 +12,20 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include <OgreOverlayElement.h>
+
 namespace vdk_UI
 {
 
 VDK_API class VDK_UIElement
 {
+public:
+    void setPosition(float left, float top);
+    void setDimensions(float widht, float height);
+    void show();
 
+protected:
+    Ogre::OverlayElement *el;
 };
 } // namespace vdk_UI
 
