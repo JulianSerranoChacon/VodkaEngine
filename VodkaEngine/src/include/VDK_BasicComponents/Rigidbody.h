@@ -6,6 +6,8 @@
 #include <foundation/PxVec3.h>
 
 #include "VDK_EC/Component.h"
+#include "VDK_Physics/PhysicDefs.h"
+#include "Vektor.h"
 
 /** \addtogroup Fisica
 *  @{
@@ -66,24 +68,25 @@ public:
 
     /**
      * @brief se llama cuando se quiere aplicar una fuerza en una direccion
+     * si se quiere hacer constante la fuerza, hay que llamar al metodo en todo momento
      */
-    void addForce(float fX, float fY, float fZ); // Cambiar floats por un vector de tipo float
+    void addForce(vdk_Utils::Vektor3 force); // Cambiar floats por un vector de tipo float
 
     /**
      * @brief se llama cuando se quiere aplicar un esfuerzo de torsion al rigidBody en un eje
      */
-    void addTorque() {};
+    void addTorque(vdk_Utils::Vektor3 torque);
 
     /**
      * @brief se llama cuando se quiere que el rigidBody se mueva en una direccion
+     * si se quiere hacer constante la velocidad, hay que llamar al metodo en todo momento
      */
-    void setVelocity(float fX, float fY, float fZ); // Cambiar floats por un vector de tipo float
+    void setVelocity(vdk_Utils::Vektor3 velocity); // Cambiar floats por un vector de tipo float
 
     /**
      * @brief se llama cuando se quiere que el rigidBody se rote en una direccion
      */
-    void setAngularVelocity(float fX, float fY,
-                            float fZ); // Cambiar floats por un vector de tipo float
+    void setAngularVelocity(vdk_Utils::Vektor3 angVel); // Cambiar floats por un vector de tipo float
     
     /**
      * @brief se llama cuando se quiere cambiar la masa del rigidBody
@@ -96,11 +99,9 @@ public:
     void setBodyType(RigidBodyType type);
 
     /**
-     * @brief los metodos freezeRotation se encargan de restringir o no la rotacion en un eje especifico
+     * @brief se encarga de restringir o no la rotacion en un eje especifico
      */
-    void freezeRotationX(bool freezeX);
-    void freezeRotationY(bool freezeY);
-    void freezeRotationZ(bool freezeZ);
+    void freezeRotation(bool freeze, vdk_physics::RotationAxes axes);
 
     /**
      * @brief devuelve la velocidad lineal del rigidBody en un vector

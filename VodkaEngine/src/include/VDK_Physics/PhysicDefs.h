@@ -38,6 +38,24 @@ enum class RigidBodyType { DYNAMIC, STATIC };
 /**
  * @brief Clasificacion de las formas de la mallas de colision
  */
+enum class RotationAxes {
+    /**
+     * @brief Eje X
+     */
+    X,
+    /**
+     * @brief Eje Y
+     */
+    Y,
+    /**
+     * @brief Eje Z
+     */
+    Z
+};
+
+/**
+ * @brief Clasificacion de las formas de la mallas de colision
+ */
 enum class ShapeType {
     /**
      * @brief Forma de caja
