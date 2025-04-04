@@ -54,8 +54,13 @@ public:
      */
     VDK_API void setMaterialName(std::string name);
 
+
 protected:
     Ogre::OverlayElement *el;
+    
+    // sin esto se rompería la encapsulación del contenedor,
+    // ya que al añadir un hijo necesitas acceder a Ogre::OverlayElement *el;.
+    friend class VDK_UIContainer;
 };
 } // namespace vdk_UI
 
