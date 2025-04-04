@@ -19,6 +19,7 @@
 #include "Vektor.h"
 #include "Transform.h"
 #include "BasicComponentsDefs.h"
+#include "VDK_Physics/PhysicDefs.h"
 
 vdk_physics::Collider::Collider() : Component()
 {
@@ -44,8 +45,8 @@ void vdk_physics::Collider::awake()
 }
 
 void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
-	const vdk_physics::MaterialData& material,
-	bool isTrigger)
+                                           const vdk_physics::MaterialData& material,
+                                           bool isTrigger, int collisionLayer)
 {
 	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
 	
@@ -56,7 +57,7 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
     _mActor->userData = (void*)&getGameObject()->getUID();
 
 	// creacion de la forma correspondiente
-	physx::PxShape* shape = phMan->createShape(form, material);
+	physx::PxShape* shape = phMan->createShape(form, material, collisionLayer);
 
 	// establecemos si es un trigger o no
 	shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !isTrigger);
@@ -103,8 +104,14 @@ void vdk_physics::Collider::initSerializedFields(
 		std::get<float>(materialData.at("dynamicFriction").getBasicValue().value());
 	material.restitution = std::get<float>(materialData.at("restitution").getBasicValue().value());
 
+	int collisionLayer = getValue<int>(map, "collisionLayer");
+	if(collisionLayer < 0 || collisionLayer > MAX_NUM_COLLISION_LAYERS)
+	{
+		vdk_debug::warning("Layer de colisiones fuera de rango (0-31), moviendo a la capa por defecto (0)");
+		collisionLayer = 0; //En caso de error que sea la capa por defecto
+	}
 
-	createCollider(shapeData, material, std::get<bool>(map.at("isTrigger").getBasicValue().value()));
+	createCollider(shapeData, material, std::get<bool>(map.at("isTrigger").getBasicValue().value()), collisionLayer);
 }
 
 void vdk_physics::Collider::setMaterial(physx::PxMaterial* material)

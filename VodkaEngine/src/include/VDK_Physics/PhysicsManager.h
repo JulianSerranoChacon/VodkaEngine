@@ -81,8 +81,7 @@ public:
      */
     VDK_API static void close();
 
-    //@brief Inicializa la escena o escenas de fisicas de PhysX
-    VDK_API void initPhysics();
+    VDK_API void configCollisionLayers(const std::string& path);
 
     //@brief Actualiza la escena o escenas de fisicas
     VDK_API void updatePhyscis(bool interactive, double t);
@@ -132,7 +131,7 @@ public:
     VDK_API void setDynamicBody(physx::PxRigidActor *&actor) const;
 
     VDK_API physx::PxShape *createShape(const ShapeData &data,
-                                        const MaterialData &material = MaterialData());
+                                        const MaterialData &material = MaterialData(), int collisionLayer = 0);
 
     VDK_API void scaleShape(physx::PxShape &shape, vdk_Utils::Vektor3 scale);
 
@@ -145,6 +144,8 @@ public:
      * @param hit Datos de salida del hit del Raycast
      */
     VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit);
+
+    VDK_API inline uint32_t getLayerMask(int maskNumber) { return _collisionLayersMatrix[maskNumber]; }
 private:
     PhysicsManager() = default;
     ~PhysicsManager() = default;
@@ -192,6 +193,9 @@ private:
     physx::PxDefaultCpuDispatcher *_dispatcher = nullptr;
 
     std::queue<CollisionData> collisionBuffer;
+
+    //Matriz de las capas de colision de dimension 32x32
+    std::vector<uint32_t> _collisionLayersMatrix;
 
     friend vdk_main::EngineCore;
 };

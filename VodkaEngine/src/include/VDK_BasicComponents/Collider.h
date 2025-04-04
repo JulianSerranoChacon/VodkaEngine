@@ -121,7 +121,7 @@ public:
 
 private:
 
-    void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger);
+    void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger, int collisionLayer);
 
     physx::PxRigidActor *_mActor;
     physx::PxMaterial *_mMaterial;

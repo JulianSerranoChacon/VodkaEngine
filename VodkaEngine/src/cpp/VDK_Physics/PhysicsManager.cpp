@@ -25,13 +25,12 @@
 #include <PxRigidStatic.h>
 
 #include <filesystem>
-#include <iostream>
 
 #include <ctype.h>
 
 #include <vector>
 
-#include <iostream>
+#include <fstream>
 
 #include "DebugMain.h"
 
@@ -83,23 +82,26 @@ void vdk_physics::PhysicsManager::close()
 	_instance->_foundation->release();
 }
 
-void vdk_physics::PhysicsManager::initPhysics()
+void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
 {
-	PX_UNUSED(true);
-
-	_foundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
-	if (!_foundation)
+	std::ifstream file(path.c_str());
+	if(file.is_open())
 	{
-		vdk_debug::error("Fallo al inicializar foundation");
-	}
+		auto aux = file.rdbuf();
+		//rellenamos la matriz con la capa por defecto
+		for (int i = 0; i < MAX_NUM_COLLISION_LAYERS; i++)
+		{
+			_collisionLayersMatrix.push_back(UINT32_MAX);
+		}
 
-	_physics = PxCreatePhysics(PX_PHYSICS_VERSION, *_foundation, physx::PxTolerancesScale(), true);
-	if (!_physics)
+		//_collisionLayersMatrix[7] = 0;
+		//_collisionLayersMatrix[0] = UINT32_MAX - 128;
+	}
+	else
 	{
-		vdk_debug::error("Fallo al inicializar Physx");
+		vdk_debug::error("No se ha abierto el archivo de configuracion de capas");
 	}
-
-	_dispatcher = physx::PxDefaultCpuDispatcherCreate(2);
+	file.close();
 }
 
 void vdk_physics::PhysicsManager::updatePhyscis(bool interactive, double t)
@@ -127,12 +129,36 @@ void vdk_physics::PhysicsManager::cleanupPhysics(bool interactive)
 	_foundation->release();
 }
 
+physx::PxFilterFlags customFilterShader(physx::PxFilterObjectAttributes attributes0,
+	physx::PxFilterData filterData0, physx::PxFilterObjectAttributes attributes1, physx::PxFilterData filterData1,
+	physx::PxPairFlags& pairFlags, const void* constantBlock, physx::PxU32 constantBlockSize)
+{
+	uint32_t layer0 = (1 << filterData0.word0);
+	uint32_t layer1Mask = vdk_physics::PhysicsManager::getInstance()->getLayerMask(filterData1.word0);
+
+	uint32_t aux = layer0 & layer1Mask;
+	if (aux == 0)
+	{
+		return physx::PxFilterFlag::eKILL;
+	}
+
+	if (physx::PxFilterObjectIsTrigger(attributes0) || physx::PxFilterObjectIsTrigger(attributes1))
+	{
+		pairFlags = physx::PxPairFlag::eTRIGGER_DEFAULT;
+		return physx::PxFilterFlag::eDEFAULT;
+	}
+
+	pairFlags = physx::PxPairFlag::eCONTACT_DEFAULT;
+	return physx::PxFilterFlag::eDEFAULT;
+}
+
 VDK_API void vdk_physics::PhysicsManager::createPhysicScene(const SceneId& id)
 {
 	physx::PxSceneDesc sceneDesc(_physics->getTolerancesScale());
 	sceneDesc.gravity = physx::PxVec3(0.f, -9.8f, 0.0f);
 	sceneDesc.cpuDispatcher = _dispatcher;
-	sceneDesc.filterShader = physx::PxDefaultSimulationFilterShader;
+	//sceneDesc.filterShader = physx::PxDefaultSimulationFilterShader;
+	sceneDesc.filterShader = customFilterShader;
 	// sceneDesc.simulationEventCallback = &gContactReportCallback;
 	physx::PxScene* scene = _physics->createScene(sceneDesc);
 	scene->setSimulationEventCallback( this );
@@ -183,6 +209,7 @@ VDK_API void vdk_physics::PhysicsManager::setStaticBody(physx::PxRigidActor* & a
 			actor->detachShape(*buffer[i]);
 		}
 	}
+	rigStatic->userData = actor->userData;
 
 	// eliminamos el rigid body anterior
 	physx::PxScene* sc = actor->getScene();
@@ -211,6 +238,8 @@ VDK_API void vdk_physics::PhysicsManager::setDynamicBody(physx::PxRigidActor* & 
 			actor->detachShape(*buffer[i]);
 		}
 	}
+	rigDyn->userData = actor->userData;
+
 	// eliminamos el rigid body anterior
 	physx::PxScene* sc = actor->getScene();
 	actor->getScene()->removeActor(*actor);
@@ -221,7 +250,7 @@ VDK_API void vdk_physics::PhysicsManager::setDynamicBody(physx::PxRigidActor* & 
 }
 
 VDK_API physx::PxShape* vdk_physics::PhysicsManager::createShape(const ShapeData& data,
-	const MaterialData& material)
+	const MaterialData& material, int collisionLayer)
 {
 	physx::PxShape* shape = nullptr;
 	physx::PxGeometryHolder geom = physx::PxGeometryHolder();
@@ -244,6 +273,11 @@ VDK_API physx::PxShape* vdk_physics::PhysicsManager::createShape(const ShapeData
 		material.staticFriction, material.dynamicFriction, material.restitution);
 
 	shape = _physics->createShape(geom.any(), *mat);
+
+	physx::PxFilterData layer;
+	layer.word0 = collisionLayer;
+	shape->setSimulationFilterData(layer);
+
 	return shape;
 }
 

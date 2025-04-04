@@ -535,8 +535,9 @@ namespace vdk_EC {
 	void Scene::setGameObjectId(GameObject* gameObject, uid_t id) {
 
 		if (!gameObject->_alive) return;
-
+		_gameObjectList.erase(_gameObjectList.find(gameObject->_uid));
 		gameObject->_uid = id;
+		_gameObjectList.insert({ gameObject->_uid,gameObject });
 	}
 
 	void Scene::setComponentId(Component* comp, uid_t id) {
