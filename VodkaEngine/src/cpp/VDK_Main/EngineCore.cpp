@@ -129,6 +129,7 @@ namespace vdk_main
         std::cout << "scenesPath: " << _configData["scenesPath"] << std::endl;
         std::cout << "prefabsPath: " << _configData["prefabsPath"] << std::endl;
 
+        vdk_physics::PhysicsManager::getInstance()->configCollisionLayers(_configData["collisionLayersPath"]);
     }
 
     void EngineCore::loadDll()
@@ -572,18 +573,12 @@ namespace vdk_main
                 for (auto& c : gameObjectA->getAllComponents()) {
                     c->onTriggerEnter(&collisionA);
                 }
-                for (auto& c : gameObjectB->getAllComponents()) {
-                    c->onTriggerEnter(&collisionB);
-                }
 
                 break;
             case vdk_physics::CollisonType::TRIGGER_EXIT:
 
                 for (auto& c : gameObjectA->getAllComponents()) {
                     c->onTriggerExit(&collisionA);
-                }
-                for (auto& c : gameObjectB->getAllComponents()) {
-                    c->onTriggerExit(&collisionB);
                 }
 
 

@@ -43,7 +43,7 @@ Scene = {
                     id = 2, --Identificador unico componente
     
                     initializationVariables = {
-                        trigger = {name = "isTrigger", value = false, type0 = "bool"},
+                        trigger = {name = "isTrigger", value = true, type0 = "bool"},
 
                         shape = {
                             name = "shapeData", 
@@ -64,8 +64,8 @@ Scene = {
                                 {name = "restitution", value = 0, type0 = "float"}
                             }, 
                             type0 = "struct"
-                        }
-    
+                        },
+                        int = {name = "collisionLayer", value = 7, type0 = "int"}
                     }
                 },
                 {
@@ -145,8 +145,8 @@ Scene = {
                                 {name = "restitution", value = 0, type0 = "float"}
                             }, 
                             type0 = "struct"
-                        }
-    
+                        },
+                        int = {name = "collisionLayer", value = 0, type0 = "int"}
                     }
                 },
                 {

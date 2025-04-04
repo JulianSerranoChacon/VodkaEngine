@@ -11,6 +11,8 @@
 /** \addtogroup Fisica
 *  @{
 */
+//Como utilizamos mascaras de 32 bits para las capas de colision solo podemos tener 32 capas
+#define MAX_NUM_COLLISION_LAYERS 32 
 
 namespace vdk_physics
 {
