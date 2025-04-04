@@ -31,7 +31,6 @@ void helloUI() {
 	Ogre::OverlayContainer *imagen;
 	//Ogre::OverlayElement *imagen;
         Ogre::Overlay *overlay;
-
         
         overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
 		//*
@@ -42,25 +41,23 @@ void helloUI() {
         panel->setPosition(0, 0);
         //panel->SetDimensions(700.0f, 700.0f);
         panel->setDimensions(0.1f, 0.1f);
-        panel->show();
+        //panel->show();
 
-        Ogre::MaterialPtr material = Ogre::MaterialManager::getSingleton().create("NombreImagen", Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-        material->getTechnique(0)->getPass(0)->createTextureUnitState("assets/renderResources/ogrelogo-small.jpg");
+        //Ogre::MaterialPtr material = Ogre::MaterialManager::getSingleton().getByName("Ogre/try");
+
+        //material->getTechnique(0)->getPass(0)->createTextureUnitState("./assets/renderResources/ogrelogo-small.jpg");
 
 		//imagen = static_cast<Ogre::OverlayContainer *> (Ogre::OverlayManager::getSingleton().createOverlayElement("Image", "myImage"));
   //      imagen->setMaterialName("NombreImagen");
   //      imagen->setDimensions(1.0f, 1.0f);
 
        // panel->addChild(imagen);
-        panel->setMaterial(material);
+       panel->setMaterialName("Shrek");
 
 
         overlay->add2D(panel);
         overlay->show();
 
-        /*
-
-        */
 }
 
 }
