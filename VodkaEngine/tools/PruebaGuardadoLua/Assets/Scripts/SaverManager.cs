@@ -7,6 +7,7 @@ using System.IO;
 using System.Reflection;
 using System;
 using System.Text;
+using UnityEngine.UIElements;
 
 public class SaverManager : SearchableEditorWindow
 {
@@ -137,8 +138,11 @@ public class SaverManager : SearchableEditorWindow
 
                 Debug.Log(FromSystemToCName(initVariables[i].FieldType));
 
-                GetValuesFromFieldInfo(indexedVariable, sb, 0, indexedVariable.Length);   
+                GetValuesFromFieldInfo(indexedVariable, sb, 0, indexedVariable.Length);
 
+                GetTypesFromFieldInfo(indexedVariable, sb, 0);
+
+                sb.Append("}");
 
             }
             else
@@ -160,26 +164,39 @@ public class SaverManager : SearchableEditorWindow
     private static void GetValuesFromFieldInfo(object value, StringBuilder sb, int index, int length)
     {
 
+        bool lastElement = index == length - 1;
+
         if (value is IEnumerable enumerables && !(value is string))
         {
+            
+            Array indexedVariable = (Array)value;
+
             index = 0;
 
             sb.Append("{");
 
-            foreach(object val in enumerables)
+            foreach(object val in indexedVariable)
             {
                 
-                GetValuesFromFieldInfo(val, sb, index, length);
+                GetValuesFromFieldInfo(val, sb, index, indexedVariable.Length);
 
                 index += 1;
             }
 
-            sb.Append("}");
+            if (!lastElement)
+            {
+                sb.Append("}, ");
+            }
+            else
+            {
+                sb.Append("} ");
+            }
+            
 
         }
         else
         {
-            if(index != length - 1)
+            if(!lastElement)
             {
                 sb.Append($"{value.ToString()}, ");
             }
@@ -190,7 +207,25 @@ public class SaverManager : SearchableEditorWindow
             
         }
 
-        
+    }
+
+    private static void GetTypesFromFieldInfo(object value, StringBuilder sb, int index)
+    {
+
+        if (value is IEnumerable enumerables && !(value is string))
+        {
+
+            sb.Append($"type{index} = vector, ");
+
+            Array indexedVariable = (Array)value;
+
+            GetTypesFromFieldInfo(indexedVariable.GetValue(0), sb, ++index);
+
+        }
+        else
+        {
+            sb.Append($"type{index} = {FromSystemToCName(value.GetType())} ");
+        }
 
     }
 

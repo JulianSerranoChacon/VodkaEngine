@@ -10,7 +10,7 @@ public class TestComponent : ComponentBase
 
     public double scale = 34.67;
 
-    public float[] pruebaVector_vector = { 10, 45, 6 };
+    public float[][] pruebaVector = { new float[]{ 10, 15 }, new float[] { 45, 50 }, new float[] { 6, 11 }};
 
     public string hola = "Hola";
 
