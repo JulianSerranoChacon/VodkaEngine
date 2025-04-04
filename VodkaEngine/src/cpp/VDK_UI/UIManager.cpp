@@ -1,6 +1,5 @@
 #include "UIManager.h"
 
-#include "UI_Main.h"
 #include <iostream>
 #include "OgreSingleton.h"
 #include "OgreOverlayManager.h"
