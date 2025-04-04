@@ -20,6 +20,16 @@ class Transform;
 
 /*
 * @brief Movimiento en primera persona con salto
+* Ejemplo:
+ {
+    className = "class PlayerMovement",
+    isEnable = true,
+    id = 2,
+    initializationVariables = {
+        { name = "movementSpeed", value = 5, type0="float"},
+        { name = "jumpStrength", value = 1, type0="float"}
+    }
+ }
 */
 class PlayerMovement : public vdk_EC::Component
 {
@@ -40,6 +50,8 @@ public:
     void jump(const vdk_input::Action::ActionContext &context);
 private:
     float _movementSpeed = 0.5;
+    float _jumpStrength = 1;
+
     vdk_Utils::Vektor3 *_direction;
     vdk_EC::Transform *_transform;
 

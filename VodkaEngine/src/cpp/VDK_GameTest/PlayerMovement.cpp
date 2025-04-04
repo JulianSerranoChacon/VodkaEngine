@@ -11,7 +11,17 @@
 
 void PlayerMovement::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+    auto iterator = map.find("movementSpeed");
+    if(iterator != map.end())
+        _movementSpeed = (iterator->second.getCastedBasicValue<float>()) / 10;
+    else
+        throw new std::runtime_error("Error creando PlayerMovement, no hay valor de movementSpeed");
 
+    iterator = map.find("jumpStrength");
+    if(iterator != map.end())
+        _jumpStrength = (iterator->second.getCastedBasicValue<float>());
+    else
+        throw new std::runtime_error("Error creando PlayerCamera, no hay valor de jumpStrength");
 }
 
 void PlayerMovement::onEnable()
