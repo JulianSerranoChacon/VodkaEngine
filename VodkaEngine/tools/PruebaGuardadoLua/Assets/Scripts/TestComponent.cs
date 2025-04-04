@@ -10,24 +10,24 @@ public class TestComponent : ComponentBase
 
     public double scale = 34.67;
 
-    public string hola = "Hola";
-
     public float[] pruebaVector_vector = { 10, 45, 6 };
 
-    private PairKeyValue<float>[] pruebaMap = { 
-        new PairKeyValue<float>("ey", 67), 
-        new PairKeyValue<float>("que", 68), 
-        new PairKeyValue<float>("tal", 69) 
-    };
+    public string hola = "Hola";
 
-    [System.Serializable] //Hacer el struct serializable
-    public struct MyStruct
-    {
-        public int myInt;
-        public float myFloat;
-        public string myString;
-    }
+    //private PairKeyValue<float>[] pruebaMap = { 
+    //    new PairKeyValue<float>("ey", 67), 
+    //    new PairKeyValue<float>("que", 68), 
+    //    new PairKeyValue<float>("tal", 69) 
+    //};
 
-    public MyStruct myStructInstance;
+    //[System.Serializable] //Hacer el struct serializable
+    //public struct MyStruct
+    //{
+    //    public int myInt;
+    //    public float myFloat;
+    //    public string myString;
+    //}
+
+    //public MyStruct myStructInstance;
 
 }
