@@ -52,6 +52,7 @@ void helloUI() {
   //      imagen->setDimensions(1.0f, 1.0f);
 
        // panel->addChild(imagen);
+        panel->setMaterial(material);
 
 
         overlay->add2D(panel);
