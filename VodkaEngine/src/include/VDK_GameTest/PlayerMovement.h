@@ -44,6 +44,8 @@ public:
 
     void update() override;
 
+    void onDestroy() override;
+
 
 
     void move(const vdk_input::Action::ActionContext &context);

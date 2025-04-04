@@ -33,6 +33,7 @@ void PlayerMovement::onEnable()
         ->getAction("Jump")
         ->suscribe(std::bind(&PlayerMovement::jump, this, std::placeholders::_1));
 
+    delete _direction;  //por si quedaba algo de la última vez que se hizo onEnable
     _direction = new vdk_Utils::Vektor3(0,0,0);
 }
 
@@ -51,6 +52,12 @@ void PlayerMovement::update()
     vdk_Utils::Vektor3 nextPos = _transform->getAbsolutePosition() + 
         ((*_direction) * _movementSpeed);
     _transform->setAbsolutePosition(nextPos);
+}
+
+void PlayerMovement::onDestroy()
+{
+    delete _direction;
+    vdk_debug::log("PlayerMovement destroyed\n");
 }
 
 void PlayerMovement::move(const vdk_input::Action::ActionContext &context)

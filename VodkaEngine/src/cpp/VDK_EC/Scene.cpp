@@ -6,6 +6,7 @@
 #include "ComponentFactory.h"
 
 #include "Transform.h"
+#include <iostream>
 
 namespace vdk_EC {
 
@@ -57,6 +58,8 @@ namespace vdk_EC {
 
 			//deberia estar vacio
 			for (auto& comp : it.newComponents) {
+				std::cout << "deleting " << comp->getUID() << "\n";
+                comp->onDestroy();
 				delete comp;
 			}
 		}

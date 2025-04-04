@@ -7,6 +7,7 @@
 #include <string>
 
 #include "VDK_Channel.h"
+#include "../VDK_Utils/checkML.h"
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
 

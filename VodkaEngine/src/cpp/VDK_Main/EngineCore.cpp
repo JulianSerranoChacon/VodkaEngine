@@ -50,6 +50,7 @@ void EngineCore::freeGame()
 void EngineCore::freeEngine()
 {
     freeModules();
+    //freeDll();
 }
 
 #pragma endregion
@@ -214,14 +215,18 @@ void EngineCore::freeComponentFactory()
 void EngineCore::freeDll()
 {
     // Liberar la DLL
-    FreeLibrary(_hModule);
+    if(GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_PIN, _configData["gameDllName"].c_str(), &_hModule))
+    {
+        FreeLibrary(_hModule); // Ahora sí la DLL se descarga de forma segura
+        std::cout << "DLL liberada correctamente." << std::endl;
+    }
+    //FreeLibrary(_hModule);
 }
 
 void EngineCore::freeModules()
 {
     vdk_input::InputManager::close();
 
-    // free render
     vdk_render::RenderManager::close();
 
     vdk_sound::SoundManager::close();
