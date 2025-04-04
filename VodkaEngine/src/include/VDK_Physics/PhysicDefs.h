@@ -38,9 +38,9 @@ inline vdk_Utils::Katernion toKaternion(const physx::PxQuat& quat) {
 enum class RigidBodyType { DYNAMIC, STATIC };
 
 /**
- * @brief Clasificacion de las formas de la mallas de colision
+ * @brief Clasificacion de los ejes de rotacion o movimiento
  */
-enum class RotationAxes {
+enum class PhysicAxes {
     /**
      * @brief Eje X
      */

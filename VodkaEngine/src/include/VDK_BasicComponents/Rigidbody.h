@@ -100,8 +100,17 @@ public:
 
     /**
      * @brief se encarga de restringir o no la rotacion en un eje especifico
+     * @param freeze, true = se BLOQUEA el eje correspondiente; false = se DESBLOQUEA el eje correspondiente
+     * @param axes, eje que se quiere bloquear
      */
-    void freezeRotation(bool freeze, vdk_physics::RotationAxes axes);
+    void freezeRotation(bool freeze, vdk_physics::PhysicAxes axes);
+
+    /**
+     * @brief se encarga de restringir o no el movimiento en un eje especifico
+     * @param freeze, true = se BLOQUEA el eje correspondiente; false = se DESBLOQUEA el eje correspondiente
+     * @param axes, eje que se quiere bloquear
+     */
+    void freezeMovement(bool freeze, vdk_physics::PhysicAxes axes);
 
     /**
      * @brief devuelve la velocidad lineal del rigidBody en un vector

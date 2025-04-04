@@ -45,6 +45,8 @@ void vdk_physics::RigidBody::createRigidBody( RigidBodyType type, float mass )
 		physx::PxRigidBodyExt::updateMassAndInertia( *static_cast<physx::PxRigidDynamic*>(_mActor), 0.15 );
 		//setVelocity({ 1,0,0 });
 		//addForce({ 10000,0,0 });
+		/*freezeMovement(true, vdk_physics::PhysicAxes::X);
+		freezeMovement(false, vdk_physics::PhysicAxes::X);*/
 		break;
 	}
 	case RigidBodyType::STATIC: {
@@ -110,23 +112,55 @@ void vdk_physics::RigidBody::setBodyType( RigidBodyType type )
 }
 
 
-void vdk_physics::RigidBody::freezeRotation(bool freeze, vdk_physics::RotationAxes axes) {
+void vdk_physics::RigidBody::freezeRotation(bool freeze, vdk_physics::PhysicAxes axes) {
 
 	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC) {
 
 		physx::PxRigidDynamicLockFlag::Enum flag;
 
 		switch (axes) {
-		case vdk_physics::RotationAxes::X: {
+		case vdk_physics::PhysicAxes::X: {
 			flag = physx::PxRigidDynamicLockFlag::eLOCK_ANGULAR_X;
 			break;
 		}
-		case vdk_physics::RotationAxes::Y: {
+		case vdk_physics::PhysicAxes::Y: {
 			flag = physx::PxRigidDynamicLockFlag::eLOCK_ANGULAR_Y;
 			break;
 		}
-		case vdk_physics::RotationAxes::Z: {
+		case vdk_physics::PhysicAxes::Z: {
 			flag = physx::PxRigidDynamicLockFlag::eLOCK_ANGULAR_Z;
+			break;
+		}
+		}
+
+		physx::PxRigidDynamicLockFlags flags = static_cast<physx::PxRigidDynamic*>(_mActor)->getRigidDynamicLockFlags();
+
+		if (freeze)
+			flags |= physx::PxRigidDynamicLockFlags(flag);
+		else
+			flags &= ~physx::PxRigidDynamicLockFlags(flag);
+
+		static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidDynamicLockFlags(flags);
+	}
+}
+
+void vdk_physics::RigidBody::freezeMovement(bool freeze, vdk_physics::PhysicAxes axes) {
+
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC) {
+
+		physx::PxRigidDynamicLockFlag::Enum flag;
+
+		switch (axes) {
+		case vdk_physics::PhysicAxes::X: {
+			flag = physx::PxRigidDynamicLockFlag::eLOCK_LINEAR_X;
+			break;
+		}
+		case vdk_physics::PhysicAxes::Y: {
+			flag = physx::PxRigidDynamicLockFlag::eLOCK_LINEAR_Y;
+			break;
+		}
+		case vdk_physics::PhysicAxes::Z: {
+			flag = physx::PxRigidDynamicLockFlag::eLOCK_LINEAR_Z;
 			break;
 		}
 		}
