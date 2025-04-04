@@ -101,58 +101,59 @@ $(document).ready(function(){initNavTree('d0/d5b/UID__Manager_8h_source.html','.
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#define UID_MANAGER_H</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;Defs.h&quot;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a> {</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">class </span>Component;</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">class </span>GameObject;</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">class </span>VDK_Object;</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">class </span>Scene;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html">   22</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html">UID_Manager</a> {</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="comment">//NOTA: no puede ir con inline porque daria error de linkado al usar VDK_API</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="comment">//al usar inline (o al definir una funcion en el .h), las funciones no generan simbolo de exportado en las dll</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    VDK_API <span class="keyword">static</span> <a class="code hl_typedef" href="../../d9/de8/namespacevdk__EC.html#a6eeab206b440f088c314eb3e039f0942">uid_t</a> getUID();</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;../VDK_Utils/checkML.h&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">class </span>Component;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">class </span>GameObject;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">class </span>VDK_Object;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">class </span>Scene;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html">   23</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html">UID_Manager</a> {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="comment">//NOTA: no puede ir con inline porque daria error de linkado al usar VDK_API</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="comment">//al usar inline (o al definir una funcion en el .h), las funciones no generan simbolo de exportado en las dll</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    VDK_API <span class="keyword">static</span> <a class="code hl_typedef" href="../../d9/de8/namespacevdk__EC.html#a6eeab206b440f088c314eb3e039f0942">uid_t</a> getUID();</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    VDK_API <span class="keyword">static</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a>* getLastComponentCreated();</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    VDK_API <span class="keyword">static</span> <span class="keywordtype">void</span> setLastComponentCreated(<a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a>* c);</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="../../d9/de8/namespacevdk__EC.html#a6eeab206b440f088c314eb3e039f0942">uid_t</a> global_uid;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="comment">//puntero al ultimo componente creados</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">static</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a>* _lastComponentCreated;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="comment">//CLASES FRIEND</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="comment">//solo VDK_Object, GameObject , Component y Scene pueden llamar al getUID</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a99f50f33dedaa19cc238cf519187ea10">   44</a></span>    <span class="keyword">friend</span> <a class="code hl_variable" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a99f50f33dedaa19cc238cf519187ea10">VDK_Object</a>;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a8190eacf3c9dfcaa7eb36ac50e3ebcbc">   45</a></span>    <span class="keyword">friend</span> <a class="code hl_variable" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a8190eacf3c9dfcaa7eb36ac50e3ebcbc">GameObject</a>;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a6a659a69894a06923fd0e54ee22dafd4">   46</a></span>    <span class="keyword">friend</span> <a class="code hl_variable" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a6a659a69894a06923fd0e54ee22dafd4">Component</a>;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#ad7d380f4d575a5f22a55d694777fa534">   48</a></span>    <span class="keyword">friend</span> <a class="code hl_variable" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#ad7d380f4d575a5f22a55d694777fa534">Scene</a>;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>};</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    VDK_API <span class="keyword">static</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a>* getLastComponentCreated();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    VDK_API <span class="keyword">static</span> <span class="keywordtype">void</span> setLastComponentCreated(<a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a>* c);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="../../d9/de8/namespacevdk__EC.html#a6eeab206b440f088c314eb3e039f0942">uid_t</a> global_uid;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="comment">//puntero al ultimo componente creados</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">static</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a>* _lastComponentCreated;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="comment">//CLASES FRIEND</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">//solo VDK_Object, GameObject , Component y Scene pueden llamar al getUID</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a99f50f33dedaa19cc238cf519187ea10">   45</a></span>    <span class="keyword">friend</span> <a class="code hl_variable" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a99f50f33dedaa19cc238cf519187ea10">VDK_Object</a>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a8190eacf3c9dfcaa7eb36ac50e3ebcbc">   46</a></span>    <span class="keyword">friend</span> <a class="code hl_variable" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a8190eacf3c9dfcaa7eb36ac50e3ebcbc">GameObject</a>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a6a659a69894a06923fd0e54ee22dafd4">   47</a></span>    <span class="keyword">friend</span> <a class="code hl_variable" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a6a659a69894a06923fd0e54ee22dafd4">Component</a>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#ad7d380f4d575a5f22a55d694777fa534">   49</a></span>    <span class="keyword">friend</span> <a class="code hl_variable" href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#ad7d380f4d575a5f22a55d694777fa534">Scene</a>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#endif </span><span class="comment">// !UID_MANAGER_H</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="preprocessor">#endif </span><span class="comment">// !UID_MANAGER_H</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
 <div class="ttc" id="aclassvdk__EC_1_1Component_html"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div><div class="ttdoc">clase principal de la que heredaran todos los componentes</div><div class="ttdef"><b>Definition:</b> Component.h:35</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html">vdk_EC::UID_Manager</a></div><div class="ttdoc">clase interna para la gestion de los UIDs</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:22</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html_a6a659a69894a06923fd0e54ee22dafd4"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a6a659a69894a06923fd0e54ee22dafd4">vdk_EC::UID_Manager::Component</a></div><div class="ttdeci">friend Component</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:46</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html_a8190eacf3c9dfcaa7eb36ac50e3ebcbc"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a8190eacf3c9dfcaa7eb36ac50e3ebcbc">vdk_EC::UID_Manager::GameObject</a></div><div class="ttdeci">friend GameObject</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:45</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html_a99f50f33dedaa19cc238cf519187ea10"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a99f50f33dedaa19cc238cf519187ea10">vdk_EC::UID_Manager::VDK_Object</a></div><div class="ttdeci">friend VDK_Object</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:44</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html_ad7d380f4d575a5f22a55d694777fa534"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#ad7d380f4d575a5f22a55d694777fa534">vdk_EC::UID_Manager::Scene</a></div><div class="ttdeci">friend Scene</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:48</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html">vdk_EC::UID_Manager</a></div><div class="ttdoc">clase interna para la gestion de los UIDs</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:23</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html_a6a659a69894a06923fd0e54ee22dafd4"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a6a659a69894a06923fd0e54ee22dafd4">vdk_EC::UID_Manager::Component</a></div><div class="ttdeci">friend Component</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:47</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html_a8190eacf3c9dfcaa7eb36ac50e3ebcbc"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a8190eacf3c9dfcaa7eb36ac50e3ebcbc">vdk_EC::UID_Manager::GameObject</a></div><div class="ttdeci">friend GameObject</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:46</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html_a99f50f33dedaa19cc238cf519187ea10"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#a99f50f33dedaa19cc238cf519187ea10">vdk_EC::UID_Manager::VDK_Object</a></div><div class="ttdeci">friend VDK_Object</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:45</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1UID__Manager_html_ad7d380f4d575a5f22a55d694777fa534"><div class="ttname"><a href="../../d2/df2/classvdk__EC_1_1UID__Manager.html#ad7d380f4d575a5f22a55d694777fa534">vdk_EC::UID_Manager::Scene</a></div><div class="ttdeci">friend Scene</div><div class="ttdef"><b>Definition:</b> UID_Manager.h:49</div></div>
 <div class="ttc" id="anamespacevdk__EC_html"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a></div><div class="ttdef"><b>Definition:</b> AudioListener.h:18</div></div>
 <div class="ttc" id="anamespacevdk__EC_html_a6eeab206b440f088c314eb3e039f0942"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html#a6eeab206b440f088c314eb3e039f0942">vdk_EC::uid_t</a></div><div class="ttdeci">uint32_t uid_t</div><div class="ttdef"><b>Definition:</b> Defs.h:27</div></div>
 </div><!-- fragment --></div><!-- contents -->

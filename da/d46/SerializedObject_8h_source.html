@@ -106,82 +106,82 @@ $(document).ready(function(){initNavTree('da/d46/SerializedObject_8h_source.html
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;Defs.h&quot;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../da/db6/namespacevdk__scene__loader.html">vdk_scene_loader</a> {</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keyword">class </span>SerializerLua;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>}</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a> {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">   26</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> {</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../da/db6/namespacevdk__scene__loader.html">vdk_scene_loader</a> {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keyword">class </span>SerializerLua;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>}</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">   27</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> {</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a1dbe0b6510be2ef7f6c55ab84122f269">   34</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a1dbe0b6510be2ef7f6c55ab84122f269">BasicTypes</a> = std::variant&lt;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        bool, char, <span class="keywordtype">signed</span> char, <span class="keywordtype">unsigned</span> char, wchar_t,</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        char16_t, char32_t,</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        short, <span class="keywordtype">unsigned</span> short, int, <span class="keywordtype">unsigned</span> int,</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        long, <span class="keywordtype">unsigned</span> long, <span class="keywordtype">long</span> long, <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> long,</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        float, double, <span class="keywordtype">long</span> double, std::string&gt;;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#ae44c7f760dbdd303304d5f53130932ab">   41</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#ae44c7f760dbdd303304d5f53130932ab">AttributesMap</a> = std::unordered_map&lt;std::string, SerializedObject&gt;;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    VDK_API <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#aaab446e8a7ab61cfa917607de8ce6f98">SerializedObject</a>();</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a8b2fd3af29579057e01d7613c0f63f37">   45</a></span>    VDK_API <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a8b2fd3af29579057e01d7613c0f63f37">~SerializedObject</a>() {};</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a1dbe0b6510be2ef7f6c55ab84122f269">   35</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a1dbe0b6510be2ef7f6c55ab84122f269">BasicTypes</a> = std::variant&lt;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        bool, char, <span class="keywordtype">signed</span> char, <span class="keywordtype">unsigned</span> char, wchar_t,</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        char16_t, char32_t,</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        short, <span class="keywordtype">unsigned</span> short, int, <span class="keywordtype">unsigned</span> int,</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        long, <span class="keywordtype">unsigned</span> long, <span class="keywordtype">long</span> long, <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> long,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        float, double, <span class="keywordtype">long</span> double, std::string&gt;;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#ae44c7f760dbdd303304d5f53130932ab">   42</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#ae44c7f760dbdd303304d5f53130932ab">AttributesMap</a> = std::unordered_map&lt;std::string, SerializedObject&gt;;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    VDK_API <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#aaab446e8a7ab61cfa917607de8ce6f98">SerializedObject</a>();</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a8b2fd3af29579057e01d7613c0f63f37">   46</a></span>    VDK_API <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a8b2fd3af29579057e01d7613c0f63f37">~SerializedObject</a>() {};</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#afaaeac2aa76c43e84e78b65e766596c6">   51</a></span>    <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#afaaeac2aa76c43e84e78b65e766596c6">isBasicType</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordflow">return</span> basic;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abf241b2de097b6d5dc83f7f12e8f9b69">   60</a></span>    <span class="keyword">inline</span> std::optional&lt;BasicTypes&gt; <span class="keyword">const</span>&amp; <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abf241b2de097b6d5dc83f7f12e8f9b69">getBasicValue</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">return</span> _value;</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a3171f2a1417cb0fe65d3337579050d66">   69</a></span>    <span class="keyword">inline</span> std::optional&lt;AttributesMap&gt; <span class="keyword">const</span>&amp; <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a3171f2a1417cb0fe65d3337579050d66">getMap</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">return</span> _map;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    }</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="comment">//de momento se deja pero se desaconseja su uso,probablemente se quite en el futuro</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="comment">//en su lugar usar getValue&lt;T&gt;() definido en Serializable</span></div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abde1ea39d59d280b457ace2371c077ed">   77</a></span>    <span class="keyword">inline</span> T <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abde1ea39d59d280b457ace2371c077ed">getCastedBasicValue</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordflow">if</span> (basic) {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            <span class="keywordflow">return</span> std::get&lt;T&gt;(_value.value());</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        }</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="comment">//constructor privado, solo el cargador de escenas puede crearlos</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    VDK_API <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#aaab446e8a7ab61cfa917607de8ce6f98">SerializedObject</a>(<span class="keywordtype">bool</span> basic, std::optional&lt;BasicTypes&gt; value, std::optional&lt;AttributesMap&gt; map);</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="comment">//si el valor es un tipo basico o no</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">bool</span> basic;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="comment">//el valor si es un tipo basico</span></div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    std::optional&lt;BasicTypes&gt; _value;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="comment">//atributos de un dato complejo</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    std::optional&lt;AttributesMap&gt; _map;</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a4ddb6220d53d11e9d0da6f7555f39b60">  101</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="../../d5/dec/classvdk__scene__loader_1_1SerializerLua.html">vdk_scene_loader::SerializerLua</a>;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>};</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#afaaeac2aa76c43e84e78b65e766596c6">   52</a></span>    <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#afaaeac2aa76c43e84e78b65e766596c6">isBasicType</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordflow">return</span> basic;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    }</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abf241b2de097b6d5dc83f7f12e8f9b69">   61</a></span>    <span class="keyword">inline</span> std::optional&lt;BasicTypes&gt; <span class="keyword">const</span>&amp; <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abf241b2de097b6d5dc83f7f12e8f9b69">getBasicValue</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">return</span> _value;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a3171f2a1417cb0fe65d3337579050d66">   70</a></span>    <span class="keyword">inline</span> std::optional&lt;AttributesMap&gt; <span class="keyword">const</span>&amp; <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a3171f2a1417cb0fe65d3337579050d66">getMap</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">return</span> _map;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="comment">//de momento se deja pero se desaconseja su uso,probablemente se quite en el futuro</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="comment">//en su lugar usar getValue&lt;T&gt;() definido en Serializable</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abde1ea39d59d280b457ace2371c077ed">   78</a></span>    <span class="keyword">inline</span> T <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abde1ea39d59d280b457ace2371c077ed">getCastedBasicValue</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keywordflow">if</span> (basic) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            <span class="keywordflow">return</span> std::get&lt;T&gt;(_value.value());</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="comment">//constructor privado, solo el cargador de escenas puede crearlos</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    VDK_API <a class="code hl_function" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#aaab446e8a7ab61cfa917607de8ce6f98">SerializedObject</a>(<span class="keywordtype">bool</span> basic, std::optional&lt;BasicTypes&gt; value, std::optional&lt;AttributesMap&gt; map);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="comment">//si el valor es un tipo basico o no</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordtype">bool</span> basic;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="comment">//el valor si es un tipo basico</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    std::optional&lt;BasicTypes&gt; _value;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="comment">//atributos de un dato complejo</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    std::optional&lt;AttributesMap&gt; _map;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a4ddb6220d53d11e9d0da6f7555f39b60">  102</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="../../d5/dec/classvdk__scene__loader_1_1SerializerLua.html">vdk_scene_loader::SerializerLua</a>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>};</div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>}</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>}</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
@@ -192,16 +192,17 @@ $(document).ready(function(){initNavTree('da/d46/SerializedObject_8h_source.html
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="preprocessor">#endif </span><span class="comment">// !SERIALIZED_OBJECT_H</span></div>
-<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a></div><div class="ttdoc">representa un objeto serializable, el cual puede ser un valor simple(tipo basico) o un valor compuest...</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:26</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_a1dbe0b6510be2ef7f6c55ab84122f269"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a1dbe0b6510be2ef7f6c55ab84122f269">vdk_EC::SerializedObject::BasicTypes</a></div><div class="ttdeci">std::variant&lt; bool, char, signed char, unsigned char, wchar_t, char16_t, char32_t, short, unsigned short, int, unsigned int, long, unsigned long, long long, unsigned long long, float, double, long double, std::string &gt; BasicTypes</div><div class="ttdoc">todos los tipos basicos que soporta la clase, se usan para el variant del valor basico</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:39</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_a3171f2a1417cb0fe65d3337579050d66"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a3171f2a1417cb0fe65d3337579050d66">vdk_EC::SerializedObject::getMap</a></div><div class="ttdeci">std::optional&lt; AttributesMap &gt; const &amp; getMap() const</div><div class="ttdoc">devuelve el mapa de valores compuestos de este objeto, si lo tiene, sino devuelve std::nullopt</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:69</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_a8b2fd3af29579057e01d7613c0f63f37"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a8b2fd3af29579057e01d7613c0f63f37">vdk_EC::SerializedObject::~SerializedObject</a></div><div class="ttdeci">VDK_API ~SerializedObject()</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:45</div></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="preprocessor">#endif </span><span class="comment">// !SERIALIZED_OBJECT_H</span></div>
+<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a></div><div class="ttdoc">representa un objeto serializable, el cual puede ser un valor simple(tipo basico) o un valor compuest...</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:27</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_a1dbe0b6510be2ef7f6c55ab84122f269"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a1dbe0b6510be2ef7f6c55ab84122f269">vdk_EC::SerializedObject::BasicTypes</a></div><div class="ttdeci">std::variant&lt; bool, char, signed char, unsigned char, wchar_t, char16_t, char32_t, short, unsigned short, int, unsigned int, long, unsigned long, long long, unsigned long long, float, double, long double, std::string &gt; BasicTypes</div><div class="ttdoc">todos los tipos basicos que soporta la clase, se usan para el variant del valor basico</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:40</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_a3171f2a1417cb0fe65d3337579050d66"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a3171f2a1417cb0fe65d3337579050d66">vdk_EC::SerializedObject::getMap</a></div><div class="ttdeci">std::optional&lt; AttributesMap &gt; const &amp; getMap() const</div><div class="ttdoc">devuelve el mapa de valores compuestos de este objeto, si lo tiene, sino devuelve std::nullopt</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:70</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_a8b2fd3af29579057e01d7613c0f63f37"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#a8b2fd3af29579057e01d7613c0f63f37">vdk_EC::SerializedObject::~SerializedObject</a></div><div class="ttdeci">VDK_API ~SerializedObject()</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:46</div></div>
 <div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_aaab446e8a7ab61cfa917607de8ce6f98"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#aaab446e8a7ab61cfa917607de8ce6f98">vdk_EC::SerializedObject::SerializedObject</a></div><div class="ttdeci">VDK_API SerializedObject()</div><div class="ttdef"><b>Definition:</b> SerializedObject.cpp:8</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_abde1ea39d59d280b457ace2371c077ed"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abde1ea39d59d280b457ace2371c077ed">vdk_EC::SerializedObject::getCastedBasicValue</a></div><div class="ttdeci">T getCastedBasicValue() const</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:77</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_abf241b2de097b6d5dc83f7f12e8f9b69"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abf241b2de097b6d5dc83f7f12e8f9b69">vdk_EC::SerializedObject::getBasicValue</a></div><div class="ttdeci">std::optional&lt; BasicTypes &gt; const &amp; getBasicValue() const</div><div class="ttdoc">devuelve el valo basico de este objeto, si tiene un tipo basico, sino devuelve std::nullopt</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:60</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_ae44c7f760dbdd303304d5f53130932ab"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#ae44c7f760dbdd303304d5f53130932ab">vdk_EC::SerializedObject::AttributesMap</a></div><div class="ttdeci">std::unordered_map&lt; std::string, SerializedObject &gt; AttributesMap</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:41</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_afaaeac2aa76c43e84e78b65e766596c6"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#afaaeac2aa76c43e84e78b65e766596c6">vdk_EC::SerializedObject::isBasicType</a></div><div class="ttdeci">bool isBasicType() const</div><div class="ttdoc">devuelve si es un tipo basico (cualquiera de los definidos en BasicTypes)</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:51</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_abde1ea39d59d280b457ace2371c077ed"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abde1ea39d59d280b457ace2371c077ed">vdk_EC::SerializedObject::getCastedBasicValue</a></div><div class="ttdeci">T getCastedBasicValue() const</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:78</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_abf241b2de097b6d5dc83f7f12e8f9b69"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#abf241b2de097b6d5dc83f7f12e8f9b69">vdk_EC::SerializedObject::getBasicValue</a></div><div class="ttdeci">std::optional&lt; BasicTypes &gt; const &amp; getBasicValue() const</div><div class="ttdoc">devuelve el valo basico de este objeto, si tiene un tipo basico, sino devuelve std::nullopt</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:61</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_ae44c7f760dbdd303304d5f53130932ab"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#ae44c7f760dbdd303304d5f53130932ab">vdk_EC::SerializedObject::AttributesMap</a></div><div class="ttdeci">std::unordered_map&lt; std::string, SerializedObject &gt; AttributesMap</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:42</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1SerializedObject_html_afaaeac2aa76c43e84e78b65e766596c6"><div class="ttname"><a href="../../db/dd4/classvdk__EC_1_1SerializedObject.html#afaaeac2aa76c43e84e78b65e766596c6">vdk_EC::SerializedObject::isBasicType</a></div><div class="ttdeci">bool isBasicType() const</div><div class="ttdoc">devuelve si es un tipo basico (cualquiera de los definidos en BasicTypes)</div><div class="ttdef"><b>Definition:</b> SerializedObject.h:52</div></div>
 <div class="ttc" id="aclassvdk__scene__loader_1_1SerializerLua_html"><div class="ttname"><a href="../../d5/dec/classvdk__scene__loader_1_1SerializerLua.html">vdk_scene_loader::SerializerLua</a></div><div class="ttdoc">Deserializa una escena guardada en formato lua a un conjunto de datos interpretables por el creador d...</div><div class="ttdef"><b>Definition:</b> SerializerLua.h:21</div></div>
 <div class="ttc" id="anamespacevdk__EC_html"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a></div><div class="ttdef"><b>Definition:</b> AudioListener.h:18</div></div>
 <div class="ttc" id="anamespacevdk__scene__loader_html"><div class="ttname"><a href="../../da/db6/namespacevdk__scene__loader.html">vdk_scene_loader</a></div><div class="ttdef"><b>Definition:</b> Scene.h:29</div></div>
