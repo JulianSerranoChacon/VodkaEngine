@@ -127,20 +127,18 @@ public class SaverManager : SearchableEditorWindow
         for(int i = 0; i < initVariables.Length; ++i)
         {
 
-            sb.AppendLine($"\n                    {{ name = {initVariables[i].Name}, values = ");
+            sb.Append($"\n                    {{ name = {initVariables[i].Name}, values = ");
 
             
 
             if (initVariables[i].GetValue(comp) is IEnumerable enumerable && !(initVariables[i].GetValue(comp) is string))
             {
+                Array indexedVariable = (Array)initVariables[i].GetValue(comp);
 
-                foreach(object value in enumerable)
-                {
+                Debug.Log(FromSystemToCName(initVariables[i].FieldType));
 
-                    GetValuesFromFieldInfo(value, sb);
-                    Debug.Log(value.ToString());
-                    Debug.Log(value.GetType());
-                }
+                GetValuesFromFieldInfo(indexedVariable, sb, 0, indexedVariable.Length);   
+
 
             }
             else
@@ -159,17 +157,40 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
-    private static void GetValuesFromFieldInfo(object value, StringBuilder sb)
+    private static void GetValuesFromFieldInfo(object value, StringBuilder sb, int index, int length)
     {
 
-        if(value is IEnumerable enumerables && !(value is string))
+        if (value is IEnumerable enumerables && !(value is string))
         {
+            index = 0;
+
+            sb.Append("{");
+
+            foreach(object val in enumerables)
+            {
+                
+                GetValuesFromFieldInfo(val, sb, index, length);
+
+                index += 1;
+            }
+
+            sb.Append("}");
 
         }
         else
         {
-
+            if(index != length - 1)
+            {
+                sb.Append($"{value.ToString()}, ");
+            }
+            else
+            {
+                sb.Append($"{value.ToString()}");
+            }
+            
         }
+
+        
 
     }
 
