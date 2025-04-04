@@ -10,10 +10,11 @@
 #include <OgreOverlayElement.h>
 #include <OgreTechnique.h>
 #include "OgreTextureManager.h"
-//#include <OgreOverlaySystem.h> 
+#include <OgreOverlaySystem.h> 
 class OverlayManager;
 //class OverlaySystem;
 
+#include <fstream>
 
 
 //class SceneManager;
@@ -31,6 +32,8 @@ void helloUI() {
 	//Ogre::OverlayElement *imagen;
         Ogre::Overlay *overlay;
 
+        
+        overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
 		//*
         
 		//panel = static_cast<Ogre::OverlayElement *>(Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", "myPanel"));
@@ -42,17 +45,15 @@ void helloUI() {
         panel->show();
 
         Ogre::MaterialPtr material = Ogre::MaterialManager::getSingleton().create("NombreImagen", Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-        material->getTechnique(0)->getPass(0)->createTextureUnitState("../dependencies/ogre/src/Samples/Media/materials/textures/Cookie2.png");
+        material->getTechnique(0)->getPass(0)->createTextureUnitState("assets/renderResources/ogrelogo-small.jpg");
 
-        
-		imagen = static_cast<Ogre::OverlayContainer *> (Ogre::OverlayManager::getSingleton().createOverlayElement("Image", "myImage"));
-        imagen->setMaterialName("NombreImagen", Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-        imagen->setDimensions(1.0f, 1.0f);
+		//imagen = static_cast<Ogre::OverlayContainer *> (Ogre::OverlayManager::getSingleton().createOverlayElement("Image", "myImage"));
+  //      imagen->setMaterialName("NombreImagen");
+  //      imagen->setDimensions(1.0f, 1.0f);
 
-        panel->addChild(imagen);
+       // panel->addChild(imagen);
 
 
-		overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
         overlay->add2D(panel);
         overlay->show();
 
