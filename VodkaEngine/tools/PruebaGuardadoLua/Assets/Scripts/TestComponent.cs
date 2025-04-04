@@ -14,20 +14,16 @@ public class TestComponent : ComponentBase
 
     public string hola = "Hola";
 
-    //private PairKeyValue<float>[] pruebaMap = { 
-    //    new PairKeyValue<float>("ey", 67), 
-    //    new PairKeyValue<float>("que", 68), 
-    //    new PairKeyValue<float>("tal", 69) 
-    //};
+    //private PairKeyValue<float>[] pruebaMap;
 
-    //[System.Serializable] //Hacer el struct serializable
-    //public struct MyStruct
-    //{
-    //    public int myInt;
-    //    public float myFloat;
-    //    public string myString;
-    //}
+    [System.Serializable] //Hacer el struct serializable
+    public struct MyStruct
+    {
+        public int myInt;
+        public float myFloat;
+        public string myString;
+    }
 
-    //public MyStruct myStructInstance;
+    public MyStruct myStructInstance;
 
 }

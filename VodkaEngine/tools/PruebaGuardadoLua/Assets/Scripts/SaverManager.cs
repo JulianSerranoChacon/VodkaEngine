@@ -101,20 +101,14 @@ public class SaverManager : SearchableEditorWindow
 
         foreach (ComponentBase comp in components)
         {
-
-            Type type = comp.GetType();
-
-            FieldInfo[] fields = type.GetFields(BindingFlags.Public| BindingFlags.Instance);
-
-            sb.AppendLine(getComponentInfo(comp, fields));
-
+            sb.AppendLine(getComponentInfo(comp));
         }
 
         return sb.ToString();
 
     }
 
-    private static string getComponentInfo(ComponentBase comp, FieldInfo[] initVariables)
+    private static string getComponentInfo(ComponentBase comp)
     {
 
         StringBuilder sb = new StringBuilder();
@@ -124,38 +118,55 @@ public class SaverManager : SearchableEditorWindow
         sb.AppendLine($"                   isEnable = {comp.getEnable()},");
         sb.AppendLine($"                   id = {comp.getId()},");
         sb.AppendLine($"                   initializationVariables = {{");
+        sb.AppendLine(GetInitialitationValues(comp));
+        sb.AppendLine("                }");
+        sb.AppendLine("            }");
 
-        for(int i = 0; i < initVariables.Length; ++i)
+        return sb.ToString();
+
+    }
+
+    private static string GetInitialitationValues(object comp)
+    {
+
+        Type type = comp.GetType();
+
+        Debug.Log(type.FullName);
+
+        FieldInfo[] initVariables = type.GetFields(BindingFlags.Public | BindingFlags.Instance);
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < initVariables.Length; ++i)
         {
 
             sb.Append($"\n                    {{ name = {initVariables[i].Name}, values = ");
 
-            
 
             if (initVariables[i].GetValue(comp) is IEnumerable enumerable && !(initVariables[i].GetValue(comp) is string))
             {
                 Array indexedVariable = (Array)initVariables[i].GetValue(comp);
 
-                Debug.Log(FromSystemToCName(initVariables[i].FieldType));
-
                 GetValuesFromFieldInfo(indexedVariable, sb, 0, indexedVariable.Length);
 
                 GetTypesFromFieldInfo(indexedVariable, sb, 0);
 
-                sb.Append("}");
+                sb.Append("};");
+
+            }
+            else if (initVariables[i].FieldType.IsValueType && !initVariables[i].FieldType.IsPrimitive && !initVariables[i].FieldType.IsEnum)
+            {
+
+                sb.Append(GetInitialitationValues(initVariables[i].GetValue(comp)));
 
             }
             else
             {
                 sb.Append($"{initVariables[i].GetValue(comp)}, type0 = {FromSystemToCName(initVariables[i].FieldType)} }};");
             }
-            
+
 
         }
-
-        sb.AppendLine("                }");
-        sb.AppendLine("            }");
-
 
         return sb.ToString();
 

@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PairKeyValue <T> : MonoBehaviour
+[Serializable]
+public class PairKeyValue <T>
 {
     public string _key;
 

@@ -183,14 +183,10 @@ MonoBehaviour:
   position: 0
   scale: 34.67
   hola: Hola
-  pruebaVector_vector:
-  - 10
-  - 45
-  - 6
   myStructInstance:
-    myInt: 768
-    myFloat: 76
-    myString: yrty
+    myInt: 45
+    myFloat: 4.5
+    myString: a
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
