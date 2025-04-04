@@ -12,6 +12,7 @@
 #include "OgreTextureManager.h"
 #include <OgreOverlaySystem.h> 
 #include "VDK_Panel.h"
+#include "VDK_UILabel.h"
 
 namespace vdk_UI
 {
@@ -59,15 +60,24 @@ VDK_API void UIManager::init()
         overlay->add2D(panel);
         overlay->show();*/
         Ogre::Overlay *overlay;
-
         overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
+
         VDK_Panel* panel;
         panel = new VDK_Panel("panel");
-        panel->setPosition(0.10, 0.30);
-        panel->setDimensions(0.1f, 0.1f);
-        panel->setMaterialName("Shrek");
-        panel->registerInOverlay(overlay);
 
+        panel->setPosition(0.0, 0.0);
+        panel->setDimensions(0.1f, 0.1f);
+        //panel->setMaterialName("Shrek");
+
+        vdk_Label *label = new vdk_Label("texto", "Hola");
+
+        label->setPosition(0, 0);
+        label->setDimensions(1, 1);
+        //label->setMaterialName("Shrek");
+
+        panel->addChild(label);
+
+        panel->registerInOverlay(overlay);
         overlay->show();
     }
 }
