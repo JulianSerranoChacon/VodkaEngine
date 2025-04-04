@@ -4,6 +4,64 @@ using UnityEngine;
 [CustomEditor(typeof(VDKLight))]
 public class VDKLightEditor : Editor
 {
+    public override void OnInspectorGUI()
+    {
+        var light = (VDKLight)target;
+
+        // Draw the light type enum
+        light.lightType = (VDKLight.LightType)EditorGUILayout.EnumPopup("Light Type", light.lightType);
+
+        // Draw common fields that appear for all light types
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Attenuation", EditorStyles.boldLabel);
+        light.attenuation.range = EditorGUILayout.FloatField("Range", light.attenuation.range);
+        light.attenuation.constant = EditorGUILayout.FloatField("Constant", light.attenuation.constant);
+        light.attenuation.linear = EditorGUILayout.FloatField("Linear", light.attenuation.linear);
+        light.attenuation.quadratic = EditorGUILayout.FloatField("Quadratic", light.attenuation.quadratic);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Direction", EditorStyles.boldLabel);
+        light.direction[0] = EditorGUILayout.FloatField("X", light.direction[0]);
+        light.direction[1] = EditorGUILayout.FloatField("Y", light.direction[1]);
+        light.direction[2] = EditorGUILayout.FloatField("Z", light.direction[2]);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Color", EditorStyles.boldLabel);
+        light.diffuseColor.red = EditorGUILayout.FloatField("Diffuse Red", light.diffuseColor.red);
+        light.diffuseColor.green = EditorGUILayout.FloatField("Diffuse Green", light.diffuseColor.green);
+        light.diffuseColor.blue = EditorGUILayout.FloatField("Diffuse Blue", light.diffuseColor.blue);
+
+        light.specularColor.red = EditorGUILayout.FloatField("Specular Red", light.specularColor.red);
+        light.specularColor.green = EditorGUILayout.FloatField("Specular Green", light.specularColor.green);
+        light.specularColor.blue = EditorGUILayout.FloatField("Specular Blue", light.specularColor.blue);
+
+        // Only show spotlight parameters if light type is Spot
+        if (light.lightType == VDKLight.LightType.Spot)
+        {
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Spot Light Parameters", EditorStyles.boldLabel);
+            light.spotlightParameters.innerAngle = EditorGUILayout.FloatField("Inner Angle", light.spotlightParameters.innerAngle);
+            light.spotlightParameters.outerAngle = EditorGUILayout.FloatField("Outer Angle", light.spotlightParameters.outerAngle);
+            light.spotlightParameters.angleAttenuation = EditorGUILayout.FloatField("Angle Attenuation", light.spotlightParameters.angleAttenuation);
+        }
+
+        // Draw remaining common fields
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("State", EditorStyles.boldLabel);
+        light.isOn = EditorGUILayout.Toggle("Is On", light.isOn);
+        light.castShadows = EditorGUILayout.Toggle("Cast Shadows", light.castShadows);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("HDR Intensity", EditorStyles.boldLabel);
+        light.intensity = EditorGUILayout.FloatField("Intensity", light.intensity);
+
+        // Save any changes made to the script
+        if (GUI.changed)
+        {
+            EditorUtility.SetDirty(light);
+        }
+    }
+
     private void OnSceneGUI()
     {
         VDKLight light = target as VDKLight;
@@ -51,7 +109,7 @@ public class VDKLightEditor : Editor
         Handles.color = color;
         
         Vector3 position = light.transform.position;
-        Vector3 direction = light.transform.forward;
+        Vector3 direction = new Vector3(light.direction[0], light.direction[1], light.direction[2]);
         float size = HandleUtility.GetHandleSize(position) * 5f;
         
         // Draw direction arrow
@@ -72,34 +130,52 @@ public class VDKLightEditor : Editor
         Handles.color = color;
         
         Vector3 position = light.transform.position;
-        Vector3 direction = light.transform.forward;
+        Vector3 direction = new Vector3(light.direction[0], light.direction[1], light.direction[2]).normalized;
         float range = light.attenuation.range;
         
-        // Draw outer cone
+        // Calculate end point and radius
         float outerAngle = light.spotlightParameters.outerAngle;
         float outerRadius = range * Mathf.Tan(outerAngle * Mathf.Deg2Rad);
         Vector3 endPoint = position + direction * range;
         
-        Handles.DrawWireDisc(endPoint, direction, outerRadius);
-        Handles.DrawLine(position, endPoint + light.transform.up * outerRadius);
-        Handles.DrawLine(position, endPoint + light.transform.right * outerRadius);
-        Handles.DrawLine(position, endPoint - light.transform.up * outerRadius);
-        Handles.DrawLine(position, endPoint - light.transform.right * outerRadius);
+        // Create a rotation that points in our light's direction
+        Quaternion rotation = Quaternion.LookRotation(direction);
         
-        // Draw inner cone
+        // Draw the end circle
+        Handles.DrawWireDisc(endPoint, direction, outerRadius);
+        
+        // Draw connecting lines from position to circle edge
+        Vector3[] circlePoints = new Vector3[8];
+        for (int i = 0; i < 8; i++)
+        {
+            float angle = i * Mathf.PI * 2f / 8f;
+            Vector3 circlePoint = endPoint + rotation * new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * outerRadius;
+            circlePoints[i] = circlePoint;
+            Handles.DrawLine(position, circlePoint);
+        }
+        
+        // Draw inner cone if applicable
         float innerAngle = light.spotlightParameters.innerAngle;
         if (innerAngle > 0 && innerAngle < outerAngle)
         {
             float innerRadius = range * Mathf.Tan(innerAngle * Mathf.Deg2Rad);
             Handles.color = Color.yellow;
             Handles.DrawWireDisc(endPoint, direction, innerRadius);
+            
+            // Draw connecting lines for inner cone
+            for (int i = 0; i < 4; i++) // Fewer lines for inner cone
+            {
+                float angle = i * Mathf.PI * 2f / 4f;
+                Vector3 innerCirclePoint = endPoint + rotation * new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * innerRadius;
+                Handles.DrawLine(position, innerCirclePoint);
+            }
         }
         
         // Draw direction indicator
-        Handles.ArrowHandleCap(0, position, Quaternion.LookRotation(direction), 
-                               HandleUtility.GetHandleSize(position) * 2f, EventType.Repaint);
+        Handles.ArrowHandleCap(0, position, rotation, 
+                            HandleUtility.GetHandleSize(position) * 2f, EventType.Repaint);
     }
-    
+        
     private void DrawCommonGizmos(VDKLight light)
     {
         // Draw cast shadows indicator
@@ -113,16 +189,16 @@ public class VDKLightEditor : Editor
         if (light.intensity != 1.0f)
         {
             Handles.color = Color.white;
-            Handles.Label(light.transform.position + Vector3.up * 0.5f, $"Intensity: {light.intensity}");
+            Handles.Label(light.transform.position + Vector3.up * 0.5f, $"Intensity: {light.intensity:F2}");
         }
         
         // Draw attenuation info for point and spot lights
         if (light.lightType != VDKLight.LightType.Directional)
         {
-            string attenuationInfo = $"Range: {light.attenuation.range}\n" +
-                                   $"Const: {light.attenuation.constant}\n" +
-                                   $"Linear: {light.attenuation.linear}\n" +
-                                   $"Quad: {light.attenuation.quadratic}";
+            string attenuationInfo = $"Range: {light.attenuation.range:F2}\n" +
+                                   $"Const: {light.attenuation.constant:F2}\n" +
+                                   $"Linear: {light.attenuation.linear:F3}\n" +
+                                   $"Quad: {light.attenuation.quadratic:F3}";
             
             GUIStyle style = new GUIStyle();
             style.normal.textColor = Color.white;

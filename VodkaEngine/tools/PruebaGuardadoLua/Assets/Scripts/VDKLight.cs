@@ -48,7 +48,7 @@ public class VDKLight : ComponentBase
     public Attenuation attenuation = new Attenuation { range = 10, constant = 1, linear = 0.09f, quadratic = 0.032f };
     [Header("Dirección de la luz")]
     [Tooltip("Dirección de la luz")]
-    public Vector3 direction = new Vector3(0, 0, 0);
+    public float[] direction = new float[3] { 1, 1, 1 };
     
     [Header("Color de la luz")]
     [Tooltip("Color de difusión de la luz")]
