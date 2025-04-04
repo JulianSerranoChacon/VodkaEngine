@@ -76,7 +76,6 @@ void EngineCore::initModules()
     vdk_sound::SoundManager::init();
 
     // INIT UI
-    //vdk_UI::helloUI();
     vdk_UI::UIManager::init();
 }
 
