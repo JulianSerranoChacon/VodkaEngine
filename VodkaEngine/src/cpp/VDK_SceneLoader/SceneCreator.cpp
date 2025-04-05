@@ -6,9 +6,13 @@
 #include "VDK_EC/GameObject.h"
 #include "VDK_EC/Scene.h"
 
-vdk_scene_loader::SceneCreator::SceneCreator(const char *sceneRoute, const char *prefabsRoute)
-    : _routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute)
-{
+#include "VDK_Utils/checkML.h"
+
+vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute) : 
+	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute) {
+
+
+
 }
 
 vdk_EC::Scene *vdk_scene_loader::SceneCreator::createScene()
@@ -35,9 +39,9 @@ void vdk_scene_loader::SceneCreator::initializeScene()
 vdk_scene_loader::SceneCreator::~SceneCreator()
 {
 
-    // Se asume que la escena se encarga de borrar cada uno de los componentes evitando los memory
-    // leaks.
-    _infoObjectsMap.clear();
+	//Se asume que la escena se encarga de borrar cada uno de los componentes evitando los memory leaks.
+	_infoObjectsMap.clear();
+    delete _deserializedData;
 }
 
 void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
@@ -45,7 +49,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 
     // Primero se recorre los datos deserializados
 
-    for(GameObjectData GOD : _deserializedData->gameObjects)
+    for(GameObjectData& GOD : _deserializedData->gameObjects)
     {
         // Se van a�adiendo los gameObjects vacios a la escena
         vdk_EC::GameObject *auxGO = _currentScene->addGameObject();
@@ -54,7 +58,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 
         _currentScene->setActiveWithoutOnEnableOnDisable(auxGO, GOD.isActive);
 
-        for(ComponentData CD : GOD.components)
+        for(ComponentData& CD : GOD.components)
         {
 
             vdk_EC::Component *auxComp = _currentScene->addComponent(CD.className, auxGO, false);

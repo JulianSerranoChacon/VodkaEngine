@@ -10,4 +10,9 @@ namespace vdk_physics {
 
 
 
+VDK_API void helloPhysics()
+{
+    std::cout << "A";
 }
+
+} // namespace vdk_physics

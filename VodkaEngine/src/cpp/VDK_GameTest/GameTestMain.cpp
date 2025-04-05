@@ -8,10 +8,11 @@
 
 #include "TestComponent.h"
 #include "PlayerMovement.h"
-
+#include "PlayerCamera.h"
 
 void registerComponents(){
     vdk_EC::ComponentFactory::getInstance()->registerComponent<TestComponent>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerMovement>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerCamera>();
 
 }

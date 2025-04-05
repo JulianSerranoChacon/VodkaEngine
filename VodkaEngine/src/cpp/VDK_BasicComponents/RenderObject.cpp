@@ -10,6 +10,7 @@
 #include <OgreAnimationTrack.h>
 #include <OgreKeyFrame.h>
 #include <OgreMeshManager.h>
+#include <OgreMaterialManager.h>
 
 #include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>
@@ -27,31 +28,7 @@ namespace vdk_basic_components
 void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
     _meshName = getValue<std::string>(map, "mesh");
-}
 
-
-void RenderObject::start()
-{
-    
-}
-
-void RenderObject::update()
-{
-    //posiblemente lanzar una excepcion aqui
-    if (_transform != nullptr)
-    {
-        _node->setPosition(vdk_render::RenderManager::vektorToOgre( _transform->getAbsolutePosition()));
-        _node->setScale(vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale()));
-        _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
-    }
-
-    float deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
-    UpdateAnimations(deltaTime);
-    
-}
-
-void RenderObject::awake()
-{
     if(vdk_render::RenderManager::getInstance() != nullptr)
     {
         _rdrManager = vdk_render::RenderManager::getInstance();
@@ -79,10 +56,44 @@ void RenderObject::awake()
             // lanzar excepcion o algo por favor
         }
 
-        _node->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+        _node->setPosition(
+            vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+        _node->setOrientation(
+            vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
+    }
+
+    auto iterator = map.find("material");
+    if(iterator != map.end())
+        SetMaterial(iterator->second.getCastedBasicValue<std::string>());
+}
+
+
+void RenderObject::start()
+{
+    
+}
+
+void RenderObject::update()
+{
+    //posiblemente lanzar una excepcion aqui
+    if (_transform != nullptr)
+    {
+        _node->setPosition(vdk_render::RenderManager::vektorToOgre( _transform->getAbsolutePosition()));
+        // al parecer pasandole a pelo peta, asi no peta
+        Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
+        _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);
+        
         _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
-    // aqui lanzar una exceptcion aqui tmbn probablemente
+
+    double deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
+    UpdateAnimations(deltaTime);
+    
+}
+
+void RenderObject::awake()
+{
+    
 }
 
 void RenderObject::onEnable()
@@ -143,6 +154,11 @@ VDK_API void RenderObject::StopAnimation(std::string animationName)
     auto it = _animationStates.find(animationName);
     if(it != _animationStates.end())
         it->second->setEnabled(false);
+}
+
+void RenderObject::SetMaterial(std::string materialName)
+{
+    _OgreEnt->setMaterialName(_materialName);
 }
 
 void RenderObject::UpdateAnimations(float deltaTime)

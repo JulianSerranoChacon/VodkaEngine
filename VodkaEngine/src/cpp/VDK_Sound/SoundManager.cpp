@@ -4,8 +4,10 @@
 
 #include <fmod.hpp>
 #include <fmod_errors.h>
+#include <fmod_common.h>
 
 #include "VDK_Channel.h"
+#include "../VDK_Utils/Vektor.h"
 #include "DebugMain.h"
 
 
@@ -15,7 +17,7 @@ namespace vdk_sound
 const int DEFAULT_CHANNELS = 128;
 
 /**
- * Nota: Siempre que haya llamada a un método de FMOD hay que comprobar si dan algun error.
+ * Nota: Siempre que haya llamada a un mï¿½todo de FMOD hay que comprobar si dan algun error.
  * Esto se va a hacer llamando a ErrorCheck, metodo que ya lanzara el correspondiente error.
  */
 
@@ -34,6 +36,8 @@ void SoundManager::init()
         result = _instance->_system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
         errorCheck(result);
 
+        _instance->_listeners = std::vector<bool>(FMOD_MAX_LISTENERS, false);
+
         _instance->defaultChannelSetup();
     }
 }
@@ -43,6 +47,7 @@ void SoundManager::close()
 
     if(_instance != nullptr)
     {
+       
         FMOD_RESULT result;
         result = _instance->_system->release();
         errorCheck(result);
@@ -163,6 +168,45 @@ VDK_API void SoundManager::pauseGroup(bool pause, int channelGroup)
     errorCheck(result);
 }
 
+VDK_API int SoundManager::getNextListenerIndex()
+{
+    for(int i = 0; i < _listeners.size(); i++)
+    {
+        if(!_listeners[i])
+            _listeners[i] = true;
+        return i;
+    }
+    return -1;
+}
+
+VDK_API void SoundManager::updateListenerPosition(int index, vdk_Utils::Vektor3 up,
+                                                  vdk_Utils::Vektor3 forward,
+                                                  vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel)
+{
+    FMOD_VECTOR upp = toFmodVector(up);
+    FMOD_VECTOR forw = toFmodVector(forward);
+    FMOD_VECTOR poss = toFmodVector(pos);
+    FMOD_VECTOR vell = toFmodVector(vel);
+
+    FMOD_RESULT result;
+
+    result = _system->set3DListenerAttributes(index, &poss, &vell, &forw, &upp);
+
+    errorCheck(result);
+}
+
+VDK_API void SoundManager::removeListener(int index)
+{
+    _listeners[index] = false;
+    updateListenerPosition(index, {999999, 999999, 999999}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0});
+}
+
+/* void SoundManager::setSoundAtributes(VDK_Channel chan, vdk_Utils::Vektor3 pos,
+                                             vdk_Utils::Vektor3 vel)
+{
+    
+}*/
+
 VDK_API SoundManager *SoundManager::getInstance()
 {
     return _instance;
@@ -170,7 +214,7 @@ VDK_API SoundManager *SoundManager::getInstance()
 
 VDK_API void errorCheck(FMOD_RESULT result)
 {
-#ifndef _DEBUG
+#ifdef DEBUG
     // ESTE METODO TENEMOS QUE CAMBIARLO A QUE LANZE ERROR CON THROW
     if(result != FMOD_OK)
     {
@@ -245,5 +289,15 @@ void SoundManager::defaultChannelSetup()
 #ifdef _DEBUG
     vdk_debug::log(std::to_string(_channelGroupList.size()));
 #endif // !_DEBUG
+}
+
+FMOD_VECTOR SoundManager::toFmodVector(vdk_Utils::Vektor3 vek)
+{
+    FMOD_VECTOR vec;
+    vec.x = vek.getX();
+    vec.y = vek.getY();
+    vec.z = vek.getZ();
+
+    return vec;
 }
 } // namespace vdk_sound

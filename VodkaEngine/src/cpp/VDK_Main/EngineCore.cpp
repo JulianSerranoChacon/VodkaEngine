@@ -50,6 +50,7 @@ void EngineCore::freeGame()
 void EngineCore::freeEngine()
 {
     freeModules();
+    //freeDll();
 }
 
 #pragma endregion
@@ -163,8 +164,10 @@ void EngineCore::runMainLoop()
         currTime = std::chrono::high_resolution_clock::now();
 
         // calcular el delta time
-        _deltaTime =
-            (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count();
+        // esto te lo da en milisegundos
+        //_deltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currTime - lastTime)).count(); 
+        //esto en segundos (lo q usa ogre)
+        _deltaTime = (std::chrono::duration<float>(currTime - lastTime)).count();
 
         vdk_Utils::Time::setDeltaTime(_deltaTime);
 
@@ -199,6 +202,7 @@ void EngineCore::runMainLoop()
         // agrega/quita objetos, actualiza las listas de las escenas, carga/descarga escenas ...
         refresh();
     }
+
 }
 
 void EngineCore::freeComponentFactory()
@@ -218,7 +222,6 @@ void EngineCore::freeModules()
 {
     vdk_input::InputManager::close();
 
-    // free render
     vdk_render::RenderManager::close();
 
     vdk_sound::SoundManager::close();
@@ -258,12 +261,11 @@ void EngineCore::loadScene(std::string sceneName)
 
     _scenes.insert({sceneName, scene});
 
+    // inicializar la escena
     awakeComponentsInScene(scene);
     startComponentsInScene(scene);
     enableComponentsInScene(scene);
 
-    // inicializar la escena
-    // sceneCreator.AwakeStartAndEnable();
 }
 
 #pragma region Metodos bucle principal

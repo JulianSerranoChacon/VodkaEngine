@@ -23,6 +23,10 @@ void CameraComponent::changeFov(int newFov)
     _cam->setFOVy(Ogre::Degree(newFov));
 }
 
+bool CameraComponent::toggleLockMouse()
+{
+    return vdk_render::RenderManager::getInstance()->toggleLockMouse();
+}
 
 void CameraComponent::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
@@ -74,7 +78,8 @@ void CameraComponent::start()
 
 void CameraComponent::update()
 {
-    _camSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+    Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+    _camSceneNode->setPosition(posVec.x, posVec.y, posVec.z);
     _camSceneNode->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getRelativeRotation()));
 }
 

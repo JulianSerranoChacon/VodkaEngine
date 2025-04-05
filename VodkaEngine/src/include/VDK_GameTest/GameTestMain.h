@@ -15,7 +15,6 @@
 
 extern "C" {
 
-// ESTA DECLARAO EN EL CPP BRO
 // @brief funcion global para registrar componentes, NO hay que registrar los componentes del motor, el motor ya se encarga de eso
 VDK_API void registerComponents();
 
