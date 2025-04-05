@@ -23,7 +23,7 @@ Scene = {
                     initializationVariables = {
                         { name = "nearClipDistance", value = 5, type0="int"},
                         { name = "farClipDistance", value = 999999, type0="int"},
-                        { name = "fov", value = 90, type0="int"}
+                        { name = "fov", value = 70, type0="int"}
                     }
                 },
                 {
@@ -31,7 +31,41 @@ Scene = {
                     isEnable = true,
                     id = 2,
                     initializationVariables = {
-                        
+                        { name = "movementSpeed", value = 1, type0="float"},
+                        { name = "jumpStrength", value = 1, type0="float"}
+                    }
+                },
+                {
+                    className = "class PlayerCamera",
+                    isEnable = true,
+                    id = 3,
+                    initializationVariables = {
+                        { name = "sensitivityX", value = 0.3, type0="float"}
+                    }
+                }
+            }
+        },
+        {
+            name = "Floor",
+            isActive = true,
+            id = 1,
+            Components = {
+                {
+                    className = "class vdk_EC::Transform",
+                    isEnable = true,
+                    id = 10,
+                    initializationVariables = {
+                        { name = "position", value = {0.0, 0.0, 0.0}, type0 = "vector", type1= "float" },
+                        { name = "scale", value = {10.0, 10.0, 10.0}, type0 = "vector", type1= "float" }
+                    }
+                },
+                {
+                    className = "class vdk_basic_components::RenderObject",
+                    isEnable = true,
+                    id = 11, --Identificador unico componente
+                    initializationVariables = {
+                        {name = "mesh", value = "cube.mesh", type0="string"},
+                        {name = "material", value = "Rojo", type0="string"}
                     }
                 }
             }
@@ -39,13 +73,13 @@ Scene = {
         {
             name = "sinbad",
             isActive = true,
-            id = 1, --Identificador unico entidad
+            id = 2, --Identificador unico entidad
     
             Components = {
                 {
                     className = "class vdk_EC::Transform",
                     isEnable = true,
-                    id = 3,
+                    id = 20,
                     initializationVariables = {
                         { name = "position", value = {0.0, 0.0, 0.0}, type0 = "vector", type1= "float" },
                         { name = "scale", value = {1.0, 1.0, 1.0}, type0 = "vector", type1= "float" }
@@ -54,9 +88,10 @@ Scene = {
                 {
                     className = "class vdk_basic_components::RenderObject",
                     isEnable = true,
-                    id = 4, --Identificador unico componente
+                    id = 21, --Identificador unico componente
                     initializationVariables = {
-                        {name = "mesh", value = "Sinbad.mesh", type0="string"}
+                        {name = "mesh", value = "Barrel.mesh", type0="string"},
+                        {name = "material", value = "Rojo", type0="string"}
                     }
                 }
             }
@@ -70,7 +105,7 @@ Scene = {
                 {   
                     className = "class vdk_EC::Transform",
                     isEnable = true,
-                    id = 7,
+                    id = 30,
                     initializationVariables = {
                         { name = "position", value = {0.0, 0.0, 5.0}, type0 = "vector", type1= "float" },
                         { name = "scale", value = {1.0, 1.0, 1.0}, type0 = "vector", type1= "float" }
@@ -79,15 +114,15 @@ Scene = {
                 {
                     className = "class vdk_basic_components::LightComponent",
                     isEnable = true,
-                    id = 8,
+                    id = 31,
                     initializationVariables = { --en teoria si lo dejamos vacío se inicializa con defaults excepto la dirección.
                         {name = "lightType", value = "DIRECTIONAL", type0="string"}, --POINT, DIRECTIONAL, SPOT, RECT
                         {name = "castShadows", value = true, type0="bool"},
-                        {name = "direction", value = {0.0, 0.0, -1.0}, type0="vector", type1="float"},
+                        {name = "direction", value = {0.0, -1.0, -0.5}, type0="vector", type1="float"},
                         {name = "spotLightParams", value = {0.0, 0.0, 0.0}, type0="vector", type1="float"}, --{innerAngle, outerAngle, falloff}
-                        {name = "diffuseColor", value = {1.0, 1.0, 1.0}, type0="vector", type1="float"},
-                        {name = "specularColor", value = {1.0, 1.0, 1.0}, type0="vector", type1="float"},
-                        {name = "attenuation" , value = {1.0, 0.0, 0.0, 0.0}, type0="vector", type1="float"}
+                        {name = "diffuseColor", value = {0.8, 0.8, 0.8}, type0="vector", type1="float"},
+                        {name = "specularColor", value = {0.2, 0.2, 0.2}, type0="vector", type1="float"},
+                        {name = "attenuation" , value = {0.0, 0.0, 0.0, 0.0}, type0="vector", type1="float"}
                     }
                 }
             }

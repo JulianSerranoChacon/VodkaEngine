@@ -10,6 +10,7 @@
 
 #include "Defs.h"
 
+
 namespace vdk_scene_loader {
 	class SerializerLua;
 }

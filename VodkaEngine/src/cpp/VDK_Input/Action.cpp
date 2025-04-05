@@ -1,4 +1,5 @@
 #include "Action.h"
+#include <algorithm>
 
 vdk_input::Action::Action(eActionType type, std::string actionName)
 {
@@ -47,6 +48,15 @@ void vdk_input::Action::unsuscribe(vdk_input::Action::ActionCallList::iterator i
     _suscribedFunctions.erase(it);
 }
 
+VDK_API void vdk_input::Action::setKeyAxis(SDL_Scancode up, SDL_Scancode down, SDL_Scancode left,
+                                           SDL_Scancode right)
+{
+    _keyAxis.up = up;
+    _keyAxis.down = down;
+    _keyAxis.left = left;
+    _keyAxis.right = right;
+}
+
 void vdk_input::Action::processKeyboardEv(SDL_KeyboardEvent &ev)
 {
     /*
@@ -67,6 +77,43 @@ void vdk_input::Action::processKeyboardEv(SDL_KeyboardEvent &ev)
             {
                 _status.value = 0.0f;
             }
+            break;
+        case vdk_input::Action::eActionType::AXIS:
+            if(ev.state == SDL_PRESSED)
+            {
+                if(ev.keysym.scancode == _keyAxis.up)
+                {
+                    std::get<Action::StickStatus>(_status.stick).y += 1;
+                } else if(ev.keysym.scancode == _keyAxis.down)
+                {
+                    std::get<Action::StickStatus>(_status.stick).y -= 1;
+                } else if(ev.keysym.scancode == _keyAxis.left)
+                {
+                    std::get<Action::StickStatus>(_status.stick).x -= 1;
+                } else if(ev.keysym.scancode == _keyAxis.right)
+                {
+                    std::get<Action::StickStatus>(_status.stick).x += 1;
+                }
+            } else
+            {
+                if(ev.keysym.scancode == _keyAxis.up)
+                {
+                    std::get<Action::StickStatus>(_status.stick).y -= 1;
+                } else if(ev.keysym.scancode == _keyAxis.down)
+                {
+                    std::get<Action::StickStatus>(_status.stick).y += 1;
+                } else if(ev.keysym.scancode == _keyAxis.left)
+                {
+                    std::get<Action::StickStatus>(_status.stick).x += 1;
+                } else if(ev.keysym.scancode == _keyAxis.right)
+                {
+                    std::get<Action::StickStatus>(_status.stick).x -= 1;
+                }
+            }
+            std::get<Action::StickStatus>(_status.stick).y =
+                std::clamp(std::get<Action::StickStatus>(_status.stick).y, -1.0f, 1.0f);
+            std::get<Action::StickStatus>(_status.stick).x =
+                std::clamp(std::get<Action::StickStatus>(_status.stick).x, -1.0f, 1.0f);
             break;
         default:
             break;
@@ -92,6 +139,8 @@ void vdk_input::Action::processMouseButtonEv(SDL_MouseButtonEvent &ev)
                 _status.value = 0.0f;
             }
             _status.mouse.x = ev.x;
+            _status.mouse.y = ev.y;
+            _status.mouse.relY = 0;
             _status.mouse.relX = 0;
             break;
         default:
@@ -104,8 +153,11 @@ void vdk_input::Action::processMouseMotion(SDL_MouseMotionEvent &ev)
     switch(_status.type)
     {
         case vdk_input::Action::eActionType::VALUE:
+        case vdk_input::Action::eActionType::AXIS:
             _status.mouse.x = ev.x;
+            _status.mouse.y = ev.y;
             _status.mouse.relX = ev.xrel;
+            _status.mouse.relY = ev.yrel;
             break;
         default:
             break;
@@ -169,7 +221,7 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
             {
                 // TODO gestionar una manera de que solo se notifique una vez cuando se llega al
                 // valor 0.0f 0.0f en un stick _toUpdate =
-                //std::get<Action::StickStatus>(_status.stick).x != 0.0f ||
+                // std::get<Action::StickStatus>(_status.stick).x != 0.0f ||
                 //             std::get<Action::StickStatus>(_status.stick).y != 0.0f;
                 if(_lastStickaStatus.x == 0.0f && _lastStickaStatus.y == 0.0f)
                 {

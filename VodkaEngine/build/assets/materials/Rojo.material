@@ -1,0 +1,13 @@
+material Rojo
+{
+    technique
+    {
+        pass
+        {
+            ambient 1.0 0.0 0.0 1.0    // Color ambiental rojo
+            diffuse 1.0 0.0 0.0 1.0    // Color difuso rojo
+            specular 1.0 1.0 1.0 1.0   // Brillo blanco
+            emissive 0.2 0.0 0.0       // Luz propia tenue
+        }
+    }
+}
