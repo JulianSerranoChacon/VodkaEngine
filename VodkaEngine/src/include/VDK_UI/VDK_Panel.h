@@ -25,7 +25,7 @@ public:
      * @param name Nombre del panel, no se puede repetir
      * @return 
      */
-    VDK_API VDK_Panel(std::string name);
+    VDK_Panel(std::string name);
 };
 } // namespace vdk_UI
 

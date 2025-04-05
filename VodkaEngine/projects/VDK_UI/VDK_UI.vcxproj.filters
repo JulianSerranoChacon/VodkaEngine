@@ -27,7 +27,7 @@
     <ClInclude Include="..\..\src\include\VDK_UI\VDK_UIContainer.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\include\VDK_UI\VDK_UILabel.h">
+    <ClInclude Include="..\..\src\include\VDK_UI\VDK_Label.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\include\VDK_UI\VDK_Button.h">
@@ -47,7 +47,7 @@
     <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_UIContainer.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_UILabel.cpp">
+    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_Label.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_Button.cpp">

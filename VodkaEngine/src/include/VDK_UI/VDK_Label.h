@@ -26,10 +26,20 @@ public:
      * @param mssg Mensaje que muestra el elemento
      * @return 
      */
-    VDK_API VDK_Label(std::string name, std::string mssg = "",std::string font = "SerifCondensedItalic");
+    VDK_Label(std::string name, std::string mssg = "",std::string font = "SerifCondensedItalic");
 
+    /**
+     * @brief Metodo que setea el mensaje del label
+     * @param mssg Mensaje que mostrará el label
+     * @return 
+     */
     VDK_API void setMssg(std::string mssg);
 
+    /**
+     * @brief Metodo que setea la fuente del label
+     * @param Font Fuente con la que se verá el texto del label
+     * @return 
+     */
     VDK_API void setFont(std::string font);
 
 private:

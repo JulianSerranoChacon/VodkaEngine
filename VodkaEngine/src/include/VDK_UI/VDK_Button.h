@@ -12,12 +12,13 @@
 #endif
 
 #include "VDK_Panel.h"
-#include "VDK_UILabel.h"
+#include "VDK_Label.h"
+#include "VDK_UIContainer.h"
 
 namespace vdk_UI
 {
 
-VDK_API class VDK_Button
+VDK_API class VDK_Button: public VDK_UIContainer
 {
 public:
     /**
@@ -29,17 +30,33 @@ public:
     VDK_API VDK_Button(std::string name, std::string text = "",
                        std::string font = "SerifCondensedItalic");
 
+    /**
+    * @brief Metodo para setear un material al background de un boton.
+    * @param name
+    */
+    VDK_API virtual void setMaterialName(std::string name);
+
+    /**
+     * @brief Metodo que devuelve el Label que contiene el texto del boton
+     * @return Label del boton
+     */
     VDK_API VDK_Label* getText() { 
         return _text;
     }
 
+    /**
+     * @brief 
+     * @return Panel del BackgrounPanel del boton
+     */
     VDK_API VDK_Panel* getPanel() { 
-        return _panel;
+        return _buttonBackground;
     }
+
+
 
 private:    
     VDK_Label*_text;
-    VDK_Panel *_panel;
+    VDK_Panel *_buttonBackground;
 };
 
 } 

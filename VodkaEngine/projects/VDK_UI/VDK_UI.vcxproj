@@ -103,7 +103,7 @@
     <ClInclude Include="..\..\src\include\VDK_UI\VDK_Panel.h" />
     <ClInclude Include="..\..\src\include\VDK_UI\VDK_UIContainer.h" />
     <ClInclude Include="..\..\src\include\VDK_UI\VDK_UIElement.h" />
-    <ClInclude Include="..\..\src\include\VDK_UI\VDK_UILabel.h" />
+    <ClInclude Include="..\..\src\include\VDK_UI\VDK_Label.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_UI\UIManager.cpp" />
@@ -111,7 +111,7 @@
     <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_Panel.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_UIContainer.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_UIElement.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_UILabel.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_Label.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">

@@ -12,7 +12,7 @@
 #include "OgreTextureManager.h"
 #include <OgreOverlaySystem.h> 
 #include "VDK_Panel.h"
-#include "VDK_UILabel.h"
+#include "VDK_Label.h"
 #include "VDK_Button.h"
 
 namespace vdk_UI

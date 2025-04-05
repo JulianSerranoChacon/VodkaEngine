@@ -1,4 +1,4 @@
-#include "VDK_UILabel.h"
+#include "VDK_Label.h"
 #include <Ogre.h>
 #include <OgreOverlayElement.h>
 #include <OgreOverlayManager.h>

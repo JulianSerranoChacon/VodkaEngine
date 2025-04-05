@@ -76,7 +76,7 @@ public:
      recomendable si se quiere crear un panel con una imagen de fondo.
      * @param name 
      */
-    VDK_API void setMaterialName(std::string name);
+    VDK_API virtual void setMaterialName(std::string name);
 
 
 protected:
