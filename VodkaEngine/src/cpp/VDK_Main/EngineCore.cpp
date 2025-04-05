@@ -238,7 +238,7 @@ void EngineCore::freeScenes()
 
 void EngineCore::loadScene(std::string sceneName)
 {
-    _toLoadScenes.push_back(sceneName);
+    //_toLoadScenes.push_back(sceneName);
 
     std::string sceneFile = _configData["scenesPath"] + sceneName;
     std::string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];

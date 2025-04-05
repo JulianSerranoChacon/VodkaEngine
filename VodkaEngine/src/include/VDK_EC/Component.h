@@ -396,6 +396,10 @@ public:
 
 	/**
 	* @brief instancia una copia de un objeto , copiando todos sus componentes y toda su jerarquia 
+	* 
+	* En el instante en el que se llama se ejecutan awake, start y onEnable (si corresponde), de todos 
+	* los componentes del GameObject, sin embargo, el update y resto de funciones correspondientes al 
+	* bucle principal de juego, se comienzan a ejecutar el siguiente frame
 	*/
 	VDK_API inline GameObject* instantiate(GameObject* original);
 

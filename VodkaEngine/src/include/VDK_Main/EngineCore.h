@@ -115,9 +115,61 @@ private:
 	void freeScenes();
 
 
+
+#pragma region Carga y descarga de escenas
+
+	/**
+	* @brief carga la escena en memoria, sin activarla ni lanzarla a ejecucion
+	* 
+	* Para cargar la escena, lee del fichero de escena, y crea la memoria necesaria, pero no llama a ninguna
+	* funcion (awake/start/onEnable) de los componentes
+	* 
+	* Solo carga la escena si la escena no esta ya cargada, en cualquier otro caso, no hace nada
+	* 
+	* Ocurre en el mismo instante en el que se llama
+	*/
 	void loadScene(std::string sceneName);
 
+	/**
+	* @brief activa una escena, agregandola al bucle principal de ejecucion
+	* 
+	* Si la escena ya estaba cargada en memoria, y useLoaded esta activo, se usara la escena cargada directamente 
+	* y la escena dejara de figurar como que esta cargada (se evita leer del fichero de escena y copiar memoria)
+	* 
+	* Si la escena ya estaba cargadda en memoria, y useLoaded no esta activo, se hara una copia de la escena cargada
+	* y sera la copia la que se lance a ejecucion, la escena seguira figurando como cargada (se evita leer del ficheor de escena)
+	* 
+	* Si la escena no estaba cargada en memoria, se ignora useLoaded, y se carga y activa la escena , leyendo del fichero de escena
+	* y creando la memoria correspondiente. La escena no figurara como cargada. 
+	* 
+	* En el instante en el que se llama se llama a todos los awake, start y onEnable (si corresponde), de todos los 
+	* componentes de la escena (misma filosofia que al ejecutar Instantatie), sin embargo la ejecucion del update
+	* comenzara en el frame siguiente (misma filosifia que con instantiate)
+	*/
+	void activeScene(std::string sceneName, bool useLoaded = false);
 
+
+
+	/**
+	* @brief descarga la escena de memoria 
+	* 
+	* Si la escena no estaba cargada no hace nada, independientemenente de si este activa o no
+	* Ocurre en el instante en el que se llama
+	*/
+	void unloadScene(std::string sceneName);
+
+
+
+	/**
+	* @brief desactiva y elimina la escena indicada
+	* 
+	* Si la escena figuraba como cargada, no la descarga, solo se encarga de la escena que estaba ejecutandose
+	* Tanto la desactivacion como la destruccion ocurren al final del frame
+	*/
+	void desactiveScene(std::string sceneName);
+
+
+#pragma endregion
 
 
 #pragma region Metodos bucle principal
@@ -198,13 +250,34 @@ private:
 
 	//GESTION DE ESCENAS 
 
-	//escenas activas
+	/*
+	Explicacion gestion de escenas
+
+	Tenemos 2 listas de escenas, las que estan cargadas en memoria y las que estan activas en ejecucion
+	
+	Las escenas cargadas, son escenas que han creado ya todos los GameObject y Component, pero que todavia no estan ejecutandose
+	Las escenas activas son las que se estan ejecutando en el bucle principal del juego
+
+	Las escenas cargadas sirven para evitar tener que leer de fichero cada vez que se activa una escena, se pueden usar como una 
+	plantilla de la cual copiar todos sus objetos y componentes para crear escenas mas rapido. Tambien se puede evitar esta copia
+	al activar la escena, pero si se hace, cuandos se vuelva a necesitar dicha escena, se tendra que volver a leer del fichero de escena
+	
+	*/
+
 	//nombre/escena
 	std::unordered_map<std::string,vdk_EC::Scene*> _scenes;
 
+	//escenas activas
+	std::unordered_map<std::string,vdk_EC::Scene*> _activeScenes;
+	
+	//escenas cargadas en memoria , listas para activar en cualquier momento
+	std::unordered_map<std::string,vdk_EC::Scene*> _loadedScenes;
+
+
 	//nombres de escenas que deben ser cargadas o descargadas
-	std::vector<std::string> _toUnloadScenes;
-	std::vector<std::string> _toLoadScenes;
+	//set para evitar repeticiones
+	std::set<std::string> _toUnloadScenes;
+	std::set<std::string> _toLoadScenes;
 
 
 
@@ -227,6 +300,84 @@ private:
 
 };
 
+/*
+GESTION DE ESCENAS
+
+-activeScenes
+-loadedScenes
+
+
+//solo desactiva si esta activa
+desactiveScene(string name){
+
+if(activeScene(name)){
+
+
+
+}
+else //nada
+
+
+}
+
+//solo descarga si esta cargada
+unloadScene(name){
+
+if(loadedScenes(name)){
+
+
+}
+else //nada
+
+}
+
+
+//añade a la lista de cargadas
+loadScene(){
+
+if(!loadedScenes()){
+
+
+
+}
+else //nada
+
+}
+
+//activa si esta cargada, si ademas useLoaded, usa la "original" sino copia
+activeScene(bool useLoaded){
+
+if(!actived){
+
+if(loadedScene(scene)){
+
+if(useLoaded) reutilizar la loaded
+else copiarla
+
+}
+
+
+}
+
+
+}
+
+bool isActive(scene) tener en cuenta las encoladas?
+bool isLoaded(scene) tener en cuenta las encoladas?
+
+momento de creacion y flush de las cosas
+
+
+load y unload pueden ser instantaneas
+active, debe ser instantanea ya que esperas poder acceder a la escena, y se ejecutan init,awake y start
+desactive, no puede ser instantanea ya que estamos recorriendo la escena, se debe hacer el flush al final 
+
+
+}
+
+
+
+*/
 
 
 }
