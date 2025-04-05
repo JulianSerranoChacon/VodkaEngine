@@ -41,6 +41,30 @@ public:
      */
     VDK_API virtual void setDimensions(float widht, float height);
 
+     /**
+    * @brief  Metodo para recibir la altura de un elemento de UI en la pantalla
+      en funcion de la resolucion.
+    */
+    VDK_API virtual float getHeight();
+
+    /**
+    * @brief  Metodo para recibir la anchura de un elemento de UI en la pantalla
+      en funcion de la resolucion.
+    */
+    VDK_API virtual float getWidth();
+
+    /**
+    * @brief  Metodo para recibir el punto más a la izquierda del elemento de UI
+      en la pantalla en funcion de la resolucion.
+    */
+    VDK_API virtual float getLeft();
+
+    /**
+    * @brief  Metodo para recibir el punto más alto del elemento de UI en la 
+      pantalla en funcion de la resolucion.
+    */
+    VDK_API virtual float getTop();
+
     /**
      * @brief Metodo para mostrar un elemento, aunque es recomendable registrar un overlay 
      y mostrarlo en vez del elemento.

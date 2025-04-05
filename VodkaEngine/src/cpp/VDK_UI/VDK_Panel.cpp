@@ -12,6 +12,6 @@ VDK_Panel::VDK_Panel(std::string name)
 {
     cont = static_cast<Ogre::OverlayContainer *>(
         Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", name));
-    el = cont;
+    el = cont;   
 }
 } // namespace vdk_UI

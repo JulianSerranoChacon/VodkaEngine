@@ -15,6 +15,26 @@ void vdk_UI::VDK_UIElement::setDimensions(float widht, float height)
     el->setDimensions(widht, height);
 }
 
+VDK_API float VDK_UIElement::getHeight()
+{
+    return el->getHeight();
+}
+
+VDK_API float VDK_UIElement::getWidth()
+{
+    return el->getWidth();
+}
+
+VDK_API float VDK_UIElement::getLeft()
+{
+    return el->getLeft();
+}
+
+VDK_API float VDK_UIElement::getTop()
+{
+    return el->getTop();
+}
+
 void VDK_UIElement::show()
 {
     el->show();
