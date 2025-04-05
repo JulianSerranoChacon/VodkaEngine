@@ -12,8 +12,12 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include <string>
 namespace vdk_UI
 {
+class VDK_Panel;
+class VDK_Label;
+
 
 VDK_API class UIManager
 {
@@ -29,9 +33,9 @@ public:
      * @brief Metodo que libera el sistema UI del motor
      * @return
      */
-    VDK_API static void close();
+    VDK_API static void close(); 
 
-            /**
+     /**
      * @brief crea la instancia y los recursos que necesite el singleton
      */
     VDK_API static UIManager *getInstance();
@@ -50,7 +54,7 @@ public:
      * @param font fuente del label
      * @return 
      */
-    VDK_API vdk_Label *createLabel(std::string name, std::string mssg = "", 
+    VDK_API VDK_Label *createLabel(std::string name, std::string mssg = "", 
         std::string font = "SerifCondensedItalic");
 
 private:

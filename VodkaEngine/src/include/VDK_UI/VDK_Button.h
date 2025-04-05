@@ -28,7 +28,7 @@ public:
      */
     VDK_API VDK_Button(std::string name, std::string text);
 
-    VDK_API vdk_Label* getText() { 
+    VDK_API VDK_Label* getText() { 
         return _text;
     }
 
@@ -37,7 +37,7 @@ public:
     }
 
 private:    
-    vdk_Label*_text;
+    VDK_Label*_text;
     VDK_Panel *_panel;
 };
 

@@ -17,7 +17,7 @@
 namespace vdk_UI
 {
 
-VDK_API class vdk_Label : public VDK_UIElement
+VDK_API class VDK_Label : public VDK_UIElement
 {
 public:
     /**
@@ -26,8 +26,7 @@ public:
      * @param mssg Mensaje que muestra el elemento
      * @return 
      */
-    VDK_API vdk_Label(std::string name, std::string mssg = "",
-                      std::string font = "SerifCondensedItalic");
+    VDK_API VDK_Label(std::string name, std::string mssg = "",std::string font = "SerifCondensedItalic");
 
     VDK_API void setMssg(std::string mssg);
 

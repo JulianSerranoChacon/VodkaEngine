@@ -69,7 +69,7 @@ VDK_API void UIManager::init()
         panel->setDimensions(0.1f, 0.1f);
         panel->setMaterialName("Shrek");
 
-        vdk_Label *label = new vdk_Label("texto", "Hola");
+        VDK_Label *label = new VDK_Label("texto", "Hola");
 
         label->setPosition(0, 0);
         label->setDimensions(1, 1);
@@ -99,12 +99,11 @@ VDK_API VDK_Panel *UIManager::createPanel(std::string name)
     return panel;
 }
 
-VDK_API vdk_Label *UIManager::createLabel(std::string name, std::string mssg, std::string font)
+VDK_API VDK_Label *UIManager::createLabel(std::string name, std::string mssg, std::string font)
 {
-    vdk_Label *label;
+    VDK_Label *label;
     
-    label = new vdk_Label(name,mssg,font);
+    label = new VDK_Label(name,mssg,font);
     return label;
 }
-
 } // namespace vdk_UI
