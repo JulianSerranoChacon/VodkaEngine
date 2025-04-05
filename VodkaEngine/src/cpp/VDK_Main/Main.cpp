@@ -35,9 +35,6 @@ int main(int argc, char **argv)
     engineCore.initEngine();
 
     engineCore.loadGame();
-
-    //Llamada a helloUI para hacer pruebas sobre Overlay
-    
     
     engineCore.runEngine();
 
