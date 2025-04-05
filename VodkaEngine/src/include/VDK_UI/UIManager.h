@@ -21,7 +21,7 @@ namespace vdk_UI
 {
 class VDK_Panel;
 class VDK_Label;
-
+class VDK_Button;
 
 VDK_API class UIManager
 {
@@ -47,19 +47,25 @@ public:
     /**
      * @brief Metodo que genera un VDK_Panel y lo devuelve, no se puede repetir el nombre
      * @param name Nombre del panel, no se puede repetir el nombre
-     * @return 
+     * @return Un VDK_Panel con nombre
      */
     VDK_API VDK_Panel *createPanel(std::string name);
 
     /**
-     * @brief Metodo que genera un VDKLabel y lo devuelve, no se puede repetir el nombre
+     * @brief Metodo que genera un VDK_Label y lo devuelve, no se puede repetir el nombre
      * @param name nombre del label
      * @param mssg mensaje del label
      * @param font fuente del label
-     * @return 
+     * @return un VDK_Label con nombre, mensaje y fuente
      */
     VDK_API VDK_Label *createLabel(std::string name, std::string mssg = "", 
         std::string font = "SerifCondensedItalic");
+
+    /**
+     * @brief metdodo que genera un VDK_Button y lo devuelve, no se puede repetir el nombre
+     * @return Boton, con VDK_Panel y VDK_Label
+     */
+    VDK_API VDK_Button *createButton(std::string name, std::string text = "New Text");
 
 private:
     UIManager() = default;

@@ -13,6 +13,7 @@
 #include <OgreOverlaySystem.h> 
 #include "VDK_Panel.h"
 #include "VDK_UILabel.h"
+#include "VDK_Button.h"
 
 namespace vdk_UI
 {
@@ -71,5 +72,12 @@ VDK_API VDK_Label *UIManager::createLabel(std::string name, std::string mssg, st
     
     label = new VDK_Label(name,mssg,font);
     return label;
+}
+
+VDK_API VDK_Button *UIManager::createButton(std::string name, std::string text)
+{
+    VDK_Button *button;
+    button = new VDK_Button(name,text);
+    return button;
 }
 } // namespace vdk_UI
