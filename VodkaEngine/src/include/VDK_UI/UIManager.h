@@ -11,6 +11,10 @@
 #else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
+namespace Ogre
+{
+class Overlay;
+}
 
 #include <string>
 namespace vdk_UI
@@ -64,7 +68,8 @@ private:
     /**
      * @brief Instancia del singleton de UIManager
      */
-    static UIManager* _instance;
+    static UIManager *_instance;
+    static Ogre::Overlay *_overlay;
 };
 }
 
