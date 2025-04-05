@@ -212,7 +212,7 @@ void vdk_input::InputManager::bindActionToFunc(const std::string &name,
     vdk_input::Action *act = getAction(name);
     if(act != nullptr)
     {
-        it = act->suscribe(func);
+        act->suscribe(func);
     } else
     {
         vdk_debug::warning("Accion no encontrada no se pudo vincular");

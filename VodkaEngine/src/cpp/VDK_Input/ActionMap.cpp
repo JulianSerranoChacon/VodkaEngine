@@ -194,6 +194,19 @@ vdk_input::Action *vdk_input::ActionMap::addAction(vdk_input::Action::eActionTyp
     return getAction(name);
 }
 
+void vdk_input::ActionMap::freeActions()
+{
+
+    _keyboard.clear();
+    _gamepadButtons.clear();
+    _gamepadAxis.clear();
+    _mouseButtons.clear();
+
+    _mouseMotion.clear();
+
+    _actionList.clear();
+}
+
 std::pair<vdk_input::ActionMap::ActionList::iterator, bool> vdk_input::ActionMap::addAction(vdk_input::Action &&action)
 {
     return _actionList.insert(std::pair<std::string, Action>(action._actionName, std::move(action)));

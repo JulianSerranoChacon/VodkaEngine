@@ -35,5 +35,7 @@ void registerComponents()
     // Raton
     input->addAction(vdk_input::Action::eActionType::AXIS, "Look");
     input->bindAction(SDL_MOUSEMOTION, "Look");
+    input->bindAction(SDL_CONTROLLER_AXIS_RIGHTX, "Look");
+    input->bindAction(SDL_CONTROLLER_AXIS_RIGHTY, "Look");
 
 }

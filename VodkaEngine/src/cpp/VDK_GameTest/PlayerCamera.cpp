@@ -12,16 +12,13 @@ void PlayerCamera::initSerializedFields(std::unordered_map<std::string, vdk_EC::
 
 void PlayerCamera::onEnable()
 {
-    
-    lookActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("Look")
-        ->suscribe(std::bind(&PlayerCamera::look, this, std::placeholders::_1));
+    bindInputActionToFunc("Look", &PlayerCamera::look, this);
     
 }
 
 void PlayerCamera::onDisable()
 {
-    vdk_input::InputManager::getInstance()->getAction("Look")->unsuscribe(lookActionIt);
+    unbindInputActionToFunc("Look", &PlayerCamera::look, this);
 }
 
 void PlayerCamera::awake()

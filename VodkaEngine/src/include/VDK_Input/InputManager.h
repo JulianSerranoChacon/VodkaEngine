@@ -31,6 +31,11 @@ namespace vdk_render
 class Window;
 }
 
+namespace vdk_main
+{
+class EngineCore;
+}
+
 namespace vdk_input
 {
 
@@ -179,6 +184,8 @@ private:
      * @brief Ventana actual que sera informada de los eventos
      */
     vdk_render::Window *_currentWindow;
+
+    friend vdk_main::EngineCore;
 };
 
 /**

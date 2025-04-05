@@ -14,43 +14,15 @@ void PlayerMovement::initSerializedFields(
 
 void PlayerMovement::onEnable()
 {
-    // moveActionIt = vdk_input::InputManager::getInstance()->getAction("Move")->suscribe(
-    //     std::bind(&PlayerMovement::move, this, std::placeholders::_1));
 
     bindInputActionToFunc("Move", &PlayerMovement::move, this);
-
-    /*
-    moveForwardActionIt =  vdk_input::InputManager::getInstance()
-        ->getAction("MoveForward")
-        ->suscribe(std::bind(&PlayerMovement::moveForward, this, std::placeholders::_1));
-    moveBackwardsActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("MoveBackwards")
-        ->suscribe(std::bind(&PlayerMovement::moveBackwards, this, std::placeholders::_1));
-    moveLeftActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("MoveLeft")
-        ->suscribe(std::bind(&PlayerMovement::moveLeft, this, std::placeholders::_1));
-    moveRightActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("MoveRight")
-        ->suscribe(std::bind(&PlayerMovement::moveRight, this, std::placeholders::_1));
-    jumpActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("Jump")
-        ->suscribe(std::bind(&PlayerMovement::jump, this, std::placeholders::_1));
-    */
 
     _direction = new vdk_Utils::Vektor3(0, 0, 0);
 }
 
 void PlayerMovement::onDisable()
 {
-    //vdk_input::InputManager::getInstance()->getAction("Move")->unsuscribe( std::bind(&PlayerMovement::move, this, std::placeholders::_1));
     unbindInputActionToFunc("Move", &PlayerMovement::move, this);
-    /*
-    vdk_input::InputManager::getInstance()->getAction("MoveForward")->unsuscribe(moveForwardActionIt);
-    vdk_input::InputManager::getInstance()->getAction("MoveBackwards")->unsuscribe(moveBackwardsActionIt);
-    vdk_input::InputManager::getInstance()->getAction("MoveLeft")->unsuscribe(moveLeftActionIt);
-    vdk_input::InputManager::getInstance()->getAction("MoveRight")->unsuscribe(moveRightActionIt);
-    vdk_input::InputManager::getInstance()->getAction("Jump")->unsuscribe(jumpActionIt);
-    */
 }
 
 void PlayerMovement::awake()

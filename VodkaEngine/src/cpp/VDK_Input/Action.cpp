@@ -18,6 +18,7 @@ vdk_input::Action::Action(eActionType type, std::string actionName)
 
 vdk_input::Action::~Action()
 {
+    _suscribedFunctions.clear();
 }
 
 void vdk_input::Action::processEvent(const SDL_Event &ev)
@@ -244,10 +245,10 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
                                             : std::get<Action::StickStatus>(_status.stick).y;
             if(ev.value > _deadzone)
             {
-                stick = (float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
+                stick = -(float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
             } else if(ev.value < -_deadzone)
             {
-                stick = -(float)(ev.value + _deadzone) / (SDL_JOYSTICK_AXIS_MIN + _deadzone);
+                stick = (float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MIN - _deadzone);
             } else
             {
                 // TODO gestionar una manera de que solo se notifique una vez cuando se llega al
