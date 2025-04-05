@@ -6,24 +6,24 @@ using UnityEngine;
 public class VDKLight : ComponentBase
 {
 
-// Enum del tipo de luz
-[System.Serializable]
+    // Enum del tipo de luz
+    [System.Serializable]
     public enum LightType
     {
         Point,
         Directional,
         Spot
     }
-// Estructura para el color RGB
-[System.Serializable]
+    // Estructura para el color RGB
+    [System.Serializable]
     public struct RGBColor
     {
         public float red;
         public float green;
         public float blue;
     }
-// Estructura para la atenuación de la luz
-[System.Serializable]
+    // Estructura para la atenuación de la luz
+    [System.Serializable]
     public struct Attenuation
     {
         public float range;
@@ -31,8 +31,8 @@ public class VDKLight : ComponentBase
         public float linear;
         public float quadratic;
     }
-// Estructura para los parámetros de la luz foco
-[System.Serializable]
+    // Estructura para los parámetros de la luz foco
+    [System.Serializable]
     public struct SpotLightParameters
     {
         public float innerAngle;

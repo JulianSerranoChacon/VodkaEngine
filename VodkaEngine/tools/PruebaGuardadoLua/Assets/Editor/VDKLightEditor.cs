@@ -13,14 +13,14 @@ public class VDKLightEditor : Editor
 
         // Draw common fields that appear for all light types
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Attenuation", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("Atenuación", EditorStyles.boldLabel);
         light.attenuation.range = EditorGUILayout.FloatField("Range", light.attenuation.range);
         light.attenuation.constant = EditorGUILayout.FloatField("Constant", light.attenuation.constant);
         light.attenuation.linear = EditorGUILayout.FloatField("Linear", light.attenuation.linear);
         light.attenuation.quadratic = EditorGUILayout.FloatField("Quadratic", light.attenuation.quadratic);
 
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Direction", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("Dirección", EditorStyles.boldLabel);
         light.direction[0] = EditorGUILayout.FloatField("X", light.direction[0]);
         light.direction[1] = EditorGUILayout.FloatField("Y", light.direction[1]);
         light.direction[2] = EditorGUILayout.FloatField("Z", light.direction[2]);
@@ -39,7 +39,7 @@ public class VDKLightEditor : Editor
         if (light.lightType == VDKLight.LightType.Spot)
         {
             EditorGUILayout.Space();
-            EditorGUILayout.LabelField("Spot Light Parameters", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Parámetros del Spotlight", EditorStyles.boldLabel);
             light.spotlightParameters.innerAngle = EditorGUILayout.FloatField("Inner Angle", light.spotlightParameters.innerAngle);
             light.spotlightParameters.outerAngle = EditorGUILayout.FloatField("Outer Angle", light.spotlightParameters.outerAngle);
             light.spotlightParameters.angleAttenuation = EditorGUILayout.FloatField("Angle Attenuation", light.spotlightParameters.angleAttenuation);
@@ -47,12 +47,12 @@ public class VDKLightEditor : Editor
 
         // Draw remaining common fields
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("State", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("Estado", EditorStyles.boldLabel);
         light.isOn = EditorGUILayout.Toggle("Is On", light.isOn);
         light.castShadows = EditorGUILayout.Toggle("Cast Shadows", light.castShadows);
 
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("HDR Intensity", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("Intensidad HDR", EditorStyles.boldLabel);
         light.intensity = EditorGUILayout.FloatField("Intensity", light.intensity);
 
         // Save any changes made to the script
