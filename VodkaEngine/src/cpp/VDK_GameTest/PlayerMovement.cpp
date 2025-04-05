@@ -40,6 +40,7 @@ void PlayerMovement::onEnable()
 void PlayerMovement::onDisable()
 {
     vdk_input::InputManager::getInstance()->getAction("Move")->unsuscribe(moveActionIt);
+    vdk_input::InputManager::getInstance()->getAction("Jump")->unsuscribe(jumpActionIt);
 }
 
 void PlayerMovement::awake()
