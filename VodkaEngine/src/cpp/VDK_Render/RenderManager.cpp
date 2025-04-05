@@ -22,6 +22,7 @@
 //#include "GameObject.h"
 #include <SDL.h>
 #include <SDL_syswm.h>
+#include "DebugMain.h"
 
 namespace vdk_render
 {
@@ -43,13 +44,13 @@ VDK_API void RenderManager::init()
 
 VDK_API void RenderManager::close()
 {
-    std::cout << "cerrando Render Manager..\n";
+    vdk_debug::log("cerrando Render Manager..");
     if (instance != nullptr)
     {
         delete instance;
         instance = nullptr;
     }
-    std::cout << "Render Manager cerrado ..\n";
+    vdk_debug::log("Render Manager cerrado ..");
 }
 
 RenderManager::RenderManager()
@@ -73,6 +74,7 @@ RenderManager::~RenderManager()
     if(_mainWindow)
         delete _mainWindow;
     
+    //_root->shutdown();
     delete _root;
     _root = nullptr;
 }
@@ -81,13 +83,13 @@ void RenderManager::initRender()
 {
     Ogre::NameValuePairList params;
 
-    std::cout << "\n\nRUTA: " << std::filesystem::current_path() << "\n\n";
+    vdk_debug::log("RUTA: " + std::filesystem::current_path().string());
     // root = Ogre::Root::getSingletonPtr();
 
     _root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
 
     // Muestra la ruta actual en consola
-    std::cout << "RUTA: " << std::filesystem::current_path() << std::endl;
+    vdk_debug::log("RUTA: " + std::filesystem::current_path().string());
 
     // OPENGL3
     _renderSystem = _root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
@@ -101,7 +103,8 @@ void RenderManager::initRender()
 
         if(!_renderSystem)
         {
-            std::cerr << "Error: Render System no encontrado" << std::endl;
+            //TODO lanzar excepcion
+            vdk_debug::error("Error: Render System no encontrado");
         }
     }
 
@@ -119,11 +122,10 @@ void RenderManager::initRender()
 
     WindowInfo &info = _mainWindow->_winInfo;
 
-    _mainOgreWindow =
-        _root->createRenderWindow(info.title, info.width, info.height, false, &params);
+    _mainOgreWindow = _root->createRenderWindow(info.title, info.width, info.height, false, &params);
     if(!_mainOgreWindow)
     {
-        std::cerr << "Error: No se pudo crear la ventana" << std::endl;
+        vdk_debug::error("Error: No se pudo crear la ventana");
     }
     _mainWindow->_ogreWindow = _mainOgreWindow;
 
@@ -149,6 +151,16 @@ void RenderManager::initRender()
 VDK_API void RenderManager::renderFrame()
 {
     _root->renderOneFrame(); // Renderiza un frame
+}
+
+VDK_API bool RenderManager::toggleLockMouse()
+{
+    lockedMouse = !lockedMouse;
+
+    SDL_ShowCursor(lockedMouse ? SDL_DISABLE : SDL_ENABLE);
+    SDL_SetRelativeMouseMode(lockedMouse ? SDL_TRUE : SDL_FALSE);
+
+    return lockedMouse;
 }
 
 VDK_API void RenderManager::initResourceGroups()

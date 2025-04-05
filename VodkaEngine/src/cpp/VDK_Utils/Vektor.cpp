@@ -2,7 +2,6 @@
 
 #include <cmath>
 
-
 namespace vdk_Utils
 {
 // Constructores y destructores
@@ -14,9 +13,7 @@ Vektor3::Vektor3(float x, float y, float z) : _x(x), _y(y), _z(z)
 {
 }
 
-Vektor3::~Vektor3()
-{
-}
+
 
 
 // Métodos
