@@ -26,7 +26,8 @@ public:
      * @param text Texto que aparecerá delante del botón
      * @return
      */
-    VDK_API VDK_Button(std::string name, std::string text);
+    VDK_API VDK_Button(std::string name, std::string text = "",
+                       std::string font = "SerifCondensedItalic");
 
     VDK_API VDK_Label* getText() { 
         return _text;

@@ -68,7 +68,8 @@ public:
          * @brief metdodo que genera un VDK_Button y lo devuelve, no se puede repetir el nombre
          * @return Boton, con VDK_Panel y VDK_Label
          */
-        VDK_API VDK_Button *createButton(std::string name, std::string text = "New Text");
+    VDK_API VDK_Button *createButton(std::string name, std::string text = "",
+                                     std::string font = "SerifCondensedItalic");
 
     /**
      * @brief Metodo al que se llama para incluir un boton recien creado en la lista de botones
