@@ -535,13 +535,17 @@ namespace vdk_EC {
 	void Scene::setGameObjectId(GameObject* gameObject, uid_t id) {
 
 		if (!gameObject->_alive) return;
+
+		//lo sacamos de la lista para meterlo con el nuevo uid
 		_gameObjectList.erase(_gameObjectList.find(gameObject->_uid));
 		gameObject->_uid = id;
 		_gameObjectList.insert({ gameObject->_uid,gameObject });
 	}
 
 	void Scene::setComponentId(Component* comp, uid_t id) {
-
+		
+		//este metodo solo se llama desde el creador de escenas,inmediatamente despues de crear el componente
+		//como no esta agregado a ninguna lista usando su _uid, no hace falta quitarlo y se puede cambiar directamente
 		comp->_uid = id;
 	}
 

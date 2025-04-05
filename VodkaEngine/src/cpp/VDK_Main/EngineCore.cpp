@@ -537,12 +537,14 @@ namespace vdk_main
             collisionA.linearVelocity = coll.linearVelocity;
 
             //objeto colision de B
+            /*
             vdk_physics::Collision collisionB;
             collisionB.other = gameObjectA;
             collisionB.transform = gameObjectA->getComponent<vdk_EC::Transform>();
             collisionB.rigidBody = gameObjectA->getComponent<vdk_physics::RigidBody>();
             collisionB.angularVelocity = coll.angularVelocity;
             collisionB.linearVelocity = coll.linearVelocity;
+            */
 
             //llamar al metodo correspondiente de ambos objetos
             //NOTA: se les pasa la direccion de la pila de collisionA/B , que se destruira despues, nunca copiarla para uso posterior
@@ -553,9 +555,11 @@ namespace vdk_main
                 for (auto& c : gameObjectA->getAllComponents()) {
                     c->onCollisionEnter(&collisionA);
                 }
+                /*
                 for (auto& c : gameObjectB->getAllComponents()) {
                     c->onCollisionEnter(&collisionB);
                 }
+                */
 
                 break;
             case vdk_physics::CollisonType::COLLISON_EXIT:
@@ -563,9 +567,11 @@ namespace vdk_main
                 for (auto& c : gameObjectA->getAllComponents()) {
                     c->onCollisionExit(&collisionA);
                 }
+                /*
                 for (auto& c : gameObjectB->getAllComponents()) {
                     c->onCollisionExit(&collisionB);
                 }
+                */
 
                 break;
             case vdk_physics::CollisonType::TRIGGER_ENTER:
