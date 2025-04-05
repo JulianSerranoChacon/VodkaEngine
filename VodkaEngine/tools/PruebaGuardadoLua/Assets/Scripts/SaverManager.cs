@@ -140,7 +140,14 @@ public class SaverManager : SearchableEditorWindow
         for (int i = 0; i < initVariables.Length; ++i)
         {
 
-            sb.Append($"\n                    {{ name = {initVariables[i].Name}, values = ");
+            if (type.IsValueType && !type.IsPrimitive && !type.IsEnum)
+            {
+                sb.Append($"{{ name = {initVariables[i].Name}, values = ");
+            }
+            else
+            {
+                sb.Append($"\n                    {{ name = {initVariables[i].Name}, values = ");
+            }
 
 
             if (initVariables[i].GetValue(comp) is IEnumerable enumerable && !(initVariables[i].GetValue(comp) is string))
@@ -149,20 +156,29 @@ public class SaverManager : SearchableEditorWindow
 
                 GetValuesFromFieldInfo(indexedVariable, sb, 0, indexedVariable.Length);
 
-                GetTypesFromFieldInfo(indexedVariable, sb, 0);
-
-                sb.Append("};");
+                GetTypesFromFieldInfo(indexedVariable, sb, 0); 
 
             }
             else if (initVariables[i].FieldType.IsValueType && !initVariables[i].FieldType.IsPrimitive && !initVariables[i].FieldType.IsEnum)
             {
 
-                sb.Append(GetInitialitationValues(initVariables[i].GetValue(comp)));
+                sb.Append("{ " + GetInitialitationValues(initVariables[i].GetValue(comp)) + " }, type0 = struct ");
 
             }
             else
             {
-                sb.Append($"{initVariables[i].GetValue(comp)}, type0 = {FromSystemToCName(initVariables[i].FieldType)} }};");
+
+                sb.Append($"{initVariables[i].GetValue(comp)}, type0 = {FromSystemToCName(initVariables[i].FieldType)}");
+                   
+            }
+
+            if (initVariables.Length - 1 == i)
+            {
+                sb.Append("}");
+            }
+            else
+            {
+                sb.Append("},");
             }
 
 
