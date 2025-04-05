@@ -56,6 +56,7 @@ public:
 
 
 protected:
+
     Ogre::OverlayElement *el;
     
     // sin esto se rompería la encapsulación del contenedor,

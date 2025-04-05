@@ -13,7 +13,7 @@ vdk_Label::vdk_Label(std::string name, std::string mssg) : _mssg(mssg)
     // Establecer el texto que aparecera en el boton
     el->setCaption(mssg);      
     el->setColour(Ogre::ColourValue(1.0f, 1.0f, 0.0f)); // Color amarillo
-    //static_cast<Ogre::TextAreaOverlayElement *>(el)->setFontName("SerifCondensedItalic");
+    static_cast<Ogre::TextAreaOverlayElement *>(el)->setFontName("SerifCondensedItalic");
     //el->show();
 }
 

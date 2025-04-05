@@ -28,6 +28,7 @@ public:
      */
     VDK_API vdk_Label(std::string name, std::string mssg = "");
 
+    VDK_API void setMssg(std::string mssg);
 private:
     std::string _mssg;
 };
