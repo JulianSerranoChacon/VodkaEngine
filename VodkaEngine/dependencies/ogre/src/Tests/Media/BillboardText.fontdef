@@ -1,4 +1,4 @@
-font DejaVu/SerifCondensedItalic
+font SerifCondensedItalic
 {
 	type 		truetype
 	source 		DejaVuSerifCondensed-Italic.ttf
