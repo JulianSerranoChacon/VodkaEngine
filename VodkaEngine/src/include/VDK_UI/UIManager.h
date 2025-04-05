@@ -17,8 +17,12 @@ class Overlay;
 }
 
 #include <string>
+#include <list>
+
+
 namespace vdk_UI
 {
+class VDK_Button;
 class VDK_Panel;
 class VDK_Label;
 
@@ -61,9 +65,20 @@ public:
     VDK_API VDK_Label *createLabel(std::string name, std::string mssg = "", 
         std::string font = "SerifCondensedItalic");
 
+    /**
+     * @brief Metodo al que se llama para incluir un boton recien creado en la lista de botones
+     *  * @param button Puntero al boton recien creado
+     */
+    VDK_API void addButton(VDK_Button* button);
+
 private:
     UIManager() = default;
     ~UIManager() = default;
+
+    /**
+     * @brief Lista de botones creados en la UI
+     */
+    std::list<VDK_Button *> _buttonList;
 
     /**
      * @brief Instancia del singleton de UIManager

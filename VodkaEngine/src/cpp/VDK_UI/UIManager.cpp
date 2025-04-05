@@ -72,4 +72,9 @@ VDK_API VDK_Label *UIManager::createLabel(std::string name, std::string mssg, st
     label = new VDK_Label(name,mssg,font);
     return label;
 }
+
+VDK_API void UIManager::addButton(VDK_Button *button)
+{
+    _buttonList.push_front(button);
+}
 } // namespace vdk_UI

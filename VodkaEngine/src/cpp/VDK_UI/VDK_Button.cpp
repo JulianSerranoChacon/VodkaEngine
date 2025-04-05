@@ -14,8 +14,7 @@ VDK_Button::VDK_Button(std::string name, std::string text = "New Text")
     _panel = new VDK_Panel(name);
     _text = new VDK_Label(name + "textButton", text);
     _panel->addChild(_text);
-
-//    vdk_UI::UIManager::
+    vdk_UI::UIManager::getInstance()->addButton(this);
 }
 
 } // namespace vdk_UI
