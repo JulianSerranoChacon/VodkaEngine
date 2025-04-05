@@ -26,9 +26,13 @@ public:
      * @param mssg Mensaje que muestra el elemento
      * @return 
      */
-    VDK_API vdk_Label(std::string name, std::string mssg = "");
+    VDK_API vdk_Label(std::string name, std::string mssg = "",
+                      std::string font = "SerifCondensedItalic");
 
     VDK_API void setMssg(std::string mssg);
+
+    VDK_API void setFont(std::string font);
+
 private:
     std::string _mssg;
 };

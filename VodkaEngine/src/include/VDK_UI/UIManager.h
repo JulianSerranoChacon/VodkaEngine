@@ -31,6 +31,27 @@ public:
      */
     VDK_API static void close();
 
+            /**
+     * @brief crea la instancia y los recursos que necesite el singleton
+     */
+    VDK_API static UIManager *getInstance();
+
+    /**
+     * @brief Metodo que genera un VDK_Panel y lo devuelve, no se puede repetir el nombre
+     * @param name Nombre del panel, no se puede repetir el nombre
+     * @return 
+     */
+    VDK_API VDK_Panel *createPanel(std::string name);
+
+    /**
+     * @brief Metodo que genera un VDKLabel y lo devuelve, no se puede repetir el nombre
+     * @param name nombre del label
+     * @param mssg mensaje del label
+     * @param font fuente del label
+     * @return 
+     */
+    VDK_API vdk_Label *createLabel(std::string name, std::string mssg = "", 
+        std::string font = "SerifCondensedItalic");
 
 private:
     UIManager() = default;
