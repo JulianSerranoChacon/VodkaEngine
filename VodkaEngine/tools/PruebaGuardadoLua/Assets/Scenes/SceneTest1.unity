@@ -243,6 +243,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1312160747}
+  - component: {fileID: 1312160752}
   - component: {fileID: 1312160749}
   - component: {fileID: 1312160751}
   - component: {fileID: 1312160748}
@@ -374,6 +375,23 @@ MonoBehaviour:
   vdk_type: vdk_basic_components
   rigidbodyType: 0
   mass: 1
+--- !u!114 &1312160752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312160746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04d703d8d9f52e646a8d4680e041a299, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vdk_type: vdk_basic_components
+  fieldOfView: 60
+  aspectRatio: 1.7777778
+  nearClipDistance: 0.1
+  farClipDistance: 1000
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
