@@ -81,7 +81,35 @@ El modulo estará formado por tres clases principales `PhysicsManager` , `Rigidb
 - La clase `Collider` se encargará de mantener la cohesion entre simulación física y lógica de juego, además de estar encargada de comunicar a los componentes de su objeto cuando se detecten colisiones con su objeto.
 
 #### Gestión de colisiones
-Las colisiones en el motor van a basarse en una cadena de responsabilidad donde en cada fase se obtendrá todos los datos necesarios para procesar la colisión. Primero el ``PhysicsManager`` recibirá la pareja de objetos que han colisionado y se generará un paquete de datos que se colocará en una cola de datos de colisión, este paquete contiene los integrantes de la colisión, las velocidades angular y lineal de uno de los objetos y el identificador de la escena donde ha sucedido la colisión. 
+Las colisiones en el motor van a basarse en una cadena de responsabilidad donde en cada fase se obtendrá todos los datos necesarios para procesar la colisión.
+##### Capas de colisiones
+Para la gestión de las capas de colisiones se utilizan máscaras de 32 bits en las que cada bit representa una capa, con el bit más a la izquierda siendo la capa 31 y el de más a la derecha la capa 0. Estas máscaras se almacenan en una matriz de 32x32 y para modificarlas se modifica un archivo .txt (collisionLayers.txt) que se especifica en el .cfg de configuración del motor. El formato del archivo de capas funciona mediante etiquetas y es el siguiente:
+- "DEFAULT: n": Esta etiqueta sirve para especificar el valor por defecto de todas las capas, con n pudiendo tener los valores 0 o 1, para que por defecto ninguna capa colisione con ninguna (ni siquiera consigo misma) o  para que colisione con todas las demás.
+- "EXCEPTIONS:": Esta etiqueta sirve para hacer operaciones entre capas. Las siguientes líneas a esta etiqueta tienen el formato "n op m", con "n" y "m" siendo índices de capas (dento del rango 0-31) y "op" siendo un código de operación (con "+" sirviendo para añadir colisión entre las capas n y m y "-" sirviendo para quitarla).
+Por ejemplo, para crear un archivo en el que solo las capas 0 y 7 tienen colisión cada una consigo misma y con la otra capa, el formato del archivo sería el siguiente (con las operaciones entre capas pudiendo estar en cualquier orden):
+```
+DEFAULT: 0
+EXCEPTIONS:
+0 + 0
+0 + 7
+7 + 7
+```
+Y la matriz de colisiones quedando (los puntos son solo para contar los bits más facilmente):
+```
+0: 0000.0000.0000.0000.0000.0000.1000.0001
+1: 0000.0000.0000.0000.0000.0000.0000.0000
+2: 0000.0000.0000.0000.0000.0000.0000.0000
+.
+.
+7: 0000.0000.0000.0000.0000.0000.1000.0001
+.
+.
+.
+31: 0000.0000.0000.0000.0000.0000.0000.0000
+```
+
+Cuando Physx detecte una colisión, la pareja de objetos que han colisionado pasará por un filtro personalizado en el que se comprobará si los objetos están en dos capas que pueden colisionar aplicando operaciones a nivel de bits sobre las máscaras y devolviendo las flags de Physx correspondientes que necesita el proceso de gestión de colisiones.
+Después el ``PhysicsManager`` recibirá la pareja de objetos que han colisionado y se generará un paquete de datos que se colocará en una cola de datos de colisión, este paquete contiene los integrantes de la colisión, las velocidades angular y lineal de uno de los objetos y el identificador de la escena donde ha sucedido la colisión. 
 
 Una vez realizada la simualción física se procesarán las colisiones que estén en la cola de colisiones. Para ello el ``EngineCore`` obtendrá la cola de colisiones e irá notificando al collider que haga falta en cada escena de que tiene que procesar una colisión. Cuando un collider recibe los datos de la colision los convierte en un objeto **Collision** que contiene las _velocidades lineal y angular_ del objeto con el que colisiona, el ``RigidBody``, el ``Transform`` y el ``GameObject`` entrante de la colisión.
 
