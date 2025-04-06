@@ -20,13 +20,13 @@ class OverlaySystem;
 #include <string>
 #include <list>
 
-
 namespace vdk_UI
 {
 class VDK_Button;
 class VDK_Panel;
 class VDK_Label;
 class VDK_Button;
+class VDK_Slider;
 
 VDK_API class UIManager
 {
@@ -65,13 +65,17 @@ public:
      */
     VDK_API VDK_Label *createLabel(std::string name, std::string mssg = "", 
         std::string font = "SerifCondensedItalic");
-        /**
-         * @brief metdodo que genera un VDK_Button y lo devuelve, no se puede repetir el nombre
-         * @return Boton, con VDK_Panel y VDK_Label
-         */
+
+    /**
+    * @brief metdodo que genera un VDK_Button y lo devuelve, no se puede repetir el nombre
+    * @return Boton, con VDK_Panel y VDK_Label
+    */
     VDK_API VDK_Button *createButton(std::string name, std::string text = "",
                                      std::string font = "SerifCondensedItalic");    
 
+
+    VDK_API VDK_Slider *createSlider(std::string name, float value, float minValue = 0,
+                                     float maxValue = 1);
 
 private:
     UIManager() = default;
@@ -82,7 +86,6 @@ private:
      */
     static UIManager *_instance;
     static Ogre::Overlay *_overlay;
-    static Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
 };
 }
 

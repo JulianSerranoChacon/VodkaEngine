@@ -14,6 +14,7 @@
 #include "VDK_Panel.h"
 #include "VDK_Label.h"
 #include "VDK_Button.h"
+#include "VDK_Slider.h"
 
 namespace vdk_UI
 {
@@ -21,7 +22,6 @@ UIManager *UIManager::_instance = nullptr;
 
 Ogre::Overlay *UIManager::_overlay = nullptr;
 
-Ogre::OverlaySystem *UIManager::_overlaySystem = nullptr;
 
 VDK_API void UIManager::init()
 {
@@ -100,4 +100,13 @@ VDK_API VDK_Button *UIManager::createButton(std::string name, std::string text,
     button = new VDK_Button(name, text);
     return button;
 }
+
+VDK_API VDK_Slider *UIManager::createSlider(std::string name, float value, float minValue,
+                                            float maxValue)
+{
+    VDK_Slider *slider;
+    slider = new VDK_Slider(name, value, minValue, maxValue);
+    return slider;
+}
+
 } // namespace vdk_UI
