@@ -371,7 +371,7 @@ VDK_API bool vdk_physics::PhysicsManager::raycast(const SceneId& sceneId, const 
 		throw new std::runtime_error("La capa en la que se esta intentando lanzar el raycast no existe");
 
 	physx::PxRaycastBuffer hitData;
-	bool hitResult = _scenes[sceneId]->raycast(toPxVec(origin), toPxVec(direction).getNormalized(), distance, hitData, physx::PxHitFlag::eDEFAULT, filterData, &filtro);
+	bool hitResult = _scenes[sceneId]->raycast(toPxVec(origin), toPxVec(direction).getNormalized(), distance, hitData, physx::PxHitFlag::eDEFAULT, filterData, &_raycastFilter);
 
 	if(hitResult)
 	{

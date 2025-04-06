@@ -212,7 +212,8 @@ private:
 
     friend vdk_main::EngineCore;
 
-    CustomRaycastFilter filtro;
+    //Filtro custom que usan los raycasts para las capas de colisiones
+    CustomRaycastFilter _raycastFilter;
 
 };
 } // namespace vdk_physics
