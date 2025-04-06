@@ -1,14 +1,28 @@
 #include "VdkException.h"
 
 
-vdk_Utils::VdkException::VdkException(const char *what_arg) : std::runtime_error(what_arg)
+namespace vdk_Utils
+{
+
+VdkException::VdkException(const char *what_arg, const std::source_location &location)
+    : std::runtime_error(what_arg), mLocation(location)
 {
 }
 
-vdk_Utils::BadLuaFormat::BadLuaFormat(const char *what_arg) : VdkException(what_arg)
+const std::source_location &VdkException::locator()
+{
+    return mLocation;
+}
+
+
+BadLuaFormat::BadLuaFormat(const char *what_arg, const std::source_location &location)
+    : VdkException(what_arg)
 {
 }
 
-vdk_Utils::FatalVdkError::FatalVdkError(const char *what_arg) : VdkException(what_arg)
+FatalVdkError::FatalVdkError(const char *what_arg, const std::source_location &location)
+    : VdkException(what_arg)
 {
 }
+
+} // namespace vdk_Utils

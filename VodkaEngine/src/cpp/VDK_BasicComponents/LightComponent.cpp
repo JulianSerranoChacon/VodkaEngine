@@ -256,10 +256,13 @@ void LightComponent::onDestroy()
 {
     if(_light)
     {
+        std::cout << "deleting light...\n";
         _lightSceneNode->detachObject(_light);
         _lightSceneNode->getParentSceneNode()->removeAndDestroyChild(_lightSceneNode);
         _light = nullptr;
         _lightSceneNode = nullptr;
+        delete _direction;
+        std::cout << "light deleted\n";
     }
 }
 

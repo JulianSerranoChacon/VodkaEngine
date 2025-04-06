@@ -39,15 +39,15 @@ struct Action::ActionContext;
 /**
  * @brief Clase encargada de gestionar todos los eventos de input
  *
- * Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones
+ * @details Inputs como el teclado, el raton o el mando se procesaran atraves de un ActionMap
  * mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a
  * otros sistemas para responder ante la informacion del evento
+ * 
+ * @sa Action, ActionMap
  *
  */
 VDK_API class InputManager
 {
-    // TODO hacer singleton el input manager o dar alguna forma de acceso al sistema por parte de
-    // otros
 
 public:
     VDK_API static vdk_input::InputManager *getInstance();
@@ -60,6 +60,9 @@ public:
      */
     VDK_API static void init(vdk_render::Window *win);
 
+    /**
+     * @brief Cierra el sistema de Input
+     */
     VDK_API static void close();
 
     /**
@@ -100,6 +103,8 @@ public:
     void controllerButtonTest(const Action::ActionContext &);
 
     void testSound(const Action::ActionContext &);
+
+    void testMouse(const Action::ActionContext &);
 
     /**
      * @brief Enlaza una accion a una tecla indicado por key
