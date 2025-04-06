@@ -36,12 +36,10 @@ void vdk_physics::Collider::awake()
 	// actualizar transform
 	vdk_EC::Transform* tr = object->getComponent<vdk_EC::Transform>();
 
-	/* TODO: convertir a pxQuat
 	_mActor->setGlobalPose(physx::PxTransform(
 		toPxVec(tr->getAbsolutePosition()),
-		tr->getAbsoluteRotation().toPhysixQuat()
+		toPxQuat(tr->getAbsoluteRotation())
 	));
-	*/
 
 
 }
@@ -175,12 +173,12 @@ void vdk_physics::Collider::updatePhysicTransform()
 
 	vdk_EC::Transform* tr = getGameObject()->getComponent<vdk_EC::Transform>();
 
-	/* TODO: convertir a pxQuat
+	
 	_mActor->setGlobalPose(physx::PxTransform(
 		toPxVec(tr->getAbsolutePosition()),
-		tr->getAbsoluteRotation().toPhysixQuat()
+		toPxQuat(tr->getAbsoluteRotation())
 	));
-	*/
+	
 }
 
 void vdk_physics::Collider::updateTrasform()
