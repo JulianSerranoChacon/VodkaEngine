@@ -7,6 +7,7 @@
 #include "VDK_EC/Scene.h"
 
 #include "VDK_Utils/checkML.h"
+#include "VDK_Utils/VdkException.h"
 
 vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute) : 
 	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute) {
@@ -81,7 +82,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
                 _infoObjectsMap.insert(ComponentData);
             } catch (std::exception e)
             {
-				
+                throw vdk_Utils::FatalVdkError("Componente no definido durante la carga de escena.");
             } 
         }
     }
