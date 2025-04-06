@@ -62,14 +62,14 @@
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
     <LibraryPath>$(SolutionDir)lib\VDK_Render;$(LibraryPath)</LibraryPath>
-    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(SolutionDir)src\include\;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
     <LibraryPath>$(SolutionDir)lib\VDK_Render;$(LibraryPath)</LibraryPath>
-    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\RTShaderSystem\include;$(SolutionDir)src\include\;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -155,20 +155,26 @@
     <ClCompile Include="..\..\src\cpp\VDK_Render\OgreSGTechniqueResolverListener.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Render\RenderMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Render\RenderManager.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_Render\RenderObject.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_Render\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Render\OgreSGTechniqueResolverListener.h" />
     <ClInclude Include="..\..\src\include\VDK_Render\RenderMain.h" />
     <ClInclude Include="..\..\src\include\VDK_Render\RenderManager.h" />
-    <ClInclude Include="..\..\src\include\VDK_Render\RenderObject.h" />
-    <ClInclude Include="..\..\src\include\VDK_Render\Window.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
+      <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Window\VDK_Window.vcxproj">
+      <Project>{de50cf32-2d09-45db-899e-f79458fa8683}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cpp.hint" />
+    <None Include="sceneLoaderprueba" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -3,7 +3,6 @@
 #include "GameObject.h"
 #include "Scene.h"
 
-#include "Transform.h"
 
 namespace vdk_EC {
 

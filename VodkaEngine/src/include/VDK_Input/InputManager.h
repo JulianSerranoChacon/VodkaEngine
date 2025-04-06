@@ -8,7 +8,7 @@
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
-#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
+#else // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
@@ -26,6 +26,11 @@ namespace Ogre
 class RenderWindow;
 }
 
+namespace vdk_render
+{
+class Window;
+}
+
 namespace vdk_input
 {
 
@@ -34,24 +39,37 @@ struct Action::ActionContext;
 /**
  * @brief Clase encargada de gestionar todos los eventos de input
  *
- * Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones
+ * @details Inputs como el teclado, el raton o el mando se procesaran atraves de un ActionMap
  * mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a
  * otros sistemas para responder ante la informacion del evento
+ * 
+ * @sa Action, ActionMap
  *
  */
 VDK_API class InputManager
 {
-    // TODO hacer singleton el input manager o dar alguna forma de acceso al sistema por parte de
-    // otros
 
 public:
-    VDK_API InputManager();
-    VDK_API ~InputManager();
+    VDK_API static vdk_input::InputManager *getInstance();
 
     /**
-     * @brief Inicializa el sistema de input
+     * @brief Inicializa el sistema de Input
+     *
+     * El sistema de input necesita que exista al menos una ventana para poder inicializarse
+     * @param win Puntero a Window que observar
      */
-    VDK_API void init();
+    VDK_API static void init(vdk_render::Window *win);
+
+    /**
+     * @brief Cierra el sistema de Input
+     */
+    VDK_API static void close();
+
+    /**
+     * @brief indica si se ha llamado al evento de cerrar la ventana
+     * @return true si se quiere cerrar el juego
+     */
+    VDK_API inline bool getQuit() { return _quit; };
 
     /**
      * @brief Actualiza el sistema de input
@@ -61,11 +79,6 @@ public:
      *
      */
     VDK_API void update();
-
-    /**
-     * @brief Cierra y libera el sistema de input
-     */
-    VDK_API void free();
 
     /**
      * @brief Devuelve un puntero a Action si existe una registrada con ese nombre
@@ -91,19 +104,21 @@ public:
 
     void testSound(const Action::ActionContext &);
 
+    void testMouse(const Action::ActionContext &);
+
     /**
      * @brief Enlaza una accion a una tecla indicado por key
      * @param key Tecla a enlazar
      * @param name Nombre de la accion
-     * @return true si ha sido posible enlazar 
+     * @return true si ha sido posible enlazar
      */
-    VDK_API bool bindAction(SDL_Scancode key, const std::string& name);
+    VDK_API bool bindAction(SDL_Scancode key, const std::string &name);
 
     /**
      * @brief Enlaza una accion a un boton del mando indicado por button
      * @param button Boton del mando a enlazar
      * @param name Nombre de la accion
-     * @return true si ha sido posible enlazar 
+     * @return true si ha sido posible enlazar
      */
     VDK_API bool bindAction(SDL_GameControllerButton button, const std::string &name);
 
@@ -111,7 +126,7 @@ public:
      * @brief Enlaza una accion a un boton del raton indicado por button
      * @param button Boton del raton a enlazar
      * @param name Nombre de la accion
-     * @return true si ha sido posible enlazar 
+     * @return true si ha sido posible enlazar
      */
     VDK_API bool bindAction(uint8_t button, const std::string &name);
 
@@ -119,22 +134,25 @@ public:
      * @brief Enlaza una accion a un eje del mando indicado por axis
      * @param axis Eje al que asociar la accion
      * @param name Nombre de la accion
-     * @return true si ha sido posible enlazar 
+     * @return true si ha sido posible enlazar
      */
     VDK_API bool bindAction(SDL_GameControllerAxis axis, const std::string &name);
 
     /**
      * @brief Enlaza una accion al movimiento del raton
      * @param name Nombre de la accion
-     * @return true si ha sido posible enlazar 
+     * @return true si ha sido posible enlazar
      */
     VDK_API bool bindAction(const std::string &name);
 
-
-    // TEMP: para devolver la ventana al render de ogre
-    VDK_API inline void *getWindowHandle() const { return _windowHandle; }
+    VDK_API void generateDefaultActionMap();
 
 private:
+    InputManager() = default;
+    ~InputManager() = default;
+
+    static vdk_input::InputManager *_instance;
+
     /**
      * @brief Puntero a SDL_GameController que servira para gestionar la conexion y desconexion de
      * un mando
@@ -145,15 +163,15 @@ private:
      */
     ActionMap _actionMap;
 
-    void *_windowIdentifier;
+    /**
+     * @brief inidca si se quiere cerrar la aplicacion
+     */
+    bool _quit = false;
 
-    SDL_Window *_window;
-
-    bool _exitRequested=false;
-
-
-    //TEMP: para pasar la ventana al render de ogre
-    void *_windowHandle = nullptr;
+    /**
+     * @brief Ventana actual que sera informada de los eventos
+     */
+    vdk_render::Window *_currentWindow;
 };
 
 } // namespace vdk_input
