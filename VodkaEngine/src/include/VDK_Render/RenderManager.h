@@ -73,9 +73,6 @@ public:
     //destruye la instancia del Singleton
     VDK_API static void close();
 
-    //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
-    VDK_API void setUpMockScene();
-
     //@brief renderiza un �nico frame
     VDK_API void renderFrame();
 
@@ -128,7 +125,6 @@ private:
     //@brief Inicializa el render de Ogre
     VDK_API void initRender();
 
-    VDK_API void createMainCamera();
 
     Ogre::Root *_root; /**< Root de Ogre */
     Ogre::RenderSystem *_renderSystem;
