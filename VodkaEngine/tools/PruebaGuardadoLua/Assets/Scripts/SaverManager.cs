@@ -133,7 +133,7 @@ public class SaverManager : SearchableEditorWindow
 
         Debug.Log(type.FullName);
 
-        FieldInfo[] initVariables = type.GetFields(BindingFlags.Public | BindingFlags.Instance);
+        FieldInfo[] initVariables = type.GetFields(BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy);
 
         StringBuilder sb = new StringBuilder();
 
@@ -150,14 +150,24 @@ public class SaverManager : SearchableEditorWindow
             }
 
 
-            if (initVariables[i].GetValue(comp) is IEnumerable enumerable && !(initVariables[i].GetValue(comp) is string))
+            if (initVariables[i].GetValue(comp) is IEnumerable && !(initVariables[i].GetValue(comp) is string))
             {
                 Array indexedVariable = (Array)initVariables[i].GetValue(comp);
 
-                GetValuesFromFieldInfo(indexedVariable, sb, 0, indexedVariable.Length);
+                Debug.Log(indexedVariable.GetValue(0));
+                Debug.Log($"Campo: {initVariables[i].Name}, Tipo: {initVariables[i].FieldType}, Valor: {initVariables[i].GetValue(comp)}");
 
-                GetTypesFromFieldInfo(indexedVariable, sb, 0); 
+                if (indexedVariable.GetValue(0).GetType().IsGenericType)
+                {
+                    GetValuesFromMap(indexedVariable, sb, 0, indexedVariable.Length);
+                }
+                else
+                {         
+                    GetValuesFromVector(indexedVariable, sb, 0, indexedVariable.Length);
 
+                    GetTypesFromVector(indexedVariable, sb, 0);
+                }
+                
             }
             else if (initVariables[i].FieldType.IsValueType && !initVariables[i].FieldType.IsPrimitive && !initVariables[i].FieldType.IsEnum)
             {
@@ -188,7 +198,7 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
-    private static void GetValuesFromFieldInfo(object value, StringBuilder sb, int index, int length)
+    private static void GetValuesFromVector(object value, StringBuilder sb, int index, int length)
     {
 
         bool lastElement = index == length - 1;
@@ -204,8 +214,8 @@ public class SaverManager : SearchableEditorWindow
 
             foreach(object val in indexedVariable)
             {
-                
-                GetValuesFromFieldInfo(val, sb, index, indexedVariable.Length);
+
+                GetValuesFromVector(val, sb, index, indexedVariable.Length);
 
                 index += 1;
             }
@@ -236,7 +246,64 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
-    private static void GetTypesFromFieldInfo(object value, StringBuilder sb, int index)
+    private static void GetValuesFromMap(object value, StringBuilder sb, int index, int length)
+    {
+
+        bool lastElement = index == length - 1;
+
+        if (value is IEnumerable enumerables && !(value is string))
+        {
+
+            Array indexedVariable = (Array)value;
+
+            index = 0;
+
+            sb.Append("{");
+
+            foreach (object val in indexedVariable)
+            {
+
+                GetValuesFromVector(val, sb, index, indexedVariable.Length);
+
+                index += 1;
+            }
+
+            if (!lastElement)
+            {
+                sb.Append("}, ");
+            }
+            else
+            {
+                sb.Append("} ");
+            }
+
+
+        }
+        else
+        {
+            //if(value is  pair)
+            //{
+
+            //    if (!lastElement)
+            //    {
+            //        sb.Append($"{{ name = {pair.getKey().ToString()}, value {pair.getValue().ToString()} }}, ");
+            //    }
+            //    else
+            //    {
+            //        sb.Append($"{{ name = {pair.getKey().ToString()}, value {pair.getValue().ToString()} }}");
+            //    }
+
+            //}
+            //else
+            //{
+            //    //TO DO excepcion formato map incorrecto
+            //}
+
+        }
+
+    }
+
+    private static void GetTypesFromVector(object value, StringBuilder sb, int index)
     {
 
         if (value is IEnumerable enumerables && !(value is string))
@@ -246,7 +313,7 @@ public class SaverManager : SearchableEditorWindow
 
             Array indexedVariable = (Array)value;
 
-            GetTypesFromFieldInfo(indexedVariable.GetValue(0), sb, ++index);
+            GetTypesFromVector(indexedVariable.GetValue(0), sb, ++index);
 
         }
         else

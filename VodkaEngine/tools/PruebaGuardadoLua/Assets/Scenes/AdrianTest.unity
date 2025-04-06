@@ -183,6 +183,14 @@ MonoBehaviour:
   position: 0
   scale: 34.67
   hola: Hola
+  testMap:
+    entries:
+    - _key: uno
+      _value: 1
+    - _key: dos
+      _value: 2
+    - _key: tres
+      _value: 3
   myStructInstance:
     myInt: 45
     myFloat: 4.5

@@ -10,11 +10,11 @@ public class TestComponent : ComponentBase
 
     public double scale = 34.67;
 
-    public float[][] pruebaVector = { new float[]{ 10, 15 }, new float[] { 45, 50 }, new float[] { 6, 11 }};
+    public float[][] testVector = { new float[] { 10, 15 }, new float[] { 45, 50 }, new float[] { 6, 11 } };
 
     public string hola = "Hola";
 
-    //private PairKeyValue<float>[] pruebaMap;
+    public SerializableDictionary<string, float> testMap;
 
     [System.Serializable] //Hacer el struct serializable
     public struct MyStruct

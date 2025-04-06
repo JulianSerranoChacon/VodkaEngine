@@ -3,17 +3,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[Serializable]
-public class PairKeyValue <T>
+[System.Serializable]
+public class PairKeyValue <TKey, TValue>
 {
-    public string _key;
+    public TKey _key;
 
-    public T _value;
+    public TValue _value;
 
-    public PairKeyValue(string key, T value)
+    public PairKeyValue(TKey key, TValue value)
     {
         _key= key;
 
         _value = value;
     }
+
 }
