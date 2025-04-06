@@ -38,7 +38,7 @@ enum class RigidBodyType;
  *      float = {name = "mass", value = 20.0, type0 = "float"},
  *      int = {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
  *      canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
- *      damping = {name = "damping", value = 0.98, type0 = "float"}
+ *      damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
  * }
  * ```
  *
