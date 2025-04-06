@@ -90,6 +90,8 @@ public class SaverManager
 
         Debug.Log(sb.ToString());
 
+        File.WriteAllText(_savePath, sb.ToString());
+
     }
 
     //Anyade los datos iniciales de los GO y despues inicia la escritura de los datos de los componentes.
@@ -101,8 +103,8 @@ public class SaverManager
         GameObjectInfo goInfo = go.GetComponent<GameObjectInfo>();
 
         sb.AppendLine("        {");
-        sb.AppendLine($"           name = {goInfo.getName()},");
-        sb.AppendLine($"           isActive = {goInfo.getActive()},");
+        sb.AppendLine($"           name = \"{goInfo.getName()}\",");
+        sb.AppendLine($"           isActive = {goInfo.getActive().ToString().ToLower()},");
         sb.AppendLine($"           id = {goInfo.getId()},");
         sb.AppendLine($"           Components = {{");
 
@@ -113,6 +115,9 @@ public class SaverManager
         {
             sb.AppendLine(getComponentInfo(comp));
         }
+
+        sb.AppendLine("            }");
+        sb.AppendLine("        }");
 
         return sb.ToString();
 
@@ -126,15 +131,15 @@ public class SaverManager
 
         //Escritura de la informacion generica de los componentes
         sb.AppendLine("                {");
-        sb.AppendLine($"                   className = {comp.getClassName()},");
-        sb.AppendLine($"                   isEnable = {comp.getEnable()},");
+        sb.AppendLine($"                   className = \"{comp.getClassName()}\",");
+        sb.AppendLine($"                   isEnable = {comp.getEnable().ToString().ToLower()},");
         sb.AppendLine($"                   id = {comp.getId()},");
         sb.AppendLine($"                   initializationVariables = {{");
 
         //Escritura de la informacion de los datos de inicializacion
         sb.AppendLine(GetInitialitationValues(comp));
+        sb.AppendLine("                   }");
         sb.AppendLine("                }");
-        sb.AppendLine("            }");
 
         return sb.ToString();
 
@@ -159,11 +164,11 @@ public class SaverManager
             //salto de linea)
             if (type.IsValueType && !type.IsPrimitive && !type.IsEnum)
             {
-                sb.Append($"{{ name = {initVariables[i].Name}, values = ");
+                sb.Append($"{{ name = \"{initVariables[i].Name}\", values = ");
             }
             else
             {
-                sb.Append($"\n                    {{ name = {initVariables[i].Name}, values = ");
+                sb.Append($"\n                    {{ name = \"{initVariables[i].Name}\", values = ");
             }
 
             //Segun el tipo que variable que estemos examinando, se almacenaran sus datos de una forma u otra. Se diferencia principalmente entre:
@@ -207,14 +212,26 @@ public class SaverManager
             else if (initVariables[i].FieldType.IsValueType && !initVariables[i].FieldType.IsPrimitive && !initVariables[i].FieldType.IsEnum)
             {
                 //Se usa la recursion llamando a este mismo metodo para declarar las variables dentro de este.
-                sb.Append("{ " + GetInitialitationValues(initVariables[i].GetValue(comp)) + " }, type0 = struct ");
+                sb.Append("{ " + GetInitialitationValues(initVariables[i].GetValue(comp)) + " }, type0 = \"struct\"");
 
             }
             //Tipos basicos
             else
             {
-
-                sb.Append($"{initVariables[i].GetValue(comp)}, type0 = {FromSystemToCName(initVariables[i].FieldType)}");
+                if (initVariables[i].FieldType == typeof(string))
+                {
+                    sb.Append($"\"{initVariables[i].GetValue(comp)}\",");
+                }
+                else if(initVariables[i].FieldType == typeof(bool))
+                {
+                    sb.Append($"{initVariables[i].GetValue(comp).ToString().ToLower()},");
+                }
+                else
+                {
+                    sb.Append($"{initVariables[i].GetValue(comp)},");
+                }
+                
+                sb.Append($"type0 = \"{FromSystemToCName(initVariables[i].FieldType)}\"");
                    
             }
 
@@ -314,11 +331,11 @@ public class SaverManager
 
                 if (!lastElement)
                 {
-                    sb.Append($"{{ name = {keyMap.ToString()}, value = {valueMap.ToString()}");
+                    sb.Append($"{{ name = \"{keyMap.ToString()}\", value = {valueMap.ToString()}");
                 }
                 else
                 {
-                    sb.Append($"{{ name = {keyMap.ToString()}, value = {valueMap.ToString()}");
+                    sb.Append($"{{ name = \"{keyMap.ToString()}\", value = {valueMap.ToString()}");
                 }
 
                 if (!lastElement)
@@ -334,13 +351,22 @@ public class SaverManager
             //En caso de ser un tipo basico solo se devuelve su valor
             else
             {
-                if (!lastElement)
+                if (value.GetType() == typeof(string))
                 {
-                    sb.Append($"{value.ToString()}, ");
+                    sb.Append($" \"{value.ToString()}\" ");
+                }
+                else if(value.GetType() == typeof(bool))
+                {
+                    sb.Append($" \"{value.ToString().ToLower()}\" ");
                 }
                 else
                 {
                     sb.Append($"{value.ToString()}");
+                }
+
+                if (!lastElement)
+                {
+                    sb.Append($",");
                 }
             }
 
@@ -359,7 +385,7 @@ public class SaverManager
         if (value.GetType().IsGenericType && value.GetType().GetGenericTypeDefinition() == typeof(List<>))
         {
 
-            sb.Append($"type{index} = map, ");
+            sb.Append($"type{index} = \"map\", ");
 
             IList indexedVariable = (IList)value;
 
@@ -370,7 +396,7 @@ public class SaverManager
         else if (value is IEnumerable enumerables && !(value is string))
         {
 
-            sb.Append($"type{index} = vector, ");
+            sb.Append($"type{index} = \"vector\", ");
 
             Array indexedVariable = (Array)value;
 
@@ -390,12 +416,12 @@ public class SaverManager
 
                 object valueMap = valueMapField.GetValue(value);
 
-                sb.Append($"type{index} = {FromSystemToCName(valueMap.GetType())} ");
+                sb.Append($"type{index} = \"{FromSystemToCName(valueMap.GetType())}\"");
 
             }
             else
             {
-                sb.Append($"type{index} = {FromSystemToCName(value.GetType())} ");
+                sb.Append($"type{index} = \"{FromSystemToCName(value.GetType())}\"");
             }
  
         }
