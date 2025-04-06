@@ -50,25 +50,29 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation() {
 		_currentScene->setActiveWithoutOnEnableOnDisable(auxGO, GOD.isActive);
 
 		for (ComponentData CD : GOD.components) {
+			try
+            {
+				vdk_EC::Component *auxComp =
+                                _currentScene->addComponent(CD.className, auxGO, false);
 
-			vdk_EC::Component* auxComp = _currentScene->addComponent(CD.className, auxGO, false);
+                _currentScene->setComponentId(auxComp, CD.id);
 
-			_currentScene->setComponentId(auxComp, CD.id);
+                _currentScene->setEnableWithoutOnEnableOnDisable(auxComp, CD.isEnable);
 
-			_currentScene->setEnableWithoutOnEnableOnDisable(auxComp, CD.isEnable);
+                // Formato que se sigue para guardar la informacion de los componentes
+                // en el unordered_map
+                std::pair<vdk_EC::uid_t, 
+					std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>,
+                    vdk_EC::Component *>> ComponentData = {
+					unsigned(CD.id),
+					{CD.initVariables, auxComp}
+				};
 
-			//Formato que se sigue para guardar la informacion de los componentes en el unordered_map
-			std::pair<vdk_EC::uid_t, std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>, vdk_EC::Component*>> ComponentData = {
-
-				unsigned(CD.id),
-
-				{
-					CD.initVariables,
-					auxComp
-				}
-			};
-
-			_infoObjectsMap.insert(ComponentData);
+                _infoObjectsMap.insert(ComponentData);
+            } catch (std::exception e)
+            {
+				
+            }
 
 		}
 
