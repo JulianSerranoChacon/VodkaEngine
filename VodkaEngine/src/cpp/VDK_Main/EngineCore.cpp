@@ -19,7 +19,9 @@ using namespace vdk_scene_loader;
 using namespace vdk_debug;
 using namespace vdk_input;
 using namespace vdk_render;
+using namespace vdk_sound;
 using namespace vdk_EC;
+using namespace vdk_basic_components;
 
 using std::string;
 
@@ -64,35 +66,37 @@ void EngineCore::freeEngine()
 
 #pragma endregion
 
+#pragma region Metodos de inicializacion
+
 void EngineCore::initModules()
 {
     // INIT RENDER
-    if(vdk_render::RenderManager::getInstance() == nullptr)
+    if(RenderManager::getInstance() == nullptr)
     {
-        vdk_render::RenderManager::init(); // lo inicializamos (se inicializa en la cnstructora
+        RenderManager::init(); // lo inicializamos (se inicializa en la cnstructora
                                            // claro)
     }
-    _renderManager = vdk_render::RenderManager::getInstance();
+    _renderManager = RenderManager::getInstance();
 
-    auto window = vdk_render::RenderManager::getInstance()->getWindow();
+    auto window = RenderManager::getInstance()->getWindow();
 
     // INIT INPUT
-    vdk_input::InputManager::init(window);
-    vdk_input::InputManager::getInstance()->generateDefaultActionMap();
+    InputManager::init(window);
+    InputManager::getInstance()->generateDefaultActionMap();
 
     // INIT SOUND
-    vdk_sound::SoundManager::init();
+    SoundManager::init();
 }
 
 void EngineCore::initComponentFactory()
 {
     // creacion del singleton de ComponentFactory
-    vdk_EC::ComponentFactory::init();
+    ComponentFactory::init();
 }
 
 void EngineCore::registerEngineComponents()
 {
-    vdk_basic_components::registerEngineComponents();
+    registerEngineComponents();
 }
 
 void EngineCore::loadConfig()
@@ -120,7 +124,7 @@ void EngineCore::loadConfig()
     file.close();
 
     // Acceder a los valores leidos
-    vdk_debug::log("gameDllName: " + _configData["gameDllName"] + "\nfirstSceneName: " +
+    log("gameDllName: " + _configData["gameDllName"] + "\nfirstSceneName: " +
                    _configData["firstSceneName"] + "\nscenesPath: " + _configData["scenesPath"] +
                    "\nprefabsPath: " + _configData["prefabsPath"]);
 }
@@ -131,7 +135,7 @@ void EngineCore::loadDll()
 
     if(!_hModule)
     {
-        vdk_debug::error("Error al cargar la dll del juego con nombre: " +
+        error("Error al cargar la dll del juego con nombre: " +
                          _configData["gameDllName"] + " CodigoError: "+std::to_string(GetLastError()));
         return;
     }
@@ -140,7 +144,7 @@ void EngineCore::loadDll()
 
     if(!miFuncion)
     {
-        vdk_debug::error("Error al obtener la funcion. Codigo: " + std::to_string(GetLastError()));
+        error("Error al obtener la funcion. Codigo: " + std::to_string(GetLastError()));
         FreeLibrary(_hModule);
         return;
     }
@@ -151,6 +155,9 @@ void EngineCore::loadFirstScene()
 {
     loadScene(_configData["firstSceneName"]);
 }
+
+#pragma endregion
+
 
 void EngineCore::runMainLoop()
 {
@@ -214,6 +221,9 @@ void EngineCore::runMainLoop()
 
 }
 
+
+#pragma region Metodos de cierre
+
 void EngineCore::freeComponentFactory()
 {
     // borrar el singleton de ComponentFactory
@@ -229,11 +239,11 @@ void EngineCore::freeDll()
 
 void EngineCore::freeModules()
 {
-    vdk_input::InputManager::close();
+    InputManager::close();
 
-    vdk_render::RenderManager::close();
+    RenderManager::close();
 
-    vdk_sound::SoundManager::close();
+    SoundManager::close();
 }
 
 void EngineCore::freeScenes()
@@ -241,15 +251,21 @@ void EngineCore::freeScenes()
     //TODO: liberar escenas cargadas
 
 
-    vdk_debug::log("deleting scenes..");
+    log("deleting scenes..");
     for(auto &pair : _activeScenes)
     {
-        vdk_debug::log("deleting scene" + pair.second->_name);
+        log("deleting scene" + pair.second->_name);
         delete pair.second; // Libera el objeto en memoria
     }
     _activeScenes.clear();
-    vdk_debug::log("scenes deleted\n");
+    log("scenes deleted\n");
 }
+
+
+#pragma endregion
+
+
+#pragma region Metodos de carga y descarga de escenas
 
 void EngineCore::loadScene(std::string sceneName)
 {
@@ -369,8 +385,6 @@ void EngineCore::unloadScene(std::string sceneName)
     delete scene;
 }
 
-#pragma region Metodos bucle principal
-
 void EngineCore::desactiveScene(std::string sceneName)
 {
     //TODO: gestion de activar y descativar en el mismo frame
@@ -385,6 +399,12 @@ void EngineCore::desactiveScene(std::string sceneName)
     //agregamos la escena a la lista de escenas a desactivar
     _toDesactiveScenes.insert({ it->second });
 }
+
+#pragma endregion
+
+
+#pragma region Metodos bucle principal
+
 
 void EngineCore::handleEvents()
 {
@@ -471,7 +491,7 @@ void EngineCore::refresh()
     // se agregan y se quitan inmediatamente al llamar a un Destroy/Instantiate
 
     // gestion de cambios de escenas
-    changeScenes();
+    refreshScenes();
 }
 
 #pragma endregion
@@ -590,16 +610,21 @@ void EngineCore::changeComponentsEnableStateInScene(vdk_EC::Scene *scene)
     }
 }
 
-void EngineCore::changeScenes()
+void EngineCore::refreshScenes()
 {
     //TODO: descargar escenas
+
+    //TODO: gestion de activar y desactivar en el mismo frame
+
+
 }
+
+#pragma region initialize componentes in scene
 
 void EngineCore::awakeComponentsInScene(vdk_EC::Scene *scene)
 {
     for(auto &list : scene->_compTypeDataList)
     {
-
         for(auto &c : list.newComponents)
         {
             c->awake();
@@ -611,7 +636,6 @@ void EngineCore::startComponentsInScene(vdk_EC::Scene *scene)
 {
     for(auto &list : scene->_compTypeDataList)
     {
-
         for(auto &c : list.newComponents)
         {
             c->start();
@@ -623,7 +647,6 @@ void EngineCore::enableComponentsInScene(vdk_EC::Scene *scene)
 {
     for(auto &list : scene->_compTypeDataList)
     {
-
         for(auto &c : list.newComponents)
         {
             //solo llamamos al on enable si corresponde
@@ -636,6 +659,10 @@ void EngineCore::enableComponentsInScene(vdk_EC::Scene *scene)
         }
     }
 }
+
+#pragma endregion
+
+
 
 #pragma endregion
 

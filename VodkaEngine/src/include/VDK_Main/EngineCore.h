@@ -218,8 +218,10 @@ private:
 #pragma endregion
 
 
-
-	void changeScenes();
+	/**
+	* @brief se encarga de eliminar escenas activas y activar escenas nuevas
+	*/
+	void refreshScenes();
 
 	//estos metodos se deben llamar solo despues de cargar la escena,
 	// asumen que todos los componentes estan en la lista de "newComponents"
