@@ -81,10 +81,11 @@ public:
      */
     VDK_API static void close();
 
+    //@brief configura la matriz de colisiones en base al archivo indicado en la ruta que recibe el metodo
     VDK_API void configCollisionLayers(const std::string& path);
 
     //@brief Actualiza la escena o escenas de fisicas
-    VDK_API void updatePhyscis(bool interactive, double t);
+    VDK_API void UpdatePhysics(bool interactive, double t);
 
     //@brief Libera los recursos de PhysX
     VDK_API void cleanupPhysics(bool interactive);

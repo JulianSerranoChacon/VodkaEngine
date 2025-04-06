@@ -85,26 +85,70 @@ void vdk_physics::PhysicsManager::close()
 void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
 {
 	std::ifstream file(path.c_str());
+	 
 	if(file.is_open())
 	{
-		auto aux = file.rdbuf();
+	    std::string fileData;
+		uint32_t layerMask;
+		file >> fileData;
+		if(fileData != "DEFAULT:")
+			throw new std::runtime_error("El formato del archivo de capas no es valido");
+
+		file >> fileData;
+		if (std::stoi(fileData) == 0)
+			layerMask = 0;
+		else if (std::stoi(fileData) == 1)
+			layerMask = UINT32_MAX;
+		else
+			throw new std::runtime_error("Capa por defecto no valida");
+
 		//rellenamos la matriz con la capa por defecto
 		for (int i = 0; i < MAX_NUM_COLLISION_LAYERS; i++)
 		{
-			_collisionLayersMatrix.push_back(UINT32_MAX);
+			_collisionLayersMatrix.push_back(layerMask);
 		}
 
-		//_collisionLayersMatrix[7] = 0;
-		//_collisionLayersMatrix[0] = UINT32_MAX - 128;
+		if(file >> fileData)
+		{
+			if (fileData == "EXCEPTIONS:")
+			{
+				int layer1, layer2;
+				char op;
+				while (!file.eof())
+				{
+					file >> layer1 >> op >> layer2;
+
+					if ((layer1 < 0 || layer1 > 31) || (layer2 < 0 || layer2 > 31))
+						throw new std::runtime_error("Se esta intentando hacer una operacion sobre una capa que no existe");
+
+					switch (op)
+					{
+					case '+':
+						//debemos hacer las operaciones en ambas capas para que la matriz de colisiones este bien
+						_collisionLayersMatrix[layer1] = _collisionLayersMatrix[layer1] | (1 << layer2);
+						_collisionLayersMatrix[layer2] = _collisionLayersMatrix[layer2] | (1 << layer1);
+						break;
+					case '-':
+						_collisionLayersMatrix[layer1] = _collisionLayersMatrix[layer1] & ~(1 << layer2);
+						_collisionLayersMatrix[layer2] = _collisionLayersMatrix[layer2] & ~(1 << layer1);
+						break;
+					default:
+						throw new std::runtime_error("Operacion de capas no valida");
+						break;
+					}
+				}
+		    }
+			else
+				throw new std::runtime_error("Formato de archivo de capas no valido");
+		}
 	}
 	else
-	{
-		vdk_debug::error("No se ha abierto el archivo de configuracion de capas");
-	}
+		throw new std::runtime_error("No se ha abierto el archivo de configuracion de capas");
+
 	file.close();
 }
 
-void vdk_physics::PhysicsManager::updatePhyscis(bool interactive, double t)
+void vdk_physics::PhysicsManager::UpdatePhysics(bool interactive, double t)
 {
 	PX_UNUSED(interactive);
 

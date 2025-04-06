@@ -361,7 +361,7 @@ namespace vdk_main
         updatePositionsBeforeFixedUpdate();
 
         //llamar al tick del motor de fisicas
-        vdk_physics::PhysicsManager::getInstance()->updatePhyscis(true,FIXED_DELTA_TIME);
+        vdk_physics::PhysicsManager::getInstance()->UpdatePhysics(true,FIXED_DELTA_TIME);
 
         //sincronizar posiciones entre escena de VDK y escena de Physx
         updatePositionsAfterFixedUpdate();
