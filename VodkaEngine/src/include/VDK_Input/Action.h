@@ -103,6 +103,8 @@ public:
     /**
      * @brief Contiene la informacion que se le pasara a las funciones que esten asociadas a la
      * accion
+     * 
+     * Para acceder a estos datos de pressed, value o stick es necesario emplear `std::get<bool>(context.pressed)'
      */
     struct ActionContext
     {

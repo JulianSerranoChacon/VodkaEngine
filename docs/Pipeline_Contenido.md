@@ -273,7 +273,6 @@ Si no se es capaz de detectar el bug contactar con Adrian o Samuel en su defecto
 
 Para mas informacion revisar el MyComponent en la clase EC_Main.h en donde esta declarado.
 
-
 ## Cómo exportar de Blender a Ogre
 
 - 1- Primero bajarse el siguiente repo de github: https://github.com/OGRECave/blender2ogre
@@ -292,11 +291,12 @@ Para mas informacion revisar el MyComponent en la clase EC_Main.h en donde esta 
 
 ## Como gestionar el input
 
-La gestion del input necesita que se definan una serie de acciones que representaran cosas como _saltar_, _moverse_, _mirar_. Una vez creadas las acciones se tienen que asociar a los inputs que haran que sus datos varien. Por ultimo se debe conectar a las acciones funciones atraves de las cuales procesaremos el estado de una accion. 
+La gestion del input necesita que se definan una serie de acciones que representaran cosas como _saltar_, _moverse_, _mirar_. Una vez creadas las acciones se tienen que asociar a los inputs que haran que sus datos varien. Por ultimo se debe conectar a las acciones funciones atraves de las cuales procesaremos el estado de una accion.
 
 > Toda la gestion de las acciones se realiza buscando las acciones por su nombre, por lo que es importante no cometer errores de escritura
 
 ### Registro de aciones y asociacion a botones
+
 ```CPP
 //Por ahora se hara la creacion y enlazado con botones en el resgister components
 //Idealmente se dara soporte para cargar los mapas de un fichero
@@ -331,8 +331,11 @@ void registerComponents()
 
 }
 ```
->Se recomienda Mirar las opciones de cada tipo de binding 
+
+> Se recomienda Mirar las opciones de cada tipo de binding
+
 ### Suscripcion a acciones
+
 Las acciones solo se asociaran con funciones que sean de al forma `void (const ActionContext &)` para poder informar del estado de la accion. Para ello se empleara una macro para realizar la suscripcion a esa accion y la desuscripcion en los metodos `onEnable` y `onDisable` de los componentes
 
 ```CPP
@@ -350,8 +353,8 @@ void PlayerMovement::onDisable()
     //...
 }
 ```
->Es importante que la suscripcion y la desuscripcion se realicen sobre la mimsa funcion con el mismo nombre de accion
 
+> Es importante que la suscripcion y la desuscripcion se realicen sobre la mimsa funcion con el mismo nombre de accion
 
 ## **3-Deployment**
 
