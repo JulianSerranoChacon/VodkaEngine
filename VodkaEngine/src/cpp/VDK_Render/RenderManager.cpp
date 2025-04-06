@@ -74,8 +74,10 @@ RenderManager::~RenderManager()
     _root->destroySceneManager(_sceneManager);
     if(_mainWindow)
         delete _mainWindow;
-
-    _root->shutdown();
+    
+    //_root->shutdown();
+    delete _root;
+    _root = nullptr;
 }
 
 void RenderManager::initRender()
@@ -125,8 +127,7 @@ void RenderManager::initRender()
 
     WindowInfo &info = _mainWindow->_winInfo;
 
-    _mainOgreWindow =
-        _root->createRenderWindow(info.title, info.width, info.height, false, &params);
+    _mainOgreWindow = _root->createRenderWindow(info.title, info.width, info.height, false, &params);
     if(!_mainOgreWindow)
     {
         vdk_debug::error("Error: No se pudo crear la ventana");

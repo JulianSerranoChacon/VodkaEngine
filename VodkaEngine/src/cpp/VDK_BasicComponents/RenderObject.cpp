@@ -10,6 +10,7 @@
 #include <OgreAnimationTrack.h>
 #include <OgreKeyFrame.h>
 #include <OgreMeshManager.h>
+#include <OgreMaterialManager.h>
 
 #include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>
@@ -27,6 +28,43 @@ namespace vdk_basic_components
 void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
     _meshName = getValue<std::string>(map, "mesh");
+
+    if(vdk_render::RenderManager::getInstance() != nullptr)
+    {
+        _rdrManager = vdk_render::RenderManager::getInstance();
+        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
+
+        // cargamos la malla si no está en memoria, si no existe, excepcion
+        if(!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
+        {
+            try
+            {
+                Ogre::MeshManager::getSingleton().load(_meshName, "General");
+            } catch(const Ogre::Exception &e)
+            {
+                throw new std::runtime_error("Malla " + _meshName + "no existe");
+            }
+        }
+
+        _OgreEnt = sM->createEntity(_meshName);
+        _node = sM->getRootSceneNode()->createChildSceneNode();
+        _node->attachObject(_OgreEnt);
+
+        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        if(_transform == nullptr)
+        {
+            // lanzar excepcion o algo por favor
+        }
+
+        _node->setPosition(
+            vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+        _node->setOrientation(
+            vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
+    }
+
+    auto iterator = map.find("material");
+    if(iterator != map.end())
+        SetMaterial(iterator->second.getCastedBasicValue<std::string>());
 }
 
 
@@ -55,37 +93,7 @@ void RenderObject::update()
 
 void RenderObject::awake()
 {
-    if(vdk_render::RenderManager::getInstance() != nullptr)
-    {
-        _rdrManager = vdk_render::RenderManager::getInstance();
-        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
-
-        // cargamos la malla si no está en memoria, si no existe, excepcion
-        if(!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
-        {
-            try
-            {
-                Ogre::MeshManager::getSingleton().load(_meshName, "General");
-            } catch(const Ogre::Exception &e)
-            {
-                throw new std::runtime_error("Malla " + _meshName + "no existe");
-            }
-        }
-
-        _OgreEnt = sM->createEntity(_meshName);
-        _node = sM->getRootSceneNode()->createChildSceneNode();
-        _node->attachObject(_OgreEnt);
-
-        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-        if(_transform == nullptr)
-        {
-            // lanzar excepcion o algo por favor
-        }
-
-        _node->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
-        _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
-    }
-    // aqui lanzar una exceptcion aqui tmbn probablemente
+    
 }
 
 void RenderObject::onEnable()
@@ -146,6 +154,11 @@ VDK_API void RenderObject::StopAnimation(std::string animationName)
     auto it = _animationStates.find(animationName);
     if(it != _animationStates.end())
         it->second->setEnabled(false);
+}
+
+void RenderObject::SetMaterial(std::string materialName)
+{
+    _OgreEnt->setMaterialName(_materialName);
 }
 
 void RenderObject::UpdateAnimations(float deltaTime)

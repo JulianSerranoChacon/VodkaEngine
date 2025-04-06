@@ -6,6 +6,7 @@
 #include "ComponentFactory.h"
 
 #include "Transform.h"
+#include <iostream>
 
 namespace vdk_EC {
 
@@ -17,16 +18,17 @@ namespace vdk_EC {
 		_compTypeDataList.resize((int)CompType::TYPES_COUNT);
 	}
 
-        /**
-		* @note 
-		*/
+     
 	Scene::~Scene()
 	{
 		//borrar todos los elementos de la escena
 
-		//TODO: cambiar borrado para que use la component factory
+		//NOTA: se asume que se ha hecho un "refresh/flush" en las listas 
+		//justo antes de llamar a este metodo 
 
-		//NOTA: FLUSHEAR LAS LISTAS PARA QUE LOS COMPONENTES ESTEN EN LA LISTA ADECUADA
+
+		//TODO: cambiar borrado para que use la component factory
+		//TODO: Gestion de instanciacion en onDestroy
 
 
 		//borrar los componentes
@@ -55,10 +57,12 @@ namespace vdk_EC {
 			}
 
 
-			//deberia estar vacio
-			for (auto& comp : it.newComponents) {
-				delete comp;
-			}
+			//como se ha hecho un refresh, se asume que esta lista esta vacia
+			//for (auto& comp : it.newComponents) {
+				//std::cout << "deleting " << comp->getUID() << "\n";
+                //comp->onDestroy();
+				//delete comp;
+			//}
 		}
 
 		//borrar GameObjects

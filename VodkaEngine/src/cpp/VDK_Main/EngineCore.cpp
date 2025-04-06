@@ -52,6 +52,7 @@ void EngineCore::freeGame()
 void EngineCore::freeEngine()
 {
     freeModules();
+    //freeDll();
 }
 
 #pragma endregion
@@ -226,7 +227,6 @@ void EngineCore::freeModules()
 {
     vdk_input::InputManager::close();
 
-    // free render
     vdk_render::RenderManager::close();
 
     vdk_sound::SoundManager::close();
@@ -268,12 +268,11 @@ void EngineCore::loadScene(std::string sceneName)
 
     _scenes.insert({sceneName, scene});
 
+    // inicializar la escena
     awakeComponentsInScene(scene);
     startComponentsInScene(scene);
     enableComponentsInScene(scene);
 
-    // inicializar la escena
-    // sceneCreator.AwakeStartAndEnable();
 }
 
 #pragma region Metodos bucle principal

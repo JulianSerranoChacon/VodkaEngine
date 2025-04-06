@@ -14,7 +14,11 @@
 
 void PlayerCamera::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
-
+    auto iterator = map.find("sensitivityX");
+    if(iterator != map.end())
+        _sensitivityX = (iterator->second.getCastedBasicValue<float>());
+    else
+        throw new std::runtime_error("Error creando PlayerCamera, no hay valor de sensitivityX");
 
 }
 
@@ -50,24 +54,12 @@ void PlayerCamera::update()
 void PlayerCamera::look(const vdk_input::Action::ActionContext &context)
 {
     float yawAmount = (-context.mouse.relX * _sensitivityX);
-    float pitchAmount = (-context.mouse.relY * _sensitivityY);
-    // limitamos pitch para evitar flip de camara
-    pitchAmount = std::clamp(pitchAmount, -85.0f, 85.0f);
 
     vdk_Utils::Katernion currentRot = _transform->getAbsoluteRotation();
     
     // aplicar yaw global
     vdk_Utils::Katernion yawRotation(0.0f, yawAmount, 0.0f);
     vdk_Utils::Katernion newRot = (_transform->getAbsoluteRotation() * yawRotation);
-
-    /*
-    // aplicar ahora la rotacion local del pitch
-    */
-    /*
-    vdk_Utils::Vektor3 localRight = vdk_Utils::Vektor3(1.0f, 0.0f, 0.0f);
-    vdk_Utils::Katernion pitchRotation(pitchAmount, localRight);
-    newRot = newRot * pitchRotation;
-    */
 
     if(locked)
         _transform->setAbsoluteRotation(newRot);

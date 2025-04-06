@@ -11,7 +11,17 @@
 
 void PlayerMovement::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+    auto iterator = map.find("movementSpeed");
+    if(iterator != map.end())
+        _movementSpeed = (iterator->second.getCastedBasicValue<float>()) / 10;
+    else
+        throw new std::runtime_error("Error creando PlayerMovement, no hay valor de movementSpeed");
 
+    iterator = map.find("jumpStrength");
+    if(iterator != map.end())
+        _jumpStrength = (iterator->second.getCastedBasicValue<float>());
+    else
+        throw new std::runtime_error("Error creando PlayerCamera, no hay valor de jumpStrength");
 }
 
 void PlayerMovement::onEnable()
@@ -23,12 +33,14 @@ void PlayerMovement::onEnable()
         ->getAction("Jump")
         ->suscribe(std::bind(&PlayerMovement::jump, this, std::placeholders::_1));
 
+    delete _direction;  //por si quedaba algo de la última vez que se hizo onEnable
     _direction = new vdk_Utils::Vektor3(0,0,0);
 }
 
 void PlayerMovement::onDisable()
 {
     vdk_input::InputManager::getInstance()->getAction("Move")->unsuscribe(moveActionIt);
+    vdk_input::InputManager::getInstance()->getAction("Jump")->unsuscribe(jumpActionIt);
 }
 
 void PlayerMovement::awake()
@@ -41,6 +53,12 @@ void PlayerMovement::update()
     vdk_Utils::Vektor3 nextPos = _transform->getAbsolutePosition() + 
         ((*_direction) * _movementSpeed);
     _transform->setAbsolutePosition(nextPos);
+}
+
+void PlayerMovement::onDestroy()
+{
+    delete _direction;
+    vdk_debug::log("PlayerMovement destroyed\n");
 }
 
 void PlayerMovement::move(const vdk_input::Action::ActionContext &context)

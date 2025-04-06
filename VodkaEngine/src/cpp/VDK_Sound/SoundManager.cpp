@@ -47,6 +47,7 @@ void SoundManager::close()
 
     if(_instance != nullptr)
     {
+       
         FMOD_RESULT result;
         result = _instance->_system->release();
         errorCheck(result);

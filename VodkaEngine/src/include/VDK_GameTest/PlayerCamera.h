@@ -13,7 +13,16 @@ class Transform;
 
 
 /*
- * @brief Movimiento de camara en primera persona con el raton.
+ * @brief Movimiento de camara en primera persona con el raton estilo Doom.
+   Ejemplo:
+    {
+        className = "class PlayerCamera",
+        isEnable = true,
+        id = 3,
+        initializationVariables = {
+            { name = "sensitivityX", value = 0.3, type0="float"}
+        }
+    }
  */
 class PlayerCamera : public vdk_EC::Component
 {
@@ -34,8 +43,7 @@ public:
 private:
     vdk_EC::Transform *_transform;
 
-    float _sensitivityX = 0.3;
-    float _sensitivityY = 0.003;
+    float _sensitivityX;
 
     vdk_input::Action::ActionCallList::iterator lookActionIt;
     vdk_input::Action::ActionCallList::iterator escActionIt;
