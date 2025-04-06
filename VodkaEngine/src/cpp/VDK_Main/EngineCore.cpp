@@ -15,6 +15,9 @@
 #include "VDK_Utils/VdkException.h"
 
 
+using namespace vdk_scene_loader;
+using namespace vdk_debug;
+using namespace vdk_input;
 using namespace vdk_render;
 using namespace vdk_EC;
 
@@ -345,7 +348,43 @@ void EngineCore::activeScene(std::string sceneName, bool useLoaded)
 
 }
 
+void EngineCore::unloadScene(std::string sceneName)
+{
+    auto it = _loadedScenes.find(sceneName);
+
+    //si la escena no estaba cargada, no hacemos nada
+    if (it == _loadedScenes.end()) {
+        return;
+    }
+
+    
+    Scene* scene = it->second;
+
+    //eliminar la escena como cargada
+    _loadedScenes.erase(it);
+    
+    //TODO: asegurarse de que el destructor de la escena elimina correctamente las escenas cargadas, posible memory leak
+
+    //liberar memoria de la escena
+    delete scene;
+}
+
 #pragma region Metodos bucle principal
+
+void EngineCore::desactiveScene(std::string sceneName)
+{
+    //TODO: gestion de activar y descativar en el mismo frame
+
+    auto it = _activeScenes.find(sceneName);
+
+    //si la escena no esta activa, no hacemos nada
+    if (it == _activeScenes.end()) {
+        return;
+    }
+
+    //agregamos la escena a la lista de escenas a desactivar
+    _toDesactiveScenes.insert({ it->second });
+}
 
 void EngineCore::handleEvents()
 {

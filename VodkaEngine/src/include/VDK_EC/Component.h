@@ -109,7 +109,7 @@ public:
 	* (el programador tendra que asegurarse de que la clonacion no le da problemas), o usar solo esta clase para variables que sea seguro
 	* que tendran referencias "internas", o mejor dicho, no usar la clase solo para las variables que se asegura que solo tendran referencias "externas"
 	* 
-	* Nota: no se permite declarar una referencia a la propia clase de la forma indicada anteriormente
+	* @note no se permite declarar una referencia a la propia clase de la forma indicada anteriormente
 	* Si se intenta hacer dentro de por ejemplo ShootComponent.h, declarar una variable : Reference<ShootComponent> shootComponent;
 	* Dara un error de compilacion, en estos casos (bastante poco comunes), se deberia declarar: Reference<ShootComponent>* shootComponent;
 	* Sin embargo no se garantiza que la gestion de esa referencia al clonar un objeto sea "lo esperado" como con el resto de referencias,
@@ -359,6 +359,13 @@ public:
 	* @brief se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen
 	* 
 	* se llama despues de onDisable en la llamada a Destroy
+	* 
+	* @note no se recomienda llamar a instantiate() en este metodo , ya que puede tener un comportamiento inesperado 
+	* a la hora de destruir las escenas. Los objetos que se instancien en el onDestroy() que es llamado al destruir una escena,
+	* seran creados por el motor, y se llamara a su awake/start/enable , pero no se llamara a su onDisable() ni a onDestroy(), lo cual puede provocar memory
+	* leaks si el usuario usaba esos metodos para borrar recursos. Como norma general, mejor no instanciar objetos en onDestroy(), pero si
+	* es estrictamente necesario, instanciar objetos que no dependan de llamar a su propio onDisable() ni onDestroy() para liberar memoria
+	* 
 	*/
     VDK_API virtual void onDestroy() {};
 
@@ -400,6 +407,12 @@ public:
 	* En el instante en el que se llama se ejecutan awake, start y onEnable (si corresponde), de todos 
 	* los componentes del GameObject, sin embargo, el update y resto de funciones correspondientes al 
 	* bucle principal de juego, se comienzan a ejecutar el siguiente frame
+	* 
+	* @note no se recomienda llamar a este metodo en el onDestroy() de los componentes, ya que puede tener un comportamiento inesperado 
+	* a la hora de destruir las escenas. Los objetos que se instancien en el onDestroy() que es llamado al destruir una escena,
+	* seran creados por el motor, y se llamara a su awake/start/enable , pero no se llamara a su onDisable() ni a onDestroy(), lo cual puede provocar memory
+	* leaks si el usuario usaba esos metodos para borrar recursos. Como norma general, mejor no instanciar objetos en onDestroy(), pero si
+	* es estrictamente necesario, instanciar objetos que no dependan de llamar a su propio onDisable() ni onDestroy() para liberar memoria
 	*/
 	VDK_API inline GameObject* instantiate(GameObject* original);
 

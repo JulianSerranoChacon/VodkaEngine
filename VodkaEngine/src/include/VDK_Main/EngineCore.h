@@ -171,7 +171,7 @@ private:
 
 
 	/**
-	* @brief desactiva y elimina la escena indicada
+	* @brief si la escena estaba activa, la desactiva y la elimina
 	* 
 	* Si la escena figuraba como cargada, no la descarga, solo se encarga de la escena que estaba ejecutandose
 	* Tanto la desactivacion como la destruccion ocurren al final del frame
@@ -281,8 +281,6 @@ private:
 	//escenas cargadas en memoria , listas para activar en cualquier momento
 	std::unordered_map<std::string,vdk_EC::Scene*> _loadedScenes;
 
-	//lista de scene creators para las escenas cargadas
-	std::unordered_map<std::string,vdk_scene_loader::SceneCreator*> _scenesCreators;
 
 	//nombres de escenas que deben ser activadas o desactivadas
 	//set para evitar repeticiones

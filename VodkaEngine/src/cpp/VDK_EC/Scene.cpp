@@ -47,7 +47,6 @@ namespace vdk_EC {
 
 			for (auto& comp : it.disabledComponents) {
 
-
 				//si el componente esta desactivado, solo se llama a onDestrot
 
 				// llamar al onDestroy
@@ -57,12 +56,19 @@ namespace vdk_EC {
 			}
 
 
-			//como se ha hecho un refresh, se asume que esta lista esta vacia
-			//for (auto& comp : it.newComponents) {
-				//std::cout << "deleting " << comp->getUID() << "\n";
-                //comp->onDestroy();
-				//delete comp;
-			//}
+			//si la escena estaba activa y se borra, se ha hecho un refres y esta lista esta vacia
+
+			//si la escena estaba solo cargada en memoria, no se ha hecho refresh y todos los componentes estan en esta lista
+			for (auto& comp : it.newComponents) {
+
+				//no hace falta llamar al onDisable()/onDestroy(), ya que estos componentes tampoco han ejecutado su awake/start/enable o update...
+
+				//esto tambien nos sirve para gestionar los componentes que se instancien en el onDestroy de otros componentes
+				//los objetos seran destruidos , pero sin llamar al onDestroy, por lo que no habra leaks (al menos del motor),
+				//si el usuario liberaba memoria en el onDestroy, podria haberlo
+
+				delete comp;
+			}
 		}
 
 		//borrar GameObjects
