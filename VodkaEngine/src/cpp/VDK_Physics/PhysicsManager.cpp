@@ -151,9 +151,11 @@ void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
 void vdk_physics::PhysicsManager::UpdatePhysics(bool interactive, double t)
 {
 	PX_UNUSED(interactive);
-
+	
 	for (auto& sc : _scenes)
 	{
+		RaycastHitData hit;
+		raycast(sc.first, vdk_Utils::Vektor3(0, 10, 0), vdk_Utils::Vektor3(0, -1, 0), 100, hit) ? vdk_debug::log("Hit") : vdk_debug::log("No hit");
 		sc.second->simulate(t);
 		sc.second->fetchResults(true);
 	}
@@ -319,9 +321,13 @@ VDK_API physx::PxShape* vdk_physics::PhysicsManager::createShape(const ShapeData
 
 	shape = _physics->createShape(geom.any(), *mat);
 
-	physx::PxFilterData layer;
-	layer.word0 = collisionLayer;
-	shape->setSimulationFilterData(layer);
+	physx::PxFilterData filterData;
+	filterData.word0 = collisionLayer;
+	shape->setSimulationFilterData(filterData);
+
+	physx::PxFilterData queryFilterData;
+	queryFilterData.word0 = (1 << collisionLayer);
+	shape->setQueryFilterData(queryFilterData);
 
 	return shape;
 }
@@ -353,15 +359,27 @@ VDK_API void vdk_physics::PhysicsManager::scaleShape(physx::PxShape& shape,
 	}
 }
 
-VDK_API bool vdk_physics::PhysicsManager::raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit)
+VDK_API bool vdk_physics::PhysicsManager::raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer)
 {
-	physx::PxRaycastBuffer hitData;
-	bool hitResult = _scenes[sceneId]->raycast(toPxVec(origin), toPxVec(direction), distance, hitData);
+	physx::PxQueryFilterData filterData;
+	filterData.flags |= physx::PxQueryFlag::ePREFILTER | physx::PxQueryFlag::eDYNAMIC | physx::PxQueryFlag::eSTATIC; //hay que especificar que incluya objetos estaticos, dinamicos y que use el filtro custom
+	if (layer == -1) //por defecto colisionará con todas las capas
+		filterData.data.word0 = UINT32_MAX;
+	else if (layer >= 0 && layer < 32)
+		filterData.data. word0= _collisionLayersMatrix[layer];
+	else
+		throw new std::runtime_error("La capa en la que se esta intentando lanzar el raycast no existe");
 
-	hit.position = toVektor(hitData.block.position);
-	hit.normal = toVektor(hitData.block.normal);
-	hit.distance = hitData.block.distance;
-	hit.objectUid = *static_cast<uint32_t*>(hitData.block.actor->userData);
+	physx::PxRaycastBuffer hitData;
+	bool hitResult = _scenes[sceneId]->raycast(toPxVec(origin), toPxVec(direction).getNormalized(), distance, hitData, physx::PxHitFlag::eDEFAULT, filterData, &filtro);
+
+	if(hitResult)
+	{
+		hit.position = toVektor(hitData.block.position);
+		hit.normal = toVektor(hitData.block.normal);
+		hit.distance = hitData.block.distance;
+		hit.objectUid = *static_cast<uint32_t*>(hitData.block.actor->userData);
+	}
 
 	return hitResult;
 }
@@ -481,6 +499,21 @@ void vdk_physics::PhysicsManager::onAdvance(const physx::PxRigidBody* const* bod
 	const physx::PxTransform* poseBuffer,
 	const physx::PxU32 count)
 {
+}
+
+physx::PxQueryHitType::Enum vdk_physics::CustomRaycastFilter::preFilter(const physx::PxFilterData& filterData,
+    const physx::PxShape* shape, const physx::PxRigidActor* actor, physx::PxHitFlags& queryFlags)
+{
+	if (((filterData.word0 & shape->getQueryFilterData().word0) == 0) ) //aplicar la mascara de la capa en la que esta el raycast sobre la capa del objeto
+		return physx::PxQueryHitType::eNONE;
+
+	return physx::PxQueryHitType::eBLOCK;
+}
+
+physx::PxQueryHitType::Enum vdk_physics::CustomRaycastFilter::postFilter(const physx::PxFilterData& filterData,
+                                                                         const physx::PxQueryHit& hit, const physx::PxShape* shape, const physx::PxRigidActor* actor)
+{
+	return physx::PxQueryHitType::eNONE;
 }
 
 // vdk_physics::RigidBody* vdk_physics::PhysicsManager::createRigidBodyDynamic(std::vector<float>

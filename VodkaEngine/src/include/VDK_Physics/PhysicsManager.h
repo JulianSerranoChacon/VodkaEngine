@@ -5,6 +5,7 @@
 
 // Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que
 // queramos exportar
+#include <PxQueryFiltering.h>
 #include <queue>
 #include <string>
 #include <unordered_map>
@@ -59,6 +60,15 @@ namespace vdk_physics
  * - La detecccion de colisiones durante la simulacion fisica
  * 
  */
+    class CustomRaycastFilter : public physx::PxQueryFilterCallback
+    {
+    public:
+        physx::PxQueryHitType::Enum preFilter(const physx::PxFilterData& filterData, const physx::PxShape* shape,
+            const physx::PxRigidActor* actor, physx::PxHitFlags& queryFlags) override;
+
+        physx::PxQueryHitType::Enum postFilter(const physx::PxFilterData& filterData, const physx::PxQueryHit& hit,
+            const physx::PxShape* shape, const physx::PxRigidActor* actor) override;
+    };
 VDK_API class PhysicsManager : physx::PxSimulationEventCallback
 {
 
@@ -144,7 +154,7 @@ public:
      * @param distance Distancia maxima del Raycast
      * @param hit Datos de salida del hit del Raycast
      */
-    VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit);
+    VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer = -1);
 
     VDK_API inline uint32_t getLayerMask(int maskNumber) { return _collisionLayersMatrix[maskNumber]; }
 private:
@@ -199,6 +209,9 @@ private:
     std::vector<uint32_t> _collisionLayersMatrix;
 
     friend vdk_main::EngineCore;
+
+    CustomRaycastFilter filtro;
+
 };
 } // namespace vdk_physics
 
