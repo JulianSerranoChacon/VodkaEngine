@@ -44,11 +44,13 @@ VDK_API void vdk_UI::VDK_Slider::updateValue(float value)
 VDK_API void vdk_UI::VDK_Slider::setMaxValue(float maxValue)
 {
     _maxValue = maxValue;
+    updateValue(_value);
 }
 
 VDK_API void vdk_UI::VDK_Slider::setMinValue(float minValue)
 {
     _minValue = minValue;
+    updateValue(_value);
 }
 
 void vdk_UI::VDK_Slider::updateUI(float ratio)
