@@ -69,23 +69,12 @@ public:
          * @return Boton, con VDK_Panel y VDK_Label
          */
     VDK_API VDK_Button *createButton(std::string name, std::string text = "",
-                                     std::string font = "SerifCondensedItalic");
-
-    /**
-     * @brief Metodo al que se llama para incluir un boton recien creado en la lista de botones
-     *  * @param button Puntero al boton recien creado
-     */
-    VDK_API void addButton(VDK_Button* button);
+                                     std::string font = "SerifCondensedItalic");    
 
 
 private:
     UIManager() = default;
     ~UIManager() = default;
-
-    /**
-     * @brief Lista de botones creados en la UI
-     */
-    std::list<VDK_Button *> _buttonList;
 
     /**
      * @brief Instancia del singleton de UIManager

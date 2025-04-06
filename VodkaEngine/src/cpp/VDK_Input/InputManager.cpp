@@ -301,6 +301,8 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     getInstance()->_actionMap.bindAction(look);
     Action escape = Action(Action::eActionType::BUTTON, "Escape");
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_ESCAPE, escape);
-
+    //Botones UI
+    Action UIMouseClickButton = Action(Action::eActionType::BUTTON, "UIMouseButton");
+    getInstance()->_actionMap.bindAction(1, UIMouseClickButton);
 
 }

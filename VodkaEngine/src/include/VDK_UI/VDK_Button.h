@@ -15,6 +15,12 @@
 #include "VDK_Label.h"
 #include "VDK_UIContainer.h"
 
+#include "../VDK_Input/Action.h"
+
+//Constants temporales
+const float TAM_VENTANA_X = 1080.0f;
+const float TAM_VENTANA_Y = -1.0f;
+
 namespace vdk_UI
 {
 
@@ -44,19 +50,14 @@ public:
         return _text;
     }
 
-    /**
-     * @brief 
-     * @return Panel del BackgrounPanel del boton
-     */
-    VDK_API VDK_Panel* getPanel() { 
-        return _buttonBackground;
-    }
-
-
+    VDK_API void Prueba(const vdk_input::Action::ActionContext &context);
 
 private:    
-    VDK_Label*_text;
-    VDK_Panel *_buttonBackground;
+    VDK_Label*_text;    
+    vdk_input::Action::ActionCallList::iterator mouseUI;
+
+    bool isMouseInBox(float x, float y);
+
 };
 
 } 
