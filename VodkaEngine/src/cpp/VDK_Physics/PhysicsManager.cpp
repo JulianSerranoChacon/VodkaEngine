@@ -154,8 +154,6 @@ void vdk_physics::PhysicsManager::UpdatePhysics(bool interactive, double t)
 	
 	for (auto& sc : _scenes)
 	{
-		RaycastHitData hit;
-		raycast(sc.first, vdk_Utils::Vektor3(0, 10, 0), vdk_Utils::Vektor3(0, -1, 0), 100, hit) ? vdk_debug::log("Hit") : vdk_debug::log("No hit");
 		sc.second->simulate(t);
 		sc.second->fetchResults(true);
 	}
