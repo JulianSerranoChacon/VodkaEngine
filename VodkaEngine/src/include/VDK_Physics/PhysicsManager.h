@@ -49,7 +49,17 @@ class EngineCore;
 
 namespace vdk_physics
 {
-
+/**
+ * @brief Callback de un filtro custom para gestionar las capas de fisica en los raycasts 
+ */
+class CustomRaycastFilter : public physx::PxQueryFilterCallback
+{
+public:
+    physx::PxQueryHitType::Enum preFilter(const physx::PxFilterData& filterData, const physx::PxShape* shape,
+                                          const physx::PxRigidActor* actor, physx::PxHitFlags& queryFlags) override;
+    physx::PxQueryHitType::Enum postFilter(const physx::PxFilterData& filterData, const physx::PxQueryHit& hit,
+        const physx::PxShape* shape, const physx::PxRigidActor* actor) override;
+};
 /**
  * @brief Engargado de gestionar y ofrecer los servicios que esten relacionados con la fisica como son:
  * 
@@ -60,15 +70,6 @@ namespace vdk_physics
  * - La detecccion de colisiones durante la simulacion fisica
  * 
  */
-    class CustomRaycastFilter : public physx::PxQueryFilterCallback
-    {
-    public:
-        physx::PxQueryHitType::Enum preFilter(const physx::PxFilterData& filterData, const physx::PxShape* shape,
-            const physx::PxRigidActor* actor, physx::PxHitFlags& queryFlags) override;
-
-        physx::PxQueryHitType::Enum postFilter(const physx::PxFilterData& filterData, const physx::PxQueryHit& hit,
-            const physx::PxShape* shape, const physx::PxRigidActor* actor) override;
-    };
 VDK_API class PhysicsManager : physx::PxSimulationEventCallback
 {
 
@@ -153,6 +154,7 @@ public:
      * @param direction Vector de direccion del Raycast
      * @param distance Distancia maxima del Raycast
      * @param hit Datos de salida del hit del Raycast
+     * @param layer Indice de la capa de la matriz de colisiones cuya mascara de capa usara el raycast, si no se especifica el raycasta fectara a todas las capas
      */
     VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer = -1);
 

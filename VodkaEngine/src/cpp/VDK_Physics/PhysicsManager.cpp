@@ -362,8 +362,8 @@ VDK_API void vdk_physics::PhysicsManager::scaleShape(physx::PxShape& shape,
 VDK_API bool vdk_physics::PhysicsManager::raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer)
 {
 	physx::PxQueryFilterData filterData;
-	filterData.flags |= physx::PxQueryFlag::ePREFILTER | physx::PxQueryFlag::eDYNAMIC | physx::PxQueryFlag::eSTATIC; //hay que especificar que incluya objetos estaticos, dinamicos y que use el filtro custom
-	if (layer == -1) //por defecto colisionará con todas las capas
+	filterData.flags |= physx::PxQueryFlag::ePREFILTER | physx::PxQueryFlag::eDYNAMIC | physx::PxQueryFlag::eSTATIC; //hay que especificar que incluya objetos estaticos y dinamicos y que use el filtro custom
+	if (layer == -1) //por defecto colisionara con todas las capas
 		filterData.data.word0 = UINT32_MAX;
 	else if (layer >= 0 && layer < 32)
 		filterData.data. word0= _collisionLayersMatrix[layer];
@@ -513,7 +513,7 @@ physx::PxQueryHitType::Enum vdk_physics::CustomRaycastFilter::preFilter(const ph
 physx::PxQueryHitType::Enum vdk_physics::CustomRaycastFilter::postFilter(const physx::PxFilterData& filterData,
                                                                          const physx::PxQueryHit& hit, const physx::PxShape* shape, const physx::PxRigidActor* actor)
 {
-	return physx::PxQueryHitType::eNONE;
+	return physx::PxQueryHitType::eNONE; //no hace nada y no se llama nunca pero estaba obligado a sobreescribirlo
 }
 
 // vdk_physics::RigidBody* vdk_physics::PhysicsManager::createRigidBodyDynamic(std::vector<float>
