@@ -98,48 +98,52 @@ $(document).ready(function(){initNavTree('d4/def/VdkException_8h_source.html','.
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;source_location&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifdef EXPORTING_LIB </span><span class="comment">// Si estamos compilando la DLL (vamos a exportar sus funciones)</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define VDK_API __declspec(dllexport) </span><span class="comment">// Exporta las funciones</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#else                                 </span><span class="comment">// Si estamos usando la DLL (vamos a importar sus funciones)</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define VDK_API __declspec(dllimport) </span><span class="comment">// Importa las funciones</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>{</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">   18</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">VdkException</a> : <span class="keyword">public</span> std::runtime_error</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <a class="code hl_class" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">VdkException</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *what_arg,</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>                 <span class="keyword">const</span> std::source_location &amp;location = std::source_location::current());</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    VDK_API <span class="keyword">const</span> std::source_location &amp;<a class="code hl_function" href="../../d6/d47/classvdk__Utils_1_1VdkException.html#a38e3bcfc2afb6a6b589bd43be44faad1">locator</a>();</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keyword">const</span> std::source_location mLocation;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>};</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html">   33</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html">BadLuaFormat</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">VdkException</a></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>{</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_class" href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html">BadLuaFormat</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *what_arg,</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>                 <span class="keyword">const</span> std::source_location &amp;location = std::source_location::current());</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>};</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../d3/d72/classvdk__Utils_1_1FatalVdkError.html">   44</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../d3/d72/classvdk__Utils_1_1FatalVdkError.html">FatalVdkError</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">VdkException</a></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_class" href="../../d3/d72/classvdk__Utils_1_1FatalVdkError.html">FatalVdkError</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *what_arg,</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                  <span class="keyword">const</span> std::source_location &amp;location = std::source_location::current());</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>};</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>} <span class="comment">// namespace vdk_Utils</span></div>
-<div class="ttc" id="aclassvdk__Utils_1_1BadLuaFormat_html"><div class="ttname"><a href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html">vdk_Utils::BadLuaFormat</a></div><div class="ttdoc">Excepcion para lanzar errores en la carga de escenas o entidades mediante Lua.</div><div class="ttdef"><b>Definition:</b> VdkException.h:34</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1FatalVdkError_html"><div class="ttname"><a href="../../d3/d72/classvdk__Utils_1_1FatalVdkError.html">vdk_Utils::FatalVdkError</a></div><div class="ttdoc">Excepcion para lanzar errores criticos que pueden terminar la ejecucion.</div><div class="ttdef"><b>Definition:</b> VdkException.h:45</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1VdkException_html"><div class="ttname"><a href="../../d6/d47/classvdk__Utils_1_1VdkException.html">vdk_Utils::VdkException</a></div><div class="ttdoc">Excepcion basica de Vodka Engine.</div><div class="ttdef"><b>Definition:</b> VdkException.h:19</div></div>
-<div class="ttc" id="aclassvdk__Utils_1_1VdkException_html_a38e3bcfc2afb6a6b589bd43be44faad1"><div class="ttname"><a href="../../d6/d47/classvdk__Utils_1_1VdkException.html#a38e3bcfc2afb6a6b589bd43be44faad1">vdk_Utils::VdkException::locator</a></div><div class="ttdeci">VDK_API const std::source_location &amp; locator()</div><div class="ttdef"><b>Definition:</b> VdkException.cpp:12</div></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#ifdef EXPORTING_LIB </span><span class="comment">// Si estamos compilando la DLL (vamos a exportar sus funciones)</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define VDK_API __declspec(dllexport) </span><span class="comment">// Exporta las funciones</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#else                                 </span><span class="comment">// Si estamos usando la DLL (vamos a importar sus funciones)</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define VDK_API __declspec(dllimport) </span><span class="comment">// Importa las funciones</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>{</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">   19</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">VdkException</a> : <span class="keyword">public</span> std::runtime_error</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_class" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">VdkException</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *what_arg,</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>                 <span class="keyword">const</span> std::source_location &amp;location = std::source_location::current());</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    VDK_API std::string <a class="code hl_function" href="../../d6/d47/classvdk__Utils_1_1VdkException.html#a19601fa3055098e62246e393f0cd4c20">file</a>();</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    VDK_API <span class="keywordtype">int</span> <a class="code hl_function" href="../../d6/d47/classvdk__Utils_1_1VdkException.html#a5d476e5aa3734500b8ccd15eeb424a49">line</a>();</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    std::string _file;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">int</span> _line;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>};</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html">   36</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html">BadLuaFormat</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">VdkException</a></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>{</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_class" href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html">BadLuaFormat</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *what_arg,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                 <span class="keyword">const</span> std::source_location &amp;location = std::source_location::current());</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>};</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="../../d3/d72/classvdk__Utils_1_1FatalVdkError.html">   47</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../d3/d72/classvdk__Utils_1_1FatalVdkError.html">FatalVdkError</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d6/d47/classvdk__Utils_1_1VdkException.html">VdkException</a></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_class" href="../../d3/d72/classvdk__Utils_1_1FatalVdkError.html">FatalVdkError</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *what_arg,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                  <span class="keyword">const</span> std::source_location &amp;location = std::source_location::current());</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>};</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>} <span class="comment">// namespace vdk_Utils</span></div>
+<div class="ttc" id="aclassvdk__Utils_1_1BadLuaFormat_html"><div class="ttname"><a href="../../db/dde/classvdk__Utils_1_1BadLuaFormat.html">vdk_Utils::BadLuaFormat</a></div><div class="ttdoc">Excepcion para lanzar errores en la carga de escenas o entidades mediante Lua.</div><div class="ttdef"><b>Definition:</b> VdkException.h:37</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1FatalVdkError_html"><div class="ttname"><a href="../../d3/d72/classvdk__Utils_1_1FatalVdkError.html">vdk_Utils::FatalVdkError</a></div><div class="ttdoc">Excepcion para lanzar errores criticos que pueden terminar la ejecucion.</div><div class="ttdef"><b>Definition:</b> VdkException.h:48</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1VdkException_html"><div class="ttname"><a href="../../d6/d47/classvdk__Utils_1_1VdkException.html">vdk_Utils::VdkException</a></div><div class="ttdoc">Excepcion basica de Vodka Engine.</div><div class="ttdef"><b>Definition:</b> VdkException.h:20</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1VdkException_html_a19601fa3055098e62246e393f0cd4c20"><div class="ttname"><a href="../../d6/d47/classvdk__Utils_1_1VdkException.html#a19601fa3055098e62246e393f0cd4c20">vdk_Utils::VdkException::file</a></div><div class="ttdeci">VDK_API std::string file()</div><div class="ttdef"><b>Definition:</b> VdkException.cpp:14</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1VdkException_html_a5d476e5aa3734500b8ccd15eeb424a49"><div class="ttname"><a href="../../d6/d47/classvdk__Utils_1_1VdkException.html#a5d476e5aa3734500b8ccd15eeb424a49">vdk_Utils::VdkException::line</a></div><div class="ttdeci">VDK_API int line()</div><div class="ttdef"><b>Definition:</b> VdkException.cpp:19</div></div>
 <div class="ttc" id="anamespacevdk__Utils_html"><div class="ttname"><a href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div><div class="ttdef"><b>Definition:</b> CameraComponent.h:29</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

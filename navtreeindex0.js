@@ -155,8 +155,9 @@ var NAVTREEINDEX0 =
 "d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a5afb7f63db8be7e9f3a853519027542f":[5,0,5,4,0],
 "d6/d0b/classTestComponent.html":[5,0,11],
 "d6/d47/classvdk__Utils_1_1VdkException.html":[5,0,7,4],
+"d6/d47/classvdk__Utils_1_1VdkException.html#a19601fa3055098e62246e393f0cd4c20":[5,0,7,4,1],
 "d6/d47/classvdk__Utils_1_1VdkException.html#a27526cfa5498c80b7d25285caa9f0c89":[5,0,7,4,0],
-"d6/d47/classvdk__Utils_1_1VdkException.html#a38e3bcfc2afb6a6b589bd43be44faad1":[5,0,7,4,1],
+"d6/d47/classvdk__Utils_1_1VdkException.html#a5d476e5aa3734500b8ccd15eeb424a49":[5,0,7,4,2],
 "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html":[1],
 "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md21":[1,0],
 "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md22":[1,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "d8/d20/classPlayerCamera.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,8,2],
 "d8/d20/classPlayerCamera.html#af041e206014834233cfef8eaa793530b":[5,0,8,4],
 "d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html":[5,0,1,1,1],
-"d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#a19e56c912904d8c692a8e67b66dab61e":[5,0,1,1,1,0],
-"d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#a2fe13f528d1a0d069a08b0e38d91a046":[5,0,1,1,1,1]
+"d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#a19e56c912904d8c692a8e67b66dab61e":[5,0,1,1,1,0]
 };
