@@ -17,15 +17,7 @@ namespace vdk_EC {
 
 	void helloEC() {
 
-
 		
-		
-	}
-
-
-	VDK_API void registerEngineComponents()
-	{
-		ComponentFactory::getInstance()->registerComponent<MyComponent>();
 	}
 
 	

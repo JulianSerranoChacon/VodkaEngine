@@ -8,35 +8,54 @@ namespace vdk_main {
 EngineCore* SceneManager::_engineCore = nullptr;
 
 
+
+
 void vdk_main::SceneManager::setEngineCore(EngineCore* engineCore)
 {
 	_engineCore = engineCore;
 }
 
 
-//METODOS CARGA Y DESCARGA DE ESCENAS
+
+#pragma region metodos carga y descarga de escenas
 
 
-void SceneManager::loadScene(std::string sceneName)
+void SceneManager::loadScene(const std::string& sceneName)
 {
 	_engineCore->loadScene(sceneName);
 }
 
-void SceneManager::activeScene(std::string sceneName, bool useLoaded)
+void SceneManager::activeScene(const std::string& sceneName, bool useLoaded)
 {
 	_engineCore->activeScene(sceneName);
 }
 
-void SceneManager::unloadScene(std::string sceneName)
+void SceneManager::unloadScene(const std::string& sceneName)
 {
 	_engineCore->loadScene(sceneName);
 }
-void SceneManager::desactiveScene(std::string sceneName)
+void SceneManager::desactiveScene(const std::string& sceneName)
 {
 	_engineCore->loadScene(sceneName);
 }
 
+#pragma endregion
 
+
+#pragma region Metodos de cambio de objetos entre escenas
+
+
+void SceneManager::changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::string& newSceneName)
+{
+	_engineCore->changeGameObjectScene(gameObject, newSceneName);
+}
+
+void SceneManager::setPersistent(vdk_EC::GameObject* gameObject)
+{
+	_engineCore->setPersistent(gameObject);
+}
+
+#pragma endregion
 
 
 }

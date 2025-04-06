@@ -24,7 +24,6 @@ void helloBasicComponents()
 
 void registerEngineComponents()
 {
-    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::MyComponent>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::Transform>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::RenderObject>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::CameraComponent>();

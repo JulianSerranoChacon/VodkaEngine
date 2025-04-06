@@ -42,6 +42,7 @@ namespace vdk_EC {
 				//llamar al onDestroy
                 comp.second->onDestroy();
 
+
 				delete comp.second;
 			}
 

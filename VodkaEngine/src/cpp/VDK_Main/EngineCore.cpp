@@ -283,7 +283,7 @@ void EngineCore::freeScenes()
 
 #pragma region Metodos de carga y descarga de escenas
 
-void EngineCore::loadScene(std::string sceneName)
+void EngineCore::loadScene(const std::string& sceneName)
 {
     //si la escena ya figura como cargada, no hacemos nada
     if (_loadedScenes.find(sceneName) != _loadedScenes.end()) {
@@ -320,7 +320,7 @@ void EngineCore::loadScene(std::string sceneName)
 
 }
 
-void EngineCore::activeScene(std::string sceneName, bool useLoaded)
+void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 {
     //TODO: gestion de desactivar y activar en el mismo frame
 
@@ -380,7 +380,7 @@ void EngineCore::activeScene(std::string sceneName, bool useLoaded)
 
 }
 
-void EngineCore::unloadScene(std::string sceneName)
+void EngineCore::unloadScene(const std::string& sceneName)
 {
     auto it = _loadedScenes.find(sceneName);
 
@@ -401,7 +401,7 @@ void EngineCore::unloadScene(std::string sceneName)
     delete scene;
 }
 
-void EngineCore::desactiveScene(std::string sceneName)
+void EngineCore::desactiveScene(const std::string& sceneName)
 {
     //TODO: gestion de activar y descativar en el mismo frame
 
@@ -416,7 +416,27 @@ void EngineCore::desactiveScene(std::string sceneName)
     _toDesactiveScenes.insert({ it->second });
 }
 
+
+
 #pragma endregion
+
+
+#pragma region cambio de objetos entre escenas
+
+
+void EngineCore::changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::string& newSceneName)
+{
+}
+
+
+void EngineCore::setPersistent(vdk_EC::GameObject* gameObject)
+{
+}
+
+
+#pragma endregion
+
+
 
 
 #pragma region Metodos bucle principal

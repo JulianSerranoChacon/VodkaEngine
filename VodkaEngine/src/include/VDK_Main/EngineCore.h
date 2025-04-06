@@ -129,18 +129,31 @@ private:
 #pragma region Carga y descarga de escenas
 
 	
-	void loadScene(std::string sceneName);
+	void loadScene(const std::string& sceneName);
 
-	void activeScene(std::string sceneName, bool useLoaded = false);
+	void activeScene(const std::string& sceneName, bool useLoaded = false);
 
 
 
-	void unloadScene(std::string sceneName);
+	void unloadScene(const std::string& sceneName);
 
-	void desactiveScene(std::string sceneName);
+	void desactiveScene(const std::string& sceneName);
 
 
 #pragma endregion
+
+
+#pragma region Cambio de objetos entre escenas
+
+
+	void changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::string& newSceneName);
+
+	void setPersistent(vdk_EC::GameObject* gameObject);
+
+
+
+#pragma endregion
+
 
 
 #pragma region Metodos bucle principal
@@ -237,6 +250,9 @@ private:
 	
 	*/
 
+
+	//escena que no es destruida hasta el cierre de la aplicacion
+	vdk_EC::Scene* _persistentScene;
 
 	//escenas activas
 	std::unordered_map<std::string,vdk_EC::Scene*> _activeScenes;

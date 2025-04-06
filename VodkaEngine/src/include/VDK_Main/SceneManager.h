@@ -7,6 +7,14 @@
 
 #include <iostream>
 
+
+namespace vdk_EC {
+
+class GameObject;
+
+}
+
+
 namespace vdk_main {
 
 
@@ -22,6 +30,8 @@ VDK_API class SceneManager {
 
 public:
 
+#pragma region Metodos carga y descarga de escenas
+
 	/**
 	* @brief carga la escena en memoria, sin activarla ni lanzarla a ejecucion
 	*
@@ -32,7 +42,7 @@ public:
 	*
 	* Ocurre en el mismo instante en el que se llama
 	*/
-	VDK_API static void loadScene(std::string sceneName);
+	VDK_API static void loadScene(const std::string& sceneName);
 
 	/**
 	* @brief activa una escena, agregandola al bucle principal de ejecucion
@@ -52,7 +62,7 @@ public:
 	* componentes de la escena (misma filosofia que al ejecutar Instantatie), sin embargo la ejecucion del update
 	* comenzara en el frame siguiente (misma filosifia que con instantiate)
 	*/
-	VDK_API static void activeScene(std::string sceneName, bool useLoaded = false);
+	VDK_API static void activeScene(const std::string& sceneName, bool useLoaded = false);
 
 
 	/**
@@ -61,7 +71,7 @@ public:
 	* Si la escena no estaba cargada no hace nada, independientemenente de si este activa o no
 	* Ocurre en el instante en el que se llama
 	*/
-	VDK_API static void unloadScene(std::string sceneName);
+	VDK_API static void unloadScene(const std::string& sceneName);
 
 	/**
 	* @brief si la escena estaba activa, la desactiva y la elimina
@@ -69,7 +79,32 @@ public:
 	* Si la escena figuraba como cargada, no la descarga, solo se encarga de la escena que estaba ejecutandose
 	* Tanto la desactivacion como la destruccion ocurren al final del frame
 	*/
-	VDK_API static void desactiveScene(std::string sceneName);
+	VDK_API static void desactiveScene(const std::string& sceneName);
+
+#pragma endregion
+
+
+#pragma region Metodos de cambio de objetos entre escenas
+
+	/**
+	* @brief cambia el objeto a la escena indicada
+	* 
+	* Si la escena indicada no esta activa, no hace nada
+	* El cambio sucede al final del frame
+	*/
+	VDK_API static void changeGameObjectScene(vdk_EC::GameObject* gameObject,const std::string& newSceneName);
+
+
+	/**
+	* @brief cambia el objeto a la escena _persistentScene
+	* 
+	* El cambio sucede al final del frame
+	*/
+	VDK_API static void setPersistent(vdk_EC::GameObject* gameObject);
+
+
+#pragma endregion
+
 
 private:
 
