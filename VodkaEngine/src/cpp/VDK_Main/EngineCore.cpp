@@ -14,6 +14,8 @@
 
 #include "VDK_Utils/VdkException.h"
 
+#include "SceneManager.h"
+
 
 using namespace vdk_scene_loader;
 using namespace vdk_debug;
@@ -86,6 +88,11 @@ void EngineCore::initModules()
 
     // INIT SOUND
     SoundManager::init();
+
+    
+    //inicializar el sceneManager
+    SceneManager::setEngineCore(this);
+
 }
 
 void EngineCore::initComponentFactory()
