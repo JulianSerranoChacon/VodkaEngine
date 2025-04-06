@@ -11,6 +11,7 @@
 #include <OgreTechnique.h>
 #include "OgreTextureManager.h"
 #include <OgreOverlaySystem.h> 
+#include <OgreRoot.h>
 #include "VDK_Panel.h"
 #include "VDK_Label.h"
 #include "VDK_Button.h"
@@ -21,11 +22,21 @@ UIManager *UIManager::_instance = nullptr;
 
 Ogre::Overlay *UIManager::_overlay = nullptr;
 
+Ogre::OverlaySystem *UIManager::_overlaySystem = nullptr;
+
 VDK_API void UIManager::init()
 {
     if(_instance == nullptr)
     {
         _instance = new UIManager();
+
+                // Crea el OverlaySystem para la UI
+        _overlaySystem = new Ogre::OverlaySystem();
+
+        Ogre::Root *root = Ogre::Root::getSingletonPtr();
+        Ogre::SceneManager *sceneManager;
+        sceneManager = root->getSceneManager("SceneManagerInstance1"); /**< SceneManger de Ogre */
+        sceneManager->addRenderQueueListener(_overlaySystem);
 
         _overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
 

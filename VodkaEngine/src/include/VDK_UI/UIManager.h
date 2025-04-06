@@ -14,6 +14,7 @@
 namespace Ogre
 {
 class Overlay;
+class OverlaySystem;
 }
 
 #include <string>
@@ -81,6 +82,7 @@ private:
      */
     static UIManager *_instance;
     static Ogre::Overlay *_overlay;
+    static Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
 };
 }
 

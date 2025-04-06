@@ -92,8 +92,7 @@ void RenderManager::initRender()
     // Muestra la ruta actual en consola
     vdk_debug::log("RUTA: " + std::filesystem::current_path().string());
 
-        // Crea el OverlaySystem para la UI
-    _overlaySystem = new Ogre::OverlaySystem();
+
     //_overlaySystem = Ogre::OverlaySystem::getSingletonPtr();
 
     // OPENGL3
@@ -134,9 +133,8 @@ void RenderManager::initRender()
     }
     _mainWindow->_ogreWindow = _mainOgreWindow;
 
+    //Necesitamos que se cree con el mismo nombre al que accede OgreOverlays
     _sceneManager = _root->createSceneManager();
-
-    _sceneManager->addRenderQueueListener(_overlaySystem);
 
     // shaders
     Ogre::RTShader::ShaderGenerator::initialize();

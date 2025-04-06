@@ -136,8 +136,6 @@ private:
     Ogre::SceneNode *_camNode;
     SGTechniqueResolverListener *_listener;
 
-    Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
-
     Window *_mainWindow;                 /**< Ventana SDL */
     Ogre::RenderWindow *_mainOgreWindow; /**< Ventana Ogre */
 
