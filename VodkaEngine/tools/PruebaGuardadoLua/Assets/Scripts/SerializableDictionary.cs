@@ -7,6 +7,6 @@ public class SerializableDictionary<TKey, Tvalue>
 {
 
     [SerializeField]
-    public List<PairKeyValue<TKey, Tvalue>> entries = new();
+    private List<PairKeyValue<TKey, Tvalue>> entries = new();
 
 }
