@@ -1,7 +1,7 @@
 #pragma once
 
-#ifndef VDK_UILABEL_H
-#define VDK_UILABEL_H
+#ifndef VDK_LABEL_H
+#define VDK_LABEL_H
 // Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que
 // queramos exportar
 
