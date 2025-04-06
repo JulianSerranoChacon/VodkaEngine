@@ -151,9 +151,9 @@ public class SaverManager : SearchableEditorWindow
             if (initVariables[i].GetValue(comp) is IEnumerable && !(initVariables[i].GetValue(comp) is string))
             {
                 Array indexedVariable = (Array)initVariables[i].GetValue(comp);
-         
-                GetValuesFromVector(indexedVariable, sb, 0, indexedVariable.Length);
-                GetTypesFromVector(indexedVariable, sb, 0);
+
+                GetValues(indexedVariable, sb, 0, indexedVariable.Length);
+                GetTypes(indexedVariable, sb, 0);
                  
             }
             else if (initVariables[i].FieldType.IsGenericType && initVariables[i].FieldType.GetGenericTypeDefinition() == typeof(SerializableDictionary<,>))
@@ -169,8 +169,8 @@ public class SaverManager : SearchableEditorWindow
 
                 IList mapVariable = (IList)entriesList;
 
-                GetValuesFromMap(mapVariable, sb, 0, mapVariable.Count);
-                GetTypesFromMap(mapVariable, sb, 0);
+                GetValues(mapVariable, sb, 0, mapVariable.Count);
+                GetTypes(mapVariable, sb, 0);
 
             }
             else if (initVariables[i].FieldType.IsValueType && !initVariables[i].FieldType.IsPrimitive && !initVariables[i].FieldType.IsEnum)
@@ -202,55 +202,7 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
-    private static void GetValuesFromVector(object value, StringBuilder sb, int index, int length)
-    {
-
-        bool lastElement = index == length - 1;
-
-        if (value is IEnumerable enumerables && !(value is string))
-        {
-            
-            Array indexedVariable = (Array)value;
-
-            index = 0;
-
-            sb.Append("{");
-
-            foreach(object val in indexedVariable)
-            {
-
-                GetValuesFromVector(val, sb, index, indexedVariable.Length);
-
-                index += 1;
-            }
-
-            if (!lastElement)
-            {
-                sb.Append("}, ");
-            }
-            else
-            {
-                sb.Append("} ");
-            }
-            
-
-        }
-        else
-        {
-            if(!lastElement)
-            {
-                sb.Append($"{value.ToString()}, ");
-            }
-            else
-            {
-                sb.Append($"{value.ToString()}");
-            }
-            
-        }
-
-    }
-
-    private static void GetValuesFromMap(object value, StringBuilder sb, int index, int length)
+    private static void GetValues(object value, StringBuilder sb, int index, int length)
     {
 
         bool lastElement = index == length - 1;
@@ -267,9 +219,45 @@ public class SaverManager : SearchableEditorWindow
             foreach (object val in mapVariable)
             {
 
-                GetValuesFromMap(val, sb, index, mapVariable.Count);
+                GetValues(val, sb, index, mapVariable.Count);
 
                 index += 1;
+            }
+
+            if (!lastElement)
+            {
+                sb.Append("}, ");
+            }
+            else
+            {
+                sb.Append("} ");
+            }
+
+        }
+        else if (value is IEnumerable enumerables && !(value is string))
+        {
+
+            Array indexedVariable = (Array)value;
+
+            index = 0;
+
+            sb.Append("{");
+
+            foreach (object val in indexedVariable)
+            {
+
+                GetValues(val, sb, index, indexedVariable.Length);
+
+                index += 1;
+            }
+
+            if (!lastElement)
+            {
+                sb.Append("}, ");
+            }
+            else
+            {
+                sb.Append("} ");
             }
 
         }
@@ -295,42 +283,35 @@ public class SaverManager : SearchableEditorWindow
                     sb.Append($"{{ name = {keyMap.ToString()}, value = {valueMap.ToString()}");
                 }
 
-            }   
+                if (!lastElement)
+                {
+                    sb.Append("}, ");
+                }
+                else
+                {
+                    sb.Append("} ");
+                }
+
+            }
+            else
+            {
+                if (!lastElement)
+                {
+                    sb.Append($"{value.ToString()}, ");
+                }
+                else
+                {
+                    sb.Append($"{value.ToString()}");
+                }
+            }
 
         }
 
-        if (!lastElement)
-        {
-            sb.Append("}, ");
-        }
-        else
-        {
-            sb.Append("} ");
-        }
+        
 
     }
 
-    private static void GetTypesFromVector(object value, StringBuilder sb, int index)
-    {
-
-        if (value is IEnumerable enumerables && !(value is string))
-        {
-
-            sb.Append($"type{index} = vector, ");
-
-            Array indexedVariable = (Array)value;
-
-            GetTypesFromVector(indexedVariable.GetValue(0), sb, ++index);
-
-        }
-        else
-        {
-            sb.Append($"type{index} = {FromSystemToCName(value.GetType())} ");
-        }
-
-    }
-
-    private static void GetTypesFromMap(object value, StringBuilder sb, int index)
+    private static void GetTypes(object value, StringBuilder sb, int index)
     {
 
         if (value.GetType().IsGenericType && value.GetType().GetGenericTypeDefinition() == typeof(List<>))
@@ -340,7 +321,17 @@ public class SaverManager : SearchableEditorWindow
 
             IList indexedVariable = (IList)value;
 
-            GetTypesFromMap(indexedVariable[0], sb, ++index);
+            GetTypes(indexedVariable[0], sb, ++index);
+
+        }
+        else if (value is IEnumerable enumerables && !(value is string))
+        {
+
+            sb.Append($"type{index} = vector, ");
+
+            Array indexedVariable = (Array)value;
+
+            GetTypes(indexedVariable.GetValue(0), sb, ++index);
 
         }
         else
@@ -357,8 +348,11 @@ public class SaverManager : SearchableEditorWindow
                 sb.Append($"type{index} = {FromSystemToCName(valueMap.GetType())} ");
 
             }
-
-            
+            else
+            {
+                sb.Append($"type{index} = {FromSystemToCName(value.GetType())} ");
+            }
+ 
         }
 
     }
