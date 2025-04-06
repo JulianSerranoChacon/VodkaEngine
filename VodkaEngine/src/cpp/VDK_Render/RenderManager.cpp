@@ -174,7 +174,7 @@ VDK_API void RenderManager::initResourceGroups()
 {
 
     Ogre::ConfigFile cf;
-    cf.load("../dependencies/ogre/resources.cfg");
+    cf.load("../build/Assets/resources.cfg");
 
     Ogre::String section, type, route;
     for(const auto &secIt : cf.getSettingsBySection())

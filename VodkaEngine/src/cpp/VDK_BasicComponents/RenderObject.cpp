@@ -19,6 +19,7 @@
 
 #include <VDK_EC/Scene.h>
 #include<VDK_Utils/VDK_Time.h>
+#include <VDK_Debug/DebugMain.h>
 
 
 namespace vdk_basic_components
@@ -63,8 +64,12 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
     }
 
     auto iterator = map.find("material");
-    if(iterator != map.end())
-        SetMaterial(iterator->second.getCastedBasicValue<std::string>());
+    if (iterator != map.end())
+    {
+        _materialName = iterator->second.getCastedBasicValue<std::string>();
+        _OgreEnt->setMaterialName(_materialName);
+    }
+        
 }
 
 
@@ -156,9 +161,10 @@ VDK_API void RenderObject::StopAnimation(std::string animationName)
         it->second->setEnabled(false);
 }
 
-void RenderObject::SetMaterial(std::string materialName)
+void RenderObject::SetMaterial(std::string material)
 {
-    _OgreEnt->setMaterialName(_materialName);
+    _OgreEnt->setMaterialName(material);
+    _materialName = material;
 }
 
 void RenderObject::UpdateAnimations(float deltaTime)
