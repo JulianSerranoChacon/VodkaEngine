@@ -96,7 +96,7 @@ void EngineCore::initComponentFactory()
 
 void EngineCore::registerEngineComponents()
 {
-    registerEngineComponents();
+    vdk_basic_components::registerEngineComponents();
 }
 
 void EngineCore::loadConfig()
@@ -153,7 +153,8 @@ void EngineCore::loadDll()
 
 void EngineCore::loadFirstScene()
 {
-    loadScene(_configData["firstSceneName"]);
+    //TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
+    activeScene(_configData["firstSceneName"]);
 }
 
 #pragma endregion
@@ -250,15 +251,23 @@ void EngineCore::freeScenes()
 {
     //TODO: liberar escenas cargadas
 
+    log("deleting loaded scenes...");
+    for (auto& e : _loadedScenes) {
 
-    log("deleting scenes..");
-    for(auto &pair : _activeScenes)
+        log("deleting scene" + e.second->_name);
+        delete e.second; // Libera el objeto en memoria
+    }
+    log("loaded scenes deleted\n");
+
+
+    log("deleting active scenes...");
+    for(auto &e : _activeScenes)
     {
-        log("deleting scene" + pair.second->_name);
-        delete pair.second; // Libera el objeto en memoria
+        log("deleting scene" + e.second->_name);
+        delete e.second; // Libera el objeto en memoria
     }
     _activeScenes.clear();
-    log("scenes deleted\n");
+    log("active scenes deleted\n");
 }
 
 
@@ -496,7 +505,12 @@ void EngineCore::refresh()
 
 #pragma endregion
 
+
 #pragma region Metodos de gestion de escenas
+
+#pragma region Actualizacion de escenas
+
+
 
 // llama al update de los componentes UPDATE
 void EngineCore::updateScene(vdk_EC::Scene *scene)
@@ -580,6 +594,13 @@ void EngineCore::renderUIScene(vdk_EC::Scene *scene)
     }
 }
 
+
+#pragma endregion
+
+
+#pragma region Refresh de escenas
+
+
 // REFRESH
 
 void EngineCore::addComponentsInScene(vdk_EC::Scene *scene)
@@ -612,12 +633,43 @@ void EngineCore::changeComponentsEnableStateInScene(vdk_EC::Scene *scene)
 
 void EngineCore::refreshScenes()
 {
-    //TODO: descargar escenas
-
     //TODO: gestion de activar y desactivar en el mismo frame
+ 
+
+    //eliminar escenas
+    for (auto& e : _toDesactiveScenes) {
+        
+        //buscar la escena en la lista de escenas activas
+        auto it = _activeScenes.find(e->_name);
+
+        //si la encontramos (deberiamos encontrarla siempre)
+        if (it != _activeScenes.end()) {
+            
+            Scene* scene = it->second;
+
+            //la quitamos de la lista de escenas activas
+            _activeScenes.erase(it);
+            
+            //borramos la escena
+            delete scene;
+        }
+    }
+
+    //agregar escenas al bucle de ejecucion
+    for (auto& e : _toActiveScenes) {
+
+        //agregar la escena a la lista de escenas activas
+        _activeScenes.insert({ e->_name,e });
+    }
 
 
+    //limpiar las listas 
+    _toDesactiveScenes.clear();
+    _toActiveScenes.clear();
 }
+
+#pragma endregion
+
 
 #pragma region initialize componentes in scene
 
@@ -665,5 +717,6 @@ void EngineCore::enableComponentsInScene(vdk_EC::Scene *scene)
 
 
 #pragma endregion
+
 
 } // namespace vdk_main
