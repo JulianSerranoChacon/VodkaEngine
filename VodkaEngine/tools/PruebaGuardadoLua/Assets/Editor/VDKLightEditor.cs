@@ -20,10 +20,13 @@ public class VDKLightEditor : Editor
         light.attenuation.quadratic = EditorGUILayout.FloatField("Quadratic", light.attenuation.quadratic);
 
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Dirección", EditorStyles.boldLabel);
-        light.direction[0] = EditorGUILayout.FloatField("X", light.direction[0]);
-        light.direction[1] = EditorGUILayout.FloatField("Y", light.direction[1]);
-        light.direction[2] = EditorGUILayout.FloatField("Z", light.direction[2]);
+        EditorGUILayout.LabelField("Target", EditorStyles.boldLabel);
+        // Display target position as Vector3 field
+        Vector3 pointingAt = new Vector3(light.direction[0], light.direction[1], light.direction[2]);
+        pointingAt = EditorGUILayout.Vector3Field("Pointing At", pointingAt);
+        light.direction[0] = pointingAt.x;
+        light.direction[1] = pointingAt.y;
+        light.direction[2] = pointingAt.z;
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Color", EditorStyles.boldLabel);
@@ -72,6 +75,24 @@ public class VDKLightEditor : Editor
         Color diffuseColor = new Color(light.diffuseColor.red, light.diffuseColor.green, light.diffuseColor.blue);
         Color specularColor = new Color(light.specularColor.red, light.specularColor.green, light.specularColor.blue);
         
+        // Get target position from direction array
+        Vector3 targetPosition = new Vector3(light.direction[0], light.direction[1], light.direction[2]);
+        
+        // Draw target position handle
+        EditorGUI.BeginChangeCheck();
+        targetPosition = Handles.PositionHandle(targetPosition, Quaternion.identity);
+        if (EditorGUI.EndChangeCheck())
+        {
+            Undo.RecordObject(light, "Change Light Target Position");
+            light.direction[0] = targetPosition.x;
+            light.direction[1] = targetPosition.y;
+            light.direction[2] = targetPosition.z;
+        }
+        
+        // Draw line from light to target
+        Handles.color = Color.yellow;
+        Handles.DrawDottedLine(light.transform.position, targetPosition, 5f);
+        
         // Draw different gizmos based on light type
         switch (light.lightType)
         {
@@ -79,10 +100,10 @@ public class VDKLightEditor : Editor
                 DrawPointLightGizmo(light, diffuseColor);
                 break;
             case VDKLight.LightType.Directional:
-                DrawDirectionalLightGizmo(light, diffuseColor);
+                DrawDirectionalLightGizmo(light, targetPosition, diffuseColor);
                 break;
             case VDKLight.LightType.Spot:
-                DrawSpotLightGizmo(light, diffuseColor);
+                DrawSpotLightGizmo(light, targetPosition, diffuseColor);
                 break;
         }
         
@@ -104,12 +125,12 @@ public class VDKLightEditor : Editor
         Handles.SphereHandleCap(0, light.transform.position, Quaternion.identity, intensitySize, EventType.Repaint);
     }
     
-    private void DrawDirectionalLightGizmo(VDKLight light, Color color)
+    private void DrawDirectionalLightGizmo(VDKLight light, Vector3 targetPosition, Color color)
     {
         Handles.color = color;
         
         Vector3 position = light.transform.position;
-        Vector3 direction = new Vector3(light.direction[0], light.direction[1], light.direction[2]);
+        Vector3 direction = (targetPosition - position).normalized;
         float size = HandleUtility.GetHandleSize(position) * 5f;
         
         // Draw direction arrow
@@ -125,12 +146,12 @@ public class VDKLightEditor : Editor
         }
     }
     
-    private void DrawSpotLightGizmo(VDKLight light, Color color)
+    private void DrawSpotLightGizmo(VDKLight light, Vector3 targetPosition, Color color)
     {
         Handles.color = color;
         
         Vector3 position = light.transform.position;
-        Vector3 direction = new Vector3(light.direction[0], light.direction[1], light.direction[2]).normalized;
+        Vector3 direction = (targetPosition - position).normalized;
         float range = light.attenuation.range;
         
         // Calculate end point and radius
@@ -163,17 +184,13 @@ public class VDKLightEditor : Editor
             Handles.DrawWireDisc(endPoint, direction, innerRadius);
             
             // Draw connecting lines for inner cone
-            for (int i = 0; i < 4; i++) // Fewer lines for inner cone
+            for (int i = 0; i < 4; i++)
             {
                 float angle = i * Mathf.PI * 2f / 4f;
                 Vector3 innerCirclePoint = endPoint + rotation * new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * innerRadius;
                 Handles.DrawLine(position, innerCirclePoint);
             }
         }
-        
-        // Draw direction indicator
-        Handles.ArrowHandleCap(0, position, rotation, 
-                            HandleUtility.GetHandleSize(position) * 2f, EventType.Repaint);
     }
         
     private void DrawCommonGizmos(VDKLight light)
@@ -196,9 +213,9 @@ public class VDKLightEditor : Editor
         if (light.lightType != VDKLight.LightType.Directional)
         {
             string attenuationInfo = $"Range: {light.attenuation.range:F2}\n" +
-                                   $"Const: {light.attenuation.constant:F2}\n" +
-                                   $"Linear: {light.attenuation.linear:F3}\n" +
-                                   $"Quad: {light.attenuation.quadratic:F3}";
+                                  $"Const: {light.attenuation.constant:F2}\n" +
+                                  $"Linear: {light.attenuation.linear:F3}\n" +
+                                  $"Quad: {light.attenuation.quadratic:F3}";
             
             GUIStyle style = new GUIStyle();
             style.normal.textColor = Color.white;
