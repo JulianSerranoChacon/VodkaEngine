@@ -9,20 +9,22 @@ using System;
 using System.Text;
 using UnityEngine.UIElements;
 
-public class SaverManager : SearchableEditorWindow
+//Clase encargada de recorrer la escena, inicializar los GameObjects y Componentes de esta, almacenar la informacion de estos y generar un archivo .lua con dicha informacion
+public class SaverManager
 {
-
-    [SerializeField]
+    //Lugar donde almacenar el .lua que se genere
     private static string _savePath = "Assets/DefaultData/DefaultSave.lua";
 
+    //Contador de id para ir asigandoselos a los distintos GameObjects y componentes
     private static int _idIndex = 0;
 
+    //Array con los GameObjects de la escena
     private static GameObject[] _sceneGameObjects;
 
-    [MenuItem("VodkaEngine/Exportar escena a Lua")]
+    [MenuItem("VodkaEngine/Exportar escena a Lua")] //Permite llamar al metodo desde el editor, apareciendo el boton en la barra de opciones superior de Unity
     private static void createLuaFile()
     {
-        //Pedir el path del archivo lua al usuario
+        //Pedir el path del archivo lua al usuario, creando una ventana para elegir la carpeta en la que se almacenara
         _savePath = EditorUtility.SaveFilePanel("Guardar la escena .lua en...", "Assets/VdkScenes", "vdkScene", "lua");
         getGameObjects();
         initGameObjectsAndComponents();
@@ -30,20 +32,25 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
+    //Metodo para tomar todos los GameObjects de la escena
     private static void getGameObjects()
     {
-
+        //Tomamos la escena activa
         Scene scene = SceneManager.GetActiveScene();
         if (!scene.IsValid()) return;
 
+        //Almacenamos unicamente los Root GameObjects, es decir, los que aparecen en el inspector dentro de Scene.
         _sceneGameObjects = scene.GetRootGameObjects();
 
     }
 
+    //Asignamos los ids a todos los GameObjects y Components de la escena
     private static void initGameObjectsAndComponents()
     {
+        //iniciamos el contador a 0
         _idIndex = 0;
 
+        //se va asignando GO a GO y en ellos componente a componente
         foreach(GameObject go in _sceneGameObjects)
         {
             GameObjectInfo goInfo = go.GetComponent<GameObjectInfo>();
@@ -64,9 +71,10 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
+    //Inicio y final del archivo .lua y asignacion de la informacion para la creacion del archivo .lua
     private static void saveDataIntoLuaFile()
     {
-
+        //Se hace uso de StringBuilder para una mayor flexibilidad con el espaciado
         StringBuilder sb = new StringBuilder();
 
         sb.AppendLine("Scene = {");
@@ -84,6 +92,7 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
+    //Anyade los datos iniciales de los GO y despues inicia la escritura de los datos de los componentes.
     private static string addGameObjectInfo(GameObject go)
     {
 
@@ -99,6 +108,7 @@ public class SaverManager : SearchableEditorWindow
 
         ComponentBase[] components = go.GetComponents<ComponentBase>();
 
+        //Recorrido de los componentes para la obtencion de la informacion especifica
         foreach (ComponentBase comp in components)
         {
             sb.AppendLine(getComponentInfo(comp));
@@ -108,16 +118,20 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
+    //Anyade la informacion de los componentes de un GO concreto
     private static string getComponentInfo(ComponentBase comp)
     {
 
         StringBuilder sb = new StringBuilder();
 
+        //Escritura de la informacion generica de los componentes
         sb.AppendLine("                {");
         sb.AppendLine($"                   className = {comp.getClassName()},");
         sb.AppendLine($"                   isEnable = {comp.getEnable()},");
         sb.AppendLine($"                   id = {comp.getId()},");
         sb.AppendLine($"                   initializationVariables = {{");
+
+        //Escritura de la informacion de los datos de inicializacion
         sb.AppendLine(GetInitialitationValues(comp));
         sb.AppendLine("                }");
         sb.AppendLine("            }");
@@ -126,18 +140,23 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
+    //Devuelve las variables de inicializacion de un componente concreto
     private static string GetInitialitationValues(object comp)
     {
-
+        //Tomamos el tipo del Componente que queramos guardar
         Type type = comp.GetType();
 
+        //Dado ese tipo nos creamos un FieldInfo[] que consta de todas las variables del tipo que cumplan las Flags establecidas
         FieldInfo[] initVariables = type.GetFields(BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy);
 
         StringBuilder sb = new StringBuilder();
 
+        //Recorremos las distintas variables para almacenar su informacion
         for (int i = 0; i < initVariables.Length; ++i)
         {
 
+            //Escribimos el nombre concreto de la variable, diferenciando de si hay que escribir el nombre de la recursion de un struct (sin salto de linea) o si viene de otra variable cualquiera (con
+            //salto de linea)
             if (type.IsValueType && !type.IsPrimitive && !type.IsEnum)
             {
                 sb.Append($"{{ name = {initVariables[i].Name}, values = ");
@@ -147,18 +166,28 @@ public class SaverManager : SearchableEditorWindow
                 sb.Append($"\n                    {{ name = {initVariables[i].Name}, values = ");
             }
 
+            //Segun el tipo que variable que estemos examinando, se almacenaran sus datos de una forma u otra. Se diferencia principalmente entre:
+            /**
+             * Tipos indexados: cualquier tipo que incluya un index para acceder a sus elementos (stack, array, vector, list...) 
+             * Tipos key/value: cualquier tipo que almacene sus elementos siguiendo el formato de key/value (map, unordered_map...)
+             * Structs: structs
+             * Resto de variables: resto de tipos, principalmente tratando los tipos basicos.
+             */
 
+            //Trato de tipos indexados
             if (initVariables[i].GetValue(comp) is IEnumerable && !(initVariables[i].GetValue(comp) is string))
             {
+                //se castea el valor a un array
                 Array indexedVariable = (Array)initVariables[i].GetValue(comp);
 
                 GetValues(indexedVariable, sb, 0, indexedVariable.Length);
                 GetTypes(indexedVariable, sb, 0);
                  
             }
+            //Trato de tipos key/value
             else if (initVariables[i].FieldType.IsGenericType && initVariables[i].FieldType.GetGenericTypeDefinition() == typeof(SerializableDictionary<,>))
             {
-
+                //Primero se toma el valor del SerializableDictionary para asi aplicar de nuevo la reflexion, obteniendo la lista en su interior y asi poder iterar sobre ella
                 object serializableDict = initVariables[i].GetValue(comp);
 
                 Type dictType = serializableDict.GetType();
@@ -167,18 +196,21 @@ public class SaverManager : SearchableEditorWindow
 
                 object entriesList = entriesField.GetValue(serializableDict);
 
+                //Casteo de la lista tomada dentro de SerializableDictionary para que pueda ser tratada como tal
                 IList mapVariable = (IList)entriesList;
 
                 GetValues(mapVariable, sb, 0, mapVariable.Count);
                 GetTypes(mapVariable, sb, 0);
 
             }
+            //Structs
             else if (initVariables[i].FieldType.IsValueType && !initVariables[i].FieldType.IsPrimitive && !initVariables[i].FieldType.IsEnum)
             {
-
+                //Se usa la recursion llamando a este mismo metodo para declarar las variables dentro de este.
                 sb.Append("{ " + GetInitialitationValues(initVariables[i].GetValue(comp)) + " }, type0 = struct ");
 
             }
+            //Tipos basicos
             else
             {
 
@@ -186,6 +218,7 @@ public class SaverManager : SearchableEditorWindow
                    
             }
 
+            //Ultima llave para cerrar, dependiendo de si aun quedan elementos que tratar se pone coma al final o no
             if (initVariables.Length - 1 == i)
             {
                 sb.Append("}");
@@ -202,11 +235,13 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
+    //Se almacenan los datos de las variables tomadas mediante reflexion. Dependiendo del tipo de value se almacenan de una forma u otra 
     private static void GetValues(object value, StringBuilder sb, int index, int length)
     {
-
+        //Bool que indica si nos encontramos ante el ultimo elemento de la iteracion, usado principalmente por tipos indexados y tipos key/value
         bool lastElement = index == length - 1;
 
+        //Se comprueba si el value es una lista para recorrer y tomar el valor de sus elementos
         if (value.GetType().IsGenericType && value.GetType().GetGenericTypeDefinition() == typeof(List<>))
         {
 
@@ -234,6 +269,7 @@ public class SaverManager : SearchableEditorWindow
             }
 
         }
+        //Se comprueba en su defecto si el valor es un IEnumerable en cuyo caso se tratara como un array para iterar y obtener la informacion de sus elementos
         else if (value is IEnumerable enumerables && !(value is string))
         {
 
@@ -261,11 +297,13 @@ public class SaverManager : SearchableEditorWindow
             }
 
         }
+        //Se trata como un tipo basico o PairKeyValue
         else
         {
             
             Type type = value.GetType();
 
+            //Si el valor es un PairKeyValue se devuelve su valor incluyendo la key y el value
             if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(PairKeyValue<,>)) {
 
                 var keyMapField = type.GetField("_key");
@@ -293,6 +331,7 @@ public class SaverManager : SearchableEditorWindow
                 }
 
             }
+            //En caso de ser un tipo basico solo se devuelve su valor
             else
             {
                 if (!lastElement)
@@ -311,9 +350,12 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
+    //Nos devuelve la informacion de los tipos que conforman la variable adquirida de la reflexion
     private static void GetTypes(object value, StringBuilder sb, int index)
     {
 
+        //Si el valor es una lista se toma como el que valor pasado pertenecia al SerializableDictionary y por tanto es un map. Tras esto se saca el valor de su primer elemento ya
+        //que todos tendran el mismo
         if (value.GetType().IsGenericType && value.GetType().GetGenericTypeDefinition() == typeof(List<>))
         {
 
@@ -324,6 +366,7 @@ public class SaverManager : SearchableEditorWindow
             GetTypes(indexedVariable[0], sb, ++index);
 
         }
+        //Si en un IEnumerable y no una lista se considera que el valor es un vector. Tras esto se obtiene el valor de su primer elemento ya que se considera que todos tendran el mismo.
         else if (value is IEnumerable enumerables && !(value is string))
         {
 
@@ -334,10 +377,12 @@ public class SaverManager : SearchableEditorWindow
             GetTypes(indexedVariable.GetValue(0), sb, ++index);
 
         }
+        //En caso de ser un basic value se escribe directamente su valor
         else
         {
             Type type = value.GetType();
 
+            //En casi de ser un PairKeyValue dicho valor se obtiene del value no del key
             if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(PairKeyValue<,>))
             {
 
@@ -357,6 +402,7 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
+    //Conversion de nombre del formato de systema de c# al diminutivo entendido y usado al programar en el lenguaje. Por ejemplo System.Single -> float.
     private static string FromSystemToCName(Type type)
     {
         //Hay tipos que no se asegura que vayan a ser utilizados ya que no hay una declaracion como tal en C#, en caso de que el usuario necesite si o si dichos 
@@ -389,6 +435,7 @@ public class SaverManager : SearchableEditorWindow
 
     }
 
+    //Devuelve un id basado en el contador global que almacena la clase
     public int getId()
     {
         int id = _idIndex;

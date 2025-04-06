@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
+//Componente de prueba para testear el SaverManager
 public class TestComponent : ComponentBase
 {
 

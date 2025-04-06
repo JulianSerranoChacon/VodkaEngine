@@ -2,21 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+//Clase base de la que deben heredar todos los componentes. Esta incluye las variables y metodos principales de dichos Componentes.
 public class ComponentBase : MonoBehaviour
 {
 
-    //Posiblemente haya que ampliarlo para poner el nombre completo
+    //VDK de la cual proviene dicho componente. La mayoria son vdk_basic_components, por lo que se pone por defecto.
     [SerializeField]
     private string vdk_type = "vdk_basic_components";
 
+    //Nombre de la clase del componente, esto incluye class + el modulo del que viene + nombre del Componente.
     private string _className;
 
+    //Indica si el componente esta activo al iniciar la escena o no.
     private bool _isEnable;
 
+    //Id del componente mediante el cual se manejaran todas las referencias a este.
     private int _id;
 
-
-
+    //Metodo virtual de inicializacion de los componentes. Inicializa las variables tomando los datos del propio componente de Unity, a excepcion del id que debe ser pasado.
     public virtual void initData(int id)
     {
 
@@ -26,16 +29,19 @@ public class ComponentBase : MonoBehaviour
 
     }
 
+    //Devuelve el nombre de clase del componente
     public string getClassName()
     {
         return _className;
     }
 
+    //Devuelve si el componente esta activado o no
     public bool getEnable()
     {
         return _isEnable;
     }
 
+    //Devuelve el Id del componente
     public int getId()
     {
         return _id;
