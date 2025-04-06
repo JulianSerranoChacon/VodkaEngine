@@ -20,7 +20,6 @@
 namespace vdk_debug
 {
 
-VDK_API void helloDebug();
 
 inline std::string consColor(int id)
 {
@@ -52,6 +51,8 @@ inline void error(const std::string &msg,
     std::cout << consColor(91) << "[ERROR]" << location.function_name() << ": " << consColor(0)
               << msg << "\n";
 }
+
+    void helloBro();
 
 } // namespace vdk_debug
 
