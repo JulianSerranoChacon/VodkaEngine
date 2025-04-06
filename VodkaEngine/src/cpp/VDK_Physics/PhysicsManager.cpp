@@ -159,6 +159,7 @@ VDK_API void vdk_physics::PhysicsManager::createPhysicScene(const SceneId& id)
 	sceneDesc.cpuDispatcher = _dispatcher;
 	//sceneDesc.filterShader = physx::PxDefaultSimulationFilterShader;
 	sceneDesc.filterShader = customFilterShader;
+	sceneDesc.flags |= physx::PxSceneFlag::eENABLE_CCD;
 	// sceneDesc.simulationEventCallback = &gContactReportCallback;
 	physx::PxScene* scene = _physics->createScene(sceneDesc);
 	scene->setSimulationEventCallback( this );

@@ -14,7 +14,7 @@ Scene = {
                     isEnable = true,
                     id = 0,
                     initializationVariables = {
-                        { name = "position", value = {0, 10.0, 0}, type0 = "vector", type1= "float" }
+                        { name = "position", value = {0, 1000.0, 0}, type0 = "vector", type1= "float" }
                     }
                 },
                 {
@@ -43,7 +43,7 @@ Scene = {
                     id = 2, --Identificador unico componente
     
                     initializationVariables = {
-                        trigger = {name = "isTrigger", value = true, type0 = "bool"},
+                        trigger = {name = "isTrigger", value = false, type0 = "bool"},
 
                         shape = {
                             name = "shapeData", 
@@ -76,8 +76,10 @@ Scene = {
                     initializationVariables = {
                         
                         float = {name = "mass", value = 20.0, type0 = "float"},
-                        int = {name = "myBodyType", value = 0, type0 = "int"} --0 es Dinamico, cualquier otro valor es Estatico
-    
+                        int = {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
+                        damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
+
                     }
                 }
     
@@ -157,7 +159,9 @@ Scene = {
                     initializationVariables = {
                         
                         float = {name = "mass", value = 20.0, type0 = "float"},
-                        int = {name = "myBodyType", value = 1, type0 = "int"} --0 es Dinamico, cualquier otro valor es Estatico
+                        int = {name = "myBodyType", value = 1, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
+                        damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
     
                     }
                 }

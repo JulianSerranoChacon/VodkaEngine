@@ -26,9 +26,13 @@ void vdk_physics::RigidBody::update()
 	vdk_debug::log( "x: " + std::to_string( v.x ) +
 					" y: " + std::to_string( v.y ) +
 					" z: " + std::to_string( v.z ));
+	physx::PxQuat r = _mActor->getGlobalPose().q;
+	vdk_debug::log("Rx: " + std::to_string(r.x) +
+		" Ry: " + std::to_string(r.y) +
+		" Rz: " + std::to_string(r.z));
 }
 
-void vdk_physics::RigidBody::createRigidBody( RigidBodyType type, float mass )
+void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD)
 {
 	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
 
@@ -41,12 +45,20 @@ void vdk_physics::RigidBody::createRigidBody( RigidBodyType type, float mass )
 	case RigidBodyType::DYNAMIC: {
 		phMan->setDynamicBody( getGameObject()->getComponent<vdk_physics::Collider>()->_mActor );
 		_mActor = getGameObject()->getComponent<vdk_physics::Collider>()->_mActor;
+
 		setMass(mass);
 		physx::PxRigidBodyExt::updateMassAndInertia( *static_cast<physx::PxRigidDynamic*>(_mActor), 0.15 );
+		static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
+
+		if (useDamping)
+			static_cast<physx::PxRigidDynamic*>(_mActor)->setLinearDamping(dampingD);
 		//setVelocity({ 1,0,0 });
-		//addForce({ 10000,0,0 });
+		//addForce({ 100,0,0 });
 		/*freezeMovement(true, vdk_physics::PhysicAxes::X);
 		freezeMovement(false, vdk_physics::PhysicAxes::X);*/
+		
+		//freezeRotation(true, vdk_physics::PhysicAxes::Z);
+		//freezeRotation(false, vdk_physics::PhysicAxes::Z);
 		break;
 	}
 	case RigidBodyType::STATIC: {
@@ -66,9 +78,13 @@ void vdk_physics::RigidBody::initSerializedFields(
 
 	int type = std::get<int>( map.at( "myBodyType" ).getBasicValue().value() );
 
+	bool useDamping = std::get<bool>(map.at("useDamping").getBasicValue().value());
+
+	float damping = std::get<float>(map.at("damping").getBasicValue().value());
+
 	RigidBodyType rbType = (RigidBodyType)type;
 
-	createRigidBody( rbType, mass );
+	createRigidBody( rbType, mass, useDamping, damping );
 }
 
 

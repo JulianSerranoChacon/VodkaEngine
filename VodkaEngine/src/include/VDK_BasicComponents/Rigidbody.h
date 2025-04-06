@@ -36,7 +36,9 @@ enum class RigidBodyType;
  * id = ---,
  * initializationVariables = {
  *      float = {name = "mass", value = 20.0, type0 = "float"},
- *      int = {name = "myBodyType", value = 0, type0 = "int"} --0 es Dinamico, cualquier otro valor es Estatico
+ *      int = {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+ *      canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
+ *      damping = {name = "damping", value = 0.98, type0 = "float"}
  * }
  * ```
  *
@@ -54,8 +56,10 @@ public:
      * Concretamente coge el PXRigidActor del Collider como referencia y hace las modificaciones necesarias.
      * @param type Tipo de cuerpo que sera el RigidBody, si es DYNAMIC o STATIC
      * @param mass Valor de la masa que será aplicado si el RigidBody va a ser DYNAMIC
+     * @param useDamping Valor que determinara si aplicar o no el damping, cuando el RigidBody vaya a ser DYNAMIC
+     * @param dampingD Valor del damping que será aplicado si el RigidBody va a ser DYNAMIC para controlar mejor la velocidad a gusto
      */
-    void createRigidBody(RigidBodyType type, float mass);
+    void createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD);
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
