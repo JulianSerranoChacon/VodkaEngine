@@ -60,6 +60,9 @@ public:
 	VDK_API Scene();
 	VDK_API ~Scene();
 
+
+	VDK_API Scene(const Scene& other);
+
 	/*
 	EXPLICACION de para que queremos las listas de componentes en cada caso
 

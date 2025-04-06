@@ -74,6 +74,16 @@ namespace vdk_EC {
 
 	}
 
+	//constructor por copia
+	Scene::Scene(const Scene& other)
+	{
+		//TODO: implementar constructor por copia para copia de escenas cargadas
+
+
+	}
+
+
+
 #pragma endregion
 
 #pragma region Metodos auxiliares compType/compData

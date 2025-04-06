@@ -169,6 +169,8 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 		}
 
 	}
+
+	//cerrar las MV de lua
     lua_close(prefabsL);
 	lua_close(L);
 

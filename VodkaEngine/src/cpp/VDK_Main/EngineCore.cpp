@@ -15,6 +15,12 @@
 #include "VDK_Utils/VdkException.h"
 
 
+using namespace vdk_render;
+using namespace vdk_EC;
+
+using std::string;
+
+
 namespace vdk_main
 {
 
@@ -229,42 +235,113 @@ void EngineCore::freeModules()
 
 void EngineCore::freeScenes()
 {
+    //TODO: liberar escenas cargadas
+
+
     vdk_debug::log("deleting scenes..");
-    for(auto &pair : _scenes)
+    for(auto &pair : _activeScenes)
     {
         vdk_debug::log("deleting scene" + pair.second->_name);
         delete pair.second; // Libera el objeto en memoria
     }
-    _scenes.clear();
+    _activeScenes.clear();
     vdk_debug::log("scenes deleted\n");
 }
 
 void EngineCore::loadScene(std::string sceneName)
 {
-    //_toLoadScenes.push_back(sceneName);
+    //si la escena ya figura como cargada, no hacemos nada
+    if (_loadedScenes.find(sceneName) != _loadedScenes.end()) {
+        return;
+    }
 
-    std::string sceneFile = _configData["scenesPath"] + sceneName;
-    std::string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
+    //TODO: cambiar SceneCreator para que no necesite la ruta de prefabs
+    //TODO: gestion de errores si no se encuentran las rutas de escenas o prefabs
 
-    vdk_scene_loader::SceneCreator sceneCreator =
-        vdk_scene_loader::SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
 
-    vdk_EC::Scene *scene;
+    //obtener rutas de escenas y prefabs
+    string sceneFile = _configData["scenesPath"] + sceneName;
+    string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
 
-    scene = sceneCreator.createScene();
+    //crear un scene creator con las rutas
+    SceneCreator* sceneCreator =  new SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
+
+    //creamos la escena
+    Scene* scene = sceneCreator->createScene();
+    scene->_name = sceneName;
+
 
     // TODO: agregar escena de fisicas
 
-    sceneCreator.initializeScene();
 
-    scene->_name = sceneName;
+    //llamamos al initSerialized fields de los componentes
+    sceneCreator->initializeScene();
 
-    _scenes.insert({sceneName, scene});
+    //borramos el scene creator
+    delete sceneCreator;
 
-    // inicializar la escena
-    awakeComponentsInScene(scene);
-    startComponentsInScene(scene);
-    enableComponentsInScene(scene);
+    //agregamos la escena como cargada
+    _loadedScenes.insert({ sceneName, scene });
+
+}
+
+void EngineCore::activeScene(std::string sceneName, bool useLoaded)
+{
+    //TODO: gestion de desactivar y activar en el mismo frame
+
+    //si la escena ya estaba activa ,  no hacemos nada
+    if (_activeScenes.find(sceneName) != _activeScenes.end()) {
+
+        return;
+    }
+
+    auto it = _loadedScenes.find(sceneName);
+
+    //si la escena ya estaba cargada
+    if (it != _loadedScenes.end()) {
+
+        //la nueva escena que va a ser activada
+        Scene* newScene;
+
+        //si se ha indicado que se use la escena cargada, usamos directamente la cargada
+        if (useLoaded) {
+
+            newScene = it->second;
+
+            //la escena deja de figurar como cargada
+            _loadedScenes.erase(it);
+        }
+        else { // si no,  se hace una copia de la escena cargada
+
+            Scene* originalScene = it->second;
+
+            //TODO: implementar constructor por copia de la escena para garantizar que funciona correctamente
+
+            //llamamos al constructor por copia de la escena
+            newScene = new Scene(*originalScene);
+        }
+
+        //en cualquier caso, inicializamos los componentes e insertamos la escena 
+
+        //llamar al awake/start/onEnable de todos los componentes de la escena
+        awakeComponentsInScene(newScene);
+        startComponentsInScene(newScene);
+        enableComponentsInScene(newScene);
+
+        //agregamos la escena a la lista de escenas que tienen que ser activadas
+        _toActiveScenes.insert({ newScene });
+
+    }
+    else { // si la escena no estaba cargada 
+
+        //llamamos a loadScene para que cargue la escena en memoria
+        loadScene(sceneName);
+
+        //TODO: CUIDADO, esto puede causar recursion infinita si no se manejan bien los errores 
+
+        //llamamos a este mismo metodo con useLoaded = true, para que active la escena
+        activeScene(sceneName, true);
+    }
 
 }
 
@@ -279,7 +356,7 @@ void EngineCore::handleEvents()
 void EngineCore::update()
 {
     // llamar al update de todas las escenas
-    for(auto &it : _scenes)
+    for(auto &it : _activeScenes)
     {
         updateScene(it.second);
     }
@@ -288,7 +365,7 @@ void EngineCore::update()
 void EngineCore::lateUpdate()
 {
     // llamar al update de todas las escenas
-    for(auto &it : _scenes)
+    for(auto &it : _activeScenes)
     {
         lateUpdateScene(it.second);
     }
@@ -297,13 +374,13 @@ void EngineCore::lateUpdate()
 void EngineCore::fixedUpdate()
 {
     // llamar al fixedUpdate de todas las escenas
-    for(auto &it : _scenes)
+    for(auto &it : _activeScenes)
     {
         fixedUpdateScene(it.second);
     }
 
     // llamar al update de todos los componentes de PHYSICS
-    for(auto &it : _scenes)
+    for(auto &it : _activeScenes)
     {
         updatePhysicsComponentsInScene(it.second);
     }
@@ -314,14 +391,14 @@ void EngineCore::fixedUpdate()
 void EngineCore::render()
 {
     // llamar al render de todas las escenas
-    for(auto &it : _scenes)
+    for(auto &it : _activeScenes)
     {
         // llamar al update de todos los componentes RENDER
         renderScene(it.second);
     }
 
     // llamar al update de todos los componentes UI
-    for(auto &it : _scenes)
+    for(auto &it : _activeScenes)
     {
         // llamar al update de todos los componentes RENDER
         renderUIScene(it.second);
@@ -336,17 +413,17 @@ void EngineCore::refresh()
 {
 
     // agregar nuevos componentes
-    for(auto &it : _scenes)
+    for(auto &it : _activeScenes)
     {
         addComponentsInScene(it.second);
     }
     // eliminar componentes
-    for(auto &it : _scenes)
+    for(auto &it : _activeScenes)
     {
         deleteComponentsInScene(it.second);
     }
     // cambiar de listas los componentes
-    for(auto &it : _scenes)
+    for(auto &it : _activeScenes)
     {
         changeComponentsEnableStateInScene(it.second);
     }
@@ -476,6 +553,7 @@ void EngineCore::changeComponentsEnableStateInScene(vdk_EC::Scene *scene)
 
 void EngineCore::changeScenes()
 {
+    //TODO: descargar escenas
 }
 
 void EngineCore::awakeComponentsInScene(vdk_EC::Scene *scene)
@@ -509,7 +587,7 @@ void EngineCore::enableComponentsInScene(vdk_EC::Scene *scene)
 
         for(auto &c : list.newComponents)
         {
-
+            //solo llamamos al on enable si corresponde
             if(c->isEnabled() && c->getGameObject()->isActive() &&
                c->getGameObject()->isActiveInHierarchy())
             {

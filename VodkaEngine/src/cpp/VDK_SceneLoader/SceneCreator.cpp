@@ -91,7 +91,6 @@ void vdk_scene_loader::SceneCreator::componetsInitialitation()
 
     for(auto info : _infoObjectsMap)
     {
-
         _currentScene->initComponent(info.second.first, info.second.second);
     }
     vdk_debug::log("inicializacion sin problemas");

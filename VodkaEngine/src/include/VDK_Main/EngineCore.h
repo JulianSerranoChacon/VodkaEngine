@@ -33,6 +33,14 @@
 #include <VDK_Utils/checkML.h>
 
 
+
+namespace vdk_scene_loader {
+
+class SceneCreator;
+
+}
+
+
 namespace vdk_main {
 
 
@@ -121,8 +129,8 @@ private:
 	/**
 	* @brief carga la escena en memoria, sin activarla ni lanzarla a ejecucion
 	* 
-	* Para cargar la escena, lee del fichero de escena, y crea la memoria necesaria, pero no llama a ninguna
-	* funcion (awake/start/onEnable) de los componentes
+	* Para cargar la escena, lee del fichero de escena, y crea la memoria necesaria, llama el initSerializedFields
+	* pero no llama a ninguna funcion (awake/start/onEnable) de los componentes
 	* 
 	* Solo carga la escena si la escena no esta ya cargada, en cualquier otro caso, no hace nada
 	* 
@@ -133,10 +141,12 @@ private:
 	/**
 	* @brief activa una escena, agregandola al bucle principal de ejecucion
 	* 
+	* Si la escena ya estaba activa, no hace nada
+	* 
 	* Si la escena ya estaba cargada en memoria, y useLoaded esta activo, se usara la escena cargada directamente 
 	* y la escena dejara de figurar como que esta cargada (se evita leer del fichero de escena y copiar memoria)
 	* 
-	* Si la escena ya estaba cargadda en memoria, y useLoaded no esta activo, se hara una copia de la escena cargada
+	* Si la escena ya estaba cargada en memoria, y useLoaded no esta activo, se hara una copia de la escena cargada
 	* y sera la copia la que se lance a ejecucion, la escena seguira figurando como cargada (se evita leer del ficheor de escena)
 	* 
 	* Si la escena no estaba cargada en memoria, se ignora useLoaded, y se carga y activa la escena , leyendo del fichero de escena
@@ -264,8 +274,6 @@ private:
 	
 	*/
 
-	//nombre/escena
-	std::unordered_map<std::string,vdk_EC::Scene*> _scenes;
 
 	//escenas activas
 	std::unordered_map<std::string,vdk_EC::Scene*> _activeScenes;
@@ -273,11 +281,14 @@ private:
 	//escenas cargadas en memoria , listas para activar en cualquier momento
 	std::unordered_map<std::string,vdk_EC::Scene*> _loadedScenes;
 
+	//lista de scene creators para las escenas cargadas
+	std::unordered_map<std::string,vdk_scene_loader::SceneCreator*> _scenesCreators;
 
-	//nombres de escenas que deben ser cargadas o descargadas
+	//nombres de escenas que deben ser activadas o desactivadas
 	//set para evitar repeticiones
-	std::set<std::string> _toUnloadScenes;
-	std::set<std::string> _toLoadScenes;
+	//solo guardamos el puntero a scene porque la escenas ya tienen el nombre
+	std::set<vdk_EC::Scene*> _toDesactiveScenes;
+	std::set<vdk_EC::Scene*> _toActiveScenes;
 
 
 
