@@ -399,19 +399,53 @@ public static class OgreMesh2UnityMesh
         }
     }
 
-        private static string GetOgreConverterPath()
+private static string GetOgreConverterPath()
+{
+    // Define the default path where the converter is expected to be
+    string ogreConverterPath = Path.Combine(Application.dataPath, "Editor/OgreXMLConverter", "OgreXMLConverter.exe");
+    
+    // Check if the converter exists at the default path
+    if (File.Exists(ogreConverterPath))
     {
-        string ogreConverterPath = Path.Combine(Application.dataPath, "Editor/OgreXMLConverter", "OgreXMLConverter.exe");
+        return ogreConverterPath;  // Return the path if the converter exists
+    }
+    else
+    {
+        // Show a window to the user to either select the Ogre Converter or download it
         
-        if (File.Exists(ogreConverterPath))
+        // Ask the user if they want to select the converter manually
+        bool userWantsToSelect = EditorUtility.DisplayDialog(
+            "OgreXMLConverter.exe Not Found",
+            "OgreXMLConverter.exe was not found. Would you like to select it manually or download it?",
+            "Select Converter",
+            "Download"
+        );
+
+        // If the user wants to select the converter manually
+        if (userWantsToSelect)
         {
-            return ogreConverterPath;
+            string selectedPath = EditorUtility.OpenFilePanel("Select OgreXMLConverter.exe", "", "exe");
+            
+            // Check if the user selected a file
+            if (!string.IsNullOrEmpty(selectedPath) && File.Exists(selectedPath))
+            {
+                return selectedPath;  // Return the selected file path
+            }
+            else
+            {
+                // If no valid file was selected, return null
+                UnityEngine.Debug.LogError("No valid file selected.");
+                return null;
+            }
         }
         else
         {
-            UnityEngine.Debug.LogError("OgreXMLConverter.exe not found in the expected path: " + ogreConverterPath);
-            return null;
+            // If the user wants to download the converter, open a web browser to the download page
+            Application.OpenURL("https://www.ogre3d.org/download/sdk/sdk-ogre");
+            return null;  // Return null, as the user has to download manually
         }
     }
+}
+
 
 }
