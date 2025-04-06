@@ -22,7 +22,7 @@ public class VDKSoundEmitterEditor : Editor
         labelStyle.normal.textColor = Color.white;
         labelStyle.fontStyle = FontStyle.Bold;
 
-        EditorGUILayout.LabelField("Audio Clip", labelStyle, GUILayout.Width(EditorGUIUtility.labelWidth - 4));
+        EditorGUILayout.LabelField("Archivo de Audio", labelStyle, GUILayout.Width(EditorGUIUtility.labelWidth - 4));
         EditorGUILayout.SelectableLabel(emitter.audioClip, EditorStyles.textField, GUILayout.Height(EditorGUIUtility.singleLineHeight));
         
         if (GUILayout.Button("Buscar...", GUILayout.Width(80)))
