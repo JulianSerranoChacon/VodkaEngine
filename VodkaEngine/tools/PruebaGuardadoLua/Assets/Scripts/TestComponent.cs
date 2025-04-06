@@ -6,13 +6,13 @@ using System;
 public class TestComponent : ComponentBase
 {
 
-    public float position = 0;
+    //public float position = 0;
 
-    public double scale = 34.67;
+    //public double scale = 34.67;
 
     public float[][] testVector = { new float[] { 10, 15 }, new float[] { 45, 50 }, new float[] { 6, 11 } };
 
-    public string hola = "Hola";
+    //public string hola = "Hola";
 
     public SerializableDictionary<string, float> testMap;
 

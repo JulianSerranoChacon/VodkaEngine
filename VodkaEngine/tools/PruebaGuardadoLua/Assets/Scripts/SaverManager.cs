@@ -131,8 +131,6 @@ public class SaverManager : SearchableEditorWindow
 
         Type type = comp.GetType();
 
-        Debug.Log(type.FullName);
-
         FieldInfo[] initVariables = type.GetFields(BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy);
 
         StringBuilder sb = new StringBuilder();
@@ -153,21 +151,27 @@ public class SaverManager : SearchableEditorWindow
             if (initVariables[i].GetValue(comp) is IEnumerable && !(initVariables[i].GetValue(comp) is string))
             {
                 Array indexedVariable = (Array)initVariables[i].GetValue(comp);
+         
+                GetValuesFromVector(indexedVariable, sb, 0, indexedVariable.Length);
+                GetTypesFromVector(indexedVariable, sb, 0);
+                 
+            }
+            else if (initVariables[i].FieldType.IsGenericType && initVariables[i].FieldType.GetGenericTypeDefinition() == typeof(SerializableDictionary<,>))
+            {
 
-                Debug.Log(indexedVariable.GetValue(0));
-                Debug.Log($"Campo: {initVariables[i].Name}, Tipo: {initVariables[i].FieldType}, Valor: {initVariables[i].GetValue(comp)}");
+                object serializableDict = initVariables[i].GetValue(comp);
 
-                if (indexedVariable.GetValue(0).GetType().IsGenericType)
-                {
-                    GetValuesFromMap(indexedVariable, sb, 0, indexedVariable.Length);
-                }
-                else
-                {         
-                    GetValuesFromVector(indexedVariable, sb, 0, indexedVariable.Length);
+                Type dictType = serializableDict.GetType();
 
-                    GetTypesFromVector(indexedVariable, sb, 0);
-                }
-                
+                FieldInfo entriesField = dictType.GetField("entries", BindingFlags.NonPublic | BindingFlags.Instance);
+
+                object entriesList = entriesField.GetValue(serializableDict);
+
+                IList mapVariable = (IList)entriesList;
+
+                GetValuesFromMap(mapVariable, sb, 0, mapVariable.Count);
+                GetTypesFromMap(mapVariable, sb, 0);
+
             }
             else if (initVariables[i].FieldType.IsValueType && !initVariables[i].FieldType.IsPrimitive && !initVariables[i].FieldType.IsEnum)
             {
@@ -251,54 +255,57 @@ public class SaverManager : SearchableEditorWindow
 
         bool lastElement = index == length - 1;
 
-        if (value is IEnumerable enumerables && !(value is string))
+        if (value.GetType().IsGenericType && value.GetType().GetGenericTypeDefinition() == typeof(List<>))
         {
 
-            Array indexedVariable = (Array)value;
+            IList mapVariable = (IList)value;
 
             index = 0;
 
             sb.Append("{");
 
-            foreach (object val in indexedVariable)
+            foreach (object val in mapVariable)
             {
 
-                GetValuesFromVector(val, sb, index, indexedVariable.Length);
+                GetValuesFromMap(val, sb, index, mapVariable.Count);
 
                 index += 1;
             }
 
-            if (!lastElement)
-            {
-                sb.Append("}, ");
-            }
-            else
-            {
-                sb.Append("} ");
-            }
-
-
         }
         else
         {
-            //if(value is  pair)
-            //{
+            
+            Type type = value.GetType();
 
-            //    if (!lastElement)
-            //    {
-            //        sb.Append($"{{ name = {pair.getKey().ToString()}, value {pair.getValue().ToString()} }}, ");
-            //    }
-            //    else
-            //    {
-            //        sb.Append($"{{ name = {pair.getKey().ToString()}, value {pair.getValue().ToString()} }}");
-            //    }
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(PairKeyValue<,>)) {
 
-            //}
-            //else
-            //{
-            //    //TO DO excepcion formato map incorrecto
-            //}
+                var keyMapField = type.GetField("_key");
+                var valueMapField = type.GetField("_value");
 
+                object keyMap = keyMapField.GetValue(value);
+                object valueMap = valueMapField.GetValue(value);
+
+                if (!lastElement)
+                {
+                    sb.Append($"{{ name = {keyMap.ToString()}, value = {valueMap.ToString()}");
+                }
+                else
+                {
+                    sb.Append($"{{ name = {keyMap.ToString()}, value = {valueMap.ToString()}");
+                }
+
+            }   
+
+        }
+
+        if (!lastElement)
+        {
+            sb.Append("}, ");
+        }
+        else
+        {
+            sb.Append("} ");
         }
 
     }
@@ -319,6 +326,39 @@ public class SaverManager : SearchableEditorWindow
         else
         {
             sb.Append($"type{index} = {FromSystemToCName(value.GetType())} ");
+        }
+
+    }
+
+    private static void GetTypesFromMap(object value, StringBuilder sb, int index)
+    {
+
+        if (value.GetType().IsGenericType && value.GetType().GetGenericTypeDefinition() == typeof(List<>))
+        {
+
+            sb.Append($"type{index} = map, ");
+
+            IList indexedVariable = (IList)value;
+
+            GetTypesFromMap(indexedVariable[0], sb, ++index);
+
+        }
+        else
+        {
+            Type type = value.GetType();
+
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(PairKeyValue<,>))
+            {
+
+                var valueMapField = type.GetField("_value");
+
+                object valueMap = valueMapField.GetValue(value);
+
+                sb.Append($"type{index} = {FromSystemToCName(valueMap.GetType())} ");
+
+            }
+
+            
         }
 
     }
