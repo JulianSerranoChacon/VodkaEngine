@@ -20,7 +20,7 @@ var searchData=
   ['setenabled_17',['setEnabled',['../d1/d2e/classvdk__EC_1_1Component.html#af65dfcbf577413caf17a94906e709cd3',1,'vdk_EC::Component']]],
   ['setkeyaxis_18',['setKeyAxis',['../db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b',1,'vdk_input::Action']]],
   ['setlighttype_19',['setLightType',['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a8ee462e74bfd2993a77c8e69a21adab0',1,'vdk_basic_components::LightComponent']]],
-  ['setmaterial_20',['SetMaterial',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a536e198798b9ea605fa2e94ba17c8ba6',1,'vdk_basic_components::RenderObject']]],
+  ['setmaterial_20',['SetMaterial',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a0563c2f1a841567d309a9b3318ac26d7',1,'vdk_basic_components::RenderObject']]],
   ['setrelativeposition_21',['setRelativePosition',['../d0/d5b/classvdk__EC_1_1Transform.html#a7b5a1a73e92ff7dc5bb5ab249f4b489f',1,'vdk_EC::Transform']]],
   ['setrelativerotation_22',['setRelativeRotation',['../d0/d5b/classvdk__EC_1_1Transform.html#ace903e5d184c95da8c87d2f27dca051e',1,'vdk_EC::Transform']]],
   ['setrelativescale_23',['setRelativeScale',['../d0/d5b/classvdk__EC_1_1Transform.html#aa8dc4d3f945eba48867b3393e15b6c27',1,'vdk_EC::Transform']]],
