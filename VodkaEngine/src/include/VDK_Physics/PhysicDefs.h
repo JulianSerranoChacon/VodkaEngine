@@ -23,7 +23,7 @@ inline physx::PxVec3 toPxVec(const vdk_Utils::Vektor3 &vec)
 }
 
 inline physx::PxQuat toPxQuat(const vdk_Utils::Katernion &quat) {
-    return quat.toPhysixQuat();
+    return   physx::PxQuat();// quat.toPhysixQuat();
 }
 
 inline vdk_Utils::Vektor3 toVektor(const physx::PxVec3& vec)

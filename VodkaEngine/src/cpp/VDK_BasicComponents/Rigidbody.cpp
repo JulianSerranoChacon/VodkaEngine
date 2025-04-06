@@ -10,6 +10,8 @@
 #include "Collider.h"
 #include "DebugMain.h"
 
+#include <cassert>
+
 vdk_physics::RigidBody::RigidBody() : Component()
 {
 	_bodyType = vdk_physics::RigidBodyType::DYNAMIC;

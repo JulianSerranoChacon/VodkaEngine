@@ -3,7 +3,7 @@
 #define RIGIDBODY_H
 
 // incluir macros de exportacion/importacion
-#include <foundation/PxVec3.h>
+#include <foundation/PxVec3.h> 
 
 #include "VDK_EC/Component.h"
 #include "VDK_Physics/PhysicDefs.h"

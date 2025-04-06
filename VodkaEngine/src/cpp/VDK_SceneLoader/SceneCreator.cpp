@@ -6,7 +6,7 @@
 #include "VDK_EC/GameObject.h"
 #include "VDK_EC/Scene.h"
 
-#include "VDK_Utils/checkML.h"
+//#include "VDK_Utils/checkML.h"
 
 vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute) : 
 	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute) {
