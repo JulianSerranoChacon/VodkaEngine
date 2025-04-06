@@ -167,8 +167,7 @@ var NAVTREEINDEX1 =
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html#aaa85a7f21c00ac4a4e005c4988172bcd":[5,0,5,2,1],
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html#abe196f128256ce3c46ae6fe91306a52d":[5,0,5,2,0],
 "dd/d7b/classvdk__render_1_1RenderManager.html":[5,0,4,0],
-"dd/d7b/classvdk__render_1_1RenderManager.html#a10d58463322910dfbb0e166c1331a33e":[5,0,4,0,10],
-"dd/d7b/classvdk__render_1_1RenderManager.html#a1db306a6d72dc00ad3eda49db8adfe7b":[5,0,4,0,11],
+"dd/d7b/classvdk__render_1_1RenderManager.html#a1db306a6d72dc00ad3eda49db8adfe7b":[5,0,4,0,10],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a":[5,0,4,0,3],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a2a071fb4caceada334524a99cb0c6462":[5,0,4,0,5],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a450443b645664eb94d572ecb1ce55259":[5,0,4,0,1],
@@ -178,7 +177,7 @@ var NAVTREEINDEX1 =
 "dd/d7b/classvdk__render_1_1RenderManager.html#aa436e8fb61f460b95f60df6af92155ba":[5,0,4,0,7],
 "dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d":[5,0,4,0,4],
 "dd/d7b/classvdk__render_1_1RenderManager.html#acc15cf4afbb93b81f0b28043f836e427":[5,0,4,0,9],
-"dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63":[5,0,4,0,12],
+"dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63":[5,0,4,0,11],
 "dd/d7b/classvdk__render_1_1RenderManager.html#ad6d031696c8e562a2490b6ae9b2625b8":[5,0,4,0,0],
 "dd/d7f/structvdk__basic__components_1_1RectLightParams.html":[5,0,0,5],
 "dd/d7f/structvdk__basic__components_1_1RectLightParams.html#a48083b65ac9a863566dc3e3fff09a5b4":[5,0,0,5,0],
@@ -249,5 +248,6 @@ var NAVTREEINDEX1 =
 "df/dd6/classvdk__basic__components_1_1RenderObject.html#a39dce076fd382d192033d9b7f1aa713c":[5,0,0,6,9],
 "df/dd6/classvdk__basic__components_1_1RenderObject.html#a44137bb65de2396875934e48a6ee5099":[5,0,0,6,13],
 "df/dd6/classvdk__basic__components_1_1RenderObject.html#a576175f76e03f3500424c9cf5e319bf4":[5,0,0,6,3],
-"df/dd6/classvdk__basic__components_1_1RenderObject.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97":[5,0,0,6,11]
+"df/dd6/classvdk__basic__components_1_1RenderObject.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97":[5,0,0,6,11],
+"df/dd6/classvdk__basic__components_1_1RenderObject.html#aa3e4f1d49f6e66504e214e51218bb276":[5,0,0,6,12]
 };
