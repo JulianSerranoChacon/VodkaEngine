@@ -85,13 +85,6 @@ public:
      */
     VDK_API void update();
 
-    /**
-     * @brief Devuelve un puntero a Action si existe una registrada con ese nombre
-     * si no devuelve nullptr
-     * @param name nombre de la acci�n
-     * @return Action con el name. En caso de no existir devuelve nullptr
-     */
-    VDK_API Action *getAction(const std::string &name);
 
     /**
      * @brief Enlaza una accion a una tecla indicado por key
@@ -159,7 +152,27 @@ public:
     VDK_API void unbindActionToFunc(const std::string &name,
                                     const vdk_input::Action::ActionCall &func);
 
+    /**
+     * @brief Determina y enlaza las teclas que se usaran para procesar el teclado como si fuera un
+     * joystick2D
+     * @param name nombre de la accion a enlazar
+     * @param up
+     * @param down
+     * @param left
+     * @param right
+     */
+    VDK_API void setKeyAxis(const std::string & name,SDL_Scancode up, SDL_Scancode down,
+                                               SDL_Scancode left, SDL_Scancode right);
+
 private:
+    /**
+     * @brief Devuelve un puntero a Action si existe una registrada con ese nombre
+     * si no devuelve nullptr
+     * @param name nombre de la acci�n
+     * @return Action con el name. En caso de no existir devuelve nullptr
+     */
+    VDK_API Action *getAction(const std::string &name);
+
     InputManager() = default;
     ~InputManager() = default;
 

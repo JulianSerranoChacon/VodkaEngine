@@ -151,7 +151,7 @@ public:
     Action *getAction(const std::string &name);
 
     /**
-     * @brief Anyade una accion a la lista de acciones del mapa
+     * @brief Agrega una accion a la lista de acciones del mapa
      * @param type Tipo de la accion
      * @param name Nombre de la accion
      * @return Puntero a la accion

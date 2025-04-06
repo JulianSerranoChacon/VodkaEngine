@@ -20,12 +20,7 @@ void registerComponents()
     vdk_input::InputManager* input = vdk_input::InputManager::getInstance();
 
     input->addAction(vdk_input::Action::eActionType::AXIS, "Move");
-    input->getAction("Move")->setKeyAxis(
-        SDL_SCANCODE_W, SDL_SCANCODE_S, SDL_SCANCODE_A, SDL_SCANCODE_D);
-    input->bindAction(SDL_SCANCODE_W, "Move");
-    input->bindAction(SDL_SCANCODE_S, "Move");
-    input->bindAction(SDL_SCANCODE_A, "Move");
-    input->bindAction(SDL_SCANCODE_D, "Move");
+    input->setKeyAxis("Move", SDL_SCANCODE_W, SDL_SCANCODE_S, SDL_SCANCODE_A, SDL_SCANCODE_D);
     input->bindAction(SDL_CONTROLLER_AXIS_LEFTX, "Move");
     input->bindAction(SDL_CONTROLLER_AXIS_LEFTY, "Move");
 

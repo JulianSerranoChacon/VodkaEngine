@@ -231,3 +231,22 @@ VDK_API void vdk_input::InputManager::unbindActionToFunc(const std::string &name
         vdk_debug::warning("Accion no encontrada no nay nada que desvincular");
     }
 }
+
+VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Scancode up,
+                                                 SDL_Scancode down, SDL_Scancode left,
+                                                 SDL_Scancode right)
+{
+    vdk_input::Action *act = getAction(name);
+
+    if(act != nullptr)
+    {
+        act->setKeyAxis(up, down, left, right);
+        _actionMap.bindAction(up,*act);
+        _actionMap.bindAction(down,*act);
+        _actionMap.bindAction(left,*act);
+        _actionMap.bindAction(right,*act);
+    } else
+    {
+        vdk_debug::warning("Accion no encontrada no nay nada que desvincular");
+    }
+}
