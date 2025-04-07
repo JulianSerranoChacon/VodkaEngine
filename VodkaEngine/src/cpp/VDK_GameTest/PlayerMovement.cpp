@@ -31,13 +31,15 @@ void PlayerMovement::onEnable()
 {
 
     bindInputActionToFunc("Move", &PlayerMovement::move, this);
-    _direction = new vdk_Utils::Vektor3(0, 0, 0);
+    if (_direction != nullptr)
+        _direction = new vdk_Utils::Vektor3();
+	*_direction = vdk_Utils::Vektor3(0, 0, 0);
 }
 
 void PlayerMovement::onDisable()
 {
     unbindInputActionToFunc("Move", &PlayerMovement::move, this);
-    delete _direction;
+    //delete _direction;
 }
 
 void PlayerMovement::awake()
@@ -57,7 +59,7 @@ void PlayerMovement::update()
 
 void PlayerMovement::onDestroy()
 {
-    delete _direction;
+	delete _direction;
 }
 
 void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
