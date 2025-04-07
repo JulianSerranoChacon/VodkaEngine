@@ -12,7 +12,7 @@
 #include <PxRigidActor.h>
 #include <PxScene.h>
 
-#include "DebugMain.h"
+#include "vdk_Debug/DebugMain.h"
 #include "RigidBody.h"
 #include "VDK_EC/GameObject.h"
 #include "VDK_Physics/PhysicsManager.h"
