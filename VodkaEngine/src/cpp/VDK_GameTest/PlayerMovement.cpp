@@ -31,7 +31,7 @@ void PlayerMovement::onEnable()
 {
 
     bindInputActionToFunc("Move", &PlayerMovement::move, this);
-    if (_direction != nullptr)
+    if (_direction == nullptr)
         _direction = new vdk_Utils::Vektor3();
 	*_direction = vdk_Utils::Vektor3(0, 0, 0);
 }
