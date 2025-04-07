@@ -2,6 +2,7 @@ var classvdk__Utils_1_1Vektor3 =
 [
     [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181", null ],
     [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html#afb01c2bcf1265e96f9f86dce3e474686", null ],
+    [ "~Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html#ad3931953362332a2e43a1b8fb8749828", null ],
     [ "angle", "d7/d49/classvdk__Utils_1_1Vektor3.html#aba5eff6f9ca7028c02d8955b5aee00a3", null ],
     [ "cross", "d7/d49/classvdk__Utils_1_1Vektor3.html#ab197cf34e474e6b983245d9cc2cc0b13", null ],
     [ "dot", "d7/d49/classvdk__Utils_1_1Vektor3.html#ac8c61bb27601b2e93e963319043d01ef", null ],
@@ -21,6 +22,7 @@ var classvdk__Utils_1_1Vektor3 =
     [ "operator-", "d7/d49/classvdk__Utils_1_1Vektor3.html#abb324dee3d35b61f6c74ea873755fde9", null ],
     [ "operator-", "d7/d49/classvdk__Utils_1_1Vektor3.html#aa6c68eeb2807a840fdc2f9f0a9580135", null ],
     [ "operator/", "d7/d49/classvdk__Utils_1_1Vektor3.html#a81fceb5413d52fead32415975430bc92", null ],
+    [ "operator=", "d7/d49/classvdk__Utils_1_1Vektor3.html#ac79c60040fb830fb32a28a539b4c8f31", null ],
     [ "operator=", "d7/d49/classvdk__Utils_1_1Vektor3.html#a84d8c7c8163a7695e591f94522f14d1d", null ],
     [ "operator=", "d7/d49/classvdk__Utils_1_1Vektor3.html#a7247be9648915391a0228038a1972681", null ],
     [ "operator==", "d7/d49/classvdk__Utils_1_1Vektor3.html#afc175d2b3374e503dbae9a3cd67dc21a", null ],

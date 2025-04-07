@@ -145,8 +145,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a67586f12c9792da11a4bdf60360d40e9",
-"db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a3930d1e8af0848833f4de0e0e9517dca"
+"d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md39",
+"df/d75/classvdk__EC_1_1Scene.html"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';

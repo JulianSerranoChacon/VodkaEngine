@@ -15,7 +15,6 @@ var classvdk__input_1_1InputManager =
     [ "init", "da/d0a/classvdk__input_1_1InputManager.html#a4836c91c2ccf262adc53fa934c8ae318", null ],
     [ "mouseTest", "da/d0a/classvdk__input_1_1InputManager.html#a5d1f9d10ece1e8d441f47b243b4be1ec", null ],
     [ "stickTest", "da/d0a/classvdk__input_1_1InputManager.html#a6466b1da6f90e7c64c266ba9c8be1cd6", null ],
-    [ "testMouse", "da/d0a/classvdk__input_1_1InputManager.html#a754bff6cb3b65af48bc6f6c077f7a1c3", null ],
     [ "testSound", "da/d0a/classvdk__input_1_1InputManager.html#abd9ae15d7640ff15cc7887191cafab8f", null ],
     [ "update", "da/d0a/classvdk__input_1_1InputManager.html#ac5c54df7ed3b930268c8d7752c101725", null ]
 ];

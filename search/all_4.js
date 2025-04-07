@@ -7,7 +7,6 @@ var searchData=
   ['destroycomponent_4',['destroyComponent',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#a91b97188aa234b1d4e51e726369621d1',1,'vdk_EC::ComponentFactory']]],
   ['distance_5',['distance',['../d4/dc8/group__Fisica.html#ga06f14a9abd47b91465f895d5259cdc1b',1,'vdk_physics::RaycastHitData']]],
   ['dot_6',['dot',['../d7/d49/classvdk__Utils_1_1Vektor3.html#ac8c61bb27601b2e93e963319043d01ef',1,'vdk_Utils::Vektor3']]],
-  ['down_7',['down',['../d2/d00/structvdk__input_1_1Action_1_1KeyAxis.html#a0ef5e67f26b698bd87b8e3348f927133',1,'vdk_input::Action::KeyAxis']]],
-  ['dynamic_8',['DYNAMIC',['../d4/dc8/group__Fisica.html#ggafa062a6a839a5127af1ec7ba30ab4585a0fcc90da4811c877ba9f9c12f7d60bc9',1,'vdk_physics']]],
-  ['dynamicfriction_9',['dynamicFriction',['../d4/dc8/group__Fisica.html#gafb417c8ad378fdffaa1b6e280152b9a7',1,'vdk_physics::MaterialData']]]
+  ['dynamic_7',['DYNAMIC',['../d4/dc8/group__Fisica.html#ggafa062a6a839a5127af1ec7ba30ab4585a0fcc90da4811c877ba9f9c12f7d60bc9',1,'vdk_physics']]],
+  ['dynamicfriction_8',['dynamicFriction',['../d4/dc8/group__Fisica.html#gafb417c8ad378fdffaa1b6e280152b9a7',1,'vdk_physics::MaterialData']]]
 ];

@@ -8,8 +8,7 @@ var searchData=
   ['serializerlua_5',['SerializerLua',['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html',1,'vdk_scene_loader']]],
   ['sgtechniqueresolverlistener_6',['SGTechniqueResolverListener',['../d9/d47/classSGTechniqueResolverListener.html',1,'']]],
   ['shapedata_7',['ShapeData',['../dc/db3/structvdk__physics_1_1ShapeData.html',1,'vdk_physics']]],
-  ['soundemitter_8',['SoundEmitter',['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html',1,'vdk_basic_components']]],
-  ['soundmanager_9',['SoundManager',['../d1/ddb/classvdk__sound_1_1SoundManager.html',1,'vdk_sound']]],
-  ['spotlightparams_10',['SpotLightParams',['../d0/d47/structvdk__basic__components_1_1SpotLightParams.html',1,'vdk_basic_components']]],
-  ['stickstatus_11',['StickStatus',['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html',1,'vdk_input::Action']]]
+  ['soundmanager_8',['SoundManager',['../d1/ddb/classvdk__sound_1_1SoundManager.html',1,'vdk_sound']]],
+  ['spotlightparams_9',['SpotLightParams',['../d0/d47/structvdk__basic__components_1_1SpotLightParams.html',1,'vdk_basic_components']]],
+  ['stickstatus_10',['StickStatus',['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html',1,'vdk_input::Action']]]
 ];

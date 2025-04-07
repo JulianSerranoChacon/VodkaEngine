@@ -125,8 +125,6 @@ Métodos públicos</h2></td></tr>
 <tr class="separator:aadc230b12c60db0c5e014fe45ab8f325"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abd9ae15d7640ff15cc7887191cafab8f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#abd9ae15d7640ff15cc7887191cafab8f">testSound</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;)</td></tr>
 <tr class="separator:abd9ae15d7640ff15cc7887191cafab8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a754bff6cb3b65af48bc6f6c077f7a1c3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a754bff6cb3b65af48bc6f6c077f7a1c3">testMouse</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;)</td></tr>
-<tr class="separator:a754bff6cb3b65af48bc6f6c077f7a1c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab62772b0ab6fa395b96b7ba7d5988271"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a> (SDL_Scancode key, const std::string &amp;name)</td></tr>
 <tr class="memdesc:ab62772b0ab6fa395b96b7ba7d5988271"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enlaza una accion a una tecla indicado por key.  <br /></td></tr>
 <tr class="separator:ab62772b0ab6fa395b96b7ba7d5988271"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -153,13 +151,11 @@ Métodos públicos estáticos</h2></td></tr>
 <tr class="memdesc:a4836c91c2ccf262adc53fa934c8ae318"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el sistema de Input.  <br /></td></tr>
 <tr class="separator:a4836c91c2ccf262adc53fa934c8ae318"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ae591df94fc66ccb85cbb6565368bca"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a5ae591df94fc66ccb85cbb6565368bca">close</a> ()</td></tr>
-<tr class="memdesc:a5ae591df94fc66ccb85cbb6565368bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cierra el sistema de Input.  <br /></td></tr>
 <tr class="separator:a5ae591df94fc66ccb85cbb6565368bca"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Clase encargada de gestionar todos los eventos de input. </p>
-<p>Inputs como el teclado, el raton o el mando se procesaran atraves de un <a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html" title="Relaciona entradas de input con acciones.">ActionMap</a> mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a otros sistemas para responder ante la informacion del evento</p>
-<dl class="section see"><dt>Ver también</dt><dd><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a>, <a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html" title="Relaciona entradas de input con acciones.">ActionMap</a> </dd></dl>
+<p>Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a otros sistemas para responder ante la informacion del evento </p>
 </div><h2 class="groupheader">Documentación de las funciones miembro</h2>
 <a id="a4f9d4ae8e24ff4f8a2016d511c334e8f" name="a4f9d4ae8e24ff4f8a2016d511c334e8f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4f9d4ae8e24ff4f8a2016d511c334e8f">&#9670;&#160;</a></span>bindAction() <span class="overload">[1/5]</span></h2>
@@ -363,8 +359,6 @@ Métodos públicos estáticos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Cierra el sistema de Input. </p>
-
 </div>
 </div>
 <a id="aadc230b12c60db0c5e014fe45ab8f325" name="aadc230b12c60db0c5e014fe45ab8f325"></a>
@@ -563,24 +557,6 @@ Métodos públicos estáticos</h2></td></tr>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;&#160;</td>
           <td class="paramname"><em>ac</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a754bff6cb3b65af48bc6f6c077f7a1c3" name="a754bff6cb3b65af48bc6f6c077f7a1c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a754bff6cb3b65af48bc6f6c077f7a1c3">&#9670;&#160;</a></span>testMouse()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void testMouse </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">Action::ActionContext</a> &amp;&#160;</td>
-          <td class="paramname"><em>cont</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
