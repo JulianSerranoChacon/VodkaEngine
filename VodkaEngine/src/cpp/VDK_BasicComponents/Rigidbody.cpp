@@ -74,6 +74,7 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 void vdk_physics::RigidBody::initSerializedFields(
 	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map )
 {
+
 	vdk_debug::log( "Inicializando Campos de RigidBody" );
 
 	float mass = std::get<float>( map.at( "mass" ).getBasicValue().value() );

@@ -23,6 +23,7 @@
 
 vdk_physics::Collider::Collider() : Component()
 {
+
 }
 
 vdk_physics::Collider::~Collider()
@@ -70,6 +71,8 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
 void vdk_physics::Collider::initSerializedFields(
 	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
+	
+
 	vdk_debug::log("Inicializando Campos de Collider");
 
 	auto shape = map.at("shapeData").getMap().value();

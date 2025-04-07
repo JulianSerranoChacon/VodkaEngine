@@ -477,8 +477,7 @@ protected:
 	
 	}
 
-
-
+	
 private:
 
 	//puntero a la entidad a la que pertenece el componente

@@ -28,6 +28,7 @@ namespace vdk_basic_components
 
 void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+
     _meshName = getValue<std::string>(map, "mesh");
 
     if(vdk_render::RenderManager::getInstance() != nullptr)
