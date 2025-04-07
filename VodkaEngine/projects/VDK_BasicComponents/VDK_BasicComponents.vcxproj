@@ -47,14 +47,14 @@
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\SDL\include;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)src\include\VDK_Debug;$(SolutionDir)src\include\VDK_Utils;$(SolutionDir)src\include\;$(SolutionDir)src\include\VDK_Utils\;$(SolutionDir)dependencies\FMOD\fmod_core\inc;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(IncludePath)</IncludePath>
     <LibraryPath>$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\SDL\include;$(SolutionDir)src\include\VDK_Debug\;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)src\include\;$(SolutionDir)src\include\VDK_Utils\;$(SolutionDir)dependencies\FMOD\fmod_core\inc;$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(VC_IncludePath);$(WindowsSDK_IncludePath);$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -63,15 +63,15 @@
       <PreprocessorDefinitions>EXPORTING_LIB;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)src\include\;$(SolutionDir)src\include\$(ProjectName)\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src\include\;$(SolutionDir)src\include\$(ProjectName)\;$(SolutionDir)dependencies\physx\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ImportLibrary>$(SolutionDir)lib\$(ProjectName)\$(TargetName).lib</ImportLibrary>
-      <AdditionalDependencies>OgreMain_d.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration);$(SolutionDir)\lib\physx;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>OgreMain_d.lib;LowLevel_static_d.lib;LowLevelAABB_static_d.lib;LowLevelDynamics_static_d.lib;PhysX_d.lib;PhysXTask_static_d.lib;SceneQuery_static_d.lib;PhysXPvdSDK_static_d.lib;PhysXFoundation_d.lib;PhysXCommon_d.lib;SimulationController_static_d.lib;PhysXExtensions_static_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -83,7 +83,7 @@
       <PreprocessorDefinitions>EXPORTING_LIB;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)src\include\;$(SolutionDir)src\include\$(ProjectName)\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src\include\;$(SolutionDir)src\include\$(ProjectName)\;$(SolutionDir)dependencies\physx\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
@@ -97,30 +97,34 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\src\include\VDK_BasicComponents\AudioListener.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsDefs.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsMain.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\Collider.h" />
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\RigidBody.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\CameraComponent.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\LightComponent.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\RenderObject.h" />
-    <ClInclude Include="..\..\src\include\VDK_BasicComponents\SoundEmitter.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\AudioListener.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\BasicComponentsMain.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\Collider.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\RigidBody.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\CameraComponent.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\LightComponent.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\RenderObject.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\SoundEmitter.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
+      <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
       <Project>{3e17c880-2cb5-4cbf-8d83-f51b86f4b22c}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Physics\VDK_Physics.vcxproj">
+      <Project>{e92ee3ad-6036-4741-93ff-692cb8917a0d}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_Render\VDK_Render.vcxproj">
       <Project>{4b177e12-0fba-4727-965d-b98a506078c0}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\VDK_Sound\VDK_Sound.vcxproj">
-      <Project>{3cddbc0e-f926-4172-a96d-f4a85627f604}</Project>
     </ProjectReference>
     <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
       <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>

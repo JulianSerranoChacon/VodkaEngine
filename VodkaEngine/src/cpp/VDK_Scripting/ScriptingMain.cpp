@@ -15,7 +15,7 @@ namespace vdk_scripting {
 
 	void helloScripting() {
 
-		//std::cout << "Hello from scripting module !!!" << '\n';
+		std::cout << "Hello from scripting module !!!" << '\n';
 
         /*
          // Inicializar Lua

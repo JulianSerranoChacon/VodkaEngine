@@ -1,32 +1,19 @@
 #pragma once
 #include "TestComponent.h"
+
+
 #include <iostream>
 
-#include "VDK_Input/InputManager.h"
-#include "VDK_Debug/DebugMain.h"
-
+//metodos con cout para testear funcionamiento basico
 
 void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
-    vdk_debug::log("Se llama a initSerializedFiedls");
-}
-
-void TestComponent::onEnable()
-{
-    auto inputManager = vdk_input::InputManager::getInstance();
-
-	//inputManager->getAction("LefStick");
-
-    //bindActionToFunc(*inputManager->getAction("LefStick"), &TestComponent::getAction, this);
+	std::cout << "Se llama a initSerializedFiedls" << std::endl;
 
 }
 
 void TestComponent::update()
 {
-
-}
-
-void TestComponent::getAction(const vdk_input::Action::ActionContext& context)
-{
+	//std::cout << "TestComponent update" << std::endl;
 
 }

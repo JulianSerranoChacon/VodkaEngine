@@ -4,8 +4,6 @@
 
 #include "SoundManager.h"
 
-#include "../VDK_Utils/Vektor.h"
-
 vdk_sound::VDK_Channel::VDK_Channel()
 {
 }
@@ -30,52 +28,11 @@ VDK_API void vdk_sound::VDK_Channel::pauseChannel(bool paused)
     errorCheck(result);
 }
 
-VDK_API void vdk_sound::VDK_Channel::setChannelVolume(float newVol)
+VDK_API void vdk_sound::VDK_Channel::channelVolume(float newVol)
 {
     FMOD_RESULT result;
 
     result = _ch->setVolume(newVol);
-
-    errorCheck(result);
-}
-
-VDK_API float vdk_sound::VDK_Channel::getChannelVolume()
-{
-    FMOD_RESULT result;
-
-    float vol;
-
-    result = _ch->getVolume(&vol);
-
-    errorCheck(result);
-
-    return vol;
-}
-
-VDK_API void vdk_sound::VDK_Channel::stopChannel()
-{
-    FMOD_RESULT result;
-
-    result = _ch->stop();
-
-    errorCheck(result);
-}
-
-VDK_API void vdk_sound::VDK_Channel::set3DAtributes(vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel)
-{
-    FMOD_VECTOR poss;
-    poss.x = pos.getX();
-    poss.y = pos.getY();
-    poss.z = pos.getZ();
-
-    FMOD_VECTOR vell;
-    vell.x = vel.getX();
-    vell.y = vel.getY();
-    vell.z = vel.getZ();
-
-    FMOD_RESULT result;
-
-    result = _ch->set3DAttributes(&poss, &vell);
 
     errorCheck(result);
 }

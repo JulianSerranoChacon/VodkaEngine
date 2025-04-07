@@ -32,4 +32,3 @@ start cmd /c "call %VsDevCmd% && AutoCompileOgre.bat Debug x64"
 start cmd /c "call %VsDevCmd% && call AutoCompilePhysx.bat Debug"
 start cmd /c "call %VsDevCmd% && call AutoCompileSonido.bat Debug x64"
 
-type NUL > DebugCompiled.txt

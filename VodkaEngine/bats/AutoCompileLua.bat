@@ -1,7 +1,7 @@
 @echo off
 
 :: Configuracion y plataforma
-set CONFIG=Release
+set CONFIG=Debug
 set PLATFORM=x64
 
 ::cambiar config y platform por los argumentos (se usara en un futuro con un script que compile todo)

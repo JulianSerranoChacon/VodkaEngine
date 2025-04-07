@@ -13,7 +13,7 @@
 #include <unordered_map>
 #include <OgrePrerequisites.h>
 #include "VDK_EC/Component.h"
-#include "VDK_Utils/checkML.h"
+//#include "VDK_Utils/checkML.h"
 
 namespace Ogre
 {
@@ -105,12 +105,6 @@ public:
      * @param Vector con todos los keyframe de la animacion.
      * @param Tiempo en segundos de la animacion
      */
-
-
-    // @brief Setea el material de la entidad
-    // @param material Nombre del material
-    VDK_API void SetMaterial(std::string material);
-
     VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
     
     RenderObject() {};
@@ -126,7 +120,6 @@ private:
     void UpdateAnimations(float deltaTime);
 
     std::string _meshName;
-    std::string _materialName;
     Ogre::Entity *_OgreEnt = nullptr;
     Ogre::SceneNode *_node = nullptr;
     std::unordered_map<std::string, Ogre::AnimationState *> _animationStates;

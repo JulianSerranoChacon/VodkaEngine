@@ -6,7 +6,6 @@
 #include "ComponentFactory.h"
 
 #include "Transform.h"
-#include <iostream>
 
 namespace vdk_EC {
 
@@ -18,51 +17,26 @@ namespace vdk_EC {
 		_compTypeDataList.resize((int)CompType::TYPES_COUNT);
 	}
 
-     
 	Scene::~Scene()
 	{
 		//borrar todos los elementos de la escena
 
-		//NOTA: se asume que se ha hecho un "refresh/flush" en las listas 
-		//justo antes de llamar a este metodo 
-
-
 		//TODO: cambiar borrado para que use la component factory
-		//TODO: Gestion de instanciacion en onDestroy
-
 
 		//borrar los componentes
 		for (auto& it : _compTypeDataList) {
 
 			for (auto& comp : it.enabledComponents) {
-
-				//si el componente esta activado, llamo al onDisable
-                comp.second->onDisable();
-
-				//llamar al onDestroy
-                comp.second->onDestroy();
-
 				delete comp.second;
 			}
 
 			for (auto& comp : it.disabledComponents) {
-
-
-				//si el componente esta desactivado, solo se llama a onDestrot
-
-				// llamar al onDestroy
-                comp.second->onDestroy();
-
 				delete comp.second;
 			}
 
-
-			//como se ha hecho un refresh, se asume que esta lista esta vacia
-			//for (auto& comp : it.newComponents) {
-				//std::cout << "deleting " << comp->getUID() << "\n";
-                //comp->onDestroy();
-				//delete comp;
-			//}
+			for (auto& comp : it.newComponents) {
+				delete comp;
+			}
 		}
 
 		//borrar GameObjects
@@ -91,7 +65,7 @@ namespace vdk_EC {
 		return CompType::UPDATE;
 	}
 
-	Scene::CompTypeData& Scene::getCompTypeData(CompType compType, Component* component)
+	Scene::CompTypeData& Scene::getCompTypeData(CompType compType)
 	{
 		int index = (int)compType;
 
@@ -266,7 +240,7 @@ namespace vdk_EC {
 
 			CompType compType = getCompType(compIt.first);//first es typeName
 
-			CompTypeData& compData = getCompTypeData(compType, comp);
+			CompTypeData& compData = getCompTypeData(compType);
 
 			//si estaba activo
 			if (gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled) {
@@ -317,7 +291,7 @@ namespace vdk_EC {
 
             CompType compType = getCompType(compIt.first); // first es typeName
 
-            CompTypeData &compData = getCompTypeData(compType, comp);
+            CompTypeData &compData = getCompTypeData(compType);
 
             // si estaba activo
             if(gameObject->_activeInHierarchy && gameObject->_active && comp->_enabled)
@@ -365,7 +339,7 @@ namespace vdk_EC {
 
 	void Scene::setEnable(Component* comp, bool enabled)
 	{
-		CompTypeData& compData = getCompTypeData(comp->_myType, comp);
+		CompTypeData& compData = getCompTypeData(comp->_myType);
 
 		//si el componente estaba activo
 		if (comp->_enabled && comp->_gameObject->_active && comp->_gameObject->_activeInHierarchy) {
@@ -448,7 +422,7 @@ namespace vdk_EC {
 			//agregar el componente a la lista de objetos de la escena
 			CompType compType = compCopy->_myType;
 
-			CompTypeData& compData = getCompTypeData(compType, compCopy);
+			CompTypeData& compData = getCompTypeData(compType);
 
 			compData.newComponents.push_back(compCopy);
 
@@ -562,11 +536,16 @@ namespace vdk_EC {
 
 		if (!gameObject->_alive) return;
 
+		//lo sacamos de la lista para meterlo con el nuevo uid
+		_gameObjectList.erase(_gameObjectList.find(gameObject->_uid));
 		gameObject->_uid = id;
+		_gameObjectList.insert({ gameObject->_uid,gameObject });
 	}
 
 	void Scene::setComponentId(Component* comp, uid_t id) {
-
+		
+		//este metodo solo se llama desde el creador de escenas,inmediatamente despues de crear el componente
+		//como no esta agregado a ninguna lista usando su _uid, no hace falta quitarlo y se puede cambiar directamente
 		comp->_uid = id;
 	}
 
@@ -617,7 +596,7 @@ namespace vdk_EC {
 
 		//agregar el componente a lista de new components
 
-		CompTypeData& compData = getCompTypeData(compType, newComponent);
+		CompTypeData& compData = getCompTypeData(compType);
 
 		compData.newComponents.push_back(newComponent);
 
@@ -643,7 +622,7 @@ namespace vdk_EC {
 			CompType compType = getCompType(typeName);
 			uid_t compUID = comp->second->_uid;
 			
-			CompTypeData& compData = getCompTypeData(compType, comp->second);
+			CompTypeData& compData = getCompTypeData(compType);
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 

@@ -31,5 +31,3 @@ start cmd /c "call %VsDevCmd% && AutoCompileSDL.bat Release x64"
 start cmd /c "call %VsDevCmd% && AutoCompileOgre.bat Release x64"
 start cmd /c "call %VsDevCmd% && call AutoCompilePhysx.bat Release"
 start cmd /c "call %VsDevCmd% && call AutoCompileSonido.bat Release x64"
-
-type NUL > ReleaseCompiled.txt
