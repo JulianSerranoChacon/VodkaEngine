@@ -53,7 +53,6 @@ void PlayerCamera::look(const vdk_input::Action::ActionContext &context)
     // aplicar yaw global
     vdk_Utils::Katernion yawRotation(0.0f, yawAmount, 0.0f);
     vdk_Utils::Katernion newRot = (_transform->getAbsoluteRotation() * yawRotation);
-
     if(locked)
         _transform->setAbsoluteRotation(newRot);
 }
