@@ -51,11 +51,12 @@ int main(int argc, char **argv)
 
         engineCore.freeEngine();
 
-    } catch(vdk_Utils::FatalVdkError f)
-    {
+    } catch(vdk_Utils::FatalVdkError f) {
+
         vdk_debug::error(std::string(f.what()) + std::string("\nEn fchero ") + f.file() +
                          std::string(" line ") + std::to_string(f.line()));
         throw f;
+
     }
 
    
