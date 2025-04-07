@@ -12,7 +12,11 @@
 void vdk_basic_components::SoundEmitter::awake()
 {
     _soundManager = vdk_sound::SoundManager::getInstance();
+    _soundManager->addSound(_soundPath.c_str(), _soundID, vdk_sound::SOUNDMODE::DEFAULT, _loop);
     _soundChannel = nullptr;
+
+    if (_playOnAwake)
+        play();
 }
 
 void vdk_basic_components::SoundEmitter::start()
@@ -22,9 +26,12 @@ void vdk_basic_components::SoundEmitter::start()
 
 void vdk_basic_components::SoundEmitter::update()
 {
-    _soundChannel->set3DAtributes(_transform->getAbsolutePosition(),
-                                  _lastPos - _transform->getAbsolutePosition());
-    _lastPos = _transform->getAbsolutePosition();
+    if (_soundChannel)
+    {
+        _soundChannel->set3DAtributes(_transform->getAbsolutePosition(),
+            _lastPos - _transform->getAbsolutePosition());
+        _lastPos = _transform->getAbsolutePosition();
+    }
 }
 
 void vdk_basic_components::SoundEmitter::onEnable()
@@ -63,6 +70,7 @@ VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
     _soundGroup = getValue<int>(map, "sGroup");
     _paused = getValue<bool>(map, "paused");
     _loop = getValue<bool>(map, "loops");
+    _playOnAwake = getValue<bool>(map, "playOnAwake");
 }
 
 void vdk_basic_components::SoundEmitter::play()

@@ -29,17 +29,14 @@ void PlayerMovement::initSerializedFields(
 
 void PlayerMovement::onEnable()
 {
-
     bindInputActionToFunc("Move", &PlayerMovement::move, this);
-    if (_direction != nullptr)
-        _direction = new vdk_Utils::Vektor3();
-	*_direction = vdk_Utils::Vektor3(0, 0, 0);
+    _direction = new vdk_Utils::Vektor3();
 }
 
 void PlayerMovement::onDisable()
 {
     unbindInputActionToFunc("Move", &PlayerMovement::move, this);
-    //delete _direction;
+    delete _direction;
 }
 
 void PlayerMovement::awake()
