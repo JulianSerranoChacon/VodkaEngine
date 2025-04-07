@@ -1,10 +1,6 @@
 #include "Vektor.h"
-//#include <CEGUI/CEGUI.h>
-#include <fmod.hpp>
-//#include <foundation/PxVec3.h>
 
 #include <cmath>
-
 
 namespace vdk_Utils
 {
@@ -17,9 +13,7 @@ Vektor3::Vektor3(float x, float y, float z) : _x(x), _y(y), _z(z)
 {
 }
 
-Vektor3::~Vektor3()
-{
-}
+
 
 
 // M�todos
@@ -69,6 +63,7 @@ Vektor3 Vektor3::perpendicular(const Vektor3 &other) const
 {
     return cross(other);
 }
+  
 Vektor3 &Vektor3::operator=(const FMOD_VECTOR &other)
 {
     _x = other.x;
@@ -76,5 +71,6 @@ Vektor3 &Vektor3::operator=(const FMOD_VECTOR &other)
     _z = other.z;
     return *this;
 }
+
 
 } // namespace vdk_Utils

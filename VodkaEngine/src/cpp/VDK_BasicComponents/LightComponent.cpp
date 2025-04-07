@@ -176,12 +176,12 @@ void LightComponent::initSerializedFields(
 void LightComponent::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-    _lightSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
+    _lightSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
 }
 
 void LightComponent::update()
 {
-    _lightSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
+    _lightSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
 }
 
 void LightComponent::setLightType(uint8_t lightType)
@@ -240,7 +240,7 @@ void LightComponent::refreshLight()
     _light->setDiffuseColour(_diffuseColor.red, _diffuseColor.green, _diffuseColor.blue);
     _light->setSpecularColour(_specularColor.red, _specularColor.green, _specularColor.blue);
 
-    _lightSceneNode->lookAt(_direction->toOgreVec(),Ogre::Node::TS_WORLD);
+    _lightSceneNode->lookAt(vdk_render::RenderManager::vektorToOgre(*_direction), Ogre::Node::TS_WORLD);
 
     _light->setPowerScale(1.0f);
 
@@ -256,10 +256,13 @@ void LightComponent::onDestroy()
 {
     if(_light)
     {
+        std::cout << "deleting light...\n";
         _lightSceneNode->detachObject(_light);
         _lightSceneNode->getParentSceneNode()->removeAndDestroyChild(_lightSceneNode);
         _light = nullptr;
         _lightSceneNode = nullptr;
+        delete _direction;
+        std::cout << "light deleted\n";
     }
 }
 

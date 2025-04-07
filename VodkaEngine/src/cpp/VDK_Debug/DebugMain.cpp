@@ -5,10 +5,9 @@
 
 namespace vdk_debug {
 
-
-	void helloDebug() {
-
-		std::cout << "Hello from debug module !!!" << '\n';
+	void helloBro()
+	{
+            int a = 0;
+            std::cout << "hola bro";
 	}
-
 }

@@ -35,8 +35,6 @@ using namespace DEBUG_BUILD_REQUIRED;
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include <vector>
-
 namespace Ogre
 {
 OGRE_DEBUG_NS_BEGIN
@@ -48,8 +46,10 @@ class SceneManager;
 class SceneNode;
 } // namespace Ogre
 
-//#include <VDK_Utils/checkML.h>
-
+#include <VDK_Utils/checkML.h>
+#include <VDK_Utils/Vektor.h>
+#include <VDK_Utils/Katernion.h>
+#include <OgreVector3.h>
 
 class SGTechniqueResolverListener;
 namespace vdk_render
@@ -72,20 +72,36 @@ public:
     //destruye la instancia del Singleton
     VDK_API static void close();
 
-    //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
-    VDK_API void setUpMockScene();
-
     //@brief renderiza un �nico frame
     VDK_API void renderFrame();
 
-    //@brief actualiza los renderObjects de la escena
-    //VDK_API void updateRenderObjects(float deltaTime);
+    //@brief bloquea el ratón y lo oculta y lo desbloquea si se vuelve a llamar
+    VDK_API bool toggleLockMouse();
 
-    ////@brief suscribe el RenderObject del vector de actualizacion
-    //VDK_API void subscribeRenderObject(RenderObject *);
+    //@brief pasa de vektor a vector de ogre
+    //@param v vektor a convertir
+    VDK_API inline static const Ogre::Vector3& vektorToOgre(vdk_Utils::Vektor3 v)
+    {
+        return Ogre::Vector3(v.getX(), v.getY(), v.getZ());
+    }
 
-    ////@brief desuscribe el RenderObject del vector de actualizacion
-    //VDK_API void desubscribeRenderObject(RenderObject *);
+    //@brief pasa de vector de ogre a vektor
+    //@param v vector a convertir
+    VDK_API inline static const vdk_Utils::Vektor3& ogreToVektor(Ogre::Vector3 v)
+    {
+        return vdk_Utils::Vektor3(v.x, v.y, v.z);
+    }
+
+    VDK_API inline static const vdk_Utils::Katernion &ogreToKaternion(Ogre::Quaternion q)
+    {
+        return vdk_Utils::Katernion(q.w, q.x, q.y, q.z);
+    }
+
+    VDK_API inline static const Ogre::Quaternion &katernionToOgre(vdk_Utils::Katernion q)
+    {
+        return Ogre::Quaternion(q.getW(), q.getX(), q.getY(), q.getZ());
+    }
+
 
     //@brief Devuelve el puntero al sceneManager de Ogre
     //@return puntero al sceneManager;
@@ -108,7 +124,6 @@ private:
     //@brief Inicializa el render de Ogre
     VDK_API void initRender();
 
-    VDK_API void createMainCamera();
 
     Ogre::Root *_root; /**< Root de Ogre */
     Ogre::RenderSystem *_renderSystem;
@@ -119,6 +134,7 @@ private:
     Window *_mainWindow; /**< Ventana SDL */
     Ogre::RenderWindow *_mainOgreWindow; /**< Ventana Ogre */
         
+    bool lockedMouse = false;
 
     VDK_API static RenderManager *instance;
 };
