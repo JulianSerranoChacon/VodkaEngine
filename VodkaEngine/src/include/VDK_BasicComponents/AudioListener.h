@@ -21,6 +21,10 @@ class Transform;
 
 namespace vdk_basic_components
 {
+/**
+ * @brief Componente que escucha los sonidos que se emiten teniendo en cuenta la posicion
+ * y orientacion del objeto al que este atachado.
+ */
 class AudioListener : public vdk_EC::Component
 {
 public:
