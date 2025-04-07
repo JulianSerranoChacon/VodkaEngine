@@ -189,9 +189,15 @@ MonoBehaviour:
   - 56
   - 6
   testMap:
-    entries:
-    - _key: ey
-      _value: 3
+    _entries:
+    - _key: hola
+      _value: 55
+  testMap2:
+    _entries:
+    - _key: uno
+      _value: 1
+    - _key: dos
+      _value: 2
   myStructInstance:
     myInt: 45
     myFloat: 4.5
