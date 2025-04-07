@@ -10,6 +10,8 @@
 #include "VDK_EC/Transform.h"
 #include "VDK_Input/InputManager.h"
 #include "VDK_Utils/Vektor.h"
+#include "VDK_BasicComponents/BasicComponentsDefs.h"
+#include "VDK_BasicComponents/Collider.h"
 
 void PlayerMovement::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
@@ -48,6 +50,8 @@ void PlayerMovement::awake()
     _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::X);
     _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Y);
     _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Z);
+
+    _grounded = false;
 }
 
 void PlayerMovement::update()
@@ -64,6 +68,19 @@ void PlayerMovement::onDestroy()
     vdk_debug::log("PlayerMovement destroyed\n");
 }
 
+void PlayerMovement::onCollisionEnter(const vdk_physics::Collision* collision) 
+{
+    //if (collision->other->getComponent<vdk_physics::Collider>().)
+    int a = 0;
+    vdk_debug::log("PRUEBA");
+}
+
+void PlayerMovement::onCollisionExit(const vdk_physics::Collision* collision) 
+{
+
+}
+
+
 void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 {
     _xInput = std::get<vdk_input::Action::StickStatus>(context.stick).x;
@@ -77,3 +94,4 @@ void PlayerMovement::jump(const vdk_input::Action::ActionContext &context)
 
     _rigidBody->setVelocity(newVel);
 }
+
