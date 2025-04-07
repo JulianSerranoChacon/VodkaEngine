@@ -84,7 +84,6 @@ void RenderManager::initRender()
 {
     Ogre::NameValuePairList params;
 
-    vdk_debug::log("RUTA: " + std::filesystem::current_path().string());
     // root = Ogre::Root::getSingletonPtr();
 
     _root = new Ogre::Root("Assets/plugins.cfg");
@@ -168,7 +167,7 @@ VDK_API void RenderManager::initResourceGroups()
 {
 
     Ogre::ConfigFile cf;
-    cf.load("../build/Assets/resources.cfg");
+    cf.load("Assets/resources.cfg");
 
     Ogre::String section, type, route;
     for(const auto &secIt : cf.getSettingsBySection())
