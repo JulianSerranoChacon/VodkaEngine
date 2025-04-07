@@ -8,8 +8,6 @@
 #include "LuaBridge.h"
 
 #include "SceneCreator.h"
-#include "VDK_Utils/checkML.h"
-#include "VDK_Debug/DebugMain.h"
 
 
 //usamos std::string, para facilitar la macro
@@ -66,7 +64,9 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 	SceneData* data = new SceneData; //MIRAR PARA EVITAR LOS MEMORY LEAKS
 
 	if (!L || !prefabsL) {
-		vdk_debug::warning("No hay suficiente memoria para el estado de lua ");
+
+		std::cout << "No hay suficiente memoria para el estado de lua \n";
+
 	}
 	else {
 
@@ -80,9 +80,9 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 
 			const char* error_msg = lua_tostring(L, -1);
 
-			vdk_debug::error(
-                            std::string("No se ha encontrado el archivo de escena o el formato es invalido , archivo con nombre: ").append(sceneRoute) +
-                            std::string("\nLua error: ").append(error_msg));
+			std::cout << "No se ha encontrado el archivo de escena o el formato es invalido , archivo con nombre: " << sceneRoute << " \n";
+		
+			std::cout << "Lua error: "<< error_msg << std::endl;
 		}
 		else {
 
@@ -90,11 +90,9 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 
 				const char* error_msg = lua_tostring(L, -1);
 
-				vdk_debug::error(
-                                    std::string(
-                                        "No se ha encontrado el archivo de prefabs o el formato es invalido , archivo con nombre: ")
-                                        .append(sceneRoute) +
-                                    std::string("\nLua error: ").append(error_msg));
+				std::cout << "No se ha encontrado el archivo de prefabs o el formato es invalido , archivo con nombre: " << prefabsRoute << " \n";
+
+				std::cout << "Lua error: "<< error_msg << std::endl;
 
 			}
 			else {
@@ -103,7 +101,9 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 				luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
 
 				if (!tableScene.isTable()) {
-					vdk_debug::error("Formato incorrecto en tabla de escena en archivo lua");
+
+					std::cout << "Formato incorrecto en tabla de escena en archivo lua";
+
 				}
 				else {
 
@@ -113,7 +113,9 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					luabridge::LuaRef tablePrefabs = tableScene["Prefabs"];
 
 					if (!tableGameObjects.isTable()) {
-						vdk_debug::error("Formato incorrecto en tabla de GameObjects en archivo lua");
+
+						std::cout << "Formato incorrecto en tabla de GameObjects en archivo lua";
+
 					}
 					else {
 
@@ -132,7 +134,9 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					}
 
 					if (!tablePrefabs.isTable()) {
-						vdk_debug::error("Formato incorrecto en tabla de Prefabs en archivo lua");
+
+						std::cout << "Formato incorrecto en tabla de Prefabs en archivo lua";
+
 					}
 					else {
 
@@ -140,7 +144,8 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 						luabridge::LuaRef tablePrefabsInfo = luabridge::getGlobal(prefabsL, "Prefabs");
 
 						if (!tablePrefabs.isTable()) {
-							vdk_debug::error("Formato incorrecto en tabla de escena en archivo lua");
+
+							std::cout << "Formato incorrecto en tabla de escena en archivo lua";
 
 						}
 						else {
@@ -169,7 +174,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 		}
 
 	}
-    lua_close(prefabsL);
+
 	lua_close(L);
 
 	return data;
@@ -182,7 +187,9 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(lua
 	GameObjectData data;
 
 	if (!tableEntity.isTable()) {
-		vdk_debug::error("La entidad no es una tabla en el archivo lua");
+
+		std::cout << "La entidad no es una tabla en el archivo lua";
+
 	}
 	else {
 
@@ -194,7 +201,7 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(lua
 			data.name = *name;
 		}
 		else {
-			vdk_debug::warning("el nombre de la entidad no pudo castearse a string");
+			std::cout << "el nombre de la entidad no pudo castearse a string";
 		}
 
 		auto isActive = tableEntity["isActive"].cast<bool>();
@@ -203,7 +210,7 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(lua
 			data.isActive = *isActive;
 		}
 		else {
-			vdk_debug::warning("el valor isActive de la entidad no pudo castearse a bool");
+			std::cout << "el valor isActive de la entidad no pudo castearse a bool";
 		}
 
 		auto id = tableEntity["id"].cast<int>();
@@ -212,14 +219,17 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(lua
 			data.id = *id;
 		}
 		else {
-			vdk_debug::warning("el id de la entidad no pudo castearse a int");
+
+			std::cout << "el id de la entidad no pudo castearse a int";
+
 		}
 
 		//se crea la tabla de componentes
 		luabridge::LuaRef tableComponents = tableEntity["Components"];
 
 		if (!tableComponents.isTable()) {
-			vdk_debug::error("Formato incorrecto en tabla de componentes en archivo lua");
+
+			std::cout << "Formato incorrecto en tabla de componentes en archivo lua";
 
 		}
 		else {
@@ -248,7 +258,9 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadPrefabs(lu
 	GameObjectData data;
 
 	if (!tablePrefabs.isTable()) {
-		vdk_debug::error("La entidad no es una tabla en el archivo lua");
+
+		std::cout << "La entidad no es una tabla en el archivo lua";
+
 	}
 	else {
 
@@ -258,7 +270,7 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadPrefabs(lu
 			data.name = *name;
 		}
 		else {
-			vdk_debug::warning("el nombre de la entidad no pudo castearse a string");
+			std::cout << "el nombre de la entidad no pudo castearse a string";
 		}
 
 		auto id = tablePrefabs["id"].cast<int>();
@@ -267,7 +279,8 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadPrefabs(lu
 			data.id = *id;
 		}
 		else {
-			vdk_debug::warning("el id de la entidad no pudo castearse a int");
+
+			std::cout << "el id de la entidad no pudo castearse a int";
 
 		}
 
@@ -276,7 +289,8 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadPrefabs(lu
 
 		if (!tableComponents.isTable()) {
 
-			vdk_debug::error("Formato incorrecto en tabla de componentes en archivo lua");
+			std::cout << "Formato incorrecto en tabla de componentes en archivo lua";
+
 		}
 		else {
 
@@ -304,7 +318,8 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 	ComponentData data;
 
 	if (!tableComponent.isTable()) {
-		vdk_debug::error("El componente no es una tabla en el archivo lua");
+
+		std::cout << "El componente no es una tabla en el archivo lua";
 
 	}
 	else {
@@ -315,7 +330,7 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 			data.className = *className;
 		}
 		else {
-			vdk_debug::warning("el nombre de la clase de la entidad no pudo castearse a string");
+			std::cout << "el nombre de la clase de la entidad no pudo castearse a string";
 		}
 
 		auto isEnable = tableComponent["isEnable"].cast<bool>();
@@ -324,7 +339,8 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 			data.isEnable = *isEnable;
 		}
 		else {
-			vdk_debug::warning("el valor isEnable de la entidad no pudo castearse a bool");
+
+			std::cout << "el valor isEnable de la entidad no pudo castearse a bool";
 
 		}
 
@@ -334,7 +350,9 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 			data.id = *id;
 		}
 		else {
-			vdk_debug::warning("el id de la entidad no pudo castearse a int");
+
+			std::cout << "el id de la entidad no pudo castearse a int";
+
 		}
 
 		//se crea una tabla para las variables de inicializacion del componente
@@ -385,8 +403,9 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 		std::unordered_map<std::string, vdk_EC::SerializedObject> sMap;
 
 		if (!vValues.isTable()) {
-                    vdk_debug::error("values of vector: " + var["name"].tostring() +
-                                     " are not in a proper table");
+
+			std::cout << "values of vector: " << var["name"] << " are not in a proper table";
+
 		}
 		else {
 
@@ -417,8 +436,7 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 
 		if (!vValues.isTable()) {
 
-			vdk_debug::error("values of vector: " + var["name"].tostring() +
-                                     " are not in a proper table");
+			std::cout << "values of vector: " << var["name"] << " are not in a proper table";
 
 		}
 		else {
@@ -432,7 +450,8 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 					sMap[it.value()["name"]] = castTypes(var, typeIndex, it.value()["value"]);
 				}
 				else {
-					vdk_debug::error("one of the values of the map "+ var["name"].tostring() +" does not follow the specific format");
+
+					std::cout << "one of the values of the map " << var["name"] << " does not follow the specific format";
 
 				}
 
@@ -452,8 +471,9 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 		std::unordered_map<std::string, vdk_EC::SerializedObject> sMap;
 
 		if (!vValues.isTable()) {
-			vdk_debug::error("values of vector: " + var["name"].tostring() +
-                                                                 " are not in a proper table");
+
+			std::cout << "values of vector: " << var["name"] << " are not in a proper table";
+
 		}
 		else {
 
@@ -465,7 +485,9 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 
 				}
 				else {
-					vdk_debug::error("one of the values of the struct " + var["name"].tostring() + " does not follow the specific format");
+
+					std::cout << "one of the values of the struct " << var["name"] << " does not follow the specific format";
+
 				}
 
 			}
@@ -497,8 +519,8 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 		else LuaTypeCast(wchar_t)
 		else LuaTypeCast(char16_t)
 		else LuaTypeCast(char32_t)
-		else LuaTypeCast(string) 
-		else vdk_debug::error("No es posible castear el tipo de la variable: " + var["name"].tostring());
+		else LuaTypeCast(string)
+		else std::cout << "No es posible castear el tipo de la variable: " << var["name"];
 
 	}
 

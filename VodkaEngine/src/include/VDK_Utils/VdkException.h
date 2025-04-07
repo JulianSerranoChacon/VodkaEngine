@@ -1,54 +1,26 @@
 #pragma once
 
 #include <stdexcept>
-#include <source_location>
-#include <string>
-
-#ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
-#define VDK_API __declspec(dllexport) // Exporta las funciones
-#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
-#define VDK_API __declspec(dllimport) // Importa las funciones
-#endif
 
 namespace vdk_Utils
 {
 
-/**
- * @brief Excepcion basica de Vodka Engine
- */
-VDK_API class VdkException : public std::runtime_error
+class VdkException : public std::runtime_error
 {
 public:
-    VdkException(const char *what_arg,
-                 const std::source_location &location = std::source_location::current());
-    VDK_API std::string file();
-    VDK_API int line();
-
-private:
-    std::string _file;
-    int _line;
+    VdkException(const char *what_arg);
 };
 
-
-/**
- * @brief Excepcion para lanzar errores en la carga de escenas o entidades mediante Lua
- */
-VDK_API class BadLuaFormat : public VdkException
+class BadLuaFormat : VdkException
 {
 public:
-    BadLuaFormat(const char *what_arg,
-                 const std::source_location &location = std::source_location::current());
+    BadLuaFormat(const char *what_arg);
 };
 
-
-/**
- * @brief Excepcion para lanzar errores criticos que pueden terminar la ejecucion
- */
-VDK_API class FatalVdkError : public VdkException
+class FatalVdkError : VdkException
 {
 public:
-    FatalVdkError(const char *what_arg,
-                  const std::source_location &location = std::source_location::current());
+    FatalVdkError(const char *what_arg);
 };
 
 } // namespace vdk_Utils

@@ -33,10 +33,7 @@
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\LightComponent.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\include\VDK_BasicComponents\SoundEmitter.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\src\include\VDK_BasicComponents\AudioListener.h">
+    <ClInclude Include="..\..\src\include\VDK_BasicComponents\BasicComponentsDefs.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
   </ItemGroup>
@@ -57,12 +54,6 @@
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\LightComponent.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\SoundEmitter.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\AudioListener.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>

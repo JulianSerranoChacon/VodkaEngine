@@ -23,10 +23,6 @@ void CameraComponent::changeFov(int newFov)
     _cam->setFOVy(Ogre::Degree(newFov));
 }
 
-bool CameraComponent::toggleLockMouse()
-{
-    return vdk_render::RenderManager::getInstance()->toggleLockMouse();
-}
 
 void CameraComponent::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
@@ -64,7 +60,7 @@ void CameraComponent::initSerializedFields(
 void CameraComponent::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-    _camSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+    _camSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
 
     // default lookat
     _transform->lookAt(vdk_Utils::Vektor3(0, 0, 0));
@@ -78,9 +74,8 @@ void CameraComponent::start()
 
 void CameraComponent::update()
 {
-    Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
-    _camSceneNode->setPosition(posVec.x, posVec.y, posVec.z);
-    _camSceneNode->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getRelativeRotation()));
+    _camSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
+    _camSceneNode->setOrientation(_transform->getRelativeRotation().toOgreQuat());
 }
 
 void CameraComponent::onDestroy()

@@ -77,28 +77,41 @@ void vdk_input::InputManager::update()
             // caso de teclado
             case SDL_KEYDOWN:
             case SDL_KEYUP:
+                // std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
                 _actionMap.updateKey(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_MOUSEBUTTONUP:
             case SDL_MOUSEBUTTONDOWN:
+                // std::cout << "mouse button " << (int)ev.button.button << " " << ev.button.type
+                //           << "\n";
                 _actionMap.updateButton(ev);
                 break;
 
             // caso del movimiento del raton
             case SDL_MOUSEMOTION:
+                // std::cout << "mouse motion " << ev.motion.x << " " << ev.motion.y << "\n";
                 _actionMap.updateMouseMotion(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_CONTROLLERBUTTONDOWN:
             case SDL_CONTROLLERBUTTONUP:
+                // std::cout << "Controller "
+                //           << SDL_GameControllerName(
+                //                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
+                //           << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type <<
+                //           "\n";
                 _actionMap.updateControllerButton(ev);
                 break;
 
             // caso de los sticks y los gatillos del mando
             case SDL_CONTROLLERAXISMOTION:
+                // std::cout << "Controller "
+                //           << SDL_GameControllerName(
+                //                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
+                //           << " axis " << (int)ev.caxis.axis << " " << ev.caxis.value << "\n";
                 _actionMap.updateControllerAxis(ev);
                 break;
 
@@ -123,8 +136,15 @@ void vdk_input::InputManager::update()
             case SDL_QUIT:
                 _quit = true;
                 break;
+            // case SDL_JOYBUTTONDOWN:
+            // case SDL_JOYBUTTONUP:
+            //     std::cout << "Controller "
+            //               << SDL_JoystickName(
+            //                      SDL_JoystickFromInstanceID(ev.jbutton.which))
+            //               << " button " << ev.jbutton.button << " " << ev.jbutton.type << "\n";
+            //     break;
             default:
-                // "Undefined event type " + std::to_string(ev.type) + "\n";
+                // std::cout << "Undefined event type " << ev.type << "\n";
                 break;
         }
     }
@@ -187,12 +207,6 @@ void vdk_input::InputManager::testSound(const Action::ActionContext &ac)
     }
 }
 
-void vdk_input::InputManager::testMouse(const Action::ActionContext &cont)
-{
-    vdk_debug::log("mouse rel X: " + std::to_string(cont.mouse.relX) +
-                   " mouse rel Y: " + std::to_string(cont.mouse.relX));
-}
-
 bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
@@ -250,56 +264,32 @@ bool vdk_input::InputManager::bindAction(const std::string &name)
 
 VDK_API void vdk_input::InputManager::generateDefaultActionMap()
 {
-    /*
-    //Creacion y asignacion de acciones con sus respectivas funciones
+    /*Creacion y asignacion de acciones con sus respectivas funciones*/
     Action saluda = Action(Action::eActionType::BUTTON, "Saludo");
     // saluda.suscribe(std::bind(&InputManager::hello, this, std::placeholders::_1));
     bindActionToFunc(saluda, &InputManager::hello, _instance);
-    //bindActionToFunc(stick, &InputManager::stickTest, _instance);
+    Action stick = Action(Action::eActionType::AXIS, "LefStick");
+    bindActionToFunc(stick, &InputManager::stickTest, _instance);
+    Action mouse = Action(Action::eActionType::BUTTON, "Raton");
     // mouse.suscribe(std::bind(&InputManager::mouseTest, this, std::placeholders::_1));
-    //bindActionToFunc(mouse, &InputManager::mouseTest, _instance);
-    //bindActionToFunc(jump, &InputManager::controllerButtonTest, _instance);
+    bindActionToFunc(mouse, &InputManager::mouseTest, _instance);
+    Action jump = Action(Action::eActionType::BUTTON, "Jump");
+    bindActionToFunc(jump, &InputManager::controllerButtonTest, _instance);
     // esto es para que julian y pablo testeeen sonido
     Action sound = Action(Action::eActionType::BUTTON, "TestSound");
     bindActionToFunc(sound, &InputManager::testSound, _instance);
-    Action mouseMot = Action(Action::eActionType::AXIS, "MouseMotionTest");
-    bindActionToFunc(mouseMot, &InputManager::testMouse, _instance);
-    
 
-
-    //Asociacion de acciones con inputs
+    /*Asociacion de acciones con inputs*/
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_H, saluda);
-    Action mouse = Action(Action::eActionType::BUTTON, "Raton");
     getInstance()->_actionMap.bindAction(1, mouse);
-    //getInstance()->_actionMap.bindAction(SDL_CONTROLLER_BUTTON_A, jump);
+    getInstance()->_actionMap.bindAction(SDL_CONTROLLER_BUTTON_A, jump);
 
     // Inputs para el test de equipo sonido PARA SONIDO
     getInstance()->_actionMap.bindAction(SDL_CONTROLLER_BUTTON_B, sound);
     //_actionMap.bindAction(SDL_SCANCODE_S, sound);
     getInstance()->_actionMap.bindAction(3, sound);
-    getInstance()->_actionMap.bindAction(mouseMot);
 
-    */
-
-
-
-    // Bindings demo (pasar a lectura de fichero de texto)
-    // Movimiento
-    Action stick = Action(Action::eActionType::AXIS, "Move");
-    stick.setKeyAxis(SDL_SCANCODE_W, SDL_SCANCODE_S, SDL_SCANCODE_A, SDL_SCANCODE_D);
-    getInstance()->_actionMap.bindAction(SDL_SCANCODE_W, stick);
-    getInstance()->_actionMap.bindAction(SDL_SCANCODE_S, stick);
-    getInstance()->_actionMap.bindAction(SDL_SCANCODE_A, stick);
-    getInstance()->_actionMap.bindAction(SDL_SCANCODE_D, stick);
     getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, stick);
     getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, stick);
-    // Salto
-    Action jump = Action(Action::eActionType::BUTTON, "Jump");
-    getInstance()->_actionMap.bindAction(SDL_SCANCODE_SPACE, jump);
-    // Raton
-    Action look = Action(Action::eActionType::AXIS, "Look");
-    getInstance()->_actionMap.bindAction(look);
-    Action escape = Action(Action::eActionType::BUTTON, "Escape");
-    getInstance()->_actionMap.bindAction(SDL_SCANCODE_ESCAPE, escape);
 
 }

@@ -58,24 +58,14 @@ public:
     struct MouseStatus
     {
         /**
-         * @brief Posicion del raton en la ventana en el eje X
+         * @brief Posicion del raton en la ventana
          */
         float x = 0.0f;
 
         /**
-         * @brief Posicion del raton en la ventana en el eje Y
-         */
-        float y = 0.0f;
-
-        /**
-         * @brief Movimiento del raton en la ventana en el eje X
+         * @brief Movimiento del raton en la ventana
          */
         float relX = 0.0f;
-
-        /**
-         * @brief Movimiento del raton en la ventana en el eje Y
-         */
-        float relY = 0.0f;
     };
 
     /**
@@ -85,14 +75,6 @@ public:
     {
         float x=0.0f;
         float y=0.0f;
-    };
-
-    struct KeyAxis
-    {
-        SDL_Scancode up = SDL_Scancode::SDL_NUM_SCANCODES;
-        SDL_Scancode down = SDL_Scancode::SDL_NUM_SCANCODES;
-        SDL_Scancode left = SDL_Scancode::SDL_NUM_SCANCODES;
-        SDL_Scancode right = SDL_Scancode::SDL_NUM_SCANCODES;
     };
 
     /**
@@ -186,8 +168,6 @@ public:
      */
     VDK_API void unsuscribe(vdk_input::Action::ActionCallList::iterator);
 
-    VDK_API void setKeyAxis(SDL_Scancode up, SDL_Scancode down, SDL_Scancode left, SDL_Scancode right);
-
 private:
     void processKeyboardEv(SDL_KeyboardEvent &ev);
 
@@ -230,9 +210,6 @@ private:
      * @brief estado actual de la accion
      */
     ActionContext _status;
-
-
-    KeyAxis _keyAxis;
 };
 } // namespace vdk_input
 

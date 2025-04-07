@@ -7,7 +7,6 @@
 #include <string>
 
 #include "VDK_Channel.h"
-#include "../VDK_Utils/checkML.h"
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
 
@@ -19,9 +18,6 @@
 
 typedef enum FMOD_RESULT;
 
-typedef struct FMOD_VECTOR;
-
-
 namespace FMOD{
 
 class System;
@@ -31,11 +27,6 @@ class Channel;
 class ChannelGroup;
 
 };
-
-namespace vdk_Utils
-{
-class Vektor3;
-}
 
 namespace vdk_sound {
     //class VDK_Channel;
@@ -111,7 +102,7 @@ namespace vdk_sound {
          * @param channel Devuelve un VDK_Channel para metodos que solo afecten a dicho canal
          * @param chanGroup Grupo de canal al que se va a agnadir. Por defecto va a _defaultGroup
          */
-        VDK_API VDK_Channel* playSound(std::string soundId, int chanGroup = -1);
+        VDK_API void playSound(std::string soundId, VDK_Channel **channel, int chanGroup = -1);
 
 
 
@@ -140,35 +131,6 @@ namespace vdk_sound {
 
 
 
-        // METODOS DE EMITER Y LISTENER
-
-        /**
-         * @brief Devuelve el indice del primer Listener libre que tiene fmod, si alcanzas el maximo
-         * numero de listeners que permite utilizar fmod devuelve -1
-         * @return 
-         */
-        VDK_API int getNextListenerIndex();
-
-        /**
-         * @brief 
-         * @param index Indice del listener a actualizar
-         * @param up vector up que apunta hacia arriba del objeto listener
-         * @param forward vector que indica a donde esta mirando el listener en funcion de su rotacion
-         * @param pos Posicion del listener
-         * @param vel velocidad del listener
-         * @return 
-         */
-        VDK_API void updateListenerPosition(int index, vdk_Utils::Vektor3 up,
-                                            vdk_Utils::Vektor3 forward, vdk_Utils::Vektor3 pos,
-                                            vdk_Utils::Vektor3 vel);
-
-        /**
-         * @brief Metodo que borra el listener
-         * @param index indice del listener a eliminar
-         * @return 
-         */
-        VDK_API void removeListener(int index);
-
     private:
 
         //METODOS
@@ -187,8 +149,6 @@ namespace vdk_sound {
         * @brief Inicializa los grupos de canales para que haya 2 - Musica y SFX
         */
         void defaultChannelSetup();
-
-        FMOD_VECTOR toFmodVector(vdk_Utils::Vektor3 vek);
 
 
 
@@ -219,8 +179,6 @@ namespace vdk_sound {
          * @brief Por defecto se crean dos grupos: musica [0] y sfx [1]
          */
         std::vector<FMOD::ChannelGroup*> _channelGroupList;
-
-        std::vector<bool> _listeners;
     };
 
 }
