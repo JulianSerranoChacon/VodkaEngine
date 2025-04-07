@@ -19,10 +19,6 @@
 #include <functional> 
 #include <list>
 
-//Constants temporales
-const float TAM_VENTANA_X = 1080.0f;
-const float TAM_VENTANA_Y = -1.0f;
-
 namespace vdk_UI
 {
 using CallbackClickeable = std::function<void(void)>;

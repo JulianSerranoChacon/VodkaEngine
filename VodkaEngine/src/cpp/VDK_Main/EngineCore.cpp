@@ -90,7 +90,7 @@ namespace vdk_main
         vdk_physics::PhysicsManager::init();    
         
         // INIT UI
-        vdk_UI::UIManager::init();
+        vdk_UI::UIManager::init(window);
 
     }
 

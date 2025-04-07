@@ -17,8 +17,10 @@ class Overlay;
 class OverlaySystem;
 }
 
+#include "../VDK_Window/Window.h"
 #include <string>
 #include <list>
+
 
 namespace vdk_UI
 {
@@ -35,8 +37,9 @@ public:
 
     /**
      * @brief Metodo que inicializa el sistema de UI del motor
+     * @param win Puntero a Window que observar
      */
-    VDK_API static void init();
+    VDK_API static void init(vdk_render::Window* win);
 
     /**
      * @brief Metodo que libera el sistema UI del motor
@@ -77,6 +80,14 @@ public:
     VDK_API VDK_Slider *createSlider(std::string name, float value, float minValue = 0,
                                      float maxValue = 1);
 
+    VDK_API float getWindowWidth() {
+        return _currentWindow->getWindowInfo().width;
+    }
+
+    VDK_API float getWindowHeight() {
+        return _currentWindow->getWindowInfo().height;
+    }
+
 private:
     UIManager() = default;
     ~UIManager() = default;
@@ -85,7 +96,16 @@ private:
      * @brief Instancia del singleton de UIManager
      */
     static UIManager *_instance;
+
+    /**
+    * @brief Instancia al Overlay
+    */
     static Ogre::Overlay *_overlay;
+
+    /**
+     * @brief Ventana actual que se usara para ayudar a los elementos del Overlay
+     */
+    vdk_render::Window* _currentWindow;
 };
 }
 

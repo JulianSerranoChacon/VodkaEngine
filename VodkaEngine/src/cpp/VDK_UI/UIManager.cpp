@@ -23,12 +23,13 @@ UIManager *UIManager::_instance = nullptr;
 Ogre::Overlay *UIManager::_overlay = nullptr;
 
 
-VDK_API void UIManager::init()
+VDK_API void UIManager::init(vdk_render::Window* win)
 {
     if(_instance == nullptr)
     {
         _instance = new UIManager();
 
+        getInstance()->_currentWindow = win;
          /* // Crea el OverlaySystem para la UI
         _overlaySystem = new Ogre::OverlaySystem();
 
@@ -79,7 +80,7 @@ VDK_API void UIManager::init()
 
 VDK_API void UIManager::close()
 {
-   
+    getInstance()->_currentWindow = nullptr;
 }
 
 VDK_API UIManager *UIManager::getInstance()

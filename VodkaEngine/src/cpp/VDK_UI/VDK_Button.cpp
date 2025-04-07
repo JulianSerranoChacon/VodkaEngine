@@ -92,17 +92,14 @@ VDK_API void VDK_Button::setMaterialName(std::string name)
 bool VDK_Button::isMouseInBox(float x, float y)
 {
     bool aux = true;
-    if(TAM_VENTANA_X != -1)
+    aux = x > cont->getLeft() * UIManager::getInstance()->getWindowWidth() &&
+        x < (cont->getLeft() + cont->getWidth()) * UIManager::getInstance()->getWindowWidth();
+    if(aux)
     {
-        aux = x > cont->getLeft() * TAM_VENTANA_X &&
-               x < (cont->getLeft() + cont->getWidth()) * TAM_VENTANA_X;
+        aux = y > cont->getTop() * UIManager::getInstance()->getWindowHeight() &&
+              x < (cont->getTop() + cont->getHeight()) * UIManager::getInstance()->getWindowHeight();
     }
-    if(TAM_VENTANA_Y != -1 && aux)
-    {
-        aux = y > cont->getTop() * TAM_VENTANA_Y &&
-              x < (cont->getTop() + cont->getHeight()) * TAM_VENTANA_Y;
-    }
-
+        
     return aux;
 }
 } // namespace vdk_UI
