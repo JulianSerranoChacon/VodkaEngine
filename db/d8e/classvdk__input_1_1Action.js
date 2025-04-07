@@ -17,7 +17,7 @@ var classvdk__input_1_1Action =
     [ "operator==", "db/d8e/classvdk__input_1_1Action.html#a817907cd84ac4f2322b203a2dcfd4559", null ],
     [ "processEvent", "db/d8e/classvdk__input_1_1Action.html#aab5378effc2eeaec81d362ae5a0abeec", null ],
     [ "setKeyAxis", "db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b", null ],
-    [ "suscribe", "db/d8e/classvdk__input_1_1Action.html#a7bfd2eb5fee711b7f01376c81a2dfad8", null ],
-    [ "unsuscribe", "db/d8e/classvdk__input_1_1Action.html#af76937efd365d444d0ecf3bd093cab8d", null ],
+    [ "suscribe", "db/d8e/classvdk__input_1_1Action.html#a439754582c211b56d2bb391a2abed22f", null ],
+    [ "unsuscribe", "db/d8e/classvdk__input_1_1Action.html#aac9178af4ae9c8b2109589dcf35e402c", null ],
     [ "updateCalls", "db/d8e/classvdk__input_1_1Action.html#ab13ddd9c625d76de0a2b19d600907328", null ]
 ];

@@ -114,6 +114,7 @@ Clases</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estructura necesaria para poder emplear tipos como el diccionario con la clase <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a>.  <a href="../../d4/dbc/structvdk__input_1_1Action_1_1HashFunction.html#details">Más...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d00/structvdk__input_1_1Action_1_1KeyAxis.html">KeyAxis</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Representacion de las teclas que se usaran como un stick.  <a href="../../d2/d00/structvdk__input_1_1Action_1_1KeyAxis.html#details">Más...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html">MouseStatus</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scruct que contiene datos pertinentes de la informacion del raton.  <a href="../../d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html#details">Más...</a><br /></td></tr>
@@ -152,18 +153,19 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:ab13ddd9c625d76de0a2b19d600907328"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ab13ddd9c625d76de0a2b19d600907328">updateCalls</a> ()</td></tr>
 <tr class="memdesc:ab13ddd9c625d76de0a2b19d600907328"><td class="mdescLeft">&#160;</td><td class="mdescRight">actualiza los callbacks suscritos a esta escena si es necesario  <br /></td></tr>
 <tr class="separator:ab13ddd9c625d76de0a2b19d600907328"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7bfd2eb5fee711b7f01376c81a2dfad8"><td class="memItemLeft" align="right" valign="top">VDK_API ActionCallList::iterator&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a7bfd2eb5fee711b7f01376c81a2dfad8">suscribe</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a> call)</td></tr>
-<tr class="memdesc:a7bfd2eb5fee711b7f01376c81a2dfad8"><td class="mdescLeft">&#160;</td><td class="mdescRight">aniade una funcion a la lista de callbacks  <br /></td></tr>
-<tr class="separator:a7bfd2eb5fee711b7f01376c81a2dfad8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af76937efd365d444d0ecf3bd093cab8d"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#af76937efd365d444d0ecf3bd093cab8d">unsuscribe</a> (vdk_input::Action::ActionCallList::iterator)</td></tr>
-<tr class="memdesc:af76937efd365d444d0ecf3bd093cab8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">libera la funcion a la lista de callbacks  <br /></td></tr>
-<tr class="separator:af76937efd365d444d0ecf3bd093cab8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a439754582c211b56d2bb391a2abed22f"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a439754582c211b56d2bb391a2abed22f">suscribe</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a> call)</td></tr>
+<tr class="memdesc:a439754582c211b56d2bb391a2abed22f"><td class="mdescLeft">&#160;</td><td class="mdescRight">anyade una funcion a la lista de callbacks  <br /></td></tr>
+<tr class="separator:a439754582c211b56d2bb391a2abed22f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac9178af4ae9c8b2109589dcf35e402c"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#aac9178af4ae9c8b2109589dcf35e402c">unsuscribe</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a> call)</td></tr>
+<tr class="memdesc:aac9178af4ae9c8b2109589dcf35e402c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina una funcion de la lista de callbacks.  <br /></td></tr>
+<tr class="separator:aac9178af4ae9c8b2109589dcf35e402c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae237612ada35adccdbc5f746f8f90d2b"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b">setKeyAxis</a> (SDL_Scancode up, SDL_Scancode down, SDL_Scancode left, SDL_Scancode right)</td></tr>
+<tr class="memdesc:ae237612ada35adccdbc5f746f8f90d2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina las teclas que se usaran para procesar el teclado como si fuera un joystick2D.  <br /></td></tr>
 <tr class="separator:ae237612ada35adccdbc5f746f8f90d2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Clase que almacena el concepto accion. </p>
-<p>Una accion relaciona una serie de inputs (Esto se hara mediante uno o varios hashmaps) con una serie de callbacks </p>
+<p>Una accion relaciona una serie de inputs (Esto se hara mediante uno o varios hashmaps) con una serie de callbacks que seran notificados cuando un input cambie su estado </p>
 </div><h2 class="groupheader">Documentación de los 'Typedef' miembros de la clase</h2>
 <a id="a37473942ec44b57afd396bf61da47493" name="a37473942ec44b57afd396bf61da47493"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a37473942ec44b57afd396bf61da47493">&#9670;&#160;</a></span>ActionCall</h2>
@@ -370,16 +372,28 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Determina las teclas que se usaran para procesar el teclado como si fuera un joystick2D. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">up</td><td></td></tr>
+    <tr><td class="paramname">down</td><td></td></tr>
+    <tr><td class="paramname">left</td><td></td></tr>
+    <tr><td class="paramname">right</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Nota</dt><dd>Esta funcion es util si la accion se procesa como AXIS y tiene enlazadas las teclas que se van a usar en el <a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html" title="Relaciona entradas de input con acciones.">ActionMap</a> donde este </dd></dl>
+
 </div>
 </div>
-<a id="a7bfd2eb5fee711b7f01376c81a2dfad8" name="a7bfd2eb5fee711b7f01376c81a2dfad8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7bfd2eb5fee711b7f01376c81a2dfad8">&#9670;&#160;</a></span>suscribe()</h2>
+<a id="a439754582c211b56d2bb391a2abed22f" name="a439754582c211b56d2bb391a2abed22f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a439754582c211b56d2bb391a2abed22f">&#9670;&#160;</a></span>suscribe()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">vdk_input::Action::ActionCallList::iterator suscribe </td>
+          <td class="memname">void suscribe </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a>&#160;</td>
           <td class="paramname"><em>call</em></td><td>)</td>
@@ -388,18 +402,18 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>aniade una funcion a la lista de callbacks </p>
+<p>anyade una funcion a la lista de callbacks </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">iterador</td><td>a la lista de funciones asociadas se recomienda conservar iterador para liberar la funcion asociada a la accion </td></tr>
+    <tr><td class="paramname">call</td><td>Encapsulacion de la funcion a enlazar </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="af76937efd365d444d0ecf3bd093cab8d" name="af76937efd365d444d0ecf3bd093cab8d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af76937efd365d444d0ecf3bd093cab8d">&#9670;&#160;</a></span>unsuscribe()</h2>
+<a id="aac9178af4ae9c8b2109589dcf35e402c" name="aac9178af4ae9c8b2109589dcf35e402c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac9178af4ae9c8b2109589dcf35e402c">&#9670;&#160;</a></span>unsuscribe()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -407,17 +421,17 @@ Métodos públicos</h2></td></tr>
         <tr>
           <td class="memname">void unsuscribe </td>
           <td>(</td>
-          <td class="paramtype">vdk_input::Action::ActionCallList::iterator&#160;</td>
-          <td class="paramname"><em>it</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a>&#160;</td>
+          <td class="paramname"><em>call</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>libera la funcion a la lista de callbacks </p>
+<p>Elimina una funcion de la lista de callbacks. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">it</td><td>Iterador a la lista de funciones de la accion </td></tr>
+    <tr><td class="paramname">call</td><td>Encapsulacion de la funcion </td></tr>
   </table>
   </dd>
 </dl>

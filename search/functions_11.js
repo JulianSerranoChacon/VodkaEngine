@@ -20,7 +20,7 @@ var searchData=
   ['setdiffusecolor_17',['setDiffuseColor',['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a78965499da949a94ac6dfffaa7ded2df',1,'vdk_basic_components::LightComponent']]],
   ['setdynamicbody_18',['setDynamicBody',['../d4/dc8/group__Fisica.html#ga95e80cebe907d31d729b53a2a29ece34',1,'vdk_physics::PhysicsManager']]],
   ['setenabled_19',['setEnabled',['../d1/d2e/classvdk__EC_1_1Component.html#af65dfcbf577413caf17a94906e709cd3',1,'vdk_EC::Component']]],
-  ['setkeyaxis_20',['setKeyAxis',['../db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b',1,'vdk_input::Action']]],
+  ['setkeyaxis_20',['setKeyAxis',['../db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b',1,'vdk_input::Action::setKeyAxis()'],['../da/d0a/classvdk__input_1_1InputManager.html#acc24738c9a4ae2036813e213430266c8',1,'vdk_input::InputManager::setKeyAxis()']]],
   ['setlighttype_21',['setLightType',['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a8ee462e74bfd2993a77c8e69a21adab0',1,'vdk_basic_components::LightComponent']]],
   ['setmass_22',['setMass',['../d4/dc8/group__Fisica.html#ga139f2a0ac50e9561cfb542e0b9a8b1d6',1,'vdk_physics::RigidBody']]],
   ['setmaterial_23',['setMaterial',['../d4/dc8/group__Fisica.html#ga9097c6b3abc5c4ef81d6c8de38696276',1,'vdk_physics::Collider']]],
@@ -41,9 +41,8 @@ var searchData=
   ['sgtechniqueresolverlistener_38',['SGTechniqueResolverListener',['../d9/d47/classSGTechniqueResolverListener.html#a6ed9c173660ae91bf09055378ee92e21',1,'SGTechniqueResolverListener']]],
   ['shapedata_39',['ShapeData',['../d4/dc8/group__Fisica.html#gac530970351367f50f133d16844ce3a7e',1,'vdk_physics::ShapeData']]],
   ['start_40',['start',['../dc/d22/classvdk__basic__components_1_1AudioListener.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::AudioListener::start()'],['../db/d27/classvdk__basic__components_1_1CameraComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::CameraComponent::start()'],['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::LightComponent::start()'],['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::RenderObject::start()'],['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97',1,'vdk_basic_components::SoundEmitter::start()'],['../d1/d2e/classvdk__EC_1_1Component.html#a49dd2b51e3ce315608afc3497a00cf17',1,'vdk_EC::Component::start()']]],
-  ['sticktest_41',['stickTest',['../da/d0a/classvdk__input_1_1InputManager.html#a6466b1da6f90e7c64c266ba9c8be1cd6',1,'vdk_input::InputManager']]],
-  ['stop_42',['stop',['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a8c528baf37154d347366083f0f816846',1,'vdk_basic_components::SoundEmitter']]],
-  ['stopanimation_43',['StopAnimation',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#aa3e4f1d49f6e66504e214e51218bb276',1,'vdk_basic_components::RenderObject']]],
-  ['stopchannel_44',['stopChannel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a',1,'vdk_sound::VDK_Channel']]],
-  ['suscribe_45',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#a7bfd2eb5fee711b7f01376c81a2dfad8',1,'vdk_input::Action']]]
+  ['stop_41',['stop',['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a8c528baf37154d347366083f0f816846',1,'vdk_basic_components::SoundEmitter']]],
+  ['stopanimation_42',['StopAnimation',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#aa3e4f1d49f6e66504e214e51218bb276',1,'vdk_basic_components::RenderObject']]],
+  ['stopchannel_43',['stopChannel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a',1,'vdk_sound::VDK_Channel']]],
+  ['suscribe_44',['suscribe',['../db/d8e/classvdk__input_1_1Action.html#a439754582c211b56d2bb391a2abed22f',1,'vdk_input::Action']]]
 ];

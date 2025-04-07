@@ -158,10 +158,15 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a389e17770cc1965a27b61fb5fc969fd3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">Action</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a389e17770cc1965a27b61fb5fc969fd3">getAction</a> (const std::string &amp;name)</td></tr>
 <tr class="memdesc:a389e17770cc1965a27b61fb5fc969fd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve un puntero a <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a> si existe una registrada con ese nombre si no devuelve nullptr.  <br /></td></tr>
 <tr class="separator:a389e17770cc1965a27b61fb5fc969fd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3568c0488bc2b35b349e20778e4e758b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">Action</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#a3568c0488bc2b35b349e20778e4e758b">addAction</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74">vdk_input::Action::eActionType</a> type, const std::string &amp;name)</td></tr>
+<tr class="memdesc:a3568c0488bc2b35b349e20778e4e758b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Agrega una accion a la lista de acciones del mapa.  <br /></td></tr>
+<tr class="separator:a3568c0488bc2b35b349e20778e4e758b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1ac3bd2eaddc548970ced5c780a1b78"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d80/classvdk__input_1_1ActionMap.html#ae1ac3bd2eaddc548970ced5c780a1b78">freeActions</a> ()</td></tr>
+<tr class="separator:ae1ac3bd2eaddc548970ced5c780a1b78"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Relaciona entradas de input con acciones. </p>
-<p>Un <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a> map se encarga de relacionar los botones recibidos con una serie de acciones que desencadenaran la llamada a funciones del juego, los datos de las acciones se corresponderan con los ultimos eventos de cada boton </p>
+<p>Un <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html" title="Clase que almacena el concepto accion.">Action</a> map se encarga de relacionar los botones recibidos con una serie de acciones que desencadenaran la llamada a funciones del juego, los datos de las acciones se corresponderan con los ultimo estado del boton tras procesar todos los eventos de entrada </p>
 </div><h2 class="groupheader">Documentación de las enumeraciones miembro de la clase</h2>
 <a id="aaa968f3167c57c605022e668b2be5a5d" name="aaa968f3167c57c605022e668b2be5a5d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaa968f3167c57c605022e668b2be5a5d">&#9670;&#160;</a></span>eButtonAxis</h2>
@@ -231,6 +236,44 @@ Métodos públicos</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Documentación de las funciones miembro</h2>
+<a id="a3568c0488bc2b35b349e20778e4e758b" name="a3568c0488bc2b35b349e20778e4e758b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3568c0488bc2b35b349e20778e4e758b">&#9670;&#160;</a></span>addAction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">vdk_input::Action</a> * addAction </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74">vdk_input::Action::eActionType</a>&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Agrega una accion a la lista de acciones del mapa. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">type</td><td>Tipo de la accion </td></tr>
+    <tr><td class="paramname">name</td><td>Nombre de la accion </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Puntero a la accion </dd></dl>
+
+</div>
+</div>
 <a id="af3d46b6afa5f37c8af8d2912f19308a2" name="af3d46b6afa5f37c8af8d2912f19308a2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af3d46b6afa5f37c8af8d2912f19308a2">&#9670;&#160;</a></span>bindAction() <span class="overload">[1/5]</span></h2>
 
@@ -402,6 +445,23 @@ Métodos públicos</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ae1ac3bd2eaddc548970ced5c780a1b78" name="ae1ac3bd2eaddc548970ced5c780a1b78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1ac3bd2eaddc548970ced5c780a1b78">&#9670;&#160;</a></span>freeActions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void freeActions </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
