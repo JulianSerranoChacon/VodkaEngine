@@ -30,3 +30,5 @@ Ogre.log
 packman-repo/
 VodkaEngine/tools/PruebaGuardadoLua/ProjectSettings/ProjectVersion.txt
 VodkaEngine/tools/PruebaGuardadoLua/ProjectSettings/Packages/com.unity.testtools.codecoverage/Settings.json
+DebugCompiled.txt
+ReleaseCompiled.txt

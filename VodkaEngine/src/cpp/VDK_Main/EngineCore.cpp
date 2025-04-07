@@ -215,12 +215,7 @@ void EngineCore::freeComponentFactory()
 void EngineCore::freeDll()
 {
     // Liberar la DLL
-    if(GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_PIN, _configData["gameDllName"].c_str(), &_hModule))
-    {
-        FreeLibrary(_hModule); // Ahora sí la DLL se descarga de forma segura
-        std::cout << "DLL liberada correctamente." << std::endl;
-    }
-    //FreeLibrary(_hModule);
+    FreeLibrary(_hModule);
 }
 
 void EngineCore::freeModules()
@@ -266,12 +261,11 @@ void EngineCore::loadScene(std::string sceneName)
 
     _scenes.insert({sceneName, scene});
 
+    // inicializar la escena
     awakeComponentsInScene(scene);
     startComponentsInScene(scene);
     enableComponentsInScene(scene);
 
-    // inicializar la escena
-    // sceneCreator.AwakeStartAndEnable();
 }
 
 #pragma region Metodos bucle principal

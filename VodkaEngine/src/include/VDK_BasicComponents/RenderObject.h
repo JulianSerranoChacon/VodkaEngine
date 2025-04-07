@@ -106,7 +106,10 @@ public:
      * @param Tiempo en segundos de la animacion
      */
 
-    VDK_API void SetMaterial(std::string materialName);
+
+    // @brief Setea el material de la entidad
+    // @param material Nombre del material
+    VDK_API void SetMaterial(std::string material);
 
     VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
     
