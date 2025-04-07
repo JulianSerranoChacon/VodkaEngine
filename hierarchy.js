@@ -46,6 +46,7 @@ var hierarchy =
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", [
         [ "PlayerCamera", "d8/d20/classPlayerCamera.html", null ],
         [ "PlayerMovement", "de/d0b/classPlayerMovement.html", null ],
+        [ "PlayerShoot", "d0/da4/classPlayerShoot.html", null ],
         [ "SinbadTestDance", "db/d5e/classSinbadTestDance.html", null ],
         [ "TestComponent", "d6/d0b/classTestComponent.html", null ],
         [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", null ],
