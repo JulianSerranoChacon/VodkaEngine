@@ -1,15 +1,15 @@
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(VDKCollider))]
+[CustomEditor(typeof(VDK_Collider))]
 public class VDKColliderEditor : Editor
 {
     public override void OnInspectorGUI()
     {
-        var collider = (VDKCollider)target;
+        var collider = (VDK_Collider)target;
 
         // Draw the collider type enum
-        collider.colliderType = (VDKCollider.ColliderType)EditorGUILayout.EnumPopup("Collider Type", collider.colliderType);
+        collider.colliderType = (VDK_Collider.ColliderType)EditorGUILayout.EnumPopup("Collider Type", collider.colliderType);
 
         // Draw material parameters (common to all colliders)
         EditorGUILayout.Space();
@@ -21,7 +21,7 @@ public class VDKColliderEditor : Editor
         // Draw collider-specific parameters
         switch (collider.colliderType)
         {
-            case VDKCollider.ColliderType.Box:
+            case VDK_Collider.ColliderType.Box:
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Box Collider", EditorStyles.boldLabel);
                 collider.boxCollider.sizeX = EditorGUILayout.FloatField("Size X", collider.boxCollider.sizeX);
@@ -29,13 +29,13 @@ public class VDKColliderEditor : Editor
                 collider.boxCollider.sizeZ = EditorGUILayout.FloatField("Size Z", collider.boxCollider.sizeZ);
                 break;
 
-            case VDKCollider.ColliderType.Sphere:
+            case VDK_Collider.ColliderType.Sphere:
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Sphere Collider", EditorStyles.boldLabel);
                 collider.sphereColliderRadius = EditorGUILayout.FloatField("Radius", collider.sphereColliderRadius);
                 break;
 
-            case VDKCollider.ColliderType.Capsule:
+            case VDK_Collider.ColliderType.Capsule:
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Capsule Collider", EditorStyles.boldLabel);
                 collider.capsuleCollider.radius = EditorGUILayout.FloatField("Radius", collider.capsuleCollider.radius);
@@ -52,7 +52,7 @@ public class VDKColliderEditor : Editor
 
     private void OnSceneGUI()
     {
-        VDKCollider collider = target as VDKCollider;
+        VDK_Collider collider = target as VDK_Collider;
 
         // Set up colors
         Color colliderColor = Color.green;
@@ -62,19 +62,19 @@ public class VDKColliderEditor : Editor
         // Draw different gizmos based on collider type
         switch (collider.colliderType)
         {
-            case VDKCollider.ColliderType.Box:
+            case VDK_Collider.ColliderType.Box:
                 DrawBoxColliderGizmo(collider, colliderColor);
                 break;
-            case VDKCollider.ColliderType.Sphere:
+            case VDK_Collider.ColliderType.Sphere:
                 DrawSphereColliderGizmo(collider, colliderColor);
                 break;
-            case VDKCollider.ColliderType.Capsule:
+            case VDK_Collider.ColliderType.Capsule:
                 DrawCapsuleColliderGizmo(collider, colliderColor);
                 break;
         }
     }
 
-    private void DrawBoxColliderGizmo(VDKCollider collider, Color color)
+    private void DrawBoxColliderGizmo(VDK_Collider collider, Color color)
     {
         Handles.color = color;
         Vector3 size = new Vector3(collider.boxCollider.sizeX, collider.boxCollider.sizeY, collider.boxCollider.sizeZ);
@@ -89,7 +89,7 @@ public class VDKColliderEditor : Editor
         Handles.DrawWireCube(collider.transform.position, size);
     }
 
-    private void DrawSphereColliderGizmo(VDKCollider collider, Color color)
+    private void DrawSphereColliderGizmo(VDK_Collider collider, Color color)
     {
         Handles.color = color;
         
@@ -105,7 +105,7 @@ public class VDKColliderEditor : Editor
         Handles.SphereHandleCap(0, collider.transform.position, Quaternion.identity, collider.sphereColliderRadius * 2, EventType.Repaint);
     }
 
-    private void DrawCapsuleColliderGizmo(VDKCollider collider, Color color)
+    private void DrawCapsuleColliderGizmo(VDK_Collider collider, Color color)
     {
         Handles.color = color;
         Vector3 position = collider.transform.position;
@@ -152,20 +152,20 @@ public class VDKColliderEditor : Editor
     }
 
     [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
-    static void DrawGizmos(VDKCollider collider, GizmoType gizmoType)
+    static void DrawGizmos(VDK_Collider collider, GizmoType gizmoType)
     {
         // Draw a small icon to represent the collider when not selected
         if ((gizmoType & GizmoType.NonSelected) != 0)
         {
             switch (collider.colliderType)
             {
-                case VDKCollider.ColliderType.Box:
+                case VDK_Collider.ColliderType.Box:
                     Gizmos.DrawIcon(collider.transform.position, "BoxCollider Gizmo", true);
                     break;
-                case VDKCollider.ColliderType.Sphere:
+                case VDK_Collider.ColliderType.Sphere:
                     Gizmos.DrawIcon(collider.transform.position, "SphereCollider Gizmo", true);
                     break;
-                case VDKCollider.ColliderType.Capsule:
+                case VDK_Collider.ColliderType.Capsule:
                     Gizmos.DrawIcon(collider.transform.position, "CapsuleCollider Gizmo", true);
                     break;
             }

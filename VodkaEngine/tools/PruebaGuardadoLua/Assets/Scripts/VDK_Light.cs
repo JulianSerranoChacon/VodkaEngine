@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using UnityEngine;
 
-public class VDKLight : ComponentBase
+public class VDK_Light : ComponentBase
 {
 
     // Enum del tipo de luz

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 
-public class VDKRigidbody : ComponentBase
+public class VDK_Rigidbody : ComponentBase
 {
     [Serializable]
     public enum RigidbodyType

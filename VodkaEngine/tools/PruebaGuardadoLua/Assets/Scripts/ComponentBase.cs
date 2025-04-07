@@ -23,7 +23,9 @@ public class ComponentBase : MonoBehaviour
     public virtual void initData(int id)
     {
 
-        _className = "class " + vdk_type + "::" + this.name;
+        string[] trueName = this.GetType().Name.Split('_');
+
+        _className = "class " + vdk_type + "::" + trueName[1];
         _isEnable = gameObject.activeSelf;
         _id = id;
 

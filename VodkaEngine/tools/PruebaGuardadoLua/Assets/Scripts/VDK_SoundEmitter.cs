@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class VDKSoundEmitter : ComponentBase
+public class VDK_SoundEmitter : ComponentBase
 {
     [Header("Audio Clip")]
     [Tooltip("Audio clip to play")]

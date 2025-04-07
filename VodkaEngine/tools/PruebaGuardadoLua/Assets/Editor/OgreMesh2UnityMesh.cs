@@ -33,7 +33,7 @@ using System.Xml;
 
 public static class OgreMesh2UnityMesh
 {
-    public static void LoadOgreMesh(VDKMesh meshComponent, string meshPath)
+    public static void LoadOgreMesh(VDK_Mesh meshComponent, string meshPath)
     {
         if (string.IsNullOrEmpty(meshPath)) 
         {

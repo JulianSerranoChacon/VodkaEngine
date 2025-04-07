@@ -133,7 +133,6 @@ GameObject:
   - component: {fileID: 415886088}
   - component: {fileID: 415886087}
   - component: {fileID: 415886089}
-  - component: {fileID: 415886090}
   m_Layer: 0
   m_Name: GameObject1
   m_TagString: Untagged
@@ -202,32 +201,6 @@ MonoBehaviour:
     myInt: 45
     myFloat: 4.5
     myString: a
---- !u!114 &415886090
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 415886086}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
-  position:
-  - 0
-  - 0
-  - 0
-  rotation:
-  - 0
-  - 0
-  - 0
-  - 1
-  scale:
-  - 1
-  - 1
-  - 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

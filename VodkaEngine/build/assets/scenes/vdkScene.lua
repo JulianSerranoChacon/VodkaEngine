@@ -6,7 +6,7 @@ Scene = {
            id = 0,
            Components = {
                 {
-                   className = "class vdk_basic_components::GameObject1",
+                   className = "class vdk_basic_components::TestComponent",
                    isEnable = true,
                    id = 1,
                    initializationVariables = {
@@ -24,7 +24,7 @@ Scene = {
                 }
 
                 {
-                   className = "class vdk_basic_components::GameObject1",
+                   className = "class vdk_basic_components::Transform",
                    isEnable = true,
                    id = 2,
                    initializationVariables = {

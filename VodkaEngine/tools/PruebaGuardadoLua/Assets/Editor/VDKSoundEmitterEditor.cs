@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using System.IO;
 
-[CustomEditor(typeof(VDKSoundEmitter))]
+[CustomEditor(typeof(VDK_SoundEmitter))]
 public class VDKSoundEmitterEditor : Editor
 {
     private static readonly Color OrangeFill = new Color(1f, 0.6f, 0.2f, 0.3f);  // Transparent orange for fill
@@ -13,7 +13,7 @@ public class VDKSoundEmitterEditor : Editor
     {
         serializedObject.Update();
 
-        VDKSoundEmitter emitter = target as VDKSoundEmitter;
+        VDK_SoundEmitter emitter = target as VDK_SoundEmitter;
 
         // Audio Clip field with browse button
         EditorGUILayout.BeginHorizontal();
@@ -49,14 +49,14 @@ public class VDKSoundEmitterEditor : Editor
 
     private void OnSceneGUI()
     {
-        VDKSoundEmitter emitter = target as VDKSoundEmitter;
+        VDK_SoundEmitter emitter = target as VDK_SoundEmitter;
         if (emitter == null) return;
 
         DrawSoundRange(emitter);
         DrawSoundInfo(emitter);
     }
 
-    private void DrawSoundRange(VDKSoundEmitter emitter)
+    private void DrawSoundRange(VDK_SoundEmitter emitter)
     {
         Handles.color = OrangeWire;
         Vector3 position = emitter.transform.position;
@@ -73,7 +73,7 @@ public class VDKSoundEmitterEditor : Editor
 
     }
 
-    private void DrawSoundInfo(VDKSoundEmitter emitter)
+    private void DrawSoundInfo(VDK_SoundEmitter emitter)
     {
         Vector3 position = emitter.transform.position + Vector3.up * 0.5f;
         
@@ -103,7 +103,7 @@ public class VDKSoundEmitterEditor : Editor
     }
 
     [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
-    static void DrawGizmos(VDKSoundEmitter emitter, GizmoType gizmoType)
+    static void DrawGizmos(VDK_SoundEmitter emitter, GizmoType gizmoType)
     {
         Gizmos.color = OrangeIcon;
         Gizmos.DrawIcon(emitter.transform.position, "AudioSource Gizmo", true);

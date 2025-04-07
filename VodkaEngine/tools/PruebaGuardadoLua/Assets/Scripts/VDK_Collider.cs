@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 
-public class VDKCollider : ComponentBase
+public class VDK_Collider : ComponentBase
 {
     [Serializable]
     public enum ColliderType

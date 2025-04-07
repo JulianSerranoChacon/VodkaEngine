@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class VDKCamera : ComponentBase
+public class VDK_Camera : ComponentBase
 {
     [Header("FOV de la cámara")]
     [Tooltip("Field of View of the camera")]

@@ -1,15 +1,15 @@
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(VDKLight))]
+[CustomEditor(typeof(VDK_Light))]
 public class VDKLightEditor : Editor
 {
     public override void OnInspectorGUI()
     {
-        var light = (VDKLight)target;
+        var light = (VDK_Light)target;
 
         // Draw the light type enum
-        light.lightType = (VDKLight.LightType)EditorGUILayout.EnumPopup("Light Type", light.lightType);
+        light.lightType = (VDK_Light.LightType)EditorGUILayout.EnumPopup("Light Type", light.lightType);
 
         // Draw common fields that appear for all light types
         EditorGUILayout.Space();
@@ -39,7 +39,7 @@ public class VDKLightEditor : Editor
         light.specularColor.blue = EditorGUILayout.FloatField("Specular Blue", light.specularColor.blue);
 
         // Only show spotlight parameters if light type is Spot
-        if (light.lightType == VDKLight.LightType.Spot)
+        if (light.lightType == VDK_Light.LightType.Spot)
         {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Parámetros del Spotlight", EditorStyles.boldLabel);
@@ -67,7 +67,7 @@ public class VDKLightEditor : Editor
 
     private void OnSceneGUI()
     {
-        VDKLight light = target as VDKLight;
+        VDK_Light light = target as VDK_Light;
         
         if (!light.isOn) return;
 
@@ -96,13 +96,13 @@ public class VDKLightEditor : Editor
         // Draw different gizmos based on light type
         switch (light.lightType)
         {
-            case VDKLight.LightType.Point:
+            case VDK_Light.LightType.Point:
                 DrawPointLightGizmo(light, diffuseColor);
                 break;
-            case VDKLight.LightType.Directional:
+            case VDK_Light.LightType.Directional:
                 DrawDirectionalLightGizmo(light, targetPosition, diffuseColor);
                 break;
-            case VDKLight.LightType.Spot:
+            case VDK_Light.LightType.Spot:
                 DrawSpotLightGizmo(light, targetPosition, diffuseColor);
                 break;
         }
@@ -111,7 +111,7 @@ public class VDKLightEditor : Editor
         DrawCommonGizmos(light);
     }
     
-    private void DrawPointLightGizmo(VDKLight light, Color color)
+    private void DrawPointLightGizmo(VDK_Light light, Color color)
     {
         Handles.color = color;
         
@@ -125,7 +125,7 @@ public class VDKLightEditor : Editor
         Handles.SphereHandleCap(0, light.transform.position, Quaternion.identity, intensitySize, EventType.Repaint);
     }
     
-    private void DrawDirectionalLightGizmo(VDKLight light, Vector3 targetPosition, Color color)
+    private void DrawDirectionalLightGizmo(VDK_Light light, Vector3 targetPosition, Color color)
     {
         Handles.color = color;
         
@@ -146,7 +146,7 @@ public class VDKLightEditor : Editor
         }
     }
     
-    private void DrawSpotLightGizmo(VDKLight light, Vector3 targetPosition, Color color)
+    private void DrawSpotLightGizmo(VDK_Light light, Vector3 targetPosition, Color color)
     {
         Handles.color = color;
         
@@ -193,7 +193,7 @@ public class VDKLightEditor : Editor
         }
     }
         
-    private void DrawCommonGizmos(VDKLight light)
+    private void DrawCommonGizmos(VDK_Light light)
     {
         // Draw cast shadows indicator
         if (light.castShadows)
@@ -210,7 +210,7 @@ public class VDKLightEditor : Editor
         }
         
         // Draw attenuation info for point and spot lights
-        if (light.lightType != VDKLight.LightType.Directional)
+        if (light.lightType != VDK_Light.LightType.Directional)
         {
             string attenuationInfo = $"Range: {light.attenuation.range:F2}\n" +
                                   $"Const: {light.attenuation.constant:F2}\n" +
@@ -227,7 +227,7 @@ public class VDKLightEditor : Editor
     }
     
     [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
-    static void DrawGizmos(VDKLight light, GizmoType gizmoType)
+    static void DrawGizmos(VDK_Light light, GizmoType gizmoType)
     {
         if (!light.isOn) return;
         
@@ -239,13 +239,13 @@ public class VDKLightEditor : Editor
             
             switch (light.lightType)
             {
-                case VDKLight.LightType.Point:
+                case VDK_Light.LightType.Point:
                     Gizmos.DrawIcon(light.transform.position, "PointLight Gizmo", true, color);
                     break;
-                case VDKLight.LightType.Directional:
+                case VDK_Light.LightType.Directional:
                     Gizmos.DrawIcon(light.transform.position, "DirectionalLight Gizmo", true, color);
                     break;
-                case VDKLight.LightType.Spot:
+                case VDK_Light.LightType.Spot:
                     Gizmos.DrawIcon(light.transform.position, "SpotLight Gizmo", true, color);
                     break;
             }
