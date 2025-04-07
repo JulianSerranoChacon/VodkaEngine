@@ -30,12 +30,35 @@ VDK_API void VDK_Button::Prueba(const vdk_input::Action::ActionContext &context)
 {    
     if (std::get<bool>(context.pressed))
     {
-        if(isMouseInBox(context.mouse.x, context.mouse.y))
-        {
-            vdk_debug::log("Coord Y: " + std::to_string(context.mouse.y));
-            vdk_debug::log("Coord X: " + std::to_string(context.mouse.x));
-        }        
+        auto callback = [this, context]() {
+            if(isMouseInBox(context.mouse.x, context.mouse.y))
+            {
+                vdk_debug::log("Coord Y: " + std::to_string(context.mouse.y));
+                vdk_debug::log("Coord X: " + std::to_string(context.mouse.x));
+            };
+        };
+        registerCallback(callback);        
+    } else if(!std::get<bool>(context.pressed))
+    {
+        OnClick();
     }
+}
+
+VDK_API std::list<CallbackClickeable>::iterator VDK_Button::registerCallback(const CallbackClickeable &callback)
+{
+    _callbacksList.push_back(callback);
+    return _callbacksList.end()--;
+}
+
+VDK_API void VDK_Button::deRegisterCallback(std::list<CallbackClickeable>::iterator callbackIt)
+{
+    _callbacksList.erase(callbackIt);
+}
+
+VDK_API void VDK_Button::OnClick()
+{
+    for(CallbackClickeable c : _callbacksList)
+        c();
 }
 
 

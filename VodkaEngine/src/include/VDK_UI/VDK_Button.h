@@ -16,6 +16,8 @@
 #include "VDK_UIContainer.h"
 
 #include "../VDK_Input/Action.h"
+#include <functional> 
+#include <list>
 
 //Constants temporales
 const float TAM_VENTANA_X = 1080.0f;
@@ -23,6 +25,7 @@ const float TAM_VENTANA_Y = -1.0f;
 
 namespace vdk_UI
 {
+using CallbackClickeable = std::function<void(void)>;
 
 VDK_API class VDK_Button: public VDK_UIContainer
 {
@@ -33,7 +36,7 @@ public:
      * @param text Texto que aparecerá delante del botón
      * @return
      */
-    VDK_API VDK_Button(std::string name, std::string text = "",
+    VDK_Button(std::string name, std::string text = "",
                        std::string font = "SerifCondensedItalic");
 
     /**
@@ -52,12 +55,33 @@ public:
 
     VDK_API void Prueba(const vdk_input::Action::ActionContext &context);
 
+    /**
+     * @brief Registra un callback dentro del boton
+     * @param callback Callback a registrar
+     * @return retorna un iterador al callback de dentro de la lista del boton
+     */
+    VDK_API std::list<CallbackClickeable>::iterator registerCallback(const CallbackClickeable &callback);
+
+    /**
+     * @brief Registra un callback dentro del boton
+     * @param callback Callback a registrar
+     * @return retorna un iterador al callback de dentro de la lista del boton
+     */
+    VDK_API void deRegisterCallback(std::list<CallbackClickeable>::iterator callbackIt);
+
+    /**
+     * @brief Metodo al que se invoca al clicar un boton
+     * @return 
+     */
+    VDK_API void OnClick();
+
 private:    
     VDK_Label*_text;    
     vdk_input::Action::ActionCallList::iterator mouseUI;
 
-    bool isMouseInBox(float x, float y);
 
+    bool isMouseInBox(float x, float y);
+    std::list<CallbackClickeable> _callbacksList;
 };
 
 } 
