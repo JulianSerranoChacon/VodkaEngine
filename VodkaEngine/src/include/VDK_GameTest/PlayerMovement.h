@@ -52,6 +52,8 @@ public:
 
     void onDestroy() override;
 
+    void onCollisionEnter(const vdk_physics::Collision* collision) override;
+    void onCollisionExit(const vdk_physics::Collision* collision) override;
 
 
     void move(const vdk_input::Action::ActionContext &context);
@@ -59,6 +61,7 @@ public:
 private:
     float _movementSpeed;
     float _jumpStrength;
+    bool _grounded;
 
     float _xInput;
     float _yInput;

@@ -53,7 +53,7 @@ Scene = {
                             }, 
                             type0 = "struct"
                         },
-                        int = {name = "collisionLayer", value = 0, type0 = "int"}
+                        int = {name = "collisionLayer", value = 1, type0 = "int"}
                     }
                 },
                 {
@@ -153,7 +153,7 @@ Scene = {
                             }, 
                             type0 = "struct"
                         },
-                        int = {name = "collisionLayer", value = 0, type0 = "int"}
+                        int = {name = "collisionLayer", value = 1, type0 = "int"}
                     }
                 },
                 {
@@ -222,7 +222,7 @@ Scene = {
                             }, 
                             type0 = "struct"
                         },
-                        int = {name = "collisionLayer", value = 0, type0 = "int"}
+                        int = {name = "collisionLayer", value = 1, type0 = "int"}
                     }
                 },
                 {
