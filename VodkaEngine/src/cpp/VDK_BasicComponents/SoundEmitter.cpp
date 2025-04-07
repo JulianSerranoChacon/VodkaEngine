@@ -57,6 +57,7 @@ void vdk_basic_components::SoundEmitter::onDisable()
 void vdk_basic_components::SoundEmitter::onDestroy()
 {
     stop();
+	delete _soundChannel;
     _soundChannel = nullptr;
 }
 
