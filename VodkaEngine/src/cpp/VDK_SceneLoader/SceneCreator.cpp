@@ -39,6 +39,7 @@ vdk_EC::Scene *vdk_scene_loader::SceneCreator::createScene()
 
     objectsAndComponentsCreation();
 
+    std::cout << "escena creada \n\n\n\n";
     return _currentScene;
 }
 

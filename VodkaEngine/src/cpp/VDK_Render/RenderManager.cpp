@@ -151,7 +151,14 @@ void RenderManager::initRender()
 
 VDK_API void RenderManager::renderFrame()
 {
+    try {
+
     _root->renderOneFrame(); // Renderiza un frame
+    }
+	catch (Ogre::Exception& e)
+	{
+		std::cout << "Error al renderizar: " + std::string(e.getFullDescription()) << "\n";
+	}
 }
 
 VDK_API bool RenderManager::toggleLockMouse()

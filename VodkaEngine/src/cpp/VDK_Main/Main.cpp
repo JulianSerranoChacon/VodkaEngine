@@ -42,11 +42,13 @@ int main(int argc, char **argv)
     {
 
         engineCore.initEngine();
+		std::cout << "Engine inicializado\n";
 
         engineCore.loadGame();
+        std::cout << "Juego cargado\n";
 
         engineCore.runEngine();
-
+        
         engineCore.freeGame();
 
         engineCore.freeEngine();
@@ -59,6 +61,7 @@ int main(int argc, char **argv)
 
     }
 
+    while (true);
    
     return 0;
 }
