@@ -14,6 +14,7 @@
 #include "VDK_Debug/DebugMain.h"
 #include "VDK_EC/Transform.h"
 #include "VDK_GameTest/TestComponent.h"
+#include "VDK_Input/InputManager.h"
 
 
 namespace vdk_basic_components

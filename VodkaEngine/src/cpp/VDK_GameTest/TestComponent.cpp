@@ -13,11 +13,6 @@ void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC:
 
 void TestComponent::onEnable()
 {
-    auto inputManager = vdk_input::InputManager::getInstance();
-
-	//inputManager->getAction("LefStick");
-
-    //bindActionToFunc(*inputManager->getAction("LefStick"), &TestComponent::getAction, this);
 
 }
 

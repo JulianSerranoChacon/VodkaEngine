@@ -1,20 +1,38 @@
 #pragma once
 #include "GameTestMain.h"
 
-
 #include <iostream>
 
 #include <VDK_EC/ComponentFactory.h>
 
-#include "TestComponent.h"
-#include "PlayerMovement.h"
 #include "PlayerCamera.h"
+#include "PlayerMovement.h"
+#include "TestComponent.h"
+#include "VDK_Input/InputManager.h"
 #include "SinbadTestDance.h"
 
-void registerComponents(){
+void registerComponents()
+{
     vdk_EC::ComponentFactory::getInstance()->registerComponent<TestComponent>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerMovement>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerCamera>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<SinbadTestDance>();
+
+    //Temporal hasta tener un fichero desde donde cargar todo esto
+    vdk_input::InputManager* input = vdk_input::InputManager::getInstance();
+
+    input->addAction(vdk_input::Action::eActionType::AXIS, "Move");
+    input->setKeyAxis("Move", SDL_SCANCODE_W, SDL_SCANCODE_S, SDL_SCANCODE_A, SDL_SCANCODE_D);
+    input->bindAction(SDL_CONTROLLER_AXIS_LEFTX, "Move");
+    input->bindAction(SDL_CONTROLLER_AXIS_LEFTY, "Move");
+
+    // Salto
+    input->addAction(vdk_input::Action::eActionType::BUTTON, "Jump");
+    input->bindAction(SDL_SCANCODE_SPACE, "Jump");
+    // Raton
+    input->addAction(vdk_input::Action::eActionType::AXIS, "Look");
+    input->bindAction(SDL_MOUSEMOTION, "Look");
+    input->bindAction(SDL_CONTROLLER_AXIS_RIGHTX, "Look");
+    input->bindAction(SDL_CONTROLLER_AXIS_RIGHTY, "Look");
 
 }

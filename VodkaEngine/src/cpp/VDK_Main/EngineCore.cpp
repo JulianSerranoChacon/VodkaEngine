@@ -55,6 +55,8 @@ void EngineCore::runEngine()
 
 void EngineCore::freeGame()
 {
+    //Limpiamos el mapa de acciones por si no se ha eliminado alguna
+    vdk_input::InputManager::getInstance()->_actionMap.freeActions();
     freeScenes();
     freeComponentFactory();
     freeDll();
@@ -82,7 +84,6 @@ void EngineCore::initModules()
 
     // INIT INPUT
     vdk_input::InputManager::init(window);
-    vdk_input::InputManager::getInstance()->generateDefaultActionMap();
 
     // INIT SOUND
     vdk_sound::SoundManager::init();
