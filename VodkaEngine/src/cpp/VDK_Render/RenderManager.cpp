@@ -87,7 +87,7 @@ void RenderManager::initRender()
     vdk_debug::log("RUTA: " + std::filesystem::current_path().string());
     // root = Ogre::Root::getSingletonPtr();
 
-    _root = new Ogre::Root("../dependencies/ogre/plugins.cfg");
+    _root = new Ogre::Root("Assets/plugins.cfg");
 
     // Muestra la ruta actual en consola
     vdk_debug::log("RUTA: " + std::filesystem::current_path().string());
