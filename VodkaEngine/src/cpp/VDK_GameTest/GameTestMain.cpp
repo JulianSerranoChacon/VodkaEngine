@@ -7,12 +7,18 @@
 #include <VDK_EC/ComponentFactory.h>
 
 #include "TestComponent.h"
-#include "PlayerMovement.h"
-#include "PlayerCamera.h"
+
 
 void registerComponents(){
-    vdk_EC::ComponentFactory::getInstance()->registerComponent<TestComponent>();
-    vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerMovement>();
-    vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerCamera>();
+
+	
+	//std::cout << typeid(TestComponent).name() << std::endl;
+
+
+	std::cout << "Registrando componentes ..." << std::endl;
+
+	vdk_EC::ComponentFactory::getInstance()->registerComponent<TestComponent>();
+
+	std::cout << "Test Component registrado" << std::endl;
 
 }
