@@ -21,7 +21,7 @@ Scene = {
                     isEnable = true,
                     id = 1,
                     initializationVariables = {
-                        { name = "nearClipDistance", value = 5, type0="int"},
+                        { name = "nearClipDistance", value = 1, type0="int"},
                         { name = "farClipDistance", value = 999999, type0="int"},
                         { name = "fov", value = 70, type0="int"}
                     }
@@ -54,9 +54,9 @@ Scene = {
                             name = "shapeData", 
                             value = { 
                                 {name = "type", value = 0, type0 = "int"},
-                                {name = "hx", value = 1, type0 = "float"},
-                                {name = "hy", value = 1, type0 = "float"},
-                                {name = "hz", value = 1, type0 = "float"}
+                                {name = "hx", value = 3, type0 = "float"},
+                                {name = "hy", value = 3, type0 = "float"},
+                                {name = "hz", value = 3, type0 = "float"}
                             }, 
                             type0 = "struct"
                         },           
@@ -98,8 +98,8 @@ Scene = {
                     isEnable = true,
                     id = 10,
                     initializationVariables = {
-                        { name = "position", value = {0.0, 0.0, 0.0}, type0 = "vector", type1= "float" },
-                        { name = "scale", value = {10.0, 10.0, 10.0}, type0 = "vector", type1= "float" }
+                        { name = "position", value = {0.0, -5.0, 0.0}, type0 = "vector", type1= "float" },
+                        { name = "scale", value = {50.0, 1.0, 50.0}, type0 = "vector", type1= "float" }
                     }
                 },
                 {
@@ -107,52 +107,51 @@ Scene = {
                     isEnable = true,
                     id = 11, --Identificador unico componente
                     initializationVariables = {
-                        {name = "mesh", value = "cube.mesh", type0="string"},
-                        {name = "material", value = "Rojo", type0="string"}
+                        {name = "mesh", value = "Cube.mesh", type0="string"}
                     }
-                }
-            },
-            {
-                className = "class vdk_physics::Collider",
-                isEnable = true,
-                id = 12,
-                initializationVariables = {
-                    trigger = {name = "isTrigger", value = false, type0 = "bool"},
+                },
+                {
+                    className = "class vdk_physics::Collider",
+                    isEnable = true,
+                    id = 12,
+                    initializationVariables = {
+                        trigger = {name = "isTrigger", value = false, type0 = "bool"},
 
-                    shape = {
-                        name = "shapeData", 
-                        value = { 
-                            {name = "type", value = 0, type0 = "int"},
-                            {name = "hx", value = 50, type0 = "float"},
-                            {name = "hy", value = 1, type0 = "float"},
-                            {name = "hz", value = 50, type0 = "float"}
-                        }, 
-                        type0 = "struct"
-                    },           
-                    
-                    material = {
-                        name = "materialData", 
-                        value = { 
-                            {name = "staticFriction", value = 1, type0 = "float"},
-                            {name = "dynamicFriction", value = 1, type0 = "float"},
-                            {name = "restitution", value = 0, type0 = "float"}
-                        }, 
-                        type0 = "struct"
-                    },
-                    int = {name = "collisionLayer", value = 0, type0 = "int"}
-                }
-            },
-            {
-                className = "class vdk_physics::RigidBody",
-                isEnable = true,
-                id = 13, 
+                        shape = {
+                            name = "shapeData", 
+                            value = { 
+                                {name = "type", value = 0, type0 = "int"},
+                                {name = "hx", value = 50, type0 = "float"},
+                                {name = "hy", value = 1, type0 = "float"},
+                                {name = "hz", value = 50, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },           
+                        
+                        material = {
+                            name = "materialData", 
+                            value = { 
+                                {name = "staticFriction", value = 1, type0 = "float"},
+                                {name = "dynamicFriction", value = 1, type0 = "float"},
+                                {name = "restitution", value = 0, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },
+                        int = {name = "collisionLayer", value = 0, type0 = "int"}
+                    }
+                },
+                {
+                    className = "class vdk_physics::RigidBody",
+                    isEnable = true,
+                    id = 13, 
 
-                initializationVariables = {
-                    
-                    float = {name = "mass", value = 1.0, type0 = "float"},
-                    int = {name = "myBodyType", value = 1, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
-                    canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
-                    damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
+                    initializationVariables = {
+                        
+                        float = {name = "mass", value = 1.0, type0 = "float"},
+                        int = {name = "myBodyType", value = 1, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
+                        damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
+                    }
                 }
             }
         },
@@ -167,7 +166,7 @@ Scene = {
                     isEnable = true,
                     id = 20,
                     initializationVariables = {
-                        { name = "position", value = {0.0, 0.0, 0.0}, type0 = "vector", type1= "float" },
+                        { name = "position", value = {0.0, 5.0, 0.0}, type0 = "vector", type1= "float" },
                         { name = "scale", value = {1.0, 1.0, 1.0}, type0 = "vector", type1= "float" }
                     }
                 },
@@ -191,9 +190,9 @@ Scene = {
                             name = "shapeData", 
                             value = { 
                                 {name = "type", value = 0, type0 = "int"},
-                                {name = "hx", value = 1, type0 = "float"},
-                                {name = "hy", value = 1, type0 = "float"},
-                                {name = "hz", value = 1, type0 = "float"}
+                                {name = "hx", value = 3, type0 = "float"},
+                                {name = "hy", value = 5, type0 = "float"},
+                                {name = "hz", value = 3, type0 = "float"}
                             }, 
                             type0 = "struct"
                         },           
