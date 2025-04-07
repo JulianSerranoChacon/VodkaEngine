@@ -8,6 +8,11 @@ public class SerializableDictionary<TKey, Tvalue>
 {
     //Lista de pares key/value
     [SerializeField]
-    private List<PairKeyValue<TKey, Tvalue>> entries = new();
+    private List<PairKeyValue<TKey, Tvalue>> _entries = new();
+
+    public SerializableDictionary(List<PairKeyValue<TKey, Tvalue>> entries)
+    {
+        _entries = entries;
+    }
 
 }

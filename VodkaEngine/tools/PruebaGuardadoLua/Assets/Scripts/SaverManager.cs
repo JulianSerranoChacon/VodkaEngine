@@ -197,15 +197,23 @@ public class SaverManager
 
                 Type dictType = serializableDict.GetType();
 
-                FieldInfo entriesField = dictType.GetField("entries", BindingFlags.NonPublic | BindingFlags.Instance);
+                FieldInfo entriesField = dictType.GetField("_entries", BindingFlags.NonPublic | BindingFlags.Instance);
 
                 object entriesList = entriesField.GetValue(serializableDict);
 
                 //Casteo de la lista tomada dentro de SerializableDictionary para que pueda ser tratada como tal
                 IList mapVariable = (IList)entriesList;
 
-                GetValues(mapVariable, sb, 0, mapVariable.Count);
-                GetTypes(mapVariable, sb, 0);
+                if(mapVariable.Count > 0)
+                {
+                    GetValues(mapVariable, sb, 0, mapVariable.Count);
+                    GetTypes(mapVariable, sb, 0);
+                }
+                else
+                {
+                    Debug.LogError("No se ha inicializado el map " + initVariables[i].Name);
+                }
+                
 
             }
             //Structs
