@@ -184,6 +184,7 @@ void EngineCore::runMainLoop()
     double fixedUpdateDelay = 0;
 
     _running = true;
+	std::cout << "comienza la ejecución del juego \n";
 
     // bucle principal
     while(_running && !vdk_input::InputManager::getInstance()->getQuit())
@@ -393,7 +394,7 @@ void EngineCore::render()
         renderUIScene(it.second);
 
     }
-  
+
     _renderManager->renderFrame();
 
     // TODO: Conexion UI-RENDER ?
