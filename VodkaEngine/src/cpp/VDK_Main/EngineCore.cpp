@@ -87,39 +87,13 @@ namespace vdk_main
         //testCh->channelVolume(0.3);
         
         //INIT PHISIC
-        vdk_physics::PhysicsManager::init();
+        vdk_physics::PhysicsManager::init();    
+        
+        // INIT UI
+        vdk_UI::UIManager::init();
 
     }
 
-    auto window = vdk_render::RenderManager::getInstance()->getWindow();
-
-    // INIT INPUT
-    vdk_input::InputManager::init(window);
-    vdk_input::InputManager::getInstance()->generateDefaultActionMap();
-
-    // INIT SOUND
-    vdk_sound::SoundManager::init();
-
-    // INIT UI
-    vdk_UI::UIManager::init();
-}
-
-void EngineCore::initComponentFactory()
-{
-    // creacion del singleton de ComponentFactory
-    vdk_EC::ComponentFactory::init();
-}
-
-void EngineCore::registerEngineComponents()
-{
-    vdk_basic_components::registerEngineComponents();
-}
-
-void EngineCore::loadConfig()
-{
-    std::ifstream file(CONFIG_FILE);
-
-    if(!file)
     void EngineCore::initComponentFactory()
     {
         //creacion del singleton de ComponentFactory
@@ -187,36 +161,6 @@ void EngineCore::loadConfig()
 
     }
 
-}
-
-void EngineCore::freeComponentFactory()
-{
-    // borrar el singleton de ComponentFactory
-    // IMPORTANTE: debe hacerse antes de liberar la dll
-    vdk_EC::ComponentFactory::close();
-}
-
-void EngineCore::freeDll()
-{
-    // Liberar la DLL
-    FreeLibrary(_hModule);
-}
-
-void EngineCore::freeModules()
-{
-    vdk_input::InputManager::close();
-
-    vdk_render::RenderManager::close();
-
-    vdk_sound::SoundManager::close();
-
-    vdk_UI::UIManager::close();
-}
-
-void EngineCore::freeScenes()
-{
-    vdk_debug::log("deleting scenes..");
-    for(auto &pair : _scenes)
     void EngineCore::loadFirstScene()
     {
         loadScene(_configData["firstSceneName"]);

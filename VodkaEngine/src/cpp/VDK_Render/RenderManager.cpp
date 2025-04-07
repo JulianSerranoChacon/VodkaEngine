@@ -15,6 +15,7 @@
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
+#include <OgreOverlaySystem.h> 
 
 #include "Window.h"
 #include <SDL.h>
