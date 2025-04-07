@@ -46,7 +46,7 @@ public:
 private:
 
 	//solo lo llama el EngineCore
-	VDK_API inline static void setDeltaTime(double t) {
+	inline static void setDeltaTime(double t) {
 		_deltaTime = t;
 	}
 
