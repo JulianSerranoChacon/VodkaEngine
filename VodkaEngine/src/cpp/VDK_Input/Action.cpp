@@ -245,7 +245,7 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
                                             : std::get<Action::StickStatus>(_status.stick).y;
             if(ev.value > _deadzone)
             {
-                stick = -(float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
+                stick = (float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
             } else if(ev.value < -_deadzone)
             {
                 stick = -(float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MIN - _deadzone);
