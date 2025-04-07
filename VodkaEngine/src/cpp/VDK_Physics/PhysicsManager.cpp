@@ -80,6 +80,7 @@ void vdk_physics::PhysicsManager::close()
 	_instance->_dispatcher->release();
 	_instance->_physics->release();
 	_instance->_foundation->release();
+	delete _instance;
 }
 
 void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
