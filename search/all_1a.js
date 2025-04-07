@@ -13,6 +13,5 @@ var searchData=
   ['_7eserializedobject_10',['~SerializedObject',['../db/dd4/classvdk__EC_1_1SerializedObject.html#a8b2fd3af29579057e01d7613c0f63f37',1,'vdk_EC::SerializedObject']]],
   ['_7eserializerlua_11',['~SerializerLua',['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a3a2330f2565ce31ee10bfb064cd1d0cf',1,'vdk_scene_loader::SerializerLua']]],
   ['_7evdk_5fchannel_12',['~VDK_Channel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#afba055e8080cb2fa83b13b09c36f3a79',1,'vdk_sound::VDK_Channel']]],
-  ['_7evektor3_13',['~Vektor3',['../d7/d49/classvdk__Utils_1_1Vektor3.html#ad3931953362332a2e43a1b8fb8749828',1,'vdk_Utils::Vektor3']]],
-  ['_7ewindow_14',['~Window',['../d1/df0/classvdk__render_1_1Window.html#a254ab61160c1cd5eaa46cc0475bb7a06',1,'vdk_render::Window']]]
+  ['_7ewindow_13',['~Window',['../d1/df0/classvdk__render_1_1Window.html#a254ab61160c1cd5eaa46cc0475bb7a06',1,'vdk_render::Window']]]
 ];

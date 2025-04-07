@@ -3,6 +3,7 @@ var group__Fisica =
     [ "physx", "d9/d9d/namespacephysx.html", null ],
     [ "vdk_main", "d4/d39/namespacevdk__main.html", null ],
     [ "vdk_physics", "dd/d2d/namespacevdk__physics.html", null ],
+    [ "vdk_Utils", "d6/df8/namespacevdk__Utils.html", null ],
     [ "Collider", "db/dde/classvdk__physics_1_1Collider.html", [
       [ "Collider", "d4/dc8/group__Fisica.html#ga06d7c8b2ea50459e91a0c1ac068b68ea", null ],
       [ "~Collider", "d4/dc8/group__Fisica.html#ga2157c20f8393a453f67284352b32ab8e", null ],

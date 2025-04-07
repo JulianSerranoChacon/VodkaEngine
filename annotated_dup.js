@@ -1,18 +1,20 @@
 var annotated_dup =
 [
     [ "vdk_basic_components", "d3/d18/namespacevdk__basic__components.html", [
+      [ "AudioListener", "dc/d22/classvdk__basic__components_1_1AudioListener.html", "dc/d22/classvdk__basic__components_1_1AudioListener" ],
       [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", "db/d27/classvdk__basic__components_1_1CameraComponent" ],
       [ "Keyframe", "db/ddb/structvdk__basic__components_1_1Keyframe.html", "db/ddb/structvdk__basic__components_1_1Keyframe" ],
       [ "LightAttenuation", "db/dc3/structvdk__basic__components_1_1LightAttenuation.html", "db/dc3/structvdk__basic__components_1_1LightAttenuation" ],
+      [ "LightComponent", "d7/db6/classvdk__basic__components_1_1LightComponent.html", "d7/db6/classvdk__basic__components_1_1LightComponent" ],
       [ "RectLightParams", "dd/d7f/structvdk__basic__components_1_1RectLightParams.html", "dd/d7f/structvdk__basic__components_1_1RectLightParams" ],
       [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", "df/dd6/classvdk__basic__components_1_1RenderObject" ],
       [ "RGBColor", "d9/d2f/structvdk__basic__components_1_1RGBColor.html", "d9/d2f/structvdk__basic__components_1_1RGBColor" ],
+      [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", "d1/da1/classvdk__basic__components_1_1SoundEmitter" ],
       [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ]
     ] ],
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
       [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", "d3/d0e/classvdk__EC_1_1AAA" ],
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", "d1/d2e/classvdk__EC_1_1Component" ],
-      [ "Component_UI", "d2/dcf/classvdk__EC_1_1Component__UI.html", "d2/dcf/classvdk__EC_1_1Component__UI" ],
       [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", "d2/d39/classvdk__EC_1_1ComponentFactory" ],
       [ "GameObject", "df/db3/classvdk__EC_1_1GameObject.html", "df/db3/classvdk__EC_1_1GameObject" ],
       [ "MyComponent", "d9/d3a/classvdk__EC_1_1MyComponent.html", "d9/d3a/classvdk__EC_1_1MyComponent" ],
@@ -66,6 +68,8 @@ var annotated_dup =
       [ "VdkException", "d6/d47/classvdk__Utils_1_1VdkException.html", "d6/d47/classvdk__Utils_1_1VdkException" ],
       [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", "d7/d49/classvdk__Utils_1_1Vektor3" ]
     ] ],
+    [ "PlayerCamera", "d8/d20/classPlayerCamera.html", "d8/d20/classPlayerCamera" ],
+    [ "PlayerMovement", "de/d0b/classPlayerMovement.html", "de/d0b/classPlayerMovement" ],
     [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ],
     [ "TestComponent", "d6/d0b/classTestComponent.html", null ]
 ];

@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['id_0',['id',['../db/d3d/structvdk__scene__loader_1_1ComponentData.html#a7441ef0865bcb3db9b8064dd7375c1ea',1,'vdk_scene_loader::ComponentData::id()'],['../d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a7441ef0865bcb3db9b8064dd7375c1ea',1,'vdk_scene_loader::GameObjectData::id()']]],
-  ['initvariables_1',['initVariables',['../db/d3d/structvdk__scene__loader_1_1ComponentData.html#a1ec3722b3845e27348dc1dcce734b8b9',1,'vdk_scene_loader::ComponentData']]],
-  ['innerangle_2',['innerAngle',['../d0/d47/structvdk__basic__components_1_1SpotLightParams.html#ae043e7aee1f0b07117433c67ef01562e',1,'vdk_basic_components::SpotLightParams']]],
-  ['isactive_3',['isActive',['../d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a96eff8420fb9ee1b4c5d5f1bcace116d',1,'vdk_scene_loader::GameObjectData']]],
-  ['isenable_4',['isEnable',['../db/d3d/structvdk__scene__loader_1_1ComponentData.html#aa78f97bb824f2b931ddc26bcf51344fa',1,'vdk_scene_loader::ComponentData']]]
+  ['left_0',['left',['../d2/d00/structvdk__input_1_1Action_1_1KeyAxis.html#ad3da6ac33ecf340b0931948842e723b6',1,'vdk_input::Action::KeyAxis']]],
+  ['linear_1',['linear',['../db/dc3/structvdk__basic__components_1_1LightAttenuation.html#aa7d568a84fe0f3179836f663743d6be2',1,'vdk_basic_components::LightAttenuation']]],
+  ['linearvelocity_2',['linearVelocity',['../de/df5/structvdk__physics_1_1Collision.html#ae25ffbbd556275c2b6465296b9233e8d',1,'vdk_physics::Collision::linearVelocity()'],['../d4/dc8/group__Fisica.html#gae25ffbbd556275c2b6465296b9233e8d',1,'vdk_physics::CollisionData::linearVelocity()']]]
 ];

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['angularvelocity_0',['angularVelocity',['../de/df5/structvdk__physics_1_1Collision.html#a9ce8c579b12b013e453d4054fe9e7563',1,'vdk_physics::Collision::angularVelocity()'],['../d4/dc8/group__Fisica.html#ga9ce8c579b12b013e453d4054fe9e7563',1,'vdk_physics::CollisionData::angularVelocity()']]]
+  ['blue_0',['blue',['../d9/d2f/structvdk__basic__components_1_1RGBColor.html#a322e0de27f54901aa172ae487dba2914',1,'vdk_basic_components::RGBColor']]],
+  ['box_1',['box',['../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7',1,'vdk_physics::ShapeData::box()'],['../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7',1,'vdk_physics::ShapeData::@0::box()']]]
 ];

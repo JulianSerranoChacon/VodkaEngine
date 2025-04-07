@@ -143,8 +143,10 @@ M√©todos p√∫blicos</h2></td></tr>
 <tr class="memitem:aa3e4f1d49f6e66504e214e51218bb276"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#aa3e4f1d49f6e66504e214e51218bb276">StopAnimation</a> (std::string animationName)</td></tr>
 <tr class="memdesc:aa3e4f1d49f6e66504e214e51218bb276"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene la animacion dada un nombre @string Nombre de la animacion.  <br /></td></tr>
 <tr class="separator:aa3e4f1d49f6e66504e214e51218bb276"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0563c2f1a841567d309a9b3318ac26d7"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a0563c2f1a841567d309a9b3318ac26d7">SetMaterial</a> (std::string material)</td></tr>
+<tr class="memdesc:a0563c2f1a841567d309a9b3318ac26d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un animationState en base a keyframes de movimiento de la entidad, sirve para animaciones sin input, cutscenes o movimientos de c·mara principalmente.  <br /></td></tr>
+<tr class="separator:a0563c2f1a841567d309a9b3318ac26d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ace5bc820855ba9b1ddc3d3b9c261d4ad"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#ace5bc820855ba9b1ddc3d3b9c261d4ad">AddKeyframeAnimation</a> (std::string name, float time, std::vector&lt; <a class="el" href="../../db/ddb/structvdk__basic__components_1_1Keyframe.html">vdk_basic_components::Keyframe</a> &gt; keyframes)</td></tr>
-<tr class="memdesc:ace5bc820855ba9b1ddc3d3b9c261d4ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un animationState en base a keyframes de movimiento de la entidad, sirve para animaciones sin input, cutscenes o movimientos de c·mara principalmente.  <br /></td></tr>
 <tr class="separator:ace5bc820855ba9b1ddc3d3b9c261d4ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d357fa7957edf17d9b6458ceae62a57"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a1d357fa7957edf17d9b6458ceae62a57">RenderObject</a> ()</td></tr>
 <tr class="separator:a1d357fa7957edf17d9b6458ceae62a57"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -347,16 +349,6 @@ Otros miembros heredados</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Crea un animationState en base a keyframes de movimiento de la entidad, sirve para animaciones sin input, cutscenes o movimientos de c·mara principalmente. </p>
-<dl class="params"><dt>Par√°metros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Nombre</td><td>de la animacion </td></tr>
-    <tr><td class="paramname">Vector</td><td>con todos los keyframe de la animacion. </td></tr>
-    <tr><td class="paramname">Tiempo</td><td>en segundos de la animacion </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>
@@ -573,6 +565,34 @@ Otros miembros heredados</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Ejecuta la animacion especificada por el string, puede ser una animacion ya existente o una creada con los keyframes. @string Nombre de la animacion @bool Loop. </p>
+
+</div>
+</div>
+<a id="a0563c2f1a841567d309a9b3318ac26d7" name="a0563c2f1a841567d309a9b3318ac26d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0563c2f1a841567d309a9b3318ac26d7">&#9670;&#160;</a></span>SetMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SetMaterial </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>material</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea un animationState en base a keyframes de movimiento de la entidad, sirve para animaciones sin input, cutscenes o movimientos de c·mara principalmente. </p>
+<dl class="params"><dt>Par√°metros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Nombre</td><td>de la animacion </td></tr>
+    <tr><td class="paramname">Vector</td><td>con todos los keyframe de la animacion. </td></tr>
+    <tr><td class="paramname">Tiempo</td><td>en segundos de la animacion </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

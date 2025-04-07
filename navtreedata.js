@@ -28,14 +28,13 @@ var NAVTREE =
     [ "Arquitectura", "index.html#autotoc_md1", [
       [ "Estructura de la solución", "index.html#autotoc_md2", null ],
       [ "Estructura de los módulos", "index.html#autotoc_md3", [
-        [ "Render 📷", "index.html#autotoc_md4", [
-          [ "Diseño del módulo", "index.html#autotoc_md5", null ]
+        [ "Render 📷", "index.html#autotoc_md4", null ],
+        [ "Input 🎮", "index.html#autotoc_md6", [
+          [ "Diseño del módulo", "index.html#autotoc_md7", null ]
         ] ],
-        [ "Input 🎮", "index.html#autotoc_md7", [
-          [ "Diseño del módulo", "index.html#autotoc_md8", null ]
-        ] ],
-        [ "Física 🚀", "index.html#autotoc_md11", [
-          [ "Gestión de colisiones", "index.html#autotoc_md12", null ]
+        [ "Física 🚀", "index.html#autotoc_md10", [
+          [ "Gestión de colisiones", "index.html#autotoc_md11", null ],
+          [ "Raycast", "index.html#autotoc_md13", null ]
         ] ],
         [ "EC 👾", "index.html#autotoc_md15", [
           [ "Detalles del modulo", "index.html#autotoc_md16", null ]
@@ -48,79 +47,79 @@ var NAVTREE =
           [ "Especificaciones de las clases", "index.html#autotoc_md26", null ]
         ] ],
         [ "Utils 🔨", "index.html#autotoc_md28", null ],
-        [ "Main 💡", "index.html#autotoc_md29", null ]
+        [ "Main 💡", "index.html#autotoc_md30", null ]
       ] ],
-      [ "Software necesario", "index.html#autotoc_md31", null ],
-      [ "Tabla de dependencias con librerías externas", "index.html#autotoc_md32", null ]
+      [ "Software necesario", "index.html#autotoc_md32", null ],
+      [ "Tabla de dependencias con librerías externas", "index.html#autotoc_md33", null ]
     ] ],
     [ "GUIA DE ESTILO", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html", [
-      [ "1. Lenguaje", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md34", null ],
-      [ "2. Comentarios del código", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md35", [
-        [ "Cómo comentar para que doxygen lo reconozca:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md36", [
-          [ "Comentarios de Función:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md37", null ],
-          [ "Comentarios de Clase:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md38", null ]
+      [ "1. Lenguaje", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md35", null ],
+      [ "2. Comentarios del código", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md36", [
+        [ "Cómo comentar para que doxygen lo reconozca:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md37", [
+          [ "Comentarios de Función:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md38", null ],
+          [ "Comentarios de Clase:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md39", null ]
         ] ],
-        [ "Comentar dentro de métodos/funciones:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md39", null ]
+        [ "Comentar dentro de métodos/funciones:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md40", null ]
       ] ],
-      [ "3. Espaciado", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md40", null ],
-      [ "4. Llaves", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md41", null ],
-      [ "5. Nomenclaturas", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md42", [
-        [ "Convenciones de nombres", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md43", null ],
-        [ "Nombres cortos aceptables:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md44", null ],
-        [ "Nombres de archivo(código, recursos…)", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md45", null ]
+      [ "3. Espaciado", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md41", null ],
+      [ "4. Llaves", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md42", null ],
+      [ "5. Nomenclaturas", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md43", [
+        [ "Convenciones de nombres", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md44", null ],
+        [ "Nombres cortos aceptables:", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md45", null ],
+        [ "Nombres de archivo(código, recursos…)", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md46", null ]
       ] ],
-      [ "6. Variables y Estructuras", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md46", [
-        [ "Uso de variables", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md47", null ],
-        [ "Uso de enum", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md48", null ],
-        [ "Smart pointers", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md49", null ]
+      [ "6. Variables y Estructuras", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md47", [
+        [ "Uso de variables", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md48", null ],
+        [ "Uso de enum", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md49", null ],
+        [ "Smart pointers", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md50", null ]
       ] ],
-      [ "7. Clases", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md50", [
-        [ "Uso de clases y structs", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md51", null ],
-        [ "Uso de herencia", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md52", null ],
-        [ "Orden de métodos/atributos de las clases", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md53", null ],
-        [ "Uso de funciones virtuales", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md54", null ]
+      [ "7. Clases", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md51", [
+        [ "Uso de clases y structs", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md52", null ],
+        [ "Uso de herencia", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md53", null ],
+        [ "Orden de métodos/atributos de las clases", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md54", null ],
+        [ "Uso de funciones virtuales", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md55", null ]
       ] ],
-      [ "8. Cabeceras y Directivas", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md55", [
-        [ "Directiva para evitar la inclusión múltiple", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md56", null ],
-        [ "<tt>#include</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md57", null ],
-        [ "Orden de inclusiones", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md58", null ],
-        [ "Uso de <tt>#region</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md59", null ],
-        [ "Uso de alias <tt>using aliasName = original name;</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md60", null ]
+      [ "8. Cabeceras y Directivas", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md56", [
+        [ "Directiva para evitar la inclusión múltiple", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md57", null ],
+        [ "<tt>#include</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md58", null ],
+        [ "Orden de inclusiones", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md59", null ],
+        [ "Uso de <tt>#region</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md60", null ],
+        [ "Uso de alias <tt>using aliasName = original name;</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md61", null ]
       ] ],
-      [ "9. <tt>namespace</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md61", [
-        [ "Uso de <tt>using namespace</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md62", null ],
-        [ "Uso de <tt>namespace</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md63", null ],
-        [ "Indentación en <tt>namespace</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md64", null ]
+      [ "9. <tt>namespace</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md62", [
+        [ "Uso de <tt>using namespace</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md63", null ],
+        [ "Uso de <tt>namespace</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md64", null ],
+        [ "Indentación en <tt>namespace</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md65", null ]
       ] ],
-      [ "10. Implementación en <tt>.h</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md65", null ],
-      [ "11. Macros", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md66", [
-        [ "Uso de macros", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md67", null ]
+      [ "10. Implementación en <tt>.h</tt>", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md66", null ],
+      [ "11. Macros", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md67", [
+        [ "Uso de macros", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md68", null ]
       ] ],
-      [ "12. Singletons", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md68", null ]
+      [ "12. Singletons", "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md69", null ]
     ] ],
     [ "Pipeline de generación de contenido", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html", [
-      [ "<strong>1-Motor</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md70", [
-        [ "<strong>1.1-Preproducción:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md71", null ],
-        [ "<strong>1.2-Organización del grupo</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md72", null ],
-        [ "<strong>1.3-Organización del proyecto</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md73", null ],
-        [ "<strong>1.4-Documentación del código</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md74", null ]
+      [ "<strong>1-Motor</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md71", [
+        [ "<strong>1.1-Preproducción:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md72", null ],
+        [ "<strong>1.2-Organización del grupo</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md73", null ],
+        [ "<strong>1.3-Organización del proyecto</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md74", null ],
+        [ "<strong>1.4-Documentación del código</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md75", null ]
       ] ],
-      [ "<strong>2-Juegos</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md75", [
-        [ "<strong>2.1-Preproducción:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md76", null ],
-        [ "<strong>2.2-Organización:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md77", null ],
-        [ "<strong>2.2-Creación de Assets:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md78", null ]
+      [ "<strong>2-Juegos</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md76", [
+        [ "<strong>2.1-Preproducción:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md77", null ],
+        [ "<strong>2.2-Organización:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md78", null ],
+        [ "<strong>2.2-Creación de Assets:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md79", null ]
       ] ],
-      [ "Cómo exportar de Blender a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md79", null ],
-      [ "Cómo exportar de Unity a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md80", [
-        [ "<strong>2.3-Integración con el motor:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md81", null ],
-        [ "<strong>2.4-Programación de gameplay:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md82", null ],
-        [ "<strong>2.5-Edición/Creación de escenas:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md83", null ],
-        [ "<strong>6-Creación de build/instalador:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md84", null ],
-        [ "<strong>7-Otros apuntes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md85", null ],
-        [ "<strong>8-Creacion y cargado de Componentes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md86", null ]
+      [ "Cómo exportar de Blender a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md80", null ],
+      [ "Cómo exportar de Unity a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md81", [
+        [ "<strong>2.3-Integración con el motor:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md82", null ],
+        [ "<strong>2.4-Programación de gameplay:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md83", null ],
+        [ "<strong>2.5-Edición/Creación de escenas:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md84", null ],
+        [ "<strong>6-Creación de build/instalador:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md85", null ],
+        [ "<strong>7-Otros apuntes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md86", null ],
+        [ "<strong>8-Creacion y cargado de Componentes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md87", null ]
       ] ],
-      [ "<strong>3-Deployment</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md87", null ],
-      [ "<strong>4-Modulo gameTest</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md88", null ]
+      [ "<strong>3-Deployment</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md88", null ],
+      [ "<strong>4-Modulo gameTest</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md89", null ]
     ] ],
     [ "Módulos", "modules.html", "modules" ],
     [ "Miembros del Namespace ", "namespacemembers.html", [
@@ -147,8 +146,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md39",
-"df/d75/classvdk__EC_1_1Scene.html"
+"d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a836b6ef5f515f57ffcc07158b90f08a8",
+"db/dd4/classvdk__EC_1_1SerializedObject.html#aaab446e8a7ab61cfa917607de8ce6f98"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';

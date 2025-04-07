@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['katernion_0',['Katernion',['../d1/d44/classvdk__Utils_1_1Katernion.html#a47f44f9f1a50b6da68b1fc126cd64cf2',1,'vdk_Utils::Katernion::Katernion()'],['../d1/d44/classvdk__Utils_1_1Katernion.html#a0a7f08f7da0ade5908c5079c4a765af9',1,'vdk_Utils::Katernion::Katernion(float e, Vektor3 vec)'],['../d1/d44/classvdk__Utils_1_1Katernion.html#a4a4797f9fe1bf85cb47fb1230e6b57b6',1,'vdk_Utils::Katernion::Katernion(float e, float x, float y, float z)'],['../d1/d44/classvdk__Utils_1_1Katernion.html#adb2c43df8a628995aeccf25da3c6507f',1,'vdk_Utils::Katernion::Katernion(const Ogre::Quaternion &amp;q)'],['../d1/d44/classvdk__Utils_1_1Katernion.html#a22173af53068f85be5952d8b62d77065',1,'vdk_Utils::Katernion::Katernion(const physx::PxQuat &amp;q)'],['../d1/d44/classvdk__Utils_1_1Katernion.html#a4f6c349ccb9367fafce197d07a26ae80',1,'vdk_Utils::Katernion::Katernion(float roll, float pitch, float yaw)']]]
+  ['jump_0',['jump',['../de/d0b/classPlayerMovement.html#a288be8465af3056cc42a3500c66dd6ce',1,'PlayerMovement']]]
 ];

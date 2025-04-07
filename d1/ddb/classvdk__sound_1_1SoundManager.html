@@ -113,9 +113,9 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a5561525626405b402107dfe1e5be1789"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a5561525626405b402107dfe1e5be1789">addSound</a> (const char *fileName, std::string soundId, <a class="el" href="../../d3/d43/namespacevdk__sound.html#a0dcc5cf82a1e97da0be87e0fc9de9bce">SOUNDMODE</a> soundMode=<a class="el" href="../../d3/d43/namespacevdk__sound.html#a0dcc5cf82a1e97da0be87e0fc9de9bcea5b39c8b553c821e7cddc6da64b5bd2ee">SOUNDMODE::DEFAULT</a>, bool loop=false)</td></tr>
 <tr class="memdesc:a5561525626405b402107dfe1e5be1789"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo encargado de Cargar un sonido al motor, no permite la duplicidad de IDs.  <br /></td></tr>
 <tr class="separator:a5561525626405b402107dfe1e5be1789"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab3cae2bc778607b593d026b4b8d87c4b"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#ab3cae2bc778607b593d026b4b8d87c4b">playSound</a> (std::string soundId, <a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">VDK_Channel</a> **channel, int chanGroup=-1)</td></tr>
-<tr class="memdesc:ab3cae2bc778607b593d026b4b8d87c4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado.  <br /></td></tr>
-<tr class="separator:ab3cae2bc778607b593d026b4b8d87c4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ee23629cad5c8cbe6eacc50414a0d05"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">VDK_Channel</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a7ee23629cad5c8cbe6eacc50414a0d05">playSound</a> (std::string soundId, int chanGroup=-1)</td></tr>
+<tr class="memdesc:a7ee23629cad5c8cbe6eacc50414a0d05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado.  <br /></td></tr>
+<tr class="separator:a7ee23629cad5c8cbe6eacc50414a0d05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a98ebcc209d17277f5384c4961dabdaf3"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a98ebcc209d17277f5384c4961dabdaf3">addChannelGroup</a> (const char *name, int parentChannel=-1)</td></tr>
 <tr class="memdesc:a98ebcc209d17277f5384c4961dabdaf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo encargado de agnadir un grupo de canales a la lista de grupos.  <br /></td></tr>
 <tr class="separator:a98ebcc209d17277f5384c4961dabdaf3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -125,6 +125,14 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:ac2edb6e1b7d61904f868c5551737d9b0"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#ac2edb6e1b7d61904f868c5551737d9b0">pauseGroup</a> (bool pause, int channelGroup=-1)</td></tr>
 <tr class="memdesc:ac2edb6e1b7d61904f868c5551737d9b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo encargado de pausar grupos de canales.  <br /></td></tr>
 <tr class="separator:ac2edb6e1b7d61904f868c5551737d9b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e109eb758136454cdfd6ebafe81c300"><td class="memItemLeft" align="right" valign="top">VDK_API int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a6e109eb758136454cdfd6ebafe81c300">getNextListenerIndex</a> ()</td></tr>
+<tr class="memdesc:a6e109eb758136454cdfd6ebafe81c300"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve el indice del primer Listener libre que tiene fmod, si alcanzas el maximo numero de listeners que permite utilizar fmod devuelve -1.  <br /></td></tr>
+<tr class="separator:a6e109eb758136454cdfd6ebafe81c300"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43d638326da272efd0b2651c765a9e31"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#a43d638326da272efd0b2651c765a9e31">updateListenerPosition</a> (int index, <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> up, <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> forward, <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> pos, <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> vel)</td></tr>
+<tr class="separator:a43d638326da272efd0b2651c765a9e31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeab53bdc7f3109c66e319ef03f0bd12f"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/ddb/classvdk__sound_1_1SoundManager.html#aeab53bdc7f3109c66e319ef03f0bd12f">removeListener</a> (int index)</td></tr>
+<tr class="memdesc:aeab53bdc7f3109c66e319ef03f0bd12f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que borra el listener.  <br /></td></tr>
+<tr class="separator:aeab53bdc7f3109c66e319ef03f0bd12f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Métodos públicos estáticos</h2></td></tr>
@@ -321,6 +329,26 @@ Métodos públicos estáticos</h2></td></tr>
 
 </div>
 </div>
+<a id="a6e109eb758136454cdfd6ebafe81c300" name="a6e109eb758136454cdfd6ebafe81c300"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e109eb758136454cdfd6ebafe81c300">&#9670;&#160;</a></span>getNextListenerIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API int getNextListenerIndex </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Devuelve el indice del primer Listener libre que tiene fmod, si alcanzas el maximo numero de listeners que permite utilizar fmod devuelve -1. </p>
+<dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
+
+</div>
+</div>
 <a id="a02fd73d861ef2e4aabb38c0c9ff82947" name="a02fd73d861ef2e4aabb38c0c9ff82947"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a02fd73d861ef2e4aabb38c0c9ff82947">&#9670;&#160;</a></span>init()</h2>
 
@@ -385,23 +413,17 @@ Métodos públicos estáticos</h2></td></tr>
 
 </div>
 </div>
-<a id="ab3cae2bc778607b593d026b4b8d87c4b" name="ab3cae2bc778607b593d026b4b8d87c4b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab3cae2bc778607b593d026b4b8d87c4b">&#9670;&#160;</a></span>playSound()</h2>
+<a id="a7ee23629cad5c8cbe6eacc50414a0d05" name="a7ee23629cad5c8cbe6eacc50414a0d05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ee23629cad5c8cbe6eacc50414a0d05">&#9670;&#160;</a></span>playSound()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">VDK_API void playSound </td>
+          <td class="memname">VDK_API <a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">VDK_Channel</a> * playSound </td>
           <td>(</td>
           <td class="paramtype">std::string&#160;</td>
           <td class="paramname"><em>soundId</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">VDK_Channel</a> **&#160;</td>
-          <td class="paramname"><em>channel</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -429,6 +451,33 @@ Métodos públicos estáticos</h2></td></tr>
 
 </div>
 </div>
+<a id="aeab53bdc7f3109c66e319ef03f0bd12f" name="aeab53bdc7f3109c66e319ef03f0bd12f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeab53bdc7f3109c66e319ef03f0bd12f">&#9670;&#160;</a></span>removeListener()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void removeListener </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Metodo que borra el listener. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>indice del listener a eliminar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
+
+</div>
+</div>
 <a id="ac5c54df7ed3b930268c8d7752c101725" name="ac5c54df7ed3b930268c8d7752c101725"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac5c54df7ed3b930268c8d7752c101725">&#9670;&#160;</a></span>update()</h2>
 
@@ -446,6 +495,63 @@ Métodos públicos estáticos</h2></td></tr>
 
 <p>Metodo necesario para actualizar el audio en cada tick <br  />
  </p>
+
+</div>
+</div>
+<a id="a43d638326da272efd0b2651c765a9e31" name="a43d638326da272efd0b2651c765a9e31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43d638326da272efd0b2651c765a9e31">&#9670;&#160;</a></span>updateListenerPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void updateListenerPosition </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>up</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>forward</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>vel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>Indice del listener a actualizar </td></tr>
+    <tr><td class="paramname">up</td><td>vector up que apunta hacia arriba del objeto listener </td></tr>
+    <tr><td class="paramname">forward</td><td>vector que indica a donde esta mirando el listener en funcion de su rotacion </td></tr>
+    <tr><td class="paramname">pos</td><td>Posicion del listener </td></tr>
+    <tr><td class="paramname">vel</td><td>velocidad del listener </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
 
 </div>
 </div>
