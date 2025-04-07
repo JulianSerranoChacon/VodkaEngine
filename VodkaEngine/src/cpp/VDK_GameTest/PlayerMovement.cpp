@@ -4,6 +4,7 @@
 
 #include "VDK_Input/InputManager.h"
 #include "VDK_EC/Transform.h"
+#include "VDK_BasicComponents/Rigidbody.h"
 #include "VDK_Utils/Vektor.h"
 #include "VDK_Debug/DebugMain.h"
 
@@ -46,13 +47,16 @@ void PlayerMovement::onDisable()
 void PlayerMovement::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+    _rigidBody = getGameObject()->getComponent<vdk_physics::RigidBody>();
+
+    _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::X);
+    _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Y);
+    _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Z);
 }
 
 void PlayerMovement::update()
 {
-    vdk_Utils::Vektor3 nextPos = _transform->getAbsolutePosition() + 
-        ((*_direction) * _movementSpeed);
-    _transform->setAbsolutePosition(nextPos);
+    _rigidBody->setVelocity((*_direction) * _movementSpeed);
 }
 
 void PlayerMovement::onDestroy()

@@ -48,7 +48,7 @@ void PlayerCamera::awake()
 
 void PlayerCamera::update()
 {
-
+    
 }
 
 void PlayerCamera::look(const vdk_input::Action::ActionContext &context)

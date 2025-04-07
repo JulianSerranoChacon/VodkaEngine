@@ -16,6 +16,11 @@ namespace vdk_EC
 class Transform;
 }
 
+namespace vdk_physics 
+{
+class RigidBody;
+}
+
 
 
 /*
@@ -51,11 +56,12 @@ public:
     void move(const vdk_input::Action::ActionContext &context);
     void jump(const vdk_input::Action::ActionContext &context);
 private:
-    float _movementSpeed = 0.5;
-    float _jumpStrength = 1;
+    float _movementSpeed;
+    float _jumpStrength;
 
     vdk_Utils::Vektor3 *_direction;
     vdk_EC::Transform *_transform;
+    vdk_physics::RigidBody* _rigidBody;
 
     vdk_input::Action::ActionCallList::iterator moveActionIt;
     vdk_input::Action::ActionCallList::iterator jumpActionIt;

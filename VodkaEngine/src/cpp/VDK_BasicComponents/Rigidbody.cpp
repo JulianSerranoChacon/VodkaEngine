@@ -9,6 +9,7 @@
 #include "VDK_Physics/PhysicsManager.h"
 #include "Collider.h"
 #include "DebugMain.h"
+#include "Vektor.h"
 
 #include <cassert>
 

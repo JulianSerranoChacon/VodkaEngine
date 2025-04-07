@@ -27,26 +27,9 @@ Scene = {
                     }
                 },
                 {
-                    className = "class PlayerMovement",
-                    isEnable = true,
-                    id = 2,
-                    initializationVariables = {
-                        { name = "movementSpeed", value = 1, type0="float"},
-                        { name = "jumpStrength", value = 1, type0="float"}
-                    }
-                },
-                {
-                    className = "class PlayerCamera",
-                    isEnable = true,
-                    id = 3,
-                    initializationVariables = {
-                        { name = "sensitivityX", value = 0.3, type0="float"}
-                    }
-                },
-                {
                     className = "class vdk_physics::Collider",
                     isEnable = true,
-                    id = 4,
+                    id = 2,
                     initializationVariables = {
                         trigger = {name = "isTrigger", value = false, type0 = "bool"},
 
@@ -55,7 +38,7 @@ Scene = {
                             value = { 
                                 {name = "type", value = 0, type0 = "int"},
                                 {name = "hx", value = 3, type0 = "float"},
-                                {name = "hy", value = 3, type0 = "float"},
+                                {name = "hy", value = 5, type0 = "float"},
                                 {name = "hz", value = 3, type0 = "float"}
                             }, 
                             type0 = "struct"
@@ -64,8 +47,8 @@ Scene = {
                         material = {
                             name = "materialData", 
                             value = { 
-                                {name = "staticFriction", value = 1, type0 = "float"},
-                                {name = "dynamicFriction", value = 1, type0 = "float"},
+                                {name = "staticFriction", value = 0, type0 = "float"},
+                                {name = "dynamicFriction", value = 0, type0 = "float"},
                                 {name = "restitution", value = 0, type0 = "float"}
                             }, 
                             type0 = "struct"
@@ -76,14 +59,31 @@ Scene = {
                 {
                     className = "class vdk_physics::RigidBody",
                     isEnable = true,
-                    id = 5, 
+                    id = 3, 
     
                     initializationVariables = {
                         
-                        float = {name = "mass", value = 1.0, type0 = "float"},
-                        int = {name = "myBodyType", value = 1, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
-                        canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
+                        float = {name = "mass", value = 10.0, type0 = "float"},
+                        int = {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        canUseDamping = {name = "useDamping", value = false, type0 = "bool"},
                         damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
+                    }
+                },
+                {
+                    className = "class PlayerMovement",
+                    isEnable = true,
+                    id = 4,
+                    initializationVariables = {
+                        { name = "movementSpeed", value = 100, type0="float"},
+                        { name = "jumpStrength", value = 1, type0="float"}
+                    }
+                },
+                {
+                    className = "class PlayerCamera",
+                    isEnable = true,
+                    id = 5,
+                    initializationVariables = {
+                        { name = "sensitivityX", value = 0.3, type0="float"}
                     }
                 }
             }
@@ -255,5 +255,8 @@ Scene = {
                 }
             }
         }
+    },
+    Prefabs = {
+
     }
 }
