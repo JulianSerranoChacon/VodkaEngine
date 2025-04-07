@@ -11,15 +11,6 @@ VdkException::VdkException(const char *what_arg, const std::source_location &loc
     _line = location.line();
 }
 
-std::string VdkException::file()
-{
-    return _file;
-}
-
-int VdkException::line()
-{
-    return _line;
-}
 
 // Metodos para clases de error mas especificas
 

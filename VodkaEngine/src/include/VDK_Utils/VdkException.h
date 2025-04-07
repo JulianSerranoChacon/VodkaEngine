@@ -21,8 +21,14 @@ VDK_API class VdkException : public std::runtime_error
 public:
     VdkException(const char *what_arg,
                  const std::source_location &location = std::source_location::current());
-    VDK_API std::string file();
-    VDK_API int line();
+    inline VDK_API std::string file()
+    {
+		return _file;
+    }
+    inline VDK_API int line()
+    {
+		return _line;
+    }
 
 private:
     std::string _file;
