@@ -5,6 +5,7 @@
 
 #include "VDK_EC/Scene.h"
 #include "VDK_Input/Action.h"
+#include "VDK_Utils/Vektor.h"
 
 namespace vdk_Utils
 {
@@ -59,7 +60,7 @@ private:
     float _movementSpeed;
     float _jumpStrength;
 
-    vdk_Utils::Vektor3 *_direction;
+    vdk_Utils::Vektor3 _direction;
     vdk_EC::Transform *_transform;
     vdk_physics::RigidBody* _rigidBody;
 

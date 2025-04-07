@@ -26,13 +26,13 @@ vdk_physics::RigidBody::~RigidBody()
 void vdk_physics::RigidBody::update()
 {
 	physx::PxVec3 v = _mActor->getGlobalPose().p;
-	vdk_debug::log( "x: " + std::to_string( v.x ) +
-					" y: " + std::to_string( v.y ) +
-					" z: " + std::to_string( v.z ));
-	physx::PxQuat r = _mActor->getGlobalPose().q;
-	vdk_debug::log("Rx: " + std::to_string(r.x) +
-		" Ry: " + std::to_string(r.y) +
-		" Rz: " + std::to_string(r.z));
+	//vdk_debug::log( "x: " + std::to_string( v.x ) +
+	//				" y: " + std::to_string( v.y ) +
+	//				" z: " + std::to_string( v.z ));
+	//physx::PxQuat r = _mActor->getGlobalPose().q;
+	//vdk_debug::log("Rx: " + std::to_string(r.x) +
+	//	" Ry: " + std::to_string(r.y) +
+	//	" Rz: " + std::to_string(r.z));
 }
 
 void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD)

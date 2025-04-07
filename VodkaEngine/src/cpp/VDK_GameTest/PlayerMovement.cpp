@@ -34,8 +34,7 @@ void PlayerMovement::onEnable()
         ->getAction("Jump")
         ->suscribe(std::bind(&PlayerMovement::jump, this, std::placeholders::_1));
 
-    delete _direction;  //por si quedaba algo de la última vez que se hizo onEnable
-    _direction = new vdk_Utils::Vektor3(0,0,0);
+    _direction = vdk_Utils::Vektor3(0,0,0);
 }
 
 void PlayerMovement::onDisable()
@@ -56,12 +55,11 @@ void PlayerMovement::awake()
 
 void PlayerMovement::update()
 {
-    _rigidBody->setVelocity((*_direction) * _movementSpeed);
+    _rigidBody->setVelocity(_direction * _movementSpeed);
 }
 
 void PlayerMovement::onDestroy()
 {
-    delete _direction;
     vdk_debug::log("PlayerMovement destroyed\n");
 }
 
@@ -69,8 +67,7 @@ void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 {
     float xInput = std::get<vdk_input::Action::StickStatus>(context.stick).x;
     float yInput = std::get<vdk_input::Action::StickStatus>(context.stick).y;
-
-    *_direction = ((_transform->forward() * yInput) + (_transform->right() * xInput));
+    _direction = (_transform->forward() * yInput) + (_transform->right() * xInput);
 }
 
 void PlayerMovement::jump(const vdk_input::Action::ActionContext &context)

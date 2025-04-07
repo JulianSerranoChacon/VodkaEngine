@@ -216,7 +216,7 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
                 stick = (float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
             } else if(ev.value < -_deadzone)
             {
-                stick = -(float)(ev.value + _deadzone) / (SDL_JOYSTICK_AXIS_MIN + _deadzone);
+                stick = -(float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MIN - _deadzone);
             } else
             {
                 // TODO gestionar una manera de que solo se notifique una vez cuando se llega al
@@ -229,6 +229,9 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
                 }
 
                 stick = 0.0f;
+            }
+            if (ev.axis % 2 != 0) {
+                stick *= -1;
             }
         }
         break;
