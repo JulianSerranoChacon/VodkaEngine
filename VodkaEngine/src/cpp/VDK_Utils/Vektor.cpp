@@ -16,7 +16,7 @@ Vektor3::Vektor3(float x, float y, float z) : _x(x), _y(y), _z(z)
 
 
 
-// Métodos
+// Mï¿½todos
 float Vektor3::magnitude() const
 {
     return std::sqrt(_x * _x + _y * _y + _z * _z);
@@ -62,6 +62,14 @@ Vektor3 Vektor3::lerp(const Vektor3 &finalVector, float timeStep) const
 Vektor3 Vektor3::perpendicular(const Vektor3 &other) const
 {
     return cross(other);
+}
+  
+Vektor3 &Vektor3::operator=(const FMOD_VECTOR &other)
+{
+    _x = other.x;
+    _y = other.y;
+    _z = other.z;
+    return *this;
 }
 
 

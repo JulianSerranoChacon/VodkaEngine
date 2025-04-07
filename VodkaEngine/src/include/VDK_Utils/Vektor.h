@@ -3,6 +3,11 @@
 #define _USE_MATH_DEFINES
 #ifndef VEKTOR_H
 #define VEKTOR_H
+#define _USE_MATH_DEFINES
+
+#include <OgreVector.h>
+//#include <fmod_common.h>
+class FMOD_VECTOR;
 
 
 /*
@@ -101,7 +106,7 @@ public:
 
 
     // Metodos
-        
+
     //@brief Obtiene la magnitud del vector.
     float magnitude() const;
     //@brief Obtiene el producto punto entre dos vectores.
@@ -123,27 +128,28 @@ public:
     Vektor3 lerp(const Vektor3 &startVector, const Vektor3 &finalVector, float timeStep) const{} //POR IMPLEMENTAR
     //@brief Rota el vector alrededor de un eje en un angulo determinado, en grados.
     //@param axis Eje con el que se va a rotar el vector.
-    //@param angle Ángulo de rotación.
+    //@param angle angulo de rotacion.
     Vektor3 rotate(const Vektor3 &axis, double angle) const{} // POR IMPLENTAR
     //@brief Rota el vector alrededor de un punto en un eje en un angulo determinado, en grados.
     //@param point Punto alrededor del cual se va a rotar el vector.
     //@param axis Eje con el que se va a rotar el vector.
-    //@param angle Angulo de rotación.
+    //@param angle Angulo de rotacion.
     Vektor3 rotateAround(const Vektor3 &point, const Vektor3 &axis, double angle) const {} // POR IMPLEMENTAR
     //@brief Obtiene el vector perpendicular a dos vectores.
     //@param other Vector con el que se va a obtener el vector perpendicular.
     Vektor3 perpendicular(const Vektor3 &other) const;
 
 
-    /*inline physx::PxVec3 toPhysixVec() const 
-    { 
-        return physx::PxVec3(_x, _y, _z); 
-        
-    }*/
+    //@brief convierte de un vektor a un vector de ogre
+    inline Ogre::Vector3 toOgreVec() const
+    {   
+        return Ogre::Vector3(_x, _y, _z);
+    }
 
     // Operadores
 
     // @brief Operador de asignacion de vectores.
+    #pragma region operadores de asignacion
     inline Vektor3 &operator=(const Vektor3 &other)
     {
         _x = other.getX();
@@ -153,33 +159,70 @@ public:
         return *this;
     }
 
+    inline Vektor3 &operator=(const Ogre::Vector3 &other)
+    {
+        _x = other.x;
+        _y = other.y;
+        _z = other.z;
+        return *this;
+    }
+
+
+
+    #pragma endregion
 
     // @brief Operador de suma de vectores.
+    #pragma region operadores de suma
     inline Vektor3 operator+(const Vektor3 &other) const
     {
         return Vektor3(_x + other._x, _y + other._y, _z + other._z);
     }
+    inline Vektor3 operator+(const Ogre::Vector3& other) const
+    {
+        return Vektor3(_x + other.x, _y + other.y, _z + other.z);
+    }
+
+    //Vektor3 operator+(const FMOD_VECTOR &other) const;
+
+
+
+    #pragma endregion
 
     // @brief Operador de resta de vectores.
+    #pragma region operadores de resta
     inline Vektor3 operator-(const Vektor3 &other) const
     {
         return Vektor3(_x - other._x, _y - other._y, _z - other._z);
     }
+    inline Vektor3 operator-(const Ogre::Vector3 &other) const
+    {
+        return Vektor3(_x - other.x, _y - other.y, _z - other.z);
+    }
+    //Vektor3 operator-(const CEGUI::Vector3 &other) const;
+    //Vektor3 operator-(const FMOD_VECTOR &other) const;
+    #pragma endregion
 
     #pragma region operadores de multiplicacion
-    // @brief Operador de multiplicación de vectores.
+    // @brief Operador de multiplicaciÃ¯Â¿Â½n de vectores.
     inline Vektor3 operator*(const Vektor3 &other) const
     {
         return Vektor3(_y * other._z - _z * other._y, -_x * other._z - _z * other._x,
-                        _x * other._y - _y * other._x);
+                       _x * other._y - _y * other._x);
+    }
+    inline Vektor3 operator*(const Ogre::Vector3 &other) const
+    {
+        return Vektor3(_y * other.z - _z * other.y, -_x * other.z - _z * other.x,
+                       _x * other.y - _y * other.x);
     }
 
-    // @brief Operador de multiplicación de un vector por un escalar.
+    //Vektor3 operator*(const FMOD_VECTOR &other) const;
+
+    // @brief Operador de multiplicaciÃ¯Â¿Â½n de un vector por un escalar.
     inline Vektor3 operator*(float scalar) const
     {
         return Vektor3(_x * scalar, _y * scalar, _z * scalar);
     }
-    // @brief Operador de división de un vector por un escalar.
+    // @brief Operador de divisiÃ¯Â¿Â½n de un vector por un escalar.
     #pragma endregion
     Vektor3 operator/(float scalar) const
     {
@@ -193,16 +236,6 @@ public:
     }
     // @brief Operador de desigualdad de vectores.
     inline bool operator!=(const Vektor3 &other) const { return !(*this == other); }
-
-    /*
-    // @brief multiplicacion de un vector por un quaternion
-    Vektor3 operator*(Katernion &quat) const
-    {
-        Katernion vecQuat(0, _x, _y, _z); // Convertir vector en quaternion (0, x, y, z)
-        Katernion result = quat * vecQuat * quat.inverse(); // Aplicar la rotación
-        return Vektor3(result.getX(), result.getY(), result.getZ());
-    }
-    */
 
 private:
     float _x;

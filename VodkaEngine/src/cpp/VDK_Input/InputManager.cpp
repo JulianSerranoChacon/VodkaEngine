@@ -302,5 +302,4 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     Action escape = Action(Action::eActionType::BUTTON, "Escape");
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_ESCAPE, escape);
 
-
 }

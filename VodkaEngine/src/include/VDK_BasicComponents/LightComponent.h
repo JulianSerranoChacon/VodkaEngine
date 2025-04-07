@@ -31,15 +31,15 @@ class Vektor3;
 namespace vdk_basic_components
 {
 /**
- *   @brief Struct que contiene los par·metros de atenuaciÛn de la luz.
- *   @details La atenuaciÛn de la luz se calcula con la fÛrmula 1.0 / (constant + linear * d +
+ *   @brief Struct que contiene los par√°metros de atenuaci√≥n de la luz.
+ *   @details La atenuaci√≥n de la luz se calcula con la f√≥rmula 1.0 / (constant + linear * d +
  * quadratic * d^2)
- *  @param range Rango de la luz. Cuanto m·s grande, m·s lejos llega la luz.
- *  @param constant Constante de atenuaciÛn. No depende de la distancia.
- *  @param linear Lineal de atenuaciÛn. Depende de la distancia, aumenta la atenuaciÛn de manera
- * lineal (la distancia no afecta a la intensidad de cambio atenuaciÛn)
- *  @param quadratic Cuadr·tica de atenuaciÛn. Depende de la distancia, aumenta la atenuaciÛn de
- * manera cuadr·tica (cuanto m·s lejos, m·s dr·stico el cambio de atenuaciÛn)
+ *  @param range Rango de la luz. Cuanto m√°s grande, m√°s lejos llega la luz.
+ *  @param constant Constante de atenuaci√≥n. No depende de la distancia.
+ *  @param linear Lineal de atenuaci√≥n. Depende de la distancia, aumenta la atenuaci√≥n de manera
+ * lineal (la distancia no afecta a la intensidad de cambio atenuaci√≥n)
+ *  @param quadratic Cuadr√°tica de atenuaci√≥n. Depende de la distancia, aumenta la atenuaci√≥n de
+ * manera cuadr√°tica (cuanto m√°s lejos, m√°s dr√°stico el cambio de atenuaci√≥n)
  */
 struct LightAttenuation
 {
@@ -63,10 +63,10 @@ struct RGBColor
 };
 
 /**
- * @brief Struct que contiene los par·metros de la luz de tipo spotlight.
- * @param innerAngle ¡ngulo interior de la luz.
- * @param outerAngle ¡ngulo exterior de la luz.
- * @param falloff Factor de atenuaciÛn de la luz.
+ * @brief Struct que contiene los par√°metros de la luz de tipo spotlight.
+ * @param innerAngle √Ångulo interior de la luz.
+ * @param outerAngle √Ångulo exterior de la luz.
+ * @param falloff Factor de atenuaci√≥n de la luz.
  */
 struct SpotLightParams
 {
@@ -76,7 +76,7 @@ struct SpotLightParams
 };
 
 /**
- * @brief Struct que contiene los par·metros de la luz de tipo rectangular.
+ * @brief Struct que contiene los par√°metros de la luz de tipo rectangular.
  */
 
 struct RectLightParams
@@ -86,11 +86,11 @@ struct RectLightParams
 };
 
 /**
- * @brief Componente que aÒade una fuente de luz a la posiciÛn del gameObject que esta asignado, va
+ * @brief Componente que a√±ade una fuente de luz a la posici√≥n del gameObject que esta asignado, va
  con transform.
- * Hay diferentes mÈtods que cambian par·metros en ejecuciÛn, como el color, la atenuaciÛn, el tipo
+ * Hay diferentes m√©tods que cambian par√°metros en ejecuci√≥n, como el color, la atenuaci√≥n, el tipo
  de luz, etc.
-    @note Puede crearse una luz sin nunguna varaible inicializada: se crear· una luz de tipo SPOT,
+    @note Puede crearse una luz sin nunguna varaible inicializada: se crear√° una luz de tipo SPOT,
  activada y con sombras por defecto.
 
  PLANTILLA LIGHT_COMPONENT:
@@ -121,20 +121,20 @@ public:
     VDK_API void setLightType(uint8_t lightType);
 
     /**
-     * @brief Cambia los par·metros de atenuaciÛn de la luz.
-     * @param attenuation Struct con los par·metros de atenuaciÛn de la luz, en orden: range,
+     * @brief Cambia los par√°metros de atenuaci√≥n de la luz.
+     * @param attenuation Struct con los par√°metros de atenuaci√≥n de la luz, en orden: range,
      * constant, linear, quadratic. Cuenta con valores por defecto: 1000, 1, 0, 0.
      */
     VDK_API void setAttenuation(LightAttenuation attenuation);
 
     /**
-     * @brief Apunta la luz hacia una posiciÛn.
-     * @param pos PosiciÛn a la que apuntar.
+     * @brief Apunta la luz hacia una posici√≥n.
+     * @param pos Posici√≥n a la que apuntar.
      */
     VDK_API void pointAt(vdk_Utils::Vektor3 dir);
 
     /**
-     *   @brief Cambia el color de difusiÛn de la luz.
+     *   @brief Cambia el color de difusi√≥n de la luz.
      *   @param red Valor de rojo (0-1).
      *   @param green Valor de verde (0-1).
      *   @param blue Valor de azul (0-1).
@@ -154,9 +154,9 @@ public:
     /**
      * @brief Configura los parametros de la luz de tipo spotlight. Solo se aplica a este tipo de
      * luz.
-     * @param innerAngle ¡ngulo interior de la luz.
-     * @param outerAngle ¡ngulo exterior de la luz.
-     * @param falloff Factor de atenuaciÛn de la luz.
+     * @param innerAngle √Ångulo interior de la luz.
+     * @param outerAngle √Ångulo exterior de la luz.
+     * @param falloff Factor de atenuaci√≥n de la luz.
      */
 
     VDK_API void setSpotLightParams(float innerAngle, float outerAngle, float falloff);
@@ -194,8 +194,8 @@ public:
 
 private:
     /*
-     * @brief Actualiza la luz con los par·metros actuales. Se llama al crear la luz y al cambiar
-     * sus par·metros. Contiene lÛgica para el uso de LT_SPOTLIGHT.
+     * @brief Actualiza la luz con los par√°metros actuales. Se llama al crear la luz y al cambiar
+     * sus par√°metros. Contiene l√≥gica para el uso de LT_SPOTLIGHT.
      */
     VDK_API void refreshLight();
 

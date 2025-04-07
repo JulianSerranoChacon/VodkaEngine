@@ -50,11 +50,12 @@ vdk_Utils::Vektor3 Katernion::toEuler()
 
     return euler;
 }
+  
+physx::PxQuat Katernion::toPhysixQuat() const
+{
+    return physx::PxQuat(_x, _y, _z, _e);
+}
 
-//physx::PxQuat Katernion::toPhysixQuat()
-//{
-//    return physx::PxQuat(_x, _y, _z, _e);
-//}
 
 }
 

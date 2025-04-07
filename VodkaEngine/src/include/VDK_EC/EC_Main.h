@@ -36,8 +36,7 @@ namespace vdk_EC {
         void update() override {
             x++;
         }
-        int x = 0;
-
+        //int x = 0;
     };
 
     class AAA : public Component{

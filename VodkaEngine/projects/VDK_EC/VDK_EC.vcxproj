@@ -96,6 +96,7 @@
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_EC\Component.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\ComponentFactory.h" />
+    <ClInclude Include="..\..\src\include\VDK_EC\Component_UI.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Defs.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\EC_Main.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\GameObject.h" />

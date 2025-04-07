@@ -35,13 +35,16 @@ public:
     Katernion(float e, float x, float y, float z) : _w(e), _x(x), _y(y), _z(z) {};
 
     //@brief crea un quaternion a partir de un vector de rotaciones de Euler(en grados)
-    //@param roll la rotaci髇 en el eje x
-    //@param pitch la rotaci髇 en el eje y
-    //@param yaw la rotaci髇 en el eje z
+    //@param roll la rotaci贸n en el eje x
+    //@param pitch la rotaci贸n en el eje y
+    //@param yaw la rotaci贸n en el eje z
     Katernion(float roll, float pitch, float yaw);
 
 
-    inline Katernion operator*(const Katernion& other) 
+    //@brief convierte el quaternion en un quaternion de physix
+    physx::PxQuat toPhysixQuat() const;
+
+    inline Katernion operator*(const Katernion other) 
     { 
         //esto es largo de cojones asiq vais a tener q confiar en mi
         return Katernion(_w * other._w - _x * other._x - _y * other._y - _z * other._z, //e
@@ -55,7 +58,7 @@ public:
     {
         float normSq = _w * _w + _x * _x + _y * _y + _z * _z;
         if(normSq == 0)
-            return Katernion(1, 0, 0, 0); // Evitar divisi髇 por 0
+            return Katernion(1, 0, 0, 0); // Evitar divisi贸n por 0
         float invNorm = 1.0f / normSq;
         return Katernion(_w * invNorm, -_x * invNorm, -_y * invNorm, -_z * invNorm);   
     }

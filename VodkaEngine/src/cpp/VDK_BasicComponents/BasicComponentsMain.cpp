@@ -2,6 +2,8 @@
 
 #include "VDK_EC/ComponentFactory.h"
 #include "VDK_EC/EC_Main.h"
+#include "RigidBody.h"
+#include "Collider.h"
 #include <iostream>
 
 #include "VDK_BasicComponents/CameraComponent.h"
@@ -22,6 +24,7 @@ void helloBasicComponents()
     vdk_debug::log("Hello from BasicComponents module !!!");
 }
 
+
 void registerEngineComponents()
 {
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::MyComponent>();
@@ -29,7 +32,9 @@ void registerEngineComponents()
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::RenderObject>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::CameraComponent>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::LightComponent>();
-	vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::SoundEmitter>();
+	  vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::SoundEmitter>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::AudioListener>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::Collider>();
+		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::RigidBody>();
 }
 } // namespace vdk_basic_components

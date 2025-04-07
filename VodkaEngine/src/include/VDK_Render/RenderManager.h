@@ -51,7 +51,6 @@ class SceneNode;
 #include <VDK_Utils/Katernion.h>
 #include <OgreVector3.h>
 
-
 class SGTechniqueResolverListener;
 namespace vdk_render
 {
