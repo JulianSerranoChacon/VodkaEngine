@@ -97,6 +97,7 @@
     <ClInclude Include="..\..\src\include\VDK_GameTest\GameTestMain.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerCamera.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerMovement.h" />
+    <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerShoot.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\SinbadTestDance.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\TestComponent.h" />
   </ItemGroup>
@@ -104,6 +105,7 @@
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\GameTestMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerCamera.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerMovement.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerShoot.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\SinbadTestDance.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\TestComponent.cpp" />
   </ItemGroup>

@@ -75,7 +75,7 @@ Scene = {
                     id = 4,
                     initializationVariables = {
                         { name = "movementSpeed", value = 100, type0="float"},
-                        { name = "jumpStrength", value = 1, type0="float"}
+                        { name = "jumpStrength", value = 10, type0="float"}
                     }
                 },
                 {
@@ -87,9 +87,17 @@ Scene = {
                     }
                 },
                 {
-                    className = "class vdk_basic_components::AudioListener",
+                    className = "class PlayerShoot",
                     isEnable = true,
                     id = 6,
+                    initializationVariables = {
+                        
+                    }
+                },
+                {
+                    className = "class vdk_basic_components::AudioListener",
+                    isEnable = true,
+                    id = 7,
                     initializationVariables = {
 
                     }

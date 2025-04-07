@@ -30,12 +30,14 @@ void PlayerMovement::initSerializedFields(
 void PlayerMovement::onEnable()
 {
     bindInputActionToFunc("Move", &PlayerMovement::move, this);
+    bindInputActionToFunc("Jump", &PlayerMovement::jump, this);
     _direction = vdk_Utils::Vektor3();
 }
 
 void PlayerMovement::onDisable()
 {
     unbindInputActionToFunc("Move", &PlayerMovement::move, this);
+    unbindInputActionToFunc("Jump", &PlayerMovement::jump, this);
 }
 
 void PlayerMovement::awake()
@@ -51,7 +53,10 @@ void PlayerMovement::awake()
 void PlayerMovement::update()
 {
     _direction = ((_transform->forward() * _yInput) + (_transform->right() * _xInput));
-    _rigidBody->setVelocity(_direction * _movementSpeed);
+    vdk_Utils::Vektor3 newVel = (_direction * _movementSpeed);
+    newVel.setY(_rigidBody->getVelocity().y);
+
+    _rigidBody->setVelocity(newVel);
 }
 
 void PlayerMovement::onDestroy()
@@ -67,5 +72,8 @@ void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 
 void PlayerMovement::jump(const vdk_input::Action::ActionContext &context)
 {
+    vdk_Utils::Vektor3 newVel = (_direction * _movementSpeed);
+    newVel.setY(_jumpStrength);
 
+    _rigidBody->setVelocity(newVel);
 }

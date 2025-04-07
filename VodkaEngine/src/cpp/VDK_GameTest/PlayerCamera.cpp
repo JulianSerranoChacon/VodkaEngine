@@ -37,6 +37,7 @@ void PlayerCamera::onDisable()
 void PlayerCamera::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+    locked = getGameObject()->getComponent<vdk_basic_components::CameraComponent>()->toggleLockMouse();
 }
 
 void PlayerCamera::update()

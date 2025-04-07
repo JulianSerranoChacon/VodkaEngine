@@ -10,6 +10,7 @@
 #include "TestComponent.h"
 #include "VDK_Input/InputManager.h"
 #include "SinbadTestDance.h"
+#include "PlayerShoot.h"
 
 void registerComponents()
 {
@@ -17,6 +18,7 @@ void registerComponents()
     vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerMovement>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerCamera>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<SinbadTestDance>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerShoot>();
 
     //Temporal hasta tener un fichero desde donde cargar todo esto
     vdk_input::InputManager* input = vdk_input::InputManager::getInstance();
@@ -29,13 +31,15 @@ void registerComponents()
     // Salto
     input->addAction(vdk_input::Action::eActionType::BUTTON, "Jump");
     input->bindAction(SDL_SCANCODE_SPACE, "Jump");
-    // Raton
+    // Mirar
     input->addAction(vdk_input::Action::eActionType::AXIS, "Look");
     input->bindAction(SDL_MOUSEMOTION, "Look");
     input->bindAction(SDL_CONTROLLER_AXIS_RIGHTX, "Look");
     input->bindAction(SDL_CONTROLLER_AXIS_RIGHTY, "Look");
+    // Disparar
+    input->addAction(vdk_input::Action::eActionType::BUTTON, "Shoot");
+    input->bindAction(SDL_MOUSEBUTTONDOWN, "Shoot");
     // Escape
     input->addAction(vdk_input::Action::eActionType::BUTTON, "Esc");
     input->bindAction(SDL_SCANCODE_ESCAPE, "Esc");
-
 }
