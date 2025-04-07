@@ -1,0 +1,200 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VodkaEngine: Fichero Fuente Rigidbody.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../vke.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">VodkaEngine
+   </div>
+   <div id="projectbrief">Vodka Engine: Motor de videojuegos desarrollado como parte de la asignatura Proyectos III en el grado de Desarrollo de Videojuegos de la UCM 24/25</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('../../',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('d5/d08/Rigidbody_8h_source.html','../../'); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Rigidbody.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#ifndef RIGIDBODY_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#define RIGIDBODY_H</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">// incluir macros de exportacion/importacion</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;foundation/PxVec3.h&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;VDK_EC/Component.h&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;VDK_Physics/PhysicDefs.h&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;Vektor.h&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d9/d9d/namespacephysx.html">physx</a> {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keyword">class </span>PxRigidActor;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keyword">class </span>PxPhysics;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keyword">class </span>PxScene;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../dd/d2d/namespacevdk__physics.html">vdk_physics</a></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d9/da3/classvdk__physics_1_1RigidBody.html">   46</a></span><span class="keyword">class </span><a class="code hl_class" href="../../d9/da3/classvdk__physics_1_1RigidBody.html">RigidBody</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>{</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7">RigidBody</a>();</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gadc72913bb4b23bc6043605df6218c41a">~RigidBody</a>();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga44137bb65de2396875934e48a6ee5099">update</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gac998e10ae7bfe25ae2753d7206a70880">createRigidBody</a>(<a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> type, <span class="keywordtype">float</span> mass, <span class="keywordtype">bool</span> useDamping, <span class="keywordtype">float</span> dampingD);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1">initSerializedFields</a>(</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        std::unordered_map&lt;std::string, vdk_EC::SerializedObject&gt; <span class="keyword">const</span>&amp; map) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gace060f71472f8935480613c788a0ef86">addForce</a>(<a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> force); <span class="comment">// Cambiar floats por un vector de tipo float</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gafef8b7da544981c7ab87ef2bf4cf30f7">addTorque</a>(<a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> torque);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gaef96ddfadd73b1273d65fc8534cdc65e">setVelocity</a>(<a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> velocity); <span class="comment">// Cambiar floats por un vector de tipo float</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gaed3d1220d5520cfceb98ad20e89123d4">setAngularVelocity</a>(<a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> angVel); <span class="comment">// Cambiar floats por un vector de tipo float</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga139f2a0ac50e9561cfb542e0b9a8b1d6">setMass</a>(<span class="keywordtype">float</span> mass);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gabd62e0f6de9657dcb193a5ca18390fd0">setBodyType</a>(<a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> type);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga3e9791d92f73f3e65a635cce2dd7c29d">freezeRotation</a>(<span class="keywordtype">bool</span> freeze, <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">vdk_physics::PhysicAxes</a> axes);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gabd1ae9dd5074db89f157975efdc842e3">freezeMovement</a>(<span class="keywordtype">bool</span> freeze, <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">vdk_physics::PhysicAxes</a> axes);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    physx::PxVec3 <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga2dc85a357488e216e15d77127d01f9c1">getVelocity</a>();</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    physx::PxVec3 <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gacbe9f9f77cabcd134da2de17ef80af85">getAngularVelocity</a>();</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gaf0de0486587f51b022592f91ede28ea8">getMass</a>();</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga3e5bea609dc05655cf373de4ec9e7845">getBodyType</a>();</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    physx::PxRigidActor *<a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga52b26423e17f5d6e1a4e5d4872c1f190">getActor</a>();</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    physx::PxRigidActor* _mActor;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> _bodyType;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>};</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>} <span class="comment">// namespace vdk_physics</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="preprocessor">#endif </span><span class="comment">// !RIGIDBODY_H</span></div>
+<div class="ttc" id="aclassvdk__EC_1_1Component_html"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div><div class="ttdoc">clase principal de la que heredaran todos los componentes</div><div class="ttdef"><b>Definition:</b> Component.h:43</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a></div><div class="ttdef"><b>Definition:</b> Vektor.h:52</div></div>
+<div class="ttc" id="aclassvdk__physics_1_1RigidBody_html"><div class="ttname"><a href="../../d9/da3/classvdk__physics_1_1RigidBody.html">vdk_physics::RigidBody</a></div><div class="ttdoc">Encargado de manipular el PxRigidActor del Collider.</div><div class="ttdef"><b>Definition:</b> Rigidbody.h:47</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga139f2a0ac50e9561cfb542e0b9a8b1d6"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga139f2a0ac50e9561cfb542e0b9a8b1d6">vdk_physics::RigidBody::setMass</a></div><div class="ttdeci">void setMass(float mass)</div><div class="ttdoc">se llama cuando se quiere cambiar la masa del rigidBody</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:119</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga2d8d4ed60be3df58c10c1355ba5eac40"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">vdk_physics::PhysicAxes</a></div><div class="ttdeci">PhysicAxes</div><div class="ttdoc">Clasificacion de los ejes de rotacion o movimiento.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:43</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga2dc85a357488e216e15d77127d01f9c1"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga2dc85a357488e216e15d77127d01f9c1">vdk_physics::RigidBody::getVelocity</a></div><div class="ttdeci">physx::PxVec3 getVelocity()</div><div class="ttdoc">devuelve la velocidad lineal del rigidBody en un vector</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:195</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga3e5bea609dc05655cf373de4ec9e7845"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga3e5bea609dc05655cf373de4ec9e7845">vdk_physics::RigidBody::getBodyType</a></div><div class="ttdeci">RigidBodyType getBodyType()</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:210</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga3e9791d92f73f3e65a635cce2dd7c29d"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga3e9791d92f73f3e65a635cce2dd7c29d">vdk_physics::RigidBody::freezeRotation</a></div><div class="ttdeci">void freezeRotation(bool freeze, vdk_physics::PhysicAxes axes)</div><div class="ttdoc">se encarga de restringir o no la rotacion en un eje especifico</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:131</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga44137bb65de2396875934e48a6ee5099"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga44137bb65de2396875934e48a6ee5099">vdk_physics::RigidBody::update</a></div><div class="ttdeci">void update() override</div><div class="ttdoc">se llama todos los frames</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:23</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga52b26423e17f5d6e1a4e5d4872c1f190"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga52b26423e17f5d6e1a4e5d4872c1f190">vdk_physics::RigidBody::getActor</a></div><div class="ttdeci">physx::PxRigidActor * getActor()</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:215</div></div>
+<div class="ttc" id="agroup__Fisica_html_gabd1ae9dd5074db89f157975efdc842e3"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gabd1ae9dd5074db89f157975efdc842e3">vdk_physics::RigidBody::freezeMovement</a></div><div class="ttdeci">void freezeMovement(bool freeze, vdk_physics::PhysicAxes axes)</div><div class="ttdoc">se encarga de restringir o no el movimiento en un eje especifico</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:163</div></div>
+<div class="ttc" id="agroup__Fisica_html_gabd62e0f6de9657dcb193a5ca18390fd0"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gabd62e0f6de9657dcb193a5ca18390fd0">vdk_physics::RigidBody::setBodyType</a></div><div class="ttdeci">void setBodyType(RigidBodyType type)</div><div class="ttdoc">cambia el tipo de cuerpo del rigidBody, después es necesario volver a crear el rigidBody para aplicar l...</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:125</div></div>
+<div class="ttc" id="agroup__Fisica_html_gac998e10ae7bfe25ae2753d7206a70880"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gac998e10ae7bfe25ae2753d7206a70880">vdk_physics::RigidBody::createRigidBody</a></div><div class="ttdeci">void createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD)</div><div class="ttdoc">Crea un RigidBody para el GameObject, si este ya tiene un Collider. Concretamente coge el PXRigidActo...</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:35</div></div>
+<div class="ttc" id="agroup__Fisica_html_gacbe9f9f77cabcd134da2de17ef80af85"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gacbe9f9f77cabcd134da2de17ef80af85">vdk_physics::RigidBody::getAngularVelocity</a></div><div class="ttdeci">physx::PxVec3 getAngularVelocity()</div><div class="ttdoc">devuelve la velocidad angular del rigidBody en un vector</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:200</div></div>
+<div class="ttc" id="agroup__Fisica_html_gace060f71472f8935480613c788a0ef86"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gace060f71472f8935480613c788a0ef86">vdk_physics::RigidBody::addForce</a></div><div class="ttdeci">void addForce(vdk_Utils::Vektor3 force)</div><div class="ttdoc">metodos para manipular el rigidbody, basandose en la clase de Unity, he escogido los basicos Para con...</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:91</div></div>
+<div class="ttc" id="agroup__Fisica_html_gadc72913bb4b23bc6043605df6218c41a"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gadc72913bb4b23bc6043605df6218c41a">vdk_physics::RigidBody::~RigidBody</a></div><div class="ttdeci">~RigidBody()</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:19</div></div>
+<div class="ttc" id="agroup__Fisica_html_gae0ad6895f88367c4d969dfb186f100a7"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7">vdk_physics::RigidBody::RigidBody</a></div><div class="ttdeci">RigidBody()</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:13</div></div>
+<div class="ttc" id="agroup__Fisica_html_gaed1db928b427056b0ce4b3c51a0df3b1"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1">vdk_physics::RigidBody::initSerializedFields</a></div><div class="ttdeci">void initSerializedFields(std::unordered_map&lt; std::string, vdk_EC::SerializedObject &gt; const &amp;map) override</div><div class="ttdoc">metodo que inicializa todos los campos serializados</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:72</div></div>
+<div class="ttc" id="agroup__Fisica_html_gaed3d1220d5520cfceb98ad20e89123d4"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaed3d1220d5520cfceb98ad20e89123d4">vdk_physics::RigidBody::setAngularVelocity</a></div><div class="ttdeci">void setAngularVelocity(vdk_Utils::Vektor3 angVel)</div><div class="ttdoc">se llama cuando se quiere que el rigidBody se rote en una direccion</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:113</div></div>
+<div class="ttc" id="agroup__Fisica_html_gaef96ddfadd73b1273d65fc8534cdc65e"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaef96ddfadd73b1273d65fc8534cdc65e">vdk_physics::RigidBody::setVelocity</a></div><div class="ttdeci">void setVelocity(vdk_Utils::Vektor3 velocity)</div><div class="ttdoc">se llama cuando se quiere que el rigidBody se mueva en una direccion si se quiere hacer constante la ...</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:107</div></div>
+<div class="ttc" id="agroup__Fisica_html_gaf0de0486587f51b022592f91ede28ea8"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaf0de0486587f51b022592f91ede28ea8">vdk_physics::RigidBody::getMass</a></div><div class="ttdeci">float getMass()</div><div class="ttdoc">devuelve la masa del rigidBody</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:205</div></div>
+<div class="ttc" id="agroup__Fisica_html_gafa062a6a839a5127af1ec7ba30ab4585"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">vdk_physics::RigidBodyType</a></div><div class="ttdeci">RigidBodyType</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:38</div></div>
+<div class="ttc" id="agroup__Fisica_html_gafef8b7da544981c7ab87ef2bf4cf30f7"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gafef8b7da544981c7ab87ef2bf4cf30f7">vdk_physics::RigidBody::addTorque</a></div><div class="ttdeci">void addTorque(vdk_Utils::Vektor3 torque)</div><div class="ttdoc">se llama cuando se quiere aplicar un esfuerzo de torsion al rigidBody en un eje</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:99</div></div>
+<div class="ttc" id="anamespacephysx_html"><div class="ttname"><a href="../../d9/d9d/namespacephysx.html">physx</a></div><div class="ttdef"><b>Definition:</b> Collider.h:21</div></div>
+<div class="ttc" id="anamespacevdk__physics_html"><div class="ttname"><a href="../../dd/d2d/namespacevdk__physics.html">vdk_physics</a></div><div class="ttdef"><b>Definition:</b> BasicComponentsDefs.h:3</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_43e0a1f539e00dcfa1a6bc4d4fee4fc2.html">home</a></li><li class="navelem"><a class="el" href="../../dir_1036706e55c22cab35bc1c58ee689f1d.html">runner</a></li><li class="navelem"><a class="el" href="../../dir_629f8151d55d307162ff2d619fb1783d.html">work</a></li><li class="navelem"><a class="el" href="../../dir_3f29a967b73ba68b554ee790ccf01565.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_2a6e863cec69d5062b1bf818037d5e2a.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_63d7b14a32ffc60d76412ecc03b7685b.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_1f547890d06ea047228e8a138592ca9d.html">src</a></li><li class="navelem"><a class="el" href="../../dir_83d9556c9eea021129240814ffa95c8e.html">include</a></li><li class="navelem"><a class="el" href="../../dir_20a8c36c1f59484b842850d827f4f362.html">VDK_BasicComponents</a></li><li class="navelem"><b>Rigidbody.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>

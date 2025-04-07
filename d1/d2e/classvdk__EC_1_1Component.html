@@ -117,13 +117,16 @@ Diagrama de herencias de Component</div>
 <area href="../../de/d0b/classPlayerMovement.html" alt="PlayerMovement" shape="rect" coords="193,168,312,192"/>
 <area href="../../d6/d0b/classTestComponent.html" alt="TestComponent" shape="rect" coords="193,224,312,248"/>
 <area href="../../d3/d0e/classvdk__EC_1_1AAA.html" alt="AAA" shape="rect" coords="193,280,312,304"/>
-<area href="../../d9/d3a/classvdk__EC_1_1MyComponent.html" alt="MyComponent" shape="rect" coords="193,336,312,360"/>
-<area href="../../d0/d5b/classvdk__EC_1_1Transform.html" alt="Transform" shape="rect" coords="193,392,312,416"/>
-<area href="../../dc/d22/classvdk__basic__components_1_1AudioListener.html" alt="AudioListener" shape="rect" coords="193,448,312,472"/>
-<area href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html" title="Componente que aÒade la c·mara a la posiciÛn del gameObject que esta asignado, va con transform...." alt="CameraComponent" shape="rect" coords="193,504,312,528"/>
-<area href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html" title="Componente que aÒade una fuente de luz a la posiciÛn del gameObject que esta asignado, va con transform...." alt="LightComponent" shape="rect" coords="193,560,312,584"/>
-<area href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html" alt="RenderObject" shape="rect" coords="193,616,312,640"/>
-<area href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html" alt="SoundEmitter" shape="rect" coords="193,672,312,696"/>
+<area href="../../d2/dcf/classvdk__EC_1_1Component__UI.html" title="clase para los componentes de la UI" alt="Component_UI" shape="rect" coords="193,336,312,360"/>
+<area href="../../d9/d3a/classvdk__EC_1_1MyComponent.html" alt="MyComponent" shape="rect" coords="193,392,312,416"/>
+<area href="../../d0/d5b/classvdk__EC_1_1Transform.html" alt="Transform" shape="rect" coords="193,448,312,472"/>
+<area href="../../dc/d22/classvdk__basic__components_1_1AudioListener.html" alt="AudioListener" shape="rect" coords="193,504,312,528"/>
+<area href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html" title="Componente que aÒade la c·mara a la posiciÛn del gameObject que esta asignado, va con transform...." alt="CameraComponent" shape="rect" coords="193,560,312,584"/>
+<area href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html" title="Componente que a√±ade una fuente de luz a la posici√≥n del gameObject que esta asignado,..." alt="LightComponent" shape="rect" coords="193,616,312,640"/>
+<area href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html" alt="RenderObject" shape="rect" coords="193,672,312,696"/>
+<area href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html" alt="SoundEmitter" shape="rect" coords="193,728,312,752"/>
+<area href="../../db/dde/classvdk__physics_1_1Collider.html" title="Encargado de informar de los contactos fisicos al resto de componentes en el GameObject al que este a..." alt="Collider" shape="rect" coords="193,784,312,808"/>
+<area href="../../d9/da3/classvdk__physics_1_1RigidBody.html" title="Encargado de manipular el PxRigidActor del Collider." alt="RigidBody" shape="rect" coords="193,840,312,864"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -190,6 +193,18 @@ M√©todos p√∫blicos</h2></td></tr>
 <tr class="memitem:a1c6897bccca4a6d764008fe3b36b25ff"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff">onDestroy</a> ()</td></tr>
 <tr class="memdesc:a1c6897bccca4a6d764008fe3b36b25ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
 <tr class="separator:a1c6897bccca4a6d764008fe3b36b25ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adff9a5194a50962095cf4b50af0c0748"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#adff9a5194a50962095cf4b50af0c0748">onCollisionEnter</a> (const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *collision)</td></tr>
+<tr class="memdesc:adff9a5194a50962095cf4b50af0c0748"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo para gestionar colisiones, en NINGUN caso guardar una copia  <br /></td></tr>
+<tr class="separator:adff9a5194a50962095cf4b50af0c0748"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a086738eddad7dd365e6f82745eebbeb9"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a086738eddad7dd365e6f82745eebbeb9">onCollisionExit</a> (const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *collision)</td></tr>
+<tr class="memdesc:a086738eddad7dd365e6f82745eebbeb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo para gestionar colisiones, en NINGUN caso guardar una copia  <br /></td></tr>
+<tr class="separator:a086738eddad7dd365e6f82745eebbeb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55b8bc7620f94f950d8120c9d4077d71"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a55b8bc7620f94f950d8120c9d4077d71">onTriggerEnter</a> (const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *collision)</td></tr>
+<tr class="memdesc:a55b8bc7620f94f950d8120c9d4077d71"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo para gestionar colisiones, en NINGUN caso guardar una copia  <br /></td></tr>
+<tr class="separator:a55b8bc7620f94f950d8120c9d4077d71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6af2f583a6a4ef8b43cab2e05ca98b05"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a6af2f583a6a4ef8b43cab2e05ca98b05">onTriggerExit</a> (const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *collision)</td></tr>
+<tr class="memdesc:a6af2f583a6a4ef8b43cab2e05ca98b05"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo para gestionar colisiones, en NINGUN caso guardar una copia  <br /></td></tr>
+<tr class="separator:a6af2f583a6a4ef8b43cab2e05ca98b05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab2c704ef0501f789e3053f13d73a633a"><td class="memItemLeft" align="right" valign="top">virtual VDK_API <a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">GameObject</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#ab2c704ef0501f789e3053f13d73a633a">getGameObject</a> () final</td></tr>
 <tr class="memdesc:ab2c704ef0501f789e3053f13d73a633a"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el gameObject que contiene este componente  <br /></td></tr>
 <tr class="separator:ab2c704ef0501f789e3053f13d73a633a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -210,6 +225,8 @@ M√©todos p√∫blicos</h2></td></tr>
 <tr class="separator:af230ceb5f94514865111018261c0967a inherit pub_methods_classvdk__EC_1_1VDK__Object"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1b6023c43791b2fb0515d0a56b8e9a68 inherit pub_methods_classvdk__EC_1_1VDK__Object"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html#a1b6023c43791b2fb0515d0a56b8e9a68">VDK_Object</a> (const <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a> &amp;other)</td></tr>
 <tr class="separator:a1b6023c43791b2fb0515d0a56b8e9a68 inherit pub_methods_classvdk__EC_1_1VDK__Object"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ed329e6e3cf02997d12b712da733689 inherit pub_methods_classvdk__EC_1_1VDK__Object"><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="../../d9/de8/namespacevdk__EC.html#a6eeab206b440f088c314eb3e039f0942">uid_t</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html#a3ed329e6e3cf02997d12b712da733689">getUID</a> () const final</td></tr>
+<tr class="separator:a3ed329e6e3cf02997d12b712da733689 inherit pub_methods_classvdk__EC_1_1VDK__Object"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Atributos p√∫blicos</h2></td></tr>
@@ -234,9 +251,6 @@ M√©todos protegidos</h2></td></tr>
 <tr class="memitem:ae5b5f3654ecc51700d49d9cc288056fa inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:ae5b5f3654ecc51700d49d9cc288056fa inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#ae5b5f3654ecc51700d49d9cc288056fa">getValue</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName)</td></tr>
 <tr class="separator:ae5b5f3654ecc51700d49d9cc288056fa inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pro_methods_classvdk__EC_1_1VDK__Object"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classvdk__EC_1_1VDK__Object')"><img src="../../closed.png" alt="-"/>&#160;M√©todos protegidos heredados desde <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a></td></tr>
-<tr class="memitem:af371ef831aace689deb7b50711a3577f inherit pro_methods_classvdk__EC_1_1VDK__Object"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="../../d9/de8/namespacevdk__EC.html#a6eeab206b440f088c314eb3e039f0942">uid_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html#af371ef831aace689deb7b50711a3577f">getUID</a> () const final</td></tr>
-<tr class="separator:af371ef831aace689deb7b50711a3577f inherit pro_methods_classvdk__EC_1_1VDK__Object"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 Otros miembros heredados</h2></td></tr>
@@ -405,7 +419,7 @@ Otros miembros heredados</h2></td></tr>
 
 <p>se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias) </p>
 
-<p>Reimplementado en <a class="el" href="../../dc/d22/classvdk__basic__components_1_1AudioListener.html#a576175f76e03f3500424c9cf5e319bf4">AudioListener</a>, <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#a576175f76e03f3500424c9cf5e319bf4">CameraComponent</a>, <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#a576175f76e03f3500424c9cf5e319bf4">LightComponent</a>, <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a576175f76e03f3500424c9cf5e319bf4">RenderObject</a>, <a class="el" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a576175f76e03f3500424c9cf5e319bf4">SoundEmitter</a>, <a class="el" href="../../d8/d20/classPlayerCamera.html#a576175f76e03f3500424c9cf5e319bf4">PlayerCamera</a> y <a class="el" href="../../de/d0b/classPlayerMovement.html#a576175f76e03f3500424c9cf5e319bf4">PlayerMovement</a>.</p>
+<p>Reimplementado en <a class="el" href="../../dc/d22/classvdk__basic__components_1_1AudioListener.html#a576175f76e03f3500424c9cf5e319bf4">AudioListener</a>, <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#a576175f76e03f3500424c9cf5e319bf4">CameraComponent</a>, <a class="el" href="../../d4/dc8/group__Fisica.html#ga576175f76e03f3500424c9cf5e319bf4">Collider</a>, <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#a576175f76e03f3500424c9cf5e319bf4">LightComponent</a>, <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a576175f76e03f3500424c9cf5e319bf4">RenderObject</a>, <a class="el" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a576175f76e03f3500424c9cf5e319bf4">SoundEmitter</a>, <a class="el" href="../../d8/d20/classPlayerCamera.html#a576175f76e03f3500424c9cf5e319bf4">PlayerCamera</a> y <a class="el" href="../../de/d0b/classPlayerMovement.html#a576175f76e03f3500424c9cf5e319bf4">PlayerMovement</a>.</p>
 
 </div>
 </div>
@@ -679,6 +693,64 @@ Otros miembros heredados</h2></td></tr>
 
 </div>
 </div>
+<a id="adff9a5194a50962095cf4b50af0c0748" name="adff9a5194a50962095cf4b50af0c0748"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adff9a5194a50962095cf4b50af0c0748">&#9670;&#160;</a></span>onCollisionEnter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual VDK_API void onCollisionEnter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *&#160;</td>
+          <td class="paramname"><em>collision</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>metodo para gestionar colisiones, en NINGUN caso guardar una copia </p>
+<p>del puntero collision, puesto que sera destruido despues de llamar a este metodo, si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero </p>
+
+</div>
+</div>
+<a id="a086738eddad7dd365e6f82745eebbeb9" name="a086738eddad7dd365e6f82745eebbeb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a086738eddad7dd365e6f82745eebbeb9">&#9670;&#160;</a></span>onCollisionExit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual VDK_API void onCollisionExit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *&#160;</td>
+          <td class="paramname"><em>collision</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>metodo para gestionar colisiones, en NINGUN caso guardar una copia </p>
+<p>del puntero collision, puesto que sera destruido despues de llamar a este metodo, si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero </p>
+
+</div>
+</div>
 <a id="a1c6897bccca4a6d764008fe3b36b25ff" name="a1c6897bccca4a6d764008fe3b36b25ff"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1c6897bccca4a6d764008fe3b36b25ff">&#9670;&#160;</a></span>onDestroy()</h2>
 
@@ -766,6 +838,64 @@ Otros miembros heredados</h2></td></tr>
 <p>si el componente se crea activo, se llama despues de el start </p>
 
 <p>Reimplementado en <a class="el" href="../../dc/d22/classvdk__basic__components_1_1AudioListener.html#a2992e4007d8d98088d435881998a51b6">AudioListener</a>, <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a2992e4007d8d98088d435881998a51b6">RenderObject</a>, <a class="el" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a2992e4007d8d98088d435881998a51b6">SoundEmitter</a>, <a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#a6e17b02c63b2a70deff49e2d72b49157">Transform</a>, <a class="el" href="../../d8/d20/classPlayerCamera.html#a2992e4007d8d98088d435881998a51b6">PlayerCamera</a> y <a class="el" href="../../de/d0b/classPlayerMovement.html#a2992e4007d8d98088d435881998a51b6">PlayerMovement</a>.</p>
+
+</div>
+</div>
+<a id="a55b8bc7620f94f950d8120c9d4077d71" name="a55b8bc7620f94f950d8120c9d4077d71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55b8bc7620f94f950d8120c9d4077d71">&#9670;&#160;</a></span>onTriggerEnter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual VDK_API void onTriggerEnter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *&#160;</td>
+          <td class="paramname"><em>collision</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>metodo para gestionar colisiones, en NINGUN caso guardar una copia </p>
+<p>del puntero collision, puesto que sera destruido despues de llamar a este metodo, si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero </p>
+
+</div>
+</div>
+<a id="a6af2f583a6a4ef8b43cab2e05ca98b05" name="a6af2f583a6a4ef8b43cab2e05ca98b05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6af2f583a6a4ef8b43cab2e05ca98b05">&#9670;&#160;</a></span>onTriggerExit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual VDK_API void onTriggerExit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *&#160;</td>
+          <td class="paramname"><em>collision</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>metodo para gestionar colisiones, en NINGUN caso guardar una copia </p>
+<p>del puntero collision, puesto que sera destruido despues de llamar a este metodo, si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero </p>
 
 </div>
 </div>
@@ -903,7 +1033,7 @@ Otros miembros heredados</h2></td></tr>
 
 <p>se llama todos los frames </p>
 
-<p>Reimplementado en <a class="el" href="../../dc/d22/classvdk__basic__components_1_1AudioListener.html#a44137bb65de2396875934e48a6ee5099">AudioListener</a>, <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#a44137bb65de2396875934e48a6ee5099">CameraComponent</a>, <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#a44137bb65de2396875934e48a6ee5099">LightComponent</a>, <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a44137bb65de2396875934e48a6ee5099">RenderObject</a>, <a class="el" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a44137bb65de2396875934e48a6ee5099">SoundEmitter</a>, <a class="el" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#a44137bb65de2396875934e48a6ee5099">MyComponent</a>, <a class="el" href="../../d8/d20/classPlayerCamera.html#a44137bb65de2396875934e48a6ee5099">PlayerCamera</a> y <a class="el" href="../../de/d0b/classPlayerMovement.html#a44137bb65de2396875934e48a6ee5099">PlayerMovement</a>.</p>
+<p>Reimplementado en <a class="el" href="../../dc/d22/classvdk__basic__components_1_1AudioListener.html#a44137bb65de2396875934e48a6ee5099">AudioListener</a>, <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#a44137bb65de2396875934e48a6ee5099">CameraComponent</a>, <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#a44137bb65de2396875934e48a6ee5099">LightComponent</a>, <a class="el" href="../../df/dd6/classvdk__basic__components_1_1RenderObject.html#a44137bb65de2396875934e48a6ee5099">RenderObject</a>, <a class="el" href="../../d4/dc8/group__Fisica.html#ga44137bb65de2396875934e48a6ee5099">RigidBody</a>, <a class="el" href="../../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a44137bb65de2396875934e48a6ee5099">SoundEmitter</a>, <a class="el" href="../../d9/d3a/classvdk__EC_1_1MyComponent.html#a44137bb65de2396875934e48a6ee5099">MyComponent</a>, <a class="el" href="../../d8/d20/classPlayerCamera.html#a44137bb65de2396875934e48a6ee5099">PlayerCamera</a> y <a class="el" href="../../de/d0b/classPlayerMovement.html#a44137bb65de2396875934e48a6ee5099">PlayerMovement</a>.</p>
 
 </div>
 </div>

@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['default_5fchannels_0',['DEFAULT_CHANNELS',['../d3/d43/namespacevdk__sound.html#a18b3bbbadafc1fefd30231c2380687b2',1,'vdk_sound']]],
-  ['down_1',['down',['../d2/d00/structvdk__input_1_1Action_1_1KeyAxis.html#a0ef5e67f26b698bd87b8e3348f927133',1,'vdk_input::Action::KeyAxis']]]
+  ['blue_0',['blue',['../d9/d2f/structvdk__basic__components_1_1RGBColor.html#a322e0de27f54901aa172ae487dba2914',1,'vdk_basic_components::RGBColor']]],
+  ['box_1',['box',['../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7',1,'vdk_physics::ShapeData::box()'],['../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7',1,'vdk_physics::ShapeData::@0::box()']]]
 ];

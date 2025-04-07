@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['left_5fstick_0',['LEFT_STICK',['../df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5dabcf59fe9ee049f6f98b006fdeb561608',1,'vdk_input::ActionMap']]],
-  ['left_5ftrigger_1',['LEFT_TRIGGER',['../df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5da87cefa1bf6e203cee834747ea138e766',1,'vdk_input::ActionMap']]]
+  ['default_0',['DEFAULT',['../d3/d43/namespacevdk__sound.html#a0dcc5cf82a1e97da0be87e0fc9de9bcea5b39c8b553c821e7cddc6da64b5bd2ee',1,'vdk_sound']]],
+  ['dynamic_1',['DYNAMIC',['../d4/dc8/group__Fisica.html#ggafa062a6a839a5127af1ec7ba30ab4585a0fcc90da4811c877ba9f9c12f7d60bc9',1,'vdk_physics']]]
 ];

@@ -15,6 +15,7 @@ var annotated_dup =
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
       [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", "d3/d0e/classvdk__EC_1_1AAA" ],
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", "d1/d2e/classvdk__EC_1_1Component" ],
+      [ "Component_UI", "d2/dcf/classvdk__EC_1_1Component__UI.html", "d2/dcf/classvdk__EC_1_1Component__UI" ],
       [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", "d2/d39/classvdk__EC_1_1ComponentFactory" ],
       [ "GameObject", "df/db3/classvdk__EC_1_1GameObject.html", "df/db3/classvdk__EC_1_1GameObject" ],
       [ "MyComponent", "d9/d3a/classvdk__EC_1_1MyComponent.html", "d9/d3a/classvdk__EC_1_1MyComponent" ],
@@ -32,6 +33,17 @@ var annotated_dup =
     ] ],
     [ "vdk_main", "d4/d39/namespacevdk__main.html", [
       [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", "d4/d8b/classvdk__main_1_1EngineCore" ]
+    ] ],
+    [ "vdk_physics", "dd/d2d/namespacevdk__physics.html", [
+      [ "Collider", "db/dde/classvdk__physics_1_1Collider.html", "db/dde/classvdk__physics_1_1Collider" ],
+      [ "Collision", "de/df5/structvdk__physics_1_1Collision.html", "de/df5/structvdk__physics_1_1Collision" ],
+      [ "CollisionData", "d3/dad/structvdk__physics_1_1CollisionData.html", "d3/dad/structvdk__physics_1_1CollisionData" ],
+      [ "CustomRaycastFilter", "df/db0/classvdk__physics_1_1CustomRaycastFilter.html", "df/db0/classvdk__physics_1_1CustomRaycastFilter" ],
+      [ "MaterialData", "d0/d98/structvdk__physics_1_1MaterialData.html", "d0/d98/structvdk__physics_1_1MaterialData" ],
+      [ "PhysicsManager", "d0/d3d/classvdk__physics_1_1PhysicsManager.html", "d0/d3d/classvdk__physics_1_1PhysicsManager" ],
+      [ "RaycastHitData", "d6/d84/structvdk__physics_1_1RaycastHitData.html", "d6/d84/structvdk__physics_1_1RaycastHitData" ],
+      [ "RigidBody", "d9/da3/classvdk__physics_1_1RigidBody.html", "d9/da3/classvdk__physics_1_1RigidBody" ],
+      [ "ShapeData", "dc/db3/structvdk__physics_1_1ShapeData.html", "dc/db3/structvdk__physics_1_1ShapeData" ]
     ] ],
     [ "vdk_render", "db/d3d/namespacevdk__render.html", [
       [ "RenderManager", "dd/d7b/classvdk__render_1_1RenderManager.html", "dd/d7b/classvdk__render_1_1RenderManager" ],

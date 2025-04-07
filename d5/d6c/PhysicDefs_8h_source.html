@@ -1,0 +1,275 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VodkaEngine: Fichero Fuente PhysicDefs.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../vke.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">VodkaEngine
+   </div>
+   <div id="projectbrief">Vodka Engine: Motor de videojuegos desarrollado como parte de la asignatura Proyectos III en el grado de Desarrollo de Videojuegos de la UCM 24/25</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('../../',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('d5/d6c/PhysicDefs_8h_source.html','../../'); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">PhysicDefs.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#ifndef PHYSIC_DEFS_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#define PHYSIC_DEFS_H</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;foundation/PxVec3.h&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;foundation/PxQuat.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;Vektor.h&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;Katernion.h&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">//Como utilizamos mascaras de 32 bits para las capas de colision solo podemos tener 32 capas</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gacd87d64ba6565f2251a22fd47784d38f">   15</a></span><span class="preprocessor">#define MAX_NUM_COLLISION_LAYERS 32 </span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../dd/d2d/namespacevdk__physics.html">vdk_physics</a></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga3365496d4f9c85f3948efd9ca42e7785">   20</a></span><span class="keyword">inline</span> physx::PxVec3 <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga3365496d4f9c85f3948efd9ca42e7785">toPxVec</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;vec)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">return</span> physx::PxVec3(vec.<a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a1da8aa3a43aa06db29c286dc0a87987a">getX</a>(), vec.<a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a0a3f71b2c1cfb1387019fc4c32f9994c">getY</a>(), vec.<a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a2edb8bc9da8833de796803d1463951af">getZ</a>());</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>}</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga39b3c4377cc1dd828b0590450e719856">   25</a></span><span class="keyword">inline</span> physx::PxQuat <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga39b3c4377cc1dd828b0590450e719856">toPxQuat</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a> &amp;quat) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">return</span> quat.<a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#ad53bbb1a72cdf4207032c574c1cc0a38">toPhysixQuat</a>();</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>}</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gab5fbcb4edead2c6cded3e943b73b0b65">   29</a></span><span class="keyword">inline</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gab5fbcb4edead2c6cded3e943b73b0b65">toVektor</a>(<span class="keyword">const</span> physx::PxVec3&amp; vec)</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>(vec.x, vec.y, vec.z);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>}</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gaf20cb6815a1f74762fab2a3a6e9338c8">   34</a></span><span class="keyword">inline</span> <a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gaf20cb6815a1f74762fab2a3a6e9338c8">toKaternion</a>(<span class="keyword">const</span> physx::PxQuat&amp; quat) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a>(quat.w,quat.x, quat.y, quat.z);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">   38</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> { <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#ggafa062a6a839a5127af1ec7ba30ab4585a0fcc90da4811c877ba9f9c12f7d60bc9">DYNAMIC</a>, <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#ggafa062a6a839a5127af1ec7ba30ab4585afe6f99ef1ec99efbdc19a9786cf1facc">STATIC</a> };</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">   43</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">PhysicAxes</a> {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a02129bb861061d1a052c592e2dc6b383">X</a>,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a57cec4137b614c87cb4e24a3d003a3e0">Y</a>,</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a21c2e59531c8710156d34a3c30ac81d5">Z</a></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>};</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345">   61</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345">ShapeType</a> {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345ae657cce1913c857166b0475f18668ef5">BOX</a>,</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a6f7cea7381e843e2ee0338b4a92b0d43">SPHERE</a>,</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a67586f12c9792da11a4bdf60360d40e9">CAPSULE</a></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>};</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903">   77</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903">CollisonType</a> { </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a836b6ef5f515f57ffcc07158b90f08a8">COLLISON_ENTER</a>, </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a03453a0ff964b4cce472b6aba2e8bcfd">COLLISON_EXIT</a>, </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a926578801b787fe4ffafdfa2bcfcc8b2">TRIGGER_ENTER</a>, </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a4cfe6c32c0588b2a42c993966006a67c">TRIGGER_EXIT</a> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>};</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="../../dc/db3/structvdk__physics_1_1ShapeData.html">   90</a></span><span class="keyword">struct </span><a class="code hl_struct" href="../../dc/db3/structvdk__physics_1_1ShapeData.html">ShapeData</a></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>{</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gaa987badbde9a01a186366bf0bb305a4b">   95</a></span>    <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345">ShapeType</a> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#gaa987badbde9a01a186366bf0bb305a4b">type</a> = <a class="code hl_enumvalue" href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345ae657cce1913c857166b0475f18668ef5">ShapeType::BOX</a>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keyword">union</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keyword">struct</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga40d74c98b4223f99ef7760e6cc5a495d">  105</a></span>            <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga40d74c98b4223f99ef7760e6cc5a495d">hx</a> = 1;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gac8c28b1864546774d4c02b14093af599">  106</a></span>            <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#gac8c28b1864546774d4c02b14093af599">hy</a> = 1;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga4913a810206f0af634ecd40d2c22106c">  107</a></span>            <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga4913a810206f0af634ecd40d2c22106c">hz</a> = 1;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7">  108</a></span>        } <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7">box</a>;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keyword">struct</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">  115</a></span>            <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">radious</a> = 1;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gae931ebf8ae55ac8fb091d598ee85ef31">  116</a></span>        } <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#gae931ebf8ae55ac8fb091d598ee85ef31">sphere</a>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keyword">struct</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">  124</a></span>            <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">radious</a> = 1;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gaee825f094f2a85838f96dbadda5b4c44">  125</a></span>            <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#gaee825f094f2a85838f96dbadda5b4c44">halfHeight</a> = 1;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a">  126</a></span>        } <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a">capsule</a>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    };</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gac530970351367f50f133d16844ce3a7e">  129</a></span>    <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gac530970351367f50f133d16844ce3a7e">ShapeData</a>() {}</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>};</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="../../d0/d98/structvdk__physics_1_1MaterialData.html">  135</a></span><span class="keyword">struct </span><a class="code hl_struct" href="../../d0/d98/structvdk__physics_1_1MaterialData.html">MaterialData</a></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>{</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga7db7e6bc2df65bcf1117fcf7ea389e22">  137</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga7db7e6bc2df65bcf1117fcf7ea389e22">staticFriction</a> = 1.f;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gafb417c8ad378fdffaa1b6e280152b9a7">  138</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#gafb417c8ad378fdffaa1b6e280152b9a7">dynamicFriction</a> = 1.f;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga6890c1209f18d7527b172e45a01a95a6">  139</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga6890c1209f18d7527b172e45a01a95a6">restitution</a> = 1.f;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>};</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">//NOTA: los tipos d uint32_t </span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="../../d3/dad/structvdk__physics_1_1CollisionData.html">  147</a></span><span class="comment"></span><span class="keyword">struct </span><a class="code hl_struct" href="../../d3/dad/structvdk__physics_1_1CollisionData.html">CollisionData</a></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>{</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga4b8223163ecd2f497e5e6d51cf551e5b">  152</a></span>    <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903">CollisonType</a> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga4b8223163ecd2f497e5e6d51cf551e5b">type</a>;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga39beab578650592b57916b814bd095ef">  156</a></span>    std::string <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga39beab578650592b57916b814bd095ef">sceneId</a>;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a">  160</a></span>    uint32_t <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a">objectUid</a>;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga326044a7e6b057d531cb117c1ef64607">  164</a></span>    uint32_t <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga326044a7e6b057d531cb117c1ef64607">otherUid</a>;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gae25ffbbd556275c2b6465296b9233e8d">  168</a></span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#gae25ffbbd556275c2b6465296b9233e8d">linearVelocity</a>;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga9ce8c579b12b013e453d4054fe9e7563">  172</a></span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga9ce8c579b12b013e453d4054fe9e7563">angularVelocity</a>;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>};</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="../../d6/d84/structvdk__physics_1_1RaycastHitData.html">  178</a></span><span class="keyword">struct </span><a class="code hl_struct" href="../../d6/d84/structvdk__physics_1_1RaycastHitData.html">RaycastHitData</a></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>{</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gac7757c75191e196eed59e08d27d90004">  183</a></span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#gac7757c75191e196eed59e08d27d90004">position</a>;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga171a456afb8bd1afabb4d3454af99257">  187</a></span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga171a456afb8bd1afabb4d3454af99257">normal</a>;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#ga06f14a9abd47b91465f895d5259cdc1b">  191</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#ga06f14a9abd47b91465f895d5259cdc1b">distance</a>;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="../../d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a">  195</a></span>    uint32_t <a class="code hl_variable" href="../../d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a">objectUid</a>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>};</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>}</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a></div><div class="ttdef"><b>Definition:</b> Katernion.h:19</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_ad53bbb1a72cdf4207032c574c1cc0a38"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#ad53bbb1a72cdf4207032c574c1cc0a38">vdk_Utils::Katernion::toPhysixQuat</a></div><div class="ttdeci">physx::PxQuat toPhysixQuat() const</div><div class="ttdef"><b>Definition:</b> Katernion.cpp:54</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a></div><div class="ttdef"><b>Definition:</b> Vektor.h:52</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a0a3f71b2c1cfb1387019fc4c32f9994c"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a0a3f71b2c1cfb1387019fc4c32f9994c">vdk_Utils::Vektor3::getY</a></div><div class="ttdeci">float getY() const</div><div class="ttdef"><b>Definition:</b> Vektor.h:78</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a1da8aa3a43aa06db29c286dc0a87987a"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a1da8aa3a43aa06db29c286dc0a87987a">vdk_Utils::Vektor3::getX</a></div><div class="ttdeci">float getX() const</div><div class="ttdef"><b>Definition:</b> Vektor.h:73</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a2edb8bc9da8833de796803d1463951af"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a2edb8bc9da8833de796803d1463951af">vdk_Utils::Vektor3::getZ</a></div><div class="ttdeci">float getZ() const</div><div class="ttdef"><b>Definition:</b> Vektor.h:83</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga06f14a9abd47b91465f895d5259cdc1b"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga06f14a9abd47b91465f895d5259cdc1b">vdk_physics::RaycastHitData::distance</a></div><div class="ttdeci">float distance</div><div class="ttdoc">Distancia al punto en el que el raycast ha hecho hit.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:191</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga171a456afb8bd1afabb4d3454af99257"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga171a456afb8bd1afabb4d3454af99257">vdk_physics::RaycastHitData::normal</a></div><div class="ttdeci">vdk_Utils::Vektor3 normal</div><div class="ttdoc">Vector normal de la superficie en el punto que el raycast ha hecho hit.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:187</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga2188b467769242f42892c18b9859f8c7"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7">vdk_physics::ShapeData::box</a></div><div class="ttdeci">struct vdk_physics::ShapeData::@0::@2 box</div><div class="ttdoc">Se describe con las distancias del centro de la caja hasta cada uno de los extremos (hx,...</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga2d8d4ed60be3df58c10c1355ba5eac40"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">vdk_physics::PhysicAxes</a></div><div class="ttdeci">PhysicAxes</div><div class="ttdoc">Clasificacion de los ejes de rotacion o movimiento.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:43</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga326044a7e6b057d531cb117c1ef64607"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga326044a7e6b057d531cb117c1ef64607">vdk_physics::CollisionData::otherUid</a></div><div class="ttdeci">uint32_t otherUid</div><div class="ttdoc">Identificador del objeto con el que se colisona.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:164</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga3365496d4f9c85f3948efd9ca42e7785"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga3365496d4f9c85f3948efd9ca42e7785">vdk_physics::toPxVec</a></div><div class="ttdeci">physx::PxVec3 toPxVec(const vdk_Utils::Vektor3 &amp;vec)</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:20</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga39b3c4377cc1dd828b0590450e719856"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga39b3c4377cc1dd828b0590450e719856">vdk_physics::toPxQuat</a></div><div class="ttdeci">physx::PxQuat toPxQuat(const vdk_Utils::Katernion &amp;quat)</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:25</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga39beab578650592b57916b814bd095ef"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga39beab578650592b57916b814bd095ef">vdk_physics::CollisionData::sceneId</a></div><div class="ttdeci">std::string sceneId</div><div class="ttdoc">Identificador de la escena en la que ocurre la colison.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:156</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga40d74c98b4223f99ef7760e6cc5a495d"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga40d74c98b4223f99ef7760e6cc5a495d">vdk_physics::ShapeData::hx</a></div><div class="ttdeci">float hx</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:105</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga4913a810206f0af634ecd40d2c22106c"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga4913a810206f0af634ecd40d2c22106c">vdk_physics::ShapeData::hz</a></div><div class="ttdeci">float hz</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:107</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga4b8223163ecd2f497e5e6d51cf551e5b"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga4b8223163ecd2f497e5e6d51cf551e5b">vdk_physics::CollisionData::type</a></div><div class="ttdeci">CollisonType type</div><div class="ttdoc">Tipo de colison.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:152</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga5a4538eeab397888d88a4eefcc5a1345"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345">vdk_physics::ShapeType</a></div><div class="ttdeci">ShapeType</div><div class="ttdoc">Clasificacion de las formas de la mallas de colision.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:61</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga6890c1209f18d7527b172e45a01a95a6"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga6890c1209f18d7527b172e45a01a95a6">vdk_physics::MaterialData::restitution</a></div><div class="ttdeci">float restitution</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:139</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga6af5b487ae03289c7d29bcb3434c56fe"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">vdk_physics::ShapeData::radious</a></div><div class="ttdeci">float radious</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:115</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga7db7e6bc2df65bcf1117fcf7ea389e22"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga7db7e6bc2df65bcf1117fcf7ea389e22">vdk_physics::MaterialData::staticFriction</a></div><div class="ttdeci">float staticFriction</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:137</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga8e6ba91d95ee37e70eb80047bcd95903"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903">vdk_physics::CollisonType</a></div><div class="ttdeci">CollisonType</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:77</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga92b49dce0dc5578b9d07967201b7f24a"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a">vdk_physics::ShapeData::capsule</a></div><div class="ttdeci">struct vdk_physics::ShapeData::@0::@4 capsule</div><div class="ttdoc">Se describe con un radio (de las esferas) y la mitad de la distnacia los centros de las esferas.</div></div>
+<div class="ttc" id="agroup__Fisica_html_ga9ce8c579b12b013e453d4054fe9e7563"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ga9ce8c579b12b013e453d4054fe9e7563">vdk_physics::CollisionData::angularVelocity</a></div><div class="ttdeci">vdk_Utils::Vektor3 angularVelocity</div><div class="ttdoc">Velocidad angular del objeto entrante.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:172</div></div>
+<div class="ttc" id="agroup__Fisica_html_gaa987badbde9a01a186366bf0bb305a4b"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaa987badbde9a01a186366bf0bb305a4b">vdk_physics::ShapeData::type</a></div><div class="ttdeci">ShapeType type</div><div class="ttdoc">Tipo de la figura a describir.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:95</div></div>
+<div class="ttc" id="agroup__Fisica_html_gab5fbcb4edead2c6cded3e943b73b0b65"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gab5fbcb4edead2c6cded3e943b73b0b65">vdk_physics::toVektor</a></div><div class="ttdeci">vdk_Utils::Vektor3 toVektor(const physx::PxVec3 &amp;vec)</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:29</div></div>
+<div class="ttc" id="agroup__Fisica_html_gac530970351367f50f133d16844ce3a7e"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gac530970351367f50f133d16844ce3a7e">vdk_physics::ShapeData::ShapeData</a></div><div class="ttdeci">ShapeData()</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:129</div></div>
+<div class="ttc" id="agroup__Fisica_html_gac7757c75191e196eed59e08d27d90004"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gac7757c75191e196eed59e08d27d90004">vdk_physics::RaycastHitData::position</a></div><div class="ttdeci">vdk_Utils::Vektor3 position</div><div class="ttdoc">Posicion en el mundo en la que el raycast ha hecho hit.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:183</div></div>
+<div class="ttc" id="agroup__Fisica_html_gac8c28b1864546774d4c02b14093af599"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gac8c28b1864546774d4c02b14093af599">vdk_physics::ShapeData::hy</a></div><div class="ttdeci">float hy</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:106</div></div>
+<div class="ttc" id="agroup__Fisica_html_gae25ffbbd556275c2b6465296b9233e8d"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gae25ffbbd556275c2b6465296b9233e8d">vdk_physics::CollisionData::linearVelocity</a></div><div class="ttdeci">vdk_Utils::Vektor3 linearVelocity</div><div class="ttdoc">Velocidad lineal del objeto entrante.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:168</div></div>
+<div class="ttc" id="agroup__Fisica_html_gae931ebf8ae55ac8fb091d598ee85ef31"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gae931ebf8ae55ac8fb091d598ee85ef31">vdk_physics::ShapeData::sphere</a></div><div class="ttdeci">struct vdk_physics::ShapeData::@0::@3 sphere</div><div class="ttdoc">Se describe con el radio de la esfera correspondiente.</div></div>
+<div class="ttc" id="agroup__Fisica_html_gaee825f094f2a85838f96dbadda5b4c44"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaee825f094f2a85838f96dbadda5b4c44">vdk_physics::ShapeData::halfHeight</a></div><div class="ttdeci">float halfHeight</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:125</div></div>
+<div class="ttc" id="agroup__Fisica_html_gaf20cb6815a1f74762fab2a3a6e9338c8"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaf20cb6815a1f74762fab2a3a6e9338c8">vdk_physics::toKaternion</a></div><div class="ttdeci">vdk_Utils::Katernion toKaternion(const physx::PxQuat &amp;quat)</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:34</div></div>
+<div class="ttc" id="agroup__Fisica_html_gaf3cabaef3b10d2fe494fae252330b17a"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a">vdk_physics::CollisionData::objectUid</a></div><div class="ttdeci">uint32_t objectUid</div><div class="ttdoc">Identificador del objeto base de la colison.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:160</div></div>
+<div class="ttc" id="agroup__Fisica_html_gafa062a6a839a5127af1ec7ba30ab4585"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">vdk_physics::RigidBodyType</a></div><div class="ttdeci">RigidBodyType</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:38</div></div>
+<div class="ttc" id="agroup__Fisica_html_gafb417c8ad378fdffaa1b6e280152b9a7"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gafb417c8ad378fdffaa1b6e280152b9a7">vdk_physics::MaterialData::dynamicFriction</a></div><div class="ttdeci">float dynamicFriction</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:138</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga2d8d4ed60be3df58c10c1355ba5eac40a02129bb861061d1a052c592e2dc6b383"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a02129bb861061d1a052c592e2dc6b383">vdk_physics::PhysicAxes::X</a></div><div class="ttdeci">@ X</div><div class="ttdoc">Eje X.</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga2d8d4ed60be3df58c10c1355ba5eac40a21c2e59531c8710156d34a3c30ac81d5"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a21c2e59531c8710156d34a3c30ac81d5">vdk_physics::PhysicAxes::Z</a></div><div class="ttdeci">@ Z</div><div class="ttdoc">Eje Z.</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga2d8d4ed60be3df58c10c1355ba5eac40a57cec4137b614c87cb4e24a3d003a3e0"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a57cec4137b614c87cb4e24a3d003a3e0">vdk_physics::PhysicAxes::Y</a></div><div class="ttdeci">@ Y</div><div class="ttdoc">Eje Y.</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga5a4538eeab397888d88a4eefcc5a1345a67586f12c9792da11a4bdf60360d40e9"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a67586f12c9792da11a4bdf60360d40e9">vdk_physics::ShapeType::CAPSULE</a></div><div class="ttdeci">@ CAPSULE</div><div class="ttdoc">Forma de capsula.</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga5a4538eeab397888d88a4eefcc5a1345a6f7cea7381e843e2ee0338b4a92b0d43"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a6f7cea7381e843e2ee0338b4a92b0d43">vdk_physics::ShapeType::SPHERE</a></div><div class="ttdeci">@ SPHERE</div><div class="ttdoc">Forma de esfera.</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga5a4538eeab397888d88a4eefcc5a1345ae657cce1913c857166b0475f18668ef5"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345ae657cce1913c857166b0475f18668ef5">vdk_physics::ShapeType::BOX</a></div><div class="ttdeci">@ BOX</div><div class="ttdoc">Forma de caja.</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga8e6ba91d95ee37e70eb80047bcd95903a03453a0ff964b4cce472b6aba2e8bcfd"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a03453a0ff964b4cce472b6aba2e8bcfd">vdk_physics::CollisonType::COLLISON_EXIT</a></div><div class="ttdeci">@ COLLISON_EXIT</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga8e6ba91d95ee37e70eb80047bcd95903a4cfe6c32c0588b2a42c993966006a67c"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a4cfe6c32c0588b2a42c993966006a67c">vdk_physics::CollisonType::TRIGGER_EXIT</a></div><div class="ttdeci">@ TRIGGER_EXIT</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga8e6ba91d95ee37e70eb80047bcd95903a836b6ef5f515f57ffcc07158b90f08a8"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a836b6ef5f515f57ffcc07158b90f08a8">vdk_physics::CollisonType::COLLISON_ENTER</a></div><div class="ttdeci">@ COLLISON_ENTER</div></div>
+<div class="ttc" id="agroup__Fisica_html_gga8e6ba91d95ee37e70eb80047bcd95903a926578801b787fe4ffafdfa2bcfcc8b2"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a926578801b787fe4ffafdfa2bcfcc8b2">vdk_physics::CollisonType::TRIGGER_ENTER</a></div><div class="ttdeci">@ TRIGGER_ENTER</div></div>
+<div class="ttc" id="agroup__Fisica_html_ggafa062a6a839a5127af1ec7ba30ab4585a0fcc90da4811c877ba9f9c12f7d60bc9"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ggafa062a6a839a5127af1ec7ba30ab4585a0fcc90da4811c877ba9f9c12f7d60bc9">vdk_physics::RigidBodyType::DYNAMIC</a></div><div class="ttdeci">@ DYNAMIC</div></div>
+<div class="ttc" id="agroup__Fisica_html_ggafa062a6a839a5127af1ec7ba30ab4585afe6f99ef1ec99efbdc19a9786cf1facc"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#ggafa062a6a839a5127af1ec7ba30ab4585afe6f99ef1ec99efbdc19a9786cf1facc">vdk_physics::RigidBodyType::STATIC</a></div><div class="ttdeci">@ STATIC</div></div>
+<div class="ttc" id="anamespacevdk__physics_html"><div class="ttname"><a href="../../dd/d2d/namespacevdk__physics.html">vdk_physics</a></div><div class="ttdef"><b>Definition:</b> BasicComponentsDefs.h:3</div></div>
+<div class="ttc" id="astructvdk__physics_1_1CollisionData_html"><div class="ttname"><a href="../../d3/dad/structvdk__physics_1_1CollisionData.html">vdk_physics::CollisionData</a></div><div class="ttdoc">Datos necesarios para que un collider pueda generar un objeto Collision.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:148</div></div>
+<div class="ttc" id="astructvdk__physics_1_1MaterialData_html"><div class="ttname"><a href="../../d0/d98/structvdk__physics_1_1MaterialData.html">vdk_physics::MaterialData</a></div><div class="ttdoc">Datos para la creacion de materiales fisicos.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:136</div></div>
+<div class="ttc" id="astructvdk__physics_1_1RaycastHitData_html"><div class="ttname"><a href="../../d6/d84/structvdk__physics_1_1RaycastHitData.html">vdk_physics::RaycastHitData</a></div><div class="ttdoc">Datos que devuelve el hit de un Raycast.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:179</div></div>
+<div class="ttc" id="astructvdk__physics_1_1ShapeData_html"><div class="ttname"><a href="../../dc/db3/structvdk__physics_1_1ShapeData.html">vdk_physics::ShapeData</a></div><div class="ttdoc">Datos para crear las mallas de colison.</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:91</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_43e0a1f539e00dcfa1a6bc4d4fee4fc2.html">home</a></li><li class="navelem"><a class="el" href="../../dir_1036706e55c22cab35bc1c58ee689f1d.html">runner</a></li><li class="navelem"><a class="el" href="../../dir_629f8151d55d307162ff2d619fb1783d.html">work</a></li><li class="navelem"><a class="el" href="../../dir_3f29a967b73ba68b554ee790ccf01565.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_2a6e863cec69d5062b1bf818037d5e2a.html">2425-Grupo03-VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_63d7b14a32ffc60d76412ecc03b7685b.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_1f547890d06ea047228e8a138592ca9d.html">src</a></li><li class="navelem"><a class="el" href="../../dir_83d9556c9eea021129240814ffa95c8e.html">include</a></li><li class="navelem"><a class="el" href="../../dir_33d29680b0fe33d78ea98a00ccaabb4e.html">VDK_Physics</a></li><li class="navelem"><b>PhysicDefs.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>

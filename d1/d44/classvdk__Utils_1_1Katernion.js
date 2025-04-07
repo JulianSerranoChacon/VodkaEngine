@@ -9,7 +9,8 @@ var classvdk__Utils_1_1Katernion =
     [ "getY", "d1/d44/classvdk__Utils_1_1Katernion.html#a0a3f71b2c1cfb1387019fc4c32f9994c", null ],
     [ "getZ", "d1/d44/classvdk__Utils_1_1Katernion.html#a2edb8bc9da8833de796803d1463951af", null ],
     [ "inverse", "d1/d44/classvdk__Utils_1_1Katernion.html#a304f8b890728fcf1b476a90e59252747", null ],
-    [ "operator*", "d1/d44/classvdk__Utils_1_1Katernion.html#afdc5f00c88386dc0389b1e134de78621", null ],
+    [ "operator*", "d1/d44/classvdk__Utils_1_1Katernion.html#adc9c91f035f50bec7ac5c48d329509e2", null ],
     [ "operator*", "d1/d44/classvdk__Utils_1_1Katernion.html#aa4c730a4019c55dfd04e2e4126801aa9", null ],
-    [ "toEuler", "d1/d44/classvdk__Utils_1_1Katernion.html#afb1e610e99a166d73a1eedd464d7ff7c", null ]
+    [ "toEuler", "d1/d44/classvdk__Utils_1_1Katernion.html#afb1e610e99a166d73a1eedd464d7ff7c", null ],
+    [ "toPhysixQuat", "d1/d44/classvdk__Utils_1_1Katernion.html#ad53bbb1a72cdf4207032c574c1cc0a38", null ]
 ];

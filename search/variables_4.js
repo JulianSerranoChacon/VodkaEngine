@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['gameobject_0',['GameObject',['../d2/df2/classvdk__EC_1_1UID__Manager.html#a8190eacf3c9dfcaa7eb36ac50e3ebcbc',1,'vdk_EC::UID_Manager']]],
-  ['gameobjects_1',['gameObjects',['../dc/dde/structvdk__scene__loader_1_1SceneData.html#a6840bcb8be7ccea3751568db49c8a97c',1,'vdk_scene_loader::SceneData']]],
-  ['green_2',['green',['../d9/d2f/structvdk__basic__components_1_1RGBColor.html#af8d69af46156237d69b44a880e4f486e',1,'vdk_basic_components::RGBColor']]]
+  ['default_5fchannels_0',['DEFAULT_CHANNELS',['../d3/d43/namespacevdk__sound.html#a18b3bbbadafc1fefd30231c2380687b2',1,'vdk_sound']]],
+  ['distance_1',['distance',['../d4/dc8/group__Fisica.html#ga06f14a9abd47b91465f895d5259cdc1b',1,'vdk_physics::RaycastHitData']]],
+  ['down_2',['down',['../d2/d00/structvdk__input_1_1Action_1_1KeyAxis.html#a0ef5e67f26b698bd87b8e3348f927133',1,'vdk_input::Action::KeyAxis']]],
+  ['dynamicfriction_3',['dynamicFriction',['../d4/dc8/group__Fisica.html#gafb417c8ad378fdffaa1b6e280152b9a7',1,'vdk_physics::MaterialData']]]
 ];

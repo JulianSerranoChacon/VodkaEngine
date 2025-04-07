@@ -3,6 +3,8 @@ var hierarchy =
     [ "Action", "db/d8e/classvdk__input_1_1Action.html", null ],
     [ "Action::ActionContext", "da/da3/structvdk__input_1_1Action_1_1ActionContext.html", null ],
     [ "ActionMap", "df/d80/classvdk__input_1_1ActionMap.html", null ],
+    [ "Collision", "de/df5/structvdk__physics_1_1Collision.html", null ],
+    [ "CollisionData", "d3/dad/structvdk__physics_1_1CollisionData.html", null ],
     [ "ComponentData", "db/d3d/structvdk__scene__loader_1_1ComponentData.html", null ],
     [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", null ],
     [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", null ],
@@ -16,7 +18,15 @@ var hierarchy =
     [ "Listener", null, [
       [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", null ]
     ] ],
+    [ "MaterialData", "d0/d98/structvdk__physics_1_1MaterialData.html", null ],
     [ "Action::MouseStatus", "d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html", null ],
+    [ "PxQueryFilterCallback", null, [
+      [ "CustomRaycastFilter", "df/db0/classvdk__physics_1_1CustomRaycastFilter.html", null ]
+    ] ],
+    [ "PxSimulationEventCallback", null, [
+      [ "PhysicsManager", "d0/d3d/classvdk__physics_1_1PhysicsManager.html", null ]
+    ] ],
+    [ "RaycastHitData", "d6/d84/structvdk__physics_1_1RaycastHitData.html", null ],
     [ "RectLightParams", "dd/d7f/structvdk__basic__components_1_1RectLightParams.html", null ],
     [ "Component::ReferenceVDK_Object", "d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html", [
       [ "Component::Reference< T >", "db/da8/classvdk__EC_1_1Component_1_1Reference.html", null ]
@@ -38,17 +48,21 @@ var hierarchy =
         [ "PlayerMovement", "de/d0b/classPlayerMovement.html", null ],
         [ "TestComponent", "d6/d0b/classTestComponent.html", null ],
         [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", null ],
+        [ "Component_UI", "d2/dcf/classvdk__EC_1_1Component__UI.html", null ],
         [ "MyComponent", "d9/d3a/classvdk__EC_1_1MyComponent.html", null ],
         [ "Transform", "d0/d5b/classvdk__EC_1_1Transform.html", null ],
         [ "AudioListener", "dc/d22/classvdk__basic__components_1_1AudioListener.html", null ],
         [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", null ],
         [ "LightComponent", "d7/db6/classvdk__basic__components_1_1LightComponent.html", null ],
         [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", null ],
-        [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", null ]
+        [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", null ],
+        [ "Collider", "db/dde/classvdk__physics_1_1Collider.html", null ],
+        [ "RigidBody", "d9/da3/classvdk__physics_1_1RigidBody.html", null ]
       ] ]
     ] ],
     [ "SerializedObject", "db/dd4/classvdk__EC_1_1SerializedObject.html", null ],
     [ "SerializerLua", "d5/dec/classvdk__scene__loader_1_1SerializerLua.html", null ],
+    [ "ShapeData", "dc/db3/structvdk__physics_1_1ShapeData.html", null ],
     [ "SoundManager", "d1/ddb/classvdk__sound_1_1SoundManager.html", null ],
     [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", null ],
     [ "Action::StickStatus", "d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html", null ],

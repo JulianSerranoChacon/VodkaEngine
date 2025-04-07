@@ -1,0 +1,2418 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VodkaEngine: Fisica</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../vke.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">VodkaEngine
+   </div>
+   <div id="projectbrief">Vodka Engine: Motor de videojuegos desarrollado como parte de la asignatura Proyectos III en el grado de Desarrollo de Videojuegos de la UCM 24/25</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('../../',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('d4/dc8/group__Fisica.html','../../'); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#nested-classes">Clases</a> &#124;
+<a href="#define-members">defines</a> &#124;
+<a href="#typedef-members">typedefs</a> &#124;
+<a href="#enum-members">Enumeraciones</a> &#124;
+<a href="#func-members">Funciones</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">Fisica</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:d9/d9d/namespacephysx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d9/d9d/namespacephysx.html">physx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:d4/d39/namespacevdk__main"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/d39/namespacevdk__main.html">vdk_main</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:dd/d2d/namespacevdk__physics"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dd/d2d/namespacevdk__physics.html">vdk_physics</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Clases</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/dde/classvdk__physics_1_1Collider.html">Collider</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encargado de informar de los contactos fisicos al resto de componentes en el GameObject al que este asociado.  <a href="../../db/dde/classvdk__physics_1_1Collider.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html">RigidBody</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encargado de manipular el PxRigidActor del <a class="el" href="../../db/dde/classvdk__physics_1_1Collider.html" title="Encargado de informar de los contactos fisicos al resto de componentes en el GameObject al que este a...">Collider</a>.  <a href="../../d9/da3/classvdk__physics_1_1RigidBody.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/db3/structvdk__physics_1_1ShapeData.html">ShapeData</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Datos para crear las mallas de colison.  <a href="../../dc/db3/structvdk__physics_1_1ShapeData.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d98/structvdk__physics_1_1MaterialData.html">MaterialData</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Datos para la creacion de materiales fisicos.  <a href="../../d0/d98/structvdk__physics_1_1MaterialData.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/dad/structvdk__physics_1_1CollisionData.html">CollisionData</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Datos necesarios para que un collider pueda generar un objeto <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html" title="Datos que recibiran los componentes cuando su collider colisione con otro.">Collision</a>.  <a href="../../d3/dad/structvdk__physics_1_1CollisionData.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d6/d84/structvdk__physics_1_1RaycastHitData.html">RaycastHitData</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Datos que devuelve el hit de un Raycast.  <a href="../../d6/d84/structvdk__physics_1_1RaycastHitData.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/db0/classvdk__physics_1_1CustomRaycastFilter.html">CustomRaycastFilter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback de un filtro custom para gestionar las capas de fisica en los raycasts.  <a href="../../df/db0/classvdk__physics_1_1CustomRaycastFilter.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d3d/classvdk__physics_1_1PhysicsManager.html">PhysicsManager</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Engargado de gestionar y ofrecer los servicios que esten relacionados con la fisica como son:  <a href="../../d0/d3d/classvdk__physics_1_1PhysicsManager.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:gacd87d64ba6565f2251a22fd47784d38f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gacd87d64ba6565f2251a22fd47784d38f">MAX_NUM_COLLISION_LAYERS</a>&#160;&#160;&#160;32</td></tr>
+<tr class="separator:gacd87d64ba6565f2251a22fd47784d38f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+typedefs</h2></td></tr>
+<tr class="memitem:ga3bab05f1913b4b092d24dd3dd2d0ca4b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> = std::string</td></tr>
+<tr class="separator:ga3bab05f1913b4b092d24dd3dd2d0ca4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumeraciones</h2></td></tr>
+<tr class="memitem:gafa062a6a839a5127af1ec7ba30ab4585"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> { <a class="el" href="../../d4/dc8/group__Fisica.html#ggafa062a6a839a5127af1ec7ba30ab4585a0fcc90da4811c877ba9f9c12f7d60bc9">DYNAMIC</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#ggafa062a6a839a5127af1ec7ba30ab4585afe6f99ef1ec99efbdc19a9786cf1facc">STATIC</a>
+ }</td></tr>
+<tr class="separator:gafa062a6a839a5127af1ec7ba30ab4585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2d8d4ed60be3df58c10c1355ba5eac40"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">PhysicAxes</a> { <a class="el" href="../../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a02129bb861061d1a052c592e2dc6b383">X</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a57cec4137b614c87cb4e24a3d003a3e0">Y</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a21c2e59531c8710156d34a3c30ac81d5">Z</a>
+ }</td></tr>
+<tr class="memdesc:ga2d8d4ed60be3df58c10c1355ba5eac40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clasificacion de los ejes de rotacion o movimiento.  <a href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">Más...</a><br /></td></tr>
+<tr class="separator:ga2d8d4ed60be3df58c10c1355ba5eac40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5a4538eeab397888d88a4eefcc5a1345"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345">ShapeType</a> { <a class="el" href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345ae657cce1913c857166b0475f18668ef5">BOX</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a6f7cea7381e843e2ee0338b4a92b0d43">SPHERE</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a67586f12c9792da11a4bdf60360d40e9">CAPSULE</a>
+ }</td></tr>
+<tr class="memdesc:ga5a4538eeab397888d88a4eefcc5a1345"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clasificacion de las formas de la mallas de colision.  <a href="../../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345">Más...</a><br /></td></tr>
+<tr class="separator:ga5a4538eeab397888d88a4eefcc5a1345"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8e6ba91d95ee37e70eb80047bcd95903"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903">CollisonType</a> { <a class="el" href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a836b6ef5f515f57ffcc07158b90f08a8">COLLISON_ENTER</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a03453a0ff964b4cce472b6aba2e8bcfd">COLLISON_EXIT</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a926578801b787fe4ffafdfa2bcfcc8b2">TRIGGER_ENTER</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a4cfe6c32c0588b2a42c993966006a67c">TRIGGER_EXIT</a>
+ }</td></tr>
+<tr class="separator:ga8e6ba91d95ee37e70eb80047bcd95903"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:ga06d7c8b2ea50459e91a0c1ac068b68ea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga06d7c8b2ea50459e91a0c1ac068b68ea">Collider</a> ()</td></tr>
+<tr class="separator:ga06d7c8b2ea50459e91a0c1ac068b68ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2157c20f8393a453f67284352b32ab8e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga2157c20f8393a453f67284352b32ab8e">~Collider</a> ()</td></tr>
+<tr class="separator:ga2157c20f8393a453f67284352b32ab8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga576175f76e03f3500424c9cf5e319bf4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga576175f76e03f3500424c9cf5e319bf4">awake</a> () override</td></tr>
+<tr class="memdesc:ga576175f76e03f3500424c9cf5e319bf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)  <br /></td></tr>
+<tr class="separator:ga576175f76e03f3500424c9cf5e319bf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaed1db928b427056b0ce4b3c51a0df3b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a> &gt; const &amp;map) override</td></tr>
+<tr class="memdesc:gaed1db928b427056b0ce4b3c51a0df3b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
+<tr class="separator:gaed1db928b427056b0ce4b3c51a0df3b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9097c6b3abc5c4ef81d6c8de38696276"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga9097c6b3abc5c4ef81d6c8de38696276">setMaterial</a> (physx::PxMaterial *material)</td></tr>
+<tr class="memdesc:ga9097c6b3abc5c4ef81d6c8de38696276"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia el material del shape asociado al collider.  <br /></td></tr>
+<tr class="separator:ga9097c6b3abc5c4ef81d6c8de38696276"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga298eeca293376569c2eb4dff26ad50c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga298eeca293376569c2eb4dff26ad50c9">scale</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> scale)</td></tr>
+<tr class="memdesc:ga298eeca293376569c2eb4dff26ad50c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza la escala del collider.  <br /></td></tr>
+<tr class="separator:ga298eeca293376569c2eb4dff26ad50c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae7c28f1130a6e84e699ba2daaf8fbeb4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gae7c28f1130a6e84e699ba2daaf8fbeb4">setTrigger</a> (bool trigger)</td></tr>
+<tr class="memdesc:gae7c28f1130a6e84e699ba2daaf8fbeb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia el comportamiento del collider para ser trigger o collider.  <br /></td></tr>
+<tr class="separator:gae7c28f1130a6e84e699ba2daaf8fbeb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga19ef140379eb9e7a2275e6d8948c1f27"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga19ef140379eb9e7a2275e6d8948c1f27">isTrigger</a> () const</td></tr>
+<tr class="memdesc:ga19ef140379eb9e7a2275e6d8948c1f27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si el collider es trigger.  <br /></td></tr>
+<tr class="separator:ga19ef140379eb9e7a2275e6d8948c1f27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga46370e6f21a6580945f0cd87ef478bef"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga46370e6f21a6580945f0cd87ef478bef">updatePhysicTransform</a> ()</td></tr>
+<tr class="memdesc:ga46370e6f21a6580945f0cd87ef478bef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que debe ser llamado antes de la actualizaci�n de las fisicas.  <br /></td></tr>
+<tr class="separator:ga46370e6f21a6580945f0cd87ef478bef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga257af5ec0038ebc857c52cc2aef9c0c4"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga257af5ec0038ebc857c52cc2aef9c0c4">updateTrasform</a> ()</td></tr>
+<tr class="memdesc:ga257af5ec0038ebc857c52cc2aef9c0c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que debe ser llamado despues de la actualizaci�n de las fisicas.  <br /></td></tr>
+<tr class="separator:ga257af5ec0038ebc857c52cc2aef9c0c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae0ad6895f88367c4d969dfb186f100a7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7">RigidBody</a> ()</td></tr>
+<tr class="separator:gae0ad6895f88367c4d969dfb186f100a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadc72913bb4b23bc6043605df6218c41a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gadc72913bb4b23bc6043605df6218c41a">~RigidBody</a> ()</td></tr>
+<tr class="separator:gadc72913bb4b23bc6043605df6218c41a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga44137bb65de2396875934e48a6ee5099"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga44137bb65de2396875934e48a6ee5099">update</a> () override</td></tr>
+<tr class="memdesc:ga44137bb65de2396875934e48a6ee5099"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama todos los frames  <br /></td></tr>
+<tr class="separator:ga44137bb65de2396875934e48a6ee5099"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac998e10ae7bfe25ae2753d7206a70880"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gac998e10ae7bfe25ae2753d7206a70880">createRigidBody</a> (<a class="el" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> type, float mass, bool useDamping, float dampingD)</td></tr>
+<tr class="memdesc:gac998e10ae7bfe25ae2753d7206a70880"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un <a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html" title="Encargado de manipular el PxRigidActor del Collider.">RigidBody</a> para el GameObject, si este ya tiene un <a class="el" href="../../db/dde/classvdk__physics_1_1Collider.html" title="Encargado de informar de los contactos fisicos al resto de componentes en el GameObject al que este a...">Collider</a>. Concretamente coge el PXRigidActor del <a class="el" href="../../db/dde/classvdk__physics_1_1Collider.html" title="Encargado de informar de los contactos fisicos al resto de componentes en el GameObject al que este a...">Collider</a> como referencia y hace las modificaciones necesarias.  <br /></td></tr>
+<tr class="separator:gac998e10ae7bfe25ae2753d7206a70880"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaed1db928b427056b0ce4b3c51a0df3b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a> &gt; const &amp;map) override</td></tr>
+<tr class="memdesc:gaed1db928b427056b0ce4b3c51a0df3b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
+<tr class="separator:gaed1db928b427056b0ce4b3c51a0df3b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gace060f71472f8935480613c788a0ef86"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gace060f71472f8935480613c788a0ef86">addForce</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> force)</td></tr>
+<tr class="memdesc:gace060f71472f8935480613c788a0ef86"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodos para manipular el rigidbody, basandose en la clase de Unity, he escogido los basicos Para consultar mas metodos del rigidBody y demas de Unity, ir al enlace: <a href="https://docs.unity3d.com/es/2019.4/ScriptReference/Rigidbody.html">https://docs.unity3d.com/es/2019.4/ScriptReference/Rigidbody.html</a>  <br /></td></tr>
+<tr class="separator:gace060f71472f8935480613c788a0ef86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafef8b7da544981c7ab87ef2bf4cf30f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gafef8b7da544981c7ab87ef2bf4cf30f7">addTorque</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> torque)</td></tr>
+<tr class="memdesc:gafef8b7da544981c7ab87ef2bf4cf30f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se quiere aplicar un esfuerzo de torsion al rigidBody en un eje  <br /></td></tr>
+<tr class="separator:gafef8b7da544981c7ab87ef2bf4cf30f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaef96ddfadd73b1273d65fc8534cdc65e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaef96ddfadd73b1273d65fc8534cdc65e">setVelocity</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> velocity)</td></tr>
+<tr class="memdesc:gaef96ddfadd73b1273d65fc8534cdc65e"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se quiere que el rigidBody se mueva en una direccion si se quiere hacer constante la velocidad, hay que llamar al metodo en todo momento  <br /></td></tr>
+<tr class="separator:gaef96ddfadd73b1273d65fc8534cdc65e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaed3d1220d5520cfceb98ad20e89123d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaed3d1220d5520cfceb98ad20e89123d4">setAngularVelocity</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> angVel)</td></tr>
+<tr class="memdesc:gaed3d1220d5520cfceb98ad20e89123d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se quiere que el rigidBody se rote en una direccion  <br /></td></tr>
+<tr class="separator:gaed3d1220d5520cfceb98ad20e89123d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga139f2a0ac50e9561cfb542e0b9a8b1d6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga139f2a0ac50e9561cfb542e0b9a8b1d6">setMass</a> (float mass)</td></tr>
+<tr class="memdesc:ga139f2a0ac50e9561cfb542e0b9a8b1d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se quiere cambiar la masa del rigidBody  <br /></td></tr>
+<tr class="separator:ga139f2a0ac50e9561cfb542e0b9a8b1d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabd62e0f6de9657dcb193a5ca18390fd0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gabd62e0f6de9657dcb193a5ca18390fd0">setBodyType</a> (<a class="el" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> type)</td></tr>
+<tr class="memdesc:gabd62e0f6de9657dcb193a5ca18390fd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">cambia el tipo de cuerpo del rigidBody, despu�s es necesario volver a crear el rigidBody para aplicar los cambios  <br /></td></tr>
+<tr class="separator:gabd62e0f6de9657dcb193a5ca18390fd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3e9791d92f73f3e65a635cce2dd7c29d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga3e9791d92f73f3e65a635cce2dd7c29d">freezeRotation</a> (bool freeze, <a class="el" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">vdk_physics::PhysicAxes</a> axes)</td></tr>
+<tr class="memdesc:ga3e9791d92f73f3e65a635cce2dd7c29d"><td class="mdescLeft">&#160;</td><td class="mdescRight">se encarga de restringir o no la rotacion en un eje especifico  <br /></td></tr>
+<tr class="separator:ga3e9791d92f73f3e65a635cce2dd7c29d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabd1ae9dd5074db89f157975efdc842e3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gabd1ae9dd5074db89f157975efdc842e3">freezeMovement</a> (bool freeze, <a class="el" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">vdk_physics::PhysicAxes</a> axes)</td></tr>
+<tr class="memdesc:gabd1ae9dd5074db89f157975efdc842e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">se encarga de restringir o no el movimiento en un eje especifico  <br /></td></tr>
+<tr class="separator:gabd1ae9dd5074db89f157975efdc842e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2dc85a357488e216e15d77127d01f9c1"><td class="memItemLeft" align="right" valign="top">physx::PxVec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga2dc85a357488e216e15d77127d01f9c1">getVelocity</a> ()</td></tr>
+<tr class="memdesc:ga2dc85a357488e216e15d77127d01f9c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve la velocidad lineal del rigidBody en un vector  <br /></td></tr>
+<tr class="separator:ga2dc85a357488e216e15d77127d01f9c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacbe9f9f77cabcd134da2de17ef80af85"><td class="memItemLeft" align="right" valign="top">physx::PxVec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gacbe9f9f77cabcd134da2de17ef80af85">getAngularVelocity</a> ()</td></tr>
+<tr class="memdesc:gacbe9f9f77cabcd134da2de17ef80af85"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve la velocidad angular del rigidBody en un vector  <br /></td></tr>
+<tr class="separator:gacbe9f9f77cabcd134da2de17ef80af85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf0de0486587f51b022592f91ede28ea8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaf0de0486587f51b022592f91ede28ea8">getMass</a> ()</td></tr>
+<tr class="memdesc:gaf0de0486587f51b022592f91ede28ea8"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve la masa del rigidBody  <br /></td></tr>
+<tr class="separator:gaf0de0486587f51b022592f91ede28ea8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3e5bea609dc05655cf373de4ec9e7845"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga3e5bea609dc05655cf373de4ec9e7845">getBodyType</a> ()</td></tr>
+<tr class="separator:ga3e5bea609dc05655cf373de4ec9e7845"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga52b26423e17f5d6e1a4e5d4872c1f190"><td class="memItemLeft" align="right" valign="top">physx::PxRigidActor *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga52b26423e17f5d6e1a4e5d4872c1f190">getActor</a> ()</td></tr>
+<tr class="separator:ga52b26423e17f5d6e1a4e5d4872c1f190"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3365496d4f9c85f3948efd9ca42e7785"><td class="memItemLeft" align="right" valign="top">physx::PxVec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga3365496d4f9c85f3948efd9ca42e7785">toPxVec</a> (const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;vec)</td></tr>
+<tr class="separator:ga3365496d4f9c85f3948efd9ca42e7785"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga39b3c4377cc1dd828b0590450e719856"><td class="memItemLeft" align="right" valign="top">physx::PxQuat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga39b3c4377cc1dd828b0590450e719856">toPxQuat</a> (const <a class="el" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a> &amp;quat)</td></tr>
+<tr class="separator:ga39b3c4377cc1dd828b0590450e719856"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab5fbcb4edead2c6cded3e943b73b0b65"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gab5fbcb4edead2c6cded3e943b73b0b65">toVektor</a> (const physx::PxVec3 &amp;vec)</td></tr>
+<tr class="separator:gab5fbcb4edead2c6cded3e943b73b0b65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf20cb6815a1f74762fab2a3a6e9338c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaf20cb6815a1f74762fab2a3a6e9338c8">toKaternion</a> (const physx::PxQuat &amp;quat)</td></tr>
+<tr class="separator:gaf20cb6815a1f74762fab2a3a6e9338c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac530970351367f50f133d16844ce3a7e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gac530970351367f50f133d16844ce3a7e">ShapeData</a> ()</td></tr>
+<tr class="separator:gac530970351367f50f133d16844ce3a7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9608c71331c3b6ae5d65aba9f87c5821"><td class="memItemLeft" align="right" valign="top">physx::PxQueryHitType::Enum&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga9608c71331c3b6ae5d65aba9f87c5821">preFilter</a> (const physx::PxFilterData &amp;filterData, const physx::PxShape *shape, const physx::PxRigidActor *actor, physx::PxHitFlags &amp;queryFlags) override</td></tr>
+<tr class="separator:ga9608c71331c3b6ae5d65aba9f87c5821"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga66eafb6eb3dadc3e0ca4b6a019618c44"><td class="memItemLeft" align="right" valign="top">physx::PxQueryHitType::Enum&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga66eafb6eb3dadc3e0ca4b6a019618c44">postFilter</a> (const physx::PxFilterData &amp;filterData, const physx::PxQueryHit &amp;hit, const physx::PxShape *shape, const physx::PxRigidActor *actor) override</td></tr>
+<tr class="separator:ga66eafb6eb3dadc3e0ca4b6a019618c44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1358b1dbc6698d303c3a4bdae9aa15f0"><td class="memItemLeft" align="right" valign="top">static VDK_API <a class="el" href="../../d0/d3d/classvdk__physics_1_1PhysicsManager.html">PhysicsManager</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga1358b1dbc6698d303c3a4bdae9aa15f0">getInstance</a> ()</td></tr>
+<tr class="memdesc:ga1358b1dbc6698d303c3a4bdae9aa15f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve la instancia del singleton, si no hay, devuelve nullptr.  <br /></td></tr>
+<tr class="separator:ga1358b1dbc6698d303c3a4bdae9aa15f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga02fd73d861ef2e4aabb38c0c9ff82947"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga02fd73d861ef2e4aabb38c0c9ff82947">init</a> ()</td></tr>
+<tr class="memdesc:ga02fd73d861ef2e4aabb38c0c9ff82947"><td class="mdescLeft">&#160;</td><td class="mdescRight">inicializa la instancia y los recursos que necesite el singleton  <br /></td></tr>
+<tr class="separator:ga02fd73d861ef2e4aabb38c0c9ff82947"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5ae591df94fc66ccb85cbb6565368bca"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga5ae591df94fc66ccb85cbb6565368bca">close</a> ()</td></tr>
+<tr class="memdesc:ga5ae591df94fc66ccb85cbb6565368bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">destruye la instancia y libera los recursos que se hayan usado  <br /></td></tr>
+<tr class="separator:ga5ae591df94fc66ccb85cbb6565368bca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaee021b68a19ef19b2f8eadce6bbe259f"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaee021b68a19ef19b2f8eadce6bbe259f">configCollisionLayers</a> (const std::string &amp;path)</td></tr>
+<tr class="separator:gaee021b68a19ef19b2f8eadce6bbe259f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabe9db37d497949e1e3922cb15c090c94"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gabe9db37d497949e1e3922cb15c090c94">UpdatePhysics</a> (bool interactive, double t)</td></tr>
+<tr class="separator:gabe9db37d497949e1e3922cb15c090c94"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacb65fb301f58eba18ef8dc34e95907ba"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gacb65fb301f58eba18ef8dc34e95907ba">cleanupPhysics</a> (bool interactive)</td></tr>
+<tr class="separator:gacb65fb301f58eba18ef8dc34e95907ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga57bddbb23bd6b5ddbf214a34fc8f9a56"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga57bddbb23bd6b5ddbf214a34fc8f9a56">createPhysicScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;id)</td></tr>
+<tr class="memdesc:ga57bddbb23bd6b5ddbf214a34fc8f9a56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una escena fisica donde correr la simulacion.  <br /></td></tr>
+<tr class="separator:ga57bddbb23bd6b5ddbf214a34fc8f9a56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga903943c34eb0589dcee278c821dbee7a"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga903943c34eb0589dcee278c821dbee7a">freePhysicScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;id)</td></tr>
+<tr class="memdesc:ga903943c34eb0589dcee278c821dbee7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera una escena f�sica eliminando sus elementos.  <br /></td></tr>
+<tr class="separator:ga903943c34eb0589dcee278c821dbee7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga55779ba8e08b71705e11e2be083e82c3"><td class="memItemLeft" align="right" valign="top">VDK_API physx::PxRigidActor *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga55779ba8e08b71705e11e2be083e82c3">createDinamicRigidbody</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;id)</td></tr>
+<tr class="memdesc:ga55779ba8e08b71705e11e2be083e82c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un rigidbody dinamico en la escena inicada.  <br /></td></tr>
+<tr class="separator:ga55779ba8e08b71705e11e2be083e82c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga647cfd1cd57886bfa56bb3d25b064dd8"><td class="memItemLeft" align="right" valign="top">VDK_API physx::PxRigidActor *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga647cfd1cd57886bfa56bb3d25b064dd8">createStaticRigidbody</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;id)</td></tr>
+<tr class="memdesc:ga647cfd1cd57886bfa56bb3d25b064dd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un rigidbody estatico en la escena inicada.  <br /></td></tr>
+<tr class="separator:ga647cfd1cd57886bfa56bb3d25b064dd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7ae1c2fb3eec2289657d5e7eccd160b3"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga7ae1c2fb3eec2289657d5e7eccd160b3">setStaticBody</a> (physx::PxRigidActor *&amp;actor) const</td></tr>
+<tr class="memdesc:ga7ae1c2fb3eec2289657d5e7eccd160b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia un Dynamic rigid body a un Static rigid body.  <br /></td></tr>
+<tr class="separator:ga7ae1c2fb3eec2289657d5e7eccd160b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga95e80cebe907d31d729b53a2a29ece34"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga95e80cebe907d31d729b53a2a29ece34">setDynamicBody</a> (physx::PxRigidActor *&amp;actor) const</td></tr>
+<tr class="memdesc:ga95e80cebe907d31d729b53a2a29ece34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia un Static rigid body a un Dynamic rigid body.  <br /></td></tr>
+<tr class="separator:ga95e80cebe907d31d729b53a2a29ece34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1d11f5c0ae4f7b8efc4b3f6af648fa2b"><td class="memItemLeft" align="right" valign="top">VDK_API physx::PxShape *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga1d11f5c0ae4f7b8efc4b3f6af648fa2b">createShape</a> (const <a class="el" href="../../dc/db3/structvdk__physics_1_1ShapeData.html">ShapeData</a> &amp;data, const <a class="el" href="../../d0/d98/structvdk__physics_1_1MaterialData.html">MaterialData</a> &amp;material=<a class="el" href="../../d0/d98/structvdk__physics_1_1MaterialData.html">MaterialData</a>(), int collisionLayer=0)</td></tr>
+<tr class="separator:ga1d11f5c0ae4f7b8efc4b3f6af648fa2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4b1be172ca42b50caeac2aa2207e6ffd"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga4b1be172ca42b50caeac2aa2207e6ffd">scaleShape</a> (physx::PxShape &amp;shape, <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> scale)</td></tr>
+<tr class="separator:ga4b1be172ca42b50caeac2aa2207e6ffd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7726001f08cfda0657708e010da606b3"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga7726001f08cfda0657708e010da606b3">raycast</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;sceneId, const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;origin, const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;direction, float distance, <a class="el" href="../../d6/d84/structvdk__physics_1_1RaycastHitData.html">RaycastHitData</a> &amp;hit, int layer=-1)</td></tr>
+<tr class="memdesc:ga7726001f08cfda0657708e010da606b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lanza un Raycast en la escena especificada, devuelve true si se produce un hit y false en el caso contrario.  <br /></td></tr>
+<tr class="separator:ga7726001f08cfda0657708e010da606b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga36e482781e6318762ae39ce6eb599e05"><td class="memItemLeft" align="right" valign="top">VDK_API uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga36e482781e6318762ae39ce6eb599e05">getLayerMask</a> (int maskNumber)</td></tr>
+<tr class="separator:ga36e482781e6318762ae39ce6eb599e05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:gaa987badbde9a01a186366bf0bb305a4b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345">ShapeType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaa987badbde9a01a186366bf0bb305a4b">type</a> = <a class="el" href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345ae657cce1913c857166b0475f18668ef5">ShapeType::BOX</a></td></tr>
+<tr class="memdesc:gaa987badbde9a01a186366bf0bb305a4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de la figura a describir.  <br /></td></tr>
+<tr class="separator:gaa987badbde9a01a186366bf0bb305a4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga40d74c98b4223f99ef7760e6cc5a495d"><td class="memItemLeft" >float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga40d74c98b4223f99ef7760e6cc5a495d">hx</a> = 1</td></tr>
+<tr class="separator:ga40d74c98b4223f99ef7760e6cc5a495d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac8c28b1864546774d4c02b14093af599"><td class="memItemLeft" >float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#gac8c28b1864546774d4c02b14093af599">hy</a> = 1</td></tr>
+<tr class="separator:gac8c28b1864546774d4c02b14093af599"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4913a810206f0af634ecd40d2c22106c"><td class="memItemLeft" >float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga4913a810206f0af634ecd40d2c22106c">hz</a> = 1</td></tr>
+<tr class="separator:ga4913a810206f0af634ecd40d2c22106c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2188b467769242f42892c18b9859f8c7"><td class="memItemLeft" >struct {</td></tr>
+<tr class="memitem:ga40d74c98b4223f99ef7760e6cc5a495d"><td class="memItemLeft" >&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga40d74c98b4223f99ef7760e6cc5a495d">hx</a> = 1</td></tr>
+<tr class="separator:ga40d74c98b4223f99ef7760e6cc5a495d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac8c28b1864546774d4c02b14093af599"><td class="memItemLeft" >&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#gac8c28b1864546774d4c02b14093af599">hy</a> = 1</td></tr>
+<tr class="separator:gac8c28b1864546774d4c02b14093af599"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4913a810206f0af634ecd40d2c22106c"><td class="memItemLeft" >&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga4913a810206f0af634ecd40d2c22106c">hz</a> = 1</td></tr>
+<tr class="separator:ga4913a810206f0af634ecd40d2c22106c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2188b467769242f42892c18b9859f8c7"><td class="memItemLeft" valign="top">}&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7">box</a></td></tr>
+<tr class="memdesc:ga2188b467769242f42892c18b9859f8c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se describe con las distancias del centro de la caja hasta cada uno de los extremos (hx,hy,hz)  <a href="../../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7">Más...</a><br /></td></tr>
+<tr class="separator:ga2188b467769242f42892c18b9859f8c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memItemLeft" >float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">radious</a> = 1</td></tr>
+<tr class="separator:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae931ebf8ae55ac8fb091d598ee85ef31"><td class="memItemLeft" >struct {</td></tr>
+<tr class="memitem:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memItemLeft" >&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">radious</a> = 1</td></tr>
+<tr class="separator:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae931ebf8ae55ac8fb091d598ee85ef31"><td class="memItemLeft" valign="top">}&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#gae931ebf8ae55ac8fb091d598ee85ef31">sphere</a></td></tr>
+<tr class="memdesc:gae931ebf8ae55ac8fb091d598ee85ef31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se describe con el radio de la esfera correspondiente.  <a href="../../d4/dc8/group__Fisica.html#gae931ebf8ae55ac8fb091d598ee85ef31">Más...</a><br /></td></tr>
+<tr class="separator:gae931ebf8ae55ac8fb091d598ee85ef31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memItemLeft" >float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">radious</a> = 1</td></tr>
+<tr class="separator:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaee825f094f2a85838f96dbadda5b4c44"><td class="memItemLeft" >float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#gaee825f094f2a85838f96dbadda5b4c44">halfHeight</a> = 1</td></tr>
+<tr class="separator:gaee825f094f2a85838f96dbadda5b4c44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga92b49dce0dc5578b9d07967201b7f24a"><td class="memItemLeft" >struct {</td></tr>
+<tr class="memitem:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memItemLeft" >&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">radious</a> = 1</td></tr>
+<tr class="separator:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaee825f094f2a85838f96dbadda5b4c44"><td class="memItemLeft" >&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#gaee825f094f2a85838f96dbadda5b4c44">halfHeight</a> = 1</td></tr>
+<tr class="separator:gaee825f094f2a85838f96dbadda5b4c44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga92b49dce0dc5578b9d07967201b7f24a"><td class="memItemLeft" valign="top">}&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a">capsule</a></td></tr>
+<tr class="memdesc:ga92b49dce0dc5578b9d07967201b7f24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se describe con un radio (de las esferas) y la mitad de la distnacia los centros de las esferas.  <a href="../../d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a">Más...</a><br /></td></tr>
+<tr class="separator:ga92b49dce0dc5578b9d07967201b7f24a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5d3dd11d125cc55fcc4d5ccc2b345b6f"><td class="memItemLeft" >union {</td></tr>
+<tr class="memitem:ga2188b467769242f42892c18b9859f8c7"><td class="memItemLeft" >&#160;&#160;&#160;struct {</td></tr>
+<tr class="memitem:ga40d74c98b4223f99ef7760e6cc5a495d"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga40d74c98b4223f99ef7760e6cc5a495d">hx</a> = 1</td></tr>
+<tr class="separator:ga40d74c98b4223f99ef7760e6cc5a495d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac8c28b1864546774d4c02b14093af599"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#gac8c28b1864546774d4c02b14093af599">hy</a> = 1</td></tr>
+<tr class="separator:gac8c28b1864546774d4c02b14093af599"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4913a810206f0af634ecd40d2c22106c"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga4913a810206f0af634ecd40d2c22106c">hz</a> = 1</td></tr>
+<tr class="separator:ga4913a810206f0af634ecd40d2c22106c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2188b467769242f42892c18b9859f8c7"><td class="memItemLeft" valign="top">&#160;&#160;&#160;}&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7">box</a></td></tr>
+<tr class="memdesc:ga2188b467769242f42892c18b9859f8c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se describe con las distancias del centro de la caja hasta cada uno de los extremos (hx,hy,hz)  <a href="../../d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7">Más...</a><br /></td></tr>
+<tr class="separator:ga2188b467769242f42892c18b9859f8c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae931ebf8ae55ac8fb091d598ee85ef31"><td class="memItemLeft" >&#160;&#160;&#160;struct {</td></tr>
+<tr class="memitem:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">radious</a> = 1</td></tr>
+<tr class="separator:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae931ebf8ae55ac8fb091d598ee85ef31"><td class="memItemLeft" valign="top">&#160;&#160;&#160;}&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#gae931ebf8ae55ac8fb091d598ee85ef31">sphere</a></td></tr>
+<tr class="memdesc:gae931ebf8ae55ac8fb091d598ee85ef31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se describe con el radio de la esfera correspondiente.  <a href="../../d4/dc8/group__Fisica.html#gae931ebf8ae55ac8fb091d598ee85ef31">Más...</a><br /></td></tr>
+<tr class="separator:gae931ebf8ae55ac8fb091d598ee85ef31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga92b49dce0dc5578b9d07967201b7f24a"><td class="memItemLeft" >&#160;&#160;&#160;struct {</td></tr>
+<tr class="memitem:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga6af5b487ae03289c7d29bcb3434c56fe">radious</a> = 1</td></tr>
+<tr class="separator:ga6af5b487ae03289c7d29bcb3434c56fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaee825f094f2a85838f96dbadda5b4c44"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;float&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#gaee825f094f2a85838f96dbadda5b4c44">halfHeight</a> = 1</td></tr>
+<tr class="separator:gaee825f094f2a85838f96dbadda5b4c44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga92b49dce0dc5578b9d07967201b7f24a"><td class="memItemLeft" valign="top">&#160;&#160;&#160;}&#160;&#160;&#160;<a class="el" href="../../d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a">capsule</a></td></tr>
+<tr class="memdesc:ga92b49dce0dc5578b9d07967201b7f24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se describe con un radio (de las esferas) y la mitad de la distnacia los centros de las esferas.  <a href="../../d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a">Más...</a><br /></td></tr>
+<tr class="separator:ga92b49dce0dc5578b9d07967201b7f24a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5d3dd11d125cc55fcc4d5ccc2b345b6f"><td class="memItemLeft" valign="top">};&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:ga5d3dd11d125cc55fcc4d5ccc2b345b6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7db7e6bc2df65bcf1117fcf7ea389e22"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga7db7e6bc2df65bcf1117fcf7ea389e22">staticFriction</a> = 1.f</td></tr>
+<tr class="separator:ga7db7e6bc2df65bcf1117fcf7ea389e22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafb417c8ad378fdffaa1b6e280152b9a7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gafb417c8ad378fdffaa1b6e280152b9a7">dynamicFriction</a> = 1.f</td></tr>
+<tr class="separator:gafb417c8ad378fdffaa1b6e280152b9a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6890c1209f18d7527b172e45a01a95a6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga6890c1209f18d7527b172e45a01a95a6">restitution</a> = 1.f</td></tr>
+<tr class="separator:ga6890c1209f18d7527b172e45a01a95a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4b8223163ecd2f497e5e6d51cf551e5b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903">CollisonType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga4b8223163ecd2f497e5e6d51cf551e5b">type</a></td></tr>
+<tr class="memdesc:ga4b8223163ecd2f497e5e6d51cf551e5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de colison.  <br /></td></tr>
+<tr class="separator:ga4b8223163ecd2f497e5e6d51cf551e5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga39beab578650592b57916b814bd095ef"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga39beab578650592b57916b814bd095ef">sceneId</a></td></tr>
+<tr class="memdesc:ga39beab578650592b57916b814bd095ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificador de la escena en la que ocurre la colison.  <br /></td></tr>
+<tr class="separator:ga39beab578650592b57916b814bd095ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf3cabaef3b10d2fe494fae252330b17a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a">objectUid</a></td></tr>
+<tr class="memdesc:gaf3cabaef3b10d2fe494fae252330b17a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificador del objeto base de la colison.  <br /></td></tr>
+<tr class="separator:gaf3cabaef3b10d2fe494fae252330b17a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga326044a7e6b057d531cb117c1ef64607"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga326044a7e6b057d531cb117c1ef64607">otherUid</a></td></tr>
+<tr class="memdesc:ga326044a7e6b057d531cb117c1ef64607"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificador del objeto con el que se colisona.  <br /></td></tr>
+<tr class="separator:ga326044a7e6b057d531cb117c1ef64607"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae25ffbbd556275c2b6465296b9233e8d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gae25ffbbd556275c2b6465296b9233e8d">linearVelocity</a></td></tr>
+<tr class="memdesc:gae25ffbbd556275c2b6465296b9233e8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidad lineal del objeto entrante.  <br /></td></tr>
+<tr class="separator:gae25ffbbd556275c2b6465296b9233e8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9ce8c579b12b013e453d4054fe9e7563"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga9ce8c579b12b013e453d4054fe9e7563">angularVelocity</a></td></tr>
+<tr class="memdesc:ga9ce8c579b12b013e453d4054fe9e7563"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidad angular del objeto entrante.  <br /></td></tr>
+<tr class="separator:ga9ce8c579b12b013e453d4054fe9e7563"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac7757c75191e196eed59e08d27d90004"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gac7757c75191e196eed59e08d27d90004">position</a></td></tr>
+<tr class="memdesc:gac7757c75191e196eed59e08d27d90004"><td class="mdescLeft">&#160;</td><td class="mdescRight">Posicion en el mundo en la que el raycast ha hecho hit.  <br /></td></tr>
+<tr class="separator:gac7757c75191e196eed59e08d27d90004"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga171a456afb8bd1afabb4d3454af99257"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga171a456afb8bd1afabb4d3454af99257">normal</a></td></tr>
+<tr class="memdesc:ga171a456afb8bd1afabb4d3454af99257"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector normal de la superficie en el punto que el raycast ha hecho hit.  <br /></td></tr>
+<tr class="separator:ga171a456afb8bd1afabb4d3454af99257"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga06f14a9abd47b91465f895d5259cdc1b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga06f14a9abd47b91465f895d5259cdc1b">distance</a></td></tr>
+<tr class="memdesc:ga06f14a9abd47b91465f895d5259cdc1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distancia al punto en el que el raycast ha hecho hit.  <br /></td></tr>
+<tr class="separator:ga06f14a9abd47b91465f895d5259cdc1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf3cabaef3b10d2fe494fae252330b17a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a">objectUid</a></td></tr>
+<tr class="memdesc:gaf3cabaef3b10d2fe494fae252330b17a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificador del objeto con el que el raycast ha hecho hit.  <br /></td></tr>
+<tr class="separator:gaf3cabaef3b10d2fe494fae252330b17a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<p>hola creo que aqui va la descripcion </p>
+<h2 class="groupheader">Documentación de los 'defines'</h2>
+<a id="gacd87d64ba6565f2251a22fd47784d38f" name="gacd87d64ba6565f2251a22fd47784d38f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd87d64ba6565f2251a22fd47784d38f">&#9670;&#160;</a></span>MAX_NUM_COLLISION_LAYERS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_NUM_COLLISION_LAYERS&#160;&#160;&#160;32</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de los 'typedefs'</h2>
+<a id="ga3bab05f1913b4b092d24dd3dd2d0ca4b" name="ga3bab05f1913b4b092d24dd3dd2d0ca4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3bab05f1913b4b092d24dd3dd2d0ca4b">&#9670;&#160;</a></span>SceneId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> =  std::string</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de las enumeraciones</h2>
+<a id="ga8e6ba91d95ee37e70eb80047bcd95903" name="ga8e6ba91d95ee37e70eb80047bcd95903"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8e6ba91d95ee37e70eb80047bcd95903">&#9670;&#160;</a></span>CollisonType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="../../d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903">CollisonType</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="gga8e6ba91d95ee37e70eb80047bcd95903a836b6ef5f515f57ffcc07158b90f08a8" name="gga8e6ba91d95ee37e70eb80047bcd95903a836b6ef5f515f57ffcc07158b90f08a8"></a>COLLISON_ENTER&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga8e6ba91d95ee37e70eb80047bcd95903a03453a0ff964b4cce472b6aba2e8bcfd" name="gga8e6ba91d95ee37e70eb80047bcd95903a03453a0ff964b4cce472b6aba2e8bcfd"></a>COLLISON_EXIT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga8e6ba91d95ee37e70eb80047bcd95903a926578801b787fe4ffafdfa2bcfcc8b2" name="gga8e6ba91d95ee37e70eb80047bcd95903a926578801b787fe4ffafdfa2bcfcc8b2"></a>TRIGGER_ENTER&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga8e6ba91d95ee37e70eb80047bcd95903a4cfe6c32c0588b2a42c993966006a67c" name="gga8e6ba91d95ee37e70eb80047bcd95903a4cfe6c32c0588b2a42c993966006a67c"></a>TRIGGER_EXIT&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2d8d4ed60be3df58c10c1355ba5eac40" name="ga2d8d4ed60be3df58c10c1355ba5eac40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2d8d4ed60be3df58c10c1355ba5eac40">&#9670;&#160;</a></span>PhysicAxes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">PhysicAxes</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clasificacion de los ejes de rotacion o movimiento. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="gga2d8d4ed60be3df58c10c1355ba5eac40a02129bb861061d1a052c592e2dc6b383" name="gga2d8d4ed60be3df58c10c1355ba5eac40a02129bb861061d1a052c592e2dc6b383"></a>X&#160;</td><td class="fielddoc"><p>Eje X. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2d8d4ed60be3df58c10c1355ba5eac40a57cec4137b614c87cb4e24a3d003a3e0" name="gga2d8d4ed60be3df58c10c1355ba5eac40a57cec4137b614c87cb4e24a3d003a3e0"></a>Y&#160;</td><td class="fielddoc"><p>Eje Y. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2d8d4ed60be3df58c10c1355ba5eac40a21c2e59531c8710156d34a3c30ac81d5" name="gga2d8d4ed60be3df58c10c1355ba5eac40a21c2e59531c8710156d34a3c30ac81d5"></a>Z&#160;</td><td class="fielddoc"><p>Eje Z. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gafa062a6a839a5127af1ec7ba30ab4585" name="gafa062a6a839a5127af1ec7ba30ab4585"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa062a6a839a5127af1ec7ba30ab4585">&#9670;&#160;</a></span>RigidBodyType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="ggafa062a6a839a5127af1ec7ba30ab4585a0fcc90da4811c877ba9f9c12f7d60bc9" name="ggafa062a6a839a5127af1ec7ba30ab4585a0fcc90da4811c877ba9f9c12f7d60bc9"></a>DYNAMIC&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ggafa062a6a839a5127af1ec7ba30ab4585afe6f99ef1ec99efbdc19a9786cf1facc" name="ggafa062a6a839a5127af1ec7ba30ab4585afe6f99ef1ec99efbdc19a9786cf1facc"></a>STATIC&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga5a4538eeab397888d88a4eefcc5a1345" name="ga5a4538eeab397888d88a4eefcc5a1345"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5a4538eeab397888d88a4eefcc5a1345">&#9670;&#160;</a></span>ShapeType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="../../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345">ShapeType</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clasificacion de las formas de la mallas de colision. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="gga5a4538eeab397888d88a4eefcc5a1345ae657cce1913c857166b0475f18668ef5" name="gga5a4538eeab397888d88a4eefcc5a1345ae657cce1913c857166b0475f18668ef5"></a>BOX&#160;</td><td class="fielddoc"><p>Forma de caja. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5a4538eeab397888d88a4eefcc5a1345a6f7cea7381e843e2ee0338b4a92b0d43" name="gga5a4538eeab397888d88a4eefcc5a1345a6f7cea7381e843e2ee0338b4a92b0d43"></a>SPHERE&#160;</td><td class="fielddoc"><p>Forma de esfera. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5a4538eeab397888d88a4eefcc5a1345a67586f12c9792da11a4bdf60360d40e9" name="gga5a4538eeab397888d88a4eefcc5a1345a67586f12c9792da11a4bdf60360d40e9"></a>CAPSULE&#160;</td><td class="fielddoc"><p>Forma de capsula. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de las funciones</h2>
+<a id="gace060f71472f8935480613c788a0ef86" name="gace060f71472f8935480613c788a0ef86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gace060f71472f8935480613c788a0ef86">&#9670;&#160;</a></span>addForce()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void addForce </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>force</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>metodos para manipular el rigidbody, basandose en la clase de Unity, he escogido los basicos Para consultar mas metodos del rigidBody y demas de Unity, ir al enlace: <a href="https://docs.unity3d.com/es/2019.4/ScriptReference/Rigidbody.html">https://docs.unity3d.com/es/2019.4/ScriptReference/Rigidbody.html</a> </p>
+<p>se llama cuando se quiere aplicar una fuerza en una direccion si se quiere hacer constante la fuerza, hay que llamar al metodo en todo momento </p>
+
+</div>
+</div>
+<a id="gafef8b7da544981c7ab87ef2bf4cf30f7" name="gafef8b7da544981c7ab87ef2bf4cf30f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafef8b7da544981c7ab87ef2bf4cf30f7">&#9670;&#160;</a></span>addTorque()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void addTorque </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>torque</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>se llama cuando se quiere aplicar un esfuerzo de torsion al rigidBody en un eje </p>
+
+</div>
+</div>
+<a id="ga576175f76e03f3500424c9cf5e319bf4" name="ga576175f76e03f3500424c9cf5e319bf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga576175f76e03f3500424c9cf5e319bf4">&#9670;&#160;</a></span>awake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void awake </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias) </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a91a49d3df4da2065bb31da5913936bf5">Component</a>.</p>
+
+</div>
+</div>
+<a id="gacb65fb301f58eba18ef8dc34e95907ba" name="gacb65fb301f58eba18ef8dc34e95907ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacb65fb301f58eba18ef8dc34e95907ba">&#9670;&#160;</a></span>cleanupPhysics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cleanupPhysics </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>interactive</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga5ae591df94fc66ccb85cbb6565368bca" name="ga5ae591df94fc66ccb85cbb6565368bca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5ae591df94fc66ccb85cbb6565368bca">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void close </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>destruye la instancia y libera los recursos que se hayan usado </p>
+
+</div>
+</div>
+<a id="ga06d7c8b2ea50459e91a0c1ac068b68ea" name="ga06d7c8b2ea50459e91a0c1ac068b68ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga06d7c8b2ea50459e91a0c1ac068b68ea">&#9670;&#160;</a></span>Collider()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../db/dde/classvdk__physics_1_1Collider.html">Collider</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gaee021b68a19ef19b2f8eadce6bbe259f" name="gaee021b68a19ef19b2f8eadce6bbe259f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaee021b68a19ef19b2f8eadce6bbe259f">&#9670;&#160;</a></span>configCollisionLayers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void configCollisionLayers </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga55779ba8e08b71705e11e2be083e82c3" name="ga55779ba8e08b71705e11e2be083e82c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga55779ba8e08b71705e11e2be083e82c3">&#9670;&#160;</a></span>createDinamicRigidbody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API physx::PxRigidActor * createDinamicRigidbody </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea un rigidbody dinamico en la escena inicada. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>identificador de la escena </td></tr>
+    <tr><td class="paramname">pos</td><td>Posicion inicial del rigidbody </td></tr>
+    <tr><td class="paramname">rot</td><td>Rotacion inicial del rigidbody </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
+
+</div>
+</div>
+<a id="ga57bddbb23bd6b5ddbf214a34fc8f9a56" name="ga57bddbb23bd6b5ddbf214a34fc8f9a56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga57bddbb23bd6b5ddbf214a34fc8f9a56">&#9670;&#160;</a></span>createPhysicScene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void createPhysicScene </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea una escena fisica donde correr la simulacion. </p>
+
+</div>
+</div>
+<a id="gac998e10ae7bfe25ae2753d7206a70880" name="gac998e10ae7bfe25ae2753d7206a70880"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac998e10ae7bfe25ae2753d7206a70880">&#9670;&#160;</a></span>createRigidBody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void createRigidBody </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a>&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>mass</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>useDamping</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dampingD</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea un <a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html" title="Encargado de manipular el PxRigidActor del Collider.">RigidBody</a> para el GameObject, si este ya tiene un <a class="el" href="../../db/dde/classvdk__physics_1_1Collider.html" title="Encargado de informar de los contactos fisicos al resto de componentes en el GameObject al que este a...">Collider</a>. Concretamente coge el PXRigidActor del <a class="el" href="../../db/dde/classvdk__physics_1_1Collider.html" title="Encargado de informar de los contactos fisicos al resto de componentes en el GameObject al que este a...">Collider</a> como referencia y hace las modificaciones necesarias. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">type</td><td>Tipo de cuerpo que sera el <a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html" title="Encargado de manipular el PxRigidActor del Collider.">RigidBody</a>, si es DYNAMIC o STATIC </td></tr>
+    <tr><td class="paramname">mass</td><td>Valor de la masa que ser� aplicado si el <a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html" title="Encargado de manipular el PxRigidActor del Collider.">RigidBody</a> va a ser DYNAMIC </td></tr>
+    <tr><td class="paramname">useDamping</td><td>Valor que determinara si aplicar o no el damping, cuando el <a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html" title="Encargado de manipular el PxRigidActor del Collider.">RigidBody</a> vaya a ser DYNAMIC </td></tr>
+    <tr><td class="paramname">dampingD</td><td>Valor del damping que ser� aplicado si el <a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html" title="Encargado de manipular el PxRigidActor del Collider.">RigidBody</a> va a ser DYNAMIC para controlar mejor la velocidad a gusto </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1d11f5c0ae4f7b8efc4b3f6af648fa2b" name="ga1d11f5c0ae4f7b8efc4b3f6af648fa2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1d11f5c0ae4f7b8efc4b3f6af648fa2b">&#9670;&#160;</a></span>createShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API physx::PxShape * createShape </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../dc/db3/structvdk__physics_1_1ShapeData.html">ShapeData</a> &amp;&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d0/d98/structvdk__physics_1_1MaterialData.html">MaterialData</a> &amp;&#160;</td>
+          <td class="paramname"><em>material</em> = <code><a class="el" href="../../d0/d98/structvdk__physics_1_1MaterialData.html">MaterialData</a>()</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>collisionLayer</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga647cfd1cd57886bfa56bb3d25b064dd8" name="ga647cfd1cd57886bfa56bb3d25b064dd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga647cfd1cd57886bfa56bb3d25b064dd8">&#9670;&#160;</a></span>createStaticRigidbody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API physx::PxRigidActor * createStaticRigidbody </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea un rigidbody estatico en la escena inicada. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>identificador de la escena </td></tr>
+    <tr><td class="paramname">pos</td><td>Posicion del rigidbody </td></tr>
+    <tr><td class="paramname">rot</td><td>Rotacion del rigidbody </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
+
+</div>
+</div>
+<a id="ga903943c34eb0589dcee278c821dbee7a" name="ga903943c34eb0589dcee278c821dbee7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga903943c34eb0589dcee278c821dbee7a">&#9670;&#160;</a></span>freePhysicScene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void freePhysicScene </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libera una escena f�sica eliminando sus elementos. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>idnetificador de la escena (se establecera mas adelante que tipo usar) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gabd1ae9dd5074db89f157975efdc842e3" name="gabd1ae9dd5074db89f157975efdc842e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabd1ae9dd5074db89f157975efdc842e3">&#9670;&#160;</a></span>freezeMovement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void freezeMovement </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>freeze</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">vdk_physics::PhysicAxes</a>&#160;</td>
+          <td class="paramname"><em>axes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>se encarga de restringir o no el movimiento en un eje especifico </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">freeze,true</td><td>= se BLOQUEA el eje correspondiente; false = se DESBLOQUEA el eje correspondiente </td></tr>
+    <tr><td class="paramname">axes,eje</td><td>que se quiere bloquear </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3e9791d92f73f3e65a635cce2dd7c29d" name="ga3e9791d92f73f3e65a635cce2dd7c29d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3e9791d92f73f3e65a635cce2dd7c29d">&#9670;&#160;</a></span>freezeRotation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void freezeRotation </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>freeze</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d4/dc8/group__Fisica.html#ga2d8d4ed60be3df58c10c1355ba5eac40">vdk_physics::PhysicAxes</a>&#160;</td>
+          <td class="paramname"><em>axes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>se encarga de restringir o no la rotacion en un eje especifico </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">freeze,true</td><td>= se BLOQUEA el eje correspondiente; false = se DESBLOQUEA el eje correspondiente </td></tr>
+    <tr><td class="paramname">axes,eje</td><td>que se quiere bloquear </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga52b26423e17f5d6e1a4e5d4872c1f190" name="ga52b26423e17f5d6e1a4e5d4872c1f190"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga52b26423e17f5d6e1a4e5d4872c1f190">&#9670;&#160;</a></span>getActor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">physx::PxRigidActor * getActor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gacbe9f9f77cabcd134da2de17ef80af85" name="gacbe9f9f77cabcd134da2de17ef80af85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacbe9f9f77cabcd134da2de17ef80af85">&#9670;&#160;</a></span>getAngularVelocity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">physx::PxVec3 getAngularVelocity </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>devuelve la velocidad angular del rigidBody en un vector </p>
+
+</div>
+</div>
+<a id="ga3e5bea609dc05655cf373de4ec9e7845" name="ga3e5bea609dc05655cf373de4ec9e7845"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3e5bea609dc05655cf373de4ec9e7845">&#9670;&#160;</a></span>getBodyType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">vdk_physics::RigidBodyType</a> getBodyType </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga1358b1dbc6698d303c3a4bdae9aa15f0" name="ga1358b1dbc6698d303c3a4bdae9aa15f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1358b1dbc6698d303c3a4bdae9aa15f0">&#9670;&#160;</a></span>getInstance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d0/d3d/classvdk__physics_1_1PhysicsManager.html">vdk_physics::PhysicsManager</a> * getInstance </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Devuelve la instancia del singleton, si no hay, devuelve nullptr. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Instancia de singeltone, si no hay, devuelve nullptr </dd></dl>
+
+</div>
+</div>
+<a id="ga36e482781e6318762ae39ce6eb599e05" name="ga36e482781e6318762ae39ce6eb599e05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga36e482781e6318762ae39ce6eb599e05">&#9670;&#160;</a></span>getLayerMask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API uint32_t getLayerMask </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>maskNumber</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gaf0de0486587f51b022592f91ede28ea8" name="gaf0de0486587f51b022592f91ede28ea8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf0de0486587f51b022592f91ede28ea8">&#9670;&#160;</a></span>getMass()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getMass </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>devuelve la masa del rigidBody </p>
+
+</div>
+</div>
+<a id="ga2dc85a357488e216e15d77127d01f9c1" name="ga2dc85a357488e216e15d77127d01f9c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2dc85a357488e216e15d77127d01f9c1">&#9670;&#160;</a></span>getVelocity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">physx::PxVec3 getVelocity </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>devuelve la velocidad lineal del rigidBody en un vector </p>
+
+</div>
+</div>
+<a id="ga02fd73d861ef2e4aabb38c0c9ff82947" name="ga02fd73d861ef2e4aabb38c0c9ff82947"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga02fd73d861ef2e4aabb38c0c9ff82947">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void init </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>inicializa la instancia y los recursos que necesite el singleton </p>
+
+</div>
+</div>
+<a id="gaed1db928b427056b0ce4b3c51a0df3b1" name="gaed1db928b427056b0ce4b3c51a0df3b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaed1db928b427056b0ce4b3c51a0df3b1">&#9670;&#160;</a></span>initSerializedFields() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void initSerializedFields </td>
+          <td>(</td>
+          <td class="paramtype">std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a> &gt; const &amp;&#160;</td>
+          <td class="paramname"><em>map</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>metodo que inicializa todos los campos serializados </p>
+<p>El usario debe implementar este metodo en cada componente que necesite tener datos serializados</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">map</td><td>Mapa (nombreVariable/SerializedObject) con los datos para inizializar cada atributo de la clase </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementado de <a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a649fa8e5aeb73f8905fbd0229877251b">Serializable</a>.</p>
+
+</div>
+</div>
+<a id="gaed1db928b427056b0ce4b3c51a0df3b1" name="gaed1db928b427056b0ce4b3c51a0df3b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaed1db928b427056b0ce4b3c51a0df3b1">&#9670;&#160;</a></span>initSerializedFields() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void initSerializedFields </td>
+          <td>(</td>
+          <td class="paramtype">std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a> &gt; const &amp;&#160;</td>
+          <td class="paramname"><em>map</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>metodo que inicializa todos los campos serializados </p>
+<p>El usario debe implementar este metodo en cada componente que necesite tener datos serializados</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">map</td><td>Mapa (nombreVariable/SerializedObject) con los datos para inizializar cada atributo de la clase </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementado de <a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a649fa8e5aeb73f8905fbd0229877251b">Serializable</a>.</p>
+
+</div>
+</div>
+<a id="ga19ef140379eb9e7a2275e6d8948c1f27" name="ga19ef140379eb9e7a2275e6d8948c1f27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga19ef140379eb9e7a2275e6d8948c1f27">&#9670;&#160;</a></span>isTrigger()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isTrigger </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica si el collider es trigger. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor de _trigger </dd></dl>
+
+</div>
+</div>
+<a id="ga66eafb6eb3dadc3e0ca4b6a019618c44" name="ga66eafb6eb3dadc3e0ca4b6a019618c44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga66eafb6eb3dadc3e0ca4b6a019618c44">&#9670;&#160;</a></span>postFilter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">physx::PxQueryHitType::Enum postFilter </td>
+          <td>(</td>
+          <td class="paramtype">const physx::PxFilterData &amp;&#160;</td>
+          <td class="paramname"><em>filterData</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const physx::PxQueryHit &amp;&#160;</td>
+          <td class="paramname"><em>hit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const physx::PxShape *&#160;</td>
+          <td class="paramname"><em>shape</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const physx::PxRigidActor *&#160;</td>
+          <td class="paramname"><em>actor</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga9608c71331c3b6ae5d65aba9f87c5821" name="ga9608c71331c3b6ae5d65aba9f87c5821"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9608c71331c3b6ae5d65aba9f87c5821">&#9670;&#160;</a></span>preFilter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">physx::PxQueryHitType::Enum preFilter </td>
+          <td>(</td>
+          <td class="paramtype">const physx::PxFilterData &amp;&#160;</td>
+          <td class="paramname"><em>filterData</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const physx::PxShape *&#160;</td>
+          <td class="paramname"><em>shape</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const physx::PxRigidActor *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">physx::PxHitFlags &amp;&#160;</td>
+          <td class="paramname"><em>queryFlags</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga7726001f08cfda0657708e010da606b3" name="ga7726001f08cfda0657708e010da606b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7726001f08cfda0657708e010da606b3">&#9670;&#160;</a></span>raycast()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API bool raycast </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramname"><em>sceneId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;&#160;</td>
+          <td class="paramname"><em>origin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;&#160;</td>
+          <td class="paramname"><em>direction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>distance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d6/d84/structvdk__physics_1_1RaycastHitData.html">RaycastHitData</a> &amp;&#160;</td>
+          <td class="paramname"><em>hit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>layer</em> = <code>-1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lanza un Raycast en la escena especificada, devuelve true si se produce un hit y false en el caso contrario. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sceneId</td><td>Id de la escena en la que se quiere lanzar el Raycast </td></tr>
+    <tr><td class="paramname">origin</td><td>Punto de origen del Raycast </td></tr>
+    <tr><td class="paramname">direction</td><td>Vector de direccion del Raycast </td></tr>
+    <tr><td class="paramname">distance</td><td>Distancia maxima del Raycast </td></tr>
+    <tr><td class="paramname">hit</td><td>Datos de salida del hit del Raycast </td></tr>
+    <tr><td class="paramname">layer</td><td>Indice de la capa de la matriz de colisiones cuya mascara de capa usara el raycast, si no se especifica el raycasta fectara a todas las capas </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae0ad6895f88367c4d969dfb186f100a7" name="gae0ad6895f88367c4d969dfb186f100a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae0ad6895f88367c4d969dfb186f100a7">&#9670;&#160;</a></span>RigidBody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html">RigidBody</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga298eeca293376569c2eb4dff26ad50c9" name="ga298eeca293376569c2eb4dff26ad50c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga298eeca293376569c2eb4dff26ad50c9">&#9670;&#160;</a></span>scale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void scale </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>scale</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza la escala del collider. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">scale</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4b1be172ca42b50caeac2aa2207e6ffd" name="ga4b1be172ca42b50caeac2aa2207e6ffd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4b1be172ca42b50caeac2aa2207e6ffd">&#9670;&#160;</a></span>scaleShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void scaleShape </td>
+          <td>(</td>
+          <td class="paramtype">physx::PxShape &amp;&#160;</td>
+          <td class="paramname"><em>shape</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>scale</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gaed3d1220d5520cfceb98ad20e89123d4" name="gaed3d1220d5520cfceb98ad20e89123d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaed3d1220d5520cfceb98ad20e89123d4">&#9670;&#160;</a></span>setAngularVelocity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setAngularVelocity </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>angVel</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>se llama cuando se quiere que el rigidBody se rote en una direccion </p>
+
+</div>
+</div>
+<a id="gabd62e0f6de9657dcb193a5ca18390fd0" name="gabd62e0f6de9657dcb193a5ca18390fd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabd62e0f6de9657dcb193a5ca18390fd0">&#9670;&#160;</a></span>setBodyType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setBodyType </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a>&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>cambia el tipo de cuerpo del rigidBody, despu�s es necesario volver a crear el rigidBody para aplicar los cambios </p>
+
+</div>
+</div>
+<a id="ga95e80cebe907d31d729b53a2a29ece34" name="ga95e80cebe907d31d729b53a2a29ece34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga95e80cebe907d31d729b53a2a29ece34">&#9670;&#160;</a></span>setDynamicBody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void setDynamicBody </td>
+          <td>(</td>
+          <td class="paramtype">physx::PxRigidActor *&amp;&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cambia un Static rigid body a un Dynamic rigid body. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">actor</td><td>Rigidbody a cambiar </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga139f2a0ac50e9561cfb542e0b9a8b1d6" name="ga139f2a0ac50e9561cfb542e0b9a8b1d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga139f2a0ac50e9561cfb542e0b9a8b1d6">&#9670;&#160;</a></span>setMass()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setMass </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>mass</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>se llama cuando se quiere cambiar la masa del rigidBody </p>
+
+</div>
+</div>
+<a id="ga9097c6b3abc5c4ef81d6c8de38696276" name="ga9097c6b3abc5c4ef81d6c8de38696276"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9097c6b3abc5c4ef81d6c8de38696276">&#9670;&#160;</a></span>setMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setMaterial </td>
+          <td>(</td>
+          <td class="paramtype">physx::PxMaterial *&#160;</td>
+          <td class="paramname"><em>material</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cambia el material del shape asociado al collider. </p>
+
+</div>
+</div>
+<a id="ga7ae1c2fb3eec2289657d5e7eccd160b3" name="ga7ae1c2fb3eec2289657d5e7eccd160b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7ae1c2fb3eec2289657d5e7eccd160b3">&#9670;&#160;</a></span>setStaticBody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void setStaticBody </td>
+          <td>(</td>
+          <td class="paramtype">physx::PxRigidActor *&amp;&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cambia un Dynamic rigid body a un Static rigid body. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">actor</td><td>Rigidbody a cambiar </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae7c28f1130a6e84e699ba2daaf8fbeb4" name="gae7c28f1130a6e84e699ba2daaf8fbeb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae7c28f1130a6e84e699ba2daaf8fbeb4">&#9670;&#160;</a></span>setTrigger()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setTrigger </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>trigger</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cambia el comportamiento del collider para ser trigger o collider. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">trigger</td><td>Indica si va a ser trigger </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaef96ddfadd73b1273d65fc8534cdc65e" name="gaef96ddfadd73b1273d65fc8534cdc65e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaef96ddfadd73b1273d65fc8534cdc65e">&#9670;&#160;</a></span>setVelocity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setVelocity </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
+          <td class="paramname"><em>velocity</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>se llama cuando se quiere que el rigidBody se mueva en una direccion si se quiere hacer constante la velocidad, hay que llamar al metodo en todo momento </p>
+
+</div>
+</div>
+<a id="gac530970351367f50f133d16844ce3a7e" name="gac530970351367f50f133d16844ce3a7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac530970351367f50f133d16844ce3a7e">&#9670;&#160;</a></span>ShapeData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../dc/db3/structvdk__physics_1_1ShapeData.html">ShapeData</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gaf20cb6815a1f74762fab2a3a6e9338c8" name="gaf20cb6815a1f74762fab2a3a6e9338c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf20cb6815a1f74762fab2a3a6e9338c8">&#9670;&#160;</a></span>toKaternion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a> toKaternion </td>
+          <td>(</td>
+          <td class="paramtype">const physx::PxQuat &amp;&#160;</td>
+          <td class="paramname"><em>quat</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga39b3c4377cc1dd828b0590450e719856" name="ga39b3c4377cc1dd828b0590450e719856"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga39b3c4377cc1dd828b0590450e719856">&#9670;&#160;</a></span>toPxQuat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">physx::PxQuat toPxQuat </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a> &amp;&#160;</td>
+          <td class="paramname"><em>quat</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga3365496d4f9c85f3948efd9ca42e7785" name="ga3365496d4f9c85f3948efd9ca42e7785"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3365496d4f9c85f3948efd9ca42e7785">&#9670;&#160;</a></span>toPxVec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">physx::PxVec3 toPxVec </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;&#160;</td>
+          <td class="paramname"><em>vec</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gab5fbcb4edead2c6cded3e943b73b0b65" name="gab5fbcb4edead2c6cded3e943b73b0b65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab5fbcb4edead2c6cded3e943b73b0b65">&#9670;&#160;</a></span>toVektor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> toVektor </td>
+          <td>(</td>
+          <td class="paramtype">const physx::PxVec3 &amp;&#160;</td>
+          <td class="paramname"><em>vec</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga44137bb65de2396875934e48a6ee5099" name="ga44137bb65de2396875934e48a6ee5099"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga44137bb65de2396875934e48a6ee5099">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void update </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama todos los frames </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a39d0d364474268670c3f155f3e4f5092">Component</a>.</p>
+
+</div>
+</div>
+<a id="gabe9db37d497949e1e3922cb15c090c94" name="gabe9db37d497949e1e3922cb15c090c94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabe9db37d497949e1e3922cb15c090c94">&#9670;&#160;</a></span>UpdatePhysics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void UpdatePhysics </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>interactive</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga46370e6f21a6580945f0cd87ef478bef" name="ga46370e6f21a6580945f0cd87ef478bef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga46370e6f21a6580945f0cd87ef478bef">&#9670;&#160;</a></span>updatePhysicTransform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void updatePhysicTransform </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Metodo que debe ser llamado antes de la actualizaci�n de las fisicas. </p>
+
+</div>
+</div>
+<a id="ga257af5ec0038ebc857c52cc2aef9c0c4" name="ga257af5ec0038ebc857c52cc2aef9c0c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga257af5ec0038ebc857c52cc2aef9c0c4">&#9670;&#160;</a></span>updateTrasform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void updateTrasform </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Metodo que debe ser llamado despues de la actualizaci�n de las fisicas. </p>
+
+</div>
+</div>
+<a id="ga2157c20f8393a453f67284352b32ab8e" name="ga2157c20f8393a453f67284352b32ab8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2157c20f8393a453f67284352b32ab8e">&#9670;&#160;</a></span>~Collider()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">~<a class="el" href="../../db/dde/classvdk__physics_1_1Collider.html">Collider</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gadc72913bb4b23bc6043605df6218c41a" name="gadc72913bb4b23bc6043605df6218c41a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadc72913bb4b23bc6043605df6218c41a">&#9670;&#160;</a></span>~RigidBody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">~<a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html">RigidBody</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de las variables</h2>
+<a id="ga5d3dd11d125cc55fcc4d5ccc2b345b6f" name="ga5d3dd11d125cc55fcc4d5ccc2b345b6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5d3dd11d125cc55fcc4d5ccc2b345b6f">&#9670;&#160;</a></span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">union  { ... }  @1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga9ce8c579b12b013e453d4054fe9e7563" name="ga9ce8c579b12b013e453d4054fe9e7563"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9ce8c579b12b013e453d4054fe9e7563">&#9670;&#160;</a></span>angularVelocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> angularVelocity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Velocidad angular del objeto entrante. </p>
+
+</div>
+</div>
+<a id="ga2188b467769242f42892c18b9859f8c7" name="ga2188b467769242f42892c18b9859f8c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2188b467769242f42892c18b9859f8c7">&#9670;&#160;</a></span> <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  box</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Se describe con las distancias del centro de la caja hasta cada uno de los extremos (hx,hy,hz) </p>
+
+</div>
+</div>
+<a id="ga2188b467769242f42892c18b9859f8c7" name="ga2188b467769242f42892c18b9859f8c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2188b467769242f42892c18b9859f8c7">&#9670;&#160;</a></span> <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  box</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Se describe con las distancias del centro de la caja hasta cada uno de los extremos (hx,hy,hz) </p>
+
+</div>
+</div>
+<a id="ga92b49dce0dc5578b9d07967201b7f24a" name="ga92b49dce0dc5578b9d07967201b7f24a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga92b49dce0dc5578b9d07967201b7f24a">&#9670;&#160;</a></span> <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  capsule</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Se describe con un radio (de las esferas) y la mitad de la distnacia los centros de las esferas. </p>
+
+</div>
+</div>
+<a id="ga92b49dce0dc5578b9d07967201b7f24a" name="ga92b49dce0dc5578b9d07967201b7f24a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga92b49dce0dc5578b9d07967201b7f24a">&#9670;&#160;</a></span> <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  capsule</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Se describe con un radio (de las esferas) y la mitad de la distnacia los centros de las esferas. </p>
+
+</div>
+</div>
+<a id="ga06f14a9abd47b91465f895d5259cdc1b" name="ga06f14a9abd47b91465f895d5259cdc1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga06f14a9abd47b91465f895d5259cdc1b">&#9670;&#160;</a></span>distance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float distance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Distancia al punto en el que el raycast ha hecho hit. </p>
+
+</div>
+</div>
+<a id="gafb417c8ad378fdffaa1b6e280152b9a7" name="gafb417c8ad378fdffaa1b6e280152b9a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafb417c8ad378fdffaa1b6e280152b9a7">&#9670;&#160;</a></span>dynamicFriction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float dynamicFriction = 1.f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gaee825f094f2a85838f96dbadda5b4c44" name="gaee825f094f2a85838f96dbadda5b4c44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaee825f094f2a85838f96dbadda5b4c44">&#9670;&#160;</a></span>halfHeight <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float halfHeight = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gaee825f094f2a85838f96dbadda5b4c44" name="gaee825f094f2a85838f96dbadda5b4c44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaee825f094f2a85838f96dbadda5b4c44">&#9670;&#160;</a></span>halfHeight <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float halfHeight = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga40d74c98b4223f99ef7760e6cc5a495d" name="ga40d74c98b4223f99ef7760e6cc5a495d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga40d74c98b4223f99ef7760e6cc5a495d">&#9670;&#160;</a></span>hx <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hx = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga40d74c98b4223f99ef7760e6cc5a495d" name="ga40d74c98b4223f99ef7760e6cc5a495d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga40d74c98b4223f99ef7760e6cc5a495d">&#9670;&#160;</a></span>hx <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hx = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gac8c28b1864546774d4c02b14093af599" name="gac8c28b1864546774d4c02b14093af599"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac8c28b1864546774d4c02b14093af599">&#9670;&#160;</a></span>hy <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hy = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gac8c28b1864546774d4c02b14093af599" name="gac8c28b1864546774d4c02b14093af599"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac8c28b1864546774d4c02b14093af599">&#9670;&#160;</a></span>hy <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hy = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga4913a810206f0af634ecd40d2c22106c" name="ga4913a810206f0af634ecd40d2c22106c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4913a810206f0af634ecd40d2c22106c">&#9670;&#160;</a></span>hz <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hz = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga4913a810206f0af634ecd40d2c22106c" name="ga4913a810206f0af634ecd40d2c22106c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4913a810206f0af634ecd40d2c22106c">&#9670;&#160;</a></span>hz <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hz = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gae25ffbbd556275c2b6465296b9233e8d" name="gae25ffbbd556275c2b6465296b9233e8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae25ffbbd556275c2b6465296b9233e8d">&#9670;&#160;</a></span>linearVelocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> linearVelocity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Velocidad lineal del objeto entrante. </p>
+
+</div>
+</div>
+<a id="ga171a456afb8bd1afabb4d3454af99257" name="ga171a456afb8bd1afabb4d3454af99257"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga171a456afb8bd1afabb4d3454af99257">&#9670;&#160;</a></span>normal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> normal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Vector normal de la superficie en el punto que el raycast ha hecho hit. </p>
+
+</div>
+</div>
+<a id="gaf3cabaef3b10d2fe494fae252330b17a" name="gaf3cabaef3b10d2fe494fae252330b17a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf3cabaef3b10d2fe494fae252330b17a">&#9670;&#160;</a></span>objectUid <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t objectUid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Identificador del objeto base de la colison. </p>
+
+</div>
+</div>
+<a id="gaf3cabaef3b10d2fe494fae252330b17a" name="gaf3cabaef3b10d2fe494fae252330b17a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf3cabaef3b10d2fe494fae252330b17a">&#9670;&#160;</a></span>objectUid <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t objectUid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Identificador del objeto con el que el raycast ha hecho hit. </p>
+
+</div>
+</div>
+<a id="ga326044a7e6b057d531cb117c1ef64607" name="ga326044a7e6b057d531cb117c1ef64607"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga326044a7e6b057d531cb117c1ef64607">&#9670;&#160;</a></span>otherUid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t otherUid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Identificador del objeto con el que se colisona. </p>
+
+</div>
+</div>
+<a id="gac7757c75191e196eed59e08d27d90004" name="gac7757c75191e196eed59e08d27d90004"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac7757c75191e196eed59e08d27d90004">&#9670;&#160;</a></span>position</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> position</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Posicion en el mundo en la que el raycast ha hecho hit. </p>
+
+</div>
+</div>
+<a id="ga6af5b487ae03289c7d29bcb3434c56fe" name="ga6af5b487ae03289c7d29bcb3434c56fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6af5b487ae03289c7d29bcb3434c56fe">&#9670;&#160;</a></span>radious <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float radious = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga6af5b487ae03289c7d29bcb3434c56fe" name="ga6af5b487ae03289c7d29bcb3434c56fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6af5b487ae03289c7d29bcb3434c56fe">&#9670;&#160;</a></span>radious <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float radious = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga6af5b487ae03289c7d29bcb3434c56fe" name="ga6af5b487ae03289c7d29bcb3434c56fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6af5b487ae03289c7d29bcb3434c56fe">&#9670;&#160;</a></span>radious <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float radious = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga6890c1209f18d7527b172e45a01a95a6" name="ga6890c1209f18d7527b172e45a01a95a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6890c1209f18d7527b172e45a01a95a6">&#9670;&#160;</a></span>restitution</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float restitution = 1.f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga39beab578650592b57916b814bd095ef" name="ga39beab578650592b57916b814bd095ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga39beab578650592b57916b814bd095ef">&#9670;&#160;</a></span>sceneId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string sceneId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Identificador de la escena en la que ocurre la colison. </p>
+
+</div>
+</div>
+<a id="gae931ebf8ae55ac8fb091d598ee85ef31" name="gae931ebf8ae55ac8fb091d598ee85ef31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae931ebf8ae55ac8fb091d598ee85ef31">&#9670;&#160;</a></span> <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  sphere</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Se describe con el radio de la esfera correspondiente. </p>
+
+</div>
+</div>
+<a id="gae931ebf8ae55ac8fb091d598ee85ef31" name="gae931ebf8ae55ac8fb091d598ee85ef31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae931ebf8ae55ac8fb091d598ee85ef31">&#9670;&#160;</a></span> <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  sphere</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Se describe con el radio de la esfera correspondiente. </p>
+
+</div>
+</div>
+<a id="ga7db7e6bc2df65bcf1117fcf7ea389e22" name="ga7db7e6bc2df65bcf1117fcf7ea389e22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7db7e6bc2df65bcf1117fcf7ea389e22">&#9670;&#160;</a></span>staticFriction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float staticFriction = 1.f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gaa987badbde9a01a186366bf0bb305a4b" name="gaa987badbde9a01a186366bf0bb305a4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa987badbde9a01a186366bf0bb305a4b">&#9670;&#160;</a></span>type <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345">ShapeType</a> type = <a class="el" href="../../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345ae657cce1913c857166b0475f18668ef5">ShapeType::BOX</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tipo de la figura a describir. </p>
+
+</div>
+</div>
+<a id="ga4b8223163ecd2f497e5e6d51cf551e5b" name="ga4b8223163ecd2f497e5e6d51cf551e5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4b8223163ecd2f497e5e6d51cf551e5b">&#9670;&#160;</a></span>type <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903">CollisonType</a> type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tipo de colison. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>
