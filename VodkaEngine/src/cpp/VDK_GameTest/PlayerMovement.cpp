@@ -56,6 +56,7 @@ void PlayerMovement::awake()
 
 void PlayerMovement::update()
 {
+    *_direction = ((_transform->forward() * _yInput) + (_transform->right() * _xInput));
     _rigidBody->setVelocity((*_direction) * _movementSpeed);
 }
 
@@ -67,10 +68,8 @@ void PlayerMovement::onDestroy()
 
 void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 {
-    float xInput = std::get<vdk_input::Action::StickStatus>(context.stick).x;
-    float yInput = std::get<vdk_input::Action::StickStatus>(context.stick).y;
-
-    *_direction = ((_transform->forward() * yInput) + (_transform->right() * xInput));
+    _xInput = std::get<vdk_input::Action::StickStatus>(context.stick).x;
+    _yInput = std::get<vdk_input::Action::StickStatus>(context.stick).y;
 }
 
 void PlayerMovement::jump(const vdk_input::Action::ActionContext &context)
