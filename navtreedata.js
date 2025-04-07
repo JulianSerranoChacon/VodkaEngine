@@ -28,25 +28,27 @@ var NAVTREE =
     [ "Arquitectura", "index.html#autotoc_md1", [
       [ "Estructura de la solución", "index.html#autotoc_md2", null ],
       [ "Estructura de los módulos", "index.html#autotoc_md3", [
-        [ "Render 📷", "index.html#autotoc_md4", null ],
-        [ "Input 🎮", "index.html#autotoc_md6", [
-          [ "Diseño del módulo", "index.html#autotoc_md7", null ]
+        [ "Render 📷", "index.html#autotoc_md4", [
+          [ "Diseño del módulo", "index.html#autotoc_md5", null ]
         ] ],
-        [ "Física 🚀", "index.html#autotoc_md10", [
-          [ "Gestión de colisiones", "index.html#autotoc_md11", null ],
-          [ "Raycast", "index.html#autotoc_md13", null ]
+        [ "Input 🎮", "index.html#autotoc_md7", [
+          [ "Diseño del módulo", "index.html#autotoc_md8", null ]
         ] ],
-        [ "EC 👾", "index.html#autotoc_md15", [
-          [ "Detalles del modulo", "index.html#autotoc_md16", null ]
+        [ "Física 🚀", "index.html#autotoc_md11", [
+          [ "Gestión de colisiones", "index.html#autotoc_md12", null ],
+          [ "Raycast", "index.html#autotoc_md14", null ]
         ] ],
-        [ "UI 📲", "index.html#autotoc_md18", null ],
-        [ "Sonido 🎧", "index.html#autotoc_md20", null ],
-        [ "Scripting 📜", "index.html#autotoc_md22", null ],
-        [ "Cargador de escenas", "index.html#autotoc_md24", [
-          [ "Formato fichero LUA", "index.html#autotoc_md25", null ],
-          [ "Especificaciones de las clases", "index.html#autotoc_md26", null ]
+        [ "EC 👾", "index.html#autotoc_md16", [
+          [ "Detalles del modulo", "index.html#autotoc_md17", null ]
         ] ],
-        [ "Utils 🔨", "index.html#autotoc_md28", null ],
+        [ "UI 📲", "index.html#autotoc_md19", null ],
+        [ "Sonido 🎧", "index.html#autotoc_md21", null ],
+        [ "Scripting 📜", "index.html#autotoc_md23", null ],
+        [ "Cargador de escenas", "index.html#autotoc_md25", [
+          [ "Formato fichero LUA", "index.html#autotoc_md26", null ],
+          [ "Especificaciones de las clases", "index.html#autotoc_md27", null ]
+        ] ],
+        [ "Utils 🔨", "index.html#autotoc_md29", null ],
         [ "Main 💡", "index.html#autotoc_md30", null ]
       ] ],
       [ "Software necesario", "index.html#autotoc_md32", null ],
