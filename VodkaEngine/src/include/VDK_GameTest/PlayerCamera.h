@@ -48,7 +48,7 @@ private:
     vdk_input::Action::ActionCallList::iterator lookActionIt;
     vdk_input::Action::ActionCallList::iterator escActionIt;
 
-    bool locked;
+    bool locked = true;
 };
 
 

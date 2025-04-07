@@ -33,7 +33,7 @@ void registerComponents()
     input->bindAction(SDL_SCANCODE_SPACE, "Jump");
     // Mirar
     input->addAction(vdk_input::Action::eActionType::AXIS, "Look");
-    input->bindAction(SDL_MOUSEMOTION, "Look");
+    input->bindAction("Look");
     input->bindAction(SDL_CONTROLLER_AXIS_RIGHTX, "Look");
     input->bindAction(SDL_CONTROLLER_AXIS_RIGHTY, "Look");
     // Disparar
