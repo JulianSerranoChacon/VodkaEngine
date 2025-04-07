@@ -13,6 +13,11 @@
 
 #include "VDK_Object.h"
 
+namespace vdk_main {
+
+class EngineCore;
+
+}
 
 
 namespace vdk_EC {
@@ -180,6 +185,8 @@ public:
 
 	//para que pueda acceder a _scene
 	friend Component;
+
+	friend vdk_main::EngineCore;
 
 };
 

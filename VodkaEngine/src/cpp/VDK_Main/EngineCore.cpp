@@ -16,6 +16,8 @@
 
 #include "SceneManager.h"
 
+#include "VDK_EC/Scene.h"
+
 
 using namespace vdk_scene_loader;
 using namespace vdk_debug;
@@ -261,7 +263,7 @@ void EngineCore::freeScenes()
     log("deleting loaded scenes...");
     for (auto& e : _loadedScenes) {
 
-        log("deleting scene" + e.second->_name);
+        log("deleting scene" + e.second->_name.value());
         delete e.second; // Libera el objeto en memoria
     }
     log("loaded scenes deleted\n");
@@ -270,7 +272,7 @@ void EngineCore::freeScenes()
     log("deleting active scenes...");
     for(auto &e : _activeScenes)
     {
-        log("deleting scene" + e.second->_name);
+        log("deleting scene" + e.second->_name.value());
         delete e.second; // Libera el objeto en memoria
     }
     _activeScenes.clear();
@@ -426,11 +428,32 @@ void EngineCore::desactiveScene(const std::string& sceneName)
 
 void EngineCore::changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::string& newSceneName)
 {
-}
+    
+    //obtener el _uid del objeto, y el nombre de la escena a la que pertenece actualmente
+    uid_t _uid = gameObject->getUID();
+    std::optional<string> originalSceneName = gameObject->_scene->_name;
 
+    auto it = _toChangeSceneObjects.find(_uid);
+
+    //si no estaba en la lista de objetos a cambiar de escena
+    if (it == _toChangeSceneObjects.end()) {
+
+        //insertamos el elemento a la lista
+        _toChangeSceneObjects.insert({_uid,{ originalSceneName,newSceneName}});
+
+    }
+    else { // si ya estaba en la lista de objetos a cambiar de escena
+
+        //cambiamos el valor de newSceneName al nuevo asignado
+
+        it->second.second = newSceneName;
+    }
+
+}
 
 void EngineCore::setPersistent(vdk_EC::GameObject* gameObject)
 {
+
 }
 
 
@@ -455,6 +478,9 @@ void EngineCore::update()
     {
         updateScene(it.second);
     }
+
+    updateScene(_persistentScene);
+
 }
 
 void EngineCore::lateUpdate()
@@ -464,6 +490,8 @@ void EngineCore::lateUpdate()
     {
         lateUpdateScene(it.second);
     }
+
+    lateUpdateScene(_persistentScene);
 }
 
 void EngineCore::fixedUpdate()
@@ -474,11 +502,16 @@ void EngineCore::fixedUpdate()
         fixedUpdateScene(it.second);
     }
 
+    fixedUpdateScene(_persistentScene);
+
+
     // llamar al update de todos los componentes de PHYSICS
     for(auto &it : _activeScenes)
     {
         updatePhysicsComponentsInScene(it.second);
     }
+
+    updatePhysicsComponentsInScene(_persistentScene);
 
     // TODO: llamar al tick del modulo de fisicas
 }
@@ -492,12 +525,17 @@ void EngineCore::render()
         renderScene(it.second);
     }
 
+    renderScene(_persistentScene);
+
     // llamar al update de todos los componentes UI
     for(auto &it : _activeScenes)
     {
         // llamar al update de todos los componentes RENDER
         renderUIScene(it.second);
     }
+
+    renderUIScene(_persistentScene);
+
 
     _renderManager->renderFrame();
 
@@ -512,16 +550,24 @@ void EngineCore::refresh()
     {
         addComponentsInScene(it.second);
     }
+
+    addComponentsInScene(_persistentScene);
+
     // eliminar componentes
     for(auto &it : _activeScenes)
     {
         deleteComponentsInScene(it.second);
     }
+
+    deleteComponentsInScene(_persistentScene);
+
     // cambiar de listas los componentes
     for(auto &it : _activeScenes)
     {
         changeComponentsEnableStateInScene(it.second);
     }
+
+    changeComponentsEnableStateInScene(_persistentScene);
 
     // No hace falta hacer flush/refresh en los GameObjects, ya que al no estar recorriendo su lista
     // se agregan y se quitan inmediatamente al llamar a un Destroy/Instantiate
@@ -667,7 +713,7 @@ void EngineCore::refreshScenes()
     for (auto& e : _toDesactiveScenes) {
         
         //buscar la escena en la lista de escenas activas
-        auto it = _activeScenes.find(e->_name);
+        auto it = _activeScenes.find(e->_name.value());
 
         //si la encontramos (deberiamos encontrarla siempre)
         if (it != _activeScenes.end()) {
@@ -686,7 +732,7 @@ void EngineCore::refreshScenes()
     for (auto& e : _toActiveScenes) {
 
         //agregar la escena a la lista de escenas activas
-        _activeScenes.insert({ e->_name,e });
+        _activeScenes.insert({ e->_name.value(),e});
     }
 
 

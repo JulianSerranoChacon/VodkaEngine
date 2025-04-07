@@ -18,6 +18,7 @@
 #include <unordered_set>
 
 #include <variant>
+#include <optional>
 
 //para usar typeid()
 #include <typeinfo>
@@ -397,8 +398,8 @@ private:
 	//lista de gameObjects actuales (necesaria para find(name) entre otros )
 	std::unordered_map<uid_t, GameObject*> _gameObjectList;
 
-	//nombre de la escena, necesario para la gestion de carga y descarga de escenas
-	std::string _name;
+	//nombre de la escena, necesario para la gestion de carga y descarga de escenas, si es std::nullopt, es la escena _persistentScene
+	std::optional<std::string> _name;
 
 	//lista de prefabs 
 	std::unordered_map<uid_t, GameObject*> _prefabsList;

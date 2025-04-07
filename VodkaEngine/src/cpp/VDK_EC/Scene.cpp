@@ -427,6 +427,9 @@ namespace vdk_EC {
 		std::unordered_map<uid_t,VDK_Object*>& newObjectsList, 
 		std::vector<Component*>& newComponentsList) {
 		
+		//TODO: agregar los componentes y objetos a las listas de su escena 
+
+
 		//copiar el GameObject
 		GameObject* copy = new GameObject(*original);
 
@@ -564,6 +567,11 @@ namespace vdk_EC {
 		for (auto& comp : newComponentsList) {
 			comp->start();
 		}
+
+		//TODO: agregar el objeto a la escena correspondiente
+		
+		//de momento lo agregamos a la escena del objeto
+
 
 		//devolvemos el objeto nuevo creado
 		return copy;

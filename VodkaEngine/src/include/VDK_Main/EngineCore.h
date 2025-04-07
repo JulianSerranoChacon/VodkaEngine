@@ -32,7 +32,10 @@
 #include <VDK_EC/Scene.h>
 #include <VDK_Utils/checkML.h>
 
+#include <optional>
 
+
+#include "VDK_EC/Defs.h"
 
 
 namespace vdk_scene_loader {
@@ -266,6 +269,13 @@ private:
 	//solo guardamos el puntero a scene porque la escenas ya tienen el nombre
 	std::set<vdk_EC::Scene*> _toDesactiveScenes;
 	std::set<vdk_EC::Scene*> _toActiveScenes;
+
+
+
+	//lista de objetos que van a ser cambiados de escena
+	// _uid(GameObject) -> originalSceneName/newSceneName (nombres optional, std::nullopt significa que es _persistentScene)
+	std::unordered_map<vdk_EC::uid_t,std::pair<std::optional<std::string>, std::optional<std::string>>> _toChangeSceneObjects;
+
 
 
 
