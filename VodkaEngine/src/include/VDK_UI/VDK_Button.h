@@ -90,8 +90,6 @@ public:
      */
     VDK_API void deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt);
 
-
-
     /**
     * @brief Metodo al que se invoca al soltar un boton
     * @return
@@ -102,7 +100,7 @@ private:
     VDK_Label*_text;    
     vdk_input::Action::ActionCallList::iterator mouseUI;
 
-    bool _isPressed;
+    //bool _isPressed;
     bool isMouseInBox(float x, float y);
     std::list<CallbackClickeable> _callbacksClickEnterList;
 

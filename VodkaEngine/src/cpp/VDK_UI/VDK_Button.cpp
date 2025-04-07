@@ -57,7 +57,7 @@ VDK_API void VDK_Button::deRegisterOnClickEnterCallback(std::list<CallbackClicke
 
 VDK_API void VDK_Button::OnClickEnter()
 {
-    _isPressed = true;
+    //_isPressed = true;
 
     for(CallbackClickeable c : _callbacksClickEnterList)
         c();
@@ -76,7 +76,7 @@ VDK_API void VDK_Button::deRegisterOnClickExitCallback(std::list<CallbackClickea
 
 VDK_API void VDK_Button::OnClickExit()
 {
-    _isPressed = false;
+    //_isPressed = false;
 
     for (CallbackClickeable c : _callbacksClickExitList)
         c();
