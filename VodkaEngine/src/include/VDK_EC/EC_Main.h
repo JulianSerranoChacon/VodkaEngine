@@ -34,10 +34,10 @@ namespace vdk_EC {
         }
 
         void update() override {
-            x++;
+            //std::cout << "Update de componente del motor "<< x << std::endl;
+            //x++;
         }
-        int x = 0;
-
+        //int x = 0;
     };
 
     class AAA : public Component{

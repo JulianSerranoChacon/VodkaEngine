@@ -8,6 +8,7 @@
 #include "LuaBridge.h"
 
 #include "SceneCreator.h"
+//#include "VDK_Utils/checkML.h"
 #include "VDK_Debug/DebugMain.h"
 
 
@@ -168,7 +169,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 		}
 
 	}
-
+    lua_close(prefabsL);
 	lua_close(L);
 
 	return data;

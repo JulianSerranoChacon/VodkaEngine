@@ -22,6 +22,7 @@ void LightComponent::start()
 void LightComponent::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+
     Ogre::SceneManager *sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
     _light = sceneManager->createLight();
 
@@ -256,10 +257,13 @@ void LightComponent::onDestroy()
 {
     if(_light)
     {
+        std::cout << "deleting light...\n";
         _lightSceneNode->detachObject(_light);
         _lightSceneNode->getParentSceneNode()->removeAndDestroyChild(_lightSceneNode);
         _light = nullptr;
         _lightSceneNode = nullptr;
+        delete _direction;
+        std::cout << "light deleted\n";
     }
 }
 

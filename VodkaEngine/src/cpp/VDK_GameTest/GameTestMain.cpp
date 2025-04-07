@@ -9,12 +9,14 @@
 #include "PlayerMovement.h"
 #include "TestComponent.h"
 #include "VDK_Input/InputManager.h"
+#include "SinbadTestDance.h"
 
 void registerComponents()
 {
     vdk_EC::ComponentFactory::getInstance()->registerComponent<TestComponent>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerMovement>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerCamera>();
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<SinbadTestDance>();
 
     //Temporal hasta tener un fichero desde donde cargar todo esto
     vdk_input::InputManager* input = vdk_input::InputManager::getInstance();

@@ -6,9 +6,14 @@
 #include "VDK_EC/GameObject.h"
 #include "VDK_EC/Scene.h"
 
-vdk_scene_loader::SceneCreator::SceneCreator(const char *sceneRoute, const char *prefabsRoute)
-    : _routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute)
-{
+#include "VDK_Utils/checkML.h"
+#include "VDK_Utils/VdkException.h"
+
+vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute) : 
+	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute) {
+
+
+
 }
 
 vdk_EC::Scene *vdk_scene_loader::SceneCreator::createScene()
@@ -35,9 +40,9 @@ void vdk_scene_loader::SceneCreator::initializeScene()
 vdk_scene_loader::SceneCreator::~SceneCreator()
 {
 
-    // Se asume que la escena se encarga de borrar cada uno de los componentes evitando los memory
-    // leaks.
-    _infoObjectsMap.clear();
+	//Se asume que la escena se encarga de borrar cada uno de los componentes evitando los memory leaks.
+	_infoObjectsMap.clear();
+    delete _deserializedData;
 }
 
 void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
@@ -56,25 +61,29 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 
         for(ComponentData& CD : GOD.components)
         {
+            try
+            {
+                vdk_EC::Component *auxComp = _currentScene->addComponent(CD.className, auxGO, false);
 
-            vdk_EC::Component *auxComp = _currentScene->addComponent(CD.className, auxGO, false);
+                _currentScene->setComponentId(auxComp, CD.id);
 
-            _currentScene->setComponentId(auxComp, CD.id);
+                _currentScene->setEnableWithoutOnEnableOnDisable(auxComp, CD.isEnable);
 
-            _currentScene->setEnableWithoutOnEnableOnDisable(auxComp, CD.isEnable);
-
-            // Formato que se sigue para guardar la informacion de los componentes en el
-            // unordered_map
-            std::pair<vdk_EC::uid_t,
+                // Formato que se sigue para guardar la informacion de los componentes en el
+                // unordered_map
+                std::pair<vdk_EC::uid_t,
                       std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>,
                                 vdk_EC::Component *>>
-                ComponentData = {
+                    ComponentData = {
+                        unsigned(CD.id),
+                        {CD.initVariables, auxComp}
+                    };
 
-                    unsigned(CD.id),
-
-                    {CD.initVariables, auxComp}};
-
-            _infoObjectsMap.insert(ComponentData);
+                _infoObjectsMap.insert(ComponentData);
+            } catch (std::exception e)
+            {
+                throw vdk_Utils::FatalVdkError("Componente no definido durante la carga de escena.");
+            } 
         }
     }
 

@@ -10,9 +10,10 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include "Vektor.h"
+
 namespace vdk_Utils
 {
-class Vektor3;
 
 VDK_API class Katernion
 {
@@ -24,7 +25,7 @@ public:
     //@brief crea un quaternion a partir de un numero y un vector
     //@param e el valor de la parte real
     //@param vec el vector
-    Katernion(float e, Vektor3 vec);
+    Katernion(float e, vdk_Utils::Vektor3 vec);
 
     //@brief crea un quaternion a partir de cuatro numeros
     //@param e la parte real
@@ -34,13 +35,13 @@ public:
     Katernion(float e, float x, float y, float z) : _w(e), _x(x), _y(y), _z(z) {};
 
     //@brief crea un quaternion a partir de un vector de rotaciones de Euler(en grados)
-    //@param roll la rotación en el eje x
-    //@param pitch la rotación en el eje y
-    //@param yaw la rotación en el eje z
+    //@param roll la rotacion en el eje x
+    //@param pitch la rotacion en el eje y
+    //@param yaw la rotacion en el eje z
     Katernion(float roll, float pitch, float yaw);
 
 
-    const inline Katernion operator*(const Katernion other) 
+    inline Katernion operator*(const Katernion& other) 
     { 
         //esto es largo de cojones asiq vais a tener q confiar en mi
         return Katernion(_w * other._w - _x * other._x - _y * other._y - _z * other._z, //e
@@ -54,10 +55,12 @@ public:
     {
         float normSq = _w * _w + _x * _x + _y * _y + _z * _z;
         if(normSq == 0)
-            return Katernion(1, 0, 0, 0); // Evitar división por 0
+            return Katernion(1, 0, 0, 0); // Evitar division por 0
         float invNorm = 1.0f / normSq;
         return Katernion(_w * invNorm, -_x * invNorm, -_y * invNorm, -_z * invNorm);   
     }
+
+
 
     inline float getW() const 
     { 
@@ -74,6 +77,20 @@ public:
     inline float getZ() const 
     { 
         return _z;
+    }
+
+    /**
+    * @brief Devuelve un Vektor3 de angulos
+    */
+    vdk_Utils::Vektor3 toEuler();
+
+    // Multiplicar por vector3
+    inline vdk_Utils::Vektor3 operator*(const vdk_Utils::Vektor3& v) 
+    {
+        vdk_Utils::Vektor3 qv(_x, _y, _z);
+        vdk_Utils::Vektor3 uv = qv.cross(v);
+        vdk_Utils::Vektor3 uuv = qv.cross(uv);
+        return v + (uv * 2 * _w) + (uuv * 2);
     }
 
 private:

@@ -24,7 +24,7 @@
 
 #include "GameObject.h"
 #include "Component.h"
-#include "../VDK_Utils/checkML.h"
+//#include "../VDK_Utils/checkML.h"
 
 namespace vdk_scene_loader {
 	class SceneCreator;
@@ -107,8 +107,8 @@ private:
 	* de los modulos correspondientes del motor
 	*/
 	std::vector<std::set<std::string>> compNames = {
-		{"class vdk_physics::Rigidbody"},//PHYSICS
-		{"class vdk_render::Mesh3D","class vdk_render::Animator"},//RENDER
+		{"class vdk_physics::RigidBody", "class vdk_physics::Collider"},//PHYSICS
+		{"class vdk_render::RenderObject","class vdk_render::LightComponent", "class vdk_render::CameraComponent"},//RENDER
 		{"class vdk_UI::Button"},//UI
 		//else : UPDATE
 	};
@@ -378,7 +378,7 @@ private:
 	//obtener el tipo/grupo de componente al que pertence, a partir de un string
 	CompType getCompType(std::string name);
 
-	CompTypeData& getCompTypeData(CompType compType, Component* component);
+	VDK_API CompTypeData& getCompTypeData(CompType compType);
 
 #pragma endregion
 

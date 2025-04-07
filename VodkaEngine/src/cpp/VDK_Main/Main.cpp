@@ -13,9 +13,11 @@
 #include "VDK_EC/EC_Main.h"
 #include "VDK_EC/ComponentFactory.h"
 #include "VDK_BasicComponents/BasicComponentsMain.h"
+#include "VDK_Utils/VdkException.h"
+#include <string>
 
 #include "EngineCore.h"
-#include <VDK_Utils/checkML.h>
+//#include <VDK_Utils/checkML.h>
 
 
 bool useMainLoop = true;
@@ -29,20 +31,34 @@ int main(int argc, char **argv)
         dirtyTest();
         return 0;
     }
+    
+    //Dejo comentado esto del engineCore de abajo hasta que sepamos como manejarnos bien con eso,
+    //despues de hacer las pruebas de funcionamiento de nuestros componentes
 
     //sino... usar el main loop de verdad
     vdk_main::EngineCore engineCore;
     
-    engineCore.initEngine();
+    try
+    {
 
-    engineCore.loadGame();
+        engineCore.initEngine();
 
-    engineCore.runEngine();
+        engineCore.loadGame();
 
-    engineCore.freeGame();
+        engineCore.runEngine();
 
-    engineCore.freeEngine();
+        engineCore.freeGame();
 
+        engineCore.freeEngine();
+
+    } catch(vdk_Utils::FatalVdkError f)
+    {
+        vdk_debug::error(std::string(f.what()) + std::string("\nEn fchero ") + f.file() +
+                         std::string(" line ") + std::to_string(f.line()));
+        throw f;
+    }
+
+   
     return 0;
 }
 

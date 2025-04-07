@@ -1,8 +1,8 @@
 #pragma once
 
+#define _USE_MATH_DEFINES
 #ifndef VEKTOR_H
 #define VEKTOR_H
-#define _USE_MATH_DEFINES
 
 
 /*
@@ -50,14 +50,14 @@ public:
 
     //@brief Constructor por defecto de Vektor3. 
     // Inicializa los valores de x, y, z a 0.
-    VDK_API Vektor3();
+    Vektor3();
 
     //@brief Constructor de Vektor3.
     // Inicializa los valores de x, y, z a los valores pasados como argumento.
     //@param x Valor de x.
     //@param y Valor de y.
     //@param z Valor de z.
-    VDK_API Vektor3(float x, float y, float z);
+    Vektor3(float x, float y, float z);
 
     //@brief Destructor de Vektor3.
 
@@ -123,12 +123,12 @@ public:
     Vektor3 lerp(const Vektor3 &startVector, const Vektor3 &finalVector, float timeStep) const{} //POR IMPLEMENTAR
     //@brief Rota el vector alrededor de un eje en un angulo determinado, en grados.
     //@param axis Eje con el que se va a rotar el vector.
-    //@param angle Ángulo de rotación.
+    //@param angle ï¿½ngulo de rotaciï¿½n.
     Vektor3 rotate(const Vektor3 &axis, double angle) const{} // POR IMPLENTAR
     //@brief Rota el vector alrededor de un punto en un eje en un angulo determinado, en grados.
     //@param point Punto alrededor del cual se va a rotar el vector.
     //@param axis Eje con el que se va a rotar el vector.
-    //@param angle Angulo de rotación.
+    //@param angle Angulo de rotaciï¿½n.
     Vektor3 rotateAround(const Vektor3 &point, const Vektor3 &axis, double angle) const {} // POR IMPLEMENTAR
     //@brief Obtiene el vector perpendicular a dos vectores.
     //@param other Vector con el que se va a obtener el vector perpendicular.
@@ -167,19 +167,19 @@ public:
     }
 
     #pragma region operadores de multiplicacion
-    // @brief Operador de multiplicación de vectores.
+    // @brief Operador de multiplicaciï¿½n de vectores.
     inline Vektor3 operator*(const Vektor3 &other) const
     {
         return Vektor3(_y * other._z - _z * other._y, -_x * other._z - _z * other._x,
                         _x * other._y - _y * other._x);
     }
 
-    // @brief Operador de multiplicación de un vector por un escalar.
-    VDK_API inline Vektor3 operator*(float scalar) const
+    // @brief Operador de multiplicaciï¿½n de un vector por un escalar.
+    inline Vektor3 operator*(float scalar) const
     {
         return Vektor3(_x * scalar, _y * scalar, _z * scalar);
     }
-    // @brief Operador de división de un vector por un escalar.
+    // @brief Operador de divisiï¿½n de un vector por un escalar.
     #pragma endregion
     Vektor3 operator/(float scalar) const
     {
@@ -194,7 +194,15 @@ public:
     // @brief Operador de desigualdad de vectores.
     inline bool operator!=(const Vektor3 &other) const { return !(*this == other); }
 
-
+    /*
+    // @brief multiplicacion de un vector por un quaternion
+    Vektor3 operator*(Katernion &quat) const
+    {
+        Katernion vecQuat(0, _x, _y, _z); // Convertir vector en quaternion (0, x, y, z)
+        Katernion result = quat * vecQuat * quat.inverse(); // Aplicar la rotaciï¿½n
+        return Vektor3(result.getX(), result.getY(), result.getZ());
+    }
+    */
 
 private:
     float _x;

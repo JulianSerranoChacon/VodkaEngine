@@ -47,13 +47,13 @@
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <ExternalIncludePath>$(SolutionDir)dependencies\SDL\include;$(ExternalIncludePath)</ExternalIncludePath>
+    <ExternalIncludePath>$(SolutionDir)dependencies\SDL\include;$(SolutionDir)dependencies\physx\include;$(SolutionDir)src\include\VDK_Utils;$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <ExternalIncludePath>$(SolutionDir)dependencies\SDL\include;$(ExternalIncludePath)</ExternalIncludePath>
+    <ExternalIncludePath>$(SolutionDir)dependencies\SDL\include;$(SolutionDir)dependencies\physx\include;$(SolutionDir)src\include\VDK_Utils;$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -97,15 +97,20 @@
     <ClInclude Include="..\..\src\include\VDK_GameTest\GameTestMain.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerCamera.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerMovement.h" />
+    <ClInclude Include="..\..\src\include\VDK_GameTest\SinbadTestDance.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\TestComponent.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\GameTestMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerCamera.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerMovement.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_GameTest\SinbadTestDance.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\TestComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\VDK_BasicComponents\VDK_BasicComponents.vcxproj">
+      <Project>{3f02036b-bee2-42bd-bec1-b9afa73d06b6}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
     </ProjectReference>
@@ -126,6 +131,9 @@
     </ProjectReference>
     <ProjectReference Include="..\VDK_UI\VDK_UI.vcxproj">
       <Project>{91195aee-b8cb-4912-a6ed-4d8e06aa179c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
+      <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
