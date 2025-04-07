@@ -25,7 +25,17 @@ vdk_EC::Scene *vdk_scene_loader::SceneCreator::createScene()
 
     SerializerLua deserializer;
 
-    _deserializedData = deserializer.loadScene(_routeScene, _routePrefabsInfo);
+    try 
+    {
+        _deserializedData = deserializer.loadScene(_routeScene, _routePrefabsInfo);
+    }
+    catch (vdk_Utils::BadLuaFormat b)
+    {
+        vdk_debug::error(std::string(b.what()));
+
+        throw vdk_Utils::FatalVdkError(b.what());
+    }
+    
 
     objectsAndComponentsCreation();
 

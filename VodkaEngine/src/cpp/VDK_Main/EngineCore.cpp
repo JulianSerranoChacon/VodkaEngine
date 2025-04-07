@@ -110,7 +110,7 @@ void EngineCore::loadConfig()
 
     if(!file)
     {
-        std::cerr << "No se pudo abrir el archivo de configuracion." << std::endl;
+        throw vdk_Utils::FatalVdkError("No se pudo abrir el archivo de configuracion.");
     }
 
     std::string line;
@@ -144,18 +144,19 @@ void EngineCore::loadDll()
 
     if(!_hModule)
     {
-        vdk_debug::error("Error al cargar la dll del juego con nombre: " +
-                         _configData["gameDllName"] + " CodigoError: "+std::to_string(GetLastError()));
-        return;
+        std::string error = "Error al cargar la dll del juego con nombre: " +
+            _configData["gameDllName"] + " CodigoError: " + std::to_string(GetLastError());
+
+        throw vdk_Utils::FatalVdkError(error.c_str());
     }
 
     auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(_hModule, "registerComponents"));
 
     if(!miFuncion)
     {
-        vdk_debug::error("Error al obtener la funcion. Codigo: " + std::to_string(GetLastError()));
+        std::string error2 = "Error al obtener la funcion. Codigo: " + std::to_string(GetLastError());
         FreeLibrary(_hModule);
-        return;
+        throw vdk_Utils::FatalVdkError(error2.c_str());
     }
     miFuncion();
 }
