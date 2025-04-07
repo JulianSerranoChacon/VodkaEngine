@@ -24,6 +24,23 @@ class Transform;
 class Vektor3;
 }*/
 
+/* EJEMPLO LUA
+{ 
+    className = "class vdk_basic_components::SoundEmitter",
+    isEnable = true,
+    id = 25,
+    initializationVariables = {
+        {name = "soundPath", value = "assets/sounds/iceCreamTruck.wav", type0 = "string"},
+        {name = "sId", value = "0", type0 = "string"},
+        {name = "minDis", value = 1, type0 = "float"},
+        {name = "maxDis", value = 100, type0 = "float"},
+        {name = "sGroup", value = 0, type0 = "int"},
+        {name = "paused", value = false, type0 = "bool"},
+        {name = "loops", value = true, type0 = "bool"},
+        {name = "playOnAwake", value = true, type0 = "bool"}
+    }
+}
+*/
 namespace vdk_basic_components
 {
 class SoundEmitter : public vdk_EC::Component
@@ -94,6 +111,7 @@ private:
     std::string _soundID;
     bool _paused;
     bool _loop;
+    bool _playOnAwake;
 
     vdk_sound::SoundManager *_soundManager;
 };

@@ -22,6 +22,7 @@ void LightComponent::start()
 void LightComponent::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+
     Ogre::SceneManager *sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
     _light = sceneManager->createLight();
 

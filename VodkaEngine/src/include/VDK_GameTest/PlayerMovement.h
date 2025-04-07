@@ -5,6 +5,7 @@
 
 #include "VDK_EC/Scene.h"
 #include "VDK_Input/Action.h"
+#include "VDK_Utils/Vektor.h"
 
 namespace vdk_Utils
 {
@@ -14,6 +15,11 @@ class Vektor3;
 namespace vdk_EC
 {
 class Transform;
+}
+
+namespace vdk_physics 
+{
+class RigidBody;
 }
 
 
@@ -46,16 +52,23 @@ public:
 
     void onDestroy() override;
 
+    void onCollisionEnter(const vdk_physics::Collision* collision) override;
+    void onCollisionExit(const vdk_physics::Collision* collision) override;
 
 
     void move(const vdk_input::Action::ActionContext &context);
     void jump(const vdk_input::Action::ActionContext &context);
 private:
-    float _movementSpeed = 0.5;
-    float _jumpStrength = 1;
+    float _movementSpeed;
+    float _jumpStrength;
+    bool _grounded;
 
-    vdk_Utils::Vektor3 *_direction;
+    float _xInput;
+    float _yInput;
+
+    vdk_Utils::Vektor3 _direction;
     vdk_EC::Transform *_transform;
+    vdk_physics::RigidBody* _rigidBody;
 
     vdk_input::Action::ActionCallList::iterator moveActionIt;
     vdk_input::Action::ActionCallList::iterator jumpActionIt;

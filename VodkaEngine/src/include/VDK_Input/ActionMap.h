@@ -18,7 +18,7 @@ namespace vdk_input
  *
  * Un Action map se encarga de relacionar los botones recibidos con una serie de acciones que
  * desencadenaran la llamada a funciones del juego, los datos de las acciones se corresponderan
- * con los ultimos eventos de cada boton
+ * con los ultimo estado del boton tras procesar todos los eventos de entrada
  *
  */
 class ActionMap
@@ -149,6 +149,16 @@ public:
      * @return Puntero a Action con el name. En caso de no existir devuelve nullptr
      */
     Action *getAction(const std::string &name);
+
+    /**
+     * @brief Agrega una accion a la lista de acciones del mapa
+     * @param type Tipo de la accion
+     * @param name Nombre de la accion
+     * @return Puntero a la accion
+     */
+    Action *addAction(vdk_input::Action::eActionType type, const std::string &name);
+
+    VDK_API void freeActions();
 
 private:
     /**

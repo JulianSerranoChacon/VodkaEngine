@@ -46,7 +46,8 @@ class SceneManager;
 class SceneNode;
 } // namespace Ogre
 
-#include <VDK_Utils/checkML.h>
+
+//#include <VDK_Utils/checkML.h>
 #include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>
 #include <OgreVector3.h>
