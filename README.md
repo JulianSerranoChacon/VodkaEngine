@@ -41,6 +41,8 @@ Cada punto representa un directorio, si está entre parentesis se debe interpret
 ### Render 📷
 
 Este módulo se encargará de gestionar tanto la **ventana** como de gestionar el pintado de los **modelos 3D y Texturas** que necesite el juego, así como también del procesado de la imagen (**shaders**).
+#### Diseño del módulo
+La clase principal de este módulo es **`RenderManager`**, que es un singleton. Esta clase se encarga de guardar el sceneManager, esencial para crear cualquier objeto renderizable, y de renderizar en pantalla. Adicionalmente, existen las clases *RenderObject, LightComponent y cameraComponent, que son cada uno un wrapper. El **`RenderObject`** permite crear un objeto renderizable a partir del nombre de su malla. Será necesario para crear este objeto la existencia de un objeto transform, para poder actualizar la posción, rotación y escala del objeto en cada frame. **`LightComponent`** permite crear luces de manera igual de sencilla. Adicionalmente, al ser un componente, puede atacharse a un gameObject que ya tenga render, haciéndolo brillar. **`cameraComponent`** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla.
 
 ---
 
@@ -253,9 +255,7 @@ Scene = {
 
 ### Utils 🔨
 
-Dentro de este módulo se generarán clases generales que serán usadas por todo el motor como son ``Vektor3`` y ``Katernion``.
-
----
+Dentro de este módulo se generarán clases y métodos para el apoyo del desarrollador. Sus clases principales son vdk_time, Vektor y Katernion. **`vdk_time`** guarda una variable estática con el tiempo que ha pasado desde el último frame, accesible mediante métodos estáticos. vektor es un vector de tres dimensiones, pensado para poder usar un formato uniforme entre los módulos de Render, Sonido, Físicas y UI. Cada módulo tiene sus propis métodos para transformar de Vektor a el formato correspondiente. Katernion, por su parte, es un quaternión pensado para lo mismo que vektor. 
 
 ### Main 💡
 

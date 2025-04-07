@@ -14,7 +14,7 @@
 #include "Component.h"
 #include "GameObject.h"
 #include "Scene.h"
-#include "DebugMain.h"
+#include "../vdk_Debug/DebugMain.h"
 
 
 

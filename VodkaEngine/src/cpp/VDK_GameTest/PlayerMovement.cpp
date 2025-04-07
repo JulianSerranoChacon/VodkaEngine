@@ -7,10 +7,12 @@
 #include "VDK_BasicComponents/Rigidbody.h"
 #include "VDK_Utils/Vektor.h"
 #include "VDK_Debug/DebugMain.h"
+#include "VDK_EC/Transform.h"
+#include "VDK_Input/InputManager.h"
+#include "VDK_Utils/Vektor.h"
 
-
-
-void PlayerMovement::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+void PlayerMovement::initSerializedFields(
+    std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
     auto iterator = map.find("movementSpeed");
     if(iterator != map.end())
@@ -27,20 +29,13 @@ void PlayerMovement::initSerializedFields(std::unordered_map<std::string, vdk_EC
 
 void PlayerMovement::onEnable()
 {
-    moveActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("Move")
-        ->suscribe(std::bind(&PlayerMovement::move, this, std::placeholders::_1));
-    jumpActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("Jump")
-        ->suscribe(std::bind(&PlayerMovement::jump, this, std::placeholders::_1));
-
-    _direction = vdk_Utils::Vektor3(0,0,0);
+    bindInputActionToFunc("Move", &PlayerMovement::move, this);
+    _direction = vdk_Utils::Vektor3();
 }
 
 void PlayerMovement::onDisable()
 {
-    vdk_input::InputManager::getInstance()->getAction("Move")->unsuscribe(moveActionIt);
-    vdk_input::InputManager::getInstance()->getAction("Jump")->unsuscribe(jumpActionIt);
+    unbindInputActionToFunc("Move", &PlayerMovement::move, this);
 }
 
 void PlayerMovement::awake()
@@ -55,6 +50,7 @@ void PlayerMovement::awake()
 
 void PlayerMovement::update()
 {
+    _direction = ((_transform->forward() * _yInput) + (_transform->right() * _xInput));
     _rigidBody->setVelocity(_direction * _movementSpeed);
 }
 
@@ -65,9 +61,8 @@ void PlayerMovement::onDestroy()
 
 void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 {
-    float xInput = std::get<vdk_input::Action::StickStatus>(context.stick).x;
-    float yInput = std::get<vdk_input::Action::StickStatus>(context.stick).y;
-    _direction = (_transform->forward() * yInput) + (_transform->right() * xInput);
+    _xInput = std::get<vdk_input::Action::StickStatus>(context.stick).x;
+    _yInput = std::get<vdk_input::Action::StickStatus>(context.stick).y;
 }
 
 void PlayerMovement::jump(const vdk_input::Action::ActionContext &context)

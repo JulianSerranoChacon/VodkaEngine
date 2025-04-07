@@ -68,6 +68,7 @@ RenderManager::~RenderManager()
     {
         Ogre::RTShader::ShaderGenerator::destroy();
     }
+    Ogre::MaterialManager::getSingleton().removeAll();
     Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
     _sceneManager->clearScene();
     _root->destroySceneManager(_sceneManager);

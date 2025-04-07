@@ -8,7 +8,7 @@
 
 #include "VDK_Physics/PhysicsManager.h"
 #include "Collider.h"
-#include "DebugMain.h"
+#include "VDK_Debug/DebugMain.h"
 #include "Vektor.h"
 
 #include <cassert>

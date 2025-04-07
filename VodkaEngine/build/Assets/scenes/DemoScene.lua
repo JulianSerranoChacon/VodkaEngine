@@ -85,6 +85,14 @@ Scene = {
                     initializationVariables = {
                         { name = "sensitivityX", value = 0.3, type0="float"}
                     }
+                },
+                {
+                    className = "class vdk_basic_components::AudioListener",
+                    isEnable = true,
+                    id = 6,
+                    initializationVariables = {
+
+                    }
                 }
             }
         },
@@ -215,11 +223,10 @@ Scene = {
                     id = 23, 
     
                     initializationVariables = {
-                        
-                        float = {name = "mass", value = 1.0, type0 = "float"},
-                        int = {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
-                        canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
-                        damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
+                        {name = "mass", value = 1.0, type0 = "float"},
+                        {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        {name = "useDamping", value = true, type0 = "bool"},
+                        {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
                     }
                 },
                 {
@@ -227,6 +234,21 @@ Scene = {
                     isEnable = true,
                     id = 24,
                     initializationVariables = {
+                    }
+                },
+                {
+                    className = "class vdk_basic_components::SoundEmitter",
+                    isEnable = true,
+                    id = 25,
+                    initializationVariables = {
+                        {name = "path", value = "Assets/sonidos/iceCreamTruck.wav", type0 = "string"},
+                        {name = "sId", value = "0", type0 = "string"},
+                        {name = "minDis", value = 1, type0 = "float"},
+                        {name = "maxDis", value = 100, type0 = "float"},
+                        {name = "sGroup", value = 0, type0 = "int"},
+                        {name = "paused", value = false, type0 = "bool"},
+                        {name = "loops", value = true, type0 = "bool"},
+                        {name = "playOnAwake", value = true, type0 = "bool"}
                     }
                 }
             }

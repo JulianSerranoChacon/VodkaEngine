@@ -1,6 +1,6 @@
 #include "Action.h"
 #include <algorithm>
-
+#include "DebugMain.h"
 vdk_input::Action::Action(eActionType type, std::string actionName)
 {
     _active = true;
@@ -18,6 +18,7 @@ vdk_input::Action::Action(eActionType type, std::string actionName)
 
 vdk_input::Action::~Action()
 {
+    _suscribedFunctions.clear();
 }
 
 void vdk_input::Action::processEvent(const SDL_Event &ev)
@@ -37,15 +38,46 @@ void vdk_input::Action::updateCalls()
     _toUpdate = false;
 }
 
-vdk_input::Action::ActionCallList::iterator vdk_input::Action::suscribe(ActionCall call)
+void vdk_input::Action::suscribe(ActionCall call)
 {
-    _suscribedFunctions.push_back(call);
-    return --_suscribedFunctions.end();
+    auto it = _suscribedFunctions.begin();
+
+    //Buscamos si la funcion ya esta asociada a la accion
+    while(!_suscribedFunctions.empty() && it != _suscribedFunctions.end() &&
+          (*it).target<void (*)(const ActionContext &)>() !=
+              call.target<void (*)(const ActionContext &)>())
+    {
+        ++it;
+    }
+
+    //Si ya esta la funcion suscrita a la accion
+    if(!_suscribedFunctions.empty() && it != _suscribedFunctions.end())
+    {
+        vdk_debug::warning("Funcion ya suscrita a esta accion");
+    }
+    else {
+        _suscribedFunctions.push_back(call);
+    }
 }
 
-void vdk_input::Action::unsuscribe(vdk_input::Action::ActionCallList::iterator it)
-{
-    _suscribedFunctions.erase(it);
+void vdk_input::Action::unsuscribe( ActionCall call ) {
+    auto it = _suscribedFunctions.begin();
+    //buscamos la funcion
+    while(!_suscribedFunctions.empty() && it != _suscribedFunctions.end() &&
+          (*it).target<void (*)(const ActionContext &)>() !=
+              call.target<void (*)(const ActionContext &)>())
+    {
+        ++it;
+    }
+
+    // Si ya esta la funcion suscrita a la accion
+    if(!_suscribedFunctions.empty() && it != _suscribedFunctions.end())
+    {
+        _suscribedFunctions.erase(it);
+    }
+    else {
+        vdk_debug::warning("No se vinculo una funcion asi a esta accion");
+    }
 }
 
 VDK_API void vdk_input::Action::setKeyAxis(SDL_Scancode up, SDL_Scancode down, SDL_Scancode left,
@@ -213,7 +245,7 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
                                             : std::get<Action::StickStatus>(_status.stick).y;
             if(ev.value > _deadzone)
             {
-                stick = (float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
+                stick = -(float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MAX - _deadzone);
             } else if(ev.value < -_deadzone)
             {
                 stick = -(float)(ev.value - _deadzone) / (SDL_JOYSTICK_AXIS_MIN - _deadzone);

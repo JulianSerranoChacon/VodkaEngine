@@ -24,21 +24,13 @@ void PlayerCamera::initSerializedFields(std::unordered_map<std::string, vdk_EC::
 
 void PlayerCamera::onEnable()
 {
-    lookActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("Look")
-        ->suscribe(std::bind(&PlayerCamera::look, this, std::placeholders::_1));
-    escActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("Escape")
-        ->suscribe(std::bind(&PlayerCamera::esc, this, std::placeholders::_1));
-
-
-    locked = getGameObject()->getComponent<vdk_basic_components::CameraComponent>()->toggleLockMouse();
+    bindInputActionToFunc("Look", &PlayerCamera::look, this);
+    
 }
 
 void PlayerCamera::onDisable()
 {
-    vdk_input::InputManager::getInstance()->getAction("Look")->unsuscribe(lookActionIt);
-    vdk_input::InputManager::getInstance()->getAction("Escape")->unsuscribe(escActionIt);
+    unbindInputActionToFunc("Look", &PlayerCamera::look, this);
 }
 
 void PlayerCamera::awake()
