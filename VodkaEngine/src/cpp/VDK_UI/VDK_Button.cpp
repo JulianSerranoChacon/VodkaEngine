@@ -12,7 +12,7 @@
 
 namespace vdk_UI
 {
-VDK_Button::VDK_Button(std::string name, std::string text,std::string font)
+VDK_Button::VDK_Button(std::string name, std::string text,std::string font): _isPressed(false)
 {
     cont = static_cast<Ogre::OverlayContainer *>(
         Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", name));
@@ -37,27 +37,48 @@ VDK_API void VDK_Button::Prueba(const vdk_input::Action::ActionContext &context)
                 vdk_debug::log("Coord X: " + std::to_string(context.mouse.x));
             };
         };
-        registerCallback(callback);        
+        registerOnClickEnterCallback(callback);        
     } else if(!std::get<bool>(context.pressed))
     {
-        OnClick();
+        OnClickEnter();
     }
 }
 
-VDK_API std::list<CallbackClickeable>::iterator VDK_Button::registerCallback(const CallbackClickeable &callback)
+VDK_API std::list<CallbackClickeable>::iterator VDK_Button::registerOnClickEnterCallback(const CallbackClickeable &callback)
 {
-    _callbacksList.push_back(callback);
-    return _callbacksList.end()--;
+    _callbacksClickEnterList.push_back(callback);
+    return _callbacksClickEnterList.end()--;
 }
 
-VDK_API void VDK_Button::deRegisterCallback(std::list<CallbackClickeable>::iterator callbackIt)
+VDK_API void VDK_Button::deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt)
 {
-    _callbacksList.erase(callbackIt);
+    _callbacksClickEnterList.erase(callbackIt);
 }
 
-VDK_API void VDK_Button::OnClick()
+VDK_API void VDK_Button::OnClickEnter()
 {
-    for(CallbackClickeable c : _callbacksList)
+    _isPressed = true;
+
+    for(CallbackClickeable c : _callbacksClickEnterList)
+        c();
+}
+
+VDK_API std::list<CallbackClickeable>::iterator VDK_Button::registerOnClickExitCallback(const CallbackClickeable& callback)
+{
+    _callbacksClickExitList.push_back(callback);
+    return _callbacksClickExitList.end()--;
+}
+
+VDK_API void VDK_Button::deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt)
+{
+    _callbacksClickExitList.erase(callbackIt);
+}
+
+VDK_API void VDK_Button::OnClickExit()
+{
+    _isPressed = false;
+
+    for (CallbackClickeable c : _callbacksClickExitList)
         c();
 }
 

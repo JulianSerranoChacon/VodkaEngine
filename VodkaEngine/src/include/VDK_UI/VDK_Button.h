@@ -60,28 +60,53 @@ public:
      * @param callback Callback a registrar
      * @return retorna un iterador al callback de dentro de la lista del boton
      */
-    VDK_API std::list<CallbackClickeable>::iterator registerCallback(const CallbackClickeable &callback);
+    VDK_API std::list<CallbackClickeable>::iterator registerOnClickEnterCallback(const CallbackClickeable &callback);
+
+
+    /**
+     * @brief Desregistra un callback del boton.
+     * @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
+     * @return 
+     */
+    VDK_API void deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt);
+
+    /**
+     * @brief Metodo al que se invoca al clicar un boton
+     * @return 
+     */
+    VDK_API void OnClickEnter();
 
     /**
      * @brief Registra un callback dentro del boton
      * @param callback Callback a registrar
      * @return retorna un iterador al callback de dentro de la lista del boton
      */
-    VDK_API void deRegisterCallback(std::list<CallbackClickeable>::iterator callbackIt);
+    VDK_API std::list<CallbackClickeable>::iterator registerOnClickExitCallback(const CallbackClickeable& callback);
 
     /**
-     * @brief Metodo al que se invoca al clicar un boton
-     * @return 
+     * @brief Desregistra un callback del boton.
+     * @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
+     * @return
      */
-    VDK_API void OnClick();
+    VDK_API void deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt);
+
+
+
+    /**
+    * @brief Metodo al que se invoca al soltar un boton
+    * @return
+    */
+    VDK_API void OnClickExit();
 
 private:    
     VDK_Label*_text;    
     vdk_input::Action::ActionCallList::iterator mouseUI;
 
-
+    bool _isPressed;
     bool isMouseInBox(float x, float y);
-    std::list<CallbackClickeable> _callbacksList;
+    std::list<CallbackClickeable> _callbacksClickEnterList;
+
+    std::list<CallbackClickeable> _callbacksClickExitList;
 };
 
 } 
