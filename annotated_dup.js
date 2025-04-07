@@ -71,5 +71,6 @@ var annotated_dup =
     [ "PlayerCamera", "d8/d20/classPlayerCamera.html", "d8/d20/classPlayerCamera" ],
     [ "PlayerMovement", "de/d0b/classPlayerMovement.html", "de/d0b/classPlayerMovement" ],
     [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ],
+    [ "SinbadTestDance", "db/d5e/classSinbadTestDance.html", "db/d5e/classSinbadTestDance" ],
     [ "TestComponent", "d6/d0b/classTestComponent.html", null ]
 ];
