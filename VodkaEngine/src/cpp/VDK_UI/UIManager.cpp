@@ -64,6 +64,15 @@ VDK_API void UIManager::init()
         boton->getText()->setPosition(0.075f, 0.075f);        
         boton->registerInOverlay(_overlay);
 
+        VDK_Slider* slider;
+        slider = new VDK_Slider("mySlider",0.5f,0,1,vdk_UI::DIRECTION::UPTODOWN);
+        slider->setDimensions(0.10f, 0.10f);        
+        slider->setPosition(0.2f, 0.75f);
+        slider->setMaterialName("MinionMat");
+        slider->setFillabletMaterialName("Shrek");
+        slider->registerInOverlay(_overlay);
+
+
         _overlay->show();
     }
 }

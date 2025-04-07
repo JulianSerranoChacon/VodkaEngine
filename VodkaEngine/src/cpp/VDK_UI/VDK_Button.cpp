@@ -12,7 +12,7 @@
 
 namespace vdk_UI
 {
-VDK_Button::VDK_Button(std::string name, std::string text,std::string font): _isPressed(false)
+VDK_Button::VDK_Button(std::string name, std::string text,std::string font)//: _isPressed(false)
 {
     cont = static_cast<Ogre::OverlayContainer *>(
         Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", name));

@@ -35,7 +35,7 @@ public:
      * @param fillMode Modo en el que se llenará el slider
      */
     VDK_Slider(std::string name, float value, float minValue = 0, float maxValue = 1,
-        DIRECTION direction = DIRECTION::RIGHTTOLEFT, FILLMODE fillMode = FILLMODE::RESIZE);
+        DIRECTION direction = DIRECTION::LEFTTORIGHT/*, FILLMODE fillMode = FILLMODE::RESIZE*/);
 
     /**
      * @brief metodo que setea el material que se va a modificar en el slider.
@@ -67,9 +67,18 @@ public:
      */
     VDK_API void setMinValue(float minValue);
 
+
+    /**
+     * @brief  Metodo para setear las dimensiones de un elemento de UI en la pantalla
+       en funcion de la resolucion. En el slider tambien llama al metodo para
+       redimensionar _front
+     * @param widht Ancho del elemento.
+     * @param height Alto del elemento.
+     */
+    VDK_API void setDimensions(float widht, float height) override;
+
 private:
-    VDK_Panel *_front;
-    VDK_Panel *_back;
+    VDK_Panel *_front;    
 
     float _maxValue;
     float _minValue;
