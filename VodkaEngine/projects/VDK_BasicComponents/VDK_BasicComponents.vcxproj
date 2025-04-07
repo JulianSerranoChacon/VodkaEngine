@@ -47,7 +47,7 @@
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)src\include\VDK_Debug;$(SolutionDir)src\include\VDK_Utils;$(SolutionDir)src\include\;$(SolutionDir)src\include\VDK_Utils\;$(SolutionDir)dependencies\FMOD\fmod_core\inc;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)src\include\VDK_Debug;$(SolutionDir)src\include\VDK_Utils;$(SolutionDir)src\include\;$(SolutionDir)src\include\VDK_Utils\;$(SolutionDir)dependencies\FMOD\fmod_core\inc;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)src/include/VDK_EC;$(SolutionDir)src/include;$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\SDL\include;$(IncludePath)</IncludePath>
     <LibraryPath>$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -70,8 +70,8 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ImportLibrary>$(SolutionDir)lib\$(ProjectName)\$(TargetName).lib</ImportLibrary>
-      <AdditionalLibraryDirectories>$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration);$(SolutionDir)\lib\physx;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>OgreMain_d.lib;LowLevel_static_d.lib;LowLevelAABB_static_d.lib;LowLevelDynamics_static_d.lib;PhysX_d.lib;PhysXTask_static_d.lib;SceneQuery_static_d.lib;PhysXPvdSDK_static_d.lib;PhysXFoundation_d.lib;PhysXCommon_d.lib;SimulationController_static_d.lib;PhysXExtensions_static_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)\lib\physx;$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>OgreMain_d.lib;LowLevel_static_d.lib;LowLevelAABB_static_d.lib;LowLevelDynamics_static_d.lib;PhysX_d.lib;PhysXTask_static_d.lib;SceneQuery_static_d.lib;PhysXPvdSDK_static_d.lib;PhysXFoundation_d.lib;PhysXCommon_d.lib;SimulationController_static_d.lib;PhysXExtensions_static_d.lib;%(AdditionalDependencies);PhysX_d.lib</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -92,8 +92,8 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ImportLibrary>$(SolutionDir)lib\$(ProjectName)\$(TargetName).lib</ImportLibrary>
-      <AdditionalLibraryDirectories>$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>OgreMain.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)\lib\physx;$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>OgreMain.lib;LowLevel_static_64.lib;LowLevelAABB_static_64.lib;LowLevelDynamics_static_64.lib;PhysX_64.lib;PhysXTask_static_64.lib;SceneQuery_static_64.lib;PhysXPvdSDK_static_64.lib;PhysXFoundation_64.lib;PhysXCommon_64.lib;SimulationController_static_64.lib;PhysXExtensions_static_64.lib</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>

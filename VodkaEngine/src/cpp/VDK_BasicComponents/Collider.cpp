@@ -12,7 +12,7 @@
 #include <PxRigidActor.h>
 #include <PxScene.h>
 
-#include "DebugMain.h"
+#include "vdk_Debug/DebugMain.h"
 #include "RigidBody.h"
 #include "VDK_EC/GameObject.h"
 #include "VDK_Physics/PhysicsManager.h"
@@ -23,6 +23,7 @@
 
 vdk_physics::Collider::Collider() : Component()
 {
+
 }
 
 vdk_physics::Collider::~Collider()
@@ -38,7 +39,7 @@ void vdk_physics::Collider::awake()
 
 	_mActor->setGlobalPose(physx::PxTransform(
 		toPxVec(tr->getAbsolutePosition()),
-		tr->getAbsoluteRotation().toPhysixQuat()
+		toPxQuat(tr->getAbsoluteRotation())
 	));
 
 
@@ -70,6 +71,8 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
 void vdk_physics::Collider::initSerializedFields(
 	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
+	
+
 	vdk_debug::log("Inicializando Campos de Collider");
 
 	auto shape = map.at("shapeData").getMap().value();
@@ -173,10 +176,12 @@ void vdk_physics::Collider::updatePhysicTransform()
 
 	vdk_EC::Transform* tr = getGameObject()->getComponent<vdk_EC::Transform>();
 
+	
 	_mActor->setGlobalPose(physx::PxTransform(
 		toPxVec(tr->getAbsolutePosition()),
-		tr->getAbsoluteRotation().toPhysixQuat()
+		toPxQuat(tr->getAbsoluteRotation())
 	));
+	
 }
 
 void vdk_physics::Collider::updateTrasform()

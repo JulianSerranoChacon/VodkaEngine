@@ -22,6 +22,7 @@ void LightComponent::start()
 void LightComponent::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+
     Ogre::SceneManager *sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
     _light = sceneManager->createLight();
 
@@ -176,12 +177,12 @@ void LightComponent::initSerializedFields(
 void LightComponent::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-    _lightSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
+    _lightSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
 }
 
 void LightComponent::update()
 {
-    _lightSceneNode->setPosition(_transform->getAbsolutePosition().toOgreVec());
+    _lightSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
 }
 
 void LightComponent::setLightType(uint8_t lightType)
@@ -240,7 +241,7 @@ void LightComponent::refreshLight()
     _light->setDiffuseColour(_diffuseColor.red, _diffuseColor.green, _diffuseColor.blue);
     _light->setSpecularColour(_specularColor.red, _specularColor.green, _specularColor.blue);
 
-    _lightSceneNode->lookAt(_direction->toOgreVec(),Ogre::Node::TS_WORLD);
+    _lightSceneNode->lookAt(vdk_render::RenderManager::vektorToOgre(*_direction), Ogre::Node::TS_WORLD);
 
     _light->setPowerScale(1.0f);
 

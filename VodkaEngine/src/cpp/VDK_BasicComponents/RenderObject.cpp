@@ -26,6 +26,7 @@ namespace vdk_basic_components
 
 void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+
     _meshName = getValue<std::string>(map, "mesh");
 
     /*
@@ -50,8 +51,8 @@ void RenderObject::update()
     //posiblemente lanzar una excepcion aqui
     if (_transform != nullptr)
     {
-        _node->setPosition(_transform->getAbsolutePosition().toOgreVec());
-        _node->setOrientation(_transform->getAbsoluteRotation().toOgreQuat());
+        _node->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+        _node->setOrientation(vdk_render::RenderManager::katernionToOgre( _transform->getAbsoluteRotation()));
     }
 
     float deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
@@ -88,8 +89,8 @@ void RenderObject::awake()
             // lanzar excepcion o algo por favor
         }
 
-        _node->setPosition(_transform->getAbsolutePosition().toOgreVec());
-        _node->setOrientation(_transform->getAbsoluteRotation().toOgreQuat());
+        _node->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+        _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
     // aqui lanzar una exceptcion aqui tmbn probablemente
 }
@@ -175,9 +176,9 @@ VDK_API void RenderObject::AddKeyframeAnimation(std::string name, float time,
     {
         Ogre::TransformKeyFrame *frame = track->createNodeKeyFrame(keyframe.time);
 
-        frame->setTranslate((keyframe.position)->toOgreVec());
-        frame->setRotation((keyframe.rotation)->toOgreQuat());
-        frame->setScale((keyframe.scale)->toOgreVec());
+        frame->setTranslate((vdk_render::RenderManager::vektorToOgre(*(keyframe.position))));
+        frame->setRotation(vdk_render::RenderManager::katernionToOgre(*(keyframe.rotation)));
+        frame->setScale((vdk_render::RenderManager::vektorToOgre(*(keyframe.scale))));
     }
 
     _rdrManager->getSceneManager()->createAnimationState(name);

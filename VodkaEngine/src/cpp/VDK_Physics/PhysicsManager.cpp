@@ -33,6 +33,7 @@
 #include <fstream>
 
 #include "DebugMain.h"
+#include "VdkException.h"
 
 physx::PxDefaultAllocator gAllocator;
 physx::PxDefaultErrorCallback gErrorCallback;
@@ -80,6 +81,7 @@ void vdk_physics::PhysicsManager::close()
 	_instance->_dispatcher->release();
 	_instance->_physics->release();
 	_instance->_foundation->release();
+	delete _instance;
 }
 
 void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
@@ -92,7 +94,7 @@ void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
 		uint32_t layerMask;
 		file >> fileData;
 		if(fileData != "DEFAULT:")
-			throw new std::runtime_error("El formato del archivo de capas no es valido");
+			throw vdk_Utils::VdkException("El formato del archivo de capas no es valido");
 
 		file >> fileData;
 		if (std::stoi(fileData) == 0)
@@ -100,7 +102,7 @@ void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
 		else if (std::stoi(fileData) == 1)
 			layerMask = UINT32_MAX;
 		else
-			throw new std::runtime_error("Capa por defecto no valida");
+			throw vdk_Utils::VdkException("Capa por defecto no valida");
 
 		//rellenamos la matriz con la capa por defecto
 		for (int i = 0; i < MAX_NUM_COLLISION_LAYERS; i++)
@@ -119,7 +121,7 @@ void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
 					file >> layer1 >> op >> layer2;
 
 					if ((layer1 < 0 || layer1 > 31) || (layer2 < 0 || layer2 > 31))
-						throw new std::runtime_error("Se esta intentando hacer una operacion sobre una capa que no existe");
+						throw vdk_Utils::VdkException("Se esta intentando hacer una operacion sobre una capa que no existe");
 
 					switch (op)
 					{
@@ -133,17 +135,17 @@ void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
 						_collisionLayersMatrix[layer2] = _collisionLayersMatrix[layer2] & ~(1 << layer1);
 						break;
 					default:
-						throw new std::runtime_error("Operacion de capas no valida");
+						throw vdk_Utils::VdkException("Operacion de capas no valida");
 						break;
 					}
 				}
 		    }
 			else
-				throw new std::runtime_error("Formato de archivo de capas no valido");
+				throw vdk_Utils::VdkException("Formato de archivo de capas no valido");
 		}
 	}
 	else
-		throw new std::runtime_error("No se ha abierto el archivo de configuracion de capas");
+		throw vdk_Utils::VdkException("No se ha abierto el archivo de configuracion de capas");
 
 	file.close();
 }
@@ -154,8 +156,6 @@ void vdk_physics::PhysicsManager::UpdatePhysics(bool interactive, double t)
 	
 	for (auto& sc : _scenes)
 	{
-		RaycastHitData hit;
-		//raycast(sc.first, vdk_Utils::Vektor3(0, 10, 0), vdk_Utils::Vektor3(0, -1, 0), 100, hit) ? vdk_debug::log("Hit") : vdk_debug::log("No hit");
 		sc.second->simulate(t);
 		sc.second->fetchResults(true);
 	}
@@ -368,7 +368,7 @@ VDK_API bool vdk_physics::PhysicsManager::raycast(const SceneId& sceneId, const 
 	else if (layer >= 0 && layer < 32)
 		filterData.data. word0= _collisionLayersMatrix[layer];
 	else
-		throw new std::runtime_error("La capa en la que se esta intentando lanzar el raycast no existe");
+		throw vdk_Utils::VdkException("La capa en la que se esta intentando lanzar el raycast no existe");
 
 	physx::PxRaycastBuffer hitData;
 	bool hitResult = _scenes[sceneId]->raycast(toPxVec(origin), toPxVec(direction).getNormalized(), distance, hitData, physx::PxHitFlag::eDEFAULT, filterData, &_raycastFilter);

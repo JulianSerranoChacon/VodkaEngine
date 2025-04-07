@@ -2,16 +2,25 @@
 #ifndef RIGIDBODY_H
 #define RIGIDBODY_H
 
-// incluir macros de exportacion/importacion
-#include <foundation/PxVec3.h>
+#ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
+#define VDK_API __declspec(dllexport) // Exporta las funciones
+#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
+#define VDK_API __declspec(dllimport) // Importa las funciones
+#endif
+
+#include <foundation/PxVec3.h> 
 
 #include "VDK_EC/Component.h"
 #include "VDK_Physics/PhysicDefs.h"
-#include "Vektor.h"
+
 
 /** \addtogroup Fisica
 *  @{
 */
+
+namespace vdk_Utils {
+    class Vektor3;
+}
 
 namespace physx {
     class PxRigidActor;
@@ -43,7 +52,7 @@ enum class RigidBodyType;
  * ```
  *
  **/
-class RigidBody : public vdk_EC::Component
+VDK_API class RigidBody : public vdk_EC::Component
 {
 public:
     RigidBody();
@@ -74,66 +83,66 @@ public:
      * @brief se llama cuando se quiere aplicar una fuerza en una direccion
      * si se quiere hacer constante la fuerza, hay que llamar al metodo en todo momento
      */
-    void addForce(vdk_Utils::Vektor3 force); // Cambiar floats por un vector de tipo float
+    VDK_API void addForce(vdk_Utils::Vektor3 force); // Cambiar floats por un vector de tipo float
 
     /**
      * @brief se llama cuando se quiere aplicar un esfuerzo de torsion al rigidBody en un eje
      */
-    void addTorque(vdk_Utils::Vektor3 torque);
+    VDK_API void addTorque(vdk_Utils::Vektor3 torque);
 
     /**
      * @brief se llama cuando se quiere que el rigidBody se mueva en una direccion
      * si se quiere hacer constante la velocidad, hay que llamar al metodo en todo momento
      */
-    void setVelocity(vdk_Utils::Vektor3 velocity); // Cambiar floats por un vector de tipo float
+    VDK_API void setVelocity(vdk_Utils::Vektor3 velocity); // Cambiar floats por un vector de tipo float
 
     /**
      * @brief se llama cuando se quiere que el rigidBody se rote en una direccion
      */
-    void setAngularVelocity(vdk_Utils::Vektor3 angVel); // Cambiar floats por un vector de tipo float
+    VDK_API void setAngularVelocity(vdk_Utils::Vektor3 angVel); // Cambiar floats por un vector de tipo float
     
     /**
      * @brief se llama cuando se quiere cambiar la masa del rigidBody
      */
-    void setMass(float mass);
+    VDK_API void setMass(float mass);
 
     /**
      * @brief cambia el tipo de cuerpo del rigidBody, después es necesario volver a crear el rigidBody para aplicar los cambios
      */
-    void setBodyType(RigidBodyType type);
+    VDK_API void setBodyType(RigidBodyType type);
 
     /**
      * @brief se encarga de restringir o no la rotacion en un eje especifico
      * @param freeze, true = se BLOQUEA el eje correspondiente; false = se DESBLOQUEA el eje correspondiente
      * @param axes, eje que se quiere bloquear
      */
-    void freezeRotation(bool freeze, vdk_physics::PhysicAxes axes);
+    VDK_API void freezeRotation(bool freeze, vdk_physics::PhysicAxes axes);
 
     /**
      * @brief se encarga de restringir o no el movimiento en un eje especifico
      * @param freeze, true = se BLOQUEA el eje correspondiente; false = se DESBLOQUEA el eje correspondiente
      * @param axes, eje que se quiere bloquear
      */
-    void freezeMovement(bool freeze, vdk_physics::PhysicAxes axes);
+    VDK_API void freezeMovement(bool freeze, vdk_physics::PhysicAxes axes);
 
     /**
      * @brief devuelve la velocidad lineal del rigidBody en un vector
      */
-    physx::PxVec3 getVelocity();
+    VDK_API physx::PxVec3 getVelocity();
     
     /**
      * @brief devuelve la velocidad angular del rigidBody en un vector
      */
-    physx::PxVec3 getAngularVelocity();
+    VDK_API physx::PxVec3 getAngularVelocity();
 
     /**
      * @brief devuelve la masa del rigidBody
      */
-    float getMass();
+    VDK_API float getMass();
 
-    RigidBodyType getBodyType();
+    VDK_API RigidBodyType getBodyType();
 
-    physx::PxRigidActor *getActor();
+    VDK_API physx::PxRigidActor *getActor();
 
 private:
     physx::PxRigidActor* _mActor;

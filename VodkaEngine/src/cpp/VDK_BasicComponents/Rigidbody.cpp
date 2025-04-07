@@ -8,7 +8,10 @@
 
 #include "VDK_Physics/PhysicsManager.h"
 #include "Collider.h"
-#include "DebugMain.h"
+#include "VDK_Debug/DebugMain.h"
+#include "Vektor.h"
+
+#include <cassert>
 
 vdk_physics::RigidBody::RigidBody() : Component()
 {
@@ -23,13 +26,13 @@ vdk_physics::RigidBody::~RigidBody()
 void vdk_physics::RigidBody::update()
 {
 	physx::PxVec3 v = _mActor->getGlobalPose().p;
-	vdk_debug::log( "x: " + std::to_string( v.x ) +
-					" y: " + std::to_string( v.y ) +
-					" z: " + std::to_string( v.z ));
-	physx::PxQuat r = _mActor->getGlobalPose().q;
-	vdk_debug::log("Rx: " + std::to_string(r.x) +
-		" Ry: " + std::to_string(r.y) +
-		" Rz: " + std::to_string(r.z));
+	//vdk_debug::log( "x: " + std::to_string( v.x ) +
+	//				" y: " + std::to_string( v.y ) +
+	//				" z: " + std::to_string( v.z ));
+	//physx::PxQuat r = _mActor->getGlobalPose().q;
+	//vdk_debug::log("Rx: " + std::to_string(r.x) +
+	//	" Ry: " + std::to_string(r.y) +
+	//	" Rz: " + std::to_string(r.z));
 }
 
 void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD)
@@ -72,6 +75,7 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 void vdk_physics::RigidBody::initSerializedFields(
 	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map )
 {
+
 	vdk_debug::log( "Inicializando Campos de RigidBody" );
 
 	float mass = std::get<float>( map.at( "mass" ).getBasicValue().value() );

@@ -68,7 +68,8 @@ class RigidBody;
  *             {name = "restitution", value = 1, type0 = "float"}
  *         }, 
  *         type0 = "struct"
- *     }
+ *     },
+ *     int = {name = "collisionLayer", value = 0, type0 = "int"} 
  * }
  * ```
  * 

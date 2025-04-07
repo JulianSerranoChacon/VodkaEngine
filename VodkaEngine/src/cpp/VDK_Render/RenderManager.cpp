@@ -65,6 +65,7 @@ RenderManager::~RenderManager()
     {
         Ogre::RTShader::ShaderGenerator::destroy();
     }
+    Ogre::MaterialManager::getSingleton().removeAll();
     Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
     _sceneManager->clearScene();
     _root->destroySceneManager(_sceneManager);
@@ -153,6 +154,16 @@ void RenderManager::initRender()
 VDK_API void RenderManager::renderFrame()
 {
     _root->renderOneFrame(); // Renderiza un frame
+}
+
+VDK_API bool RenderManager::toggleLockMouse()
+{
+    lockedMouse = !lockedMouse;
+
+    SDL_ShowCursor(lockedMouse ? SDL_DISABLE : SDL_ENABLE);
+    SDL_SetRelativeMouseMode(lockedMouse ? SDL_TRUE : SDL_FALSE);
+
+    return lockedMouse;
 }
 
 VDK_API void RenderManager::initResourceGroups()

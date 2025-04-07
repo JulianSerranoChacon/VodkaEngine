@@ -20,13 +20,15 @@
 
 namespace vdk_input
 {
+
+class InputManager;
 class ActionMap;
 
 /**
  * @brief Clase que almacena el concepto accion
  * 
  * Una accion relaciona una serie de inputs (Esto se hara mediante uno o varios hashmaps) con una
- * serie de callbacks
+ * serie de callbacks que seran notificados cuando un input cambie su estado
  */
 class Action
 {
@@ -58,14 +60,24 @@ public:
     struct MouseStatus
     {
         /**
-         * @brief Posicion del raton en la ventana
+         * @brief Posicion del raton en la ventana en el eje X
          */
         float x = 0.0f;
 
         /**
-         * @brief Movimiento del raton en la ventana
+         * @brief Posicion del raton en la ventana en el eje Y
+         */
+        float y = 0.0f;
+
+        /**
+         * @brief Movimiento del raton en la ventana en el eje X
          */
         float relX = 0.0f;
+
+        /**
+         * @brief Movimiento del raton en la ventana en el eje Y
+         */
+        float relY = 0.0f;
     };
 
     /**
@@ -78,8 +90,21 @@ public:
     };
 
     /**
+     * @brief Representacion de las teclas que se usaran como un stick
+     */
+    struct KeyAxis
+    {
+        SDL_Scancode up = SDL_Scancode::SDL_NUM_SCANCODES;
+        SDL_Scancode down = SDL_Scancode::SDL_NUM_SCANCODES;
+        SDL_Scancode left = SDL_Scancode::SDL_NUM_SCANCODES;
+        SDL_Scancode right = SDL_Scancode::SDL_NUM_SCANCODES;
+    };
+
+    /**
      * @brief Contiene la informacion que se le pasara a las funciones que esten asociadas a la
      * accion
+     * 
+     * Para acceder a estos datos de pressed, value o stick es necesario emplear `std::get<bool>(context.pressed)'
      */
     struct ActionContext
     {
@@ -156,17 +181,26 @@ public:
     void updateCalls();
 
     /**
-     * @brief aniade una funcion a la lista de callbacks
-     * @param iterador a la lista de funciones asociadas se recomienda conservar iterador para
-     * liberar la funcion asociada a la accion
+     * @brief anyade una funcion a la lista de callbacks
+     * @param call Encapsulacion de la funcion a enlazar
      */
-    VDK_API ActionCallList::iterator suscribe(ActionCall call);
+    VDK_API void suscribe(ActionCall call);
 
     /**
-     * @brief libera la funcion a la lista de callbacks
-     * @param it Iterador a la lista de funciones de la accion
+     * @brief Elimina una funcion de la lista de callbacks
+     * @param call Encapsulacion de la funcion
      */
-    VDK_API void unsuscribe(vdk_input::Action::ActionCallList::iterator);
+    VDK_API void unsuscribe(ActionCall call);
+
+    /**
+     * @brief Determina las teclas que se usaran para procesar el teclado como si fuera un joystick2D
+     * @param up 
+     * @param down 
+     * @param left 
+     * @param right 
+     * @note Esta funcion es util si la accion se procesa como AXIS y tiene enlazadas las teclas que se van a usar en el ActionMap donde este
+     */
+    VDK_API void setKeyAxis(SDL_Scancode up, SDL_Scancode down, SDL_Scancode left, SDL_Scancode right);
 
 private:
     void processKeyboardEv(SDL_KeyboardEvent &ev);
@@ -210,6 +244,11 @@ private:
      * @brief estado actual de la accion
      */
     ActionContext _status;
+
+
+    KeyAxis _keyAxis;
+
+    friend vdk_input::InputManager;
 };
 } // namespace vdk_input
 

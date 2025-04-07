@@ -102,6 +102,12 @@ public:
     //@brief Apunta hacia la direcci�n pasada como argumento
     VDK_API void lookAt(const vdk_Utils::Vektor3 pos);
 
+    VDK_API vdk_Utils::Vektor3 forward();
+
+    VDK_API vdk_Utils::Vektor3 up();
+
+    VDK_API vdk_Utils::Vektor3 right();
+
     /**
      * @brief a�ade al gameObject como hijo, pero solo si tiene transform
      */

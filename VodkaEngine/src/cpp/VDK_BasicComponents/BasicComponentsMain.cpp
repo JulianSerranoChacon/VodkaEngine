@@ -5,29 +5,43 @@
 #include "VDK_EC/EC_Main.h"
 #include "RigidBody.h"
 #include "Collider.h"
+#include <iostream>
 
 #include "VDK_GameTest/TestComponent.h"
 #include "VDK_EC/Transform.h"
 #include "VDK_BasicComponents/RenderObject.h"
 #include "VDK_BasicComponents/CameraComponent.h"
 #include "VDK_BasicComponents/LightComponent.h"
+#include "VDK_BasicComponents/RenderObject.h"
+#include "VDK_Debug/DebugMain.h"
+#include "VDK_EC/Transform.h"
+#include "VDK_GameTest/TestComponent.h"
+#include "VDK_Input/InputManager.h"
 
-namespace vdk_basic_components {
 
+namespace vdk_basic_components
+{
+    void helloBasicComponents()
+    {
+        vdk_debug::log("Hello from BasicComponents module !!!");
+    }
 
-	void helloBasicComponents()
-	{
-		std::cout << "Hello from BasicComponents module !!!" << std::endl;
-	}
-
-	void registerEngineComponents()
-	{
-		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::MyComponent>();
-		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::Collider>();
-		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::RigidBody>();
+    void registerEngineComponents()
+    {
+        //componentes de EC
+        vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::MyComponent>();
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::Transform>();
-		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::RenderObject>();
-		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::CameraComponent>();
+
+        //componentes de render
+        vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::RenderObject>();
+        vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::CameraComponent>();
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::LightComponent>();
-	}
+
+
+        //componentes de fisica
+        vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::Collider>();
+		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::RigidBody>();
+        
+    }
 }
+

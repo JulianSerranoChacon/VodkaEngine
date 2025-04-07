@@ -5,6 +5,7 @@
 
 #include <foundation/PxVec3.h>
 #include <foundation/PxQuat.h>
+
 #include "Vektor.h"
 #include "Katernion.h"
 
@@ -23,7 +24,7 @@ inline physx::PxVec3 toPxVec(const vdk_Utils::Vektor3 &vec)
 }
 
 inline physx::PxQuat toPxQuat(const vdk_Utils::Katernion &quat) {
-    return quat.toPhysixQuat();
+    return   physx::PxQuat(quat.getX(),quat.getY(),quat.getZ(),quat.getW());
 }
 
 inline vdk_Utils::Vektor3 toVektor(const physx::PxVec3& vec)

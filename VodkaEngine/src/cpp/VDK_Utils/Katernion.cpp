@@ -1,29 +1,14 @@
 #include "Katernion.h"
 #include "Vektor.h"
+#include <cmath>
 
 namespace vdk_Utils
 {
-Katernion::Katernion(float e, Vektor3 vec): _e(e)
+Katernion::Katernion(float e, Vektor3 vec): _w(e)
 {
     _x = vec.getX();
     _y = vec.getY();
     _z = vec.getZ();
-}
-
-Katernion::Katernion(const Ogre::Quaternion &q)
-{
-    _e = q.w;
-    _x = q.x;
-    _y = q.y;
-    _z = q.z;
-}
-
-Katernion::Katernion(const physx::PxQuat &q)
-{
-    _e = q.w;
-    _x = q.x;
-    _y = q.y;
-    _z = q.z;
 }
 
 Katernion::Katernion(float roll, float pitch, float yaw)
@@ -41,22 +26,36 @@ Katernion::Katernion(float roll, float pitch, float yaw)
     double cy = cos(yaw * 0.5);
     double sy = sin(yaw * 0.5);
 
-    _e = cr * cp * cy + sr * sp * sy;
+    _w = cr * cp * cy + sr * sp * sy;
     _x = sr * cp * cy - cr * sp * sy;
     _y = cr * sp * cy + sr * cp * sy;
     _z = cr * cp * sy - sr * sp * cy;
 }
 
-Ogre::Quaternion Katernion::toOgreQuat()
+vdk_Utils::Vektor3 Katernion::toEuler()
 {
-    return Ogre::Quaternion(_e, _x, _y, _z);
+    vdk_Utils::Vektor3 euler;
+
+    double sin = 2 * (_w * _x + _y * _z);
+    double cos = 1 - 2 * (_w * _x + _y * _z);
+    euler.setX(atan2(sin, cos));
+
+    sin = sqrt(1 + 2 * (_w * _y + _x * _z));
+    cos = sqrt(1 - 2 * (_w * _y + _x * _z));
+    euler.setY(2 * atan2(sin, cos) - M_PI / 2);
+
+    sin = 2 * (_w * _z + _y * _x);
+    cos = 1 - 2 * (_w * _z + _y * _x);
+    euler.setZ(atan2(sin, cos));
+
+    return euler;
 }
 
-physx::PxQuat Katernion::toPhysixQuat() const
-{
-    return physx::PxQuat(_x, _y, _z, _e);
+//physx::PxQuat Katernion::toPhysixQuat()
+//{
+//    return physx::PxQuat(_x, _y, _z, _e);
+//}
 }
 
-}
 
 

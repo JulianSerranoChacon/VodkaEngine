@@ -8,12 +8,17 @@
 
 void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
-	std::cout << "Se llama a initSerializedFiedls" << std::endl;
-
+    //vdk_debug::log("Se llama a initSerializedFiedls");
 }
+
 
 void TestComponent::update()
 {
 	//std::cout << "TestComponent update" << std::endl;
+
+}
+
+void TestComponent::getAction(const vdk_input::Action::ActionContext& context)
+{
 
 }

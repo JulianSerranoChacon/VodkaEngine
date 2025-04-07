@@ -22,8 +22,7 @@ VDK_Button::VDK_Button(std::string name, std::string text,std::string font)//: _
     _text = UIManager::getInstance()->createLabel(name + "textButton", text, font);    
     
     addChild(_text);    
-
-    mouseUI = vdk_input::InputManager::getInstance()->getAction("UIMouseButton")->suscribe(std::bind(&VDK_Button::Prueba, this, std::placeholders::_1));
+    bindInputActionToFunc("UIMouseButton", &VDK_Button::Prueba, this);
 }
 
 VDK_API void VDK_Button::Prueba(const vdk_input::Action::ActionContext &context)

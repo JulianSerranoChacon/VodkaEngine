@@ -78,7 +78,7 @@ sequenceDiagram
 Este módulo gestionará la **simulación** en caso de que un juego lo requiera y hará la gestión de **colisiones**.
 El modulo estará formado por tres clases principales `PhysicsManager` , `Rigidbody` y `Collider`.
 
-- `PhysicsManager`, un singleton que se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de escenas de Physx y de sus simulaciones físicas, con soporte para tener varias escenas. Se encarga de recibir en primera instancia los eventos de colision detectados por **Physx** como son ``onCollide`` y ``onTrigger``  como se explica en la seccion [Gestión de colisiones](#gestión-de-colisiones)
+- `PhysicsManager`, un singleton que se encarga de la gestión (añadir objetos, eliminarlos, actualizarlos, etc) de escenas de Physx y de sus simulaciones físicas, con soporte para tener varias escenas. Se encarga de recibir en primera instancia los eventos de colision detectados por **Physx** como son ``onCollide`` y ``onTrigger``  como se explica en la sección [Gestión de colisiones](#gestión-de-colisiones). También contiene un wrapper de los raycasts de Physx, más información al respecto en la sección [Raycast](#raycast) 
 - La clase `Rigidbody` es un wrapper de los propios rigidbodies de **Physx**, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc. Cabe destacar que no permite manipular de forma directa la posición del RigidBody en la simulación ya que eso se hará de forma automatica atraves del collider antes de cada paso de siulación.
 - La clase `Collider` se encargará de mantener la cohesion entre simulación física y lógica de juego, además de estar encargada de comunicar a los componentes de su objeto cuando se detecten colisiones con su objeto.
 
@@ -86,7 +86,7 @@ El modulo estará formado por tres clases principales `PhysicsManager` , `Rigidb
 Las colisiones en el motor van a basarse en una cadena de responsabilidad donde en cada fase se obtendrá todos los datos necesarios para procesar la colisión.
 ##### Capas de colisiones
 Para la gestión de las capas de colisiones se utilizan máscaras de 32 bits en las que cada bit representa una capa, con el bit más a la izquierda siendo la capa 31 y el de más a la derecha la capa 0. Estas máscaras se almacenan en una matriz de 32x32 y para modificarlas se modifica un archivo .txt (collisionLayers.txt) que se especifica en el .cfg de configuración del motor. El formato del archivo de capas funciona mediante etiquetas y es el siguiente:
-- "DEFAULT: n": Esta etiqueta sirve para especificar el valor por defecto de todas las capas, con n pudiendo tener los valores 0 o 1, para que por defecto ninguna capa colisione con ninguna (ni siquiera consigo misma) o  para que colisione con todas las demás.
+- "DEFAULT: n": Esta etiqueta sirve para especificar el valor por defecto de todas las capas, con n pudiendo tener los valores 0 o 1, para que por defecto ninguna capa colisione con ninguna (ni siquiera consigo misma, lo que sería necesario añadir manualmente usando una operación de capas,  descritas más adelante) o  para que colisione con todas las demás.
 - "EXCEPTIONS:": Esta etiqueta sirve para hacer operaciones entre capas. Las siguientes líneas a esta etiqueta tienen el formato "n op m", con "n" y "m" siendo índices de capas (dento del rango 0-31) y "op" siendo un código de operación (con "+" sirviendo para añadir colisión entre las capas n y m y "-" sirviendo para quitarla).
 Por ejemplo, para crear un archivo en el que solo las capas 0 y 7 tienen colisión cada una consigo misma y con la otra capa, el formato del archivo sería el siguiente (con las operaciones entre capas pudiendo estar en cualquier orden):
 ```
@@ -123,6 +123,8 @@ sequenceDiagram
     Collider-->>On__Enter/Exit: Collision
 
 ```
+#### Raycast
+El ``PhysicsManager`` se encarga también de gestionar los Raycasts mediante un wrapper, permitiendo lanzarlos en cualquier escena de simulación física sobre cualquier capa y devolviendo un struct de datos llamado ``RaycastHitData``.
 
 ---
 ### EC 👾
