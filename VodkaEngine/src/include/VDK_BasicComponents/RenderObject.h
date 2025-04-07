@@ -11,7 +11,6 @@
 
 #include <string>
 #include <unordered_map>
-#include <OgrePrerequisites.h>
 #include "VDK_EC/Component.h"
 //#include "VDK_Utils/checkML.h"
 

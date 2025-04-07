@@ -221,6 +221,13 @@ Scene = {
                         canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
                         damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
                     }
+                },
+                {
+                    className = "class SinbadTestDance",
+                    isEnable = true,
+                    id = 24,
+                    initializationVariables = {
+                    }
                 }
             }
         },
