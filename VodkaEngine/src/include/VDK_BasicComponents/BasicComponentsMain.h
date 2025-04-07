@@ -12,7 +12,8 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include "VDK_Utils/checkML.h"
+//#include "VDK_Utils/checkML.h"
+
 namespace vdk_basic_components {
 
 	VDK_API void helloBasicComponents();

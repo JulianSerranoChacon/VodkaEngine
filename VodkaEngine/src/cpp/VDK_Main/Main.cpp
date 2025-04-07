@@ -17,7 +17,7 @@
 #include <string>
 
 #include "EngineCore.h"
-#include <VDK_Utils/checkML.h>
+//#include <VDK_Utils/checkML.h>
 
 
 bool useMainLoop = true;
@@ -31,6 +31,9 @@ int main(int argc, char **argv)
         dirtyTest();
         return 0;
     }
+    
+    //Dejo comentado esto del engineCore de abajo hasta que sepamos como manejarnos bien con eso,
+    //despues de hacer las pruebas de funcionamiento de nuestros componentes
 
     //sino... usar el main loop de verdad
     vdk_main::EngineCore engineCore;
@@ -55,6 +58,7 @@ int main(int argc, char **argv)
         throw f;
     }
 
+   
     return 0;
 }
 

@@ -23,6 +23,7 @@ void TestComponent::onEnable()
 
 void TestComponent::update()
 {
+	//std::cout << "TestComponent update" << std::endl;
 
 }
 

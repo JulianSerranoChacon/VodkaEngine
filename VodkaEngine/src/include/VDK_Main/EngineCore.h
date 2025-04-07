@@ -4,7 +4,7 @@
 
 
 #include "VDK_Input/InputManager.h"
-#include "VDK_Physics/PhysicsMain.h"
+//#include "VDK_Physics/PhysicsMain.h"
 #include "VDK_Render/RenderMain.h"
 #include "VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
@@ -30,7 +30,7 @@
 
 #include <VDK_EC/ComponentFactory.h>
 #include <VDK_EC/Scene.h>
-#include <VDK_Utils/checkML.h>
+//#include <VDK_Utils/checkML.h>
 
 
 namespace vdk_main {
@@ -140,7 +140,6 @@ private:
 	void lateUpdateScene(vdk_EC::Scene* scene);
 	void fixedUpdateScene(vdk_EC::Scene* scene);
 
-	void updatePhysicsComponentsInScene(vdk_EC::Scene* scene);
 
 	void renderScene(vdk_EC::Scene* scene);
 	void renderUIScene(vdk_EC::Scene* scene);
@@ -152,12 +151,27 @@ private:
 	void changeComponentsEnableStateInScene(vdk_EC::Scene* scene);
 
 
+	//GESTION DE FISICAS
+
+	void updatePhysicsComponentsInScene(vdk_EC::Scene* scene);
+
+
+	void updatePositionsBeforeFixedUpdate();
+
+	void updatePositionsAfterFixedUpdate();
+
+
+	void pollPhysicsEvents();
+
 
 #pragma endregion
 
 
 
 	void changeScenes();
+	
+
+	//INICIALIZACION DE ESCENAS
 
 	//estos metodos se deben llamar solo despues de cargar la escena,
 	// asumen que todos los componentes estan en la lista de "newComponents"
@@ -212,8 +226,11 @@ private:
 
 	bool _running = false;
 	
-	//variable de la clase porque probablemente luego se tenga que acceder a ella, clase Time?
+	//se guarda tambien en Time, para permitir al usuario acceder a ella
 	double _deltaTime = 0;
+
+	//se guarda tambien en Time, para permitir al usuario acceder a ella
+	double _fixedDeltaTime = 0;
 
 	//constantes del fixedUpdate
 	const int FIXED_UPDATE_FRAME_RATE = 60;
@@ -222,7 +239,7 @@ private:
 
 
 	// modulos 
-	vdk_render::RenderManager *_renderManager;
+	vdk_render::RenderManager *_renderManager = nullptr;
 #pragma endregion
 
 };

@@ -293,6 +293,7 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_D, stick);
     getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTX, stick);
     getInstance()->_actionMap.bindAction(SDL_CONTROLLER_AXIS_LEFTY, stick);
+    
     // Salto
     Action jump = Action(Action::eActionType::BUTTON, "Jump");
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_SPACE, jump);

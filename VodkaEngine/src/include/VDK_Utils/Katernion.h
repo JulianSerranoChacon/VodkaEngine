@@ -35,9 +35,9 @@ public:
     Katernion(float e, float x, float y, float z) : _w(e), _x(x), _y(y), _z(z) {};
 
     //@brief crea un quaternion a partir de un vector de rotaciones de Euler(en grados)
-    //@param roll la rotación en el eje x
-    //@param pitch la rotación en el eje y
-    //@param yaw la rotación en el eje z
+    //@param roll la rotacion en el eje x
+    //@param pitch la rotacion en el eje y
+    //@param yaw la rotacion en el eje z
     Katernion(float roll, float pitch, float yaw);
 
 
@@ -55,7 +55,7 @@ public:
     {
         float normSq = _w * _w + _x * _x + _y * _y + _z * _z;
         if(normSq == 0)
-            return Katernion(1, 0, 0, 0); // Evitar división por 0
+            return Katernion(1, 0, 0, 0); // Evitar division por 0
         float invNorm = 1.0f / normSq;
         return Katernion(_w * invNorm, -_x * invNorm, -_y * invNorm, -_z * invNorm);   
     }

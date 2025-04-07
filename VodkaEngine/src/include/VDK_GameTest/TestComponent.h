@@ -16,7 +16,10 @@ class TestComponent : public vdk_EC::Component {
 
 	void update() override;
 
+
+
 	void getAction(const vdk_input::Action::ActionContext &context);
+
 };
 
 
