@@ -131,6 +131,12 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:aee7be93617a6078496df31830d454990"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../de/d0b/classPlayerMovement.html#aee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
 <tr class="memdesc:aee7be93617a6078496df31830d454990"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
 <tr class="separator:aee7be93617a6078496df31830d454990"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92fe78c1ff1897eb6375bcb5129564bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../de/d0b/classPlayerMovement.html#a92fe78c1ff1897eb6375bcb5129564bc">onCollisionEnter</a> (const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *collision) override</td></tr>
+<tr class="memdesc:a92fe78c1ff1897eb6375bcb5129564bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo para gestionar colisiones, en NINGUN caso guardar una copia  <br /></td></tr>
+<tr class="separator:a92fe78c1ff1897eb6375bcb5129564bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6708674874d1dc9bbc45bdc142efce1c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../de/d0b/classPlayerMovement.html#a6708674874d1dc9bbc45bdc142efce1c">onCollisionExit</a> (const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *collision) override</td></tr>
+<tr class="memdesc:a6708674874d1dc9bbc45bdc142efce1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo para gestionar colisiones, en NINGUN caso guardar una copia  <br /></td></tr>
+<tr class="separator:a6708674874d1dc9bbc45bdc142efce1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a358b714fc9cff2461bd5a58bb04c44cb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../de/d0b/classPlayerMovement.html#a358b714fc9cff2461bd5a58bb04c44cb">move</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">vdk_input::Action::ActionContext</a> &amp;context)</td></tr>
 <tr class="separator:a358b714fc9cff2461bd5a58bb04c44cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a288be8465af3056cc42a3500c66dd6ce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../de/d0b/classPlayerMovement.html#a288be8465af3056cc42a3500c66dd6ce">jump</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">vdk_input::Action::ActionContext</a> &amp;context)</td></tr>
@@ -349,6 +355,68 @@ Otros miembros heredados</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a92fe78c1ff1897eb6375bcb5129564bc" name="a92fe78c1ff1897eb6375bcb5129564bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92fe78c1ff1897eb6375bcb5129564bc">&#9670;&#160;</a></span>onCollisionEnter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onCollisionEnter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *&#160;</td>
+          <td class="paramname"><em>collision</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>metodo para gestionar colisiones, en NINGUN caso guardar una copia </p>
+<p>del puntero collision, puesto que sera destruido despues de llamar a este metodo, si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#adff9a5194a50962095cf4b50af0c0748">Component</a>.</p>
+
+</div>
+</div>
+<a id="a6708674874d1dc9bbc45bdc142efce1c" name="a6708674874d1dc9bbc45bdc142efce1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6708674874d1dc9bbc45bdc142efce1c">&#9670;&#160;</a></span>onCollisionExit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onCollisionExit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *&#160;</td>
+          <td class="paramname"><em>collision</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>metodo para gestionar colisiones, en NINGUN caso guardar una copia </p>
+<p>del puntero collision, puesto que sera destruido despues de llamar a este metodo, si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a086738eddad7dd365e6f82745eebbeb9">Component</a>.</p>
 
 </div>
 </div>
