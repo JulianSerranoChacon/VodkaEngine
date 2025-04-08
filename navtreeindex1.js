@@ -20,8 +20,10 @@ var NAVTREEINDEX1 =
 "d6/d0b/classTestComponent.html":[5,0,14],
 "d6/d47/classvdk__Utils_1_1VdkException.html":[5,0,8,4],
 "d6/d47/classvdk__Utils_1_1VdkException.html#a27526cfa5498c80b7d25285caa9f0c89":[5,0,8,4,0],
-"d6/d47/classvdk__Utils_1_1VdkException.html#a51032faf4ec8f7bb3407ccbf7439bbb8":[5,0,8,4,1],
-"d6/d47/classvdk__Utils_1_1VdkException.html#a565cd54bb29d46b5fe066233f9470005":[5,0,8,4,2],
+"d6/d47/classvdk__Utils_1_1VdkException.html#a370c9a31b0facc0c2100e66365231477":[5,0,8,4,3],
+"d6/d47/classvdk__Utils_1_1VdkException.html#a3c909ac8cab9672fe8c7488540324031":[5,0,8,4,1],
+"d6/d47/classvdk__Utils_1_1VdkException.html#a51032faf4ec8f7bb3407ccbf7439bbb8":[5,0,8,4,2],
+"d6/d47/classvdk__Utils_1_1VdkException.html#a565cd54bb29d46b5fe066233f9470005":[5,0,8,4,4],
 "d6/d84/structvdk__physics_1_1RaycastHitData.html":[3,0,9],
 "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html":[1],
 "d6/d8c/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Guia_Estilo.html#autotoc_md35":[1,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#ae094a4f92396511b38739f4fcfc88071":[5,0,1,1,0,16],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#aed182ab5a4742a6fc2f9fe79773c12e1":[5,0,1,1,0,2],
 "db/dc3/structvdk__basic__components_1_1LightAttenuation.html":[5,0,0,3],
-"db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a3930d1e8af0848833f4de0e0e9517dca":[5,0,0,3,3],
-"db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a5b54f49bd3fd03eee682575ba830cf99":[5,0,0,3,2],
-"db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a88de168fce6d89f37e5ceff0317b9f06":[5,0,0,3,0]
+"db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a3930d1e8af0848833f4de0e0e9517dca":[5,0,0,3,3]
 };

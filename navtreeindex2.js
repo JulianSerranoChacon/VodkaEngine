@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a5b54f49bd3fd03eee682575ba830cf99":[5,0,0,3,2],
+"db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a88de168fce6d89f37e5ceff0317b9f06":[5,0,0,3,0],
 "db/dc3/structvdk__basic__components_1_1LightAttenuation.html#aa7d568a84fe0f3179836f663743d6be2":[5,0,0,3,1],
 "db/dd4/classvdk__EC_1_1SerializedObject.html":[5,0,1,7],
 "db/dd4/classvdk__EC_1_1SerializedObject.html#a1dbe0b6510be2ef7f6c55ab84122f269":[5,0,1,7,1],
