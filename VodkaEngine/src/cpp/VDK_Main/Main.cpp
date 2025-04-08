@@ -61,7 +61,7 @@ int main(int argc, char **argv)
 
     }
 
-    while (true);
+    //while (true); //esto es solo para debug
    
     return 0;
 }
