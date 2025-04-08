@@ -223,6 +223,14 @@ public class SaverManager
                 sb.Append("{ " + GetInitialitationValues(initVariables[i].GetValue(comp)) + " }, type0 = \"struct\"");
 
             }
+            else if (initVariables[i].FieldType.IsEnum)
+            {
+                //Casteo a int de los enums
+                int intValue = (int)(initVariables[i].GetValue(comp));
+
+                sb.Append($" {intValue}, type0 = \"int\"");
+
+            }
             //Tipos basicos
             else
             {

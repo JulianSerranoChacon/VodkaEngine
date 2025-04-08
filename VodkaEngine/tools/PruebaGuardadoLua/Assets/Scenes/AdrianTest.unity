@@ -176,31 +176,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 415886086}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f9f804b62008064ca118a03274d9fac, type: 3}
+  m_Script: {fileID: 11500000, guid: bbc25739c58622a4e9bf13b685701718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   vdk_type: vdk_basic_components
-  position: 0
-  scale: 34.67
-  hola: Hola
-  isReady: 0
-  testStack:
-  - 56
-  - 6
-  testMap:
-    _entries:
-    - _key: hola
-      _value: 55
-  testMap2:
-    _entries:
-    - _key: uno
-      _value: 1
-    - _key: dos
-      _value: 2
-  myStructInstance:
-    myInt: 45
-    myFloat: 4.5
-    myString: a
+  rigidbodyType: 1
+  mass: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
