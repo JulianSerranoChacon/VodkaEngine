@@ -49,6 +49,7 @@ void vdk_physics::PhysicsManager::init()
 {
 	if (_instance == nullptr)
 	{
+		vdk_debug::log("Inicalizando Modulo de fisica...");
 		_instance = new PhysicsManager();
 
 		PX_UNUSED(true);
@@ -68,12 +69,13 @@ void vdk_physics::PhysicsManager::init()
 
 		_instance->_dispatcher = physx::PxDefaultCpuDispatcherCreate(2);
 		// inicializaciones necesarias...
+		vdk_debug::log( "Modulo de fisica inicializado" );
 	}
 }
 
 void vdk_physics::PhysicsManager::close()
 {
-
+	vdk_debug::log( "Cerrando Modulo de fisica..." );
 	for (auto sc : _instance->_scenes)
 	{
 		sc.second->release();
@@ -82,6 +84,7 @@ void vdk_physics::PhysicsManager::close()
 	_instance->_physics->release();
 	_instance->_foundation->release();
 	delete _instance;
+	vdk_debug::log( "Modulo de fisica cerrado" );
 }
 
 void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)

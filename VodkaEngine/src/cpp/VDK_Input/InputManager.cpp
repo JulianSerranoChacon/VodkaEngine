@@ -27,11 +27,11 @@ void vdk_input::InputManager::init(vdk_render::Window *win)
 {
     if(_instance == nullptr)
     {
+        vdk_debug::log("Inicializando Modulo de Input...");
         _instance = new InputManager();
 
         // inicializaciones necesarias...
         getInstance()->_currentWindow = win;
-        vdk_debug::log("Inicializando Modulo de Input");
         // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se har� una
         // ventana temporal para poder hacer pruebas luego se delegar� este trabajo en Ogre
         if(SDL_Init(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
@@ -44,6 +44,7 @@ void vdk_input::InputManager::init(vdk_render::Window *win)
         {
             getInstance()->_gamePad = SDL_GameControllerOpen(0);
         }
+        vdk_debug::log( "Modulo de input inicializado" );
     }
 }
 
@@ -51,18 +52,19 @@ void vdk_input::InputManager::close()
 {
     if(_instance != nullptr)
     {
+        vdk_debug::log( "Cerrando Modulo de Input..." );
         getInstance()->_currentWindow = nullptr;
         if(getInstance()->_gamePad != nullptr)
         {
             SDL_GameControllerClose(getInstance()->_gamePad);
         }
         SDL_QuitSubSystem(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
-        vdk_debug::log("Modulo de Input cerrado");
         SDL_Quit();
         // liberaciones necesarias...
 
         delete _instance;
         _instance = nullptr;
+        vdk_debug::log("Modulo de Input cerrado");
     }
 }
 

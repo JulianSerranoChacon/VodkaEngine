@@ -42,10 +42,10 @@ int main(int argc, char **argv)
     {
 
         engineCore.initEngine();
-		std::cout << "Engine inicializado\n";
+        vdk_debug::log( "Engine Inicializado" );
 
         engineCore.loadGame();
-        std::cout << "Juego cargado\n";
+        vdk_debug::log( "Juego Cargado" );
 
         engineCore.runEngine();
         
@@ -53,12 +53,9 @@ int main(int argc, char **argv)
 
         engineCore.freeEngine();
 
-    } catch(vdk_Utils::FatalVdkError f) {
-
-        vdk_debug::error(std::string(f.what()) + std::string("\nEn fchero ") + f.file() +
-                         std::string(" line ") + std::to_string(f.line()));
-        throw f;
-
+    } catch(vdk_Utils::FatalVdkError f)
+    {
+        vdk_debug::error(std::string(f.what()),f.getLocation());
     }
 
     //while (true); //esto es solo para debug
