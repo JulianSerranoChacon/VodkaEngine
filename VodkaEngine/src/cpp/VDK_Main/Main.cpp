@@ -47,7 +47,7 @@ int main(int argc, char **argv)
     } catch(vdk_Utils::FatalVdkError f)
     {
         vdk_debug::error(std::string(f.what()),f.getLocation());
-        //SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"ERROR",f.what(), nullptr);
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"ERROR",f.what(), nullptr);
         return -1;
     }
 

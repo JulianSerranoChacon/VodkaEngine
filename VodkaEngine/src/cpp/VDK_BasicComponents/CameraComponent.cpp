@@ -33,7 +33,7 @@ void CameraComponent::initSerializedFields(
 {
     Ogre::SceneManager *sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
 
-    _cam = sceneManager->createCamera("CameraMain");
+    _cam = sceneManager->createCamera(getValue<std::string>(map,"cameraName"));
 
     auto iterator = map.find("nearClipDistance");
     if(iterator != map.end())
@@ -57,7 +57,7 @@ void CameraComponent::initSerializedFields(
     _camSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
     _camSceneNode->attachObject(_cam);
     
-    _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
+    _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam,getValue<int>(map,"viewportZorder"));
     _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
 }
 
@@ -85,7 +85,12 @@ void CameraComponent::update()
 
 void CameraComponent::onDestroy()
 {
+    Ogre::SceneManager* sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
 
+    sceneManager->destroyCamera("CameraMain");
+
+    
+    vdk_render::RenderManager::getInstance()->getOgreWindow()->removeViewport(_viewport->getZOrder());
 }
 
 

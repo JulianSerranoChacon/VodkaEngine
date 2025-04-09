@@ -215,6 +215,8 @@ void EngineCore::loadDll()
 
 void EngineCore::loadFirstScene()
 {
+	SceneManager::setEngineCore(this);
+
 	//creamos la escena _persistentScene
 	_persistentScene = new Scene();
 

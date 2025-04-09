@@ -99,6 +99,9 @@
     <ProjectReference Include="..\VDK_Input\VDK_Input.vcxproj">
       <Project>{166c49b1-7b66-4b08-8739-50c25efb771a}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Window\VDK_Window.vcxproj">
+      <Project>{de50cf32-2d09-45db-899e-f79458fa8683}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
