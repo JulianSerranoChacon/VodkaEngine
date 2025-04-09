@@ -5,6 +5,8 @@
 #include "VDK_SceneLoader/SceneCreator.h"
 
 #include <chrono>
+#include <windows.h>
+#include <SDL_messagebox.h>
 
 #include "VDK_BasicComponents/Collider.h"
 #include "VDK_Physics/PhysicDefs.h"
@@ -72,6 +74,7 @@ void EngineCore::runEngine()
 	catch (vdk_Utils::VdkException& e)
 	{
 		vdk_debug::error( e.what(), e.getLocation() );
+		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "ERROR", e.what(), nullptr);
 	}
 }
 

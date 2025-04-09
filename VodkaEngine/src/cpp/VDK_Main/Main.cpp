@@ -1,6 +1,8 @@
 #include <fstream>
 #include <iostream>
 #include <chrono>
+#include <windows.h>
+#include <SDL_messagebox.h>
 
 #include "VDK_Input/InputManager.h"
 #include "VDK_Physics/PhysicsMain.h"
@@ -56,6 +58,7 @@ int main(int argc, char **argv)
     } catch(vdk_Utils::FatalVdkError f)
     {
         vdk_debug::error(std::string(f.what()),f.getLocation());
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"ERROR",f.what(), nullptr);
         return -1;
     }
 

@@ -179,7 +179,7 @@ void RenderManager::initRender()
 				delete _root;
 			_root = nullptr;
 		}
-		throw vdk_Utils::VdkException(e.getDescription().c_str());
+		throw vdk_Utils::VdkException((e.getDescription()+" Revisa Instalacion").c_str());
 	}
 }
 
@@ -192,7 +192,7 @@ VDK_API void RenderManager::renderFrame()
 	}
 	catch (Ogre::Exception& e)
 	{
-		throw vdk_Utils::VdkException( ("Error al renderizar: " + std::string( e.getFullDescription() )).c_str() );
+		throw vdk_Utils::VdkException( ("Error al renderizar: " + std::string( e.getDescription() )+" Revisa Instalacion").c_str());
 	}
 }
 
