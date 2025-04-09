@@ -401,9 +401,6 @@ private:
 	//nombre de la escena, necesario para la gestion de carga y descarga de escenas, si es std::nullopt, es la escena _persistentScene
 	std::optional<std::string> _name;
 
-	//lista de prefabs 
-	std::unordered_map<uid_t, GameObject*> _prefabsList;
-
 
 #pragma endregion
 

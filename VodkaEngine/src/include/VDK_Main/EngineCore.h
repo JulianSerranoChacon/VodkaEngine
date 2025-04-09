@@ -132,15 +132,15 @@ private:
 #pragma region Carga y descarga de escenas
 
 	
-	void loadScene(const std::string& sceneName);
+	VDK_API void loadScene(const std::string& sceneName);
 
-	void activeScene(const std::string& sceneName, bool useLoaded = false);
+	VDK_API void activeScene(const std::string& sceneName, bool useLoaded = false);
 
 
 
-	void unloadScene(const std::string& sceneName);
+	VDK_API void unloadScene(const std::string& sceneName);
 
-	void desactiveScene(const std::string& sceneName);
+	VDK_API void desactiveScene(const std::string& sceneName);
 
 
 #pragma endregion

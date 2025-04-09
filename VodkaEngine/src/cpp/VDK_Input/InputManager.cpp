@@ -303,4 +303,8 @@ VDK_API void vdk_input::InputManager::generateDefaultActionMap()
     getInstance()->_actionMap.bindAction(SDL_SCANCODE_ESCAPE, escape);
 
 
+    Action changeScene = Action(Action::eActionType::BUTTON, "changeScene");
+    getInstance()->_actionMap.bindAction(SDL_SCANCODE_C, changeScene);
 }
+
+

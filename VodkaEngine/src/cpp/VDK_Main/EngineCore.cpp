@@ -162,8 +162,14 @@ void EngineCore::loadDll()
 
 void EngineCore::loadFirstScene()
 {
+    //creamos la escena _persistentScene
+    _persistentScene = new Scene();
+
+
     //TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
     activeScene(_configData["firstSceneName"]);
+
+
 }
 
 #pragma endregion
@@ -428,7 +434,6 @@ void EngineCore::desactiveScene(const std::string& sceneName)
 
 void EngineCore::changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::string& newSceneName)
 {
-    
     //obtener el _uid del objeto, y el nombre de la escena a la que pertenece actualmente
     uid_t _uid = gameObject->getUID();
     std::optional<string> originalSceneName = gameObject->_scene->_name;

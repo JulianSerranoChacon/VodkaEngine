@@ -1,0 +1,37 @@
+#pragma once
+
+#ifndef CHANGE_SCENE_TEST_H
+#define CHANGE_SCENE_TEST_H
+
+#include <VDK_EC/Component.h>
+#include <VDK_Input/InputManager.h>
+
+
+class ChangeSceneTest : public vdk_EC::Component {
+
+
+public:
+	ChangeSceneTest() {};
+	~ChangeSceneTest() {};
+	
+	void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
+
+
+	void update() override;
+
+	void onEnable() override;
+	void onDisable() override;
+
+	void changeScene(const vdk_input::Action::ActionContext& context);
+
+private:
+
+	vdk_input::Action::ActionCallList::iterator changeSceneActionIt;
+
+
+};
+
+
+
+
+#endif // !CHANGE_SCENE_TEST_H

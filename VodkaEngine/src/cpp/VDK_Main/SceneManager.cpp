@@ -32,11 +32,11 @@ void SceneManager::activeScene(const std::string& sceneName, bool useLoaded)
 
 void SceneManager::unloadScene(const std::string& sceneName)
 {
-	_engineCore->loadScene(sceneName);
+	_engineCore->unloadScene(sceneName);
 }
 void SceneManager::desactiveScene(const std::string& sceneName)
 {
-	_engineCore->loadScene(sceneName);
+	_engineCore->desactiveScene(sceneName);
 }
 
 #pragma endregion
