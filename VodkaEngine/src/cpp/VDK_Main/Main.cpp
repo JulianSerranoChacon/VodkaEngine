@@ -56,6 +56,7 @@ int main(int argc, char **argv)
     } catch(vdk_Utils::FatalVdkError f)
     {
         vdk_debug::error(std::string(f.what()),f.getLocation());
+        return -1;
     }
 
     //while (true); //esto es solo para debug

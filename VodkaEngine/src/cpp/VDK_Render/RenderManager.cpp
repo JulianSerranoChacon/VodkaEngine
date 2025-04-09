@@ -45,7 +45,7 @@ VDK_API void RenderManager::init()
 			instance = new RenderManager();
 			vdk_debug::log( "Modulo de Render inicializado" );
 		}
-		catch (...) {
+		catch (vdk_Utils::VdkException& e) {
 			throw;
 		}
 	}
@@ -68,7 +68,7 @@ RenderManager::RenderManager()
 	{
 		initRender();
 	}
-	catch (...)
+	catch (vdk_Utils::VdkException& e)
 	{
 		throw;
 	}
@@ -103,8 +103,6 @@ void RenderManager::initRender()
 
 		Ogre::NameValuePairList params;
 
-		// root = Ogre::Root::getSingletonPtr();
-
 		_root = new Ogre::Root( "Assets/plugins.cfg" );
 
 		// OPENGL3
@@ -119,7 +117,7 @@ void RenderManager::initRender()
 
 			if (!_renderSystem)
 			{
-				throw vdk_Utils::VdkException( "Error: Render System no encontrado. Revisa la ubicacion de la libreria de renderizado" );
+				//throw vdk_Utils::VdkException( "Error: Render System no encontrado. Revisa la ubicacion de la libreria de renderizado" );
 			}
 		}
 
@@ -140,7 +138,7 @@ void RenderManager::initRender()
 		_mainOgreWindow = _root->createRenderWindow( info.title, info.width, info.height, false, &params );
 		if (!_mainOgreWindow)
 		{
-			vdk_debug::error( "Error: No se pudo crear la ventana" );
+			throw vdk_Utils::VdkException("No se pudo crear la ventana");
 		}
 		_mainWindow->_ogreWindow = _mainOgreWindow;
 
@@ -163,7 +161,25 @@ void RenderManager::initRender()
 	}
 	catch (const Ogre::Exception& e)
 	{
-		throw vdk_Utils::VdkException( e.getDescription().c_str() );
+		if (_root) {
+			Ogre::MaterialManager::getSingleton().removeListener(_listener);
+			delete _listener;
+			_listener = nullptr;
+			if (Ogre::RTShader::ShaderGenerator::getSingletonPtr())
+			{
+				Ogre::RTShader::ShaderGenerator::destroy();
+			}
+			Ogre::MaterialManager::getSingleton().removeAll();
+			Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
+			_sceneManager->clearScene();
+			_root->destroySceneManager(_sceneManager);
+			if (_mainWindow)
+				delete _mainWindow;
+			if(_root)
+				delete _root;
+			_root = nullptr;
+		}
+		throw vdk_Utils::VdkException(e.getDescription().c_str());
 	}
 }
 

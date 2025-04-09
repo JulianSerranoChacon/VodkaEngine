@@ -46,7 +46,7 @@ void EngineCore::initEngine()
 	catch (vdk_Utils::VdkException& e) {
 		freeModules();
 		vdk_EC::ComponentFactory::close();
-		throw;
+		throw vdk_Utils::FatalVdkError(e.what(),e.getLocation());
 	}
 }
 
@@ -57,8 +57,8 @@ void EngineCore::loadGame()
 		loadFirstScene();
 	}
 	catch (vdk_Utils::VdkException& e) {
-		freeDll();
-		freeModules();
+		freeGame();
+		freeEngine();
 		throw vdk_Utils::FatalVdkError( e.what(), e.getLocation() );
 	}
 }
@@ -115,7 +115,7 @@ void EngineCore::initModules()
 		vdk_physics::PhysicsManager::init();
 
 	}
-	catch (...)
+	catch (vdk_Utils::VdkException& e)
 	{
 		throw;
 	}
@@ -196,6 +196,7 @@ void EngineCore::loadFirstScene()
 		loadScene( _configData["firstSceneName"] );
 	}
 	catch (vdk_Utils::VdkException& e) {
+		
 		throw;
 	}
 }

@@ -60,11 +60,12 @@ namespace vdk_EC {
 
 
 			//como se ha hecho un refresh, se asume que esta lista esta vacia
-			//for (auto& comp : it.newComponents) {
+			for (auto& comp : it.newComponents) {
 				//std::cout << "deleting " << comp->getUID() << "\n";
-                //comp->onDestroy();
-				//delete comp;
-			//}
+
+                comp->onDestroy();
+				delete comp;
+			}
 		}
 
 		//borrar GameObjects
@@ -579,7 +580,14 @@ namespace vdk_EC {
 
 	void Scene::initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component)
 	{
-		component->initSerializedFields(map);
+		try
+		{
+			component->initSerializedFields(map);
+		}
+		catch (vdk_Utils::VdkException& e)
+		{
+			throw;
+		}
 	}
 
 

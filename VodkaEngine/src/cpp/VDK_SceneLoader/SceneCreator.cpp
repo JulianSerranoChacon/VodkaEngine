@@ -40,7 +40,14 @@ vdk_EC::Scene *vdk_scene_loader::SceneCreator::createScene()
 
 void vdk_scene_loader::SceneCreator::initializeScene()
 {
-    componetsInitialitation();
+    try
+    {
+        componetsInitialitation();
+    }
+    catch (vdk_Utils::VdkException& e)
+    {
+        throw;
+    }
 }
 
 vdk_scene_loader::SceneCreator::~SceneCreator()
@@ -99,11 +106,18 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 
 void vdk_scene_loader::SceneCreator::componetsInitialitation()
 {
-
-    for(auto info : _infoObjectsMap)
+    try
     {
+        for(auto info : _infoObjectsMap)
+        {
 
-        _currentScene->initComponent(info.second.first, info.second.second);
+            _currentScene->initComponent(info.second.first, info.second.second);
+        }
+        vdk_debug::log("inicializacion sin problemas");
     }
-    vdk_debug::log("inicializacion sin problemas");
+    catch (vdk_Utils::VdkException& e)
+    {
+        delete _currentScene;
+        throw;
+    }
 }
