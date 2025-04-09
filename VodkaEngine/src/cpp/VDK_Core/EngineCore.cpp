@@ -4,6 +4,9 @@
 
 #include "VDK_SceneLoader/SceneCreator.h"
 
+#include "VDK_Window/Window.h"
+
+
 #include <chrono>
 #include <windows.h>
 #include <SDL_messagebox.h>
@@ -11,9 +14,12 @@
 #include "VDK_BasicComponents/Collider.h"
 #include "VDK_Physics/PhysicDefs.h"
 #include "VDK_Physics/PhysicsManager.h"
-#include "VDK_Time.h"
+#include  "VDK_Utils/VDK_Time.h"
 #include "VDK_Sound/SoundManager.h"
 #include <VDK_Utils/VDK_Time.h>
+
+#include <VDK_Input/InputManager.h>
+#include <VDK_Render/RenderManager.h>
 
 
 #include "VDK_BasicComponents/BasicComponentsDefs.h"

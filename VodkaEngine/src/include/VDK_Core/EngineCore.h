@@ -3,10 +3,8 @@
 #define ENGINE_CORE_H
 
 
-#include "VDK_Input/InputManager.h"
 //#include "VDK_Physics/PhysicsMain.h"
 #include "VDK_Render/RenderMain.h"
-#include "VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
 #include "VDK_UI/UI_Main.h"
 #include "VDK_SceneLoader/SceneLoaderMain.h"
@@ -15,7 +13,6 @@
 
 
 //Test del wrapper de window
-#include "VDK_Window/Window.h"
 
 //para leer la configuracion
 #include <iostream>
@@ -45,6 +42,12 @@ class SceneCreator;
 }
 
 
+namespace vdk_render {
+
+
+	class RenderManager;
+}
+
 namespace vdk_main {
 
 
@@ -72,27 +75,27 @@ public:
 	/**
 	* @brief Inicializa el motor, con la configuracion inicial y sus modulos
 	*/
-	void initEngine();
+	VDK_API void initEngine();
 
 	/**
 	* @brief Carga la dll del juego y la primera escena
 	*/
-	void loadGame();
+	VDK_API void loadGame();
 
 	/**
 	* @brief Ejecuta el bucle principal de juego
 	*/
-	void runEngine();
+	VDK_API void runEngine();
 
 	/**
 	* @brief Libera la factoria de componentes y la dll del juego
 	*/
-	void freeGame();
+	VDK_API void freeGame();
 
 	/**
 	* @brief Libera todos los modulos del motor
 	*/
-	void freeEngine();
+	VDK_API void freeEngine();
 
 #pragma endregion
 

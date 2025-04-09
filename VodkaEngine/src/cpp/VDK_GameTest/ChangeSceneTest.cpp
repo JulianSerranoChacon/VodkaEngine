@@ -1,7 +1,7 @@
 #include "ChangeSceneTest.h"
 
 #include <VDK_Debug/DebugMain.h>
-#include <VDK_Main/SceneManager.h>
+#include <VDK_Core/SceneManager.h>
 
 
 void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)

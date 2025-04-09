@@ -115,6 +115,9 @@
     <ProjectReference Include="..\VDK_BasicComponents\VDK_BasicComponents.vcxproj">
       <Project>{3f02036b-bee2-42bd-bec1-b9afa73d06b6}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\VDK_Core\VDK_Core.vcxproj">
+      <Project>{1bceec94-608b-4d1c-9388-aadf7ac93293}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
     </ProjectReference>
