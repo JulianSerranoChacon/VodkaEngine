@@ -46,7 +46,8 @@ class SceneManager;
 class SceneNode;
 } // namespace Ogre
 
-#include <VDK_Utils/checkML.h>
+
+//#include <VDK_Utils/checkML.h>
 #include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>
 #include <OgreVector3.h>
@@ -126,7 +127,7 @@ private:
     VDK_API void initRender();
 
 
-    Ogre::Root *_root; /**< Root de Ogre */
+    Ogre::Root *_root = nullptr; /**< Root de Ogre */
     Ogre::RenderSystem *_renderSystem;
     Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
     Ogre::SceneNode *_camNode;

@@ -20,6 +20,14 @@ Reference<T> name = Reference<T>(this);
 */
 
 
+//forward declaration para los metodos de gestion de colisiones
+namespace vdk_physics {
+
+	struct Collision;
+}
+
+
+
 namespace vdk_EC {
 
 
@@ -372,6 +380,44 @@ public:
 	#pragma endregion
 
 
+#pragma region Metodos gestion de colisiones
+
+	/**
+	* @brief metodo para gestionar colisiones, en NINGUN caso guardar una copia 
+	* 
+	* del puntero collision, puesto que sera destruido despues de llamar a este metodo, 
+	* si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero
+	*/
+	VDK_API virtual void onCollisionEnter(const vdk_physics::Collision* collision) {};
+
+	/**
+	* @brief metodo para gestionar colisiones, en NINGUN caso guardar una copia
+	*
+	* del puntero collision, puesto que sera destruido despues de llamar a este metodo,
+	* si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero
+	*/
+	VDK_API virtual void onCollisionExit(const vdk_physics::Collision* collision) {};
+
+	/**
+	* @brief metodo para gestionar colisiones, en NINGUN caso guardar una copia
+	*
+	* del puntero collision, puesto que sera destruido despues de llamar a este metodo,
+	* si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero
+	*/
+	VDK_API virtual void onTriggerEnter(const vdk_physics::Collision* collision) {};
+
+	/**
+	* @brief metodo para gestionar colisiones, en NINGUN caso guardar una copia
+	*
+	* del puntero collision, puesto que sera destruido despues de llamar a este metodo,
+	* si se necesita copiar la informacion, crear una copia del objeto, pero nunca del puntero
+	*/
+	VDK_API virtual void onTriggerExit(const vdk_physics::Collision* collision) {};
+
+
+#pragma endregion
+
+
 	/**
 	* @brief devuelve el gameObject que contiene este componente
 	*/
@@ -448,8 +494,7 @@ protected:
 	
 	}
 
-
-
+	
 private:
 
 	//puntero a la entidad a la que pertenece el componente

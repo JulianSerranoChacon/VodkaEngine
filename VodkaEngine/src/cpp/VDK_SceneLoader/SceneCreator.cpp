@@ -20,21 +20,34 @@ vdk_EC::Scene *vdk_scene_loader::SceneCreator::createScene()
 {
     // a futuro si se crean mas deserializadores se hara una distincion para la obtencion de la
     // informacion
+    try {
 
-    _currentScene = new vdk_EC::Scene();
-
-    SerializerLua deserializer;
-
-    _deserializedData = deserializer.loadScene(_routeScene, _routePrefabsInfo);
-
-    objectsAndComponentsCreation();
-
-    return _currentScene;
+        _currentScene = new vdk_EC::Scene();
+        
+        SerializerLua deserializer;
+        
+        _deserializedData = deserializer.loadScene(_routeScene, _routePrefabsInfo);
+        
+        objectsAndComponentsCreation();
+        
+        return _currentScene;
+    }
+    catch (vdk_Utils::VdkException& e) {
+        delete _currentScene;
+        throw;
+    }
 }
 
 void vdk_scene_loader::SceneCreator::initializeScene()
 {
-    componetsInitialitation();
+    try
+    {
+        componetsInitialitation();
+    }
+    catch (vdk_Utils::VdkException& e)
+    {
+        throw;
+    }
 }
 
 vdk_scene_loader::SceneCreator::~SceneCreator()
@@ -80,9 +93,9 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
                     };
 
                 _infoObjectsMap.insert(ComponentData);
-            } catch (std::exception e)
+            } catch (vdk_Utils::VdkException& e)
             {
-                throw vdk_Utils::FatalVdkError("Componente no definido durante la carga de escena.");
+                throw;
             } 
         }
     }
@@ -93,10 +106,18 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 
 void vdk_scene_loader::SceneCreator::componetsInitialitation()
 {
-
-    for(auto info : _infoObjectsMap)
+    try
     {
-        _currentScene->initComponent(info.second.first, info.second.second);
+        for(auto& info : _infoObjectsMap)
+        {
+
+            _currentScene->initComponent(info.second.first, info.second.second);
+        }
+        vdk_debug::log("inicializacion sin problemas");
     }
-    vdk_debug::log("inicializacion sin problemas");
+    catch (vdk_Utils::VdkException& e)
+    {
+        delete _currentScene;
+        throw;
+    }
 }

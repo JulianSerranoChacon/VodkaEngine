@@ -4,6 +4,7 @@
 
 
 double vdk_Utils::Time::_deltaTime = 0;
+double vdk_Utils::Time::_fixedDeltaTime = 0;
 
 
 

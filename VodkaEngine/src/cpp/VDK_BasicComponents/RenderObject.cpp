@@ -19,6 +19,7 @@
 
 #include <VDK_EC/Scene.h>
 #include<VDK_Utils/VDK_Time.h>
+#include<VDK_Utils/VdkException.h>
 #include <VDK_Debug/DebugMain.h>
 
 
@@ -28,6 +29,7 @@ namespace vdk_basic_components
 
 void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+
     _meshName = getValue<std::string>(map, "mesh");
 
     if(vdk_render::RenderManager::getInstance() != nullptr)
@@ -43,7 +45,7 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
                 Ogre::MeshManager::getSingleton().load(_meshName, "General");
             } catch(const Ogre::Exception &e)
             {
-                throw new std::runtime_error("Malla " + _meshName + "no existe");
+                throw vdk_Utils::VdkException(e.getDescription().c_str());
             }
         }
 
@@ -52,6 +54,7 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
         _node->attachObject(_OgreEnt);
 
         _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        assert(_transform && "Los render Object deben tener transform");
         if(_transform == nullptr)
         {
             // lanzar excepcion o algo por favor
@@ -117,10 +120,12 @@ void RenderObject::onDestroy()
     if(_rdrManager != nullptr)
     {
         Ogre::SceneManager *sM = _rdrManager->getSceneManager();
-
-        sM->destroyEntity(_OgreEnt);
-        _node->getParentSceneNode()->removeChild(_node);
-        sM->destroySceneNode(_node);
+        if(_OgreEnt)
+            sM->destroyEntity(_OgreEnt);
+        if (_node) {
+            _node->getParentSceneNode()->removeChild(_node);
+            sM->destroySceneNode(_node);
+        }
     }
     //si no hay instancia pues excepcion supongo
 }

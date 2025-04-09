@@ -47,13 +47,13 @@
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <ExternalIncludePath>$(SolutionDir)dependencies\SDL\include;$(ExternalIncludePath)</ExternalIncludePath>
+    <ExternalIncludePath>$(SolutionDir)dependencies\SDL\include;$(SolutionDir)dependencies\physx\include;$(SolutionDir)src\include\VDK_Utils;$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <ExternalIncludePath>$(SolutionDir)dependencies\SDL\include;$(ExternalIncludePath)</ExternalIncludePath>
+    <ExternalIncludePath>$(SolutionDir)dependencies\SDL\include;$(SolutionDir)dependencies\physx\include;$(SolutionDir)src\include\VDK_Utils;$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -98,6 +98,8 @@
     <ClInclude Include="..\..\src\include\VDK_GameTest\GameTestMain.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerCamera.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerMovement.h" />
+    <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerShoot.h" />
+    <ClInclude Include="..\..\src\include\VDK_GameTest\SinbadTestDance.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\TestComponent.h" />
   </ItemGroup>
   <ItemGroup>
@@ -105,6 +107,8 @@
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\GameTestMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerCamera.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerMovement.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerShoot.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_GameTest\SinbadTestDance.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\TestComponent.cpp" />
   </ItemGroup>
   <ItemGroup>

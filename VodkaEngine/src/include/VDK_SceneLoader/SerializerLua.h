@@ -48,7 +48,7 @@ namespace vdk_scene_loader {
 		/**
 		 * @brief deserializa un componente especificado
 		 * @param  tabla de lua que contiene la informacion del componente que queremos deserializar.
-		 * @return devuelve un struct especifico ComponentData definido en el SceneCreator que contiene la información necesaria para crear un solo componente.
+		 * @return devuelve un struct especifico ComponentData definido en el SceneCreator que contiene la informaciï¿½n necesaria para crear un solo componente.
 		*/
 		ComponentData loadComponent(luabridge::LuaRef);
 

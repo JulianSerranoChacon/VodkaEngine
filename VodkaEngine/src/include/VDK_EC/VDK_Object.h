@@ -31,12 +31,9 @@ public:
 			
 	}
 
-
-protected:
-
 	//para que los componentes puedan acceder a su uid
 	//final para evitar que se pueda sobreescribir, 
-	virtual uid_t getUID() const final {
+	virtual const uid_t & getUID() const final {
 		return _uid;
 	}
 

@@ -27,6 +27,7 @@ void SoundManager::init()
 {
     if(_instance == nullptr)
     {
+        vdk_debug::log( "Inicializando Modulo de Sonido..." );
         _instance = new SoundManager();
 
         FMOD_RESULT result;
@@ -39,6 +40,7 @@ void SoundManager::init()
         _instance->_listeners = std::vector<bool>(FMOD_MAX_LISTENERS, false);
 
         _instance->defaultChannelSetup();
+        vdk_debug::log( "Modulo de Sonido inicializado" );
     }
 }
 
@@ -47,13 +49,14 @@ void SoundManager::close()
 
     if(_instance != nullptr)
     {
-       
+        vdk_debug::log( "Cerrando Modulo de Sonido..." );
         FMOD_RESULT result;
         result = _instance->_system->release();
         errorCheck(result);
 
         delete _instance;
         _instance = nullptr;
+        vdk_debug::log( "Modulo de Sonido cerrado" );
     }
 }
 

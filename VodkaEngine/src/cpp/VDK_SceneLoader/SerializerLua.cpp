@@ -8,8 +8,9 @@
 #include "LuaBridge.h"
 
 #include "SceneCreator.h"
-#include "VDK_Utils/checkML.h"
+//#include "VDK_Utils/checkML.h"
 #include "VDK_Debug/DebugMain.h"
+#include "VDK_Utils/VdkException.h"
 
 
 //usamos std::string, para facilitar la macro
@@ -80,9 +81,13 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 
 			const char* error_msg = lua_tostring(L, -1);
 
-			vdk_debug::error(
-                            std::string("No se ha encontrado el archivo de escena o el formato es invalido , archivo con nombre: ").append(sceneRoute) +
-                            std::string("\nLua error: ").append(error_msg));
+			std::string error = std::string("No se ha encontrado el archivo de escena o el formato es invalido , archivo con nombre: ").append(sceneRoute) +
+				std::string("\nLua error: ").append(error_msg);
+			delete data;
+			lua_close(prefabsL);
+			lua_close(L);
+
+			throw vdk_Utils::BadLuaFormat(error.c_str());
 		}
 		else {
 
@@ -90,12 +95,16 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 
 				const char* error_msg = lua_tostring(L, -1);
 
-				vdk_debug::error(
-                                    std::string(
-                                        "No se ha encontrado el archivo de prefabs o el formato es invalido , archivo con nombre: ")
-                                        .append(sceneRoute) +
-                                    std::string("\nLua error: ").append(error_msg));
+				std::string error = std::string(
+					"No se ha encontrado el archivo de prefabs o el formato es invalido , archivo con nombre: ")
+					.append(sceneRoute) +
+					std::string("\nLua error: ").append(error_msg);
 
+				delete data;
+				lua_close(prefabsL);
+				lua_close(L);
+
+				throw vdk_Utils::BadLuaFormat(error.c_str());
 			}
 			else {
 
@@ -103,7 +112,11 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 				luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
 
 				if (!tableScene.isTable()) {
-					vdk_debug::error("Formato incorrecto en tabla de escena en archivo lua");
+					delete data;
+					lua_close(prefabsL);
+					lua_close(L);
+
+					throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de escena en archivo lua");
 				}
 				else {
 
@@ -113,7 +126,12 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					luabridge::LuaRef tablePrefabs = tableScene["Prefabs"];
 
 					if (!tableGameObjects.isTable()) {
-						vdk_debug::error("Formato incorrecto en tabla de GameObjects en archivo lua");
+						delete data;
+						lua_close(prefabsL);
+						lua_close(L);
+
+						throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de GameObjects en archivo lua");
+
 					}
 					else {
 
@@ -124,6 +142,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 						for (luabridge::Iterator it(tableGameObjects); !it.isNil(); ++it) {
 
 							gameObjects.push_back(loadEntity(it.value()));
+							std::cout << "objeto cargado: " << gameObjects.back().name << "\n";
 
 						}
 
@@ -132,7 +151,12 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					}
 
 					if (!tablePrefabs.isTable()) {
-						vdk_debug::error("Formato incorrecto en tabla de Prefabs en archivo lua");
+						delete data;
+						lua_close(prefabsL);
+						lua_close(L);
+
+						throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de Prefabs en archivo lua");
+
 					}
 					else {
 
@@ -174,6 +198,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
     lua_close(prefabsL);
 	lua_close(L);
 
+	std::cout << "escena deserializada\n\n\n";
 	return data;
 	
 }

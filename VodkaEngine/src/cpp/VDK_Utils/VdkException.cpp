@@ -9,27 +9,26 @@ VdkException::VdkException(const char *what_arg, const std::source_location &loc
 {
     _file = location.file_name();
     _line = location.line();
+    _location = location;
 }
 
-std::string VdkException::file()
+VdkException::VdkException( VdkException& e ):std::runtime_error(e.what())
 {
-    return _file;
+    _line = e._line;
+    _file = e._file;
+    _location = e._location;
 }
 
-int VdkException::line()
-{
-    return _line;
-}
 
 // Metodos para clases de error mas especificas
 
 BadLuaFormat::BadLuaFormat(const char *what_arg, const std::source_location &location)
-    : VdkException(what_arg)
+    : VdkException(what_arg,location)
 {
 }
 
 FatalVdkError::FatalVdkError(const char *what_arg, const std::source_location &location)
-    : VdkException(what_arg)
+    : VdkException(what_arg,location)
 {
 }
 

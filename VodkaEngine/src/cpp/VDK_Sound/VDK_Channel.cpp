@@ -17,7 +17,7 @@ vdk_sound::VDK_Channel::VDK_Channel(FMOD::Channel *ch) : _ch(ch)
 
 vdk_sound::VDK_Channel::~VDK_Channel()
 {
-    
+    _ch = nullptr;
 }
 
 VDK_API void vdk_sound::VDK_Channel::pauseChannel(bool paused)

@@ -19,7 +19,6 @@ class EngineCore;
 
 }
 
-
 namespace vdk_EC {
 
 
@@ -43,7 +42,7 @@ public:
 	* 
 	* coste: O(n) siendo n el numero de componentes en el GameObject
 	*/
-	std::vector<Component*> getAllComponents();
+	VDK_API std::vector<Component*> getAllComponents();
 
 
 	//TEMPLATES PARA COMPONENTES
@@ -123,10 +122,10 @@ public:
 	inline void setActive(bool b);
 
 	/**
-    * @brief cambia el estado de activacion en jerarquía del GameObject
+    * @brief cambia el estado de activacion en jerarquï¿½a del GameObject
     *
     * Puede llamar a onEnable()/onDisable() de sus componentes
-    * Cambia el estado de activacion en jerarquía de los hijos de este GameObject (si los tiene)
+    * Cambia el estado de activacion en jerarquï¿½a de los hijos de este GameObject (si los tiene)
     */
 	inline void setActiveInHierarchy(bool b);
 
@@ -140,7 +139,18 @@ public:
 	*/
 	inline bool isActiveInHierarchy() const { return _activeInHierarchy; }
 
-private:
+	/**
+	* @brief devuelve el nombre de la escena en la que esta el GameObject
+	*/
+	VDK_API const std::string &getSceneUid() const;
+
+
+	/**
+	* @brief devuelve el GameObject correspondiente al id indicado en la misma escena del GameObject actual
+	*/
+	VDK_API GameObject *const findObjectByUid(uid_t id) const;
+
+    private:
 
 	//constructor y destructor privados para que solo el scene los pueda crear y destruir
 
