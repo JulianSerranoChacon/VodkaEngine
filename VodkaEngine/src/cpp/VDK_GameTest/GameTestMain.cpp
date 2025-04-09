@@ -47,4 +47,10 @@ void registerComponents()
     // Escape
     input->addAction(vdk_input::Action::eActionType::BUTTON, "Esc");
     input->bindAction(SDL_SCANCODE_ESCAPE, "Esc");
+
+
+    //cambiar de escena
+    input->addAction(vdk_input::Action::eActionType::BUTTON, "ChangeScene");
+    input->bindAction(SDL_SCANCODE_C, "ChangeScene");
+
 }

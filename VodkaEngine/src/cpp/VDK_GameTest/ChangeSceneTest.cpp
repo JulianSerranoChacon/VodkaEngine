@@ -15,14 +15,12 @@ void ChangeSceneTest::update()
 
 void ChangeSceneTest::onEnable()
 {
-    //changeSceneActionIt = vdk_input::InputManager::getInstance()
-      //  ->getAction("changeScene")
-       // ->suscribe(std::bind(&ChangeSceneTest::changeScene, this, std::placeholders::_1));
+    bindInputActionToFunc("ChangeScene", &ChangeSceneTest::changeScene, this);
 }
 
 void ChangeSceneTest::onDisable()
 {
-    //vdk_input::InputManager::getInstance()->getAction("changeScene")->unsuscribe(changeSceneActionIt);
+    unbindInputActionToFunc("ChangeScene", &ChangeSceneTest::changeScene, this);
 }
 
 void ChangeSceneTest::changeScene(const vdk_input::Action::ActionContext& context)

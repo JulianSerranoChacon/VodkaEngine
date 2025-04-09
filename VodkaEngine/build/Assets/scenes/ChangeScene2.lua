@@ -21,27 +21,92 @@ Scene = {
                     isEnable = true,
                     id = 1,
                     initializationVariables = {
-                        { name = "nearClipDistance", value = 5, type0="int"},
+                        { name = "nearClipDistance", value = 1, type0="int"},
                         { name = "farClipDistance", value = 999999, type0="int"},
                         { name = "fov", value = 70, type0="int"}
                     }
                 },
                 {
-                    className = "class PlayerMovement",
+                    className = "class vdk_physics::Collider",
                     isEnable = true,
                     id = 2,
                     initializationVariables = {
-                        { name = "movementSpeed", value = 1, type0="float"},
-                        { name = "jumpStrength", value = 1, type0="float"}
+                        trigger = {name = "isTrigger", value = false, type0 = "bool"},
+
+                        shape = {
+                            name = "shapeData", 
+                            value = { 
+                                {name = "type", value = 0, type0 = "int"},
+                                {name = "hx", value = 3, type0 = "float"},
+                                {name = "hy", value = 5, type0 = "float"},
+                                {name = "hz", value = 3, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },           
+                        
+                        material = {
+                            name = "materialData", 
+                            value = { 
+                                {name = "staticFriction", value = 0, type0 = "float"},
+                                {name = "dynamicFriction", value = 0, type0 = "float"},
+                                {name = "restitution", value = 0, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },
+                        int = {name = "collisionLayer", value = 1, type0 = "int"}
+                    }
+                },
+                {
+                    className = "class vdk_physics::RigidBody",
+                    isEnable = true,
+                    id = 3, 
+    
+                    initializationVariables = {
+                        
+                        float = {name = "mass", value = 10.0, type0 = "float"},
+                        int = {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        canUseDamping = {name = "useDamping", value = false, type0 = "bool"},
+                        damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
+                    }
+                },
+                {
+                    className = "class PlayerMovement",
+                    isEnable = true,
+                    id = 4,
+                    initializationVariables = {
+                        { name = "movementSpeed", value = 100, type0="float"},
+                        { name = "jumpStrength", value = 10, type0="float"}
                     }
                 },
                 {
                     className = "class PlayerCamera",
                     isEnable = true,
-                    id = 3,
+                    id = 5,
                     initializationVariables = {
                         { name = "sensitivityX", value = 0.3, type0="float"}
                     }
+                },
+                {
+                    className = "class PlayerShoot",
+                    isEnable = true,
+                    id = 6,
+                    initializationVariables = {
+                        
+                    }
+                },
+                {
+                    className = "class vdk_basic_components::AudioListener",
+                    isEnable = true,
+                    id = 7,
+                    initializationVariables = {
+
+                    }
+                },
+                {
+                    className = "class ChangeSceneTest",
+                    isEnable = true,
+                    id = 8,
+                    initializationVariables = { }
                 }
             }
         },
@@ -55,8 +120,8 @@ Scene = {
                     isEnable = true,
                     id = 10,
                     initializationVariables = {
-                        { name = "position", value = {0.0, 0.0, 0.0}, type0 = "vector", type1= "float" },
-                        { name = "scale", value = {10.0, 10.0, 10.0}, type0 = "vector", type1= "float" }
+                        { name = "position", value = {0.0, -5.0, 0.0}, type0 = "vector", type1= "float" },
+                        { name = "scale", value = {50.0, 1.0, 50.0}, type0 = "vector", type1= "float" }
                     }
                 },
                 {
@@ -64,8 +129,50 @@ Scene = {
                     isEnable = true,
                     id = 11, --Identificador unico componente
                     initializationVariables = {
-                        {name = "mesh", value = "cube.mesh", type0="string"},
-                        {name = "material", value = "Rojo", type0="string"}
+                        {name = "mesh", value = "Cube.mesh", type0="string"}
+                    }
+                },
+                {
+                    className = "class vdk_physics::Collider",
+                    isEnable = true,
+                    id = 12,
+                    initializationVariables = {
+                        trigger = {name = "isTrigger", value = false, type0 = "bool"},
+
+                        shape = {
+                            name = "shapeData", 
+                            value = { 
+                                {name = "type", value = 0, type0 = "int"},
+                                {name = "hx", value = 50, type0 = "float"},
+                                {name = "hy", value = 1, type0 = "float"},
+                                {name = "hz", value = 50, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },           
+                        
+                        material = {
+                            name = "materialData", 
+                            value = { 
+                                {name = "staticFriction", value = 1, type0 = "float"},
+                                {name = "dynamicFriction", value = 1, type0 = "float"},
+                                {name = "restitution", value = 0, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },
+                        int = {name = "collisionLayer", value = 1, type0 = "int"}
+                    }
+                },
+                {
+                    className = "class vdk_physics::RigidBody",
+                    isEnable = true,
+                    id = 13, 
+
+                    initializationVariables = {
+                        
+                        float = {name = "mass", value = 1.0, type0 = "float"},
+                        int = {name = "myBodyType", value = 1, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
+                        damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
                     }
                 }
             }
@@ -81,7 +188,7 @@ Scene = {
                     isEnable = true,
                     id = 20,
                     initializationVariables = {
-                        { name = "position", value = {0.0, 0.0, 0.0}, type0 = "vector", type1= "float" },
+                        { name = "position", value = {0.0, 5.0, 0.0}, type0 = "vector", type1= "float" },
                         { name = "scale", value = {1.0, 1.0, 1.0}, type0 = "vector", type1= "float" }
                     }
                 },
@@ -90,8 +197,72 @@ Scene = {
                     isEnable = true,
                     id = 21, --Identificador unico componente
                     initializationVariables = {
-                        {name = "mesh", value = "Minion.mesh", type0="string"},
+                        {name = "mesh", value = "Sinbad.mesh", type0="string"},
                         {name = "material", value = "Rojo", type0="string"}
+                    }
+                },
+                {
+                    className = "class vdk_physics::Collider",
+                    isEnable = true,
+                    id = 22,
+                    initializationVariables = {
+                        trigger = {name = "isTrigger", value = false, type0 = "bool"},
+
+                        shape = {
+                            name = "shapeData", 
+                            value = { 
+                                {name = "type", value = 0, type0 = "int"},
+                                {name = "hx", value = 3, type0 = "float"},
+                                {name = "hy", value = 5, type0 = "float"},
+                                {name = "hz", value = 3, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },           
+                        
+                        material = {
+                            name = "materialData", 
+                            value = { 
+                                {name = "staticFriction", value = 1, type0 = "float"},
+                                {name = "dynamicFriction", value = 1, type0 = "float"},
+                                {name = "restitution", value = 0, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },
+                        int = {name = "collisionLayer", value = 1, type0 = "int"}
+                    }
+                },
+                {
+                    className = "class vdk_physics::RigidBody",
+                    isEnable = true,
+                    id = 23, 
+    
+                    initializationVariables = {
+                        {name = "mass", value = 1.0, type0 = "float"},
+                        {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        {name = "useDamping", value = true, type0 = "bool"},
+                        {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
+                    }
+                },
+                {
+                    className = "class SinbadTestDance",
+                    isEnable = true,
+                    id = 24,
+                    initializationVariables = {
+                    }
+                },
+                {
+                    className = "class vdk_basic_components::SoundEmitter",
+                    isEnable = true,
+                    id = 25,
+                    initializationVariables = {
+                        {name = "path", value = "Assets/sonidos/iceCreamTruck.wav", type0 = "string"},
+                        {name = "sId", value = "0", type0 = "string"},
+                        {name = "minDis", value = 1, type0 = "float"},
+                        {name = "maxDis", value = 100, type0 = "float"},
+                        {name = "sGroup", value = 0, type0 = "int"},
+                        {name = "paused", value = false, type0 = "bool"},
+                        {name = "loops", value = true, type0 = "bool"},
+                        {name = "playOnAwake", value = true, type0 = "bool"}
                     }
                 }
             }
@@ -128,19 +299,7 @@ Scene = {
             }
         }
     },
-
-    
-
     Prefabs = {
 
-        MyPrefab = {
-
-            name = "MyPrefab",
-            id = 3 --Habria que hardcodear el id, no creo
-            
-        }
-
     }
-    
-
 }
