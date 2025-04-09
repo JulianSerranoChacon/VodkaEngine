@@ -8,7 +8,7 @@ namespace vdk_EC
 {
 	const std::string& GameObject::getSceneUid() const
 	{
-		return _scene->_name;
+		return _scene->_name.value();
 	}
 
 	VDK_API GameObject* const GameObject::findObjectByUid(uid_t id) const

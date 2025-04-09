@@ -388,7 +388,7 @@ void EngineCore::loadScene(const std::string& sceneName)
 		scene->_name = sceneName;
 	
 	
-		vdk_physics::PhysicsManager::getInstance()->createPhysicScene( scene->_name );
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene( scene->_name.value() );
 	
 		//llamamos al initSerialized fields de los componentes
 		sceneCreator->initializeScene();
@@ -445,6 +445,8 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
         }
 
         //en cualquier caso, inicializamos los componentes e insertamos la escena 
+		
+
 
         //llamar al awake/start/onEnable de todos los componentes de la escena
         awakeComponentsInScene(newScene);
@@ -909,7 +911,7 @@ void EngineCore::updatePositionsBeforeFixedUpdate()
 {
 
 	// actualizar posiciones de rigidbodies
-	for (auto& it : _scenes) {
+	for (auto& it : _activeScenes) {
 
 		//TODO: recorrer tambien los inactivos?
 
@@ -924,12 +926,14 @@ void EngineCore::updatePositionsBeforeFixedUpdate()
 			}
 		}
 	}
+
+	//TODO: agregar _persistentScene
 }
 
 void EngineCore::updatePositionsAfterFixedUpdate()
 {
 	// actualizar posiciones de transforms
-	for (auto& it : _scenes) {
+	for (auto& it : _activeScenes) {
 
 		//TODO: recorrer tambien los inactivos?
 
@@ -944,10 +948,17 @@ void EngineCore::updatePositionsAfterFixedUpdate()
 			}
 		}
 	}
+
+	//TODO: agregar _persistentScene
+
 }
 
 void EngineCore::pollPhysicsEvents()
 {
+	//TODO: agregar _persistentScene
+
+
+
 	//obtener el buffer de colisiones
 	auto& collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
 
@@ -961,8 +972,8 @@ void EngineCore::pollPhysicsEvents()
 		//TODO: control de errores en los accesos
 
 		//obtener los 2 objetos involucrados en la colision
-		vdk_EC::GameObject* const gameObjectA = _scenes.at( coll.sceneId )->_gameObjectList.at( coll.objectUid );
-		vdk_EC::GameObject* const gameObjectB = _scenes.at( coll.sceneId )->_gameObjectList.at( coll.otherUid );
+		vdk_EC::GameObject* const gameObjectA = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.objectUid );
+		vdk_EC::GameObject* const gameObjectB = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.otherUid );
 
 
 		//obtener la info de la colision para cada objeto

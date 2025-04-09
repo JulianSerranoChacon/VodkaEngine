@@ -47,10 +47,14 @@ void PlayerMovement::awake()
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
     _rigidBody = getGameObject()->getComponent<vdk_physics::RigidBody>();
 
-    _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::X);
-    _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Y);
-    _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Z);
+    if (_rigidBody != nullptr) {
 
+
+        _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::X);
+        _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Y);
+        _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Z);
+
+    }
     _grounded = false;
 }
 

@@ -48,7 +48,51 @@ Scene = {
                     isEnable = true,
                     id = 4,
                     initializationVariables = { }
+                },
+                {
+                    className = "class vdk_physics::Collider",
+                    isEnable = true,
+                    id = 6,
+                    initializationVariables = {
+                        trigger = {name = "isTrigger", value = false, type0 = "bool"},
+
+                        shape = {
+                            name = "shapeData", 
+                            value = { 
+                                {name = "type", value = 0, type0 = "int"},
+                                {name = "hx", value = 3, type0 = "float"},
+                                {name = "hy", value = 5, type0 = "float"},
+                                {name = "hz", value = 3, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },           
+                        
+                        material = {
+                            name = "materialData", 
+                            value = { 
+                                {name = "staticFriction", value = 0, type0 = "float"},
+                                {name = "dynamicFriction", value = 0, type0 = "float"},
+                                {name = "restitution", value = 0, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },
+                        int = {name = "collisionLayer", value = 1, type0 = "int"}
+                    }
+                },
+                {
+                    className = "class vdk_physics::RigidBody",
+                    isEnable = true,
+                    id = 5, 
+    
+                    initializationVariables = {
+                        
+                        float = {name = "mass", value = 10.0, type0 = "float"},
+                        int = {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        canUseDamping = {name = "useDamping", value = false, type0 = "bool"},
+                        damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
+                    }
                 }
+                
             }
         },
         {
@@ -72,6 +116,49 @@ Scene = {
                     initializationVariables = {
                         {name = "mesh", value = "cube.mesh", type0="string"},
                         {name = "material", value = "Rojo", type0="string"}
+                    }
+                },
+                {
+                    className = "class vdk_physics::Collider",
+                    isEnable = true,
+                    id = 12,
+                    initializationVariables = {
+                        trigger = {name = "isTrigger", value = false, type0 = "bool"},
+
+                        shape = {
+                            name = "shapeData", 
+                            value = { 
+                                {name = "type", value = 0, type0 = "int"},
+                                {name = "hx", value = 50, type0 = "float"},
+                                {name = "hy", value = 1, type0 = "float"},
+                                {name = "hz", value = 50, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },           
+                        
+                        material = {
+                            name = "materialData", 
+                            value = { 
+                                {name = "staticFriction", value = 1, type0 = "float"},
+                                {name = "dynamicFriction", value = 1, type0 = "float"},
+                                {name = "restitution", value = 0, type0 = "float"}
+                            }, 
+                            type0 = "struct"
+                        },
+                        int = {name = "collisionLayer", value = 1, type0 = "int"}
+                    }
+                },
+                {
+                    className = "class vdk_physics::RigidBody",
+                    isEnable = true,
+                    id = 13, 
+
+                    initializationVariables = {
+                        
+                        float = {name = "mass", value = 1.0, type0 = "float"},
+                        int = {name = "myBodyType", value = 1, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
+                        canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
+                        damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
                     }
                 }
             }
