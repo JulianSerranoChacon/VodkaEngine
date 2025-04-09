@@ -98,11 +98,8 @@ void EngineCore::initModules()
 	{
 
 		// INIT RENDER
-		if (vdk_render::RenderManager::getInstance() == nullptr)
-		{
-			vdk_render::RenderManager::init(); // lo inicializamos (se inicializa en la cnstructora
-			// claro)
-		}
+		vdk_render::RenderManager::init(); 
+
 		_renderManager = vdk_render::RenderManager::getInstance();
 
 		auto window = vdk_render::RenderManager::getInstance()->getWindow();

@@ -41,11 +41,11 @@ VDK_API void RenderManager::init()
 	{
 		try {
 
-		vdk_debug::log( "Inicializando Modulo de Render..." );
-		instance = new RenderManager();
-		vdk_debug::log( "Modulo de Render inicializado" );
+			vdk_debug::log( "Inicializando Modulo de Render..." );
+			instance = new RenderManager();
+			vdk_debug::log( "Modulo de Render inicializado" );
 		}
-		catch(...){
+		catch (...) {
 			throw;
 		}
 	}
@@ -98,65 +98,73 @@ RenderManager::~RenderManager()
 
 void RenderManager::initRender()
 {
-	Ogre::NameValuePairList params;
-
-	// root = Ogre::Root::getSingletonPtr();
-
-	_root = new Ogre::Root( "Assets/plugins.cfg" );
-
-	// OPENGL3
-	_renderSystem = _root->getRenderSystemByName( "OpenGL 3+ Rendering Subsystem" );
-
-	// Si no se encuentra openGL3, intentamos con D3D11
-	if (!_renderSystem)
+	try
 	{
 
-		// intentamos con DIRECT3D11
-		_renderSystem = _root->getRenderSystemByName( "Direct3D11 Rendering Subsystem" );
+		Ogre::NameValuePairList params;
 
+		// root = Ogre::Root::getSingletonPtr();
+
+		_root = new Ogre::Root( "Assets/plugins.cfg" );
+
+		// OPENGL3
+		_renderSystem = _root->getRenderSystemByName( "OpenGL 3+ Rendering Subsystem" );
+
+		// Si no se encuentra openGL3, intentamos con D3D11
 		if (!_renderSystem)
 		{
-			throw vdk_Utils::VdkException("Error: Render System no encontrado. Revisa la ubicacion de la libreria de renderizado");
+
+			// intentamos con DIRECT3D11
+			_renderSystem = _root->getRenderSystemByName( "Direct3D11 Rendering Subsystem" );
+
+			if (!_renderSystem)
+			{
+				throw vdk_Utils::VdkException( "Error: Render System no encontrado. Revisa la ubicacion de la libreria de renderizado" );
+			}
 		}
+
+		_root->setRenderSystem( _renderSystem );
+		_root->initialise( false );
+
+		_mainWindow = new Window( "Game", 300, 300, 1080, 720 );
+		params["FSAA"] = "4";     // Anti-aliasing
+		params["vsync"] = "true"; // Sincronizacion vertical
+
+		if (_mainWindow->_windowHandler)
+		{
+			params["externalWindowHandle"] = std::to_string( (size_t)_mainWindow->_windowHandler );
+		}
+
+		WindowInfo& info = _mainWindow->_winInfo;
+
+		_mainOgreWindow = _root->createRenderWindow( info.title, info.width, info.height, false, &params );
+		if (!_mainOgreWindow)
+		{
+			vdk_debug::error( "Error: No se pudo crear la ventana" );
+		}
+		_mainWindow->_ogreWindow = _mainOgreWindow;
+
+		_sceneManager = _root->createSceneManager();
+
+		// shaders
+		Ogre::RTShader::ShaderGenerator::initialize();
+		Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
+
+		// Si no hay carpeta para los shaders, se crea (el m�todo hace el check solo)
+		std::filesystem::create_directories( "../tmp/ShaderCache" );
+		shadergen->setShaderCachePath( "../tmp/ShaderCache" );
+		shadergen->addSceneManager( _sceneManager );
+
+		// Listener para los shaders. Se encarga de resolver los shaders al no especificarlos
+		_listener = new SGTechniqueResolverListener( shadergen );
+		Ogre::MaterialManager::getSingleton().addListener( _listener );
+
+		initResourceGroups();
 	}
-
-	_root->setRenderSystem( _renderSystem );
-	_root->initialise( false );
-
-	_mainWindow = new Window( "Game", 300, 300, 1080, 720 );
-	params["FSAA"] = "4";     // Anti-aliasing
-	params["vsync"] = "true"; // Sincronizacion vertical
-
-	if (_mainWindow->_windowHandler)
+	catch (const Ogre::Exception& e)
 	{
-		params["externalWindowHandle"] = std::to_string( (size_t)_mainWindow->_windowHandler );
+		throw vdk_Utils::VdkException( e.getDescription().c_str() );
 	}
-
-	WindowInfo& info = _mainWindow->_winInfo;
-
-	_mainOgreWindow = _root->createRenderWindow( info.title, info.width, info.height, false, &params );
-	if (!_mainOgreWindow)
-	{
-		vdk_debug::error( "Error: No se pudo crear la ventana" );
-	}
-	_mainWindow->_ogreWindow = _mainOgreWindow;
-
-	_sceneManager = _root->createSceneManager();
-
-	// shaders
-	Ogre::RTShader::ShaderGenerator::initialize();
-	Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
-
-	// Si no hay carpeta para los shaders, se crea (el m�todo hace el check solo)
-	std::filesystem::create_directories( "../tmp/ShaderCache" );
-	shadergen->setShaderCachePath( "../tmp/ShaderCache" );
-	shadergen->addSceneManager( _sceneManager );
-
-	// Listener para los shaders. Se encarga de resolver los shaders al no especificarlos
-	_listener = new SGTechniqueResolverListener( shadergen );
-	Ogre::MaterialManager::getSingleton().addListener( _listener );
-
-	initResourceGroups();
 }
 
 
