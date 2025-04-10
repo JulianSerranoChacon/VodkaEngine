@@ -199,7 +199,7 @@ physx::PxFilterFlags customFilterShader( physx::PxFilterObjectAttributes attribu
 		return physx::PxFilterFlag::eDEFAULT;
 	}
 
-	pairFlags = physx::PxPairFlag::eCONTACT_DEFAULT;
+	pairFlags = physx::PxPairFlag::eCONTACT_DEFAULT | physx::PxPairFlag::eNOTIFY_TOUCH_FOUND | physx::PxPairFlag::eNOTIFY_TOUCH_LOST;
 	return physx::PxFilterFlag::eDEFAULT;
 }
 
