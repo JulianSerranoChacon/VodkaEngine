@@ -198,6 +198,12 @@ private:
 	//GameObject* instantiate(GameObject* original, Vecktor position, Katernion rotation);
 
 
+	VDK_API GameObject* removeGameOjectFromList(uid_t _uid);
+
+
+	VDK_API void addGameOjectToList(GameObject* gameObject);
+
+
 
 
 #pragma endregion

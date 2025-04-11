@@ -11,6 +11,10 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
 
 void ChangeSceneTest::update()
 {
+    if (changedScene) {
+        vdk_debug::log("aaaaaaaa");
+
+    }
 }
 
 void ChangeSceneTest::onEnable()
@@ -34,6 +38,7 @@ void ChangeSceneTest::changeScene(const vdk_input::Action::ActionContext& contex
 
 
         vdk_main::SceneManager::changeGameObjectScene(getGameObject());
+        changedScene = true;
 
     }
 

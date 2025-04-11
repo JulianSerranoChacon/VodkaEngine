@@ -874,12 +874,12 @@ void EngineCore::refreshScenes()
 
 		//quitar el objeto de la escena original
 
-		originalScene;
+		GameObject* gameObject = originalScene->removeGameOjectFromList(uid);
 
 
 		//agregarlo a la escena nueva
 
-		newScene;
+		newScene->addGameOjectToList(gameObject);
 	}
 
 

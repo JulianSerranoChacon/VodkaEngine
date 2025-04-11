@@ -579,6 +579,75 @@ namespace vdk_EC {
 		return copy;
 	}
 
+	GameObject* Scene::removeGameOjectFromList(uid_t _uid)
+	{
+		//TODO: hacerlo recursivo con toda la jerarquia
+		
+		auto gameObjectit = _gameObjectList.find(_uid);
+		
+		GameObject* gameObject = gameObjectit->second;
+
+		_gameObjectList.erase(gameObjectit);
+
+		for (auto& comp : gameObject->_components) {
+
+			//obtenemos el tipo/grupo de componentes al que pertenece este componente
+			std::string typeName = comp.first;
+
+			CompType compType = getCompType(typeName);
+			uid_t compUID = comp.second->_uid;
+
+
+			CompTypeData& compData = getCompTypeData(compType);
+
+
+			compData.enabledComponents.erase({ compUID });
+			compData.disabledComponents.erase({ compUID });
+
+			auto it = std::find(compData.newComponents.begin(), compData.newComponents.end(), comp.second);
+			if (it !=  compData.newComponents.end()) {
+				compData.newComponents.erase(it);
+			}
+		}
+
+
+
+		return gameObject;
+	}
+
+	void Scene::addGameOjectToList(GameObject* gameObject)
+	{
+		//TODO: hacerlo recursivo con toda la jerarquia
+
+
+		_gameObjectList.insert({gameObject->getUID(),gameObject});
+
+
+		for (auto& comp : gameObject->_components) {
+
+			std::string typeName = comp.first;
+
+			CompType compType = getCompType(typeName);
+			uid_t compUID = comp.second->_uid; 
+
+
+			CompTypeData& compData = getCompTypeData(compType); 
+
+
+			if (comp.second->_enabled && gameObject->isActive() && gameObject->isActiveInHierarchy()) {
+				compData.enabledComponents.insert({compUID,comp.second});
+			}
+			else {
+				compData.disabledComponents.insert({compUID,comp.second});
+			}
+
+		}
+
+
+
+
+	}
+
 
 #pragma endregion
 
