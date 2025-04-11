@@ -880,6 +880,11 @@ void EngineCore::refreshScenes()
 		//agregarlo a la escena nueva
 
 		newScene->addGameOjectToList(gameObject);
+
+
+		//settearle la nueva escena al gameObject
+		gameObject->_scene = newScene;
+
 	}
 
 
