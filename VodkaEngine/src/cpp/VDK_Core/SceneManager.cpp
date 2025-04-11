@@ -45,7 +45,7 @@ void SceneManager::desactiveScene(const std::string& sceneName)
 #pragma region Metodos de cambio de objetos entre escenas
 
 
-void SceneManager::changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::string& newSceneName)
+void SceneManager::changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::optional<std::string>& newSceneName)
 {
 	_engineCore->changeGameObjectScene(gameObject, newSceneName);
 }

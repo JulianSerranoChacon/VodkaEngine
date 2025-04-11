@@ -152,7 +152,7 @@ private:
 #pragma region Cambio de objetos entre escenas
 
 
-	void changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::string& newSceneName);
+	void changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::optional<std::string>& newSceneName = std::nullopt);
 
 	void setPersistent(vdk_EC::GameObject* gameObject);
 
@@ -213,6 +213,8 @@ private:
 	* @brief se encarga de eliminar escenas activas y activar escenas nuevas
 	*/
 	void refreshScenes();
+
+
 
 	//INICIALIZACION DE ESCENAS
 

@@ -33,13 +33,7 @@ void CameraComponent::initSerializedFields(
 {
     Ogre::SceneManager *sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
 
-
-    try {
-        _cam = sceneManager->getCamera(getValue<std::string>(map, "cameraName"));
-    }
-    catch (Ogre::Exception& e) {
-        _cam = sceneManager->createCamera(getValue<std::string>(map,"cameraName"));
-    }
+    _cam = sceneManager->createCamera(getValue<std::string>(map,"cameraName"));
 
     auto iterator = map.find("nearClipDistance");
     if(iterator != map.end())
