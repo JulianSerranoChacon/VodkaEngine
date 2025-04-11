@@ -115,16 +115,28 @@ var NAVTREE =
         [ "<strong>2.5-Edición/Creación de escenas:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md82", null ],
         [ "<strong>6-Creación de build/instalador:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md83", null ],
         [ "<strong>7-Otros apuntes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md84", null ],
-        [ "<strong>8-Creacion y cargado de Componentes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md85", null ]
+        [ "<strong>8-Creacion y cargado de Componentes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md85", null ],
+        [ "<strong>9-Creacion y cargado de Componentes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md86", null ]
       ] ],
-      [ "Cómo exportar de Blender a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md86", null ],
-      [ "Cómo exportar de Unity a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md87", null ],
-      [ "Como gestionar el input", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md88", [
-        [ "Registro de aciones y asociacion a botones", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md89", null ],
-        [ "Suscripcion a acciones", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md90", null ]
+      [ "Declaracion de GameObjects", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md87", null ],
+      [ "Declaracion de Componentes", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md88", [
+        [ "Creacion de un Componente", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md89", null ],
+        [ "Variables de un Componente", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md90", [
+          [ "Variables de Tipo Basico", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md91", null ],
+          [ "Variables de Tipos Indexados (vector, list, stack...)", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md92", null ],
+          [ "Variables de Tipos Key/Value (map, unordered_map)", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md93", null ],
+          [ "Variables de Tipos Struct", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md94", null ]
+        ] ],
+        [ "Uso de un componente", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md95", null ]
       ] ],
-      [ "<strong>3-Deployment</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md91", null ],
-      [ "<strong>4-Modulo gameTest</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md92", null ]
+      [ "Cómo exportar de Blender a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md96", null ],
+      [ "Cómo exportar de Unity a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md97", null ],
+      [ "Como gestionar el input", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md98", [
+        [ "Registro de aciones y asociacion a botones", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md99", null ],
+        [ "Suscripcion a acciones", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md100", null ]
+      ] ],
+      [ "<strong>3-Deployment</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md101", null ],
+      [ "<strong>4-Modulo gameTest</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md102", null ]
     ] ],
     [ "Módulos", "modules.html", "modules" ],
     [ "Miembros del Namespace ", "namespacemembers.html", [
@@ -152,7 +164,7 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a6f7cea7381e843e2ee0338b4a92b0d43",
-"db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a5b54f49bd3fd03eee682575ba830cf99"
+"db/da8/classvdk__EC_1_1Component_1_1Reference.html#aa4d131630c367849e659dcc24194a1cb"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';
