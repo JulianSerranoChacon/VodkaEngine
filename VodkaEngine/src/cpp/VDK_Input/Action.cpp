@@ -28,9 +28,13 @@ void vdk_input::Action::processEvent(const SDL_Event &ev)
 
 void vdk_input::Action::updateCalls()
 {
-    for(auto &call : _suscribedFunctions)
+    auto it = _suscribedFunctions.begin();
+    int size = _suscribedFunctions.size();
+    int i = 0;
+    for(i;i<size;i++)
     {
-        call.first(_status);
+        (*it).first(_status);
+        ++it;
     }
     if(const StickStatus *st = std::get_if<StickStatus>(&_status.stick))
     {
