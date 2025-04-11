@@ -21,8 +21,8 @@ Scene = {
                     isEnable = true,
                     id = 1,
                     initializationVariables = {
-                        { name = "nearClipDistance", value = 1, type0="int"},
-                        { name = "farClipDistance", value = 999999, type0="int"},
+                        { name = "nearClipDistance", value = 0.1, type0="float"},
+                        { name = "farClipDistance", value = 50000, type0="float"},
                         { name = "fov", value = 70, type0="int"}
                     }
                 },
@@ -174,7 +174,7 @@ Scene = {
                     isEnable = true,
                     id = 14,
                     initializationVariables = {
-                        { name = "position", value = {-34.0, 5.0, 2.0}, type0 = "vector", type1= "float" },
+                        { name = "position", value = {0, 5.0,1.0}, type0 = "vector", type1= "float" },
                         { name = "scale", value = {1.0, 1.0, 1.0}, type0 = "vector", type1= "float" }
                     }
                 },
@@ -199,8 +199,8 @@ Scene = {
                     isEnable = true,
                     id = 16,
                     initializationVariables = {
-                        { name = "position", value = {500.0, 5.0, 0.0}, type0 = "vector", type1= "float" },
-                        { name = "scale", value = {3.0, 3.0, .5}, type0 = "vector", type1= "float" }
+                        { name = "position", value = {0, 5.0, 0.0}, type0 = "vector", type1= "float" },
+                        { name = "scale", value = {1.0, 1.0, .5}, type0 = "vector", type1= "float" }
                     }
                 },
                 {

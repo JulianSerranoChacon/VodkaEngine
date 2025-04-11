@@ -66,8 +66,6 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
 
 		Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
 		_node->setScale(scaleVec.x, scaleVec.y, scaleVec.z);
-
-		_node->setPosition(posVec.x, posVec.y, posVec.z);
             
         _node->setOrientation(
             vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));

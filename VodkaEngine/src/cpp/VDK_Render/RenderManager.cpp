@@ -124,9 +124,10 @@ void RenderManager::initRender()
 		_root->setRenderSystem( _renderSystem );
 		_root->initialise( false );
 
-		_mainWindow = new Window( "Game", 300, 300, 1080, 720 );
+		_mainWindow = new Window( "Game", 300, 300, 1280, 720 );
 		params["FSAA"] = "4";     // Anti-aliasing
 		params["vsync"] = "true"; // Sincronizacion vertical
+		//params["border"] = "fixed";
 
 		if (_mainWindow->_windowHandler)
 		{
