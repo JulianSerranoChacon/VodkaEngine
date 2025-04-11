@@ -32,4 +32,8 @@ public class VDK_TestComponent : ComponentBase
     }
     public MyStruct myStructInstance;
 
+    public GameObject myGOReference;
+
+    public VDK_Light myComponentReference;
+
 }

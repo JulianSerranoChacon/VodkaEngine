@@ -8,7 +8,7 @@ public class ComponentBase : MonoBehaviour
 
     //VDK de la cual proviene dicho componente. La mayoria son vdk_basic_components, por lo que se pone por defecto.
     [SerializeField]
-    private string vdk_type = "vdk_basic_components";
+    protected string vdk_type = "vdk_basic_components";
 
     //Nombre de la clase del componente, esto incluye class + el modulo del que viene + nombre del Componente.
     private string _className;

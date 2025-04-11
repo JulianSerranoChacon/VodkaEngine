@@ -63,7 +63,6 @@ public class SaverManager
             foreach(ComponentBase comp in components)
             {
                 comp.initData(_idIndex);
-
                 _idIndex++;
             }
 
@@ -79,10 +78,13 @@ public class SaverManager
 
         sb.AppendLine("Scene = {");
         sb.AppendLine("    GameObjects = {");
-        
+
+        int i = 0;
+
         foreach(GameObject go in _sceneGameObjects)
         {
-            sb.AppendLine(addGameObjectInfo(go));
+            sb.AppendLine(addGameObjectInfo(go, i));
+            i++;
         }
 
         sb.AppendLine("    }");
@@ -95,7 +97,7 @@ public class SaverManager
     }
 
     //Anyade los datos iniciales de los GO y despues inicia la escritura de los datos de los componentes.
-    private static string addGameObjectInfo(GameObject go)
+    private static string addGameObjectInfo(GameObject go, int index)
     {
 
         StringBuilder sb = new StringBuilder();
@@ -110,21 +112,33 @@ public class SaverManager
 
         ComponentBase[] components = go.GetComponents<ComponentBase>();
 
+        int i = 0;
+
         //Recorrido de los componentes para la obtencion de la informacion especifica
         foreach (ComponentBase comp in components)
         {
-            sb.AppendLine(getComponentInfo(comp));
+            sb.AppendLine(getComponentInfo(comp, i, components.Length));
+            i++;
         }
 
         sb.AppendLine("            }");
-        sb.AppendLine("        }");
+
+        if(index == _sceneGameObjects.Length - 1)
+        {
+            sb.AppendLine("        }");
+        }
+        else
+        {
+            sb.AppendLine("        },");
+        }
+        
 
         return sb.ToString();
 
     }
 
     //Anyade la informacion de los componentes de un GO concreto
-    private static string getComponentInfo(ComponentBase comp)
+    private static string getComponentInfo(ComponentBase comp, int index, int lenght)
     {
 
         StringBuilder sb = new StringBuilder();
@@ -139,7 +153,16 @@ public class SaverManager
         //Escritura de la informacion de los datos de inicializacion
         sb.AppendLine(GetInitialitationValues(comp));
         sb.AppendLine("                   }");
-        sb.AppendLine("                }");
+
+        if(index == lenght - 1)
+        {
+            sb.AppendLine("                }");
+        }
+        else
+        {
+            sb.AppendLine("                },");
+        }
+        
 
         return sb.ToString();
 
