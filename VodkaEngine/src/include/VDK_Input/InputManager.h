@@ -141,7 +141,7 @@ public:
      * @return 
      */
     VDK_API void bindActionToFunc(const std::string &name,
-                                  const vdk_input::Action::ActionCall &func);
+                                  const vdk_input::Action::ActionCall &func, void* ins);
 
     /**
      * @brief Vincula una funcion a una accion para que la accion deje de llamar a la funcion
@@ -150,7 +150,7 @@ public:
      * @return 
      */
     VDK_API void unbindActionToFunc(const std::string &name,
-                                    const vdk_input::Action::ActionCall &func);
+                                    const vdk_input::Action::ActionCall &func, void* ins);
 
     /**
      * @brief Determina y enlaza las teclas que se usaran para procesar el teclado como si fuera un
@@ -207,7 +207,7 @@ private:
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar
 */
-#define bindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->bindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1))
+#define bindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->bindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1),context)
 
 /**
 @brief Macro empleada para desasociar una funcion a una Accion determinada
@@ -215,7 +215,7 @@ private:
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar
 */
-#define unbindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->unbindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1))
+#define unbindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->unbindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1),context)
 } // namespace vdk_input
 
 #endif

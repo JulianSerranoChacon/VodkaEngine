@@ -163,7 +163,7 @@ public:
     /**
      * @brief Lista de ActionCall
      */
-    using ActionCallList = std::list<ActionCall>;
+    using ActionCallList = std::list<std::pair<ActionCall,void*>>;
 
     Action(eActionType type, std::string actionName);
 
@@ -184,13 +184,13 @@ public:
      * @brief anyade una funcion a la lista de callbacks
      * @param call Encapsulacion de la funcion a enlazar
      */
-    VDK_API void suscribe(ActionCall call);
+    VDK_API void suscribe(ActionCall call,void* ins);
 
     /**
      * @brief Elimina una funcion de la lista de callbacks
      * @param call Encapsulacion de la funcion
      */
-    VDK_API void unsuscribe(ActionCall call);
+    VDK_API void unsuscribe(ActionCall call, void* ins);
 
     /**
      * @brief Determina las teclas que se usaran para procesar el teclado como si fuera un joystick2D
@@ -212,6 +212,8 @@ private:
     void processControllerButton(SDL_ControllerButtonEvent &ev);
 
     void processControllerAxis(SDL_ControllerAxisEvent &ev);
+
+    bool isTheSameFunction(ActionCallList::iterator,ActionCall,void*);
 
     /**
      * @brief inica si debe actualizar sus callbacks este frame
