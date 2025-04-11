@@ -1,7 +1,6 @@
 #include "Action.h"
 #include <algorithm>
 #include "DebugMain.h"
-
 vdk_input::Action::Action(eActionType type, std::string actionName)
 {
     _active = true;
@@ -30,7 +29,7 @@ void vdk_input::Action::updateCalls()
 {
     for(auto &call : _suscribedFunctions)
     {
-        call.first(_status);
+        call(_status);
     }
     if(const StickStatus *st = std::get_if<StickStatus>(&_status.stick))
     {
@@ -39,31 +38,34 @@ void vdk_input::Action::updateCalls()
     _toUpdate = false;
 }
 
-void vdk_input::Action::suscribe(ActionCall call,void* ins)
+void vdk_input::Action::suscribe(ActionCall call)
 {
     auto it = _suscribedFunctions.begin();
 
     //Buscamos si la funcion ya esta asociada a la accion
     while(!_suscribedFunctions.empty() && it != _suscribedFunctions.end() &&
-          !isTheSameFunction(it,call,ins))
+          (*it).target<void (*)(const ActionContext &)>() !=
+              call.target<void (*)(const ActionContext &)>())
     {
         ++it;
     }
+
     //Si ya esta la funcion suscrita a la accion
     if(!_suscribedFunctions.empty() && it != _suscribedFunctions.end())
     {
-        vdk_debug::warning("Funcion "+ std::string((*it).first.target_type().name()) + " ya suscrita a esta accion");
+        vdk_debug::warning("Funcion ya suscrita a esta accion");
     }
     else {
-        _suscribedFunctions.push_back({call,ins});
+        _suscribedFunctions.push_back(call);
     }
 }
 
-void vdk_input::Action::unsuscribe( ActionCall call, void* ins ) {
+void vdk_input::Action::unsuscribe( ActionCall call ) {
     auto it = _suscribedFunctions.begin();
     //buscamos la funcion
     while(!_suscribedFunctions.empty() && it != _suscribedFunctions.end() &&
-          !isTheSameFunction(it,call,ins))
+          (*it).target<void (*)(const ActionContext &)>() !=
+              call.target<void (*)(const ActionContext &)>())
     {
         ++it;
     }
@@ -268,10 +270,4 @@ void vdk_input::Action::processControllerAxis(SDL_ControllerAxisEvent &ev)
         default:
             break;
     }
-}
-
-bool vdk_input::Action::isTheSameFunction(ActionCallList::iterator it,ActionCall call, void* ins)
-{
-    return ((*it).first.target<void (*)(const ActionContext&)>() == call.target<void (*)(const ActionContext&)>() &&
-        (*it).second == ins);
 }
