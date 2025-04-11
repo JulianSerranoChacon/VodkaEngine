@@ -60,8 +60,13 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
             // lanzar excepcion o algo por favor
         }
 
-        _node->setPosition(
-            vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+
+		Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+		_node->setPosition(posVec.x, posVec.y, posVec.z);
+
+		Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
+		_node->setScale(scaleVec.x, scaleVec.y, scaleVec.z);
+            
         _node->setOrientation(
             vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
@@ -86,7 +91,8 @@ void RenderObject::update()
     //posiblemente lanzar una excepcion aqui
     if (_transform != nullptr)
     {
-        _node->setPosition(vdk_render::RenderManager::vektorToOgre( _transform->getAbsolutePosition()));
+		Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+		_node->setPosition(posVec.x, posVec.y, posVec.z);
         // al parecer pasandole a pelo peta, asi no peta
         Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
         _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);

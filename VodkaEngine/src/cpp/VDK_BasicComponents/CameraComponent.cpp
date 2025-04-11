@@ -37,13 +37,13 @@ void CameraComponent::initSerializedFields(
 
     auto iterator = map.find("nearClipDistance");
     if(iterator != map.end())
-        _cam->setNearClipDistance(iterator->second.getCastedBasicValue<int>());
+        _cam->setNearClipDistance(iterator->second.getCastedBasicValue<float>());
     else
         throw new std::runtime_error("Error creando camara, no hay valor de nearClipDistance");
 
     iterator = map.find("farClipDistance");
     if(iterator != map.end())
-        _cam->setFarClipDistance(iterator->second.getCastedBasicValue<int>());
+        _cam->setFarClipDistance(iterator->second.getCastedBasicValue<float>());
     else
         throw new std::runtime_error("Error creando camara, no hay valor de farClipDistance");
 
@@ -53,12 +53,14 @@ void CameraComponent::initSerializedFields(
     else
         throw new std::runtime_error("Error creando camara, no hay valor de fov");
 
+    _cam->setAutoAspectRatio(true);
 
     _camSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
     _camSceneNode->attachObject(_cam);
     
     _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam,getValue<int>(map,"viewportZorder"));
     _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
+
 }
 
 void CameraComponent::awake()
