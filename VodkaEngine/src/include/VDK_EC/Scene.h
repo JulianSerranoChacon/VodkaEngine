@@ -198,6 +198,8 @@ private:
 	//GameObject* instantiate(GameObject* original, Vecktor position, Katernion rotation);
 
 
+
+
 #pragma endregion
 
 #pragma region Metodos de inicializacion

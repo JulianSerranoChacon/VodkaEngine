@@ -32,6 +32,9 @@ void ChangeSceneTest::changeScene(const vdk_input::Action::ActionContext& contex
         vdk_main::SceneManager::desactiveScene("ChangeScene1.lua");
         vdk_main::SceneManager::activeScene("ChangeScene2.lua");
 
+
+        vdk_main::SceneManager::changeGameObjectScene(getGameObject());
+
     }
 
 }

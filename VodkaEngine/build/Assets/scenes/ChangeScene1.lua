@@ -199,7 +199,7 @@ Scene = {
                     isEnable = true,
                     id = 21, --Identificador unico componente
                     initializationVariables = {
-                        {name = "mesh", value = "Sinbad.mesh", type0="string"},
+                        {name = "mesh", value = "Minion.mesh", type0="string"},
                         {name = "material", value = "Rojo", type0="string"}
                     }
                 },

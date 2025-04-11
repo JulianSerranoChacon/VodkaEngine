@@ -7,6 +7,7 @@
 
 #include <iostream>
 
+#include <optional>
 
 namespace vdk_EC {
 
@@ -92,7 +93,7 @@ public:
 	* Si la escena indicada no esta activa, no hace nada
 	* El cambio sucede al final del frame
 	*/
-	VDK_API static void changeGameObjectScene(vdk_EC::GameObject* gameObject,const std::string& newSceneName);
+	VDK_API static void changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::optional<std::string>& newSceneName = std::nullopt);
 
 
 	/**

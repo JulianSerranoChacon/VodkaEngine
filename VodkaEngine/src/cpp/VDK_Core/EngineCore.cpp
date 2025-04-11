@@ -219,6 +219,8 @@ void EngineCore::loadFirstScene()
 
 	//creamos la escena _persistentScene
 	_persistentScene = new Scene();
+	_persistentScene->_name = std::nullopt;
+
 
 	try {
 		//TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
@@ -522,7 +524,7 @@ void EngineCore::desactiveScene(const std::string& sceneName)
 #pragma region cambio de objetos entre escenas
 
 
-void EngineCore::changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::string& newSceneName)
+void EngineCore::changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::optional<std::string>& newSceneName)
 {
     //obtener el _uid del objeto, y el nombre de la escena a la que pertenece actualmente
     uid_t _uid = gameObject->getUID();
@@ -546,9 +548,11 @@ void EngineCore::changeGameObjectScene(vdk_EC::GameObject* gameObject, const std
 
 }
 
+
+
 void EngineCore::setPersistent(vdk_EC::GameObject* gameObject)
 {
-
+	changeGameObjectScene(gameObject);
 }
 
 
@@ -837,6 +841,52 @@ void EngineCore::refreshScenes()
 {
     //TODO: gestion de activar y desactivar en el mismo frame
  
+	//cambiar objetos de escenas
+	for (auto& it : _toChangeSceneObjects) {
+
+		uid_t uid = it.first;
+		std::optional<string> originalSceneName = it.second.first;
+		std::optional<string> newSceneName = it.second.second;
+
+		//asumimos que las escenas existen
+
+		Scene* originalScene;
+		Scene* newScene;
+
+		//obtener la escena original
+
+		if (originalSceneName.has_value()) {
+
+			originalScene =  _activeScenes.find(originalSceneName.value())->second;
+		} 
+		else {
+			originalScene = _persistentScene;
+		}
+
+		//obtener la escena nueva
+
+		if (newSceneName.has_value()) {
+			newScene = _activeScenes.find(newSceneName.value())->second;
+		}
+		else {
+			newScene = _persistentScene;
+		}
+
+		//quitar el objeto de la escena original
+
+		originalScene;
+
+
+		//agregarlo a la escena nueva
+
+		newScene;
+	}
+
+
+	//limpiar la lista de objetos a cambiar de escena
+	_toChangeSceneObjects.clear();
+
+
 
     //eliminar escenas
     for (auto& e : _toDesactiveScenes) {
@@ -865,7 +915,7 @@ void EngineCore::refreshScenes()
     }
 
 
-    //limpiar las listas 
+    //limpiar las listas de activar / desactivar
     _toDesactiveScenes.clear();
     _toActiveScenes.clear();
 }
