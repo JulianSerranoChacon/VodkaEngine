@@ -207,7 +207,7 @@ private:
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar
 */
-#define bindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->bindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1))
+#define bindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->bindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1),context)
 
 /**
 @brief Macro empleada para desasociar una funcion a una Accion determinada
@@ -215,7 +215,7 @@ private:
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar
 */
-#define unbindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->unbindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1))
+#define unbindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->unbindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1),context)
 } // namespace vdk_input
 
 #endif
