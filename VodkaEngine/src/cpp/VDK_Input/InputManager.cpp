@@ -208,13 +208,13 @@ VDK_API vdk_input::Action *vdk_input::InputManager::addAction(vdk_input::Action:
 }
 
 void vdk_input::InputManager::bindActionToFunc(const std::string &name,
-                                               const vdk_input::Action::ActionCall &func)
+                                               const vdk_input::Action::ActionCall &func,void* ins)
 {
     vdk_input::Action::ActionCallList::iterator it;
     vdk_input::Action *act = getAction(name);
     if(act != nullptr)
     {
-        act->suscribe(func);
+        act->suscribe(func,ins);
     } else
     {
         vdk_debug::warning("Accion no encontrada no se pudo vincular");
@@ -222,12 +222,12 @@ void vdk_input::InputManager::bindActionToFunc(const std::string &name,
 }
 
 VDK_API void vdk_input::InputManager::unbindActionToFunc(const std::string &name,
-                                                         const vdk_input::Action::ActionCall &func)
+                                                         const vdk_input::Action::ActionCall &func, void* ins)
 {
     vdk_input::Action *act = getAction(name);
     if(act != nullptr)
     {
-        act->unsuscribe(func);
+        act->unsuscribe(func,ins);
     } else
     {
         vdk_debug::warning("Accion no encontrada no nay nada que desvincular");

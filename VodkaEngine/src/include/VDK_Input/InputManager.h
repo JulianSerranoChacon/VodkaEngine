@@ -141,7 +141,7 @@ public:
      * @return 
      */
     VDK_API void bindActionToFunc(const std::string &name,
-                                  const vdk_input::Action::ActionCall &func);
+                                  const vdk_input::Action::ActionCall &func, void* ins);
 
     /**
      * @brief Vincula una funcion a una accion para que la accion deje de llamar a la funcion
@@ -150,7 +150,7 @@ public:
      * @return 
      */
     VDK_API void unbindActionToFunc(const std::string &name,
-                                    const vdk_input::Action::ActionCall &func);
+                                    const vdk_input::Action::ActionCall &func, void* ins);
 
     /**
      * @brief Determina y enlaza las teclas que se usaran para procesar el teclado como si fuera un
