@@ -581,7 +581,6 @@ namespace vdk_EC {
 
 	GameObject* Scene::removeGameOjectFromList(uid_t _uid)
 	{
-		//TODO: hacerlo recursivo con toda la jerarquia
 		
 		auto gameObjectit = _gameObjectList.find(_uid);
 		
@@ -611,14 +610,26 @@ namespace vdk_EC {
 		}
 
 
+		//hacerlo recursivo con toda la jerarquia
+		
+		Transform* transform = gameObject->getComponent<Transform>();
+
+		if (transform != nullptr) {
+
+			for (auto& e : transform->_children) {
+
+				removeGameOjectFromList(e->getGameObject()->getUID());
+			}
+		}
+
+
+
 
 		return gameObject;
 	}
 
 	void Scene::addGameOjectToList(GameObject* gameObject)
 	{
-		//TODO: hacerlo recursivo con toda la jerarquia
-
 
 		_gameObjectList.insert({gameObject->getUID(),gameObject});
 
@@ -645,6 +656,17 @@ namespace vdk_EC {
 
 
 
+		//hacerlo recursivo con toda la jerarquia
+
+		Transform* transform = gameObject->getComponent<Transform>();
+
+		if (transform != nullptr) {
+
+			for (auto& e : transform->_children) {
+
+				addGameOjectToList(e->getGameObject());
+			}
+		}
 
 	}
 

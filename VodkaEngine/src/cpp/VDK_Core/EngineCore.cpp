@@ -365,6 +365,12 @@ void EngineCore::freeScenes()
     }
     _activeScenes.clear();
     log("active scenes deleted\n");
+
+
+	log("deleting persistentScene...");
+	delete _persistentScene;
+	log("persistent scene deleted \n");
+
 }
 
 
