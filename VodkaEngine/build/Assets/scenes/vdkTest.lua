@@ -158,14 +158,14 @@ Scene = {
                 },
 
                 {
-                   className = "class vdk_basic_components::Light",
+                   className = "class vdk_basic_components::LightComponent",
                    isEnable = true,
                    id = 14,
                    initializationVariables = {
 
-                    { name = "lightType", value =  1, type0 = "int"},
+                    { name = "lightType", value =  0, type0 = "int"},
                     { name = "attenuation", value = { { name = "range", value = 10,type0 = "float"},{ name = "constant", value = 1,type0 = "float"},{ name = "linear", value = 0.09,type0 = "float"},{ name = "quadratic", value = 0.032,type0 = "float"} }, type0 = "struct"},
-                    { name = "direction", value = {1.53287,-0.6223605,0.7796435}, type0 = "vector", type1 = "float"},
+                    { name = "direction", value = {-1.362582,1,-1.213406}, type0 = "vector", type1 = "float"},
                     { name = "diffuseColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},
                     { name = "specularColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},
                     { name = "spotlightParameters", value = { { name = "innerAngle", value = 30,type0 = "float"},{ name = "outerAngle", value = 60,type0 = "float"},{ name = "angleAttenuation", value = 1,type0 = "float"} }, type0 = "struct"},
