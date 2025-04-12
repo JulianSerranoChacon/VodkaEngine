@@ -37,13 +37,13 @@ void CameraComponent::initSerializedFields(
 
     auto iterator = map.find("nearClipDistance");
     if(iterator != map.end())
-        _cam->setNearClipDistance(iterator->second.getCastedBasicValue<float>());
+        _cam->setNearClipDistance(iterator->second.getCastedBasicValue<int>());
     else
         throw new std::runtime_error("Error creando camara, no hay valor de nearClipDistance");
 
     iterator = map.find("farClipDistance");
     if(iterator != map.end())
-        _cam->setFarClipDistance(iterator->second.getCastedBasicValue<float>());
+        _cam->setFarClipDistance(iterator->second.getCastedBasicValue<int>());
     else
         throw new std::runtime_error("Error creando camara, no hay valor de farClipDistance");
 
