@@ -58,6 +58,8 @@ public:
     RigidBody();
     ~RigidBody();
 
+    void awake() override;
+
     void update() override;
 
     /**
@@ -147,6 +149,11 @@ public:
 private:
     physx::PxRigidActor* _mActor;
     RigidBodyType _bodyType;
+
+    float mass;
+    float damping;
+    bool useDamping;
+
 };
 
 } // namespace vdk_physics

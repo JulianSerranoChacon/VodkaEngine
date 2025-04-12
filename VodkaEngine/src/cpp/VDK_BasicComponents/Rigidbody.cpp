@@ -17,10 +17,18 @@ vdk_physics::RigidBody::RigidBody() : Component()
 {
 	_bodyType = vdk_physics::RigidBodyType::DYNAMIC;
 	_mActor = nullptr;
+	mass = 0.0f;
+	damping = 0.0f;
+	useDamping = false;
 }
 
 vdk_physics::RigidBody::~RigidBody()
 {
+}
+
+void vdk_physics::RigidBody::awake()
+{
+	createRigidBody(_bodyType, mass, useDamping, damping);
 }
 
 void vdk_physics::RigidBody::update()
@@ -78,18 +86,16 @@ void vdk_physics::RigidBody::initSerializedFields(
 
 	vdk_debug::log( "Inicializando Campos de RigidBody" );
 
-	float mass = std::get<float>( map.at( "mass" ).getBasicValue().value() );
+	mass = std::get<float>( map.at( "mass" ).getBasicValue().value() );
 
 	int type = std::get<int>( map.at( "rigidbodyType" ).getBasicValue().value() );
 
-	bool useDamping = std::get<bool>(map.at("useDamping").getBasicValue().value());
+	useDamping = std::get<bool>(map.at("useDamping").getBasicValue().value());
 
 
-	float damping = std::get<float>(map.at("damping").getBasicValue().value());
+	damping = std::get<float>(map.at("damping").getBasicValue().value());
 
-	RigidBodyType rbType = (RigidBodyType)type;
-
-	createRigidBody( rbType, mass, useDamping, damping );
+	_bodyType = (RigidBodyType)type;
 }
 
 
