@@ -375,6 +375,21 @@ public class SaverManager
             }
 
         }
+        else if (value.GetType() == typeof(GameObject))
+        {
+
+            GameObject gameObject = (GameObject)value;
+
+            GameObjectInfo infoGO = gameObject.GetComponent<GameObjectInfo>();
+
+            sb.Append($" {infoGO.getId()}, type0 = \"int\"");
+
+        }
+        else if (value.GetType().IsSubclassOf(typeof(ComponentBase)))
+        {
+            ComponentBase compBase = (ComponentBase)value;
+            sb.Append($" {compBase.getId()}, type0 = \"int\"");
+        }
         //Se trata como un tipo basico o PairKeyValue
         else
         {

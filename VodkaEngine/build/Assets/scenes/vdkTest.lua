@@ -243,6 +243,36 @@ Scene = {
                 }
 
             }
+        },
+
+        {
+           name = "userTest",
+           isActive = true,
+           id = 21,
+           Components = {
+                {
+                   className = "class vdk_EC::Transform",
+                   isEnable = true,
+                   id = 22,
+                   initializationVariables = {
+
+                    { name = "position", value = {0.03,1.492804,2.25}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                   }
+                },
+
+                {
+                   className = "class vdk_basic_components::UserComponentTest",
+                   isEnable = true,
+                   id = 23,
+                   initializationVariables = {
+
+                    { name = "mapExample", value = {{ name = "uno", value = 1}, { name = "dos", value = 2} }, type0 = "map", type1 = "int"}
+                   }
+                }
+
+            }
         }
 
     },
