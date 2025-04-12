@@ -80,9 +80,10 @@ void vdk_physics::RigidBody::initSerializedFields(
 
 	float mass = std::get<float>( map.at( "mass" ).getBasicValue().value() );
 
-	int type = std::get<int>( map.at( "myBodyType" ).getBasicValue().value() );
+	int type = std::get<int>( map.at( "rigidbodyType" ).getBasicValue().value() );
 
 	bool useDamping = std::get<bool>(map.at("useDamping").getBasicValue().value());
+
 
 	float damping = std::get<float>(map.at("damping").getBasicValue().value());
 

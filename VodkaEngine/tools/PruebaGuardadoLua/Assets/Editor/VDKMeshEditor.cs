@@ -6,12 +6,12 @@ using System.Diagnostics;
 using System.Collections.Generic;
 using System.Xml;
 
-[CustomEditor(typeof(VDK_Mesh))]
+[CustomEditor(typeof(VDK_RenderObject))]
 public class VDKMeshEditor : Editor
 {
     public override void OnInspectorGUI()
     {
-        VDK_Mesh meshComponent = (VDK_Mesh)target;
+        VDK_RenderObject meshComponent = (VDK_RenderObject)target;
 
         // Mesh path field
         GUILayout.Label("Archivo de malla (.mesh)", EditorStyles.boldLabel);
@@ -51,7 +51,7 @@ public class VDKMeshEditor : Editor
 
     
 
-    private void LoadMaterial(VDK_Mesh meshComponent)
+    private void LoadMaterial(VDK_RenderObject meshComponent)
     {
         if (string.IsNullOrEmpty(meshComponent.material)) 
         {
@@ -75,7 +75,7 @@ public class VDKMeshEditor : Editor
     }
 
     [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
-    static void DrawGizmos(VDK_Mesh meshComponent, GizmoType gizmoType)
+    static void DrawGizmos(VDK_RenderObject meshComponent, GizmoType gizmoType)
     {
         MeshFilter meshFilter = meshComponent.GetComponent<MeshFilter>();
         if (meshFilter != null && meshFilter.sharedMesh != null)

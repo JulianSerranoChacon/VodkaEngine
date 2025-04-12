@@ -19,6 +19,7 @@
 
 #include <VDK_EC/Scene.h>
 #include<VDK_Utils/VDK_Time.h>
+#include<VDK_Utils/VdkException.h>
 #include <VDK_Debug/DebugMain.h>
 
 
@@ -44,7 +45,7 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
                 Ogre::MeshManager::getSingleton().load(_meshName, "General");
             } catch(const Ogre::Exception &e)
             {
-                throw new std::runtime_error("Malla " + _meshName + "no existe");
+                throw vdk_Utils::VdkException(e.getDescription().c_str());
             }
         }
 
@@ -53,13 +54,19 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
         _node->attachObject(_OgreEnt);
 
         _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        assert(_transform && "Los render Object deben tener transform");
         if(_transform == nullptr)
         {
             // lanzar excepcion o algo por favor
         }
 
-        _node->setPosition(
-            vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+
+		Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+		_node->setPosition(posVec.x, posVec.y, posVec.z);
+
+		Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
+		_node->setScale(scaleVec.x, scaleVec.y, scaleVec.z);
+            
         _node->setOrientation(
             vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
@@ -84,7 +91,8 @@ void RenderObject::update()
     //posiblemente lanzar una excepcion aqui
     if (_transform != nullptr)
     {
-        _node->setPosition(vdk_render::RenderManager::vektorToOgre( _transform->getAbsolutePosition()));
+		Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+		_node->setPosition(posVec.x, posVec.y, posVec.z);
         // al parecer pasandole a pelo peta, asi no peta
         Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
         _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);
@@ -118,10 +126,12 @@ void RenderObject::onDestroy()
     if(_rdrManager != nullptr)
     {
         Ogre::SceneManager *sM = _rdrManager->getSceneManager();
-
-        sM->destroyEntity(_OgreEnt);
-        _node->getParentSceneNode()->removeChild(_node);
-        sM->destroySceneNode(_node);
+        if(_OgreEnt)
+            sM->destroyEntity(_OgreEnt);
+        if (_node) {
+            _node->getParentSceneNode()->removeChild(_node);
+            sM->destroySceneNode(_node);
+        }
     }
     //si no hay instancia pues excepcion supongo
 }

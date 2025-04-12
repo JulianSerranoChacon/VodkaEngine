@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class VDK_Mesh : ComponentBase
+public class VDK_RenderObject : ComponentBase
 {
 
     [Header ("Ubicacion de la malla")]

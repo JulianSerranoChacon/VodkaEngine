@@ -48,7 +48,7 @@ inline void warning(const std::string &msg,
 inline void error(const std::string &msg,
            const std::source_location &location = std::source_location::current())
 {
-    std::cout << consColor(91) << "[ERROR]" << location.function_name() << ": " << consColor(0)
+    std::cout << consColor(91) << "[ERROR]"<<location.file_name() <<" (" << location.line() << "): " << consColor(0)
               << msg << "\n";
 }
 

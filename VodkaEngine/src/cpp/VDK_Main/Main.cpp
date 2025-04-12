@@ -1,6 +1,8 @@
 #include <fstream>
 #include <iostream>
 #include <chrono>
+#include <windows.h>
+#include <SDL_messagebox.h>
 
 #include "VDK_Input/InputManager.h"
 #include "VDK_Physics/PhysicsMain.h"
@@ -42,23 +44,25 @@ int main(int argc, char **argv)
     {
 
         engineCore.initEngine();
+        vdk_debug::log( "Engine Inicializado" );
 
         engineCore.loadGame();
+        vdk_debug::log( "Juego Cargado" );
 
         engineCore.runEngine();
-
+        
         engineCore.freeGame();
 
         engineCore.freeEngine();
 
-    } catch(vdk_Utils::FatalVdkError f) {
-
-        vdk_debug::error(std::string(f.what()) + std::string("\nEn fchero ") + f.file() +
-                         std::string(" line ") + std::to_string(f.line()));
-        throw f;
-
+    } catch(vdk_Utils::FatalVdkError f)
+    {
+        vdk_debug::error(std::string(f.what()),f.getLocation());
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"ERROR",f.what(), nullptr);
+        return -1;
     }
 
+    //while (true); //esto es solo para debug
    
     return 0;
 }

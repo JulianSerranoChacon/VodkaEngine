@@ -4,60 +4,87 @@ using UnityEngine;
 [CustomEditor(typeof(VDK_Collider))]
 public class VDKColliderEditor : Editor
 {
+    SerializedProperty vdkTypeProp;
+    SerializedProperty isTriggerProp;
+    SerializedProperty colliderTypeProp;
+    SerializedProperty materialProp;
+    SerializedProperty boxColliderProp;
+    SerializedProperty sphereColliderRadiusProp;
+    SerializedProperty capsuleColliderProp;
+    SerializedProperty collisionLayerProp;
+
+    private void OnEnable()
+    {
+        // Get all serialized properties
+        vdkTypeProp = serializedObject.FindProperty("vdk_type");
+        isTriggerProp = serializedObject.FindProperty("isTrigger");
+        colliderTypeProp = serializedObject.FindProperty("colliderType");
+        materialProp = serializedObject.FindProperty("material");
+        boxColliderProp = serializedObject.FindProperty("boxCollider");
+        sphereColliderRadiusProp = serializedObject.FindProperty("sphereColliderRadius");
+        capsuleColliderProp = serializedObject.FindProperty("capsuleCollider");
+        collisionLayerProp = serializedObject.FindProperty("collisionLayer");
+    }
+
     public override void OnInspectorGUI()
     {
-        var collider = (VDK_Collider)target;
+        serializedObject.Update();
+        
+        // Draw ComponentBase properties
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Component Base", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(vdkTypeProp, new GUIContent("VDK Type"));
+        
+        // Draw collider properties
+        EditorGUILayout.PropertyField(isTriggerProp, new GUIContent("Is Trigger"));
+        EditorGUILayout.PropertyField(colliderTypeProp, new GUIContent("Collider Type"));
 
-        // Draw the collider type enum
-        collider.colliderType = (VDK_Collider.ColliderType)EditorGUILayout.EnumPopup("Collider Type", collider.colliderType);
-
-        // Draw material parameters (common to all colliders)
+        // Draw material parameters
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Material", EditorStyles.boldLabel);
-        collider.material.staticFriction = EditorGUILayout.FloatField("Static Friction", collider.material.staticFriction);
-        collider.material.dynamicFriction = EditorGUILayout.FloatField("Dynamic Friction", collider.material.dynamicFriction);
-        collider.material.restitution = EditorGUILayout.FloatField("Restitution", collider.material.restitution);
+        EditorGUILayout.PropertyField(materialProp.FindPropertyRelative("staticFriction"), new GUIContent("Static Friction"));
+        EditorGUILayout.PropertyField(materialProp.FindPropertyRelative("dynamicFriction"), new GUIContent("Dynamic Friction"));
+        EditorGUILayout.PropertyField(materialProp.FindPropertyRelative("restitution"), new GUIContent("Restitution"));
 
         // Draw collider-specific parameters
-        switch (collider.colliderType)
+        switch ((VDK_Collider.ColliderType)colliderTypeProp.enumValueIndex)
         {
             case VDK_Collider.ColliderType.Box:
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Box Collider", EditorStyles.boldLabel);
-                collider.boxCollider.sizeX = EditorGUILayout.FloatField("Size X", collider.boxCollider.sizeX);
-                collider.boxCollider.sizeY = EditorGUILayout.FloatField("Size Y", collider.boxCollider.sizeY);
-                collider.boxCollider.sizeZ = EditorGUILayout.FloatField("Size Z", collider.boxCollider.sizeZ);
+                EditorGUILayout.PropertyField(boxColliderProp.FindPropertyRelative("sizeX"), new GUIContent("Size X"));
+                EditorGUILayout.PropertyField(boxColliderProp.FindPropertyRelative("sizeY"), new GUIContent("Size Y"));
+                EditorGUILayout.PropertyField(boxColliderProp.FindPropertyRelative("sizeZ"), new GUIContent("Size Z"));
                 break;
 
             case VDK_Collider.ColliderType.Sphere:
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Sphere Collider", EditorStyles.boldLabel);
-                collider.sphereColliderRadius = EditorGUILayout.FloatField("Radius", collider.sphereColliderRadius);
+                EditorGUILayout.PropertyField(sphereColliderRadiusProp, new GUIContent("Radius"));
                 break;
 
             case VDK_Collider.ColliderType.Capsule:
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Capsule Collider", EditorStyles.boldLabel);
-                collider.capsuleCollider.radius = EditorGUILayout.FloatField("Radius", collider.capsuleCollider.radius);
-                collider.capsuleCollider.halfHeight = EditorGUILayout.FloatField("Half Height", collider.capsuleCollider.halfHeight);
+                EditorGUILayout.PropertyField(capsuleColliderProp.FindPropertyRelative("radius"), new GUIContent("Radius"));
+                EditorGUILayout.PropertyField(capsuleColliderProp.FindPropertyRelative("halfHeight"), new GUIContent("Half Height"));
                 break;
         }
 
-        // Save any changes
-        if (GUI.changed)
-        {
-            EditorUtility.SetDirty(collider);
-        }
+        EditorGUILayout.Space();
+        EditorGUILayout.PropertyField(collisionLayerProp, new GUIContent("Collision Layer"));
+
+        // Apply changes
+        serializedObject.ApplyModifiedProperties();
     }
 
     private void OnSceneGUI()
     {
         VDK_Collider collider = target as VDK_Collider;
+        if (collider == null) return;
 
         // Set up colors
-        Color colliderColor = Color.green;
-
-        
+        Color colliderColor = collider.isTrigger ? new Color(0.5f, 0.5f, 1f) : Color.green;
 
         // Draw different gizmos based on collider type
         switch (collider.colliderType)
@@ -154,21 +181,20 @@ public class VDKColliderEditor : Editor
     [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
     static void DrawGizmos(VDK_Collider collider, GizmoType gizmoType)
     {
+        if (collider == null) return;
+
         // Draw a small icon to represent the collider when not selected
         if ((gizmoType & GizmoType.NonSelected) != 0)
         {
-            switch (collider.colliderType)
+            string iconName = collider.colliderType switch
             {
-                case VDK_Collider.ColliderType.Box:
-                    Gizmos.DrawIcon(collider.transform.position, "BoxCollider Gizmo", true);
-                    break;
-                case VDK_Collider.ColliderType.Sphere:
-                    Gizmos.DrawIcon(collider.transform.position, "SphereCollider Gizmo", true);
-                    break;
-                case VDK_Collider.ColliderType.Capsule:
-                    Gizmos.DrawIcon(collider.transform.position, "CapsuleCollider Gizmo", true);
-                    break;
-            }
+                VDK_Collider.ColliderType.Box => "BoxCollider Gizmo",
+                VDK_Collider.ColliderType.Sphere => "SphereCollider Gizmo",
+                VDK_Collider.ColliderType.Capsule => "CapsuleCollider Gizmo",
+                _ => "Collider Gizmo"
+            };
+            
+            Gizmos.DrawIcon(collider.transform.position, iconName, true);
         }
     }
 }
