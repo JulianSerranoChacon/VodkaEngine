@@ -206,6 +206,9 @@ Funciones</h2></td></tr>
 <tr class="memitem:ga257af5ec0038ebc857c52cc2aef9c0c4"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga257af5ec0038ebc857c52cc2aef9c0c4">updateTrasform</a> ()</td></tr>
 <tr class="memdesc:ga257af5ec0038ebc857c52cc2aef9c0c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo que debe ser llamado despues de la actualización de las fisicas.  <br /></td></tr>
 <tr class="separator:ga257af5ec0038ebc857c52cc2aef9c0c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaee7be93617a6078496df31830d454990"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
+<tr class="memdesc:gaee7be93617a6078496df31830d454990"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
+<tr class="separator:gaee7be93617a6078496df31830d454990"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gae0ad6895f88367c4d969dfb186f100a7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7">RigidBody</a> ()</td></tr>
 <tr class="separator:gae0ad6895f88367c4d969dfb186f100a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gadc72913bb4b23bc6043605df6218c41a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gadc72913bb4b23bc6043605df6218c41a">~RigidBody</a> ()</td></tr>
@@ -259,6 +262,9 @@ Funciones</h2></td></tr>
 <tr class="separator:ga3e5bea609dc05655cf373de4ec9e7845"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga52b26423e17f5d6e1a4e5d4872c1f190"><td class="memItemLeft" align="right" valign="top">VDK_API physx::PxRigidActor *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga52b26423e17f5d6e1a4e5d4872c1f190">getActor</a> ()</td></tr>
 <tr class="separator:ga52b26423e17f5d6e1a4e5d4872c1f190"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaee7be93617a6078496df31830d454990"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
+<tr class="memdesc:gaee7be93617a6078496df31830d454990"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
+<tr class="separator:gaee7be93617a6078496df31830d454990"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga3365496d4f9c85f3948efd9ca42e7785"><td class="memItemLeft" align="right" valign="top">physx::PxVec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga3365496d4f9c85f3948efd9ca42e7785">toPxVec</a> (const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;vec)</td></tr>
 <tr class="separator:ga3365496d4f9c85f3948efd9ca42e7785"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga39b3c4377cc1dd828b0590450e719856"><td class="memItemLeft" align="right" valign="top">physx::PxQuat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga39b3c4377cc1dd828b0590450e719856">toPxQuat</a> (const <a class="el" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a> &amp;quat)</td></tr>
@@ -1286,6 +1292,66 @@ Variables</h2></td></tr>
 
 <p>Indica si el collider es trigger. </p>
 <dl class="section return"><dt>Devuelve</dt><dd>Valor de _trigger </dd></dl>
+
+</div>
+</div>
+<a id="gaee7be93617a6078496df31830d454990" name="gaee7be93617a6078496df31830d454990"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaee7be93617a6078496df31830d454990">&#9670;&#160;</a></span>onDestroy() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onDestroy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen </p>
+<p>se llama despues de onDisable en la llamada a Destroy </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff">Component</a>.</p>
+
+</div>
+</div>
+<a id="gaee7be93617a6078496df31830d454990" name="gaee7be93617a6078496df31830d454990"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaee7be93617a6078496df31830d454990">&#9670;&#160;</a></span>onDestroy() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onDestroy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen </p>
+<p>se llama despues de onDisable en la llamada a Destroy </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff">Component</a>.</p>
 
 </div>
 </div>

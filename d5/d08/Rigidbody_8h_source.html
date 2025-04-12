@@ -165,19 +165,21 @@ $(document).ready(function(){initNavTree('d5/d08/Rigidbody_8h_source.html','../.
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    VDK_API <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga3e5bea609dc05655cf373de4ec9e7845">getBodyType</a>();</div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    VDK_API physx::PxRigidActor *<a class="code hl_function" href="../../d4/dc8/group__Fisica.html#ga52b26423e17f5d6e1a4e5d4872c1f190">getActor</a>();</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    physx::PxRigidActor* _mActor;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> _bodyType;</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordtype">float</span> mass;</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordtype">float</span> damping;</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordtype">bool</span> useDamping;</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>};</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990">onDestroy</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    physx::PxRigidActor* _mActor;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <a class="code hl_enumeration" href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">RigidBodyType</a> _bodyType;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordtype">float</span> mass;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordtype">float</span> damping;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">bool</span> useDamping;</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>} <span class="comment">// namespace vdk_physics</span></div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="preprocessor">#endif </span><span class="comment">// !RIGIDBODY_H</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>};</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>} <span class="comment">// namespace vdk_physics</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="preprocessor">#endif </span><span class="comment">// !RIGIDBODY_H</span></div>
 <div class="ttc" id="aclassvdk__EC_1_1Component_html"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div><div class="ttdoc">clase principal de la que heredaran todos los componentes</div><div class="ttdef"><b>Definition:</b> Component.h:43</div></div>
 <div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a></div><div class="ttdef"><b>Definition:</b> Vektor.h:47</div></div>
 <div class="ttc" id="aclassvdk__physics_1_1RigidBody_html"><div class="ttname"><a href="../../d9/da3/classvdk__physics_1_1RigidBody.html">vdk_physics::RigidBody</a></div><div class="ttdoc">Encargado de manipular el PxRigidActor del Collider.</div><div class="ttdef"><b>Definition:</b> Rigidbody.h:56</div></div>
@@ -198,6 +200,7 @@ $(document).ready(function(){initNavTree('d5/d08/Rigidbody_8h_source.html','../.
 <div class="ttc" id="agroup__Fisica_html_gae0ad6895f88367c4d969dfb186f100a7"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7">vdk_physics::RigidBody::RigidBody</a></div><div class="ttdeci">RigidBody()</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:16</div></div>
 <div class="ttc" id="agroup__Fisica_html_gaed1db928b427056b0ce4b3c51a0df3b1"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1">vdk_physics::RigidBody::initSerializedFields</a></div><div class="ttdeci">void initSerializedFields(std::unordered_map&lt; std::string, vdk_EC::SerializedObject &gt; const &amp;map) override</div><div class="ttdoc">metodo que inicializa todos los campos serializados</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:83</div></div>
 <div class="ttc" id="agroup__Fisica_html_gaed3d1220d5520cfceb98ad20e89123d4"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaed3d1220d5520cfceb98ad20e89123d4">vdk_physics::RigidBody::setAngularVelocity</a></div><div class="ttdeci">VDK_API void setAngularVelocity(vdk_Utils::Vektor3 angVel)</div><div class="ttdoc">se llama cuando se quiere que el rigidBody se rote en una direccion</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:124</div></div>
+<div class="ttc" id="agroup__Fisica_html_gaee7be93617a6078496df31830d454990"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990">vdk_physics::RigidBody::onDestroy</a></div><div class="ttdeci">void onDestroy() override</div><div class="ttdoc">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:231</div></div>
 <div class="ttc" id="agroup__Fisica_html_gaef96ddfadd73b1273d65fc8534cdc65e"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaef96ddfadd73b1273d65fc8534cdc65e">vdk_physics::RigidBody::setVelocity</a></div><div class="ttdeci">VDK_API void setVelocity(vdk_Utils::Vektor3 velocity)</div><div class="ttdoc">se llama cuando se quiere que el rigidBody se mueva en una direccion si se quiere hacer constante la ...</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:118</div></div>
 <div class="ttc" id="agroup__Fisica_html_gaf0de0486587f51b022592f91ede28ea8"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gaf0de0486587f51b022592f91ede28ea8">vdk_physics::RigidBody::getMass</a></div><div class="ttdeci">VDK_API float getMass()</div><div class="ttdoc">devuelve la masa del rigidBody</div><div class="ttdef"><b>Definition:</b> Rigidbody.cpp:216</div></div>
 <div class="ttc" id="agroup__Fisica_html_gafa062a6a839a5127af1ec7ba30ab4585"><div class="ttname"><a href="../../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585">vdk_physics::RigidBodyType</a></div><div class="ttdeci">RigidBodyType</div><div class="ttdef"><b>Definition:</b> PhysicDefs.h:39</div></div>

@@ -5,6 +5,7 @@ var classvdk__physics_1_1Collider =
     [ "awake", "d4/dc8/group__Fisica.html#ga576175f76e03f3500424c9cf5e319bf4", null ],
     [ "initSerializedFields", "d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1", null ],
     [ "isTrigger", "d4/dc8/group__Fisica.html#ga19ef140379eb9e7a2275e6d8948c1f27", null ],
+    [ "onDestroy", "d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990", null ],
     [ "scale", "d4/dc8/group__Fisica.html#ga298eeca293376569c2eb4dff26ad50c9", null ],
     [ "setMaterial", "d4/dc8/group__Fisica.html#ga9097c6b3abc5c4ef81d6c8de38696276", null ],
     [ "setTrigger", "d4/dc8/group__Fisica.html#gae7c28f1130a6e84e699ba2daaf8fbeb4", null ],
