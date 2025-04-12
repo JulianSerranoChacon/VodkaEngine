@@ -47,14 +47,14 @@ public static class VDKAutoAdd
     private static void HandleComponentAdded(Component component)
     {
         // Check if the added component is a VDK_Collider
-        if (component is VDK_Collider)
+        if (component is VDK_Rigidbody)
         {
             GameObject go = component.gameObject;
             
             // Check if VDK_Rigidbody already exists
-            if (!go.GetComponent<VDK_Rigidbody>())
+            if (!go.GetComponent<VDK_Collider>())
             {
-                Undo.AddComponent<VDK_Rigidbody>(go);
+                Undo.AddComponent<VDK_Collider>(go);
                 Debug.Log($"Automatically added VDK_Rigidbody to {go.name} because it has a VDK_Collider");
             }
         }

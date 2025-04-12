@@ -4,9 +4,22 @@ using UnityEngine;
 [CustomEditor(typeof(VDK_Collider))]
 public class VDKColliderEditor : Editor
 {
+    SerializedProperty vdkTypeProp;
+
+    private void OnEnable()
+    {
+        // Get references to the serialized properties from ComponentBase
+        vdkTypeProp = serializedObject.FindProperty("vdk_type");
+    }
+
     public override void OnInspectorGUI()
     {
         var collider = (VDK_Collider)target;
+
+        // Draw ComponentBase properties first
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Component Base", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(vdkTypeProp, new GUIContent("VDK Type"));
 
         // Draw the isTrigger of the collider
         collider.isTrigger = EditorGUILayout.Toggle("IsTrigger", collider.isTrigger);
