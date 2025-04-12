@@ -227,3 +227,10 @@ physx::PxRigidActor* vdk_physics::RigidBody::getActor()
 {
 	return _mActor;
 }
+
+void vdk_physics::RigidBody::onDestroy()
+{
+	if (_mActor) {
+		_mActor = nullptr;
+	}
+}

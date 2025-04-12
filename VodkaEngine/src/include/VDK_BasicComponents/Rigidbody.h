@@ -145,6 +145,8 @@ public:
     VDK_API RigidBodyType getBodyType();
 
     VDK_API physx::PxRigidActor *getActor();
+    
+    void onDestroy() override;
 
 private:
     physx::PxRigidActor* _mActor;
