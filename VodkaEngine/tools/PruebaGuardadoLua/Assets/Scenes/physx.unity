@@ -221,8 +221,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1313292398}
   - component: {fileID: 1313292397}
-  - component: {fileID: 1313292396}
-  - component: {fileID: 1313292395}
+  - component: {fileID: 1313292399}
+  - component: {fileID: 1313292400}
   m_Layer: 0
   m_Name: light
   m_TagString: Untagged
@@ -230,70 +230,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1313292395
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1313292394}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62faf18e9ad7df14384804115f800b74, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
-  lightType: 1
-  attenuation:
-    range: 10
-    constant: 1
-    linear: 0.09
-    quadratic: 0.032
-  direction:
-  - 1.5328703
-  - -0.62236047
-  - 0.77964354
-  diffuseColor:
-    red: 1
-    green: 1
-    blue: 1
-  specularColor:
-    red: 1
-    green: 1
-    blue: 1
-  spotlightParameters:
-    innerAngle: 30
-    outerAngle: 60
-    angleAttenuation: 1
-  isOn: 1
-  castShadows: 1
-  intensity: 1
---- !u!114 &1313292396
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1313292394}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
-  position:
-  - 5.95
-  - 9.54
-  - 14.44
-  rotation:
-  - 0
-  - 0
-  - 0
-  - 1
-  scale:
-  - 1
-  - 1
-  - 1
 --- !u!114 &1313292397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -321,6 +257,70 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1313292399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313292394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vdk_type: vdk_EC
+  position:
+  - 5.95
+  - 9.54
+  - 14.44
+  rotation:
+  - 0
+  - 0
+  - 0
+  - 1
+  scale:
+  - 1
+  - 1
+  - 1
+--- !u!114 &1313292400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313292394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62faf18e9ad7df14384804115f800b74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vdk_type: vdk_basic_components
+  lightType: 0
+  attenuation:
+    range: 10
+    constant: 1
+    linear: 0.09
+    quadratic: 0.032
+  direction:
+  - -1.3625822
+  - 1
+  - -1.2134056
+  diffuseColor:
+    red: 1
+    green: 1
+    blue: 1
+  specularColor:
+    red: 1
+    green: 1
+    blue: 1
+  spotlightParameters:
+    innerAngle: 30
+    outerAngle: 60
+    angleAttenuation: 1
+  isOn: 1
+  castShadows: 1
+  intensity: 1
 --- !u!1 &1662478192
 GameObject:
   m_ObjectHideFlags: 0
