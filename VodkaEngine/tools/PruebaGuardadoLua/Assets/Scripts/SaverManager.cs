@@ -8,6 +8,7 @@ using System.Reflection;
 using System;
 using System.Text;
 using UnityEngine.UIElements;
+using System.Globalization;
 
 //Clase encargada de recorrer la escena, inicializar los GameObjects y Componentes de esta, almacenar la informacion de estos y generar un archivo .lua con dicha informacion
 public class SaverManager
@@ -187,11 +188,11 @@ public class SaverManager
             //salto de linea)
             if (type.IsValueType && !type.IsPrimitive && !type.IsEnum)
             {
-                sb.Append($"{{ name = \"{initVariables[i].Name}\", values = ");
+                sb.Append($"{{ name = \"{initVariables[i].Name}\", value = ");
             }
             else
             {
-                sb.Append($"\n                    {{ name = \"{initVariables[i].Name}\", values = ");
+                sb.Append($"\n                    {{ name = \"{initVariables[i].Name}\", value = ");
             }
 
             //Segun el tipo que variable que estemos examinando, se almacenaran sus datos de una forma u otra. Se diferencia principalmente entre:
@@ -397,6 +398,11 @@ public class SaverManager
                 else if(value.GetType() == typeof(bool))
                 {
                     sb.Append($" \"{value.ToString().ToLower()}\" ");
+                }
+                else if (value.GetType() == typeof(float))
+                {
+                    float val = (float)value;
+                    sb.Append($"{((float)value).ToString(CultureInfo.InvariantCulture)}");
                 }
                 else
                 {

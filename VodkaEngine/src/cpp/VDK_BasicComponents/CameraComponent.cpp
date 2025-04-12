@@ -49,7 +49,7 @@ void CameraComponent::initSerializedFields(
 
     iterator = map.find("fov");
     if(iterator != map.end())
-        changeFov(iterator->second.getCastedBasicValue<int>());
+        changeFov(iterator->second.getCastedBasicValue<float>());
     else
         throw new std::runtime_error("Error creando camara, no hay valor de fov");
 

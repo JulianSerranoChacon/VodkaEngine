@@ -74,33 +74,36 @@ void vdk_physics::Collider::initSerializedFields(
 	
 
 	vdk_debug::log("Inicializando Campos de Collider");
-
-	auto shape = map.at("shapeData").getMap().value();
+	
 
 	ShapeData shapeData;
 
-	shapeData.type = (ShapeType)std::get<int>(shape.at("type").getBasicValue().value());
+	shapeData.type = (ShapeType)getValue<int>(map,"colliderType");
+
+	std::unordered_map<std::string, vdk_EC::SerializedObject> shape;
 
 	switch (shapeData.type)
 	{
 	case ShapeType::BOX:
-		shapeData.box.hx = std::get<float>(shape.at("hx").getBasicValue().value());
-		shapeData.box.hy = std::get<float>(shape.at("hy").getBasicValue().value());
-		shapeData.box.hz = std::get<float>(shape.at("hz").getBasicValue().value());
+		shape = getValue<std::unordered_map<std::string, vdk_EC::SerializedObject>>(map,"boxCollider");
+		shapeData.box.hx = getValue<float>(shape,"sizeX");
+		shapeData.box.hy = getValue<float>(shape,"sizeY");
+		shapeData.box.hz = getValue<float>(shape,"sizeZ");
 		break;
 	case ShapeType::SPHERE:
-		shapeData.sphere.radious = std::get<float>(shape.at("radious").getBasicValue().value());
+		shapeData.sphere.radious = getValue<float>(map, "sphereColliderRadius");
 		break;
 	case ShapeType::CAPSULE:
-		shapeData.capsule.radious = std::get<float>(shape.at("radious").getBasicValue().value());
-		shapeData.capsule.halfHeight = std::get<float>(shape.at("halfHeight").getBasicValue().value());
+		shape = getValue< std::unordered_map<std::string, vdk_EC::SerializedObject>>(map, "capsuleCollider");
+		shapeData.capsule.radious = getValue<float>(shape,"radius");
+		shapeData.capsule.halfHeight = getValue<float>(shape,"halfHeight");
 		break;
 	default:
 		break;
 	}
 
 	MaterialData material;
-	auto materialData = map.at("materialData").getMap().value();
+	auto materialData = map.at("material").getMap().value();
 	material.staticFriction =
 		std::get<float>(materialData.at("staticFriction").getBasicValue().value());
 	material.dynamicFriction =

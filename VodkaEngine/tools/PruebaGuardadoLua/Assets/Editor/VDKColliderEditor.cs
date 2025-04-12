@@ -8,6 +8,10 @@ public class VDKColliderEditor : Editor
     {
         var collider = (VDK_Collider)target;
 
+        // Draw the isTrigger of the collider
+        collider.isTrigger = EditorGUILayout.Toggle("IsTrigger", collider.isTrigger);
+
+
         // Draw the collider type enum
         collider.colliderType = (VDK_Collider.ColliderType)EditorGUILayout.EnumPopup("Collider Type", collider.colliderType);
 
@@ -42,6 +46,10 @@ public class VDKColliderEditor : Editor
                 collider.capsuleCollider.halfHeight = EditorGUILayout.FloatField("Half Height", collider.capsuleCollider.halfHeight);
                 break;
         }
+
+        EditorGUILayout.Space();
+        //Draw the collision layer
+        collider.collisionLayer = EditorGUILayout.IntField("CollisionLayer", collider.collisionLayer);
 
         // Save any changes
         if (GUI.changed)

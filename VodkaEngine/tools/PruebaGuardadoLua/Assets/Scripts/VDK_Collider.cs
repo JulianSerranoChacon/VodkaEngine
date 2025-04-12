@@ -35,6 +35,9 @@ public class VDK_Collider : ComponentBase
         public float halfHeight;
     }
 
+    [Tooltip("El collider se comportara como un trigger")]
+    public bool isTrigger = false;
+
     [Header("Tipo de collider")]
     [Tooltip("Tipo de collider: Box, Sphere, Capsule")]
     public ColliderType colliderType = ColliderType.Box;
@@ -54,4 +57,5 @@ public class VDK_Collider : ComponentBase
     [Tooltip("Radio y altura del Capsule Collider")]
     public CapsuleColliderParameters capsuleCollider = new CapsuleColliderParameters { radius = 1, halfHeight = 1 };
 
+    public int collisionLayer;
 }
