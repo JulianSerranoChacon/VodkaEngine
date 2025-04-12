@@ -29,4 +29,8 @@ public class VDK_SoundEmitter : ComponentBase
     [Header("Bucle")]
     [Tooltip("Loop the sound")]
     public bool loop = false;
+
+    [Header("Pausado")]
+    [Tooltip("Keep the audio paused")]
+    public bool paused = false;
 }

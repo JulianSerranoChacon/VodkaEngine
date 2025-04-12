@@ -44,7 +44,7 @@ namespace vdk_sound {
     * @brief Metodo interno que comprueba errores
     * @param result Resultado de una operacion realizada usando fmod
     */
-    VDK_API void errorCheck(FMOD_RESULT result);
+    VDK_API void errorCheck(FMOD_RESULT result, bool fatal);
 
     /**
      * @brief Enum que define el tipo de sonido que se desea lanzar, puede ser 2D(BIDIMENSIONAL)
