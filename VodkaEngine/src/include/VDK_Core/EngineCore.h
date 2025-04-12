@@ -66,6 +66,8 @@ class EngineCore {
 
 public:
 
+	//TODO: cambiar a todo metodos privados y que haya una clase main que sea la unica que puede llamar a todo, para evitar que el usuario lo haga
+
 	//constructor y destructor vacios ya que todo se gestiona con otros metodos
 	EngineCore() {};
 	~EngineCore() {};
@@ -210,7 +212,12 @@ private:
 
 
 	/**
-	* @brief se encarga de eliminar escenas activas y activar escenas nuevas
+	* @brief se encarga de cambiar objetos de escenas, eliminar escenas activas y activar escenas nuevas
+	* 
+	* El orden de ejecucion es:
+	* 1. se cambian los objetos de escenas
+	* 2. se eliminan las escenas que estaban marcadas para eliminar
+	* 3. se activan (agregan al bucle de ejecucion), las escenas nuevas
 	*/
 	void refreshScenes();
 

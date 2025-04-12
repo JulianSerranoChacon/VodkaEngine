@@ -198,9 +198,24 @@ private:
 	//GameObject* instantiate(GameObject* original, Vecktor position, Katernion rotation);
 
 
+
+	/**
+	* @brief quita un GameObject de la lista de GameObject de la escena, sin borrar su memoria
+	* 
+	* Ademas de quitar el GameObject, quita todos sus componentes de las respectivas listas instantaneamente,
+	* y repite el mismo proceso por todos los hijos del GameObject.
+	* Este metodo esta pensado para ser llamado unicamente desde en EngineCore y para cambiar objetos entre escenas
+	*/
 	VDK_API GameObject* removeGameOjectFromList(uid_t _uid);
 
 
+	/**
+	* @brief agrega un GameObject a la lista de GameObject de la escena, sin crear memoria nueva
+	*
+	* Ademas de agregar el GameObject, agrega todos sus componentes a las respectivas listas,y repite
+	* el mismo proceso con todos los hijos del GameObject.
+	* Este metodo esta pensado para ser llamado unicamente desde en EngineCore y para cambiar objetos entre escenas
+	*/
 	VDK_API void addGameOjectToList(GameObject* gameObject);
 
 

@@ -581,13 +581,15 @@ namespace vdk_EC {
 
 	GameObject* Scene::removeGameOjectFromList(uid_t _uid)
 	{
-		
+		//buscamos el gameObject en la lista de GameObjects de la escena
 		auto gameObjectit = _gameObjectList.find(_uid);
 		
 		GameObject* gameObject = gameObjectit->second;
 
+		//lo borramos de la lista instantaneamente
 		_gameObjectList.erase(gameObjectit);
 
+		//recorremos todos sus componentes
 		for (auto& comp : gameObject->_components) {
 
 			//obtenemos el tipo/grupo de componentes al que pertenece este componente
@@ -596,13 +598,14 @@ namespace vdk_EC {
 			CompType compType = getCompType(typeName);
 			uid_t compUID = comp.second->_uid;
 
-
+			//obtenemos la el CompData al que pertenece el componente
 			CompTypeData& compData = getCompTypeData(compType);
 
-
+			//lo eliminamos de todas las listas posibles de componentes, ya que no pasa nada por eliminar si no esta en la lista
 			compData.enabledComponents.erase({ compUID });
 			compData.disabledComponents.erase({ compUID });
 
+			//eliminado de la lista newComponents coste O(n)
 			auto it = std::find(compData.newComponents.begin(), compData.newComponents.end(), comp.second);
 			if (it !=  compData.newComponents.end()) {
 				compData.newComponents.erase(it);
@@ -614,26 +617,28 @@ namespace vdk_EC {
 		
 		Transform* transform = gameObject->getComponent<Transform>();
 
+		//si tiene transform
 		if (transform != nullptr) {
 
 			for (auto& e : transform->_children) {
 
+				//llamamos al metodo con todos sus hijos
 				removeGameOjectFromList(e->getGameObject()->getUID());
 			}
 		}
-
-
-
-
+			
+	
+		//devolvemos el puntero al gameObject para poder usarlo despues, solo se devuelve el puntero al padre	
 		return gameObject;
 	}
 
 	void Scene::addGameOjectToList(GameObject* gameObject)
 	{
 
+		//insetamos el gameObject a la lista de gameObjects de la escena
 		_gameObjectList.insert({gameObject->getUID(),gameObject});
 
-
+		//recorremos todos sus componentes
 		for (auto& comp : gameObject->_components) {
 
 			std::string typeName = comp.first;
@@ -641,14 +646,14 @@ namespace vdk_EC {
 			CompType compType = getCompType(typeName);
 			uid_t compUID = comp.second->_uid; 
 
-
+			//obtenemos el compData del componente
 			CompTypeData& compData = getCompTypeData(compType); 
 
-
+			//si esta enabled globalmente , lo metemos a la lista de enabled
 			if (comp.second->_enabled && gameObject->isActive() && gameObject->isActiveInHierarchy()) {
 				compData.enabledComponents.insert({compUID,comp.second});
 			}
-			else {
+			else { //sino, lo metemos a la lista de disabled
 				compData.disabledComponents.insert({compUID,comp.second});
 			}
 
@@ -659,11 +664,12 @@ namespace vdk_EC {
 		//hacerlo recursivo con toda la jerarquia
 
 		Transform* transform = gameObject->getComponent<Transform>();
-
+		
+		//si tiene transform
 		if (transform != nullptr) {
 
 			for (auto& e : transform->_children) {
-
+				//llamamos al metodo con todos sus hijos
 				addGameOjectToList(e->getGameObject());
 			}
 		}

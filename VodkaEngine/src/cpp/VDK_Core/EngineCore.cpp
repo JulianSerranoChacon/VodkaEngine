@@ -346,7 +346,6 @@ void EngineCore::freeModules()
 
 void EngineCore::freeScenes()
 {
-    //TODO: liberar escenas cargadas
 
     log("deleting loaded scenes...");
     for (auto& e : _loadedScenes) {
@@ -369,6 +368,7 @@ void EngineCore::freeScenes()
 
 	log("deleting persistentScene...");
 	delete _persistentScene;
+	_persistentScene = nullptr;
 	log("persistent scene deleted \n");
 
 }
@@ -976,6 +976,9 @@ void EngineCore::enableComponentsInScene( vdk_EC::Scene* scene )
 }
 
 
+#pragma endregion
+
+
 void EngineCore::updatePositionsBeforeFixedUpdate()
 {
 
@@ -1022,6 +1025,8 @@ void EngineCore::updatePositionsAfterFixedUpdate()
 
 }
 
+
+
 void EngineCore::pollPhysicsEvents()
 {
 	//TODO: agregar _persistentScene
@@ -1055,15 +1060,6 @@ void EngineCore::pollPhysicsEvents()
 		collisionA.angularVelocity = coll.angularVelocity;
 		collisionA.linearVelocity = coll.linearVelocity;
 
-		//objeto colision de B
-		/*
-		vdk_physics::Collision collisionB;
-		collisionB.other = gameObjectA;
-		collisionB.transform = gameObjectA->getComponent<vdk_EC::Transform>();
-		collisionB.rigidBody = gameObjectA->getComponent<vdk_physics::RigidBody>();
-		collisionB.angularVelocity = coll.angularVelocity;
-		collisionB.linearVelocity = coll.linearVelocity;
-		*/
 
 		//llamar al metodo correspondiente de ambos objetos
 		//NOTA: se les pasa la direccion de la pila de collisionA/B , que se destruira despues, nunca copiarla para uso posterior
@@ -1074,11 +1070,6 @@ void EngineCore::pollPhysicsEvents()
 			for (auto& c : gameObjectA->getAllComponents()) {
 				c->onCollisionEnter( &collisionA );
 			}
-			/*
-			for (auto& c : gameObjectB->getAllComponents()) {
-				c->onCollisionEnter(&collisionB);
-			}
-			*/
 
 			break;
 		case vdk_physics::CollisonType::COLLISON_EXIT:
@@ -1086,11 +1077,6 @@ void EngineCore::pollPhysicsEvents()
 			for (auto& c : gameObjectA->getAllComponents()) {
 				c->onCollisionExit( &collisionA );
 			}
-			/*
-			for (auto& c : gameObjectB->getAllComponents()) {
-				c->onCollisionExit(&collisionB);
-			}
-			*/
 
 			break;
 		case vdk_physics::CollisonType::TRIGGER_ENTER:
@@ -1119,7 +1105,6 @@ void EngineCore::pollPhysicsEvents()
 
 
 
-#pragma endregion
 
 
 
