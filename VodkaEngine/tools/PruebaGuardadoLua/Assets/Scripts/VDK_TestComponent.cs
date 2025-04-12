@@ -34,6 +34,6 @@ public class VDK_TestComponent : ComponentBase
 
     public GameObject myGOReference;
 
-    public VDK_Light myComponentReference;
+    public VDK_LightComponent myComponentReference;
 
 }

@@ -158,14 +158,14 @@ Scene = {
                 },
 
                 {
-                   className = "class vdk_basic_components::Light",
+                   className = "class vdk_basic_components::LightComponent",
                    isEnable = true,
                    id = 14,
                    initializationVariables = {
 
                     { name = "lightType", value =  1, type0 = "int"},
-                    { name = "attenuation", value = { { name = "range", value = 10,type0 = "float"},{ name = "constant", value = 1,type0 = "float"},{ name = "linear", value = 0.09,type0 = "float"},{ name = "quadratic", value = 0.032,type0 = "float"} }, type0 = "struct"},
-                    { name = "direction", value = {1.53287,-0.6223605,0.7796435}, type0 = "vector", type1 = "float"},
+                    { name = "attenuation", value = { { name = "range", value = 36.86,type0 = "float"},{ name = "constant", value = 1,type0 = "float"},{ name = "linear", value = 0.09,type0 = "float"},{ name = "quadratic", value = 1.26,type0 = "float"} }, type0 = "struct"},
+                    { name = "direction", value = {-1.362582,1,-1.213406}, type0 = "vector", type1 = "float"},
                     { name = "diffuseColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},
                     { name = "specularColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},
                     { name = "spotlightParameters", value = { { name = "innerAngle", value = 30,type0 = "float"},{ name = "outerAngle", value = 60,type0 = "float"},{ name = "angleAttenuation", value = 1,type0 = "float"} }, type0 = "struct"},
@@ -176,10 +176,76 @@ Scene = {
                 }
 
             }
+        },
+
+        {
+           name = "audioListener",
+           isActive = true,
+           id = 15,
+           Components = {
+                {
+                   className = "class vdk_EC::Transform",
+                   isEnable = true,
+                   id = 16,
+                   initializationVariables = {
+
+                    { name = "position", value = {2.43,1.492804,-3.02}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                   }
+                },
+
+                {
+                   className = "class vdk_basic_components::AudioListener",
+                   isEnable = true,
+                   id = 17,
+                   initializationVariables = {
+
+                    { name = "soundGroup", value = 1,type0 = "int"}
+                   }
+                }
+
+            }
+        },
+
+        {
+           name = "soundEmitter",
+           isActive = true,
+           id = 18,
+           Components = {
+                {
+                   className = "class vdk_EC::Transform",
+                   isEnable = true,
+                   id = 19,
+                   initializationVariables = {
+
+                    { name = "position", value = {2.43,1.492804,-3.02}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                   }
+                },
+
+                {
+                   className = "class vdk_basic_components::SoundEmitter",
+                   isEnable = true,
+                   id = 20,
+                   initializationVariables = {
+
+                    { name = "audioClip", value = "C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/sonidos/Basilisco.mp3",type0 = "string"},
+                    { name = "audioID", value = 0,type0 = "int"},
+                    { name = "minDistance", value = 1,type0 = "float"},
+                    { name = "maxDistance", value = 100,type0 = "float"},
+                    { name = "soundGroup", value = 0,type0 = "int"},
+                    { name = "playOnAwake", value = true,type0 = "bool"},
+                    { name = "loop", value = false,type0 = "bool"},
+                    { name = "paused", value = false,type0 = "bool"}
+                   }
+                }
+
+            }
         }
 
     },
     Prefabs = {
-
     }
 }

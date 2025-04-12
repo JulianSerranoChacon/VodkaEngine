@@ -88,6 +88,8 @@ public class SaverManager
             i++;
         }
 
+        sb.AppendLine("    },");
+        sb.AppendLine("    Prefabs = {");
         sb.AppendLine("    }");
         sb.AppendLine("}");
 

@@ -34,7 +34,15 @@ public class VDK_TransformEditor : Editor
         // Draw ComponentBase properties first
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Component Base", EditorStyles.boldLabel);
+        
+        // Make sure we're properly updating vdk_type
+        EditorGUI.BeginChangeCheck();
         EditorGUILayout.PropertyField(vdkTypeProp, new GUIContent("VDK Type"));
+        if (EditorGUI.EndChangeCheck())
+        {
+            // This ensures the property gets saved
+            serializedObject.ApplyModifiedProperties();
+        }
         
         EditorGUI.BeginChangeCheck();
         
