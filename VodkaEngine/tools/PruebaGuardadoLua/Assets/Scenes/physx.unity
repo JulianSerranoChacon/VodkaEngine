@@ -171,10 +171,10 @@ MonoBehaviour:
   - 2.82
   - -5.35
   rotation:
-  - 0
-  - 0
-  - 0
-  - 1
+  - 0.03384043
+  - -0.02712098
+  - 0.99905884
+  - 0.0009186502
   scale:
   - 1
   - 1
@@ -187,13 +187,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648820051}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0.03384043, y: -0.02712098, z: 0.99905884, w: 0.0009186502}
   m_LocalPosition: {x: 0, y: 2.82, z: -5.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 3.11, y: 3.88, z: 180}
 --- !u!114 &648820056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,26 +298,26 @@ MonoBehaviour:
   vdk_type: vdk_basic_components
   lightType: 1
   attenuation:
-    range: 36.86
-    constant: 1
-    linear: 0.09
-    quadratic: 1.26
-  direction:
-  - -1.3625822
   - 1
-  - -1.2134056
+  - 0
+  - 0
+  - 0
+  direction:
+  - 1
+  - 1
+  - 1
   diffuseColor:
-    red: 1
-    green: 1
-    blue: 1
+  - 1
+  - 0
+  - 0
   specularColor:
-    red: 1
-    green: 1
-    blue: 1
-  spotlightParameters:
-    innerAngle: 30
-    outerAngle: 60
-    angleAttenuation: 1
+  - 0
+  - 0
+  - 1
+  spotLightParameters:
+  - 30
+  - 45
+  - 0
   isOn: 1
   castShadows: 1
   intensity: 1

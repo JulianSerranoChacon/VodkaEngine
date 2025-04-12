@@ -14,10 +14,10 @@ public class VDKLightEditor : Editor
         // Draw common fields that appear for all light types
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Atenuación", EditorStyles.boldLabel);
-        light.attenuation.range = EditorGUILayout.FloatField("Range", light.attenuation.range);
-        light.attenuation.constant = EditorGUILayout.FloatField("Constant", light.attenuation.constant);
-        light.attenuation.linear = EditorGUILayout.FloatField("Linear", light.attenuation.linear);
-        light.attenuation.quadratic = EditorGUILayout.FloatField("Quadratic", light.attenuation.quadratic);
+        light.attenuation[0] = EditorGUILayout.FloatField("Range", light.attenuation[0]);
+        light.attenuation[1] = EditorGUILayout.FloatField("Constant", light.attenuation[1]);
+        light.attenuation[2] = EditorGUILayout.FloatField("Linear", light.attenuation[2]);
+        light.attenuation[3] = EditorGUILayout.FloatField("Quadratic", light.attenuation[3]);
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Target", EditorStyles.boldLabel);
@@ -30,22 +30,38 @@ public class VDKLightEditor : Editor
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Color", EditorStyles.boldLabel);
-        light.diffuseColor.red = EditorGUILayout.FloatField("Diffuse Red", light.diffuseColor.red);
-        light.diffuseColor.green = EditorGUILayout.FloatField("Diffuse Green", light.diffuseColor.green);
-        light.diffuseColor.blue = EditorGUILayout.FloatField("Diffuse Blue", light.diffuseColor.blue);
-
-        light.specularColor.red = EditorGUILayout.FloatField("Specular Red", light.specularColor.red);
-        light.specularColor.green = EditorGUILayout.FloatField("Specular Green", light.specularColor.green);
-        light.specularColor.blue = EditorGUILayout.FloatField("Specular Blue", light.specularColor.blue);
+        
+        // Convert array colors to Unity Color for the color picker
+        Color diffuseColor = new Color(light.diffuseColor[0], light.diffuseColor[1], light.diffuseColor[2]);
+        Color specularColor = new Color(light.specularColor[0], light.specularColor[1], light.specularColor[2]);
+        
+        // Use Unity's color picker
+        EditorGUI.BeginChangeCheck();
+        diffuseColor = EditorGUILayout.ColorField("Diffuse Color", diffuseColor);
+        if (EditorGUI.EndChangeCheck())
+        {
+            light.diffuseColor[0] = diffuseColor.r;
+            light.diffuseColor[1] = diffuseColor.g;
+            light.diffuseColor[2] = diffuseColor.b;
+        }
+        
+        EditorGUI.BeginChangeCheck();
+        specularColor = EditorGUILayout.ColorField("Specular Color", specularColor);
+        if (EditorGUI.EndChangeCheck())
+        {
+            light.specularColor[0] = specularColor.r;
+            light.specularColor[1] = specularColor.g;
+            light.specularColor[2] = specularColor.b;
+        }
 
         // Only show spotlight parameters if light type is Spot
         if (light.lightType == VDK_LightComponent.LightType.Spot)
         {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Parámetros del Spotlight", EditorStyles.boldLabel);
-            light.spotlightParameters.innerAngle = EditorGUILayout.FloatField("Inner Angle", light.spotlightParameters.innerAngle);
-            light.spotlightParameters.outerAngle = EditorGUILayout.FloatField("Outer Angle", light.spotlightParameters.outerAngle);
-            light.spotlightParameters.angleAttenuation = EditorGUILayout.FloatField("Angle Attenuation", light.spotlightParameters.angleAttenuation);
+            light.spotLightParameters[0] = EditorGUILayout.FloatField("Inner Angle", light.spotLightParameters[0]);
+            light.spotLightParameters[1] = EditorGUILayout.FloatField("Outer Angle", light.spotLightParameters[1]);
+            light.spotLightParameters[2] = EditorGUILayout.FloatField("Angle Attenuation", light.spotLightParameters[2]);
         }
 
         // Draw remaining common fields
@@ -72,8 +88,8 @@ public class VDKLightEditor : Editor
         if (!light.isOn) return;
 
         // Set up colors
-        Color diffuseColor = new Color(light.diffuseColor.red, light.diffuseColor.green, light.diffuseColor.blue);
-        Color specularColor = new Color(light.specularColor.red, light.specularColor.green, light.specularColor.blue);
+        Color diffuseColor = new Color(light.diffuseColor[0], light.diffuseColor[1], light.diffuseColor[2]);
+        Color specularColor = new Color(light.specularColor[0], light.specularColor[1], light.specularColor[2]);
         
         // Get target position from direction array
         Vector3 targetPosition = new Vector3(light.direction[0], light.direction[1], light.direction[2]);
@@ -116,12 +132,13 @@ public class VDKLightEditor : Editor
         Handles.color = color;
         
         // Draw range sphere
-        Handles.DrawWireDisc(light.transform.position, Vector3.up, light.attenuation.range);
-        Handles.DrawWireDisc(light.transform.position, Vector3.forward, light.attenuation.range);
-        Handles.DrawWireDisc(light.transform.position, Vector3.right, light.attenuation.range);
+        float range = light.attenuation[0];
+        Handles.DrawWireDisc(light.transform.position, Vector3.up, range);
+        Handles.DrawWireDisc(light.transform.position, Vector3.forward, range);
+        Handles.DrawWireDisc(light.transform.position, Vector3.right, range);
         
         // Draw intensity indicator
-        float intensitySize = light.attenuation.range * light.intensity * 0.2f;
+        float intensitySize = range * light.intensity * 0.2f;
         Handles.SphereHandleCap(0, light.transform.position, Quaternion.identity, intensitySize, EventType.Repaint);
     }
     
@@ -152,10 +169,10 @@ public class VDKLightEditor : Editor
         
         Vector3 position = light.transform.position;
         Vector3 direction = (targetPosition - position).normalized;
-        float range = light.attenuation.range;
+        float range = light.attenuation[0];
         
         // Calculate end point and radius
-        float outerAngle = light.spotlightParameters.outerAngle;
+        float outerAngle = light.spotLightParameters[1];
         float outerRadius = range * Mathf.Tan(outerAngle * Mathf.Deg2Rad);
         Vector3 endPoint = position + direction * range;
         
@@ -176,7 +193,7 @@ public class VDKLightEditor : Editor
         }
         
         // Draw inner cone if applicable
-        float innerAngle = light.spotlightParameters.innerAngle;
+        float innerAngle = light.spotLightParameters[0];
         if (innerAngle > 0 && innerAngle < outerAngle)
         {
             float innerRadius = range * Mathf.Tan(innerAngle * Mathf.Deg2Rad);
@@ -212,10 +229,10 @@ public class VDKLightEditor : Editor
         // Draw attenuation info for point and spot lights
         if (light.lightType != VDK_LightComponent.LightType.Directional)
         {
-            string attenuationInfo = $"Range: {light.attenuation.range:F2}\n" +
-                                  $"Const: {light.attenuation.constant:F2}\n" +
-                                  $"Linear: {light.attenuation.linear:F3}\n" +
-                                  $"Quad: {light.attenuation.quadratic:F3}";
+            string attenuationInfo = $"Range: {light.attenuation[0]:F2}\n" +
+                                  $"Const: {light.attenuation[1]:F2}\n" +
+                                  $"Linear: {light.attenuation[2]:F3}\n" +
+                                  $"Quad: {light.attenuation[3]:F3}";
             
             GUIStyle style = new GUIStyle();
             style.normal.textColor = Color.white;
@@ -234,7 +251,7 @@ public class VDKLightEditor : Editor
         // Draw a small icon to represent the light when not selected
         if ((gizmoType & GizmoType.NonSelected) != 0)
         {
-            Color color = new Color(light.diffuseColor.red, light.diffuseColor.green, light.diffuseColor.blue);
+            Color color = new Color(light.diffuseColor[0], light.diffuseColor[1], light.diffuseColor[2]);
             Gizmos.color = color;
             
             switch (light.lightType)

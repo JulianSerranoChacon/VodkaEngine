@@ -119,7 +119,7 @@ Scene = {
                    initializationVariables = {
 
                     { name = "position", value = {0,2.82,-5.35}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {0.03384043,-0.02712098,0.9990588,0.0009186502}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
                    }
                 },
@@ -164,11 +164,11 @@ Scene = {
                    initializationVariables = {
 
                     { name = "lightType", value =  1, type0 = "int"},
-                    { name = "attenuation", value = { { name = "range", value = 36.86,type0 = "float"},{ name = "constant", value = 1,type0 = "float"},{ name = "linear", value = 0.09,type0 = "float"},{ name = "quadratic", value = 1.26,type0 = "float"} }, type0 = "struct"},
-                    { name = "direction", value = {-1.362582,1,-1.213406}, type0 = "vector", type1 = "float"},
-                    { name = "diffuseColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},
-                    { name = "specularColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},
-                    { name = "spotlightParameters", value = { { name = "innerAngle", value = 30,type0 = "float"},{ name = "outerAngle", value = 60,type0 = "float"},{ name = "angleAttenuation", value = 1,type0 = "float"} }, type0 = "struct"},
+                    { name = "attenuation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
+                    { name = "direction", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "diffuseColor", value = {1,0,0}, type0 = "vector", type1 = "float"},
+                    { name = "specularColor", value = {0,0,1}, type0 = "vector", type1 = "float"},
+                    { name = "spotLightParameters", value = {30,45,0}, type0 = "vector", type1 = "float"},
                     { name = "isOn", value = true,type0 = "bool"},
                     { name = "castShadows", value = true,type0 = "bool"},
                     { name = "intensity", value = 1,type0 = "float"}
