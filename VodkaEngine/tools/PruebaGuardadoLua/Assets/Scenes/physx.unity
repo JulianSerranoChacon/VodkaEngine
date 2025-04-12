@@ -265,9 +265,9 @@ MonoBehaviour:
   - 0
   - 1
   scale:
-  - 1
-  - 1
-  - 1
+  - 10
+  - 0.005
+  - 10
 --- !u!4 &1662478197
 Transform:
   m_ObjectHideFlags: 0

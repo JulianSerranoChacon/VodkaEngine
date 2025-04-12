@@ -47,7 +47,7 @@ void CameraComponent::initSerializedFields(
     else
         throw new std::runtime_error("Error creando camara, no hay valor de farClipDistance");
 
-    iterator = map.find("fov");
+    iterator = map.find("fieldOfView");
     if(iterator != map.end())
         changeFov(iterator->second.getCastedBasicValue<float>());
     else
