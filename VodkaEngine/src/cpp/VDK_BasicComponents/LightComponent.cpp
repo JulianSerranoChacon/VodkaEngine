@@ -30,7 +30,7 @@ void LightComponent::initSerializedFields(
     auto iteratorLightType = map.find("lightType");
     if(iteratorLightType != map.end())
     {
-        int lightTyp = iteratorLightType->second.getCastedBasicValue<std::int>();
+        int lightTyp = iteratorLightType->second.getCastedBasicValue<int>();
 
         //if(lightTyp == "POINT")
         //    _lightType = Ogre::Light::LightTypes::LT_POINT;
@@ -41,7 +41,7 @@ void LightComponent::initSerializedFields(
         //else if(lightTyp == "RECT")
         //    _lightType = Ogre::Light::LightTypes::LT_RECTLIGHT;
 		if (lightTyp >= 0 && lightTyp <= 3)
-		    _lightType = lightTyp;
+			_lightType = static_cast<Ogre::Light::LightTypes>(lightTyp);
         else
             std::cerr
                 << "Error creando luz, valor de lightType no válido. Usando valor predeterminado."

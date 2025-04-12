@@ -163,8 +163,8 @@ Scene = {
                    id = 14,
                    initializationVariables = {
 
-                    { name = "lightType", value =  0, type0 = "int"},
-                    { name = "attenuation", value = { { name = "range", value = 10,type0 = "float"},{ name = "constant", value = 1,type0 = "float"},{ name = "linear", value = 0.09,type0 = "float"},{ name = "quadratic", value = 0.032,type0 = "float"} }, type0 = "struct"},
+                    { name = "lightType", value =  1, type0 = "int"},
+                    { name = "attenuation", value = { { name = "range", value = 36.86,type0 = "float"},{ name = "constant", value = 1,type0 = "float"},{ name = "linear", value = 0.09,type0 = "float"},{ name = "quadratic", value = 1.26,type0 = "float"} }, type0 = "struct"},
                     { name = "direction", value = {-1.362582,1,-1.213406}, type0 = "vector", type1 = "float"},
                     { name = "diffuseColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},
                     { name = "specularColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},

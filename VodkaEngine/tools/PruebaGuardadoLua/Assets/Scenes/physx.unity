@@ -296,12 +296,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   vdk_type: vdk_basic_components
-  lightType: 0
+  lightType: 1
   attenuation:
-    range: 10
+    range: 36.86
     constant: 1
     linear: 0.09
-    quadratic: 0.032
+    quadratic: 1.26
   direction:
   - -1.3625822
   - 1
