@@ -4,6 +4,7 @@ using UnityEngine;
 [CustomEditor(typeof(VDK_Transform))]
 public class VDK_TransformEditor : Editor
 {
+    private SerializedProperty vdkTypeProp;
     private SerializedProperty positionProp;
     private SerializedProperty rotationProp;
     private SerializedProperty scaleProp;
@@ -13,6 +14,8 @@ public class VDK_TransformEditor : Editor
     
     private void OnEnable()
     {
+        // Get all serialized properties
+        vdkTypeProp = serializedObject.FindProperty("vdk_type");
         positionProp = serializedObject.FindProperty("position");
         rotationProp = serializedObject.FindProperty("rotation");
         scaleProp = serializedObject.FindProperty("scale");
@@ -27,6 +30,11 @@ public class VDK_TransformEditor : Editor
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
+        
+        // Draw ComponentBase properties first
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Component Base", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(vdkTypeProp, new GUIContent("VDK Type"));
         
         EditorGUI.BeginChangeCheck();
         
