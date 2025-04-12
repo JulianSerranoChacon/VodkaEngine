@@ -237,7 +237,23 @@ public class SaverManager
                     Debug.LogError("No se ha inicializado el map " + initVariables[i].Name);
                 }
                 
+            }
+            //Referencias a GameObjects
+            else if (initVariables[i].FieldType == typeof(GameObject))
+            {
 
+                GameObject gameObject = (GameObject)initVariables[i].GetValue(comp);
+
+                GameObjectInfo infoGO = gameObject.GetComponent<GameObjectInfo>();
+
+                sb.Append($" {infoGO.getId()}, type0 = \"int\"");
+
+            }
+            //Referencias a Components
+            else if(initVariables[i].FieldType.IsSubclassOf(typeof(ComponentBase)))
+            {
+                ComponentBase compBase = (ComponentBase)initVariables[i].GetValue(comp);
+                sb.Append($" {compBase.getId()}, type0 = \"int\"");
             }
             //Structs
             else if (initVariables[i].FieldType.IsValueType && !initVariables[i].FieldType.IsPrimitive && !initVariables[i].FieldType.IsEnum)
