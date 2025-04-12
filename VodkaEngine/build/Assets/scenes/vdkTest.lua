@@ -26,6 +26,35 @@ Scene = {
                     { name = "mesh", value = "Cube.mesh",type0 = "string"},
                     { name = "material", value = "Rojo.material",type0 = "string"}
                    }
+                },
+
+                {
+                   className = "class vdk_physics::Collider",
+                   isEnable = true,
+                   id = 3,
+                   initializationVariables = {
+
+                    { name = "isTrigger", value = false,type0 = "bool"},
+                    { name = "colliderType", value =  0, type0 = "int"},
+                    { name = "material", value = { { name = "staticFriction", value = 0.5,type0 = "float"},{ name = "dynamicFriction", value = 0.5,type0 = "float"},{ name = "restitution", value = 0.5,type0 = "float"} }, type0 = "struct"},
+                    { name = "boxCollider", value = { { name = "sizeX", value = 1,type0 = "float"},{ name = "sizeY", value = 1,type0 = "float"},{ name = "sizeZ", value = 1,type0 = "float"} }, type0 = "struct"},
+                    { name = "sphereColliderRadius", value = 1,type0 = "float"},
+                    { name = "capsuleCollider", value = { { name = "radius", value = 1,type0 = "float"},{ name = "halfHeight", value = 1,type0 = "float"} }, type0 = "struct"},
+                    { name = "collisionLayer", value = 1,type0 = "int"}
+                   }
+                },
+
+                {
+                   className = "class vdk_physics::RigidBody",
+                   isEnable = true,
+                   id = 4,
+                   initializationVariables = {
+
+                    { name = "rigidbodyType", value =  0, type0 = "int"},
+                    { name = "mass", value = 1,type0 = "float"},
+                    { name = "useDamping", value = true,type0 = "bool"},
+                    { name = "damping", value = 0.5,type0 = "float"}
+                   }
                 }
 
             }
@@ -34,28 +63,44 @@ Scene = {
         {
            name = "floor",
            isActive = true,
-           id = 3,
+           id = 5,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 4,
+                   id = 6,
                    initializationVariables = {
 
                     { name = "position", value = {0,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                    { name = "rotation", value = {0,0.003054288,0,0.9999954}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {10,0.005,10}, type0 = "vector", type1 = "float"}
                    }
                 },
 
                 {
                    className = "class vdk_basic_components::RenderObject",
                    isEnable = true,
-                   id = 5,
+                   id = 7,
                    initializationVariables = {
 
                     { name = "mesh", value = "Cube.mesh",type0 = "string"},
                     { name = "material", value = "",type0 = "string"}
+                   }
+                },
+
+                {
+                   className = "class vdk_physics::Collider",
+                   isEnable = true,
+                   id = 8,
+                   initializationVariables = {
+
+                    { name = "isTrigger", value = false,type0 = "bool"},
+                    { name = "colliderType", value =  0, type0 = "int"},
+                    { name = "material", value = { { name = "staticFriction", value = 0.5,type0 = "float"},{ name = "dynamicFriction", value = 0.5,type0 = "float"},{ name = "restitution", value = 0.5,type0 = "float"} }, type0 = "struct"},
+                    { name = "boxCollider", value = { { name = "sizeX", value = 20,type0 = "float"},{ name = "sizeY", value = 0.01,type0 = "float"},{ name = "sizeZ", value = 20,type0 = "float"} }, type0 = "struct"},
+                    { name = "sphereColliderRadius", value = 1,type0 = "float"},
+                    { name = "capsuleCollider", value = { { name = "radius", value = 1,type0 = "float"},{ name = "halfHeight", value = 1,type0 = "float"} }, type0 = "struct"},
+                    { name = "collisionLayer", value = 1,type0 = "int"}
                    }
                 }
 
@@ -65,12 +110,12 @@ Scene = {
         {
            name = "camera",
            isActive = true,
-           id = 6,
+           id = 9,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 7,
+                   id = 10,
                    initializationVariables = {
 
                     { name = "position", value = {0,2.82,-5.35}, type0 = "vector", type1 = "float"},
@@ -82,13 +127,51 @@ Scene = {
                 {
                    className = "class vdk_basic_components::CameraComponent",
                    isEnable = true,
-                   id = 8,
+                   id = 11,
                    initializationVariables = {
 
                     { name = "fieldOfView", value = 60,type0 = "float"},
                     { name = "aspectRatio", value = 1.777778,type0 = "float"},
                     { name = "nearClipDistance", value = 0.1,type0 = "float"},
                     { name = "farClipDistance", value = 1000,type0 = "float"}
+                   }
+                }
+
+            }
+        },
+
+        {
+           name = "light",
+           isActive = true,
+           id = 12,
+           Components = {
+                {
+                   className = "class vdk_EC::Transform",
+                   isEnable = true,
+                   id = 13,
+                   initializationVariables = {
+
+                    { name = "position", value = {5.95,9.54,14.44}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                   }
+                },
+
+                {
+                   className = "class vdk_basic_components::Light",
+                   isEnable = true,
+                   id = 14,
+                   initializationVariables = {
+
+                    { name = "lightType", value =  1, type0 = "int"},
+                    { name = "attenuation", value = { { name = "range", value = 10,type0 = "float"},{ name = "constant", value = 1,type0 = "float"},{ name = "linear", value = 0.09,type0 = "float"},{ name = "quadratic", value = 0.032,type0 = "float"} }, type0 = "struct"},
+                    { name = "direction", value = {1.53287,-0.6223605,0.7796435}, type0 = "vector", type1 = "float"},
+                    { name = "diffuseColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},
+                    { name = "specularColor", value = { { name = "red", value = 1,type0 = "float"},{ name = "green", value = 1,type0 = "float"},{ name = "blue", value = 1,type0 = "float"} }, type0 = "struct"},
+                    { name = "spotlightParameters", value = { { name = "innerAngle", value = 30,type0 = "float"},{ name = "outerAngle", value = 60,type0 = "float"},{ name = "angleAttenuation", value = 1,type0 = "float"} }, type0 = "struct"},
+                    { name = "isOn", value = true,type0 = "bool"},
+                    { name = "castShadows", value = true,type0 = "bool"},
+                    { name = "intensity", value = 1,type0 = "float"}
                    }
                 }
 

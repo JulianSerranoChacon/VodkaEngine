@@ -211,6 +211,116 @@ MonoBehaviour:
   aspectRatio: 1.7777778
   nearClipDistance: 0.1
   farClipDistance: 1000
+--- !u!1 &1313292394
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1313292398}
+  - component: {fileID: 1313292397}
+  - component: {fileID: 1313292396}
+  - component: {fileID: 1313292395}
+  m_Layer: 0
+  m_Name: light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1313292395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313292394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62faf18e9ad7df14384804115f800b74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vdk_type: vdk_basic_components
+  lightType: 1
+  attenuation:
+    range: 10
+    constant: 1
+    linear: 0.09
+    quadratic: 0.032
+  direction:
+  - 1.5328703
+  - -0.62236047
+  - 0.77964354
+  diffuseColor:
+    red: 1
+    green: 1
+    blue: 1
+  specularColor:
+    red: 1
+    green: 1
+    blue: 1
+  spotlightParameters:
+    innerAngle: 30
+    outerAngle: 60
+    angleAttenuation: 1
+  isOn: 1
+  castShadows: 1
+  intensity: 1
+--- !u!114 &1313292396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313292394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vdk_type: vdk_basic_components
+  position:
+  - 5.95
+  - 9.54
+  - 14.44
+  rotation:
+  - 0
+  - 0
+  - 0
+  - 1
+  scale:
+  - 1
+  - 1
+  - 1
+--- !u!114 &1313292397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313292394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e1060155ae01a9419bfc8b56c06d950, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1313292398
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313292394}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.95, y: 9.54, z: 14.44}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1662478192
 GameObject:
   m_ObjectHideFlags: 0
@@ -223,6 +333,7 @@ GameObject:
   - component: {fileID: 1662478196}
   - component: {fileID: 1662478195}
   - component: {fileID: 1662478198}
+  - component: {fileID: 1662478199}
   m_Layer: 0
   m_Name: floor
   m_TagString: Untagged
@@ -261,9 +372,9 @@ MonoBehaviour:
   - 0
   rotation:
   - 0
+  - 0.0030542875
   - 0
-  - 0
-  - 1
+  - 0.99999535
   scale:
   - 10
   - 0.005
@@ -276,13 +387,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1662478192}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0.0030542875, z: 0, w: 0.99999535}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 10, y: 0.005, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0.35, z: 0}
 --- !u!114 &1662478198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,6 +409,34 @@ MonoBehaviour:
   vdk_type: vdk_basic_components
   mesh: Cube.mesh
   material: 
+--- !u!114 &1662478199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662478192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c81a81f6c3a748943a4d51b7585ba241, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vdk_type: vdk_physics
+  isTrigger: 0
+  colliderType: 0
+  material:
+    staticFriction: 0.5
+    dynamicFriction: 0.5
+    restitution: 0.5
+  boxCollider:
+    sizeX: 20
+    sizeY: 0.01
+    sizeZ: 20
+  sphereColliderRadius: 1
+  capsuleCollider:
+    radius: 1
+    halfHeight: 1
+  collisionLayer: 1
 --- !u!1 &2075993841
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,6 +449,8 @@ GameObject:
   - component: {fileID: 2075993845}
   - component: {fileID: 2075993844}
   - component: {fileID: 2075993847}
+  - component: {fileID: 2075993848}
+  - component: {fileID: 2075993849}
   m_Layer: 0
   m_Name: box
   m_TagString: Untagged
@@ -385,6 +526,51 @@ MonoBehaviour:
   vdk_type: vdk_basic_components
   mesh: Cube.mesh
   material: Rojo.material
+--- !u!114 &2075993848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075993841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c81a81f6c3a748943a4d51b7585ba241, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vdk_type: vdk_physics
+  isTrigger: 0
+  colliderType: 0
+  material:
+    staticFriction: 0.5
+    dynamicFriction: 0.5
+    restitution: 0.5
+  boxCollider:
+    sizeX: 1
+    sizeY: 1
+    sizeZ: 1
+  sphereColliderRadius: 1
+  capsuleCollider:
+    radius: 1
+    halfHeight: 1
+  collisionLayer: 1
+--- !u!114 &2075993849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075993841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbc25739c58622a4e9bf13b685701718, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vdk_type: vdk_physics
+  rigidbodyType: 0
+  mass: 1
+  useDamping: 1
+  damping: 0.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -392,3 +578,4 @@ SceneRoots:
   - {fileID: 2075993846}
   - {fileID: 1662478197}
   - {fileID: 648820055}
+  - {fileID: 1313292398}

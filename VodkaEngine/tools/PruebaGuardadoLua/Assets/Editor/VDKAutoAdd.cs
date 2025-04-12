@@ -47,7 +47,7 @@ public static class VDKAutoAdd
     private static void HandleComponentAdded(Component component)
     {
         // Check if the added component is a VDK_Collider
-        if (component is VDK_Rigidbody)
+        if (component is VDK_RigidBody)
         {
             GameObject go = component.gameObject;
             
