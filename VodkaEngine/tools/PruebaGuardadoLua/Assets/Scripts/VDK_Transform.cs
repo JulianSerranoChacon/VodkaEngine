@@ -1,6 +1,6 @@
 using UnityEngine;
 
-
+[DisallowMultipleComponent]
 public class VDK_Transform : ComponentBase
 {
     [Header("Transform de VDK, sincroniza con el transform de Unity")]
