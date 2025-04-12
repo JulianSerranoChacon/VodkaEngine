@@ -260,11 +260,22 @@ void LightComponent::onDestroy()
         std::cout << "deleting light...\n";
         _lightSceneNode->detachObject(_light);
         _lightSceneNode->getParentSceneNode()->removeAndDestroyChild(_lightSceneNode);
+        vdk_render::RenderManager::getInstance()->getSceneManager()->destroyLight(_light);
         _light = nullptr;
         _lightSceneNode = nullptr;
         delete _direction;
         std::cout << "light deleted\n";
     }
+}
+
+void LightComponent::onEnable()
+{
+	_light->setVisible(true);
+}
+
+void LightComponent::onDisable()
+{
+    _light->setVisible(false);
 }
 
 } // namespace vdk_basic_components

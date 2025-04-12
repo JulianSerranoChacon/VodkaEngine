@@ -185,6 +185,9 @@ public:
 
     void onDestroy() override;
 
+	void onEnable() override;
+	void onDisable() override;
+
     // LightComponent* clone() override;
 
     void initSerializedFields(
