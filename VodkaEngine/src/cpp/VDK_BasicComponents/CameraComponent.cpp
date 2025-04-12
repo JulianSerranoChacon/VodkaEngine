@@ -66,8 +66,10 @@ void CameraComponent::initSerializedFields(
 void CameraComponent::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-	Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+	Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getRelativePosition());
     _camSceneNode->setPosition(posVec);
+	Ogre::Quaternion rotQuat = vdk_render::RenderManager::katernionToOgre(_transform->getRelativeRotation());
+	_camSceneNode->setOrientation(rotQuat);
 
     // default lookat
     _transform->lookAt(vdk_Utils::Vektor3(0, 0, 0));

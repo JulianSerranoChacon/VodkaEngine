@@ -120,6 +120,8 @@ public:
      */
     VDK_API void updateTrasform();
 
+    void onDestroy() override;
+
 private:
 
     void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger, int collisionLayer);
