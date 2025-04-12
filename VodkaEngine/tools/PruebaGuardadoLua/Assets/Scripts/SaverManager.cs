@@ -265,6 +265,9 @@ public class SaverManager
                 else if(initVariables[i].FieldType == typeof(bool))
                 {
                     sb.Append($"{initVariables[i].GetValue(comp).ToString().ToLower()},");
+                }else if (initVariables[i].FieldType == typeof(float))
+                {
+                    sb.Append($"{((float)initVariables[i].GetValue(comp)).ToString(CultureInfo.InvariantCulture)},");
                 }
                 else
                 {
@@ -401,7 +404,6 @@ public class SaverManager
                 }
                 else if (value.GetType() == typeof(float))
                 {
-                    float val = (float)value;
                     sb.Append($"{((float)value).ToString(CultureInfo.InvariantCulture)}");
                 }
                 else

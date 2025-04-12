@@ -86,14 +86,17 @@ Scene = {
                    initializationVariables = {
 
                     { name = "fieldOfView", value = 60,type0 = "float"},
-                    { name = "aspectRatio", value = 1,777778,type0 = "float"},
-                    { name = "nearClipDistance", value = 0,1,type0 = "float"},
+                    { name = "aspectRatio", value = 1.777778,type0 = "float"},
+                    { name = "nearClipDistance", value = 0.1,type0 = "float"},
                     { name = "farClipDistance", value = 1000,type0 = "float"}
                    }
                 }
 
             }
         }
+
+    },
+    Prefabs = {
 
     }
 }
