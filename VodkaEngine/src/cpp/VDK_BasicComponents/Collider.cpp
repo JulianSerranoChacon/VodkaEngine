@@ -196,3 +196,10 @@ void vdk_physics::Collider::updateTrasform()
 	tr->setAbsoluteRotation(qu);
 }
 
+VDK_API void vdk_physics::Collider::onDestroy()
+{
+	if (_mActor) {
+		_mActor->release();
+	}
+}
+

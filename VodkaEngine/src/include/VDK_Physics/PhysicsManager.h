@@ -159,6 +159,8 @@ public:
     VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer = -1);
 
     VDK_API inline uint32_t getLayerMask(int maskNumber) { return _collisionLayersMatrix[maskNumber]; }
+
+    VDK_API void setActivePhysicScene(const SceneId& id, bool active);
 private:
     PhysicsManager() = default;
     ~PhysicsManager() = default;
@@ -202,7 +204,7 @@ private:
 
     physx::PxFoundation *_foundation = nullptr;
     physx::PxPhysics *_physics = nullptr;
-    std::unordered_map<SceneId, physx::PxScene *> _scenes;
+    std::unordered_map<SceneId, std::pair<physx::PxScene *,bool>> _scenes;
     physx::PxDefaultCpuDispatcher *_dispatcher = nullptr;
 
     std::queue<CollisionData> collisionBuffer;
