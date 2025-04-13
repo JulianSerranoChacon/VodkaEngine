@@ -120,12 +120,14 @@ public:
      */
     VDK_API void updateTrasform();
 
+    VDK_API void onDestroy()override;
+
 private:
 
     void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger, int collisionLayer);
 
-    physx::PxRigidActor *_mActor;
-    physx::PxMaterial *_mMaterial;
+    physx::PxRigidActor *_mActor = nullptr;
+    physx::PxMaterial *_mMaterial = nullptr;
 
     bool _trigger = false;
 

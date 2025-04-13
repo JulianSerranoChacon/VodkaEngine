@@ -498,6 +498,7 @@ void EngineCore::unloadScene(const std::string& sceneName)
         return;
     }
 
+
     
     Scene* scene = it->second;
 
@@ -508,6 +509,7 @@ void EngineCore::unloadScene(const std::string& sceneName)
 
     //liberar memoria de la escena
     delete scene;
+
 }
 
 void EngineCore::desactiveScene(const std::string& sceneName)
@@ -612,6 +614,7 @@ void EngineCore::fixedUpdate()
 {
 
 	//ACTUALIZACION DE COMPONENTES DE ESCENAS
+	try {
 
 	// llamar al fixedUpdate de todas las escenas
 	for(auto &it : _activeScenes)
@@ -645,6 +648,10 @@ void EngineCore::fixedUpdate()
 
 	//procesar los eventos de la cola de phisics
 	pollPhysicsEvents();
+	}
+	catch (std::exception& e) {
+
+	}
 
 }
 
@@ -958,9 +965,9 @@ void EngineCore::refreshScenes()
             
             Scene* scene = it->second;
 
+			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene((*it).second->_name.value(), false);
             //la quitamos de la lista de escenas activas
             _activeScenes.erase(it);
-            
             //borramos la escena
             delete scene;
         }
@@ -971,6 +978,7 @@ void EngineCore::refreshScenes()
 
         //agregar la escena a la lista de escenas activas
         _activeScenes.insert({ e->_name.value(),e});
+		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(e->_name.value(), true);
     }
 
 
