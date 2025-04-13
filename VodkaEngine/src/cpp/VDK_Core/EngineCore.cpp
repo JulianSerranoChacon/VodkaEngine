@@ -217,9 +217,15 @@ void EngineCore::loadFirstScene()
 {
 	SceneManager::setEngineCore(this);
 
+
+
 	//creamos la escena _persistentScene
 	_persistentScene = new Scene();
 	_persistentScene->_name = std::nullopt;
+
+
+	//creamos la escena de prefabs
+
 
 
 	try {

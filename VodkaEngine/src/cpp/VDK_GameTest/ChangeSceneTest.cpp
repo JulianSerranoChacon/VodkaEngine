@@ -22,13 +22,14 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
 
     myTr.setVDK_Object(getVDK_Object(map, "transformReference", scene));
 
+    //myTrConst.setVDK_Object(getVDK_Object(map, "a"));
+
     GameObject* minion = dynamic_cast<GameObject*>(getVDK_Object(map, "GameObjectReference", scene));
 
     if (minion != nullptr) {
 
         vdk_main::SceneManager::setPersistent(minion);
     }
-
 
 
 

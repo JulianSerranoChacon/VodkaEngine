@@ -17,7 +17,12 @@ VDK_Object* Serializable::getVDK_Object(std::unordered_map<std::string, Serializ
 
 VDK_API const VDK_Object* Serializable::getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const
 {
-	return nullptr;
+
+	uid_t uid = getValue<int>(map, variableName);
+
+	VDK_Object* obj = Scene::_prefabsScene->getVDK_Object(uid);
+
+	return obj;
 }
 
 }

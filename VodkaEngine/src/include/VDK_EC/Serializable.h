@@ -105,6 +105,7 @@ protected:
 	/*
 	* @brief devuelve un puntero const, pensado para usarse solo con referencias a prefabs
 	* 
+	* 
 	*/
 	VDK_API  const VDK_Object* getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
 
