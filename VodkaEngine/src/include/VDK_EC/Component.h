@@ -83,6 +83,8 @@ public:
 			return nullptr;
 		}
 
+	protected:
+
 		virtual void setVDK_Object(VDK_Object* object) {
 		
 		}
@@ -257,7 +259,7 @@ public:
 		>::type;
 
 
-		virtual void setVDK_Object(ArgType object) override {
+		virtual void setVDK_Object(VDK_Object* object) override {
 
 			_ptr = dynamic_cast<T*>(object);
 		}

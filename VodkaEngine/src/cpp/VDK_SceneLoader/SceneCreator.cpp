@@ -9,8 +9,8 @@
 #include "VDK_Utils/checkML.h"
 #include "VDK_Utils/VdkException.h"
 
-vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute, const char* prefabsRoute) : 
-	_routeScene(sceneRoute), _routePrefabsInfo(prefabsRoute) {
+vdk_scene_loader::SceneCreator::SceneCreator(const char* sceneRoute) : 
+	_routeScene(sceneRoute) {
 
 
 
@@ -26,7 +26,7 @@ vdk_EC::Scene *vdk_scene_loader::SceneCreator::createScene()
         
         SerializerLua deserializer;
         
-        _deserializedData = deserializer.loadScene(_routeScene, _routePrefabsInfo);
+        _deserializedData = deserializer.loadScene(_routeScene);
         
         objectsAndComponentsCreation();
         

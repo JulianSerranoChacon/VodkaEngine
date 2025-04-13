@@ -406,7 +406,7 @@ void EngineCore::loadScene(const std::string& sceneName)
 		string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
 	
 		//crear un scene creator con las rutas
-		SceneCreator* sceneCreator =  new SceneCreator(sceneFile.c_str(), prefabsFile.c_str());
+		SceneCreator* sceneCreator =  new SceneCreator(sceneFile.c_str());
 	
 		//creamos la escena
 		Scene* scene = sceneCreator->createScene();

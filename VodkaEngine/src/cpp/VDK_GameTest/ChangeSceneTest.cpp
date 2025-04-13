@@ -20,7 +20,7 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
 
     const Scene* scene =  gameObj->getScene();
 
-    myTr.setVDK_Object(getVDK_Object(map, "transformReference", scene));
+    //myTr.setVDK_Object(getVDK_Object(map, "transformReference", scene));
 
     //myTrConst.setVDK_Object(getVDK_Object(map, "a"));
 

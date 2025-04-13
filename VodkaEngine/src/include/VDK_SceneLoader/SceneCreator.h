@@ -60,7 +60,6 @@ namespace vdk_scene_loader {
 	struct SceneData {
 
 		std::vector<GameObjectData> gameObjects;
-		std::vector<GameObjectData> prefabs;
 
 	};
 
@@ -77,7 +76,7 @@ namespace vdk_scene_loader {
 		 * @param sceneRoute ruta al fichero de texto con la informacion de la escena a cargar
 		 * @param prefabsRoute ruta al fichero de texto con la informacion de los prefabs que se tienen declarados en el proyecto
 		*/
-		VDK_API SceneCreator(const char* sceneRoute, const char* prefabsRoute);
+		VDK_API SceneCreator(const char* sceneRoute);
 
 		/**
 		 * @brief Destructor de la clase SceneCreator, limpia el map con la informacion de los componentes
@@ -124,7 +123,6 @@ namespace vdk_scene_loader {
 		*/
 		const char* _routeScene;
 
-		const char* _routePrefabsInfo;
 
 		vdk_EC::Scene* _currentScene = nullptr;
 

@@ -36,7 +36,7 @@ private:
 	bool changedScene = false;
 
 	Reference<vdk_EC::Transform> myTr;
-	Reference<const vdk_EC::Transform> myTrConst;
+	//Reference<const vdk_EC::Transform> myTrConst;
 	
 
 
