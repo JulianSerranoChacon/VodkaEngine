@@ -6,6 +6,9 @@
 #include "ComponentFactory.h"
 
 #include "Transform.h"
+#include <iostream>
+#include <assert.h>
+#include "VdkException.h"
 
 namespace vdk_EC {
 
@@ -17,24 +20,50 @@ namespace vdk_EC {
 		_compTypeDataList.resize((int)CompType::TYPES_COUNT);
 	}
 
+     
 	Scene::~Scene()
 	{
 		//borrar todos los elementos de la escena
 
+		//NOTA: se asume que se ha hecho un "refresh/flush" en las listas 
+		//justo antes de llamar a este metodo 
+
+
 		//TODO: cambiar borrado para que use la component factory
+		//TODO: Gestion de instanciacion en onDestroy
+
 
 		//borrar los componentes
 		for (auto& it : _compTypeDataList) {
 
 			for (auto& comp : it.enabledComponents) {
+
+				//si el componente esta activado, llamo al onDisable
+                comp.second->onDisable();
+
+				//llamar al onDestroy
+                comp.second->onDestroy();
+
 				delete comp.second;
 			}
 
 			for (auto& comp : it.disabledComponents) {
+
+
+				//si el componente esta desactivado, solo se llama a onDestrot
+
+				// llamar al onDestroy
+                comp.second->onDestroy();
+
 				delete comp.second;
 			}
 
+
+			//como se ha hecho un refresh, se asume que esta lista esta vacia
 			for (auto& comp : it.newComponents) {
+				//std::cout << "deleting " << comp->getUID() << "\n";
+
+                comp->onDestroy();
 				delete comp;
 			}
 		}
@@ -205,7 +234,7 @@ namespace vdk_EC {
 		if (!gameObject->_alive) return;
 
 		//indicar que estamos destruyendo el objeto
-		gameObject->_alive = false;
+		gameObject->_alive = false;	
 
 		//destruccion de sus componentes
 		for (auto& comp : gameObject->_components) {
@@ -551,7 +580,14 @@ namespace vdk_EC {
 
 	void Scene::initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component)
 	{
-		component->initSerializedFields(map);
+		try
+		{
+			component->initSerializedFields(map);
+		}
+		catch (vdk_Utils::VdkException& e)
+		{
+			throw;
+		}
 	}
 
 
@@ -580,6 +616,10 @@ namespace vdk_EC {
 
 		//IMPORTANTE: crear el componente usando la factory
 		Component* newComponent =  ComponentFactory::getInstance()->createComponent(typeName);
+
+		if (newComponent == nullptr) {
+			throw vdk_Utils::VdkException( std::string("No se encontro el tipo "+typeName).c_str() );
+		}
 
 		//marcamos el ultimo componente creado porque las referencias ya se han registrado
 		UID_Manager::setLastComponentCreated(nullptr);

@@ -49,68 +49,80 @@ void vdk_physics::PhysicsManager::init()
 {
 	if (_instance == nullptr)
 	{
+		vdk_debug::log( "Inicalizando Modulo de fisica..." );
 		_instance = new PhysicsManager();
 
-		PX_UNUSED(true);
+		PX_UNUSED( true );
 
-		_instance->_foundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
+		_instance->_foundation = PxCreateFoundation( PX_PHYSICS_VERSION, gAllocator, gErrorCallback );
 		if (!_instance->_foundation)
 		{
-			vdk_debug::error("Fallo al inicializar foundation");
+			throw vdk_Utils::VdkException( "Fallo al inicializar foundation" );
 		}
 
-		_instance->_physics = PxCreatePhysics(PX_PHYSICS_VERSION, *_instance->_foundation,
-			physx::PxTolerancesScale(), true);
+		_instance->_physics = PxCreatePhysics( PX_PHYSICS_VERSION, *_instance->_foundation,
+											   physx::PxTolerancesScale(), true );
 		if (!_instance->_physics)
 		{
-			vdk_debug::error("Fallo al inicializar Physx");
+			throw vdk_Utils::VdkException( "Fallo al inicializar Physx" );
 		}
 
-		_instance->_dispatcher = physx::PxDefaultCpuDispatcherCreate(2);
+		_instance->_dispatcher = physx::PxDefaultCpuDispatcherCreate( 2 );
 		// inicializaciones necesarias...
+		vdk_debug::log( "Modulo de fisica inicializado" );
 	}
 }
 
 void vdk_physics::PhysicsManager::close()
 {
+	if (_instance != nullptr) {
+		vdk_debug::log( "Cerrando Modulo de fisica..." );
+		for (auto sc : _instance->_scenes)
+		{
+			sc.second->release();
+		}
 
-	for (auto sc : _instance->_scenes)
-	{
-		sc.second->release();
+		if (_instance->_dispatcher)
+			_instance->_dispatcher->release();
+
+		if (_instance->_physics)
+			_instance->_physics->release();
+
+		if (_instance->_foundation)
+			_instance->_foundation->release();
+
+		delete _instance;
+		vdk_debug::log( "Modulo de fisica cerrado" );
 	}
-	_instance->_dispatcher->release();
-	_instance->_physics->release();
-	_instance->_foundation->release();
-	delete _instance;
 }
 
-void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
+void vdk_physics::PhysicsManager::configCollisionLayers( const std::string& path )
 {
-	std::ifstream file(path.c_str());
-	 
-	if(file.is_open())
+	std::ifstream file( path.c_str() );
+
+	if (file.is_open())
 	{
-	    std::string fileData;
+		std::string fileData;
 		uint32_t layerMask;
 		file >> fileData;
-		if(fileData != "DEFAULT:")
-			throw vdk_Utils::VdkException("El formato del archivo de capas no es valido");
+		if (fileData != "DEFAULT:")
+			throw vdk_Utils::VdkException( "El formato del archivo de capas no es valido" );
 
 		file >> fileData;
-		if (std::stoi(fileData) == 0)
+		if (std::stoi( fileData ) == 0)
 			layerMask = 0;
-		else if (std::stoi(fileData) == 1)
+		else if (std::stoi( fileData ) == 1)
 			layerMask = UINT32_MAX;
 		else
-			throw vdk_Utils::VdkException("Capa por defecto no valida");
+			throw vdk_Utils::VdkException( "Capa por defecto no valida" );
 
 		//rellenamos la matriz con la capa por defecto
 		for (int i = 0; i < MAX_NUM_COLLISION_LAYERS; i++)
 		{
-			_collisionLayersMatrix.push_back(layerMask);
+			_collisionLayersMatrix.push_back( layerMask );
 		}
 
-		if(file >> fileData)
+		if (file >> fileData)
 		{
 			if (fileData == "EXCEPTIONS:")
 			{
@@ -121,7 +133,7 @@ void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
 					file >> layer1 >> op >> layer2;
 
 					if ((layer1 < 0 || layer1 > 31) || (layer2 < 0 || layer2 > 31))
-						throw vdk_Utils::VdkException("Se esta intentando hacer una operacion sobre una capa que no existe");
+						throw vdk_Utils::VdkException( "Se esta intentando hacer una operacion sobre una capa que no existe" );
 
 					switch (op)
 					{
@@ -135,35 +147,35 @@ void vdk_physics::PhysicsManager::configCollisionLayers(const std::string& path)
 						_collisionLayersMatrix[layer2] = _collisionLayersMatrix[layer2] & ~(1 << layer1);
 						break;
 					default:
-						throw vdk_Utils::VdkException("Operacion de capas no valida");
+						throw vdk_Utils::VdkException( "Operacion de capas no valida" );
 						break;
 					}
 				}
-		    }
+			}
 			else
-				throw vdk_Utils::VdkException("Formato de archivo de capas no valido");
+				throw vdk_Utils::VdkException( "Formato de archivo de capas no valido" );
 		}
 	}
 	else
-		throw vdk_Utils::VdkException("No se ha abierto el archivo de configuracion de capas");
+		throw vdk_Utils::VdkException( "No se ha abierto el archivo de configuracion de capas" );
 
 	file.close();
 }
 
-void vdk_physics::PhysicsManager::UpdatePhysics(bool interactive, double t)
+void vdk_physics::PhysicsManager::UpdatePhysics( bool interactive, double t )
 {
-	PX_UNUSED(interactive);
-	
+	PX_UNUSED( interactive );
+
 	for (auto& sc : _scenes)
 	{
-		sc.second->simulate(t);
-		sc.second->fetchResults(true);
+		sc.second->simulate( t );
+		sc.second->fetchResults( true );
 	}
 }
 
-void vdk_physics::PhysicsManager::cleanupPhysics(bool interactive)
+void vdk_physics::PhysicsManager::cleanupPhysics( bool interactive )
 {
-	PX_UNUSED(interactive);
+	PX_UNUSED( interactive );
 	// -----------------------------------------------------
 	for (auto& sc : _scenes)
 	{
@@ -175,12 +187,12 @@ void vdk_physics::PhysicsManager::cleanupPhysics(bool interactive)
 	_foundation->release();
 }
 
-physx::PxFilterFlags customFilterShader(physx::PxFilterObjectAttributes attributes0,
-	physx::PxFilterData filterData0, physx::PxFilterObjectAttributes attributes1, physx::PxFilterData filterData1,
-	physx::PxPairFlags& pairFlags, const void* constantBlock, physx::PxU32 constantBlockSize)
+physx::PxFilterFlags customFilterShader( physx::PxFilterObjectAttributes attributes0,
+										 physx::PxFilterData filterData0, physx::PxFilterObjectAttributes attributes1, physx::PxFilterData filterData1,
+										 physx::PxPairFlags& pairFlags, const void* constantBlock, physx::PxU32 constantBlockSize )
 {
 	uint32_t layer0 = (1 << filterData0.word0);
-	uint32_t layer1Mask = vdk_physics::PhysicsManager::getInstance()->getLayerMask(filterData1.word0);
+	uint32_t layer1Mask = vdk_physics::PhysicsManager::getInstance()->getLayerMask( filterData1.word0 );
 
 	uint32_t aux = layer0 & layer1Mask;
 	if (aux == 0)
@@ -188,195 +200,195 @@ physx::PxFilterFlags customFilterShader(physx::PxFilterObjectAttributes attribut
 		return physx::PxFilterFlag::eKILL;
 	}
 
-	if (physx::PxFilterObjectIsTrigger(attributes0) || physx::PxFilterObjectIsTrigger(attributes1))
+	if (physx::PxFilterObjectIsTrigger( attributes0 ) || physx::PxFilterObjectIsTrigger( attributes1 ))
 	{
 		pairFlags = physx::PxPairFlag::eTRIGGER_DEFAULT;
 		return physx::PxFilterFlag::eDEFAULT;
 	}
 
-	pairFlags = physx::PxPairFlag::eCONTACT_DEFAULT;
+	pairFlags = physx::PxPairFlag::eCONTACT_DEFAULT | physx::PxPairFlag::eNOTIFY_TOUCH_FOUND | physx::PxPairFlag::eNOTIFY_TOUCH_LOST;
 	return physx::PxFilterFlag::eDEFAULT;
 }
 
-VDK_API void vdk_physics::PhysicsManager::createPhysicScene(const SceneId& id)
+VDK_API void vdk_physics::PhysicsManager::createPhysicScene( const SceneId& id )
 {
-	physx::PxSceneDesc sceneDesc(_physics->getTolerancesScale());
-	sceneDesc.gravity = physx::PxVec3(0.f, -9.8f, 0.0f);
+	physx::PxSceneDesc sceneDesc( _physics->getTolerancesScale() );
+	sceneDesc.gravity = physx::PxVec3( 0.f, -9.8f, 0.0f );
 	sceneDesc.cpuDispatcher = _dispatcher;
 	//sceneDesc.filterShader = physx::PxDefaultSimulationFilterShader;
 	sceneDesc.filterShader = customFilterShader;
 	sceneDesc.flags |= physx::PxSceneFlag::eENABLE_CCD;
 	// sceneDesc.simulationEventCallback = &gContactReportCallback;
-	physx::PxScene* scene = _physics->createScene(sceneDesc);
+	physx::PxScene* scene = _physics->createScene( sceneDesc );
 	scene->setSimulationEventCallback( this );
 	// nos guardamos el id de la escena
 	scene->userData = (void*)&id;
-	_scenes.insert(std::pair(id, scene));
+	_scenes.insert( std::pair( id, scene ) );
 }
 
-VDK_API void vdk_physics::PhysicsManager::freePhysicScene(const SceneId& id)
+VDK_API void vdk_physics::PhysicsManager::freePhysicScene( const SceneId& id )
 {
 	_scenes[id]->release();
-	_scenes.erase(id);
+	_scenes.erase( id );
 }
 
 VDK_API physx::PxRigidActor*
-vdk_physics::PhysicsManager::createDinamicRigidbody(const SceneId& id)
+vdk_physics::PhysicsManager::createDinamicRigidbody( const SceneId& id )
 {
 	physx::PxRigidDynamic* rigDin =
-		_physics->createRigidDynamic(physx::PxTransform(physx::PxIDENTITY()));
-	_scenes[id]->addActor(*rigDin);
+		_physics->createRigidDynamic( physx::PxTransform( physx::PxIDENTITY() ) );
+	_scenes[id]->addActor( *rigDin );
 	return rigDin;
 }
 
 VDK_API physx::PxRigidActor*
-vdk_physics::PhysicsManager::createStaticRigidbody(const SceneId& id)
+vdk_physics::PhysicsManager::createStaticRigidbody( const SceneId& id )
 {
 	physx::PxRigidStatic* rigStat =
-		_physics->createRigidStatic(physx::PxTransform(physx::PxIDENTITY()));
-	_scenes[id]->addActor(*rigStat);
+		_physics->createRigidStatic( physx::PxTransform( physx::PxIDENTITY() ) );
+	_scenes[id]->addActor( *rigStat );
 	return rigStat;
 }
 
-VDK_API void vdk_physics::PhysicsManager::setStaticBody(physx::PxRigidActor* & actor) const
+VDK_API void vdk_physics::PhysicsManager::setStaticBody( physx::PxRigidActor*& actor ) const
 {
 	if (actor->getType() == physx::PxActorType::eRIGID_STATIC)
 		return;
 
 	// crea un rigid static
-	physx::PxRigidStatic* rigStatic = _physics->createRigidStatic(actor->getGlobalPose());
+	physx::PxRigidStatic* rigStatic = _physics->createRigidStatic( actor->getGlobalPose() );
 
-	physx::PxShape** buffer = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * actor->getNbShapes());
-	actor->getShapes(buffer, actor->getNbShapes());
+	physx::PxShape** buffer = (physx::PxShape**)malloc( sizeof( physx::PxShape* ) * actor->getNbShapes() );
+	actor->getShapes( buffer, actor->getNbShapes() );
 
 	if (buffer != nullptr) {
 		for (int i = 0; i < actor->getNbShapes(); i++)
 		{
-			rigStatic->attachShape(*buffer[i]);
-			actor->detachShape(*buffer[i]);
+			rigStatic->attachShape( *buffer[i] );
+			actor->detachShape( *buffer[i] );
 		}
 	}
 	rigStatic->userData = actor->userData;
 
 	// eliminamos el rigid body anterior
 	physx::PxScene* sc = actor->getScene();
-	actor->getScene()->removeActor(*actor);
+	actor->getScene()->removeActor( *actor );
 	actor->release();
 	actor = rigStatic;
 	sc->addActor( *rigStatic );
-	free(buffer);
+	free( buffer );
 }
 
-VDK_API void vdk_physics::PhysicsManager::setDynamicBody(physx::PxRigidActor* & actor) const
+VDK_API void vdk_physics::PhysicsManager::setDynamicBody( physx::PxRigidActor*& actor ) const
 {
 	if (actor->getType() == physx::PxActorType::eRIGID_DYNAMIC)
 		return;
 
 	// crea un rigid static
-	physx::PxRigidDynamic* rigDyn = _physics->createRigidDynamic(actor->getGlobalPose());
+	physx::PxRigidDynamic* rigDyn = _physics->createRigidDynamic( actor->getGlobalPose() );
 
-	physx::PxShape** buffer = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * actor->getNbShapes());
-	actor->getShapes(buffer, actor->getNbShapes());
+	physx::PxShape** buffer = (physx::PxShape**)malloc( sizeof( physx::PxShape* ) * actor->getNbShapes() );
+	actor->getShapes( buffer, actor->getNbShapes() );
 
 	if (buffer != nullptr) {
 		for (int i = 0; i < actor->getNbShapes(); i++)
 		{
-			rigDyn->attachShape(*buffer[i]);
-			actor->detachShape(*buffer[i]);
+			rigDyn->attachShape( *buffer[i] );
+			actor->detachShape( *buffer[i] );
 		}
 	}
 	rigDyn->userData = actor->userData;
 
 	// eliminamos el rigid body anterior
 	physx::PxScene* sc = actor->getScene();
-	actor->getScene()->removeActor(*actor);
+	actor->getScene()->removeActor( *actor );
 	actor->release();
 	actor = rigDyn;
 	sc->addActor( *actor );
-	free(buffer);
+	free( buffer );
 }
 
-VDK_API physx::PxShape* vdk_physics::PhysicsManager::createShape(const ShapeData& data,
-	const MaterialData& material, int collisionLayer)
+VDK_API physx::PxShape* vdk_physics::PhysicsManager::createShape( const ShapeData& data,
+																  const MaterialData& material, int collisionLayer )
 {
 	physx::PxShape* shape = nullptr;
 	physx::PxGeometryHolder geom = physx::PxGeometryHolder();
 	switch (data.type)
 	{
 	case ShapeType::BOX:
-		geom = physx::PxBoxGeometry(data.box.hx, data.box.hy, data.box.hz);
+		geom = physx::PxBoxGeometry( data.box.hx, data.box.hy, data.box.hz );
 		break;
 	case ShapeType::CAPSULE:
-		geom = physx::PxCapsuleGeometry(data.capsule.radious, data.capsule.halfHeight);
+		geom = physx::PxCapsuleGeometry( data.capsule.radious, data.capsule.halfHeight );
 		break;
 	case ShapeType::SPHERE:
-		geom = physx::PxSphereGeometry(data.sphere.radious);
+		geom = physx::PxSphereGeometry( data.sphere.radious );
 		break;
 	default:
 		break;
 	}
 
 	physx::PxMaterial* mat = _physics->createMaterial(
-		material.staticFriction, material.dynamicFriction, material.restitution);
+		material.staticFriction, material.dynamicFriction, material.restitution );
 
-	shape = _physics->createShape(geom.any(), *mat);
+	shape = _physics->createShape( geom.any(), *mat );
 
 	physx::PxFilterData filterData;
 	filterData.word0 = collisionLayer;
-	shape->setSimulationFilterData(filterData);
+	shape->setSimulationFilterData( filterData );
 
 	physx::PxFilterData queryFilterData;
 	queryFilterData.word0 = (1 << collisionLayer);
-	shape->setQueryFilterData(queryFilterData);
+	shape->setQueryFilterData( queryFilterData );
 
 	return shape;
 }
 
-VDK_API void vdk_physics::PhysicsManager::scaleShape(physx::PxShape& shape,
-	vdk_Utils::Vektor3 scale)
+VDK_API void vdk_physics::PhysicsManager::scaleShape( physx::PxShape& shape,
+													  vdk_Utils::Vektor3 scale )
 {
 	physx::PxGeometryHolder h = shape.getGeometry();
 
 	switch (h.getType())
 	{
 	case physx::PxGeometryType::eSPHERE:
-		h.sphere().radius *= toPxVec(scale).maxElement();
+		h.sphere().radius *= toPxVec( scale ).maxElement();
 		break;
 	case physx::PxGeometryType::ePLANE:
 		break;
 	case physx::PxGeometryType::eCAPSULE:
-		h.capsule().halfHeight *= toPxVec(scale).y / 2;
-		h.capsule().radius *= std::max(toPxVec(scale).x, toPxVec(scale).z);
+		h.capsule().halfHeight *= toPxVec( scale ).y / 2;
+		h.capsule().radius *= std::max( toPxVec( scale ).x, toPxVec( scale ).z );
 		break;
 	case physx::PxGeometryType::eBOX:
-		h.box().halfExtents.x *= toPxVec(scale).x;
-		h.box().halfExtents.y *= toPxVec(scale).y;
-		h.box().halfExtents.z *= toPxVec(scale).z;
+		h.box().halfExtents.x *= toPxVec( scale ).x;
+		h.box().halfExtents.y *= toPxVec( scale ).y;
+		h.box().halfExtents.z *= toPxVec( scale ).z;
 		break;
 	case physx::PxGeometryType::eINVALID:
 	case physx::PxGeometryType::eGEOMETRY_COUNT:
-		PX_ASSERT(0);
+		PX_ASSERT( 0 );
 	}
 }
 
-VDK_API bool vdk_physics::PhysicsManager::raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer)
+VDK_API bool vdk_physics::PhysicsManager::raycast( const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer )
 {
 	physx::PxQueryFilterData filterData;
 	filterData.flags |= physx::PxQueryFlag::ePREFILTER | physx::PxQueryFlag::eDYNAMIC | physx::PxQueryFlag::eSTATIC; //hay que especificar que incluya objetos estaticos y dinamicos y que use el filtro custom
 	if (layer == -1) //por defecto colisionara con todas las capas
 		filterData.data.word0 = UINT32_MAX;
 	else if (layer >= 0 && layer < 32)
-		filterData.data. word0= _collisionLayersMatrix[layer];
+		filterData.data.word0 = _collisionLayersMatrix[layer];
 	else
-		throw vdk_Utils::VdkException("La capa en la que se esta intentando lanzar el raycast no existe");
+		throw vdk_Utils::VdkException( "La capa en la que se esta intentando lanzar el raycast no existe" );
 
 	physx::PxRaycastBuffer hitData;
-	bool hitResult = _scenes[sceneId]->raycast(toPxVec(origin), toPxVec(direction).getNormalized(), distance, hitData, physx::PxHitFlag::eDEFAULT, filterData, &_raycastFilter);
+	bool hitResult = _scenes[sceneId]->raycast( toPxVec( origin ), toPxVec( direction ).getNormalized(), distance, hitData, physx::PxHitFlag::eDEFAULT, filterData, &_raycastFilter );
 
-	if(hitResult)
+	if (hitResult)
 	{
-		hit.position = toVektor(hitData.block.position);
-		hit.normal = toVektor(hitData.block.normal);
+		hit.position = toVektor( hitData.block.position );
+		hit.normal = toVektor( hitData.block.normal );
 		hit.distance = hitData.block.distance;
 		hit.objectUid = *static_cast<uint32_t*>(hitData.block.actor->userData);
 	}
@@ -385,8 +397,8 @@ VDK_API bool vdk_physics::PhysicsManager::raycast(const SceneId& sceneId, const 
 }
 
 vdk_physics::CollisionData
-vdk_physics::PhysicsManager::generateCollisonData(physx::PxActor* object, physx::PxActor* other,
-	physx::PxPairFlags flags)
+vdk_physics::PhysicsManager::generateCollisonData( physx::PxActor* object, physx::PxActor* other,
+												   physx::PxPairFlags flags )
 {
 	vdk_physics::CollisionData data;
 
@@ -407,19 +419,19 @@ vdk_physics::PhysicsManager::generateCollisonData(physx::PxActor* object, physx:
 	}
 
 	data.linearVelocity = other->is<physx::PxRigidDynamic>()
-		? toVektor(other->is<physx::PxRigidDynamic>()->getLinearVelocity())
-		: toVektor(physx::PxVec3(physx::PxZero));
+		? toVektor( other->is<physx::PxRigidDynamic>()->getLinearVelocity() )
+		: toVektor( physx::PxVec3( physx::PxZero ) );
 
 	data.angularVelocity = other->is<physx::PxRigidDynamic>()
-		? toVektor(other->is<physx::PxRigidDynamic>()->getAngularVelocity())
-		: toVektor(physx::PxVec3(physx::PxZero));
+		? toVektor( other->is<physx::PxRigidDynamic>()->getAngularVelocity() )
+		: toVektor( physx::PxVec3( physx::PxZero ) );
 
 	return data;
 }
 
 vdk_physics::CollisionData
-vdk_physics::PhysicsManager::generateTriggerData(physx::PxActor* object, physx::PxActor* other,
-	physx::PxPairFlag::Enum flag)
+vdk_physics::PhysicsManager::generateTriggerData( physx::PxActor* object, physx::PxActor* other,
+												  physx::PxPairFlag::Enum flag )
 {
 	vdk_physics::CollisionData data;
 
@@ -440,78 +452,78 @@ vdk_physics::PhysicsManager::generateTriggerData(physx::PxActor* object, physx::
 	}
 
 	data.linearVelocity = other->is<physx::PxRigidDynamic>()
-		? toVektor(other->is<physx::PxRigidDynamic>()->getLinearVelocity())
-		: toVektor(physx::PxVec3(physx::PxZero));
+		? toVektor( other->is<physx::PxRigidDynamic>()->getLinearVelocity() )
+		: toVektor( physx::PxVec3( physx::PxZero ) );
 
 	data.angularVelocity = other->is<physx::PxRigidDynamic>()
-		? toVektor(other->is<physx::PxRigidDynamic>()->getAngularVelocity())
-		: toVektor(physx::PxVec3(physx::PxZero));
+		? toVektor( other->is<physx::PxRigidDynamic>()->getAngularVelocity() )
+		: toVektor( physx::PxVec3( physx::PxZero ) );
 
 	return data;
 }
 
-void vdk_physics::PhysicsManager::onConstraintBreak(physx::PxConstraintInfo* constraints,
-	physx::PxU32 count)
+void vdk_physics::PhysicsManager::onConstraintBreak( physx::PxConstraintInfo* constraints,
+													 physx::PxU32 count )
 {
 }
 
-void vdk_physics::PhysicsManager::onWake(physx::PxActor** actors, physx::PxU32 count)
+void vdk_physics::PhysicsManager::onWake( physx::PxActor** actors, physx::PxU32 count )
 {
 }
 
-void vdk_physics::PhysicsManager::onSleep(physx::PxActor** actors, physx::PxU32 count)
+void vdk_physics::PhysicsManager::onSleep( physx::PxActor** actors, physx::PxU32 count )
 {
 }
 
-void vdk_physics::PhysicsManager::onContact(const physx::PxContactPairHeader& pairHeader,
-	const physx::PxContactPair* pairs, physx::PxU32 nbPairs)
+void vdk_physics::PhysicsManager::onContact( const physx::PxContactPairHeader& pairHeader,
+											 const physx::PxContactPair* pairs, physx::PxU32 nbPairs )
 {
 	physx::PxActor* actorA = pairHeader.actors[0];
 	physx::PxActor* actorB = pairHeader.actors[1];
 	for (int i = 0; i < nbPairs; i++)
 	{
 		if ((pairs[i].events & physx::PxPairFlag::eNOTIFY_TOUCH_FOUND) ||
-			(pairs[i].events & physx::PxPairFlag::eNOTIFY_TOUCH_LOST))
+			 (pairs[i].events & physx::PxPairFlag::eNOTIFY_TOUCH_LOST))
 		{
 
-			CollisionData dataA = generateCollisonData(actorA, actorB, pairs[i].events);
-			CollisionData dataB = generateCollisonData(actorB, actorA, pairs[i].events);
+			CollisionData dataA = generateCollisonData( actorA, actorB, pairs[i].events );
+			CollisionData dataB = generateCollisonData( actorB, actorA, pairs[i].events );
 
-			collisionBuffer.push(dataA);
-			collisionBuffer.push(dataB);
+			collisionBuffer.push( dataA );
+			collisionBuffer.push( dataB );
 		}
 	}
 }
 
-void vdk_physics::PhysicsManager::onTrigger(physx::PxTriggerPair* pairs, physx::PxU32 count)
+void vdk_physics::PhysicsManager::onTrigger( physx::PxTriggerPair* pairs, physx::PxU32 count )
 {
 
 	for (int i = 0; i < count; i++)
 	{
 		CollisionData dataA =
-			generateTriggerData(pairs[i].triggerActor, pairs[i].otherActor, pairs[i].status);
+			generateTriggerData( pairs[i].triggerActor, pairs[i].otherActor, pairs[i].status );
 
-		collisionBuffer.push(dataA);
+		collisionBuffer.push( dataA );
 	}
 }
 
-void vdk_physics::PhysicsManager::onAdvance(const physx::PxRigidBody* const* bodyBuffer,
-	const physx::PxTransform* poseBuffer,
-	const physx::PxU32 count)
+void vdk_physics::PhysicsManager::onAdvance( const physx::PxRigidBody* const* bodyBuffer,
+											 const physx::PxTransform* poseBuffer,
+											 const physx::PxU32 count )
 {
 }
 
-physx::PxQueryHitType::Enum vdk_physics::CustomRaycastFilter::preFilter(const physx::PxFilterData& filterData,
-    const physx::PxShape* shape, const physx::PxRigidActor* actor, physx::PxHitFlags& queryFlags)
+physx::PxQueryHitType::Enum vdk_physics::CustomRaycastFilter::preFilter( const physx::PxFilterData& filterData,
+																		 const physx::PxShape* shape, const physx::PxRigidActor* actor, physx::PxHitFlags& queryFlags )
 {
-	if (((filterData.word0 & shape->getQueryFilterData().word0) == 0) ) //aplicar la mascara de la capa en la que esta el raycast sobre la capa del objeto
+	if (((filterData.word0 & shape->getQueryFilterData().word0) == 0)) //aplicar la mascara de la capa en la que esta el raycast sobre la capa del objeto
 		return physx::PxQueryHitType::eNONE;
 
 	return physx::PxQueryHitType::eBLOCK;
 }
 
-physx::PxQueryHitType::Enum vdk_physics::CustomRaycastFilter::postFilter(const physx::PxFilterData& filterData,
-                                                                         const physx::PxQueryHit& hit, const physx::PxShape* shape, const physx::PxRigidActor* actor)
+physx::PxQueryHitType::Enum vdk_physics::CustomRaycastFilter::postFilter( const physx::PxFilterData& filterData,
+																		  const physx::PxQueryHit& hit, const physx::PxShape* shape, const physx::PxRigidActor* actor )
 {
 	return physx::PxQueryHitType::eNONE; //no hace nada y no se llama nunca pero estaba obligado a sobreescribirlo
 }

@@ -83,7 +83,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 
 			std::string error = std::string("No se ha encontrado el archivo de escena o el formato es invalido , archivo con nombre: ").append(sceneRoute) +
 				std::string("\nLua error: ").append(error_msg);
-
+			delete data;
 			lua_close(prefabsL);
 			lua_close(L);
 
@@ -100,6 +100,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					.append(sceneRoute) +
 					std::string("\nLua error: ").append(error_msg);
 
+				delete data;
 				lua_close(prefabsL);
 				lua_close(L);
 
@@ -111,6 +112,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 				luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
 
 				if (!tableScene.isTable()) {
+					delete data;
 					lua_close(prefabsL);
 					lua_close(L);
 
@@ -124,7 +126,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					luabridge::LuaRef tablePrefabs = tableScene["Prefabs"];
 
 					if (!tableGameObjects.isTable()) {
-
+						delete data;
 						lua_close(prefabsL);
 						lua_close(L);
 
@@ -140,6 +142,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 						for (luabridge::Iterator it(tableGameObjects); !it.isNil(); ++it) {
 
 							gameObjects.push_back(loadEntity(it.value()));
+							std::cout << "objeto cargado: " << gameObjects.back().name << "\n";
 
 						}
 
@@ -148,7 +151,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					}
 
 					if (!tablePrefabs.isTable()) {
-
+						delete data;
 						lua_close(prefabsL);
 						lua_close(L);
 
@@ -193,6 +196,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
     lua_close(prefabsL);
 	lua_close(L);
 
+	std::cout << "escena deserializada\n\n\n";
 	return data;
 	
 }

@@ -37,34 +37,39 @@ void CameraComponent::initSerializedFields(
 
     auto iterator = map.find("nearClipDistance");
     if(iterator != map.end())
-        _cam->setNearClipDistance(iterator->second.getCastedBasicValue<int>());
+        _cam->setNearClipDistance(iterator->second.getCastedBasicValue<float>());
     else
         throw new std::runtime_error("Error creando camara, no hay valor de nearClipDistance");
 
     iterator = map.find("farClipDistance");
     if(iterator != map.end())
-        _cam->setFarClipDistance(iterator->second.getCastedBasicValue<int>());
+        _cam->setFarClipDistance(iterator->second.getCastedBasicValue<float>());
     else
         throw new std::runtime_error("Error creando camara, no hay valor de farClipDistance");
 
-    iterator = map.find("fov");
+    iterator = map.find("fieldOfView");
     if(iterator != map.end())
-        changeFov(iterator->second.getCastedBasicValue<int>());
+        changeFov(iterator->second.getCastedBasicValue<float>());
     else
         throw new std::runtime_error("Error creando camara, no hay valor de fov");
 
+    _cam->setAutoAspectRatio(true);
 
     _camSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
     _camSceneNode->attachObject(_cam);
     
     _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
     _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
+
 }
 
 void CameraComponent::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-    _camSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+	Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getRelativePosition());
+    _camSceneNode->setPosition(posVec);
+	Ogre::Quaternion rotQuat = vdk_render::RenderManager::katernionToOgre(_transform->getRelativeRotation());
+	_camSceneNode->setOrientation(rotQuat);
 
     // default lookat
     _transform->lookAt(vdk_Utils::Vektor3(0, 0, 0));

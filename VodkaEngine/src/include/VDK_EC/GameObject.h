@@ -14,7 +14,6 @@
 #include "VDK_Object.h"
 
 
-
 namespace vdk_EC {
 
 

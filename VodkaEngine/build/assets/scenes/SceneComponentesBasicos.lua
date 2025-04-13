@@ -20,9 +20,9 @@ Scene = {
                     isEnable = true,
                     id = 1,
                     initializationVariables = {
-                        { name = "nearClipDistance", value = 5, type0="int"},
-                        { name = "farClipDistance", value = 999999, type0="int"},
-                        { name = "fov", value = 90, type0="int"}
+                        { name = "nearClipDistance", value = 5, type0="float"},
+                        { name = "farClipDistance", value = 999999, type0="float"},
+                        { name = "fieldOfView", value = 90, type0="float"}
                     }
                 }
             }
@@ -70,7 +70,7 @@ Scene = {
                     isEnable = true,
                     id = 6,
                     initializationVariables = { --en teoria si lo dejamos vacío se inicializa con defaults excepto la dirección.
-                        {name = "lightType", value = "SPOT", type0="string"}, --POINT, DIRECTIONAL. SPOT, RECT
+                        {name = "lightType", value = 2, type0="int"}, --POINT, DIRECTIONAL. SPOT, RECT
                         {name = "castShadows", value = true, type0="bool"},
                         {name = "direction", value = {0.0, 0.0, -1.0}, type0="vector", type1="float"},
                         {name = "spotLightParams", value = {0.0, 0.0, 0.0}, type0="vector", type1="float"}, --{innerAngle, outerAngle, falloff}
@@ -100,7 +100,7 @@ Scene = {
                     isEnable = true,
                     id = 8,
                     initializationVariables = { --en teoria si lo dejamos vacío se inicializa con defaults excepto la dirección.
-                        {name = "lightType", value = "DIRECTIONAL", type0="string"}, --POINT, DIRECTIONAL, SPOT, RECT
+                        {name = "lightType", value = 2, type0="int"}, --POINT, DIRECTIONAL, SPOT, RECT
                         {name = "castShadows", value = true, type0="bool"},
                         {name = "direction", value = {0.0, 0.0, -1.0}, type0="vector", type1="float"},
                         {name = "spotLightParams", value = {0.0, 0.0, 0.0}, type0="vector", type1="float"}, --{innerAngle, outerAngle, falloff}

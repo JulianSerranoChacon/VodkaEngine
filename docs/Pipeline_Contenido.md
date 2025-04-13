@@ -273,6 +273,90 @@ Si no se es capaz de detectar el bug contactar con Adrian o Samuel en su defecto
 
 Para mas informacion revisar el MyComponent en la clase EC_Main.h en donde esta declarado.
 
+
+### **9-Creacion y cargado de Componentes**
+
+En este punto vamos a ver como declarar GameObjects y Componentes en Unity para la exportacion de su informacio en un archivo .lua.
+
+## Declaracion de GameObjects
+
+- Nos creamos un GameObject en la scene de unity, dicho GameObject se le debe asignar el nombre por el que se le quiere guardar y asegurarse que la casilla de isActive este marcada o desmarcada segun como se desee.
+
+![alt text](img\nombreActiveGameObject.png)
+
+- Despues a dicho GameObject se debe asignar el script **GameObjectInfo**. Dicho script cuenta con tres apartados los cuales seran asignados automaticamente, por lo que con asignarlo sera suficiente.
+
+![alt text](img\gameObjectInfo.png)
+
+## Declaracion de Componentes
+
+La declaracion de los componentes es compleja y presenta distintos apartados, por lo tanto vamos a dividir esta seccion en tres subsecciones: creacion de un componente, uso de un componente y variables de un componente.
+
+### Creacion de un Componente
+
+Primero que nada, cabe destacar que como usuario solo debes crear los componentes de funcionalidades propias que hayas creado. Todos los componentes internos del motor ya estan incluidos dentro del PlugIn.
+
+- Para crear un componente primero crea un script con el siguiente nombre: VDK_{Nombre del componente}. Por ejemplo VDK_Transform.
+
+- Una vez este el script creado metete dentro y haz que este herede de ComponentBase en lugar de MonoBehaviour.
+
+![alt text](img\testComponent1.png)
+
+- Al heredar de ComponentBase el trato del nombre, id y isEnable del componente se hara automaticamente. Simplemente debes asegurarte de tener el componente activado o no segun como se desee. De la misma forma el nombre del componente debe estar construido como se indica anteriormente.
+
+### Variables de un Componente
+
+El trato a las variables de inicializacion que puede tener un componente se divide en cuatro subgrupos. Independientemente de esto, hay varios puntos globales que deben tener todas la variables:
+
+- El nombre con el que se declaren sera el nombre por que el que se debera buscar en el serializableObject al cargar la escena del archivo .lua.
+- Cualquier referencia a otros GameObject o Componentes se hara mediante integers que correspondan con el id de dichos elementos.
+- Todas las variables deben ser declaradas como publicas.
+- Hay una variable dentro de ComponentBase llamada Vdk_type, en ella se debe especificar el modulo en el que se encuentra el componente. Por defecto esta puesto vdk_basic_component.
+
+#### Variables de Tipo Basico
+
+- Estas son las declaraciones mas simples, tan solo se escoge el tipo deseado y se hace una referencia a el en el script. 
+- Su valor se inicializara desde el editor puesto que al ser publico aparecera en el inspector. No obstante se pueden poner algunos valores por defecto en la declaracion de la variable.
+- Aqui hay algunos ejemplos de declaraciones: 
+    - ![alt text](img\ejemplosScriptTiposBasicos.png)
+
+    - ![alt text](img\ejemplosEditorTiposBasicos.png)
+
+#### Variables de Tipos Indexados (vector, list, stack...)
+
+- Estas variables tiene dos formatos, los unidimensionales y los multidimensionales.
+- Para declarar una variable de estos tipos el usuario debe crear una variable array del subtipo deseado.
+- En el caso de los unidimensionales sera posible inicializar mediante el editor los distintos apartados del array, por lo que no sera necesario especificarlos por medio del script, aunque es posible poner un valor por defecto.
+- En el caso de los arrays multidimensionales, estos deberan declararse siguiendo el estilo de c++ ([ ][ ]) en lugar de el de c# ([ , ]).
+- Ademas los arrays multidimensionales solo podran ser inicializados dentro del script del componente.
+- El formato para crear los arrays es el siguiente:
+    - ![alt text](img\ejemplosScriptTiposIndexados.png)
+
+    - ![alt text](img\ejemplosEditorTiposIndexados.png)
+
+#### Variables de Tipos Key/Value (map, unordered_map)
+- Para declarar una variable de este tipo se debera hacer uso de la clase SerializableDictionary, en la cual mediante templates se declarara el tipo de valor para las keys y el tipo de valor para las variables.
+- Este tipo de variable es perfectamente serializable desde el editor. 
+- No obstante, si quisieramos poner valores por defecto seria necesario completar el SerializableDictionary con una instancia de una Lista que sea del tipo de la clase propia PairKeyValue.
+- El formato para ambas declaraciones es el siguiente:
+    - ![alt text](img\ejemplosScriptTiposKeyValue.png)
+
+    - ![alt text](img\ejemplosEditorTiposKeyValue.png)
+
+#### Variables de Tipos Struct
+- Para declarar una variable de este tipo simplemente dentro del componente debes declarar el struct y despues tener una instancia de este como una variable en dicho componente.
+- Las variables dentro del struct siguen el mismo formato que hemos visto anteriormente.
+- El struct se inicializara desde el editor. Para ello el struct que te crees debe incluir la linea [System.Serializable]. En caso de querer establecer unos valores por defecto, sera necesario declarar un constructor en el struct para despues inicializarlo con un MyStruct x = new MyStruct()
+- El formato para la declaracion es el siguiente:
+    - ![alt text](img\ejemplosScriptStruts.png)
+
+    - ![alt text](img\ejemplosEditorStructs.png)
+
+### Uso de un componente
+
+- Para usar un componente simplemente ubicalo en la seccion de scripts. Una vez ubicado solamente tienes que arrastrarlo al GameObject especifico y ya estara listo.
+
+
 ## Cómo exportar de Blender a Ogre
 
 - 1- Primero bajarse el siguiente repo de github: https://github.com/OGRECave/blender2ogre
@@ -354,7 +438,8 @@ void PlayerMovement::onDisable()
 }
 ```
 
-> Es importante que la suscripcion y la desuscripcion se realicen sobre la mimsa funcion con el mismo nombre de accion
+> Es importante que la suscripcion y la desuscripcion se realicen sobre la misma funcion con el mismo nombre de accion
+
 
 ## **3-Deployment**
 

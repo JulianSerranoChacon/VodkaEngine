@@ -64,13 +64,13 @@ void vdk_basic_components::SoundEmitter::onDestroy()
 VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
-    _soundPath = getValue<std::string>(map, "path");
-    _soundID = getValue<std::string>(map, "sId");
-    _minDistance = getValue<float>(map, "maxDis");
-    _maxDistance = getValue<float>(map, "minDis");
-    _soundGroup = getValue<int>(map, "sGroup");
+    _soundPath = getValue<std::string>(map, "audioClip");
+    _soundID = getValue<int>(map, "audioID");
+    _minDistance = getValue<float>(map, "maxDistance");
+    _maxDistance = getValue<float>(map, "minDistance");
+    _soundGroup = getValue<int>(map, "soundGroup");
     _paused = getValue<bool>(map, "paused");
-    _loop = getValue<bool>(map, "loops");
+    _loop = getValue<bool>(map, "loop");
     _playOnAwake = getValue<bool>(map, "playOnAwake");
 }
 
