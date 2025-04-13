@@ -57,14 +57,14 @@ void vdk_physics::PhysicsManager::init()
 		_instance->_foundation = PxCreateFoundation( PX_PHYSICS_VERSION, gAllocator, gErrorCallback );
 		if (!_instance->_foundation)
 		{
-			vdk_debug::error( "Fallo al inicializar foundation" );
+			throw vdk_Utils::VdkException( "Fallo al inicializar foundation" );
 		}
 
 		_instance->_physics = PxCreatePhysics( PX_PHYSICS_VERSION, *_instance->_foundation,
 											   physx::PxTolerancesScale(), true );
 		if (!_instance->_physics)
 		{
-			vdk_debug::error( "Fallo al inicializar Physx" );
+			throw vdk_Utils::VdkException( "Fallo al inicializar Physx" );
 		}
 
 		_instance->_dispatcher = physx::PxDefaultCpuDispatcherCreate( 2 );
@@ -81,9 +81,16 @@ void vdk_physics::PhysicsManager::close()
 		{
 			sc.second->release();
 		}
-		_instance->_dispatcher->release();
-		_instance->_physics->release();
-		_instance->_foundation->release();
+
+		if (_instance->_dispatcher)
+			_instance->_dispatcher->release();
+
+		if (_instance->_physics)
+			_instance->_physics->release();
+
+		if (_instance->_foundation)
+			_instance->_foundation->release();
+
 		delete _instance;
 		vdk_debug::log( "Modulo de fisica cerrado" );
 	}
