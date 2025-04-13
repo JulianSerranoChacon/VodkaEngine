@@ -225,6 +225,9 @@ void EngineCore::loadFirstScene()
 	try {
 		//TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
 		activeScene(_configData["firstSceneName"]);
+
+		refreshScenes();
+
 	}
 	catch (vdk_Utils::VdkException& e) {
 		
@@ -856,27 +859,72 @@ void EngineCore::refreshScenes()
 
 		//asumimos que las escenas existen
 
-		Scene* originalScene;
-		Scene* newScene;
+		Scene* originalScene = nullptr;
+		Scene* newScene = nullptr;
 
 		//obtener la escena original
 
 		if (originalSceneName.has_value()) {
 
-			originalScene =  _activeScenes.find(originalSceneName.value())->second;
+
+			auto sceneIt = _activeScenes.find(originalSceneName.value());
+
+			if (sceneIt != _activeScenes.end()) {
+				originalScene =  sceneIt->second;
+			}
+			else { // buscar en las que se van a cargar
+
+				for (auto& s : _toActiveScenes) {
+					if (s->_name == originalSceneName) {
+						originalScene = s;
+						break;
+					}
+				}
+			}
+
 		} 
 		else {
 			originalScene = _persistentScene;
 		}
 
+		//si no hemos encontrado la escena, no hacemos nada
+		if (originalScene == nullptr) {
+			continue;
+		}
+
 		//obtener la escena nueva
 
 		if (newSceneName.has_value()) {
-			newScene = _activeScenes.find(newSceneName.value())->second;
+
+
+			auto sceneIt = _activeScenes.find(newSceneName.value());
+
+			if (sceneIt != _activeScenes.end()) {
+				newScene = sceneIt->second;
+			}
+			else { // buscar en las que se van a cargar
+
+				for (auto& s : _toActiveScenes) {
+					if (s->_name == newSceneName) {
+						newScene = s;
+						break;
+					}
+				}
+			}
+
 		}
 		else {
 			newScene = _persistentScene;
 		}
+
+
+
+
+		//si no hemos encontrado la escena, no hacemos nada
+		if (originalScene == nullptr) {
+			continue;
+		}
+
 
 		//quitar el objeto de la escena original
 
@@ -1048,6 +1096,7 @@ void EngineCore::pollPhysicsEvents()
 		//obtener los 2 objetos involucrados en la colision
 		vdk_EC::GameObject* const gameObjectA = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.objectUid );
 		vdk_EC::GameObject* const gameObjectB = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.otherUid );
+
 
 
 		//obtener la info de la colision para cada objeto

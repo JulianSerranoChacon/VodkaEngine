@@ -36,6 +36,8 @@ private:
 	bool changedScene = false;
 
 	Reference<vdk_EC::Transform> myTr;
+	
+
 
 	float initialY;
 };
