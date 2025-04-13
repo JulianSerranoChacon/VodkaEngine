@@ -3,10 +3,39 @@
 #include <VDK_Debug/DebugMain.h>
 #include <VDK_Core/SceneManager.h>
 
+#include <VDK_EC/Transform.h>   
+
+#include <VDK_EC/Scene.h>
+
+
+using namespace vdk_EC;
+using namespace vdk_debug;
+
 
 void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
 	vdk_debug::log("Created changeSceneTest");
+
+    GameObject* gameObj = getGameObject();
+
+    const Scene* scene =  gameObj->getScene();
+
+    myTr.setVDK_Object(getVDK_Object(map, "transformReference", scene));
+
+  
+
+}
+
+void ChangeSceneTest::awake()
+{
+    if (myTr != nullptr) {
+
+
+        initialY = (myTr->getAbsolutePosition().getY());
+
+        vdk_debug::log(std::to_string(initialY));
+
+    }
 }
 
 void ChangeSceneTest::update()

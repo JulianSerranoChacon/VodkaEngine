@@ -144,6 +144,8 @@ public:
 	*/
 	VDK_API const std::string &getSceneUid() const;
 
+	VDK_API const Scene* getScene() const;
+
 
 	/**
 	* @brief devuelve el GameObject correspondiente al id indicado en la misma escena del GameObject actual

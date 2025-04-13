@@ -6,6 +6,10 @@
 #include <VDK_EC/Component.h>
 #include <VDK_Input/InputManager.h>
 
+#include <VDK_EC/Scene.h>
+#include <VDK_EC/Transform.h>
+
+
 
 class ChangeSceneTest : public vdk_EC::Component {
 
@@ -16,6 +20,7 @@ public:
 	
 	void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
 
+	void awake() override;
 
 	void update() override;
 
@@ -30,6 +35,9 @@ private:
 
 	bool changedScene = false;
 
+	Reference<vdk_EC::Transform> myTr;
+
+	float initialY;
 };
 
 

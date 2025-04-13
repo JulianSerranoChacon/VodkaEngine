@@ -54,10 +54,9 @@ VDK_API class Scene {
 
 
 
-public:
+private:
 
 	//deben ser privados para gestionarse solo con loadScene y unloadScene
-	//cuando sean privados quitar VDK_API
 	VDK_API Scene();
 	VDK_API ~Scene();
 
@@ -133,7 +132,8 @@ private:
 		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
 		std::vector<std::pair<uid_t, std::string>> toBeDeleted;
 
-		//componentes que se deben a�adir este frame
+		//componentes que se deben agregar este frame
+		//TODO: cambiar por componentList
 		std::vector<Component*> newComponents;
 
 		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
@@ -410,6 +410,10 @@ private:
 #pragma endregion
 
 
+	VDK_API VDK_Object* getVDK_Object(uid_t uid) const;
+
+
+
 #pragma endregion
 
 
@@ -425,6 +429,10 @@ private:
 	std::optional<std::string> _name;
 
 
+	//escena de prefabs, se trata como una variable estatica, para facilitar su acceso desde el modulo EC y los metodos de inicializacion de referecencias
+	static Scene* _prefabsScene;
+
+
 #pragma endregion
 
 
@@ -432,6 +440,9 @@ private:
 
 	//CLASES FRIEND
 
+
+	//para que pueda buscar los objetos 
+	friend Serializable;
 	
 	
 	//para llamar a add/remove/get/has component

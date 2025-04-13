@@ -7,6 +7,7 @@
 
 #include "SerializedObject.h"
 
+
 #include <type_traits>
 #include <stdexcept>
 //#include "../VDK_Utils/checkML.h"
@@ -14,6 +15,7 @@
 namespace vdk_EC {
 
 class Scene;
+class VDK_Object;
 
 /**
 * @class Serializable
@@ -40,7 +42,7 @@ protected:
 
 
 	template<typename T>
-	T getValue(std::unordered_map<std::string, SerializedObject> map, std::string variableName) {
+	T getValue(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const {
 
 		auto it = map.find(variableName);
 
@@ -88,6 +90,24 @@ protected:
 
 	}
 
+
+
+	/*
+	* @brief devuelve un puntero al vdk_object con el nombre de variable indicado
+	* 
+	* Metodo auxiliar para falicitar la inicializacion de variables serializadas, cuando serializamos una referencia
+	* a un GameObject o a un Component, su valor es guardado como un UID, este metodo se encarga de obtener el UID
+	* de la referencia y buscar dicha referencia en la escena indicada
+	*/
+	VDK_API VDK_Object* getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName,const Scene* scene) const;
+
+
+	/*
+	* @brief devuelve un puntero const, pensado para usarse solo con referencias a prefabs
+	* 
+	*/
+	VDK_API  const VDK_Object* getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
+
 	//para que scene pueda llamarlo
 	friend Scene;
 };
@@ -96,7 +116,25 @@ protected:
 }
 
 
+/*
 
+Serializable{
+
+VDK_Object* getVDK_ObjectWithUID(Scene* scene uid_t uid){
+
+scene->findObjectWithID()
+
+} 
+
+}
+
+
+Reference<TestComponent> test = getGO(scene,id);
+test.setVDK_Object
+
+
+
+*/
 
 
 

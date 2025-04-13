@@ -108,7 +108,9 @@ Scene = {
                     className = "class ChangeSceneTest",
                     isEnable = true,
                     id = 8,
-                    initializationVariables = { }
+                    initializationVariables = { 
+                        { name = "transformReference", value = 10, type0="int"}
+                    }
                 }
             }
         },

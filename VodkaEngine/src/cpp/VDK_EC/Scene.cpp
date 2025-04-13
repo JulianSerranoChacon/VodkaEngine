@@ -12,6 +12,11 @@
 
 namespace vdk_EC {
 
+
+//la escena de prefabs empieza vacia
+Scene* Scene::_prefabsScene = nullptr;
+
+
 #pragma region Constructor y destructor
 
 	Scene::Scene()
@@ -117,7 +122,56 @@ namespace vdk_EC {
 		return _compTypeDataList[index];
 	}
 
+	
 #pragma endregion
+
+	VDK_Object* Scene::getVDK_Object(uid_t uid) const
+	{
+		VDK_Object* obj = nullptr;
+
+
+		//buscar en los gameObject
+		
+		for (auto& e : _gameObjectList) {
+			
+			if (e.second->getUID() == uid) {
+				obj = e.second;
+				break;
+			}
+		}
+		
+		//si ya lo hemos encontrado, salimos
+		if (obj != nullptr) {
+			return obj;
+		}
+
+
+
+		//buscar en los componentes
+		//TODO: cambiar lista de newComponents por unordered map para busquedas mas rapidas
+
+		for (auto& compList : _compTypeDataList) {
+
+
+			for (auto& e : compList.newComponents) {
+				if (e->getUID() == uid) {
+					obj = e;
+					break;
+				}
+				
+			}
+
+			//si ya lo hemos encontrado, salimos
+			if (obj != nullptr) {
+				return obj;
+			}
+		}
+
+
+		return obj;
+	}
+
+
 
 	
 #pragma region Gestion de listas de componentes

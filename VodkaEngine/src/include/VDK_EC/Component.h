@@ -250,7 +250,7 @@ public:
 
 		virtual void setVDK_Object(VDK_Object* object) override {
 
-			_ptr = static_cast<T*>(object);
+			_ptr = dynamic_cast<T*>(object);
 		}
 
 		#pragma endregion
