@@ -16,19 +16,32 @@ public class SaverManager
     //Lugar donde almacenar el .lua que se genere
     private static string _savePath = "Assets/DefaultData/DefaultSave.lua";
 
+    //Lugar donde almacenar el .lua con las definiciones de los prefabs que se usan en el proyecto completo
+    private static string _prefabsPath = "Assets/DefaultData/DefaultPrefabsSave.lua";
+
     //Contador de id para ir asigandoselos a los distintos GameObjects y componentes
     private static int _idIndex = 0;
 
     //Array con los GameObjects de la escena
     private static GameObject[] _sceneGameObjects;
 
+    //Array con los prefabs del proyecto
+    private static List<GameObject> _proyectPrefabs = new List<GameObject>();
+
     [MenuItem("VodkaEngine/Exportar escena a Lua")] //Permite llamar al metodo desde el editor, apareciendo el boton en la barra de opciones superior de Unity
     private static void createLuaFile()
     {
         //Pedir el path del archivo lua al usuario, creando una ventana para elegir la carpeta en la que se almacenara
         _savePath = EditorUtility.SaveFilePanel("Guardar la escena .lua en...", "Assets/VdkScenes", "vdkScene", "lua");
+
+        //Pedir el path del archivo lua al usuario, creando una ventana para elegir la carpeta en la que se almacenara
+        _prefabsPath = EditorUtility.SaveFilePanel("Guardar informacion de prefabs .lua en...", "Assets/VdkScenes", "vdkPrefabs", "lua");
+
+        getPrefabs();
         getGameObjects();
+        initPrefabs();
         initGameObjectsAndComponents();
+        savePrefabsIntoLuaFile();
         saveDataIntoLuaFile();
 
     }
@@ -43,13 +56,34 @@ public class SaverManager
         //Almacenamos unicamente los Root GameObjects, es decir, los que aparecen en el inspector dentro de Scene.
         _sceneGameObjects = scene.GetRootGameObjects();
 
+        Debug.Log(_sceneGameObjects.Length);
+
+    }
+
+    //Metodo para tomar todos los GameObjects del proyecto
+    private static void getPrefabs()
+    {
+
+        string[] guids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs" });
+
+        int counter = 0;
+
+        foreach (string guid in guids)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+
+            Debug.Log(AssetDatabase.LoadAssetAtPath<GameObject>(path));
+            
+            _proyectPrefabs.Add(AssetDatabase.LoadAssetAtPath<GameObject>(path));
+
+            counter++;
+        }
+
     }
 
     //Asignamos los ids a todos los GameObjects y Components de la escena
     private static void initGameObjectsAndComponents()
     {
-        //iniciamos el contador a 0
-        _idIndex = 0;
 
         //se va asignando GO a GO y en ellos componente a componente
         foreach(GameObject go in _sceneGameObjects)
@@ -71,6 +105,26 @@ public class SaverManager
 
     }
 
+    private static void initPrefabs()
+    {
+
+        foreach(GameObject prefab in _proyectPrefabs)
+        {
+            ComponentBase[] components = prefab.GetComponents<ComponentBase>();
+            prefab.GetComponent<GameObjectInfo>().initData(_idIndex);
+
+            _idIndex++;
+
+            foreach(ComponentBase comp in components)
+            {
+                comp.initData(_idIndex);
+
+                _idIndex++;
+            }
+        }
+
+    }
+
     //Inicio y final del archivo .lua y asignacion de la informacion para la creacion del archivo .lua
     private static void saveDataIntoLuaFile()
     {
@@ -88,14 +142,38 @@ public class SaverManager
             i++;
         }
 
-        sb.AppendLine("    },");
-        sb.AppendLine("    Prefabs = {");
         sb.AppendLine("    }");
         sb.AppendLine("}");
 
         Debug.Log(sb.ToString());
 
         File.WriteAllText(_savePath, sb.ToString());
+
+    }
+
+    private static void savePrefabsIntoLuaFile()
+    {
+
+        //Se hace uso de StringBuilder para una mayor flexibilidad con el espaciado
+        StringBuilder sb = new StringBuilder();
+
+        sb.AppendLine("Prefabs = {");
+        sb.AppendLine("    GameObjects = {");
+
+        int i = 0;
+
+        foreach (GameObject go in _proyectPrefabs)
+        {
+            sb.AppendLine(addGameObjectInfo(go, i));
+            i++;
+        }
+
+        sb.AppendLine("    }");
+        sb.AppendLine("}");
+
+        Debug.Log(sb.ToString());
+
+        File.WriteAllText(_prefabsPath, sb.ToString());
 
     }
 
