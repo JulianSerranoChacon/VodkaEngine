@@ -10,7 +10,8 @@ var annotated_dup =
       [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", "df/dd6/classvdk__basic__components_1_1RenderObject" ],
       [ "RGBColor", "d9/d2f/structvdk__basic__components_1_1RGBColor.html", "d9/d2f/structvdk__basic__components_1_1RGBColor" ],
       [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", "d1/da1/classvdk__basic__components_1_1SoundEmitter" ],
-      [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ]
+      [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ],
+      [ "UserComponentTest", "d7/d3e/classvdk__basic__components_1_1UserComponentTest.html", "d7/d3e/classvdk__basic__components_1_1UserComponentTest" ]
     ] ],
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
       [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", "d3/d0e/classvdk__EC_1_1AAA" ],

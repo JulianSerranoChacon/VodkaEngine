@@ -57,6 +57,7 @@ var hierarchy =
         [ "LightComponent", "d7/db6/classvdk__basic__components_1_1LightComponent.html", null ],
         [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", null ],
         [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", null ],
+        [ "UserComponentTest", "d7/d3e/classvdk__basic__components_1_1UserComponentTest.html", null ],
         [ "Collider", "db/dde/classvdk__physics_1_1Collider.html", null ],
         [ "RigidBody", "d9/da3/classvdk__physics_1_1RigidBody.html", null ]
       ] ]

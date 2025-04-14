@@ -411,12 +411,40 @@ Variables de Tipos Struct</h3>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md95"></a>
+<h3><a class="anchor" id="autotoc_md95"></a>
+Variables de Tipo Enum</h3>
+<ul>
+<li>Para declarar una variable de tipo enum, dentro de la propia clase se definira el enum, tras lo cual se hara una instancia publica con el valor especifico del enum que debera de tomar.</li>
+<li>Sera necesario escribir [Serializable] por encima de la declaracion del enum para que este aparezca en el editor.</li>
+<li>El formato para la declaracion es el siguiente:<ul>
+<li><img src="../../img\ejemplosScriptTipoEnum.png" alt="alt text" class="inline"/></li>
+<li><img src="../../img\ejemplosEditorTipoEnum.png" alt="alt text" class="inline"/></li>
+</ul>
+</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md96"></a>
+Variables Referencia</h3>
+<ul>
+<li>Las variables referencia solo pueden ser para GameObjects o Componentes que hereden de ComponentBase, no pudiendo tener referencias de ningun otro tipo.</li>
+<li>Dichas referencias deben de hacerse teniendo la variable publica, no mediante el uso de SerializeField.</li>
+<li>El formato para la declaracion es el siguiente:<ul>
+<li><img src="../../img\ejemplosScriptTiposReferencia.png" alt="alt text" class="inline"/></li>
+<li><img src="../../img\ejemplosEditorTiposReferencia.png" alt="alt text" class="inline"/></li>
+</ul>
+</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md97"></a>
 Uso de un componente</h2>
 <ul>
 <li>Para usar un componente simplemente ubicalo en la seccion de scripts. Una vez ubicado solamente tienes que arrastrarlo al GameObject especifico y ya estara listo.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md96"></a>
+<h2><a class="anchor" id="autotoc_md98"></a>
+Guardado de Prefabs</h2>
+<ul>
+<li>Para que un prefab del proyecto sea almacenado dentro del respectivo prefabs.lua sera necesario tener la declaracion del prefab dentro de una carpeta llamada <b>Prefabs</b> obligatoriamente.</li>
+<li>Dentro de dicha carpeta se pueden generar las subcarpetas y organizacion que se desee. Además cualquiero otro elemento dentro de dicha carpeta que no sea un prefab sera totalmente ignorado en el archivo de guardado.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md99"></a>
 Cómo exportar de Blender a Ogre</h1>
 <ul>
 <li>1- Primero bajarse el siguiente repo de github: <a href="https://github.com/OGRECave/blender2ogre">https://github.com/OGRECave/blender2ogre</a></li>
@@ -426,20 +454,20 @@ Cómo exportar de Blender a Ogre</h1>
 <li>5- Ahora queda exportar, importante notar que si son varios meshes exportará como varios meshes por lo que se debe hacer varios CTRL-J para unirlo todo a un solo mesh antes.Al hacer CTRL-J es importante que compartan nombre de UV MAP, sino se rompen los UV de textura y salen mal, se puede comprobar el nombre en la sección UV maps en el símbolo del triangulo verde al seleccionar objeto. Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre.</li>
 <li>6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md97"></a>
+<h1><a class="anchor" id="autotoc_md100"></a>
 Cómo exportar de Unity a Ogre</h1>
 <ul>
 <li>1- En el package manager de unity bajarse el paquete <code>fbx exporter</code></li>
 <li>2- Meter todo el modelo en un GameObject padre, hacer doble clic en él y darle a export as fbx. En el ajuste de <code>export format</code> poner binary en vez de ascii.</li>
 <li>3- Arrastrar el fbx a blender y hacer el mismo procedimiento que arriba.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md98"></a>
+<h1><a class="anchor" id="autotoc_md101"></a>
 Como gestionar el input</h1>
 <p>La gestion del input necesita que se definan una serie de acciones que representaran cosas como <em>saltar</em>, <em>moverse</em>, <em>mirar</em>. Una vez creadas las acciones se tienen que asociar a los inputs que haran que sus datos varien. Por ultimo se debe conectar a las acciones funciones atraves de las cuales procesaremos el estado de una accion.</p>
 <blockquote class="doxtable">
 <p>&zwj;Toda la gestion de las acciones se realiza buscando las acciones por su nombre, por lo que es importante no cometer errores de escritura </p>
 </blockquote>
-<h2><a class="anchor" id="autotoc_md99"></a>
+<h2><a class="anchor" id="autotoc_md102"></a>
 Registro de aciones y asociacion a botones</h2>
 <div class="fragment"><div class="line"><span class="comment">//Por ahora se hara la creacion y enlazado con botones en el resgister components</span></div>
 <div class="line"><span class="comment">//Idealmente se dara soporte para cargar los mapas de un fichero</span></div>
@@ -483,7 +511,7 @@ Registro de aciones y asociacion a botones</h2>
 </div><!-- fragment --><blockquote class="doxtable">
 <p>&zwj;Se recomienda Mirar las opciones de cada tipo de binding </p>
 </blockquote>
-<h2><a class="anchor" id="autotoc_md100"></a>
+<h2><a class="anchor" id="autotoc_md103"></a>
 Suscripcion a acciones</h2>
 <p>Las acciones solo se asociaran con funciones que sean de al forma <code>void (const ActionContext &amp;)</code> para poder informar del estado de la accion. Para ello se empleara una macro para realizar la suscripcion a esa accion y la desuscripcion en los metodos <code>onEnable</code> y <code>onDisable</code> de los componentes</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> MyClass::onEnable()</div>
@@ -504,7 +532,7 @@ Suscripcion a acciones</h2>
 </div><!-- fragment --><blockquote class="doxtable">
 <p>&zwj;Es importante que la suscripcion y la desuscripcion se realicen sobre la misma funcion con el mismo nombre de accion </p>
 </blockquote>
-<h1><a class="anchor" id="autotoc_md101"></a>
+<h1><a class="anchor" id="autotoc_md104"></a>
 &lt;strong&gt;3-Deployment&lt;/strong&gt;</h1>
 <p>Platform-Specific Builds: Windows.</p>
 <p>Version Control: Git</p>
@@ -515,7 +543,7 @@ Suscripcion a acciones</h2>
 <p>Dependencias de sonido: <a class="el" href="../../d9/dc6/namespaceFMOD.html">FMOD</a></p>
 <p>Project Management: GitHub Proyects, Discord.</p>
 <p>Documentación: Doxygen (Automatizada através de github actions)</p>
-<h1><a class="anchor" id="autotoc_md102"></a>
+<h1><a class="anchor" id="autotoc_md105"></a>
 &lt;strong&gt;4-Modulo gameTest&lt;/strong&gt;</h1>
 <p>El modulo gameTest es un modulo provisional para agilizar y facilitar el testeo del motor en la propia solucion de VS del motor.</p>
 <p>En este modulo estarán todos los componentes de testeo que necesiten usar todas las ramas, con lo cual no debería haber conflictos ya que cada rama tiene sus clases que tienen nombres distintos.</p>
