@@ -3,16 +3,16 @@ Scene = {
         {
            name = "GameObject1",
            isActive = true,
-           id = 5,
+           id = 19,
            Components = {
                 {
                    className = "class vdk_basic_components::TestComponent",
                    isEnable = true,
-                   id = 6,
+                   id = 20,
                    initializationVariables = {
 
-                    { name = "myGOReference", value =  7, type0 = "int"},
-                    { name = "myComponentReference", value =  8, type0 = "int"}
+                    { name = "myGOReference", value =  21, type0 = "int"},
+                    { name = "myComponentReference", value =  22, type0 = "int"}
                    }
                 }
 
@@ -22,12 +22,12 @@ Scene = {
         {
            name = "GameObject2",
            isActive = true,
-           id = 7,
+           id = 21,
            Components = {
                 {
                    className = "class vdk_basic_components::LightComponent",
                    isEnable = true,
-                   id = 8,
+                   id = 22,
                    initializationVariables = {
 
                     { name = "lightType", value =  0, type0 = "int"},

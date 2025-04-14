@@ -63,17 +63,17 @@ public class SaverManager
     //Metodo para tomar todos los GameObjects del proyecto
     private static void getPrefabs()
     {
-
+        //Se accede a la carpeta donde se encuentran los prefabs y se busca dicho tipo obtendiendo los GUIDS (Global Unique Identifiers) de los prefabs
         string[] guids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs" });
 
         int counter = 0;
 
         foreach (string guid in guids)
         {
+            //Aqui se pasa de guid a path
             string path = AssetDatabase.GUIDToAssetPath(guid);
-
-            Debug.Log(AssetDatabase.LoadAssetAtPath<GameObject>(path));
             
+            //Y con dicho path se llega al Prefab y se almacena
             _proyectPrefabs.Add(AssetDatabase.LoadAssetAtPath<GameObject>(path));
 
             counter++;
@@ -105,6 +105,7 @@ public class SaverManager
 
     }
 
+    //Se realiza una inicializacion de los prefabs, totalmente identica a la de los GameObjects. Se divide el metodo por claridad
     private static void initPrefabs()
     {
 
@@ -151,6 +152,7 @@ public class SaverManager
 
     }
 
+    //Se almacena en un archivo .lua aparte los datos de los prefabs. Dicha obtencion de datos es exactamente igual a la de la escena.
     private static void savePrefabsIntoLuaFile()
     {
 
@@ -279,7 +281,10 @@ public class SaverManager
             /**
              * Tipos indexados: cualquier tipo que incluya un index para acceder a sus elementos (stack, array, vector, list...) 
              * Tipos key/value: cualquier tipo que almacene sus elementos siguiendo el formato de key/value (map, unordered_map...)
+             * Referencias a GameObjects
+             * Referencias a Componentes
              * Structs: structs
+             * Enums: enums
              * Resto de variables: resto de tipos, principalmente tratando los tipos basicos.
              */
 
@@ -343,6 +348,7 @@ public class SaverManager
                 sb.Append("{ " + GetInitialitationValues(initVariables[i].GetValue(comp)) + " }, type0 = \"struct\"");
 
             }
+            //Enums
             else if (initVariables[i].FieldType.IsEnum)
             {
                 //Casteo a int de los enums
