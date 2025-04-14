@@ -8,6 +8,7 @@ using System.Reflection;
 using System;
 using System.Text;
 using UnityEngine.UIElements;
+using System.Globalization;
 
 //Clase encargada de recorrer la escena, inicializar los GameObjects y Componentes de esta, almacenar la informacion de estos y generar un archivo .lua con dicha informacion
 public class SaverManager
@@ -15,19 +16,32 @@ public class SaverManager
     //Lugar donde almacenar el .lua que se genere
     private static string _savePath = "Assets/DefaultData/DefaultSave.lua";
 
+    //Lugar donde almacenar el .lua con las definiciones de los prefabs que se usan en el proyecto completo
+    private static string _prefabsPath = "Assets/DefaultData/DefaultPrefabsSave.lua";
+
     //Contador de id para ir asigandoselos a los distintos GameObjects y componentes
     private static int _idIndex = 0;
 
     //Array con los GameObjects de la escena
     private static GameObject[] _sceneGameObjects;
 
+    //Array con los prefabs del proyecto
+    private static List<GameObject> _proyectPrefabs = new List<GameObject>();
+
     [MenuItem("VodkaEngine/Exportar escena a Lua")] //Permite llamar al metodo desde el editor, apareciendo el boton en la barra de opciones superior de Unity
     private static void createLuaFile()
     {
         //Pedir el path del archivo lua al usuario, creando una ventana para elegir la carpeta en la que se almacenara
         _savePath = EditorUtility.SaveFilePanel("Guardar la escena .lua en...", "Assets/VdkScenes", "vdkScene", "lua");
+
+        //Pedir el path del archivo lua al usuario, creando una ventana para elegir la carpeta en la que se almacenara
+        _prefabsPath = EditorUtility.SaveFilePanel("Guardar informacion de prefabs .lua en...", "Assets/VdkScenes", "vdkPrefabs", "lua");
+
+        getPrefabs();
         getGameObjects();
+        initPrefabs();
         initGameObjectsAndComponents();
+        savePrefabsIntoLuaFile();
         saveDataIntoLuaFile();
 
     }
@@ -42,13 +56,34 @@ public class SaverManager
         //Almacenamos unicamente los Root GameObjects, es decir, los que aparecen en el inspector dentro de Scene.
         _sceneGameObjects = scene.GetRootGameObjects();
 
+        Debug.Log(_sceneGameObjects.Length);
+
+    }
+
+    //Metodo para tomar todos los GameObjects del proyecto
+    private static void getPrefabs()
+    {
+        //Se accede a la carpeta donde se encuentran los prefabs y se busca dicho tipo obtendiendo los GUIDS (Global Unique Identifiers) de los prefabs
+        string[] guids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs" });
+
+        int counter = 0;
+
+        foreach (string guid in guids)
+        {
+            //Aqui se pasa de guid a path
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            
+            //Y con dicho path se llega al Prefab y se almacena
+            _proyectPrefabs.Add(AssetDatabase.LoadAssetAtPath<GameObject>(path));
+
+            counter++;
+        }
+
     }
 
     //Asignamos los ids a todos los GameObjects y Components de la escena
     private static void initGameObjectsAndComponents()
     {
-        //iniciamos el contador a 0
-        _idIndex = 0;
 
         //se va asignando GO a GO y en ellos componente a componente
         foreach(GameObject go in _sceneGameObjects)
@@ -66,6 +101,27 @@ public class SaverManager
                 _idIndex++;
             }
 
+        }
+
+    }
+
+    //Se realiza una inicializacion de los prefabs, totalmente identica a la de los GameObjects. Se divide el metodo por claridad
+    private static void initPrefabs()
+    {
+
+        foreach(GameObject prefab in _proyectPrefabs)
+        {
+            ComponentBase[] components = prefab.GetComponents<ComponentBase>();
+            prefab.GetComponent<GameObjectInfo>().initData(_idIndex);
+
+            _idIndex++;
+
+            foreach(ComponentBase comp in components)
+            {
+                comp.initData(_idIndex);
+
+                _idIndex++;
+            }
         }
 
     }
@@ -93,6 +149,33 @@ public class SaverManager
         Debug.Log(sb.ToString());
 
         File.WriteAllText(_savePath, sb.ToString());
+
+    }
+
+    //Se almacena en un archivo .lua aparte los datos de los prefabs. Dicha obtencion de datos es exactamente igual a la de la escena.
+    private static void savePrefabsIntoLuaFile()
+    {
+
+        //Se hace uso de StringBuilder para una mayor flexibilidad con el espaciado
+        StringBuilder sb = new StringBuilder();
+
+        sb.AppendLine("Prefabs = {");
+        sb.AppendLine("    GameObjects = {");
+
+        int i = 0;
+
+        foreach (GameObject go in _proyectPrefabs)
+        {
+            sb.AppendLine(addGameObjectInfo(go, i));
+            i++;
+        }
+
+        sb.AppendLine("    }");
+        sb.AppendLine("}");
+
+        Debug.Log(sb.ToString());
+
+        File.WriteAllText(_prefabsPath, sb.ToString());
 
     }
 
@@ -187,18 +270,21 @@ public class SaverManager
             //salto de linea)
             if (type.IsValueType && !type.IsPrimitive && !type.IsEnum)
             {
-                sb.Append($"{{ name = \"{initVariables[i].Name}\", values = ");
+                sb.Append($"{{ name = \"{initVariables[i].Name}\", value = ");
             }
             else
             {
-                sb.Append($"\n                    {{ name = \"{initVariables[i].Name}\", values = ");
+                sb.Append($"\n                    {{ name = \"{initVariables[i].Name}\", value = ");
             }
 
             //Segun el tipo que variable que estemos examinando, se almacenaran sus datos de una forma u otra. Se diferencia principalmente entre:
             /**
              * Tipos indexados: cualquier tipo que incluya un index para acceder a sus elementos (stack, array, vector, list...) 
              * Tipos key/value: cualquier tipo que almacene sus elementos siguiendo el formato de key/value (map, unordered_map...)
+             * Referencias a GameObjects
+             * Referencias a Componentes
              * Structs: structs
+             * Enums: enums
              * Resto de variables: resto de tipos, principalmente tratando los tipos basicos.
              */
 
@@ -237,7 +323,23 @@ public class SaverManager
                     Debug.LogError("No se ha inicializado el map " + initVariables[i].Name);
                 }
                 
+            }
+            //Referencias a GameObjects
+            else if (initVariables[i].FieldType == typeof(GameObject))
+            {
 
+                GameObject gameObject = (GameObject)initVariables[i].GetValue(comp);
+
+                GameObjectInfo infoGO = gameObject.GetComponent<GameObjectInfo>();
+
+                sb.Append($" {infoGO.getId()}, type0 = \"int\"");
+
+            }
+            //Referencias a Components
+            else if(initVariables[i].FieldType.IsSubclassOf(typeof(ComponentBase)))
+            {
+                ComponentBase compBase = (ComponentBase)initVariables[i].GetValue(comp);
+                sb.Append($" {compBase.getId()}, type0 = \"int\"");
             }
             //Structs
             else if (initVariables[i].FieldType.IsValueType && !initVariables[i].FieldType.IsPrimitive && !initVariables[i].FieldType.IsEnum)
@@ -246,6 +348,7 @@ public class SaverManager
                 sb.Append("{ " + GetInitialitationValues(initVariables[i].GetValue(comp)) + " }, type0 = \"struct\"");
 
             }
+            //Enums
             else if (initVariables[i].FieldType.IsEnum)
             {
                 //Casteo a int de los enums
@@ -264,6 +367,9 @@ public class SaverManager
                 else if(initVariables[i].FieldType == typeof(bool))
                 {
                     sb.Append($"{initVariables[i].GetValue(comp).ToString().ToLower()},");
+                }else if (initVariables[i].FieldType == typeof(float))
+                {
+                    sb.Append($"{((float)initVariables[i].GetValue(comp)).ToString(CultureInfo.InvariantCulture)},");
                 }
                 else
                 {
@@ -353,6 +459,21 @@ public class SaverManager
             }
 
         }
+        else if (value.GetType() == typeof(GameObject))
+        {
+
+            GameObject gameObject = (GameObject)value;
+
+            GameObjectInfo infoGO = gameObject.GetComponent<GameObjectInfo>();
+
+            sb.Append($" {infoGO.getId()}, type0 = \"int\"");
+
+        }
+        else if (value.GetType().IsSubclassOf(typeof(ComponentBase)))
+        {
+            ComponentBase compBase = (ComponentBase)value;
+            sb.Append($" {compBase.getId()}, type0 = \"int\"");
+        }
         //Se trata como un tipo basico o PairKeyValue
         else
         {
@@ -397,6 +518,10 @@ public class SaverManager
                 else if(value.GetType() == typeof(bool))
                 {
                     sb.Append($" \"{value.ToString().ToLower()}\" ");
+                }
+                else if (value.GetType() == typeof(float))
+                {
+                    sb.Append($"{((float)value).ToString(CultureInfo.InvariantCulture)}");
                 }
                 else
                 {

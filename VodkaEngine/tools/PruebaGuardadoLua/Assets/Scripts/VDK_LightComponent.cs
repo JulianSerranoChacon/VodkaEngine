@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using UnityEngine;
 
-public class VDK_Light : ComponentBase
+public class VDK_LightComponent : ComponentBase
 {
 
     // Enum del tipo de luz
@@ -14,14 +14,7 @@ public class VDK_Light : ComponentBase
         Directional,
         Spot
     }
-    // Estructura para el color RGB
-    [System.Serializable]
-    public struct RGBColor
-    {
-        public float red;
-        public float green;
-        public float blue;
-    }
+
     // Estructura para la atenuación de la luz
     [System.Serializable]
     public struct Attenuation
@@ -44,21 +37,21 @@ public class VDK_Light : ComponentBase
     [Tooltip("Tipo de luz: Point, Directional, Spot")]
     public LightType lightType = LightType.Point;
     [Header("Atenuación de la luz")]
-    [Tooltip("Alcance y fede-out de la luz")]
-    public Attenuation attenuation = new Attenuation { range = 10, constant = 1, linear = 0.09f, quadratic = 0.032f };
+    [Tooltip("Alcance y fede-out de la luz (rango, constante, lineal y cuadrática)")]
+    public float[] attenuation = new float[4] { 1, 0, 0, 0 };
     [Header("Dirección de la luz")]
     [Tooltip("Dirección de la luz")]
     public float[] direction = new float[3] { 1, 1, 1 };
     
     [Header("Color de la luz")]
     [Tooltip("Color de difusión de la luz")]
-    public RGBColor diffuseColor = new RGBColor { red = 1, green = 1, blue = 1 };
+    public float[] diffuseColor = new float[3] { 1, 1, 1 };
     [Tooltip("Color especular de la luz")]
-    public RGBColor specularColor = new RGBColor { red = 1, green = 1, blue = 1 };
+    public float[] specularColor = new float[3] { 1, 1, 1 };
     //Solo sirve para la luz Spot
     [Header("Parámetros de la luz Spot")]
-    [Tooltip("Parámetros de la luz Spot")]
-    public SpotLightParameters spotlightParameters = new SpotLightParameters { innerAngle = 30, outerAngle = 60, angleAttenuation = 1 };
+    [Tooltip("Parámetros de la luz Spot (innerAngle, outerAngle, angleAttenuation)")]
+    public float[] spotLightParameters = new float[3] { 30, 45, 0 };
 
     [Header("Estado de la luz")]
     [Tooltip("Estado de la luz")]

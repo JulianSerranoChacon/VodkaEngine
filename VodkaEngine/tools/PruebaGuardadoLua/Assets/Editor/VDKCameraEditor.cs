@@ -1,19 +1,19 @@
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(VDK_Camera))]
+[CustomEditor(typeof(VDK_CameraComponent))]
 public class VDKCameraEditor : Editor
 {
     private void OnSceneGUI()
     {
-        VDK_Camera camera = target as VDK_Camera;
+        VDK_CameraComponent camera = target as VDK_CameraComponent;
         if (camera == null) return;
 
         DrawCameraFrustum(camera);
         DrawCameraInfo(camera);
     }
 
-    private void DrawCameraFrustum(VDK_Camera camera)
+    private void DrawCameraFrustum(VDK_CameraComponent camera)
     {
         Transform transform = camera.transform;
         Vector3 position = transform.position;
@@ -76,7 +76,7 @@ public class VDKCameraEditor : Editor
         corners[3] = position + rotation * bottomRight;
     }
 
-    private void DrawCameraInfo(VDK_Camera camera)
+    private void DrawCameraInfo(VDK_CameraComponent camera)
     {
         Vector3 position = camera.transform.position;
         
@@ -109,7 +109,7 @@ public class VDKCameraEditor : Editor
     }
 
     [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
-    static void DrawGizmos(VDK_Camera camera, GizmoType gizmoType)
+    static void DrawGizmos(VDK_CameraComponent camera, GizmoType gizmoType)
     {
         if ((gizmoType & GizmoType.Selected) != 0)
         {

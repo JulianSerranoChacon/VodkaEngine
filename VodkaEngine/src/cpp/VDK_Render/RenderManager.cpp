@@ -70,6 +70,7 @@ RenderManager::RenderManager()
 	}
 	catch (vdk_Utils::VdkException& e)
 	{
+		freeRender();
 		throw;
 	}
 
@@ -77,23 +78,7 @@ RenderManager::RenderManager()
 
 RenderManager::~RenderManager()
 {
-	Ogre::MaterialManager::getSingleton().removeListener( _listener );
-	delete _listener;
-	_listener = nullptr;
-	if (Ogre::RTShader::ShaderGenerator::getSingletonPtr())
-	{
-		Ogre::RTShader::ShaderGenerator::destroy();
-	}
-	Ogre::MaterialManager::getSingleton().removeAll();
-	Ogre::ResourceGroupManager::getSingleton().clearResourceGroup( "General" );
-	_sceneManager->clearScene();
-	_root->destroySceneManager( _sceneManager );
-	if (_mainWindow)
-		delete _mainWindow;
-
-	//_root->shutdown();
-	delete _root;
-	_root = nullptr;
+	freeRender();
 }
 
 void RenderManager::initRender()
@@ -117,7 +102,7 @@ void RenderManager::initRender()
 
 			if (!_renderSystem)
 			{
-				//throw vdk_Utils::VdkException( "Error: Render System no encontrado. Revisa la ubicacion de la libreria de renderizado" );
+				throw vdk_Utils::VdkException( "Error: Ningun Render System encontrado. Revisa la ubicacion de la libreria de renderizado" );
 			}
 		}
 
@@ -162,25 +147,39 @@ void RenderManager::initRender()
 	}
 	catch (const Ogre::Exception& e)
 	{
-		if (_root) {
-			Ogre::MaterialManager::getSingleton().removeListener(_listener);
-			delete _listener;
-			_listener = nullptr;
-			if (Ogre::RTShader::ShaderGenerator::getSingletonPtr())
-			{
-				Ogre::RTShader::ShaderGenerator::destroy();
-			}
-			Ogre::MaterialManager::getSingleton().removeAll();
-			Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
-			_sceneManager->clearScene();
-			_root->destroySceneManager(_sceneManager);
-			if (_mainWindow)
-				delete _mainWindow;
-			if(_root)
-				delete _root;
-			_root = nullptr;
-		}
 		throw vdk_Utils::VdkException((e.getDescription()+" Revisa Instalacion").c_str());
+	}
+}
+
+void RenderManager::freeRender()
+{
+	Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
+
+	if (_listener) {
+
+		Ogre::MaterialManager::getSingleton().removeListener(_listener);
+		delete _listener;
+		_listener = nullptr;
+	}
+
+	Ogre::MaterialManager::getSingleton().removeAll();
+
+	if (Ogre::RTShader::ShaderGenerator::getSingletonPtr())
+	{
+		Ogre::RTShader::ShaderGenerator::destroy();
+	}
+
+	if (_sceneManager) {
+		_sceneManager->clearScene();
+		_root->destroySceneManager(_sceneManager);
+	}
+
+	if (_mainWindow)
+		delete _mainWindow;
+
+	if (_root) {
+		delete _root;
+		_root = nullptr;
 	}
 }
 

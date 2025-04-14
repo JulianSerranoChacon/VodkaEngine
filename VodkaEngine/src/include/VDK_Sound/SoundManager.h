@@ -5,9 +5,10 @@
 
 #include <unordered_map>
 #include <string>
+#include <source_location>
 
 #include "VDK_Channel.h"
-#include "../VDK_Utils/checkML.h"
+#include "checkML.h"
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
 
@@ -44,7 +45,7 @@ namespace vdk_sound {
     * @brief Metodo interno que comprueba errores
     * @param result Resultado de una operacion realizada usando fmod
     */
-    VDK_API void errorCheck(FMOD_RESULT result);
+    VDK_API void errorCheck(FMOD_RESULT result, bool fatal,const std::string & msg= "",std::source_location location=std::source_location::current());
 
     /**
      * @brief Enum que define el tipo de sonido que se desea lanzar, puede ser 2D(BIDIMENSIONAL)

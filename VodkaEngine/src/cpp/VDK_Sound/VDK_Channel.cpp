@@ -4,7 +4,8 @@
 
 #include "SoundManager.h"
 
-#include "../VDK_Utils/Vektor.h"
+#include "Vektor.h"
+#include "checkML.h"
 
 vdk_sound::VDK_Channel::VDK_Channel()
 {
@@ -27,7 +28,7 @@ VDK_API void vdk_sound::VDK_Channel::pauseChannel(bool paused)
 
     result = _ch->setPaused(paused);
 
-    errorCheck(result);
+    errorCheck(result, false);
 }
 
 VDK_API void vdk_sound::VDK_Channel::setChannelVolume(float newVol)
@@ -36,18 +37,18 @@ VDK_API void vdk_sound::VDK_Channel::setChannelVolume(float newVol)
 
     result = _ch->setVolume(newVol);
 
-    errorCheck(result);
+    errorCheck(result, false);
 }
 
 VDK_API float vdk_sound::VDK_Channel::getChannelVolume()
 {
     FMOD_RESULT result;
 
-    float vol;
+    float vol = 0;
 
     result = _ch->getVolume(&vol);
 
-    errorCheck(result);
+    errorCheck(result, false);
 
     return vol;
 }
@@ -58,7 +59,7 @@ VDK_API void vdk_sound::VDK_Channel::stopChannel()
 
     result = _ch->stop();
 
-    errorCheck(result);
+    errorCheck(result, false);
 }
 
 VDK_API void vdk_sound::VDK_Channel::set3DAtributes(vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel)
@@ -76,6 +77,6 @@ VDK_API void vdk_sound::VDK_Channel::set3DAtributes(vdk_Utils::Vektor3 pos, vdk_
     FMOD_RESULT result;
 
     result = _ch->set3DAttributes(&poss, &vell);
-
-    errorCheck(result);
+    
+    errorCheck(result, false);
 }

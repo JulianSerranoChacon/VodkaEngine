@@ -111,16 +111,16 @@ public:
     bool isTrigger() const { return _trigger; }
 
     /**
-     * @brief Metodo que debe ser llamado antes de la actualización de las fisicas
+     * @brief Metodo que debe ser llamado antes de la actualizaciï¿½n de las fisicas
      */
     VDK_API void updatePhysicTransform();
 
     /**
-     * @brief Metodo que debe ser llamado despues de la actualización de las fisicas
+     * @brief Metodo que debe ser llamado despues de la actualizaciï¿½n de las fisicas
      */
     VDK_API void updateTrasform();
 
-    VDK_API void onDestroy()override;
+    VDK_API void onDestroy() override ;
 
 private:
 

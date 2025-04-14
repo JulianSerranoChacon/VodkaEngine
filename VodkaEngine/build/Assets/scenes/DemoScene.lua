@@ -21,9 +21,9 @@ Scene = {
                     isEnable = true,
                     id = 1,
                     initializationVariables = {
-                        { name = "nearClipDistance", value = 1, type0="int"},
-                        { name = "farClipDistance", value = 999999, type0="int"},
-                        { name = "fov", value = 70, type0="int"}
+                        { name = "nearClipDistance", value = 1, type0="float"},
+                        { name = "farClipDistance", value = 999999, type0="float"},
+                        { name = "fov", value = 70, type0="float"}
                     }
                 },
                 {
