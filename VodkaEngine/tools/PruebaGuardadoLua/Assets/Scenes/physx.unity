@@ -171,10 +171,10 @@ MonoBehaviour:
   - 2.82
   - -5.35
   rotation:
-  - 0.03384043
-  - -0.02712098
-  - 0.99905884
-  - 0.0009186502
+  - 0.9691587
+  - -0.17661491
+  - -0.053900816
+  - 0.1631971
   scale:
   - 1
   - 1
@@ -187,13 +187,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648820051}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.03384043, y: -0.02712098, z: 0.99905884, w: 0.0009186502}
+  m_LocalRotation: {x: -0.17661491, y: -0.053900816, z: 0.1631971, w: 0.9691587}
   m_LocalPosition: {x: 0, y: 2.82, z: -5.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 3.11, y: 3.88, z: 180}
+  m_LocalEulerAnglesHint: {x: -18.95, y: -9.87, z: 20.768}
 --- !u!114 &648820056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,7 +222,6 @@ GameObject:
   - component: {fileID: 759412808}
   - component: {fileID: 759412807}
   - component: {fileID: 759412806}
-  - component: {fileID: 759412805}
   m_Layer: 0
   m_Name: soundEmitter
   m_TagString: Untagged
@@ -230,27 +229,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &759412805
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 759412804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e0d61fea8904d24180d3208d44978fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
-  audioClip: C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/sonidos/Basilisco.mp3
-  audioID: 0
-  minDistance: 1
-  maxDistance: 100
-  soundGroup: 0
-  playOnAwake: 1
-  loop: 0
-  paused: 0
 --- !u!114 &759412806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269,10 +247,10 @@ MonoBehaviour:
   - 1.492804
   - -3.02
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 1
   - 1

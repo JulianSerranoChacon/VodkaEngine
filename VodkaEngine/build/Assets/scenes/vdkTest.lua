@@ -119,7 +119,7 @@ Scene = {
                    initializationVariables = {
 
                     { name = "position", value = {0,2.82,-5.35}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0.03384043,-0.02712098,0.9990588,0.0009186502}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {0.9781294,0.207997,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
                    }
                 },
@@ -220,25 +220,8 @@ Scene = {
                    initializationVariables = {
 
                     { name = "position", value = {2.43,1.492804,-3.02}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
-                   }
-                },
-
-                {
-                   className = "class vdk_basic_components::SoundEmitter",
-                   isEnable = true,
-                   id = 20,
-                   initializationVariables = {
-
-                    { name = "audioClip", value = "assets/sonidos/Basilisco.mp3",type0 = "string"},
-                    { name = "audioID", value = "Prueba",type0 = "string"},
-                    { name = "minDistance", value = 1,type0 = "float"},
-                    { name = "maxDistance", value = 100,type0 = "float"},
-                    { name = "soundGroup", value = 0,type0 = "int"},
-                    { name = "playOnAwake", value = true,type0 = "bool"},
-                    { name = "loop", value = false,type0 = "bool"},
-                    { name = "paused", value = false,type0 = "bool"}
                    }
                 }
 
