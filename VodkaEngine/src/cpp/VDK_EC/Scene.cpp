@@ -171,6 +171,16 @@ Scene* Scene::_prefabsScene = nullptr;
 		return obj;
 	}
 
+	void Scene::setPrefabsScene(Scene* scene)
+	{
+		_prefabsScene = scene;
+	}
+
+	Scene* Scene::getPrefabsScene()
+	{
+		return _prefabsScene;
+	}
+
 
 
 	

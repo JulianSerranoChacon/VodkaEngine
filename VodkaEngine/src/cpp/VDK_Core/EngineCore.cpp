@@ -215,18 +215,45 @@ void EngineCore::loadDll()
 
 void EngineCore::loadFirstScene()
 {
+	//asignar el engine core al scene manager
 	SceneManager::setEngineCore(this);
-
 
 
 	//creamos la escena _persistentScene
 	_persistentScene = new Scene();
 	_persistentScene->_name = std::nullopt;
 
+	//TODO: agregar escena de fisicas a _persistentScene
 
-	//creamos la escena de prefabs
+
+	//CREAR LA ESCENA DE PREFABS
+
+	//TODO: gestion de errores si no se encuentran las rutas de prefabs
+
+	//obtener rutas de prefabs
+	string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
+	string prefabsSceneName = _configData["prefabsFileName"];
+
+	//crear un scene creator 
+	SceneCreator* sceneCreator = new SceneCreator(prefabsFile.c_str());
+
+	//creamos la escena
+	Scene* prefabsScene = sceneCreator->createScene();
+	prefabsScene->_name = prefabsSceneName;
 
 
+	vdk_physics::PhysicsManager::getInstance()->createPhysicScene(prefabsScene->_name.value());
+
+
+	//llamamos al initSerialized fields de los componentes
+	sceneCreator->initializeScene();
+
+	//borramos el scene creator
+	delete sceneCreator;
+
+
+	//TODO: memory leak 
+	Scene::setPrefabsScene(prefabsScene);
 
 	try {
 		//TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
@@ -622,38 +649,38 @@ void EngineCore::fixedUpdate()
 	//ACTUALIZACION DE COMPONENTES DE ESCENAS
 	try {
 
-	// llamar al fixedUpdate de todas las escenas
-	for(auto &it : _activeScenes)
-	{
-		fixedUpdateScene(it.second);
-	}
+		// llamar al fixedUpdate de todas las escenas
+		for(auto &it : _activeScenes)
+		{
+			fixedUpdateScene(it.second);
+		}
 
-	fixedUpdateScene(_persistentScene);
-
-
-	// llamar al update de todos los componentes de PHYSICS
-	for(auto &it : _activeScenes)
-	{
-		updatePhysicsComponentsInScene(it.second);
-	}
-
-	updatePhysicsComponentsInScene(_persistentScene);
+		fixedUpdateScene(_persistentScene);
 
 
-	//EJECUCION DEL TICK DE FISICAS, SINCRONIZANDO DATOS Y PROCESANDO EVENTOS
+		// llamar al update de todos los componentes de PHYSICS
+		for(auto &it : _activeScenes)
+		{
+			updatePhysicsComponentsInScene(it.second);
+		}
 
-	//sincronizar posiciones entre escena de VDK y escena de Physx
-	updatePositionsBeforeFixedUpdate();
-
-	//llamar al tick del motor de fisicas
-	vdk_physics::PhysicsManager::getInstance()->UpdatePhysics( true, FIXED_DELTA_TIME );
-
-	//sincronizar posiciones entre escena de VDK y escena de Physx
-	updatePositionsAfterFixedUpdate();
+		updatePhysicsComponentsInScene(_persistentScene);
 
 
-	//procesar los eventos de la cola de phisics
-	pollPhysicsEvents();
+		//EJECUCION DEL TICK DE FISICAS, SINCRONIZANDO DATOS Y PROCESANDO EVENTOS
+
+		//sincronizar posiciones entre escena de VDK y escena de Physx
+		updatePositionsBeforeFixedUpdate();
+
+		//llamar al tick del motor de fisicas
+		vdk_physics::PhysicsManager::getInstance()->UpdatePhysics( true, FIXED_DELTA_TIME );
+
+		//sincronizar posiciones entre escena de VDK y escena de Physx
+		updatePositionsAfterFixedUpdate();
+
+
+		//procesar los eventos de la cola de phisics
+		pollPhysicsEvents();
 	}
 	catch (std::exception& e) {
 

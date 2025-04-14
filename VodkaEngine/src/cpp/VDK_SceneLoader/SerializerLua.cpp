@@ -66,7 +66,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 	SceneData* data = new SceneData; //MIRAR PARA EVITAR LOS MEMORY LEAKS
 
 	if (!L ) {
-		//TODO: lanzar expecion?
+		//TODO: lanzar excepcion?
 		vdk_debug::warning("No hay suficiente memoria para el estado de lua ");
 		lua_close(L);
 		return data;
@@ -88,7 +88,6 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 		throw vdk_Utils::BadLuaFormat(error.c_str());
 	}
 	else {
-
 
 		//Se toma la tabla de scene
 		luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
@@ -136,7 +135,9 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 	//cerrar las MV de lua
 	lua_close(L);
 
-	std::cout << "escena deserializada\n\n\n";
+
+	vdk_debug::log("escena deserializada\n\n\n");
+
 	return data;
 	
 }

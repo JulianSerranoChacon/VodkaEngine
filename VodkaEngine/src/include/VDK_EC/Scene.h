@@ -413,6 +413,15 @@ private:
 	VDK_API VDK_Object* getVDK_Object(uid_t uid) const;
 
 
+	//getters y setters variable estatica 
+
+public:
+	
+	VDK_API static void setPrefabsScene(Scene* scene);
+	VDK_API static Scene* getPrefabsScene();
+
+
+private:
 
 #pragma endregion
 
@@ -426,11 +435,13 @@ private:
 	std::unordered_map<uid_t, GameObject*> _gameObjectList;
 
 	//nombre de la escena, necesario para la gestion de carga y descarga de escenas, si es std::nullopt, es la escena _persistentScene
+	//los prefabs se guardan en una escena, que tiene como nombre el nombre del fichero de los prefabs, asi que no se puede usar ese nombre para otras escenas
 	std::optional<std::string> _name;
 
 
 	//escena de prefabs, se trata como una variable estatica, para facilitar su acceso desde el modulo EC y los metodos de inicializacion de referecencias
 	static Scene* _prefabsScene;
+
 
 
 #pragma endregion
