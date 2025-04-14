@@ -36,6 +36,7 @@ private:
 	bool changedScene = false;
 
 	Reference<vdk_EC::Transform> myTr;
+	Reference<vdk_EC::GameObject> prefabGameObject;
 	//Reference<const vdk_EC::Transform> myTrConst;
 	
 

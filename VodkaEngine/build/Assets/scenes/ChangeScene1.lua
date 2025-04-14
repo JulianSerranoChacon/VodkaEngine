@@ -110,7 +110,8 @@ Scene = {
                     id = 8,
                     initializationVariables = { 
                         { name = "transformReference", value = 10, type0="int"},
-                        { name = "GameObjectReference", value = 4, type0="int"}
+                        { name = "GameObjectReference", value = 4, type0="int"},
+                        { name = "prefabReference", value = 0, type0="int"}
                     }
                 }
             }

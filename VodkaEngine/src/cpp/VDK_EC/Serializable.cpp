@@ -15,7 +15,7 @@ VDK_Object* Serializable::getVDK_Object(std::unordered_map<std::string, Serializ
 	return obj;
 }
 
-VDK_API const VDK_Object* Serializable::getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const
+VDK_API  VDK_Object* Serializable::getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const
 {
 
 	uid_t uid = getValue<int>(map, variableName);

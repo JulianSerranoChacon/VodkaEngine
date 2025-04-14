@@ -33,6 +33,10 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
 
 
 
+    prefabGameObject.setVDK_Object(getVDK_Object(map, "prefabReference"));
+
+
+
 }
 
 void ChangeSceneTest::awake()
@@ -45,6 +49,18 @@ void ChangeSceneTest::awake()
         vdk_debug::log(std::to_string(initialY));
 
     }
+
+    if (prefabGameObject != nullptr) {
+        
+        auto tr = prefabGameObject->getComponent<Transform>();
+
+        if (tr != nullptr) {
+            vdk_debug::log(std::to_string(tr->getAbsolutePosition().getY()));
+        }
+
+
+    }
+
 }
 
 void ChangeSceneTest::update()
