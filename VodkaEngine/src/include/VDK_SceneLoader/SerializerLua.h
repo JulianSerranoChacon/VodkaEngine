@@ -43,7 +43,6 @@ namespace vdk_scene_loader {
 		*/
 		GameObjectData loadEntity(luabridge::LuaRef);
 
-		GameObjectData loadPrefabs(luabridge::LuaRef tablePrefabs, luabridge::LuaRef prefabsInformation);
 
 		/**
 		 * @brief deserializa un componente especificado

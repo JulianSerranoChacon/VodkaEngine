@@ -208,62 +208,6 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(lua
 
 }
 
-vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadPrefabs(luabridge::LuaRef tablePrefabs, luabridge::LuaRef prefabsInformation)
-{
-	
-	GameObjectData data;
-
-	if (!tablePrefabs.isTable()) {
-		vdk_debug::error("La entidad no es una tabla en el archivo lua");
-	}
-	else {
-
-		auto name = tablePrefabs["name"].cast<std::string>();
-
-		if (name) {
-			data.name = *name;
-		}
-		else {
-			vdk_debug::warning("el nombre de la entidad no pudo castearse a string");
-		}
-
-		auto id = tablePrefabs["id"].cast<int>();
-
-		if (id) {
-			data.id = *id;
-		}
-		else {
-			vdk_debug::warning("el id de la entidad no pudo castearse a int");
-
-		}
-
-		//se crea la tabla de componentes
-		luabridge::LuaRef tableComponents = prefabsInformation[*name]["Components"];
-
-		if (!tableComponents.isTable()) {
-
-			vdk_debug::error("Formato incorrecto en tabla de componentes en archivo lua");
-		}
-		else {
-
-			std::vector<vdk_scene_loader::ComponentData> components;
-
-			for (luabridge::Iterator it(tableComponents); !it.isNil(); ++it) {
-
-				components.push_back(loadComponent(it.value()));
-			}
-
-			data.components = components;
-
-		}
-
-
-	}
-
-	return data;
-
-}
-
 vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(luabridge::LuaRef tableComponent) {
 
 

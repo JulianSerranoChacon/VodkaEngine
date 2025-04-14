@@ -56,6 +56,16 @@ void ChangeSceneTest::awake()
 
         if (tr != nullptr) {
             vdk_debug::log(std::to_string(tr->getAbsolutePosition().getY()));
+
+
+           GameObject* copy = instantiate(prefabGameObject);
+        
+           auto copyTr = copy->getComponent<Transform>();
+
+           copyTr->setAbsolutePosition(vdk_Utils::Vektor3(-1, -1, -1));
+
+           vdk_debug::log(std::to_string(tr->getAbsolutePosition().getY()));
+
         }
 
 
@@ -66,8 +76,7 @@ void ChangeSceneTest::awake()
 void ChangeSceneTest::update()
 {
     if (changedScene) {
-        vdk_debug::log("aaaaaaaa");
-
+        //vdk_debug::log("Objeto sobrevive al cambio de escena");
     }
 }
 

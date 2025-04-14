@@ -502,6 +502,10 @@ Scene* Scene::_prefabsScene = nullptr;
 		//asignarle un nuevo UID y limpiar su lista de componentes
 		copy->_components.clear();
 
+		//asignar la escena, la asignamos a la escena desde la que se ha llamado al instantiate
+		copy->_scene = this;
+
+
 		//insertar el nuevo elemento a la lista
 		newObjectsList.insert({ copy->getUID(),copy });
 
