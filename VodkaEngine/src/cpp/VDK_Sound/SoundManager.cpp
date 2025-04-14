@@ -7,8 +7,8 @@
 #include <fmod_common.h>
 
 #include "VDK_Channel.h"
-#include "../VDK_Utils/Vektor.h"
-#include "../VDK_Utils/VdkException.h"
+#include "Vektor.h"
+#include "VdkException.h"
 #include "DebugMain.h"
 
 
@@ -93,12 +93,14 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
     FMOD_RESULT result;
     FMOD::Sound *sound;
     result = _system->createSound(fileName, translateSoundMode(soundMode), 0, &sound);
-    errorCheck(result, false);
+    errorCheck(result, false,fileName);
 
     if(loop)
         sound->setMode(FMOD_LOOP_NORMAL);
 
-    _soundMap[soundId] = sound;
+    if (sound) {
+        _soundMap[soundId] = sound;
+    }
 }
 
 VDK_API VDK_Channel* SoundManager::playSound(std::string soundId, int chanGroup)
@@ -230,14 +232,14 @@ VDK_API SoundManager *SoundManager::getInstance()
     return _instance;
 }
 
-VDK_API void errorCheck(FMOD_RESULT result, bool fatal)
+VDK_API void errorCheck(FMOD_RESULT result, bool fatal, const std::string& msg , std::source_location location)
 {
     if(result != FMOD_OK)
     {
         if (!fatal) 
-            vdk_debug::error(("Error de FMOD (%d) %s\n", result, FMOD_ErrorString(result)));
+            vdk_debug::error(std::format("Error de FMOD ({}) {} ",(int) result, FMOD_ErrorString(result))+msg,location);
         else 
-            throw vdk_Utils::VdkException(("Error de FMOD (%d) %s\n", result, FMOD_ErrorString(result)));
+            throw vdk_Utils::VdkException(std::format("Error de FMOD ({}) {}", (int)result, FMOD_ErrorString(result)).c_str(), location);
     }
 }
 
