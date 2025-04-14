@@ -4,7 +4,8 @@
 
 #include "SoundManager.h"
 
-#include "../VDK_Utils/Vektor.h"
+#include "Vektor.h"
+#include "checkML.h"
 
 vdk_sound::VDK_Channel::VDK_Channel()
 {
@@ -76,6 +77,6 @@ VDK_API void vdk_sound::VDK_Channel::set3DAtributes(vdk_Utils::Vektor3 pos, vdk_
     FMOD_RESULT result;
 
     result = _ch->set3DAttributes(&poss, &vell);
-
+    
     errorCheck(result, false);
 }

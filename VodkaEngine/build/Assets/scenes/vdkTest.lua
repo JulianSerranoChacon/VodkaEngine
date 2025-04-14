@@ -231,8 +231,8 @@ Scene = {
                    id = 20,
                    initializationVariables = {
 
-                    { name = "audioClip", value = "C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/sonidos/Basilisco.mp3",type0 = "string"},
-                    { name = "audioID", value = 0,type0 = "int"},
+                    { name = "audioClip", value = "assets/sonidos/Basilisco.mp3",type0 = "string"},
+                    { name = "audioID", value = "Prueba",type0 = "string"},
                     { name = "minDistance", value = 1,type0 = "float"},
                     { name = "maxDistance", value = 100,type0 = "float"},
                     { name = "soundGroup", value = 0,type0 = "int"},
