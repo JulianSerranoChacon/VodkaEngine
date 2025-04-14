@@ -98,9 +98,9 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
     if(loop)
         sound->setMode(FMOD_LOOP_NORMAL);
 
-    if (sound) {
+    if (sound)
         _soundMap[soundId] = sound;
-    }
+
 }
 
 VDK_API VDK_Channel* SoundManager::playSound(std::string soundId, int chanGroup)

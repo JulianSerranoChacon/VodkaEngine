@@ -13,7 +13,7 @@
 void vdk_basic_components::SoundEmitter::awake()
 {
     _soundManager = vdk_sound::SoundManager::getInstance();
-    _soundManager->addSound(_soundPath.c_str(), _soundID, vdk_sound::SOUNDMODE::DEFAULT, _loop);
+    _soundManager->addSound(_soundPath.c_str(), _soundID, vdk_sound::SOUNDMODE::TRIDIMENSIONAL, _loop);
     _soundChannel = nullptr;
 
     if (_playOnAwake)
