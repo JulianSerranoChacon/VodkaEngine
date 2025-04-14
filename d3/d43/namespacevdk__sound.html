@@ -120,9 +120,9 @@ Enumeraciones</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Funciones</h2></td></tr>
-<tr class="memitem:ac0a80fa295af149ae1633d1a0f5a9bec"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d43/namespacevdk__sound.html#ac0a80fa295af149ae1633d1a0f5a9bec">errorCheck</a> (FMOD_RESULT result, bool fatal)</td></tr>
-<tr class="memdesc:ac0a80fa295af149ae1633d1a0f5a9bec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo interno que comprueba errores.  <br /></td></tr>
-<tr class="separator:ac0a80fa295af149ae1633d1a0f5a9bec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8559f64b801ba47f401185ab092add25"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d43/namespacevdk__sound.html#a8559f64b801ba47f401185ab092add25">errorCheck</a> (FMOD_RESULT result, bool fatal, const std::string &amp;msg=&quot;&quot;, std::source_location location=std::source_location::current())</td></tr>
+<tr class="memdesc:a8559f64b801ba47f401185ab092add25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo interno que comprueba errores.  <br /></td></tr>
+<tr class="separator:a8559f64b801ba47f401185ab092add25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -160,8 +160,8 @@ Variables</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Documentación de las funciones</h2>
-<a id="ac0a80fa295af149ae1633d1a0f5a9bec" name="ac0a80fa295af149ae1633d1a0f5a9bec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac0a80fa295af149ae1633d1a0f5a9bec">&#9670;&#160;</a></span>errorCheck()</h2>
+<a id="a8559f64b801ba47f401185ab092add25" name="a8559f64b801ba47f401185ab092add25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8559f64b801ba47f401185ab092add25">&#9670;&#160;</a></span>errorCheck()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -176,7 +176,19 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>fatal</em>&#160;</td>
+          <td class="paramname"><em>fatal</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>msg</em> = <code>&quot;&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::source_location&#160;</td>
+          <td class="paramname"><em>location</em> = <code>std::source_location::current()</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
