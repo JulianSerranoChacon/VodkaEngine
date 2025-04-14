@@ -323,7 +323,6 @@ El trato a las variables de inicializacion que puede tener un componente se divi
     - ![alt text](img\ejemplosEditorTiposBasicos.png)
 
 #### Variables de Tipos Indexados (vector, list, stack...)
-
 - Estas variables tiene dos formatos, los unidimensionales y los multidimensionales.
 - Para declarar una variable de estos tipos el usuario debe crear una variable array del subtipo deseado.
 - En el caso de los unidimensionales sera posible inicializar mediante el editor los distintos apartados del array, por lo que no sera necesario especificarlos por medio del script, aunque es posible poner un valor por defecto.
@@ -352,9 +351,30 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 
     - ![alt text](img\ejemplosEditorStructs.png)
 
+#### Variables de Tipo Enum
+- Para declarar una variable de tipo enum, dentro de la propia clase se definira el enum, tras lo cual se hara una instancia publica con el valor especifico del enum que debera de tomar.
+- Sera necesario escribir [Serializable] por encima de la declaracion del enum para que este aparezca en el editor.
+- El formato para la declaracion es el siguiente:
+    - ![alt text](img\ejemplosScriptTipoEnum.png)
+
+    - ![alt text](img\ejemplosEditorTipoEnum.png)
+
+#### Variables Referencia
+- Las variables referencia solo pueden ser para GameObjects o Componentes que hereden de ComponentBase, no pudiendo tener referencias de ningun otro tipo.
+- Dichas referencias deben de hacerse teniendo la variable publica, no mediante el uso de SerializeField.
+- El formato para la declaracion es el siguiente:
+    - ![alt text](img\ejemplosScriptTiposReferencia.png)
+
+    - ![alt text](img\ejemplosEditorTiposReferencia.png)
+
 ### Uso de un componente
 
 - Para usar un componente simplemente ubicalo en la seccion de scripts. Una vez ubicado solamente tienes que arrastrarlo al GameObject especifico y ya estara listo.
+
+### Guardado de Prefabs
+- Para que un prefab del proyecto sea almacenado dentro del respectivo prefabs.lua sera necesario tener la declaracion del prefab dentro de una carpeta llamada **Prefabs** obligatoriamente.
+
+- Dentro de dicha carpeta se pueden generar las subcarpetas y organizacion que se desee. Además cualquiero otro elemento dentro de dicha carpeta que no sea un prefab sera totalmente ignorado en el archivo de guardado.
 
 
 ## Cómo exportar de Blender a Ogre
