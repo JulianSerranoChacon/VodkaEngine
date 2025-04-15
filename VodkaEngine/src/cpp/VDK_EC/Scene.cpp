@@ -780,6 +780,8 @@ Scene* Scene::_instantiateScene = nullptr;
 		
 		//este metodo solo se llama desde el creador de escenas,inmediatamente despues de crear el componente
 		//como no esta agregado a ninguna lista usando su _uid, no hace falta quitarlo y se puede cambiar directamente
+
+		//TODO: si se cambia lista de newComponents , cambiar esto como el setGameObjectID
 		comp->_uid = id;
 	}
 

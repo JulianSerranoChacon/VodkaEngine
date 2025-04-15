@@ -113,6 +113,10 @@ void vdk_scene_loader::SceneCreator::componetsInitialitation()
 
             _currentScene->initComponent(info.second.first, info.second.second);
         }
+
+        //TODO: despues de haber llamado al init, reasignar UIDs para que no haya repeticiones
+
+
         vdk_debug::log("inicializacion sin problemas");
     }
     catch (vdk_Utils::VdkException& e)

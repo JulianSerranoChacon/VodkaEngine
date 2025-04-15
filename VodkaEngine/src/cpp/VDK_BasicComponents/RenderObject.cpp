@@ -32,51 +32,13 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
 
     _meshName = getValue<std::string>(map, "mesh");
 
-    if(vdk_render::RenderManager::getInstance() != nullptr)
-    {
-        _rdrManager = vdk_render::RenderManager::getInstance();
-        Ogre::SceneManager *sM = _rdrManager->getSceneManager();
-
-        // cargamos la malla si no está en memoria, si no existe, excepcion
-        if(!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
-        {
-            try
-            {
-                Ogre::MeshManager::getSingleton().load(_meshName, "General");
-            } catch(const Ogre::Exception &e)
-            {
-                throw vdk_Utils::VdkException(e.getDescription().c_str());
-            }
-        }
-
-        _OgreEnt = sM->createEntity(_meshName);
-        _node = sM->getRootSceneNode()->createChildSceneNode();
-        _node->attachObject(_OgreEnt);
-
-        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-        assert(_transform && "Los render Object deben tener transform");
-        if(_transform == nullptr)
-        {
-            // lanzar excepcion o algo por favor
-        }
-
-
-		Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
-		_node->setPosition(posVec.x, posVec.y, posVec.z);
-
-		Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
-		_node->setScale(scaleVec.x, scaleVec.y, scaleVec.z);
-            
-        _node->setOrientation(
-            vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
-    }
-
     auto iterator = map.find("material");
     if (iterator != map.end())
     {
         _materialName = iterator->second.getCastedBasicValue<std::string>();
-        _OgreEnt->setMaterialName(_materialName);
     }
+
+   
         
 }
 
@@ -107,7 +69,48 @@ void RenderObject::update()
 
 void RenderObject::awake()
 {
-    
+    if (vdk_render::RenderManager::getInstance() != nullptr)
+    {
+        _rdrManager = vdk_render::RenderManager::getInstance();
+        Ogre::SceneManager* sM = _rdrManager->getSceneManager();
+
+        // cargamos la malla si no está en memoria, si no existe, excepcion
+        if (!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
+        {
+            try
+            {
+                Ogre::MeshManager::getSingleton().load(_meshName, "General");
+            }
+            catch (const Ogre::Exception& e)
+            {
+                throw vdk_Utils::VdkException(e.getDescription().c_str());
+            }
+        }
+
+        _OgreEnt = sM->createEntity(_meshName);
+        _node = sM->getRootSceneNode()->createChildSceneNode();
+        _node->attachObject(_OgreEnt);
+
+        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        assert(_transform && "Los render Object deben tener transform");
+        if (_transform == nullptr)
+        {
+            // lanzar excepcion o algo por favor
+        }
+
+
+        Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+        _node->setPosition(posVec.x, posVec.y, posVec.z);
+
+        Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
+        _node->setScale(scaleVec.x, scaleVec.y, scaleVec.z);
+
+        _node->setOrientation(
+            vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
+    }
+
+    _OgreEnt->setMaterialName(_materialName);
+
 }
 
 void RenderObject::onEnable()
