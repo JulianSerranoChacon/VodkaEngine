@@ -4,7 +4,7 @@ using UnityEngine;
 [CustomEditor(typeof(VDK_Collider))]
 public class VDKColliderEditor : Editor
 {
-    SerializedProperty vdkTypeProp;
+    SerializedProperty namespaceProp;
     SerializedProperty isTriggerProp;
     SerializedProperty colliderTypeProp;
     SerializedProperty materialProp;
@@ -16,7 +16,7 @@ public class VDKColliderEditor : Editor
     private void OnEnable()
     {
         // Get all serialized properties
-        vdkTypeProp = serializedObject.FindProperty("vdk_type");
+        namespaceProp = serializedObject.FindProperty("_compNamespace");
         isTriggerProp = serializedObject.FindProperty("isTrigger");
         colliderTypeProp = serializedObject.FindProperty("colliderType");
         materialProp = serializedObject.FindProperty("material");
@@ -33,7 +33,7 @@ public class VDKColliderEditor : Editor
         // Draw ComponentBase properties
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Component Base", EditorStyles.boldLabel);
-        EditorGUILayout.PropertyField(vdkTypeProp, new GUIContent("VDK Type"));
+        EditorGUILayout.PropertyField(namespaceProp, new GUIContent("Namespace"));
         
         // Draw collider properties
         EditorGUILayout.PropertyField(isTriggerProp, new GUIContent("Is Trigger"));

@@ -4,7 +4,7 @@ using UnityEngine;
 [CustomEditor(typeof(VDK_Transform))]
 public class VDK_TransformEditor : Editor
 {
-    private SerializedProperty vdkTypeProp;
+    private SerializedProperty namespaceProp;
     private SerializedProperty positionProp;
     private SerializedProperty rotationProp; // Quaternion (w, x, y, z)
     private SerializedProperty scaleProp;
@@ -14,7 +14,7 @@ public class VDK_TransformEditor : Editor
     
     private void OnEnable()
     {
-        vdkTypeProp = serializedObject.FindProperty("_compNamespace");
+        namespaceProp = serializedObject.FindProperty("_compNamespace");
         positionProp = serializedObject.FindProperty("position");
         rotationProp = serializedObject.FindProperty("rotation");
         scaleProp = serializedObject.FindProperty("scale");
@@ -33,7 +33,7 @@ public class VDK_TransformEditor : Editor
         EditorGUILayout.LabelField("Component Base", EditorStyles.boldLabel);
         
         EditorGUI.BeginChangeCheck();
-        EditorGUILayout.PropertyField(vdkTypeProp, new GUIContent("VDK Type"));
+        EditorGUILayout.PropertyField(namespaceProp, new GUIContent("Namespace"));
         if (EditorGUI.EndChangeCheck())
         {
             serializedObject.ApplyModifiedProperties();
