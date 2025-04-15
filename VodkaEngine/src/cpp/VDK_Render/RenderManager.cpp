@@ -15,6 +15,7 @@
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
+#include <OgreOverlaySystem.h>
 
 
 #include "Window.h"
@@ -106,6 +107,7 @@ void RenderManager::initRender()
 			}
 		}
 
+
 		_root->setRenderSystem( _renderSystem );
 		_root->initialise( false );
 
@@ -129,6 +131,11 @@ void RenderManager::initRender()
 		_mainWindow->_ogreWindow = _mainOgreWindow;
 
 		_sceneManager = _root->createSceneManager();
+
+		/*
+		_overlaySystem = new Ogre::OverlaySystem();
+		_sceneManager->addRenderQueueListener(_overlaySystem);
+		*/
 
 		// shaders
 		Ogre::RTShader::ShaderGenerator::initialize();
@@ -176,6 +183,9 @@ void RenderManager::freeRender()
 
 	if (_mainWindow)
 		delete _mainWindow;
+
+	if (_overlaySystem)
+		delete _overlaySystem;
 
 	if (_root) {
 		delete _root;

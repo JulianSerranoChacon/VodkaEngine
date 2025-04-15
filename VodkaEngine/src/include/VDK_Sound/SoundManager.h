@@ -5,9 +5,10 @@
 
 #include <unordered_map>
 #include <string>
+#include <source_location>
 
-#include "Vektor.h"
 #include "VDK_Channel.h"
+#include "checkML.h"
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
 
@@ -22,15 +23,20 @@ typedef enum FMOD_RESULT;
 typedef struct FMOD_VECTOR;
 
 
-namespace FMOD{
+namespace FMOD {
 
-class System;
-typedef unsigned int FMOD_MODE;
-class Sound;
-class Channel;
-class ChannelGroup;
+    class System;
+    typedef unsigned int FMOD_MODE;
+    class Sound;
+    class Channel;
+    class ChannelGroup;
 
 };
+
+namespace vdk_Utils
+{
+    class Vektor3;
+}
 
 namespace vdk_sound {
     //class VDK_Channel;
@@ -39,7 +45,7 @@ namespace vdk_sound {
     * @brief Metodo interno que comprueba errores
     * @param result Resultado de una operacion realizada usando fmod
     */
-    VDK_API void errorCheck(FMOD_RESULT result, bool fatal);
+    VDK_API void errorCheck(FMOD_RESULT result, bool fatal, const std::string& msg = "", std::source_location location = std::source_location::current());
 
     /**
      * @brief Enum que define el tipo de sonido que se desea lanzar, puede ser 2D(BIDIMENSIONAL)
@@ -48,9 +54,9 @@ namespace vdk_sound {
      */
     VDK_API enum class SOUNDMODE {
 
-        DEFAULT, 
-        BIDIMENSIONAL, 
-        TRIDIMENSIONAL, 
+        DEFAULT,
+        BIDIMENSIONAL,
+        TRIDIMENSIONAL,
 
     };
 
@@ -58,7 +64,7 @@ namespace vdk_sound {
      * @brief Clase que se encarga de gestionar la carga, reproduccion de sonidos,
      * además de la gestion de los canales que utilizan.
      */
-    VDK_API class SoundManager{
+    VDK_API class SoundManager {
 
     public:
 
@@ -78,7 +84,7 @@ namespace vdk_sound {
         /**
          * @brief crea la instancia y los recursos que necesite el singleton
          */
-        VDK_API static SoundManager *getInstance();
+        VDK_API static SoundManager* getInstance();
 
         /**
          * @brief
@@ -92,17 +98,17 @@ namespace vdk_sound {
         /**
          * @brief Metodo encargado de Cargar un sonido al motor, no permite la duplicidad de IDs.
          * @param fileName Ruta al archivo que se desea cargar
-         * @param soundId Id con el que se identificara al sonido cargado, 
+         * @param soundId Id con el que se identificara al sonido cargado,
                           al que se llamara desde otros metodos, no se puede repetir.
          * @param soundMode Modo con el que se lanzara el sonido (2D o 3D)
          * @param loop booleano que decide si se desea loopear el audio cargado,
                        se  puede cambiar sin estar en la craga
          */
-        VDK_API void addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode = SOUNDMODE::DEFAULT, bool loop = false);
+        VDK_API void addSound(const char* fileName, std::string soundId, SOUNDMODE soundMode = SOUNDMODE::DEFAULT, bool loop = false);
 
         /**
          * @brief Metodo que lanza a reproducir un sonido empleando la Id con la que fue cargado
-         * @param soundId Id del audio que se desea lanzar 
+         * @param soundId Id del audio que se desea lanzar
          * @param channel Devuelve un VDK_Channel para metodos que solo afecten a dicho canal
          * @param chanGroup Grupo de canal al que se va a agnadir. Por defecto va a _defaultGroup
          */
@@ -117,7 +123,7 @@ namespace vdk_sound {
         * @param name Nombre del grupo de canales
         * @param parentChannel Indice del grupo padre en _channelGroupList. Por defecto su padre es _defaultGroup
         */
-        VDK_API void addChannelGroup(const char *name, int parentChannel = -1);
+        VDK_API void addChannelGroup(const char* name, int parentChannel = -1);
 
         /**
         * @brief Metodo encargado de modificar el volumen para un grupo de canales
@@ -132,6 +138,8 @@ namespace vdk_sound {
         * @param channelGroup Indice del grupo en _channelGroupList. Por defecto su padre es _defaultGroup
         */
         VDK_API void pauseGroup(bool pause, int channelGroup = -1);
+
+
 
         // METODOS DE EMITER Y LISTENER
 
@@ -171,8 +179,8 @@ namespace vdk_sound {
 
         /**
          * @brief Metodo que traduce un SOUNDMODE propio del motor a un FMODE entendible por Fmod
-         * @param soundMode 
-         * @return 
+         * @param soundMode
+         * @return
          */
         FMOD::FMOD_MODE translateSoundMode(SOUNDMODE soundMode);
 
@@ -183,22 +191,24 @@ namespace vdk_sound {
 
         FMOD_VECTOR toFmodVector(vdk_Utils::Vektor3 vek);
 
+
+
         //PROPIEDADES
 
         /**
         * @brief Instancia del singleton de SoundManager
         */
-        static SoundManager *_instance;
+        static SoundManager* _instance;
 
         /**
          * @brief Parametro system de Fmod
          */
-        FMOD::System *_system = nullptr;
+        FMOD::System* _system = nullptr;
 
         /**
          * @brief Mapa que registra cada sonido con la id con el que fue cargado
          */
-        std::unordered_map<std::string, FMOD::Sound *> _soundMap;
+        std::unordered_map<std::string, FMOD::Sound*> _soundMap;
 
         /**
         * @brief Grupo padre para ajustes generales y pausa
@@ -206,7 +216,7 @@ namespace vdk_sound {
         FMOD::ChannelGroup* _defaultGroup = nullptr;
 
         /**
-         * @brief Lista de grupos de canales disponibles. 
+         * @brief Lista de grupos de canales disponibles.
          * @brief Por defecto se crean dos grupos: musica [0] y sfx [1]
          */
         std::vector<FMOD::ChannelGroup*> _channelGroupList;
