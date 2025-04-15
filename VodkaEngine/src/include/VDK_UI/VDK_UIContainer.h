@@ -20,6 +20,8 @@ namespace vdk_UI
 VDK_API class VDK_UIContainer : public VDK_UIElement
 {
 public:
+    virtual ~VDK_UIContainer();
+
     /**
      * @brief Metodo que registra el contenedor en un overlay.
      * @param overlay Overlay en el que se registrara el contenedor.

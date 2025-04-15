@@ -4,8 +4,12 @@
 
 namespace vdk_UI
 {
+VDK_UIElement::~VDK_UIElement()
+{
+    delete el;
+}
 
-void vdk_UI::VDK_UIElement::setPosition(float left, float top)
+    void vdk_UI::VDK_UIElement::setPosition(float left, float top)
 {
     el->setPosition(left, top);
 }

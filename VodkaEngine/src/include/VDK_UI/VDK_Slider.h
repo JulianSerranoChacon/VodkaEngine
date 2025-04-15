@@ -37,6 +37,8 @@ public:
     VDK_Slider(std::string name, float value, float minValue = 0, float maxValue = 1,
         DIRECTION direction = DIRECTION::LEFTTORIGHT/*, FILLMODE fillMode = FILLMODE::RESIZE*/);
 
+    virtual ~VDK_Slider();
+
     /**
      * @brief metodo que setea el material que se va a modificar en el slider.
      * @param materialName Nombre del material cargado en Ogre

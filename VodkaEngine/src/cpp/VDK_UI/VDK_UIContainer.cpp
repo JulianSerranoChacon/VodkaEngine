@@ -4,7 +4,11 @@
 
 namespace vdk_UI
 {
-void VDK_UIContainer::registerInOverlay(Ogre::Overlay *overlay)
+VDK_UIContainer::~VDK_UIContainer()
+{
+    delete cont;
+}
+    void VDK_UIContainer::registerInOverlay(Ogre::Overlay *overlay)
 {
     overlay->add2D(cont);
 }

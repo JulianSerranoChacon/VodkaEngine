@@ -23,6 +23,8 @@ VDK_API class VDK_UIElement
 {
 public:
 
+    virtual ~VDK_UIElement();
+
     /**
      * @brief Metodo para setear la posicion de un elemento de UI en la pantalla 
        en funcion de la resolucion.

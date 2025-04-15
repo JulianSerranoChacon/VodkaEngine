@@ -35,6 +35,8 @@ public:
     VDK_Button(std::string name, std::string text = "",
                        std::string font = "SerifCondensedItalic");
 
+    virtual ~VDK_Button();
+
     /**
     * @brief Metodo para setear un material al background de un boton.
     * @param name
