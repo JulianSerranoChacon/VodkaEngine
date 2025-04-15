@@ -3,8 +3,6 @@
 #define ENGINE_CORE_H
 
 
-//#include "VDK_Physics/PhysicsMain.h"
-#include "VDK_Render/RenderMain.h"
 #include "VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
 #include "VDK_UI/UI_Main.h"
