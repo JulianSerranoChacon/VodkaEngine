@@ -99,11 +99,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Physics\PhysicDefs.h" />
-    <ClInclude Include="..\..\src\include\VDK_Physics\PhysicsMain.h" />
     <ClInclude Include="..\..\src\include\VDK_Physics\PhysicsManager.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\src\cpp\VDK_Physics\PhysicsMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Physics\PhysicsManager.cpp" />
   </ItemGroup>
   <ItemGroup>

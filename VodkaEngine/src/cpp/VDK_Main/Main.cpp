@@ -4,7 +4,6 @@
 #include <windows.h>
 #include <SDL_messagebox.h>
 
-
 #include "VDK_Utils/VdkException.h"
 #include <string>
 
