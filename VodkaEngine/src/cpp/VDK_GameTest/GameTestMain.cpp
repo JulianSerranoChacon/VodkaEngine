@@ -12,6 +12,7 @@
 #include "VDK_Input/InputManager.h"
 #include "SinbadTestDance.h"
 #include "PlayerShoot.h"
+#include "UserComponentTest.h"
 
 void registerComponents()
 {
@@ -23,6 +24,9 @@ void registerComponents()
 
     vdk_EC::ComponentFactory::getInstance()->registerComponent<SinbadTestDance>();
     vdk_EC::ComponentFactory::getInstance()->registerComponent<PlayerShoot>();
+
+
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<UserComponentTest>();
 
 
     //Temporal hasta tener un fichero desde donde cargar todo esto

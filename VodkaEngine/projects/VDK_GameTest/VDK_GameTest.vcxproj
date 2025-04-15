@@ -101,6 +101,7 @@
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerShoot.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\SinbadTestDance.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\TestComponent.h" />
+    <ClInclude Include="..\..\src\include\VDK_GameTest\UserComponentTest.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\ChangeSceneTest.cpp" />
@@ -110,6 +111,7 @@
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerShoot.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\SinbadTestDance.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\TestComponent.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_GameTest\UserComponentTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_BasicComponents\VDK_BasicComponents.vcxproj">

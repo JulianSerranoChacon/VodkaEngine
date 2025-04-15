@@ -1,32 +1,32 @@
 #include "UserComponentTest.h"
 #include "VDK_Debug/DebugMain.h"
 
-void vdk_basic_components::UserComponentTest::awake()
+void UserComponentTest::awake()
 {
 
 
 }
 
-void vdk_basic_components::UserComponentTest::start()
+void UserComponentTest::start()
 {
 
 }
 
-void vdk_basic_components::UserComponentTest::update()
-{
-
-
-
-}
-
-void vdk_basic_components::UserComponentTest::onDestroy()
+void UserComponentTest::update()
 {
 
 
 
 }
 
-void vdk_basic_components::UserComponentTest::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
+void UserComponentTest::onDestroy()
+{
+
+
+
+}
+
+void UserComponentTest::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
 
 	vdk_EC::SerializedObject aux = map.at("mapExample");

@@ -107,7 +107,6 @@
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\LightComponent.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\RenderObject.h" />
     <ClInclude Include="..\..\src\include\VDK_BasicComponents\SoundEmitter.h" />
-    <ClInclude Include="..\..\src\include\VDK_BasicComponents\UserComponentTest.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\AudioListener.cpp" />
@@ -118,7 +117,6 @@
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\LightComponent.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\RenderObject.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\SoundEmitter.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_BasicComponents\UserComponentTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
