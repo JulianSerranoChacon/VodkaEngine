@@ -388,6 +388,12 @@ public:
 	*/
     VDK_API virtual void onDestroy() {};
 
+	/**
+	* @brief metodo que se llama cuando un objeto cambia de escena, es llamado al final del frame
+	*/
+	VDK_API virtual void onSceneChange(const Scene* newScene) {};
+
+
 	#pragma endregion
 
 

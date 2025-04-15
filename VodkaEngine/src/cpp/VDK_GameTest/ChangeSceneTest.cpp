@@ -20,11 +20,11 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
 
     const Scene* scene =  gameObj->getScene();
 
-    myTr.setVDK_Object(getVDK_Object(map, "transformReference", scene));
+    myTr.setVDK_Object(getReference(map, "transformReference", scene));
 
     //myTrConst.setVDK_Object(getVDK_Object(map, "a"));
 
-    GameObject* minion = dynamic_cast<GameObject*>(getVDK_Object(map, "GameObjectReference", scene));
+    GameObject* minion = dynamic_cast<GameObject*>(getReference(map, "GameObjectReference", scene));
 
     if (minion != nullptr) {
 
@@ -33,7 +33,7 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
 
 
 
-    prefabGameObject.setVDK_Object(getVDK_Object(map, "prefabReference"));
+    prefabGameObject.setVDK_Object(getPrefabReference(map, "prefabReference"));
 
 
 
@@ -58,11 +58,11 @@ void ChangeSceneTest::awake()
             vdk_debug::log(std::to_string(tr->getAbsolutePosition().getY()));
 
 
-           GameObject* copy = instantiate(prefabGameObject);
+           //GameObject* copy = instantiate(prefabGameObject);
         
-           auto copyTr = copy->getComponent<Transform>();
+           //auto copyTr = copy->getComponent<Transform>();
 
-           copyTr->setAbsolutePosition(vdk_Utils::Vektor3(-1, -1, -1));
+           //copyTr->setAbsolutePosition(vdk_Utils::Vektor3(-1, -1, -1));
 
            vdk_debug::log(std::to_string(tr->getAbsolutePosition().getY()));
 
@@ -96,8 +96,8 @@ void ChangeSceneTest::changeScene(const vdk_input::Action::ActionContext& contex
 
         vdk_debug::log("C pulsado");
 
-        vdk_main::SceneManager::desactiveScene("ChangeScene1.lua");
-        vdk_main::SceneManager::activeScene("ChangeScene2.lua");
+        vdk_main::SceneManager::desactiveScene("SamuTest.lua");
+        vdk_main::SceneManager::activeScene("AdrianTest.lua");
 
 
         vdk_main::SceneManager::changeGameObjectScene(getGameObject());
@@ -106,3 +106,5 @@ void ChangeSceneTest::changeScene(const vdk_input::Action::ActionContext& contex
     }
 
 }
+
+

@@ -29,6 +29,8 @@ public:
 
 	void changeScene(const vdk_input::Action::ActionContext& context);
 
+
+
 private:
 
 	vdk_input::Action::ActionCallList::iterator changeSceneActionIt;

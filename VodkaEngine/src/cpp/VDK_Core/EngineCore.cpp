@@ -407,6 +407,13 @@ void EngineCore::freeScenes()
 	_persistentScene = nullptr;
 	log("persistent scene deleted \n");
 
+
+
+	log("deleting prefabs...");
+	delete Scene::getPrefabsScene();
+	Scene::setPrefabsScene(nullptr);
+	log("prefabs deleted \n");
+
 }
 
 
@@ -978,6 +985,9 @@ void EngineCore::refreshScenes()
 
 		//settearle la nueva escena al gameObject
 		gameObject->_scene = newScene;
+
+		//
+
 
 	}
 

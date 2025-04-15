@@ -78,6 +78,18 @@ class RigidBody;
 class Collider : public vdk_EC::Component
 {
 public:
+    //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
+    //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
+    Collider(const Collider& other) = default;
+
+    virtual Component* clone() const override {
+        return new Collider(*this);
+    }
+
+    //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
+    //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
+    //void onSceneChange(const vdk_EC::Scene* scene) override;
+
     Collider();
     ~Collider();
 

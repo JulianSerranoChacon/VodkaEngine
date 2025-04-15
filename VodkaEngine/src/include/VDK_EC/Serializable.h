@@ -99,7 +99,7 @@ protected:
 	* a un GameObject o a un Component, su valor es guardado como un UID, este metodo se encarga de obtener el UID
 	* de la referencia y buscar dicha referencia en la escena indicada
 	*/
-	VDK_API VDK_Object* getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName,const Scene* scene) const;
+	VDK_API VDK_Object* getReference(std::unordered_map<std::string, SerializedObject> map, std::string variableName,const Scene* scene) const;
 
 
 	/*
@@ -107,7 +107,7 @@ protected:
 	* 
 	* 
 	*/
-	VDK_API  VDK_Object* getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
+	VDK_API  VDK_Object* getPrefabReference(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
 
 	//para que scene pueda llamarlo
 	friend Scene;

@@ -6,7 +6,7 @@
 namespace vdk_EC {
 
 
-VDK_Object* Serializable::getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName,const Scene* scene) const 
+VDK_Object* Serializable::getReference(std::unordered_map<std::string, SerializedObject> map, std::string variableName,const Scene* scene) const 
 {
 	uid_t uid = getValue<int>(map,variableName);
 
@@ -15,7 +15,7 @@ VDK_Object* Serializable::getVDK_Object(std::unordered_map<std::string, Serializ
 	return obj;
 }
 
-VDK_API  VDK_Object* Serializable::getVDK_Object(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const
+VDK_API  VDK_Object* Serializable::getPrefabReference(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const
 {
 
 	uid_t uid = getValue<int>(map, variableName);

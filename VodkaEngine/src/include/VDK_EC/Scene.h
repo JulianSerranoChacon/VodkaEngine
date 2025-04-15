@@ -51,7 +51,12 @@ class Transform;
 */
 VDK_API class Scene {
 
+public:
 
+	/**
+	* @brief devuelve el nombre de la escena, si es nullopt significa que la escena es _persistentScene
+	*/
+	VDK_API inline std::optional<std::string> getName() const { return _name; }
 
 
 private:
@@ -210,11 +215,12 @@ private:
 
 
 	/**
-	* @brief agrega un GameObject a la lista de GameObject de la escena, sin crear memoria nueva
+	* @brief agrega un GameObject a la lista de GameObject de la escena, sin crear memoria nueva, y llama al onSceneChange
 	*
 	* Ademas de agregar el GameObject, agrega todos sus componentes a las respectivas listas,y repite
 	* el mismo proceso con todos los hijos del GameObject.
 	* Este metodo esta pensado para ser llamado unicamente desde en EngineCore y para cambiar objetos entre escenas
+	* Tambien se encarga de llamar al onSceneChange de los Component del GameObject
 	*/
 	VDK_API void addGameOjectToList(GameObject* gameObject);
 
@@ -415,11 +421,12 @@ private:
 
 	//getters y setters variable estatica 
 
-public:
 	
 	VDK_API static void setPrefabsScene(Scene* scene);
 	VDK_API static Scene* getPrefabsScene();
 
+	VDK_API static void setInstantiateScene(Scene* scene);
+	VDK_API static Scene* getInstantiateScene();
 
 private:
 
@@ -442,6 +449,8 @@ private:
 	//escena de prefabs, se trata como una variable estatica, para facilitar su acceso desde el modulo EC y los metodos de inicializacion de referecencias
 	static Scene* _prefabsScene;
 
+	// escena en la que se esta instanciando el objeto actual
+	static Scene* _instantiateScene;
 
 
 #pragma endregion
@@ -612,6 +621,9 @@ inline void Component::setEnabled(bool b)
 
 inline GameObject* Component::instantiate(GameObject* original)
 {
+	//IMPORTANTE: antes de instanciar seteamos la escena de instantiate en la escena a la que pertenece el objeto que esta llamando al instantiate
+	Scene::setInstantiateScene(_gameObject->_scene);
+
 	return _gameObject->_scene->instantiate(original);
 }
 

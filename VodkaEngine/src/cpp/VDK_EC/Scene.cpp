@@ -13,8 +13,11 @@
 namespace vdk_EC {
 
 
-//la escena de prefabs empieza vacia
+//la escena de prefabs empieza nullprt
 Scene* Scene::_prefabsScene = nullptr;
+
+//la escena de instantiate empieza nullprt
+Scene* Scene::_instantiateScene = nullptr;
 
 
 #pragma region Constructor y destructor
@@ -179,6 +182,16 @@ Scene* Scene::_prefabsScene = nullptr;
 	Scene* Scene::getPrefabsScene()
 	{
 		return _prefabsScene;
+	}
+
+	void Scene::setInstantiateScene(Scene* scene)
+	{
+		_instantiateScene = scene;
+	}
+
+	Scene* Scene::getInstantiateScene()
+	{
+		return _instantiateScene;
 	}
 
 
@@ -595,6 +608,7 @@ Scene* Scene::_prefabsScene = nullptr;
 		std::vector<Component*> newComponentsList;
 
 
+
 		//copiamos el orignal, con padre nullptr
 		GameObject* copy = instantiate(original,nullptr,copiedObjectsList, newObjectsList,newComponentsList);
 
@@ -724,6 +738,8 @@ Scene* Scene::_prefabsScene = nullptr;
 			else { //sino, lo metemos a la lista de disabled
 				compData.disabledComponents.insert({compUID,comp.second});
 			}
+
+			comp.second->onSceneChange(this);
 
 		}
 
