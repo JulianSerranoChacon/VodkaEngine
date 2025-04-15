@@ -155,6 +155,8 @@ public class SaverManager : EditorWindow
     //Metodo para tomar todos los GameObjects del proyecto
     private static void getPrefabs()
     {
+        _proyectPrefabs.Clear();
+
         //Se accede a la carpeta donde se encuentran los prefabs y se busca dicho tipo obtendiendo los GUIDS (Global Unique Identifiers) de los prefabs
         string[] guids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs" });
 
@@ -258,7 +260,7 @@ public class SaverManager : EditorWindow
 
         foreach (GameObject go in _proyectPrefabs)
         {
-            sb.AppendLine(addGameObjectInfo(go, i));
+            sb.AppendLine(addPrefabInfo(go, i));
             i++;
         }
 
@@ -307,6 +309,46 @@ public class SaverManager : EditorWindow
             sb.AppendLine("        },");
         }
         
+
+        return sb.ToString();
+
+    }
+    //Anyade los datos iniciales de los prefabs y despues inicia la escritura de los datos de los componentes.
+    private static string addPrefabInfo(GameObject go, int index)
+    {
+
+        StringBuilder sb = new StringBuilder();
+
+        GameObjectInfo goInfo = go.GetComponent<GameObjectInfo>();
+
+        sb.AppendLine("        {");
+        sb.AppendLine($"           name = \"{goInfo.getName()}\",");
+        sb.AppendLine($"           isActive = {goInfo.getActive().ToString().ToLower()},");
+        sb.AppendLine($"           id = {goInfo.getId()},");
+        sb.AppendLine($"           Components = {{");
+
+        ComponentBase[] components = go.GetComponents<ComponentBase>();
+
+        int i = 0;
+
+        //Recorrido de los componentes para la obtencion de la informacion especifica
+        foreach (ComponentBase comp in components)
+        {
+            sb.AppendLine(getComponentInfo(comp, i, components.Length));
+            i++;
+        }
+
+        sb.AppendLine("            }");
+
+        if (index == _proyectPrefabs.Count - 1)
+        {
+            sb.AppendLine("        }");
+        }
+        else
+        {
+            sb.AppendLine("        },");
+        }
+
 
         return sb.ToString();
 

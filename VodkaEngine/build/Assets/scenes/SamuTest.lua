@@ -3,12 +3,12 @@ Scene = {
         {
            name = "GameObject1",
            isActive = true,
-           id = 85,
+           id = 7,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 86,
+                   id = 8,
                    initializationVariables = {
 
                     { name = "position", value = {8.46,2.82,6.05}, type0 = "vector", type1 = "float"},
@@ -23,12 +23,12 @@ Scene = {
         {
            name = "GameObject2",
            isActive = true,
-           id = 87,
+           id = 9,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 88,
+                   id = 10,
                    initializationVariables = {
 
                     { name = "position", value = {-0.2091579,2.660538,3.74}, type0 = "vector", type1 = "float"},
@@ -40,12 +40,12 @@ Scene = {
                 {
                    className = "class ChangeSceneTest",
                    isEnable = true,
-                   id = 89,
+                   id = 11,
                    initializationVariables = {
 
-                    { name = "transformReference", value =  86, type0 = "int"},
-                    { name = "GameObjectReference", value =  85, type0 = "int"},
-                    { name = "prefabReference", value =  80, type0 = "int"}
+                    { name = "transformReference", value =  8, type0 = "int"},
+                    { name = "GameObjectReference", value =  7, type0 = "int"},
+                    { name = "prefabReference", value =  2, type0 = "int"}
                    }
                 }
 

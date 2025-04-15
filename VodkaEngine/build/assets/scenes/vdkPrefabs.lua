@@ -1,14 +1,14 @@
-Prefabs = {
+Scene = {
     GameObjects = {
         {
            name = "Prefab01",
            isActive = true,
-           id = 14,
+           id = 0,
            Components = {
                 {
-                   className = "class vdk_basic_components::RigidBody",
+                   className = "class vdk_physics::RigidBody",
                    isEnable = true,
-                   id = 15,
+                   id = 1,
                    initializationVariables = {
 
                     { name = "rigidbodyType", value =  1, type0 = "int"},
@@ -22,18 +22,38 @@ Prefabs = {
         },
 
         {
-           name = "Prefab02",
+           name = "PruebaPrefab",
            isActive = true,
-           id = 16,
+           id = 2,
            Components = {
                 {
-                   className = "class vdk_basic_components::Transform",
+                   className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 17,
+                   id = 3,
+                   initializationVariables = {
+
+                    { name = "position", value = {2.013351,-0.4651088,-1.589389}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                   }
+                }
+
+            }
+        },
+
+        {
+           name = "Prefab02",
+           isActive = true,
+           id = 4,
+           Components = {
+                {
+                   className = "class vdk_EC::Transform",
+                   isEnable = true,
+                   id = 5,
                    initializationVariables = {
 
                     { name = "position", value = {8.22,2.82,6.05}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
                    }
                 },
@@ -41,7 +61,7 @@ Prefabs = {
                 {
                    className = "class vdk_basic_components::LightComponent",
                    isEnable = true,
-                   id = 18,
+                   id = 6,
                    initializationVariables = {
 
                     { name = "lightType", value =  0, type0 = "int"},
@@ -58,65 +78,6 @@ Prefabs = {
 
             }
         }
-
-        {
-           name = "Prefab01",
-           isActive = true,
-           id = 14,
-           Components = {
-                {
-                   className = "class vdk_basic_components::RigidBody",
-                   isEnable = true,
-                   id = 15,
-                   initializationVariables = {
-
-                    { name = "rigidbodyType", value =  1, type0 = "int"},
-                    { name = "mass", value = 1,type0 = "float"},
-                    { name = "useDamping", value = true,type0 = "bool"},
-                    { name = "damping", value = 0.5,type0 = "float"}
-                   }
-                }
-
-            }
-        },
-
-        {
-           name = "Prefab02",
-           isActive = true,
-           id = 16,
-           Components = {
-                {
-                   className = "class vdk_basic_components::Transform",
-                   isEnable = true,
-                   id = 17,
-                   initializationVariables = {
-
-                    { name = "position", value = {8.22,2.82,6.05}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
-                   }
-                },
-
-                {
-                   className = "class vdk_basic_components::LightComponent",
-                   isEnable = true,
-                   id = 18,
-                   initializationVariables = {
-
-                    { name = "lightType", value =  0, type0 = "int"},
-                    { name = "attenuation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "direction", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "diffuseColor", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "specularColor", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "spotLightParameters", value = {30,45,0}, type0 = "vector", type1 = "float"},
-                    { name = "isOn", value = true,type0 = "bool"},
-                    { name = "castShadows", value = true,type0 = "bool"},
-                    { name = "intensity", value = 1,type0 = "float"}
-                   }
-                }
-
-            }
-        },
 
     }
 }
