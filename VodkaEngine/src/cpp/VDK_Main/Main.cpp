@@ -5,13 +5,10 @@
 #include <SDL_messagebox.h>
 
 #include "VDK_Input/InputManager.h"
-#include "VDK_Physics/PhysicsMain.h"
-#include "VDK_Render/RenderMain.h"
 #include "VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
 #include "VDK_Sound/SoundManager.h"
 #include "VDK_UI/UI_Main.h"
-#include "VDK_SceneLoader/SceneLoaderMain.h"
 #include "VDK_EC/EC_Main.h"
 #include "VDK_EC/ComponentFactory.h"
 #include "VDK_BasicComponents/BasicComponentsMain.h"

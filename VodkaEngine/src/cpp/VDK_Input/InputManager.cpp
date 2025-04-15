@@ -11,7 +11,6 @@
 #include "Action.h"
 #include "DebugMain.h"
 #include "InputManager.h"
-#include "RenderMain.h"
 #include "Window.h"
 #include "..\VDK_Utils\VdkException.h"
 
