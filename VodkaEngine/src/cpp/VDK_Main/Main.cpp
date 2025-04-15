@@ -8,7 +8,6 @@
 #include "VDK_Render/RenderManager.h"
 #include "VDK_Scripting/ScriptingMain.h"
 #include "VDK_Sound/SoundManager.h"
-#include "VDK_UI/UI_Main.h"
 #include "VDK_EC/EC_Main.h"
 #include "VDK_EC/ComponentFactory.h"
 #include "VDK_BasicComponents/BasicComponentsMain.h"
