@@ -10,15 +10,12 @@ var annotated_dup =
       [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", "df/dd6/classvdk__basic__components_1_1RenderObject" ],
       [ "RGBColor", "d9/d2f/structvdk__basic__components_1_1RGBColor.html", "d9/d2f/structvdk__basic__components_1_1RGBColor" ],
       [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", "d1/da1/classvdk__basic__components_1_1SoundEmitter" ],
-      [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ],
-      [ "UserComponentTest", "d7/d3e/classvdk__basic__components_1_1UserComponentTest.html", "d7/d3e/classvdk__basic__components_1_1UserComponentTest" ]
+      [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ]
     ] ],
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
-      [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", "d3/d0e/classvdk__EC_1_1AAA" ],
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", "d1/d2e/classvdk__EC_1_1Component" ],
       [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", "d2/d39/classvdk__EC_1_1ComponentFactory" ],
       [ "GameObject", "df/db3/classvdk__EC_1_1GameObject.html", "df/db3/classvdk__EC_1_1GameObject" ],
-      [ "MyComponent", "d9/d3a/classvdk__EC_1_1MyComponent.html", "d9/d3a/classvdk__EC_1_1MyComponent" ],
       [ "Scene", "df/d75/classvdk__EC_1_1Scene.html", "df/d75/classvdk__EC_1_1Scene" ],
       [ "Serializable", "d7/d94/classvdk__EC_1_1Serializable.html", "d7/d94/classvdk__EC_1_1Serializable" ],
       [ "SerializedObject", "db/dd4/classvdk__EC_1_1SerializedObject.html", "db/dd4/classvdk__EC_1_1SerializedObject" ],
@@ -32,7 +29,8 @@ var annotated_dup =
       [ "InputManager", "da/d0a/classvdk__input_1_1InputManager.html", "da/d0a/classvdk__input_1_1InputManager" ]
     ] ],
     [ "vdk_main", "d4/d39/namespacevdk__main.html", [
-      [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", "d4/d8b/classvdk__main_1_1EngineCore" ]
+      [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", "d4/d8b/classvdk__main_1_1EngineCore" ],
+      [ "SceneManager", "de/de1/classvdk__main_1_1SceneManager.html", "de/de1/classvdk__main_1_1SceneManager" ]
     ] ],
     [ "vdk_physics", "dd/d2d/namespacevdk__physics.html", [
       [ "Collider", "db/dde/classvdk__physics_1_1Collider.html", "db/dde/classvdk__physics_1_1Collider" ],
@@ -69,10 +67,12 @@ var annotated_dup =
       [ "VdkException", "d6/d47/classvdk__Utils_1_1VdkException.html", "d6/d47/classvdk__Utils_1_1VdkException" ],
       [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", "d7/d49/classvdk__Utils_1_1Vektor3" ]
     ] ],
+    [ "ChangeSceneTest", "de/d11/classChangeSceneTest.html", "de/d11/classChangeSceneTest" ],
     [ "PlayerCamera", "d8/d20/classPlayerCamera.html", "d8/d20/classPlayerCamera" ],
     [ "PlayerMovement", "de/d0b/classPlayerMovement.html", "de/d0b/classPlayerMovement" ],
     [ "PlayerShoot", "d0/da4/classPlayerShoot.html", "d0/da4/classPlayerShoot" ],
     [ "SGTechniqueResolverListener", "d9/d47/classSGTechniqueResolverListener.html", "d9/d47/classSGTechniqueResolverListener" ],
     [ "SinbadTestDance", "db/d5e/classSinbadTestDance.html", "db/d5e/classSinbadTestDance" ],
-    [ "TestComponent", "d6/d0b/classTestComponent.html", null ]
+    [ "TestComponent", "d6/d0b/classTestComponent.html", null ],
+    [ "UserComponentTest", "d1/d41/classUserComponentTest.html", "d1/d41/classUserComponentTest" ]
 ];

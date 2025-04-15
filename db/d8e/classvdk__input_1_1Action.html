@@ -134,9 +134,9 @@ Tipos públicos</h2></td></tr>
 <tr class="memitem:a37473942ec44b57afd396bf61da47493"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a> = std::function&lt; void(const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">ActionContext</a> &amp;)&gt;</td></tr>
 <tr class="memdesc:a37473942ec44b57afd396bf61da47493"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de funciones que se llamaran al actualizar la accion precisan de un <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html" title="Contiene la informacion que se le pasara a las funciones que esten asociadas a la accion.">ActionContext</a>.  <br /></td></tr>
 <tr class="separator:a37473942ec44b57afd396bf61da47493"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2e5033407f0615f3fe610399e8161b0e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a2e5033407f0615f3fe610399e8161b0e">ActionCallList</a> = std::list&lt; <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a> &gt;</td></tr>
-<tr class="memdesc:a2e5033407f0615f3fe610399e8161b0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista de ActionCall.  <br /></td></tr>
-<tr class="separator:a2e5033407f0615f3fe610399e8161b0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb873ce4bb4de87dd6f5e35cdaa01398"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#adb873ce4bb4de87dd6f5e35cdaa01398">ActionCallList</a> = std::list&lt; std::pair&lt; <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a>, void * &gt; &gt;</td></tr>
+<tr class="memdesc:adb873ce4bb4de87dd6f5e35cdaa01398"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista de ActionCall.  <br /></td></tr>
+<tr class="separator:adb873ce4bb4de87dd6f5e35cdaa01398"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
@@ -153,12 +153,12 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:ab13ddd9c625d76de0a2b19d600907328"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ab13ddd9c625d76de0a2b19d600907328">updateCalls</a> ()</td></tr>
 <tr class="memdesc:ab13ddd9c625d76de0a2b19d600907328"><td class="mdescLeft">&#160;</td><td class="mdescRight">actualiza los callbacks suscritos a esta escena si es necesario  <br /></td></tr>
 <tr class="separator:ab13ddd9c625d76de0a2b19d600907328"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a439754582c211b56d2bb391a2abed22f"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a439754582c211b56d2bb391a2abed22f">suscribe</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a> call)</td></tr>
-<tr class="memdesc:a439754582c211b56d2bb391a2abed22f"><td class="mdescLeft">&#160;</td><td class="mdescRight">anyade una funcion a la lista de callbacks  <br /></td></tr>
-<tr class="separator:a439754582c211b56d2bb391a2abed22f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aac9178af4ae9c8b2109589dcf35e402c"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#aac9178af4ae9c8b2109589dcf35e402c">unsuscribe</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a> call)</td></tr>
-<tr class="memdesc:aac9178af4ae9c8b2109589dcf35e402c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina una funcion de la lista de callbacks.  <br /></td></tr>
-<tr class="separator:aac9178af4ae9c8b2109589dcf35e402c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2883742ea7fd3137be899ad6a81ed5aa"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a2883742ea7fd3137be899ad6a81ed5aa">suscribe</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a> call, void *ins)</td></tr>
+<tr class="memdesc:a2883742ea7fd3137be899ad6a81ed5aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">anyade una funcion a la lista de callbacks  <br /></td></tr>
+<tr class="separator:a2883742ea7fd3137be899ad6a81ed5aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0b8e42c066c26e29db87024e603d75a"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ab0b8e42c066c26e29db87024e603d75a">unsuscribe</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a> call, void *ins)</td></tr>
+<tr class="memdesc:ab0b8e42c066c26e29db87024e603d75a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina una funcion de la lista de callbacks.  <br /></td></tr>
+<tr class="separator:ab0b8e42c066c26e29db87024e603d75a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae237612ada35adccdbc5f746f8f90d2b"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b">setKeyAxis</a> (SDL_Scancode up, SDL_Scancode down, SDL_Scancode left, SDL_Scancode right)</td></tr>
 <tr class="memdesc:ae237612ada35adccdbc5f746f8f90d2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina las teclas que se usaran para procesar el teclado como si fuera un joystick2D.  <br /></td></tr>
 <tr class="separator:ae237612ada35adccdbc5f746f8f90d2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -183,14 +183,14 @@ Métodos públicos</h2></td></tr>
 
 </div>
 </div>
-<a id="a2e5033407f0615f3fe610399e8161b0e" name="a2e5033407f0615f3fe610399e8161b0e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2e5033407f0615f3fe610399e8161b0e">&#9670;&#160;</a></span>ActionCallList</h2>
+<a id="adb873ce4bb4de87dd6f5e35cdaa01398" name="adb873ce4bb4de87dd6f5e35cdaa01398"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb873ce4bb4de87dd6f5e35cdaa01398">&#9670;&#160;</a></span>ActionCallList</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a2e5033407f0615f3fe610399e8161b0e">ActionCallList</a> =  std::list&lt;<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a>&gt;</td>
+          <td class="memname">using <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#adb873ce4bb4de87dd6f5e35cdaa01398">ActionCallList</a> =  std::list&lt;std::pair&lt;<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a>,void*&gt; &gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -386,8 +386,8 @@ Métodos públicos</h2></td></tr>
 
 </div>
 </div>
-<a id="a439754582c211b56d2bb391a2abed22f" name="a439754582c211b56d2bb391a2abed22f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a439754582c211b56d2bb391a2abed22f">&#9670;&#160;</a></span>suscribe()</h2>
+<a id="a2883742ea7fd3137be899ad6a81ed5aa" name="a2883742ea7fd3137be899ad6a81ed5aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2883742ea7fd3137be899ad6a81ed5aa">&#9670;&#160;</a></span>suscribe()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -396,8 +396,18 @@ Métodos públicos</h2></td></tr>
           <td class="memname">void suscribe </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a>&#160;</td>
-          <td class="paramname"><em>call</em></td><td>)</td>
+          <td class="paramname"><em>call</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>ins</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -412,8 +422,8 @@ Métodos públicos</h2></td></tr>
 
 </div>
 </div>
-<a id="aac9178af4ae9c8b2109589dcf35e402c" name="aac9178af4ae9c8b2109589dcf35e402c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac9178af4ae9c8b2109589dcf35e402c">&#9670;&#160;</a></span>unsuscribe()</h2>
+<a id="ab0b8e42c066c26e29db87024e603d75a" name="ab0b8e42c066c26e29db87024e603d75a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0b8e42c066c26e29db87024e603d75a">&#9670;&#160;</a></span>unsuscribe()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -422,8 +432,18 @@ Métodos públicos</h2></td></tr>
           <td class="memname">void unsuscribe </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">ActionCall</a>&#160;</td>
-          <td class="paramname"><em>call</em></td><td>)</td>
+          <td class="paramname"><em>call</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>ins</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">

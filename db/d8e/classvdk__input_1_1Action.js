@@ -6,7 +6,7 @@ var classvdk__input_1_1Action =
     [ "MouseStatus", "d3/d44/structvdk__input_1_1Action_1_1MouseStatus.html", "d3/d44/structvdk__input_1_1Action_1_1MouseStatus" ],
     [ "StickStatus", "d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html", "d2/d3c/structvdk__input_1_1Action_1_1StickStatus" ],
     [ "ActionCall", "db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493", null ],
-    [ "ActionCallList", "db/d8e/classvdk__input_1_1Action.html#a2e5033407f0615f3fe610399e8161b0e", null ],
+    [ "ActionCallList", "db/d8e/classvdk__input_1_1Action.html#adb873ce4bb4de87dd6f5e35cdaa01398", null ],
     [ "eActionType", "db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74", [
       [ "BUTTON", "db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74a57b35198356d373bcd2a6e08abcb3795", null ],
       [ "VALUE", "db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74aecc2e9c313faddb07e7da223c1dc5c3f", null ],
@@ -17,7 +17,7 @@ var classvdk__input_1_1Action =
     [ "operator==", "db/d8e/classvdk__input_1_1Action.html#a817907cd84ac4f2322b203a2dcfd4559", null ],
     [ "processEvent", "db/d8e/classvdk__input_1_1Action.html#aab5378effc2eeaec81d362ae5a0abeec", null ],
     [ "setKeyAxis", "db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b", null ],
-    [ "suscribe", "db/d8e/classvdk__input_1_1Action.html#a439754582c211b56d2bb391a2abed22f", null ],
-    [ "unsuscribe", "db/d8e/classvdk__input_1_1Action.html#aac9178af4ae9c8b2109589dcf35e402c", null ],
+    [ "suscribe", "db/d8e/classvdk__input_1_1Action.html#a2883742ea7fd3137be899ad6a81ed5aa", null ],
+    [ "unsuscribe", "db/d8e/classvdk__input_1_1Action.html#ab0b8e42c066c26e29db87024e603d75a", null ],
     [ "updateCalls", "db/d8e/classvdk__input_1_1Action.html#ab13ddd9c625d76de0a2b19d600907328", null ]
 ];

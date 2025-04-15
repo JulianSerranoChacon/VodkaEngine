@@ -116,6 +116,9 @@ Diagrama de herencias de LightComponent</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
+<tr class="memitem:ab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0">clone</a> () const override</td></tr>
+<tr class="memdesc:ab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo virtual para hacer clonaciones de los componentes,  <br /></td></tr>
+<tr class="separator:ab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8ee462e74bfd2993a77c8e69a21adab0"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#a8ee462e74bfd2993a77c8e69a21adab0">setLightType</a> (uint8_t lightType)</td></tr>
 <tr class="memdesc:a8ee462e74bfd2993a77c8e69a21adab0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia el tipo de luz.  <br /></td></tr>
 <tr class="separator:a8ee462e74bfd2993a77c8e69a21adab0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -152,12 +155,15 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:aee7be93617a6078496df31830d454990"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#aee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
 <tr class="memdesc:aee7be93617a6078496df31830d454990"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
 <tr class="separator:aee7be93617a6078496df31830d454990"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2992e4007d8d98088d435881998a51b6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#a2992e4007d8d98088d435881998a51b6">onEnable</a> () override</td></tr>
+<tr class="memdesc:a2992e4007d8d98088d435881998a51b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)  <br /></td></tr>
+<tr class="separator:a2992e4007d8d98088d435881998a51b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af041e206014834233cfef8eaa793530b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#af041e206014834233cfef8eaa793530b">onDisable</a> () override</td></tr>
+<tr class="memdesc:af041e206014834233cfef8eaa793530b"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)  <br /></td></tr>
+<tr class="separator:af041e206014834233cfef8eaa793530b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed1db928b427056b0ce4b3c51a0df3b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#aed1db928b427056b0ce4b3c51a0df3b1">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a> &gt; const &amp;map) override</td></tr>
 <tr class="memdesc:aed1db928b427056b0ce4b3c51a0df3b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
 <tr class="separator:aed1db928b427056b0ce4b3c51a0df3b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0">clone</a> () const override</td></tr>
-<tr class="memdesc:ab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo virtual para hacer clonaciones de los componentes,  <br /></td></tr>
-<tr class="separator:ab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classvdk__EC_1_1Component"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classvdk__EC_1_1Component')"><img src="../../closed.png" alt="-"/>&#160;Métodos públicos heredados desde <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a></td></tr>
 <tr class="memitem:a122d53c1dcff20171d944f4f38f39e8c inherit pub_methods_classvdk__EC_1_1Component"><td class="memTemplParams" colspan="2">template&lt;typename T , typename ... Ts&gt; </td></tr>
 <tr class="memitem:a122d53c1dcff20171d944f4f38f39e8c inherit pub_methods_classvdk__EC_1_1Component"><td class="memTemplItemLeft" align="right" valign="top">T *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a122d53c1dcff20171d944f4f38f39e8c">addComponent</a> (Ts &amp;&amp;... args)</td></tr>
@@ -211,6 +217,9 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a1c6897bccca4a6d764008fe3b36b25ff inherit pub_methods_classvdk__EC_1_1Component"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff">onDestroy</a> ()</td></tr>
 <tr class="memdesc:a1c6897bccca4a6d764008fe3b36b25ff inherit pub_methods_classvdk__EC_1_1Component"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
 <tr class="separator:a1c6897bccca4a6d764008fe3b36b25ff inherit pub_methods_classvdk__EC_1_1Component"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83170d1cb55880354bf7aa557a3ddcc2 inherit pub_methods_classvdk__EC_1_1Component"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a83170d1cb55880354bf7aa557a3ddcc2">onSceneChange</a> (const <a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">Scene</a> *newScene)</td></tr>
+<tr class="memdesc:a83170d1cb55880354bf7aa557a3ddcc2 inherit pub_methods_classvdk__EC_1_1Component"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que se llama cuando un objeto cambia de escena, es llamado al final del frame  <br /></td></tr>
+<tr class="separator:a83170d1cb55880354bf7aa557a3ddcc2 inherit pub_methods_classvdk__EC_1_1Component"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adff9a5194a50962095cf4b50af0c0748 inherit pub_methods_classvdk__EC_1_1Component"><td class="memItemLeft" align="right" valign="top">virtual VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#adff9a5194a50962095cf4b50af0c0748">onCollisionEnter</a> (const <a class="el" href="../../de/df5/structvdk__physics_1_1Collision.html">vdk_physics::Collision</a> *collision)</td></tr>
 <tr class="memdesc:adff9a5194a50962095cf4b50af0c0748 inherit pub_methods_classvdk__EC_1_1Component"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo para gestionar colisiones, en NINGUN caso guardar una copia  <br /></td></tr>
 <tr class="separator:adff9a5194a50962095cf4b50af0c0748 inherit pub_methods_classvdk__EC_1_1Component"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -265,9 +274,13 @@ Otros miembros heredados</h2></td></tr>
 <tr class="memitem:a649fa8e5aeb73f8905fbd0229877251b inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a649fa8e5aeb73f8905fbd0229877251b">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; const &amp;map)</td></tr>
 <tr class="memdesc:a649fa8e5aeb73f8905fbd0229877251b inherit pro_methods_classvdk__EC_1_1Serializable"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
 <tr class="separator:a649fa8e5aeb73f8905fbd0229877251b inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae5b5f3654ecc51700d49d9cc288056fa inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:ae5b5f3654ecc51700d49d9cc288056fa inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#ae5b5f3654ecc51700d49d9cc288056fa">getValue</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName)</td></tr>
-<tr class="separator:ae5b5f3654ecc51700d49d9cc288056fa inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67fc24b87627b499230f0686f5766ef7 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a67fc24b87627b499230f0686f5766ef7 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a67fc24b87627b499230f0686f5766ef7">getValue</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName) const</td></tr>
+<tr class="separator:a67fc24b87627b499230f0686f5766ef7 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8491b51d41fcbe515b4308fada5c33b inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#aa8491b51d41fcbe515b4308fada5c33b">getReference</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName, const <a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">Scene</a> *scene) const</td></tr>
+<tr class="separator:aa8491b51d41fcbe515b4308fada5c33b inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3decbb48f613a4afc1f462e8eb50d2d1 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a3decbb48f613a4afc1f462e8eb50d2d1">getPrefabReference</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName) const</td></tr>
+<tr class="separator:a3decbb48f613a4afc1f462e8eb50d2d1 inherit pro_methods_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_attribs_classvdk__EC_1_1Serializable"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classvdk__EC_1_1Serializable')"><img src="../../closed.png" alt="-"/>&#160;Atributos protegidos heredados desde <a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html">Serializable</a></td></tr>
 <tr class="memitem:ad7d380f4d575a5f22a55d694777fa534 inherit pro_attribs_classvdk__EC_1_1Serializable"><td class="memItemLeft" align="right" valign="top">friend&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#ad7d380f4d575a5f22a55d694777fa534">Scene</a></td></tr>
 <tr class="separator:ad7d380f4d575a5f22a55d694777fa534 inherit pro_attribs_classvdk__EC_1_1Serializable"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -409,9 +422,70 @@ Otros miembros heredados</h2></td></tr>
 </div><div class="memdoc">
 
 <p>se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen </p>
-<p>se llama despues de onDisable en la llamada a Destroy </p>
+<p>se llama despues de onDisable en la llamada a Destroy</p>
+<dl class="section note"><dt>Nota</dt><dd>no se recomienda llamar a <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0df3c52dc119b50ba73b9a92cb8adb1c" title="instancia una copia de un objeto , copiando todos sus componentes y toda su jerarquia">instantiate()</a> en este metodo , ya que puede tener un comportamiento inesperado a la hora de destruir las escenas. Los objetos que se instancien en el <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> que es llamado al destruir una escena, seran creados por el motor, y se llamara a su awake/start/enable , pero no se llamara a su <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#af041e206014834233cfef8eaa793530b" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni a <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, lo cual puede provocar memory leaks si el usuario usaba esos metodos para borrar recursos. Como norma general, mejor no instanciar objetos en <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, pero si es estrictamente necesario, instanciar objetos que no dependan de llamar a su propio <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#af041e206014834233cfef8eaa793530b" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni <a class="el" href="../../d7/db6/classvdk__basic__components_1_1LightComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> para liberar memoria </dd></dl>
 
 <p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff">Component</a>.</p>
+
+</div>
+</div>
+<a id="af041e206014834233cfef8eaa793530b" name="af041e206014834233cfef8eaa793530b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af041e206014834233cfef8eaa793530b">&#9670;&#160;</a></span>onDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onDisable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra) </p>
+<p>si el componente no se crea activo, NO se llama al inicio se llama antes de onDestroy , cuando se destruye el objeto </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff">Component</a>.</p>
+
+</div>
+</div>
+<a id="a2992e4007d8d98088d435881998a51b6" name="a2992e4007d8d98088d435881998a51b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2992e4007d8d98088d435881998a51b6">&#9670;&#160;</a></span>onEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onEnable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra) </p>
+<p>si el componente se crea activo, se llama despues de el start </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a616aeb5609f6ccb64a9527e0a1147ef1">Component</a>.</p>
 
 </div>
 </div>

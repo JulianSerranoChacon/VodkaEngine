@@ -130,12 +130,12 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:aeda61530565721a16a5c90c474a7ae81"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html">vdk_input::Action</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#aeda61530565721a16a5c90c474a7ae81">addAction</a> (<a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74">vdk_input::Action::eActionType</a> type, const std::string &amp;name)</td></tr>
 <tr class="memdesc:aeda61530565721a16a5c90c474a7ae81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea en el mapa de acciones una accion con el tipo y nombre indicado.  <br /></td></tr>
 <tr class="separator:aeda61530565721a16a5c90c474a7ae81"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab591c48e41ec879ecf76d08adfb72954"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab591c48e41ec879ecf76d08adfb72954">bindActionToFunc</a> (const std::string &amp;name, const <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">vdk_input::Action::ActionCall</a> &amp;func)</td></tr>
-<tr class="memdesc:ab591c48e41ec879ecf76d08adfb72954"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vincula una funcion a una accion para que la accion llame a la funcion.  <br /></td></tr>
-<tr class="separator:ab591c48e41ec879ecf76d08adfb72954"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aabb9b27f4ade2fafa1980d86ddc37e63"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#aabb9b27f4ade2fafa1980d86ddc37e63">unbindActionToFunc</a> (const std::string &amp;name, const <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">vdk_input::Action::ActionCall</a> &amp;func)</td></tr>
-<tr class="memdesc:aabb9b27f4ade2fafa1980d86ddc37e63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vincula una funcion a una accion para que la accion deje de llamar a la funcion.  <br /></td></tr>
-<tr class="separator:aabb9b27f4ade2fafa1980d86ddc37e63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f92f40e4e3fbd39b1d0a79210a7bde3"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a4f92f40e4e3fbd39b1d0a79210a7bde3">bindActionToFunc</a> (const std::string &amp;name, const <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">vdk_input::Action::ActionCall</a> &amp;func, void *ins)</td></tr>
+<tr class="memdesc:a4f92f40e4e3fbd39b1d0a79210a7bde3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vincula una funcion a una accion para que la accion llame a la funcion.  <br /></td></tr>
+<tr class="separator:a4f92f40e4e3fbd39b1d0a79210a7bde3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadedd535e630e6281c11376ffbc6dbd2"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#aadedd535e630e6281c11376ffbc6dbd2">unbindActionToFunc</a> (const std::string &amp;name, const <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">vdk_input::Action::ActionCall</a> &amp;func, void *ins)</td></tr>
+<tr class="memdesc:aadedd535e630e6281c11376ffbc6dbd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vincula una funcion a una accion para que la accion deje de llamar a la funcion.  <br /></td></tr>
+<tr class="separator:aadedd535e630e6281c11376ffbc6dbd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acc24738c9a4ae2036813e213430266c8"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#acc24738c9a4ae2036813e213430266c8">setKeyAxis</a> (const std::string &amp;name, SDL_Scancode up, SDL_Scancode down, SDL_Scancode left, SDL_Scancode right)</td></tr>
 <tr class="memdesc:acc24738c9a4ae2036813e213430266c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina y enlaza las teclas que se usaran para procesar el teclado como si fuera un joystick2D.  <br /></td></tr>
 <tr class="separator:acc24738c9a4ae2036813e213430266c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -373,8 +373,8 @@ Métodos públicos estáticos</h2></td></tr>
 
 </div>
 </div>
-<a id="ab591c48e41ec879ecf76d08adfb72954" name="ab591c48e41ec879ecf76d08adfb72954"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab591c48e41ec879ecf76d08adfb72954">&#9670;&#160;</a></span>bindActionToFunc()</h2>
+<a id="a4f92f40e4e3fbd39b1d0a79210a7bde3" name="a4f92f40e4e3fbd39b1d0a79210a7bde3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f92f40e4e3fbd39b1d0a79210a7bde3">&#9670;&#160;</a></span>bindActionToFunc()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -389,7 +389,13 @@ Métodos públicos estáticos</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">vdk_input::Action::ActionCall</a> &amp;&#160;</td>
-          <td class="paramname"><em>func</em>&#160;</td>
+          <td class="paramname"><em>func</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>ins</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -583,8 +589,8 @@ Métodos públicos estáticos</h2></td></tr>
 
 </div>
 </div>
-<a id="aabb9b27f4ade2fafa1980d86ddc37e63" name="aabb9b27f4ade2fafa1980d86ddc37e63"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aabb9b27f4ade2fafa1980d86ddc37e63">&#9670;&#160;</a></span>unbindActionToFunc()</h2>
+<a id="aadedd535e630e6281c11376ffbc6dbd2" name="aadedd535e630e6281c11376ffbc6dbd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadedd535e630e6281c11376ffbc6dbd2">&#9670;&#160;</a></span>unbindActionToFunc()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -599,7 +605,13 @@ Métodos públicos estáticos</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const <a class="el" href="../../db/d8e/classvdk__input_1_1Action.html#a37473942ec44b57afd396bf61da47493">vdk_input::Action::ActionCall</a> &amp;&#160;</td>
-          <td class="paramname"><em>func</em>&#160;</td>
+          <td class="paramname"><em>func</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>ins</em>&#160;</td>
         </tr>
         <tr>
           <td></td>

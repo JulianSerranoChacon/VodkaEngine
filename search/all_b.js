@@ -11,7 +11,7 @@ var searchData=
   ['linear_8',['linear',['../db/dc3/structvdk__basic__components_1_1LightAttenuation.html#aa7d568a84fe0f3179836f663743d6be2',1,'vdk_basic_components::LightAttenuation']]],
   ['linearvelocity_9',['linearVelocity',['../de/df5/structvdk__physics_1_1Collision.html#ae25ffbbd556275c2b6465296b9233e8d',1,'vdk_physics::Collision::linearVelocity()'],['../d4/dc8/group__Fisica.html#gae25ffbbd556275c2b6465296b9233e8d',1,'vdk_physics::CollisionData::linearVelocity()']]],
   ['loadgame_10',['loadGame',['../d4/d8b/classvdk__main_1_1EngineCore.html#ab31643a884d56d21baa151f155d93b26',1,'vdk_main::EngineCore']]],
-  ['loadscene_11',['loadScene',['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a0915e183279bd708b07e77baf78e93d8',1,'vdk_scene_loader::SerializerLua']]],
+  ['loadscene_11',['loadScene',['../de/de1/classvdk__main_1_1SceneManager.html#ad7a8ddc5b254280821b00fcf96f71e74',1,'vdk_main::SceneManager::loadScene()'],['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a98cdb6b6a7b922f493f0087d9ed9d290',1,'vdk_scene_loader::SerializerLua::loadScene()']]],
   ['log_12',['log',['../df/deb/namespacevdk__debug.html#a68693b01360e9c0371f23f14b9c4f8dc',1,'vdk_debug']]],
   ['look_13',['look',['../d8/d20/classPlayerCamera.html#a3f931e2025e27b93fffe9784e6361d51',1,'PlayerCamera']]],
   ['lookat_14',['lookAt',['../d0/d5b/classvdk__EC_1_1Transform.html#af2e2c4e23d611be611ce1875848de8d9',1,'vdk_EC::Transform']]]

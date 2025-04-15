@@ -92,6 +92,7 @@ $(document).ready(function(){initNavTree('db/da8/classvdk__EC_1_1Component_1_1Re
 
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Tipos públicos</a> &#124;
 <a href="#pub-methods">Métodos públicos</a> &#124;
 <a href="../../d3/db8/classvdk__EC_1_1Component_1_1Reference-members.html">Lista de todos los miembros</a>  </div>
   <div class="headertitle"><div class="title">Referencia de la plantilla de la Clase Component::Reference&lt; T &gt;</div></div>
@@ -112,6 +113,11 @@ Diagrama de herencias de Component::Reference&lt; T &gt;</div>
   </map>
 </div></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Tipos públicos</h2></td></tr>
+<tr class="memitem:a5ecd4367c65b6902a3817df30150ca5e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a5ecd4367c65b6902a3817df30150ca5e">ArgType</a> = typename std::conditional&lt; std::is_const&lt; T &gt;::value, const <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a> *, <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a> * &gt;::type</td></tr>
+<tr class="separator:a5ecd4367c65b6902a3817df30150ca5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:a49acb3f6a0a7144f3076e4db57f222c3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a49acb3f6a0a7144f3076e4db57f222c3">Reference</a> (T *ptr=nullptr)</td></tr>
@@ -175,8 +181,23 @@ class vdk_EC::Component::Reference&lt; T &gt;</div><p>Clase template wrapper de 
 <p>Se debe usar sin punteros, la propia clase ya encapsula un puntero, una declaracion ejemplo seria: Reference&lt;MyComponent&gt; myComponent;</p>
 <p>Por comodidad, se recomienda usar esta clase SIEMPRE en lugar de usar directamente punteros a otros <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html" title="clase base de la que heredan los objetos del motor, en concreto GameObject y Component">VDK_Object</a>, ya que sino, la clonacion no seguira las reglas anteriores y se pueden dar comportamientos "no intiutivos"/"no esperados" con la copia de referencias.</p>
 <p>Sin embargo, si la eficiencia es la maxima prioridad, se puede no utilizar esta clase y usar directamente los punteros (el programador tendra que asegurarse de que la clonacion no le da problemas), o usar solo esta clase para variables que sea seguro que tendran referencias "internas", o mejor dicho, no usar la clase solo para las variables que se asegura que solo tendran referencias "externas"</p>
-<p>Nota: no se permite declarar una referencia a la propia clase de la forma indicada anteriormente Si se intenta hacer dentro de por ejemplo ShootComponent.h, declarar una variable : Reference&lt;ShootComponent&gt; shootComponent; Dara un error de compilacion, en estos casos (bastante poco comunes), se deberia declarar: Reference&lt;ShootComponent&gt;* shootComponent; Sin embargo no se garantiza que la gestion de esa referencia al clonar un objeto sea "lo esperado" como con el resto de referencias, si por algun motivo el usuario esta obligado a crear una referencia asi a mano, se recomienda no usar la clase <a class="el" href="../../db/da8/classvdk__EC_1_1Component_1_1Reference.html" title="Clase template wrapper de referencias a GameObjects o a Components.">Reference</a> y en su lugar gestionar manualmente la asignacion de referencias (p.e: asignandolas desde el awake/start) </p>
-</div><h2 class="groupheader">Documentación del constructor y destructor</h2>
+<dl class="section note"><dt>Nota</dt><dd>no se permite declarar una referencia a la propia clase de la forma indicada anteriormente Si se intenta hacer dentro de por ejemplo ShootComponent.h, declarar una variable : Reference&lt;ShootComponent&gt; shootComponent; Dara un error de compilacion, en estos casos (bastante poco comunes), se deberia declarar: Reference&lt;ShootComponent&gt;* shootComponent; Sin embargo no se garantiza que la gestion de esa referencia al clonar un objeto sea "lo esperado" como con el resto de referencias, si por algun motivo el usuario esta obligado a crear una referencia asi a mano, se recomienda no usar la clase <a class="el" href="../../db/da8/classvdk__EC_1_1Component_1_1Reference.html" title="Clase template wrapper de referencias a GameObjects o a Components.">Reference</a> y en su lugar gestionar manualmente la asignacion de referencias (p.e: asignandolas desde el awake/start) </dd></dl>
+</div><h2 class="groupheader">Documentación de los 'Typedef' miembros de la clase</h2>
+<a id="a5ecd4367c65b6902a3817df30150ca5e" name="a5ecd4367c65b6902a3817df30150ca5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ecd4367c65b6902a3817df30150ca5e">&#9670;&#160;</a></span>ArgType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="../../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a5ecd4367c65b6902a3817df30150ca5e">ArgType</a> =  typename std::conditional&lt; std::is_const&lt;T&gt;::value, const <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a>*, <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a>* &gt;::type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Documentación del constructor y destructor</h2>
 <a id="a49acb3f6a0a7144f3076e4db57f222c3" name="a49acb3f6a0a7144f3076e4db57f222c3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a49acb3f6a0a7144f3076e4db57f222c3">&#9670;&#160;</a></span>Reference() <span class="overload">[1/2]</span></h2>
 

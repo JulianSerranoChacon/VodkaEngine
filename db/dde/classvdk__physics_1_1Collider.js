@@ -1,8 +1,10 @@
 var classvdk__physics_1_1Collider =
 [
+    [ "Collider", "d4/dc8/group__Fisica.html#ga28cd584679ca789c785e1148cac29578", null ],
     [ "Collider", "d4/dc8/group__Fisica.html#ga06d7c8b2ea50459e91a0c1ac068b68ea", null ],
     [ "~Collider", "d4/dc8/group__Fisica.html#ga2157c20f8393a453f67284352b32ab8e", null ],
     [ "awake", "d4/dc8/group__Fisica.html#ga576175f76e03f3500424c9cf5e319bf4", null ],
+    [ "clone", "d4/dc8/group__Fisica.html#gab94d0ebee0f560d7f9f4cd7a8fca17e0", null ],
     [ "initSerializedFields", "d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1", null ],
     [ "isTrigger", "d4/dc8/group__Fisica.html#ga19ef140379eb9e7a2275e6d8948c1f27", null ],
     [ "onDestroy", "d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990", null ],

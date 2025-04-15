@@ -4,6 +4,8 @@ var classvdk__basic__components_1_1LightComponent =
     [ "clone", "d7/db6/classvdk__basic__components_1_1LightComponent.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0", null ],
     [ "initSerializedFields", "d7/db6/classvdk__basic__components_1_1LightComponent.html#aed1db928b427056b0ce4b3c51a0df3b1", null ],
     [ "onDestroy", "d7/db6/classvdk__basic__components_1_1LightComponent.html#aee7be93617a6078496df31830d454990", null ],
+    [ "onDisable", "d7/db6/classvdk__basic__components_1_1LightComponent.html#af041e206014834233cfef8eaa793530b", null ],
+    [ "onEnable", "d7/db6/classvdk__basic__components_1_1LightComponent.html#a2992e4007d8d98088d435881998a51b6", null ],
     [ "pointAt", "d7/db6/classvdk__basic__components_1_1LightComponent.html#a70160792515a32b7d3e87a2a004f590f", null ],
     [ "setActive", "d7/db6/classvdk__basic__components_1_1LightComponent.html#a92f6a09fee97399e88ace3f852323f30", null ],
     [ "setAttenuation", "d7/db6/classvdk__basic__components_1_1LightComponent.html#a9869ad16d67b896a4ae48183a1ff60b0", null ],

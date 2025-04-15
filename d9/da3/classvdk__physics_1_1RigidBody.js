@@ -1,10 +1,12 @@
 var classvdk__physics_1_1RigidBody =
 [
+    [ "RigidBody", "d4/dc8/group__Fisica.html#ga36274a8235a13285aa368da1e937d8aa", null ],
     [ "RigidBody", "d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7", null ],
     [ "~RigidBody", "d4/dc8/group__Fisica.html#gadc72913bb4b23bc6043605df6218c41a", null ],
     [ "addForce", "d4/dc8/group__Fisica.html#gace060f71472f8935480613c788a0ef86", null ],
     [ "addTorque", "d4/dc8/group__Fisica.html#gafef8b7da544981c7ab87ef2bf4cf30f7", null ],
     [ "awake", "d4/dc8/group__Fisica.html#ga576175f76e03f3500424c9cf5e319bf4", null ],
+    [ "clone", "d4/dc8/group__Fisica.html#gab94d0ebee0f560d7f9f4cd7a8fca17e0", null ],
     [ "createRigidBody", "d4/dc8/group__Fisica.html#gac998e10ae7bfe25ae2753d7206a70880", null ],
     [ "freezeMovement", "d4/dc8/group__Fisica.html#gabd1ae9dd5074db89f157975efdc842e3", null ],
     [ "freezeRotation", "d4/dc8/group__Fisica.html#ga3e9791d92f73f3e65a635cce2dd7c29d", null ],

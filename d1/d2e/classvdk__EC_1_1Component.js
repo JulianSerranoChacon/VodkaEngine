@@ -23,6 +23,7 @@ var classvdk__EC_1_1Component =
     [ "onDestroy", "d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff", null ],
     [ "onDisable", "d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff", null ],
     [ "onEnable", "d1/d2e/classvdk__EC_1_1Component.html#a616aeb5609f6ccb64a9527e0a1147ef1", null ],
+    [ "onSceneChange", "d1/d2e/classvdk__EC_1_1Component.html#a83170d1cb55880354bf7aa557a3ddcc2", null ],
     [ "onTriggerEnter", "d1/d2e/classvdk__EC_1_1Component.html#a55b8bc7620f94f950d8120c9d4077d71", null ],
     [ "onTriggerExit", "d1/d2e/classvdk__EC_1_1Component.html#a6af2f583a6a4ef8b43cab2e05ca98b05", null ],
     [ "removeComponent", "d1/d2e/classvdk__EC_1_1Component.html#a7e3a4076579262cdc6d8b88ee4e609d8", null ],

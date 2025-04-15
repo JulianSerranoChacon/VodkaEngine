@@ -138,52 +138,50 @@ $(document).ready(function(){initNavTree('d7/d69/SceneCreator_8h_source.html','.
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html">   60</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html">SceneData</a> {</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html#a6840bcb8be7ccea3751568db49c8a97c">   62</a></span>        std::vector&lt;GameObjectData&gt; <a class="code hl_variable" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html#a6840bcb8be7ccea3751568db49c8a97c">gameObjects</a>;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html#ae6f818c50ff131e4d46251fd58fee4e9">   63</a></span>        std::vector&lt;GameObjectData&gt; <a class="code hl_variable" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html#ae6f818c50ff131e4d46251fd58fee4e9">prefabs</a>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    };</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html">   71</a></span>    VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html">SceneCreator</a> {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        VDK_API <a class="code hl_class" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html">SceneCreator</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* sceneRoute, <span class="keyword">const</span> <span class="keywordtype">char</span>* prefabsRoute);</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        VDK_API <a class="code hl_function" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#aaa85a7f21c00ac4a4e005c4988172bcd">~SceneCreator</a>();</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        VDK_API <a class="code hl_class" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a>* <a class="code hl_function" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a64d1ad27d414c6d0d941d57a1c0b7eff">createScene</a>();</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a43821a935520030ea9744da0540d69cc">initializeScene</a>();</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    };</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html">   70</a></span>    VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html">SceneCreator</a> {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        VDK_API <a class="code hl_class" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html">SceneCreator</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* sceneRoute);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        VDK_API <a class="code hl_function" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#aaa85a7f21c00ac4a4e005c4988172bcd">~SceneCreator</a>();</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        VDK_API <a class="code hl_class" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a>* <a class="code hl_function" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a64d1ad27d414c6d0d941d57a1c0b7eff">createScene</a>();</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a43821a935520030ea9744da0540d69cc">initializeScene</a>();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordtype">void</span> objectsAndComponentsCreation();</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordtype">void</span> componetsInitialitation();</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        std::unordered_map&lt;vdk_EC::uid_t, std::pair&lt;std::unordered_map&lt;std::string, vdk_EC::SerializedObject&gt;, <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a>* &gt;&gt; _infoObjectsMap;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <a class="code hl_struct" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html">SceneData</a>* _deserializedData = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keyword">const</span> <span class="keywordtype">char</span>* _routeScene;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keywordtype">void</span> objectsAndComponentsCreation();</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordtype">void</span> componetsInitialitation();</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        std::unordered_map&lt;vdk_EC::uid_t, std::pair&lt;std::unordered_map&lt;std::string, vdk_EC::SerializedObject&gt;, <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a>* &gt;&gt; _infoObjectsMap;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <a class="code hl_struct" href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html">SceneData</a>* _deserializedData = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="keyword">const</span> <span class="keywordtype">char</span>* _routeScene;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="keyword">const</span> <span class="keywordtype">char</span>* _routePrefabsInfo;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <a class="code hl_class" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a>* _currentScene = <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <a class="code hl_class" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a>* _currentScene = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    };</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    };</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>}</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>}</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassvdk__EC_1_1Component_html"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div><div class="ttdoc">clase principal de la que heredaran todos los componentes</div><div class="ttdef"><b>Definition:</b> Component.h:43</div></div>
-<div class="ttc" id="aclassvdk__EC_1_1Scene_html"><div class="ttname"><a href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a></div><div class="ttdoc">clase que gestiona una escena de juego</div><div class="ttdef"><b>Definition:</b> Scene.h:51</div></div>
-<div class="ttc" id="aclassvdk__scene__loader_1_1SceneCreator_html"><div class="ttname"><a href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html">vdk_scene_loader::SceneCreator</a></div><div class="ttdoc">Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...</div><div class="ttdef"><b>Definition:</b> SceneCreator.h:71</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1Scene_html"><div class="ttname"><a href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a></div><div class="ttdoc">clase que gestiona una escena de juego</div><div class="ttdef"><b>Definition:</b> Scene.h:52</div></div>
+<div class="ttc" id="aclassvdk__scene__loader_1_1SceneCreator_html"><div class="ttname"><a href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html">vdk_scene_loader::SceneCreator</a></div><div class="ttdoc">Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...</div><div class="ttdef"><b>Definition:</b> SceneCreator.h:70</div></div>
 <div class="ttc" id="aclassvdk__scene__loader_1_1SceneCreator_html_a43821a935520030ea9744da0540d69cc"><div class="ttname"><a href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a43821a935520030ea9744da0540d69cc">vdk_scene_loader::SceneCreator::initializeScene</a></div><div class="ttdeci">VDK_API void initializeScene()</div><div class="ttdef"><b>Definition:</b> SceneCreator.cpp:41</div></div>
 <div class="ttc" id="aclassvdk__scene__loader_1_1SceneCreator_html_a64d1ad27d414c6d0d941d57a1c0b7eff"><div class="ttname"><a href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a64d1ad27d414c6d0d941d57a1c0b7eff">vdk_scene_loader::SceneCreator::createScene</a></div><div class="ttdeci">VDK_API vdk_EC::Scene * createScene()</div><div class="ttdoc">Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escen...</div><div class="ttdef"><b>Definition:</b> SceneCreator.cpp:19</div></div>
 <div class="ttc" id="aclassvdk__scene__loader_1_1SceneCreator_html_aaa85a7f21c00ac4a4e005c4988172bcd"><div class="ttname"><a href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#aaa85a7f21c00ac4a4e005c4988172bcd">vdk_scene_loader::SceneCreator::~SceneCreator</a></div><div class="ttdeci">VDK_API ~SceneCreator()</div><div class="ttdoc">Destructor de la clase SceneCreator, limpia el map con la informacion de los componentes.</div><div class="ttdef"><b>Definition:</b> SceneCreator.cpp:53</div></div>
 <div class="ttc" id="anamespacevdk__EC_html"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html">vdk_EC</a></div><div class="ttdef"><b>Definition:</b> AudioListener.h:18</div></div>
-<div class="ttc" id="anamespacevdk__scene__loader_html"><div class="ttname"><a href="../../da/db6/namespacevdk__scene__loader.html">vdk_scene_loader</a></div><div class="ttdef"><b>Definition:</b> Scene.h:29</div></div>
+<div class="ttc" id="anamespacevdk__scene__loader_html"><div class="ttname"><a href="../../da/db6/namespacevdk__scene__loader.html">vdk_scene_loader</a></div><div class="ttdef"><b>Definition:</b> EngineCore.h:36</div></div>
 <div class="ttc" id="astructvdk__scene__loader_1_1ComponentData_html"><div class="ttname"><a href="../../db/d3d/structvdk__scene__loader_1_1ComponentData.html">vdk_scene_loader::ComponentData</a></div><div class="ttdoc">Informacion minima y necesaria del componente para poder inicializarlo desde cero.</div><div class="ttdef"><b>Definition:</b> SceneCreator.h:28</div></div>
 <div class="ttc" id="astructvdk__scene__loader_1_1ComponentData_html_a1ec3722b3845e27348dc1dcce734b8b9"><div class="ttname"><a href="../../db/d3d/structvdk__scene__loader_1_1ComponentData.html#a1ec3722b3845e27348dc1dcce734b8b9">vdk_scene_loader::ComponentData::initVariables</a></div><div class="ttdeci">std::unordered_map&lt; std::string, vdk_EC::SerializedObject &gt; initVariables</div><div class="ttdef"><b>Definition:</b> SceneCreator.h:35</div></div>
 <div class="ttc" id="astructvdk__scene__loader_1_1ComponentData_html_a7441ef0865bcb3db9b8064dd7375c1ea"><div class="ttname"><a href="../../db/d3d/structvdk__scene__loader_1_1ComponentData.html#a7441ef0865bcb3db9b8064dd7375c1ea">vdk_scene_loader::ComponentData::id</a></div><div class="ttdeci">int id</div><div class="ttdef"><b>Definition:</b> SceneCreator.h:32</div></div>
@@ -196,7 +194,6 @@ $(document).ready(function(){initNavTree('d7/d69/SceneCreator_8h_source.html','.
 <div class="ttc" id="astructvdk__scene__loader_1_1GameObjectData_html_a9b45b3e13bd9167aab02e17e08916231"><div class="ttname"><a href="../../d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a9b45b3e13bd9167aab02e17e08916231">vdk_scene_loader::GameObjectData::name</a></div><div class="ttdeci">std::string name</div><div class="ttdef"><b>Definition:</b> SceneCreator.h:48</div></div>
 <div class="ttc" id="astructvdk__scene__loader_1_1SceneData_html"><div class="ttname"><a href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html">vdk_scene_loader::SceneData</a></div><div class="ttdoc">Informacion minima necesaria para poder inicializar una escena desde cero.</div><div class="ttdef"><b>Definition:</b> SceneCreator.h:60</div></div>
 <div class="ttc" id="astructvdk__scene__loader_1_1SceneData_html_a6840bcb8be7ccea3751568db49c8a97c"><div class="ttname"><a href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html#a6840bcb8be7ccea3751568db49c8a97c">vdk_scene_loader::SceneData::gameObjects</a></div><div class="ttdeci">std::vector&lt; GameObjectData &gt; gameObjects</div><div class="ttdef"><b>Definition:</b> SceneCreator.h:62</div></div>
-<div class="ttc" id="astructvdk__scene__loader_1_1SceneData_html_ae6f818c50ff131e4d46251fd58fee4e9"><div class="ttname"><a href="../../dc/dde/structvdk__scene__loader_1_1SceneData.html#ae6f818c50ff131e4d46251fd58fee4e9">vdk_scene_loader::SceneData::prefabs</a></div><div class="ttdeci">std::vector&lt; GameObjectData &gt; prefabs</div><div class="ttdef"><b>Definition:</b> SceneCreator.h:63</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

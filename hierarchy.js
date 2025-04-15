@@ -42,22 +42,22 @@ var hierarchy =
     [ "Scene", "df/d75/classvdk__EC_1_1Scene.html", null ],
     [ "SceneCreator", "dc/df0/classvdk__scene__loader_1_1SceneCreator.html", null ],
     [ "SceneData", "dc/dde/structvdk__scene__loader_1_1SceneData.html", null ],
+    [ "SceneManager", "de/de1/classvdk__main_1_1SceneManager.html", null ],
     [ "Serializable", "d7/d94/classvdk__EC_1_1Serializable.html", [
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", [
+        [ "ChangeSceneTest", "de/d11/classChangeSceneTest.html", null ],
         [ "PlayerCamera", "d8/d20/classPlayerCamera.html", null ],
         [ "PlayerMovement", "de/d0b/classPlayerMovement.html", null ],
         [ "PlayerShoot", "d0/da4/classPlayerShoot.html", null ],
         [ "SinbadTestDance", "db/d5e/classSinbadTestDance.html", null ],
         [ "TestComponent", "d6/d0b/classTestComponent.html", null ],
-        [ "AAA", "d3/d0e/classvdk__EC_1_1AAA.html", null ],
-        [ "MyComponent", "d9/d3a/classvdk__EC_1_1MyComponent.html", null ],
+        [ "UserComponentTest", "d1/d41/classUserComponentTest.html", null ],
         [ "Transform", "d0/d5b/classvdk__EC_1_1Transform.html", null ],
         [ "AudioListener", "dc/d22/classvdk__basic__components_1_1AudioListener.html", null ],
         [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", null ],
         [ "LightComponent", "d7/db6/classvdk__basic__components_1_1LightComponent.html", null ],
         [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", null ],
         [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", null ],
-        [ "UserComponentTest", "d7/d3e/classvdk__basic__components_1_1UserComponentTest.html", null ],
         [ "Collider", "db/dde/classvdk__physics_1_1Collider.html", null ],
         [ "RigidBody", "d9/da3/classvdk__physics_1_1RigidBody.html", null ]
       ] ]
