@@ -157,7 +157,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ecf59c15822ef344adacbcc20dce10e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
+  cameraName: MainCamera
   fieldOfView: 60
   aspectRatio: 1.7777778
   nearClipDistance: 0.1
@@ -174,16 +175,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - 0
   - 4.02
   - 5.16
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 1
   - 1
@@ -227,7 +228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81a81f6c3a748943a4d51b7585ba241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_physics
+  _compNamespace: vdk_physics
   isTrigger: 0
   colliderType: 2
   material:
@@ -255,7 +256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbc25739c58622a4e9bf13b685701718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_physics
+  _compNamespace: vdk_physics
   rigidbodyType: 0
   mass: 50
   useDamping: 1
@@ -272,7 +273,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40db8f18888021e45b2050283650ed66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: Wolfenspain
+  _compNamespace: 
+  movementSpeed: 15
+  jumpStrength: 15
 --- !u!114 &393092999
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285,7 +288,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1c8972855884b3428c50e404444ab01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: Wolfenspain
+  _compNamespace: 
+  sensitivityX: 1
 --- !u!1 &963112374
 GameObject:
   m_ObjectHideFlags: 0
@@ -317,7 +321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62faf18e9ad7df14384804115f800b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
   lightType: 1
   attenuation:
   - 1
@@ -355,16 +359,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - -31.8
   - 36.4
   - -14.6
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 1
   - 1
@@ -429,7 +433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81a81f6c3a748943a4d51b7585ba241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_physics
+  _compNamespace: vdk_physics
   isTrigger: 0
   colliderType: 0
   material:
@@ -457,7 +461,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbc25739c58622a4e9bf13b685701718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_physics
+  _compNamespace: vdk_physics
   rigidbodyType: 0
   mass: 1
   useDamping: 1
@@ -474,16 +478,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - -0.68
   - 8.7
   - -0.02
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 1
   - 1
@@ -527,7 +531,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0218f6c38811a134cab60c1c0f886627, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
   mesh: Cube.mesh
   material: Rojo.material
 --- !u!1 &1885647636
@@ -562,16 +566,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - 0
   - 0
   - 0
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 10
   - 0.05
@@ -615,7 +619,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0218f6c38811a134cab60c1c0f886627, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
   mesh: Cube.mesh
   material: 
 --- !u!114 &1885647641
@@ -630,7 +634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81a81f6c3a748943a4d51b7585ba241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_physics
+  _compNamespace: vdk_physics
   isTrigger: 0
   colliderType: 0
   material:

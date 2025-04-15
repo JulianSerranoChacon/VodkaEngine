@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class VDK_CameraComponent : ComponentBase
 {
+    [Header("Nombre de la camera")]
+    [Tooltip("Name of the camera")]
+    public string cameraName = "MainCamera";
+
     [Header("FOV de la cámara")]
     [Tooltip("Field of View of the camera")]
     public float fieldOfView = 60f;

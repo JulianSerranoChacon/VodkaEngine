@@ -15,7 +15,7 @@
 void PlayerCamera::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
     auto iterator = map.find("sensitivityX");
-    if(iterator != map.end())
+6    if(iterator != map.end())
         _sensitivityX = (iterator->second.getCastedBasicValue<float>());
     else
         throw new std::runtime_error("Error creando PlayerCamera, no hay valor de sensitivityX");

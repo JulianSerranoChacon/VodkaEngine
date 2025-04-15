@@ -57,6 +57,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbc25739c58622a4e9bf13b685701718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_physics
   rigidbodyType: 1
   mass: 1
+  useDamping: 1
+  damping: 0.5

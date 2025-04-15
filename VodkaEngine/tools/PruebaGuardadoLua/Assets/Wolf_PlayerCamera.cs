@@ -4,4 +4,5 @@ using UnityEngine;
 
 public class Wolf_PlayerCamera : ComponentBase
 {
+    public float sensitivityX;
 }

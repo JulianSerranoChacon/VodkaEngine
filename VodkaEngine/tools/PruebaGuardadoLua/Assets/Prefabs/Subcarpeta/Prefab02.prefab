@@ -58,16 +58,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_EC
   position:
   - 8.22
   - 2.82
   - 6.05
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 1
   - 1
@@ -84,7 +84,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62faf18e9ad7df14384804115f800b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
   lightType: 0
   attenuation:
   - 1
