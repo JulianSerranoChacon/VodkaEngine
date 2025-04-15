@@ -9,12 +9,21 @@ using System;
 using System.Text;
 using UnityEngine.UIElements;
 using System.Globalization;
+using UnityEditor.PackageManager.UI;
+
+
+
 
 //Clase encargada de recorrer la escena, inicializar los GameObjects y Componentes de esta, almacenar la informacion de estos y generar un archivo .lua con dicha informacion
-public class SaverManager
+public class SaverManager : EditorWindow
 {
-    //Lugar donde almacenar el .lua que se genere
-    private static string _savePath = "Assets/DefaultData/DefaultSave.lua";
+
+    //para settear el size de la ventana solo la primera vez
+    private static bool sizeInitialized = false;
+
+
+    //Lugar donde almacenar el .lua de la escena que se genere
+    private static string _scenePath = "Assets/DefaultData/DefaultSave.lua";
 
     //Lugar donde almacenar el .lua con las definiciones de los prefabs que se usan en el proyecto completo
     private static string _prefabsPath = "Assets/DefaultData/DefaultPrefabsSave.lua";
@@ -28,22 +37,105 @@ public class SaverManager
     //Array con los prefabs del proyecto
     private static List<GameObject> _proyectPrefabs = new List<GameObject>();
 
+
+
+    //Boton que se usa desde el editor, abre la ventana de exportacion
     [MenuItem("VodkaEngine/Exportar escena a Lua")] //Permite llamar al metodo desde el editor, apareciendo el boton en la barra de opciones superior de Unity
+    public static void ShowWindow()
+    {
+        // Obtiene (o crea) y muestra la ventana
+        var window = GetWindow<SaverManager>("Exportar a Lua");
+
+        if (!sizeInitialized)
+        {
+            window.position = new Rect(200, 200, 800, 400);
+            sizeInitialized = true;
+        }
+    }
+
+    //para manejar el comportamiento de la ventana
+    private void OnGUI()
+    {
+        //texto que sale como titulo, arriba de la ventana
+        string tituloVentana = "Configuración de exportación";
+
+        //texto a la izquierda de la ruta a la escena
+        string textoEscena = "Ruta de la escena:";
+        //texto a la izquierda de la ruta a los prefabs
+        string textoPrefabs = "Ruta de prefabs:";
+        
+        //texto en los botones para elegir la ruta
+        string textoBotonEditar = "Examinar";
+
+        //texto del boton de abajo, que lanza la creacion de los .lua
+        string textoBotonGenerar = "Generar";
+
+
+        string nombreEscenaActual = SceneManager.GetActiveScene().name;
+
+        //para alinear los textos a la derecha
+        GUIStyle rightAlignedTextField;
+
+        rightAlignedTextField = new GUIStyle(EditorStyles.textField);
+        rightAlignedTextField.alignment = TextAnchor.MiddleRight;
+
+        // Título de la ventana.
+        GUILayout.Label(tituloVentana, EditorStyles.boldLabel);
+
+
+
+        // Campo para la ruta de la escena.
+        GUILayout.BeginHorizontal();
+        _scenePath = EditorGUILayout.TextField(textoEscena, _scenePath,rightAlignedTextField);
+        if (GUILayout.Button(textoBotonEditar, GUILayout.MaxWidth(100)))
+        {
+            // Abre el explorador para seleccionar la ruta de la escena.
+            string newPath = EditorUtility.SaveFilePanel("Guardar la escena .lua en...", "Assets/VdkScenes", nombreEscenaActual, "lua");
+            if (!string.IsNullOrEmpty(newPath))
+            {
+                _scenePath = newPath;
+            }
+        }
+        GUILayout.EndHorizontal();
+
+
+
+        // Campo para la ruta de los prefabs.
+        GUILayout.BeginHorizontal();
+        _prefabsPath = EditorGUILayout.TextField(textoPrefabs, _prefabsPath, rightAlignedTextField);
+        if (GUILayout.Button(textoBotonEditar, GUILayout.MaxWidth(100)))
+        {
+            // Abre el explorador para seleccionar la ruta de los prefabs.
+            string newPath = EditorUtility.SaveFilePanel("Guardar información de prefabs .lua en...", "Assets/VdkScenes", "vdkPrefabs", "lua");
+            if (!string.IsNullOrEmpty(newPath))
+            {
+                _prefabsPath = newPath;
+            }
+        }
+        GUILayout.EndHorizontal();
+
+
+
+        // Botón de generar.
+        if (GUILayout.Button(textoBotonGenerar))
+        {
+            createLuaFile();
+        }
+    }
+
+  
+
+    /*
+     * @brief metodo que realiza la exportacion con las rutas indicadas 
+     */
     private static void createLuaFile()
     {
-        //Pedir el path del archivo lua al usuario, creando una ventana para elegir la carpeta en la que se almacenara
-        _savePath = EditorUtility.SaveFilePanel("Guardar la escena .lua en...", "Assets/VdkScenes", "vdkScene", "lua");
-
-        //Pedir el path del archivo lua al usuario, creando una ventana para elegir la carpeta en la que se almacenara
-        _prefabsPath = EditorUtility.SaveFilePanel("Guardar informacion de prefabs .lua en...", "Assets/VdkScenes", "vdkPrefabs", "lua");
-
         getPrefabs();
         getGameObjects();
         initPrefabs();
         initGameObjectsAndComponents();
         savePrefabsIntoLuaFile();
         saveDataIntoLuaFile();
-
     }
 
     //Metodo para tomar todos los GameObjects de la escena
@@ -148,7 +240,7 @@ public class SaverManager
 
         Debug.Log(sb.ToString());
 
-        File.WriteAllText(_savePath, sb.ToString());
+        File.WriteAllText(_scenePath, sb.ToString());
 
     }
 
@@ -159,7 +251,7 @@ public class SaverManager
         //Se hace uso de StringBuilder para una mayor flexibilidad con el espaciado
         StringBuilder sb = new StringBuilder();
 
-        sb.AppendLine("Prefabs = {");
+        sb.AppendLine("Scene = {");
         sb.AppendLine("    GameObjects = {");
 
         int i = 0;
