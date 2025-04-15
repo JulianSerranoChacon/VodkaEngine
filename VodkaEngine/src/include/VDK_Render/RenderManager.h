@@ -131,13 +131,12 @@ private:
     //@brief Inicializa el render de Ogre
     VDK_API void initRender();
 
-    VDK_API void createMainCamera();
+    void freeRender();
 
     Ogre::Root *_root = nullptr; /**< Root de Ogre */
-    Ogre::RenderSystem *_renderSystem;
-    Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
-    Ogre::SceneNode *_camNode;
-    SGTechniqueResolverListener *_listener;
+    Ogre::RenderSystem *_renderSystem = nullptr;
+    Ogre::SceneManager *_sceneManager = nullptr; /**< SceneManger de Ogre */
+    SGTechniqueResolverListener *_listener = nullptr;
 
     Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
 

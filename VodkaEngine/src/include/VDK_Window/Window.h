@@ -87,11 +87,11 @@ private:
     /**
      * @brief Puntero a la ventana de ogre
      */
-    Ogre::RenderWindow *_ogreWindow;
+    Ogre::RenderWindow *_ogreWindow = nullptr;
     /**
      * @brief Puntero a la ventana de SDL
      */
-    SDL_Window *_window;
+    SDL_Window *_window = nullptr;
     /**
      * @brief Handler de la ventana para windows
      */

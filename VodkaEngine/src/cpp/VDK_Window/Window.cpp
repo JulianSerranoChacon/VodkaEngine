@@ -40,8 +40,12 @@ Window::Window(const std::string &title, int x, int y, int width, int height)
 
 Window::~Window()
 {
-    _ogreWindow->destroy();
-    SDL_DestroyWindow(_window); // Destroy the SDL window
+    if (_ogreWindow) {
+        _ogreWindow->destroy();
+    }
+    if (_window) {
+        SDL_DestroyWindow(_window); // Destroy the SDL window
+    }
     _windowCount--;
     if(_windowCount <= 0)
     {

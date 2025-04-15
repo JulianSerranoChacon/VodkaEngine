@@ -219,6 +219,7 @@ void vdk_physics::Collider::onDestroy()
 		_mActor = nullptr;
 
 		_mMaterial = nullptr;
+		free(shapes);
 	}
 }
 

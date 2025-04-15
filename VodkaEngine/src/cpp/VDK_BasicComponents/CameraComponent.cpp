@@ -72,7 +72,7 @@ void CameraComponent::awake()
 	_camSceneNode->setOrientation(rotQuat);
 
     // default lookat
-    _transform->lookAt(vdk_Utils::Vektor3(0, 0, 0));
+    //_transform->lookAt(vdk_Utils::Vektor3(0, 0, 0));
 }
 
 void CameraComponent::start()

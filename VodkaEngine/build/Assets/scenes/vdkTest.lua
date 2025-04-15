@@ -119,7 +119,7 @@ Scene = {
                    initializationVariables = {
 
                     { name = "position", value = {0,2.82,-5.35}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0.03384043,-0.02712098,0.9990588,0.0009186502}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {0.9781294,0.207997,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
                    }
                 },
@@ -220,25 +220,38 @@ Scene = {
                    initializationVariables = {
 
                     { name = "position", value = {2.43,1.492804,-3.02}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                   }
+                }
+
+            }
+        },
+
+        {
+           name = "userTest",
+           isActive = true,
+           id = 21,
+           Components = {
+                {
+                   className = "class vdk_EC::Transform",
+                   isEnable = true,
+                   id = 22,
+                   initializationVariables = {
+
+                    { name = "position", value = {0.03,1.492804,2.25}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
                    }
                 },
 
                 {
-                   className = "class vdk_basic_components::SoundEmitter",
+                   className = "class vdk_basic_components::UserComponentTest",
                    isEnable = true,
-                   id = 20,
+                   id = 23,
                    initializationVariables = {
 
-                    { name = "audioClip", value = "C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/sonidos/Basilisco.mp3",type0 = "string"},
-                    { name = "audioID", value = 0,type0 = "int"},
-                    { name = "minDistance", value = 1,type0 = "float"},
-                    { name = "maxDistance", value = 100,type0 = "float"},
-                    { name = "soundGroup", value = 0,type0 = "int"},
-                    { name = "playOnAwake", value = true,type0 = "bool"},
-                    { name = "loop", value = false,type0 = "bool"},
-                    { name = "paused", value = false,type0 = "bool"}
+                    { name = "mapExample", value = {{ name = "uno", value = 1}, { name = "dos", value = 2} }, type0 = "map", type1 = "int"}
                    }
                 }
 

@@ -14,6 +14,7 @@ public class VDK_RigidBody : ComponentBase
     [Tooltip("Tipo de Rigidbody")]
     [Header("Tipo de Rigidbody")]
     public RigidbodyType rigidbodyType = RigidbodyType.Dynamic;
+
     [Header("Masa del Rigidbody")]
     public float mass = 1;
 
