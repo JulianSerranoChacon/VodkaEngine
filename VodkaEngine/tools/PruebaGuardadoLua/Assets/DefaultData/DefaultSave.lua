@@ -3,16 +3,17 @@ Scene = {
         {
            name = "GameObject1",
            isActive = true,
-           id = 5,
+           id = 52,
            Components = {
                 {
-                   className = "class TestComponent",
+                   className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 6,
+                   id = 53,
                    initializationVariables = {
 
-                    { name = "myGOReference", value =  7, type0 = "int"},
-                    { name = "myComponentReference", value =  8, type0 = "int"}
+                    { name = "position", value = {8.46,2.82,6.05}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
                    }
                 }
 
@@ -22,35 +23,29 @@ Scene = {
         {
            name = "GameObject2",
            isActive = true,
-           id = 7,
+           id = 54,
            Components = {
                 {
-                   className = "class vdk_basic_components::LightComponent",
+                   className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 8,
-                   initializationVariables = {
-
-                    { name = "lightType", value =  0, type0 = "int"},
-                    { name = "attenuation", value = {10,1,0.09,0.032}, type0 = "vector", type1 = "float"},
-                    { name = "direction", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "diffuseColor", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "specularColor", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "spotLightParameters", value = {30,45,0}, type0 = "vector", type1 = "float"},
-                    { name = "isOn", value = true,type0 = "bool"},
-                    { name = "castShadows", value = true,type0 = "bool"},
-                    { name = "intensity", value = 1,type0 = "float"}
-                   }
-                },
-
-                {
-                   className = "class vdk_ec::Transform",
-                   isEnable = true,
-                   id = 9,
+                   id = 55,
                    initializationVariables = {
 
                     { name = "position", value = {-0.2091579,2.660538,3.74}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {0.9999025,0.009163939,1.664752E-09,-0.01053735}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                   }
+                },
+
+                {
+                   className = "class ChangeSceneTest",
+                   isEnable = true,
+                   id = 56,
+                   initializationVariables = {
+
+                    { name = "transformReference", value =  53, type0 = "int"},
+                    { name = "GameObjectReference", value =  52, type0 = "int"},
+                    { name = "prefabReference", value =  47, type0 = "int"}
                    }
                 }
 
