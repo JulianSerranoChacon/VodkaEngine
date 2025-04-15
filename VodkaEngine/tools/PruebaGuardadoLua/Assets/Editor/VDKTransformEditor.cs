@@ -14,7 +14,7 @@ public class VDK_TransformEditor : Editor
     
     private void OnEnable()
     {
-        vdkTypeProp = serializedObject.FindProperty("vdk_type");
+        vdkTypeProp = serializedObject.FindProperty("_compNamespace");
         positionProp = serializedObject.FindProperty("position");
         rotationProp = serializedObject.FindProperty("rotation");
         scaleProp = serializedObject.FindProperty("scale");

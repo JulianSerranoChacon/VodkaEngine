@@ -3,16 +3,16 @@ Scene = {
         {
            name = "GameObject1",
            isActive = true,
-           id = 5,
+           id = 20,
            Components = {
                 {
-                   className = "class vdk_basic_components::TestComponent",
+                   className = "class TestComponent",
                    isEnable = true,
-                   id = 6,
+                   id = 21,
                    initializationVariables = {
 
-                    { name = "myGOReference", value =  7, type0 = "int"},
-                    { name = "myComponentReference", value =  8, type0 = "int"}
+                    { name = "myGOReference", value =  22, type0 = "int"},
+                    { name = "myComponentReference", value =  23, type0 = "int"}
                    }
                 }
 
@@ -22,12 +22,12 @@ Scene = {
         {
            name = "GameObject2",
            isActive = true,
-           id = 7,
+           id = 22,
            Components = {
                 {
                    className = "class vdk_basic_components::LightComponent",
                    isEnable = true,
-                   id = 8,
+                   id = 23,
                    initializationVariables = {
 
                     { name = "lightType", value =  0, type0 = "int"},
@@ -39,6 +39,18 @@ Scene = {
                     { name = "isOn", value = true,type0 = "bool"},
                     { name = "castShadows", value = true,type0 = "bool"},
                     { name = "intensity", value = 1,type0 = "float"}
+                   }
+                },
+
+                {
+                   className = "class vdk_EC::Transform",
+                   isEnable = true,
+                   id = 24,
+                   initializationVariables = {
+
+                    { name = "position", value = {-0.2091579,2.660538,3.74}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {0.9999025,0.009163939,1.664752E-09,-0.01053735}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
                    }
                 }
 
