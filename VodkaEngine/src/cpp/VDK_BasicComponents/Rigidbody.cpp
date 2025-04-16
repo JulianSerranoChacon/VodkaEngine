@@ -51,7 +51,7 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 	//TODO assert
 	assert( getGameObject()->hasComponent<vdk_physics::Collider>() && "Un RigidBody debe tener un Collider para funcionar" );
 	
-	if (getGameObject()->hasComponent<vdk_physics::Collider>()) {
+	if (!getGameObject()->hasComponent<vdk_physics::Collider>()) {
 		throw vdk_Utils::VdkException("Un RigidBody debe tener un Collider para funcionar");
 	}
 
