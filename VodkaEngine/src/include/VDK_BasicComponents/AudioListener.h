@@ -25,9 +25,11 @@ class AudioListener : public vdk_EC::Component
 {
 public:
 
+    AudioListener() = default;
+
     //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
     //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
-    AudioListener(const AudioListener& other) = default;
+    AudioListener(const AudioListener& other);
 
     inline virtual Component* clone() const override {
         return new AudioListener(*this); 

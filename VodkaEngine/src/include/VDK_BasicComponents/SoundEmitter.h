@@ -46,9 +46,11 @@ namespace vdk_basic_components
 class SoundEmitter : public vdk_EC::Component
 {
 public:
+    SoundEmitter() = default;
+
     //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
     //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario    
-    SoundEmitter(const SoundEmitter& other) = default;
+    SoundEmitter(const SoundEmitter& other);
 
     inline virtual Component* clone() const override { 
         return new SoundEmitter(*this); 
