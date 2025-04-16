@@ -72,6 +72,8 @@ public:
 
     void awake() override;
 
+    void start() override;
+
     void update() override;
 
     /**
@@ -161,7 +163,8 @@ public:
     void onDestroy() override;
 
 private:
-    physx::PxRigidActor* _mActor;
+
+    physx::PxRigidActor * _mActor;
     RigidBodyType _bodyType;
 
     float mass;

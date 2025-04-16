@@ -32,6 +32,9 @@ vdk_physics::Collider::~Collider()
 
 void vdk_physics::Collider::awake()
 {
+	if (_mActor == nullptr) {
+		createCollider(_mShapeData, _mMaterialData,_trigger, _mLayer);
+	}
 	vdk_EC::GameObject* object = getGameObject();
 
 	// actualizar transform
@@ -102,6 +105,8 @@ void vdk_physics::Collider::initSerializedFields(
 		break;
 	}
 
+	_mShapeData = shapeData;
+
 	MaterialData material;
 	auto materialData = map.at("material").getMap().value();
 	material.staticFriction =
@@ -110,14 +115,17 @@ void vdk_physics::Collider::initSerializedFields(
 		std::get<float>(materialData.at("dynamicFriction").getBasicValue().value());
 	material.restitution = std::get<float>(materialData.at("restitution").getBasicValue().value());
 
+	_mMaterialData = material;
+
 	int collisionLayer = getValue<int>(map, "collisionLayer");
 	if(collisionLayer < 0 || collisionLayer > MAX_NUM_COLLISION_LAYERS)
 	{
 		vdk_debug::warning("Layer de colisiones fuera de rango (0-31), moviendo a la capa por defecto (0)");
 		collisionLayer = 0; //En caso de error que sea la capa por defecto
 	}
+	_mLayer = collisionLayer;
 
-	createCollider(shapeData, material, std::get<bool>(map.at("isTrigger").getBasicValue().value()), collisionLayer);
+	_trigger = getValue<bool>(map, "isTrigger");
 }
 
 void vdk_physics::Collider::setMaterial(physx::PxMaterial* material)

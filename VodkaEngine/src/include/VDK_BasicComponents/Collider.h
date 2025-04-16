@@ -141,6 +141,11 @@ private:
     physx::PxRigidActor *_mActor = nullptr;
     physx::PxMaterial *_mMaterial = nullptr;
 
+    ShapeData _mShapeData;
+    MaterialData _mMaterialData;
+
+    int _mLayer = 0;
+
     bool _trigger = false;
 
     // puente seguramente tempolar
