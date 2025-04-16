@@ -5,6 +5,7 @@
 #include <OgreSceneNode.h>
 #include <iostream>
 
+#include "VDK_Debug/DebugMain.h"
 #include "VDK_Utils/Vektor.h"
 
 #include "VDK_EC/Scene.h"
@@ -32,23 +33,16 @@ void LightComponent::initSerializedFields(
     {
         int lightTyp = iteratorLightType->second.getCastedBasicValue<int>();
 
-        //if(lightTyp == "POINT")
-        //    _lightType = Ogre::Light::LightTypes::LT_POINT;
-        //else if(lightTyp == "DIRECTIONAL")
-        //    _lightType = Ogre::Light::LightTypes::LT_DIRECTIONAL;
-        //else if(lightTyp == "SPOT")
-        //    _lightType = Ogre::Light::LightTypes::LT_SPOTLIGHT;
-        //else if(lightTyp == "RECT")
-        //    _lightType = Ogre::Light::LightTypes::LT_RECTLIGHT;
 		if (lightTyp >= 0 && lightTyp <= 3)
 			_lightType = static_cast<Ogre::Light::LightTypes>(lightTyp);
-        else
-            std::cerr
-                << "Error creando luz, valor de lightType no válido. Usando valor predeterminado."
-                << std::endl;
-    } else
-        std::cerr << "Error creando luz, no hay valor de lightType. Usando valor predeterminado."
-                  << std::endl;
+        else {
+            vdk_debug::warning("Error creando luz, valor de lightType no válido. Usando valor predeterminado POINT.");
+        }
+    }
+    else {
+        vdk_debug::warning("Error creando luz, no hay valor de lightType. Usando valor predeterminado POINT.");
+    }
+
 
     // Obtener la dirección de la luz
     auto iteratorDirection = map.find("direction");
@@ -62,26 +56,27 @@ void LightComponent::initSerializedFields(
         it++;
         z = it->second.getCastedBasicValue<float>();
 
-        _direction = new vdk_Utils::Vektor3(x, y, z);
-    } else
-        std::cerr << "Error creando luz, no hay valor de direction. Usando valor predeterminado."
-                  << std::endl;
+        _direction = vdk_Utils::Vektor3(x, y, z);
+    }
+    else {
+        vdk_debug::warning("Error creando luz, no hay valor de direction. Usando valor predeterminado.");
+    }
 
     // Obtener el estado de la luz
     auto iteratorActive = map.find("active");
     if(iteratorActive != map.end())
         _active = iteratorActive->second.getCastedBasicValue<bool>();
-    else
-        std::cerr << "Error creando luz, no hay valor de active. Usando valor predeterminado."
-                  << std::endl;
+    else {
+        vdk_debug::warning("Error creando luz, no hay valor de active. Usando valor predeterminado.");
+    }
 
     // Obtener el estado de las sombras
     auto iteratorCastShadows = map.find("castShadows");
     if(iteratorCastShadows != map.end())
         _castShadows = iteratorCastShadows->second.getCastedBasicValue<bool>();
-    else
-        std::cerr << "Error creando luz, no hay valor de castShadows. Usando valor predeterminado."
-                  << std::endl;
+    else {
+        vdk_debug::warning("Error creando luz, no hay valor de castShadows. Usando valor predeterminado.");
+    }
 
     // Obtener la atenuación de la luz
     auto iteratorAttenuation = map.find("attenuation");
@@ -96,9 +91,10 @@ void LightComponent::initSerializedFields(
         _attenuation.linear = it->second.getCastedBasicValue<float>();
         it++;
         _attenuation.quadratic = it->second.getCastedBasicValue<float>();
-    } else
-        std::cerr << "Error creando luz, no hay valor de attenuation. Usando valor predeterminado."
-                  << std::endl;
+    }
+    else {
+        vdk_debug::warning("Error creando luz, no hay valor de attenuation. Usando valor predeterminado.");
+    }
 
     // Obtener diffuseColor (struct RGBColor)
     auto iteratorDiffuseColor = map.find("diffuseColor");
@@ -111,9 +107,10 @@ void LightComponent::initSerializedFields(
         _diffuseColor.green = it->second.getCastedBasicValue<float>();
         it++;
         _diffuseColor.blue = it->second.getCastedBasicValue<float>();
-    } else
-        std::cerr << "Error creando luz, no hay valor de diffuseColor. Usando valor predeterminado."
-                  << std::endl;
+    }
+    else {
+        vdk_debug::warning("Error creando luz, no hay valor de diffuseColor. Usando valor predeterminado.");
+    }
 
     // Obtener specularColor (struct RGBColor)
     auto iteratorSpecularColor = map.find("specularColor");
@@ -126,10 +123,10 @@ void LightComponent::initSerializedFields(
         _specularColor.green = it->second.getCastedBasicValue<float>();
         it++;
         _specularColor.blue = it->second.getCastedBasicValue<float>();
-    } else
-        std::cerr
-            << "Error creando luz, no hay valor de specularColor. Usando valor predeterminado."
-            << std::endl;
+    }
+    else {
+        vdk_debug::warning("Error creando luz, no hay valor de specularColor. Usando valor predeterminado.");
+    }
 
     // Obtener parametros de spotlight (struct SpotLightParams). Solo si _lightType es LT_SPOTLIGHT
     if(_lightType == Ogre::Light::LightTypes::LT_SPOTLIGHT)
@@ -144,10 +141,11 @@ void LightComponent::initSerializedFields(
             _spotLightParams.outerAngle = it->second.getCastedBasicValue<float>();
             it++;
             _spotLightParams.falloff = it->second.getCastedBasicValue<float>();
-        } else
-            std::cerr << "Error creando luz, no hay valor de spotLightParams. Usando valor "
-                         "predeterminado."
-                      << std::endl;
+        }
+        else {
+            vdk_debug::warning("Error creando luz, no hay valor de spotLightParams. Usando valor "
+                "predeterminado.");
+        }
     }
 
     // Obtener parametros de rectLight (struct RectLightParams). Solo si _lightType es LT_RECTANGLE
@@ -161,10 +159,12 @@ void LightComponent::initSerializedFields(
             _rectLightParams.width = it->second.getCastedBasicValue<float>();
             it++;
             _rectLightParams.height = it->second.getCastedBasicValue<float>();
-        } else
-            std::cerr << "Error creando luz, no hay valor de rectLightParams. Usando valor "
-                         "predeterminado."
-                      << std::endl;
+        }
+        else {
+            vdk_debug::warning("Error creando luz, no hay valor de rectLightParams. Usando valor "
+                "predeterminado.");
+
+        }
     }
 
     _lightSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
@@ -201,9 +201,9 @@ void LightComponent::setAttenuation(LightAttenuation attenuation)
 
 void LightComponent::pointAt(vdk_Utils::Vektor3 dir)
 {
-    _direction->setX(dir.getX());
-    _direction->setY(dir.getY());
-    _direction->setZ(dir.getZ());
+    _direction.setX(dir.getX());
+    _direction.setY(dir.getY());
+    _direction.setZ(dir.getZ());
     refreshLight();
 }
 
@@ -259,14 +259,13 @@ void LightComponent::onDestroy()
 {
     if(_light)
     {
-        std::cout << "deleting light...\n";
+        //std::cout << "deleting light...\n";
         _lightSceneNode->detachObject(_light);
         _lightSceneNode->getParentSceneNode()->removeAndDestroyChild(_lightSceneNode);
         vdk_render::RenderManager::getInstance()->getSceneManager()->destroyLight(_light);
         _light = nullptr;
         _lightSceneNode = nullptr;
-        delete _direction;
-        std::cout << "light deleted\n";
+        //std::cout << "light deleted\n";
     }
 }
 
