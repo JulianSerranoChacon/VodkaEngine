@@ -21,5 +21,6 @@ var classvdk__physics_1_1RigidBody =
     [ "setBodyType", "d4/dc8/group__Fisica.html#gabd62e0f6de9657dcb193a5ca18390fd0", null ],
     [ "setMass", "d4/dc8/group__Fisica.html#ga139f2a0ac50e9561cfb542e0b9a8b1d6", null ],
     [ "setVelocity", "d4/dc8/group__Fisica.html#gaef96ddfadd73b1273d65fc8534cdc65e", null ],
+    [ "start", "d4/dc8/group__Fisica.html#ga5d5d9ebd12cd3a7d268bc98a3fc7bf97", null ],
     [ "update", "d4/dc8/group__Fisica.html#ga44137bb65de2396875934e48a6ee5099", null ]
 ];

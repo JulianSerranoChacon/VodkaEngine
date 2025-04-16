@@ -41,6 +41,7 @@ var group__Fisica =
       [ "setBodyType", "d4/dc8/group__Fisica.html#gabd62e0f6de9657dcb193a5ca18390fd0", null ],
       [ "setMass", "d4/dc8/group__Fisica.html#ga139f2a0ac50e9561cfb542e0b9a8b1d6", null ],
       [ "setVelocity", "d4/dc8/group__Fisica.html#gaef96ddfadd73b1273d65fc8534cdc65e", null ],
+      [ "start", "d4/dc8/group__Fisica.html#ga5d5d9ebd12cd3a7d268bc98a3fc7bf97", null ],
       [ "update", "d4/dc8/group__Fisica.html#ga44137bb65de2396875934e48a6ee5099", null ]
     ] ],
     [ "ShapeData", "dc/db3/structvdk__physics_1_1ShapeData.html", [
@@ -169,6 +170,7 @@ var group__Fisica =
     [ "vdk_physics::Collider::setTrigger", "d4/dc8/group__Fisica.html#gae7c28f1130a6e84e699ba2daaf8fbeb4", null ],
     [ "vdk_physics::RigidBody::setVelocity", "d4/dc8/group__Fisica.html#gaef96ddfadd73b1273d65fc8534cdc65e", null ],
     [ "vdk_physics::ShapeData::ShapeData", "d4/dc8/group__Fisica.html#gac530970351367f50f133d16844ce3a7e", null ],
+    [ "vdk_physics::RigidBody::start", "d4/dc8/group__Fisica.html#ga5d5d9ebd12cd3a7d268bc98a3fc7bf97", null ],
     [ "vdk_physics::toKaternion", "d4/dc8/group__Fisica.html#gaf20cb6815a1f74762fab2a3a6e9338c8", null ],
     [ "vdk_physics::toPxQuat", "d4/dc8/group__Fisica.html#ga39b3c4377cc1dd828b0590450e719856", null ],
     [ "vdk_physics::toPxVec", "d4/dc8/group__Fisica.html#ga3365496d4f9c85f3948efd9ca42e7785", null ],
