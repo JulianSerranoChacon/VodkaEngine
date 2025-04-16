@@ -243,7 +243,7 @@ void LightComponent::refreshLight()
     _light->setDiffuseColour(_diffuseColor.red, _diffuseColor.green, _diffuseColor.blue);
     _light->setSpecularColour(_specularColor.red, _specularColor.green, _specularColor.blue);
 
-    _lightSceneNode->lookAt(vdk_render::RenderManager::vektorToOgre(*_direction), Ogre::Node::TS_WORLD);
+    _lightSceneNode->lookAt(vdk_render::RenderManager::vektorToOgre(_direction), Ogre::Node::TS_WORLD);
 
     _light->setPowerScale(1.0f);
 
