@@ -12,7 +12,7 @@ namespace vdk_main {
 
 	void EngineLauncher::launchEngine()
 	{
-        vdk_main::EngineCore engineCore;
+        vdk_core::EngineCore engineCore;
 
         try
         {

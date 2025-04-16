@@ -29,7 +29,7 @@ namespace vdk_scene_loader {
 	class SceneCreator;
 }
 
-namespace vdk_main {
+namespace vdk_core {
 class EngineCore;
 }
 
@@ -469,7 +469,7 @@ private:
 	//para que pueda llamar a enable 
 	friend Component;
 	
-	friend vdk_main::EngineCore;
+	friend vdk_core::EngineCore;
 	
 public:
 

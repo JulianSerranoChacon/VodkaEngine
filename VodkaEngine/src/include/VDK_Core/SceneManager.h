@@ -16,7 +16,7 @@ class GameObject;
 }
 
 
-namespace vdk_main {
+namespace vdk_core {
 
 
 class EngineCore;

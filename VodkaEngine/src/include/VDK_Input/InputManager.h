@@ -31,7 +31,7 @@ namespace vdk_render
 class Window;
 }
 
-namespace vdk_main
+namespace vdk_core
 {
 class EngineCore;
 }
@@ -198,7 +198,7 @@ private:
      */
     vdk_render::Window *_currentWindow;
 
-    friend vdk_main::EngineCore;
+    friend vdk_core::EngineCore;
 };
 
 /**

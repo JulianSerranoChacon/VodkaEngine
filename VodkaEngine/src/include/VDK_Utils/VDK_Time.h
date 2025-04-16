@@ -9,7 +9,7 @@
 #endif
 
 
-namespace vdk_main
+namespace vdk_core
 {
 class EngineCore;
 }
@@ -64,7 +64,7 @@ private:
 
 
 	//para que el bucle principal asigne el deltaTime cada frame
-	friend vdk_main::EngineCore;
+	friend vdk_core::EngineCore;
 };
 
 

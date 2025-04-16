@@ -28,7 +28,7 @@ class PxMaterial;
 class PxShape;
 } // namespace physx
 
-namespace vdk_main
+namespace vdk_core
 {
 class EngineCore;
 }
@@ -144,7 +144,7 @@ private:
     bool _trigger = false;
 
     // puente seguramente tempolar
-    friend vdk_main::EngineCore;
+    friend vdk_core::EngineCore;
     friend vdk_physics::RigidBody;
 };
 

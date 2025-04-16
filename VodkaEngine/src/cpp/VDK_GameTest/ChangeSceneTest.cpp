@@ -30,7 +30,7 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
 
     if (minion != nullptr) {
 
-        vdk_main::SceneManager::setPersistent(minion);
+        vdk_core::SceneManager::setPersistent(minion);
     }
 
 
@@ -102,11 +102,11 @@ void ChangeSceneTest::changeScene(const vdk_input::Action::ActionContext& contex
 
         vdk_debug::log("C pulsado");
 
-        vdk_main::SceneManager::desactiveScene("SamuTest.lua");
-        vdk_main::SceneManager::activeScene("AdrianTest.lua");
+        vdk_core::SceneManager::desactiveScene("SamuTest.lua");
+        vdk_core::SceneManager::activeScene("AdrianTest.lua");
 
 
-        vdk_main::SceneManager::changeGameObjectScene(getGameObject());
+        vdk_core::SceneManager::changeGameObjectScene(getGameObject());
         changedScene = true;
 
     }

@@ -58,7 +58,7 @@ using std::string;
 
 
 
-namespace vdk_main
+namespace vdk_core
 {
 
 
@@ -1219,4 +1219,4 @@ void EngineCore::pollPhysicsEvents()
 #pragma endregion
 
 
-} // namespace vdk_main
+} // namespace vdk_core

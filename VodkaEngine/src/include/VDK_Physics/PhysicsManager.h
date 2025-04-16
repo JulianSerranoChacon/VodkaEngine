@@ -37,7 +37,7 @@ class PxScene;
 // class ContactReportCallback;
 } // namespace physx
 
-namespace vdk_main
+namespace vdk_core
 {
 class EngineCore;
 }
@@ -212,7 +212,7 @@ private:
     //Matriz de las capas de colision de dimension 32x32
     std::vector<uint32_t> _collisionLayersMatrix;
 
-    friend vdk_main::EngineCore;
+    friend vdk_core::EngineCore;
 
     //Filtro custom que usan los raycasts para las capas de colisiones
     CustomRaycastFilter _raycastFilter;

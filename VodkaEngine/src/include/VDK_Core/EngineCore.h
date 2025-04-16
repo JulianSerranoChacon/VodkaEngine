@@ -44,7 +44,7 @@ namespace vdk_EC {
 
 
 
-namespace vdk_main {
+namespace vdk_core {
 
 
 class Time;

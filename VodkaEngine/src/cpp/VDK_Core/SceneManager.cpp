@@ -1,7 +1,7 @@
 #include "SceneManager.h"
 #include "EngineCore.h"
 
-namespace vdk_main {
+namespace vdk_core {
 
 
 //inicializacion de la instancia del engine core, lo inicializamos en nullptr
@@ -10,7 +10,7 @@ EngineCore* SceneManager::_engineCore = nullptr;
 
 
 
-void vdk_main::SceneManager::setEngineCore(EngineCore* engineCore)
+void SceneManager::setEngineCore(EngineCore* engineCore)
 {
 	_engineCore = engineCore;
 }
