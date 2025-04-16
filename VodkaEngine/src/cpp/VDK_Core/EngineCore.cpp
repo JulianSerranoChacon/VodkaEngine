@@ -232,6 +232,9 @@ void EngineCore::loadFirstScene()
 	_persistentScene->_name = std::nullopt;
 
 	//TODO: agregar escena de fisicas a _persistentScene
+	//vdk_physics::PhysicsManager::getInstance()->createPhysicScene(_persistentScene->_name.value());
+
+
 
 
 	//CREAR LA ESCENA DE PREFABS
@@ -260,7 +263,6 @@ void EngineCore::loadFirstScene()
 	delete sceneCreator;
 
 
-	//TODO: memory leak 
 	Scene::setPrefabsScene(prefabsScene);
 
 	try {
@@ -439,7 +441,6 @@ void EngineCore::loadScene(const std::string& sceneName)
 			return;
 		}
 	
-		//TODO: cambiar SceneCreator para que no necesite la ruta de prefabs
 		//TODO: gestion de errores si no se encuentran las rutas de escenas o prefabs
 	
 	
@@ -459,6 +460,10 @@ void EngineCore::loadScene(const std::string& sceneName)
 	
 		//llamamos al initSerialized fields de los componentes
 		sceneCreator->initializeScene();
+
+		//despues de inicializar las referencias, reasignamos los UIDs de la escena, para que no colisionen con los de escenas anteriores
+		sceneCreator->setUIDs();
+
 	
 		//borramos el scene creator
 		delete sceneCreator;

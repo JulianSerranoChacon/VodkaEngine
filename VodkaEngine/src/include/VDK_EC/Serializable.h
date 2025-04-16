@@ -33,6 +33,8 @@ protected:
 	* @brief metodo que inicializa todos los campos serializados
 	* 
 	* El usario debe implementar este metodo en cada componente que necesite tener datos serializados
+	* Este metodo esta pensado para solo asignar valores de campos serializados, no se debe llamar a funciones como
+	* instantiate, destroy, o cambiar objetos de escena, si se hace puede causar errores o comportamiento inesperado
 	* 
 	* @param map Mapa (nombreVariable/SerializedObject) con los datos para inizializar cada atributo de la clase
 	*/
