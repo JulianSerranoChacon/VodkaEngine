@@ -7,8 +7,6 @@
 
 #include "SerializedObject.h"
 
-
-#include <type_traits>
 #include <stdexcept>
 //#include "../VDK_Utils/checkML.h"
 

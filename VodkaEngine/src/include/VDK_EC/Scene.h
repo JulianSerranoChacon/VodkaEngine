@@ -7,8 +7,6 @@
 #include "Defs.h"
 
 
-//para el orden in layer
-#include <map>
 
 //para las listas de componentes
 #include <unordered_map>

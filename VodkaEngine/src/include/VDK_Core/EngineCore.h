@@ -2,24 +2,22 @@
 #ifndef ENGINE_CORE_H
 #define ENGINE_CORE_H
 
-
+//includes de tads necesarios
 #include <string>
 #include <unordered_map>
+#include <set>
+#include <optional>
 
 
 //para la dll del juego
 #include <Windows.h>
 
-
-
-#include <VDK_EC/ComponentFactory.h>
-#include <VDK_EC/Scene.h>
-//#include <VDK_Utils/checkML.h>
-
-#include <optional>
-
-
+//definiciones como uid_t
 #include "VDK_EC/Defs.h"
+
+
+
+//#include <VDK_Utils/checkML.h>
 
 
 namespace vdk_scene_loader {
@@ -36,6 +34,14 @@ namespace vdk_main {
 
 	class EngineLauncher;
 }
+
+namespace vdk_EC {
+
+	class ComponentFactory;
+	class Scene;
+	class GameObject;
+}
+
 
 
 namespace vdk_main {
