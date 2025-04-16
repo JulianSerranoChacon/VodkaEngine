@@ -52,7 +52,6 @@ inline void error(const std::string &msg,
               << msg << "\n";
 }
 
-    void helloBro();
 
 } // namespace vdk_debug
 

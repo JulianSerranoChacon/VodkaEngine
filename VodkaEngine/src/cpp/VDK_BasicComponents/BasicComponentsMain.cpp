@@ -1,7 +1,6 @@
 #include "BasicComponentsMain.h"
 
 #include "VDK_EC/ComponentFactory.h"
-#include "VDK_EC/EC_Main.h"
 #include "RigidBody.h"
 #include "Collider.h"
 #include <iostream>
@@ -19,10 +18,6 @@
 
 namespace vdk_basic_components
 {
-    void helloBasicComponents()
-    {
-        vdk_debug::log("Hello from BasicComponents module !!!");
-    }
 
     void registerEngineComponents()
     {

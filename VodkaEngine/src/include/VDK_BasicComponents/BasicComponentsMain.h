@@ -16,9 +16,6 @@
 
 namespace vdk_basic_components {
 
-	VDK_API void helloBasicComponents();
-
-
     /**
     * @brief esta funcion se encarga de registrar todos los componentes basicos del motor
     */
