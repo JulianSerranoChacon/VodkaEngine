@@ -218,6 +218,25 @@ private:
     CustomRaycastFilter _raycastFilter;
 
 };
+
+inline physx::PxVec3 toPxVec(const vdk_Utils::Vektor3& vec)
+{
+    return physx::PxVec3(vec.getX(), vec.getY(), vec.getZ());
+}
+
+inline physx::PxQuat toPxQuat(const vdk_Utils::Katernion& quat) {
+    return   physx::PxQuat(quat.getX(), quat.getY(), quat.getZ(), quat.getW());
+}
+
+inline vdk_Utils::Vektor3 toVektor(const physx::PxVec3& vec)
+{
+    return vdk_Utils::Vektor3(vec.x, vec.y, vec.z);
+}
+
+inline vdk_Utils::Katernion toKaternion(const physx::PxQuat& quat) {
+    return vdk_Utils::Katernion(quat.w, quat.x, quat.y, quat.z);
+}
+
 } // namespace vdk_physics
 
 #endif
