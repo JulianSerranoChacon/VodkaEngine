@@ -50,7 +50,7 @@ var searchData=
   ['shapetype_47',['ShapeType',['../d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345',1,'vdk_physics']]],
   ['shoot_48',['Shoot',['../d0/da4/classPlayerShoot.html#a73aae569b3e16f87d83f63ac145ec672',1,'PlayerShoot']]],
   ['sinbadtestdance_49',['SinbadTestDance',['../db/d5e/classSinbadTestDance.html',1,'']]],
-  ['soundemitter_50',['SoundEmitter',['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a61f498053802bc83421c65d03e2dda46',1,'vdk_basic_components::SoundEmitter::SoundEmitter()'],['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html',1,'SoundEmitter']]],
+  ['soundemitter_50',['SoundEmitter',['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a319e140ddcbd72e2b60aed4e61e8d792',1,'vdk_basic_components::SoundEmitter::SoundEmitter()=default'],['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a4ed149649c591c3efec00e123af4a22d',1,'vdk_basic_components::SoundEmitter::SoundEmitter(const SoundEmitter &amp;other)'],['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html',1,'SoundEmitter']]],
   ['soundmanager_51',['SoundManager',['../d1/ddb/classvdk__sound_1_1SoundManager.html',1,'vdk_sound']]],
   ['soundmode_52',['SOUNDMODE',['../d3/d43/namespacevdk__sound.html#a0dcc5cf82a1e97da0be87e0fc9de9bce',1,'vdk_sound']]],
   ['sphere_53',['SPHERE',['../d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a6f7cea7381e843e2ee0338b4a92b0d43',1,'vdk_physics']]],

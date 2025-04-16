@@ -1,6 +1,7 @@
 var classvdk__basic__components_1_1SoundEmitter =
 [
-    [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a61f498053802bc83421c65d03e2dda46", null ],
+    [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a319e140ddcbd72e2b60aed4e61e8d792", null ],
+    [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a4ed149649c591c3efec00e123af4a22d", null ],
     [ "awake", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a576175f76e03f3500424c9cf5e319bf4", null ],
     [ "clone", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0", null ],
     [ "getVolume", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#abc34138b4a6abf14269a6a34e901a5c8", null ],
