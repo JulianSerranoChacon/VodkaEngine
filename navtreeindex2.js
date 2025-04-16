@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"db/d8e/classvdk__input_1_1Action.html#adb873ce4bb4de87dd6f5e35cdaa01398":[5,0,3,0,6],
+"db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b":[5,0,3,0,12],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html":[5,0,2,0,0],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#a09eda862da843825d1849dd63af36a2a":[5,0,2,0,0,10],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#a0c40b80793a9ee940d1ff72062292683":[5,0,2,0,0,8],
@@ -43,14 +45,16 @@ var NAVTREEINDEX2 =
 "db/dde/classvdk__Utils_1_1BadLuaFormat.html#a4669f0e6d6a42b47eb6cda0e54543f6e":[5,0,9,0,0],
 "db/dde/classvdk__physics_1_1Collider.html":[3,0,4],
 "dc/d22/classvdk__basic__components_1_1AudioListener.html":[5,0,0,0],
-"dc/d22/classvdk__basic__components_1_1AudioListener.html#a2992e4007d8d98088d435881998a51b6":[5,0,0,0,5],
-"dc/d22/classvdk__basic__components_1_1AudioListener.html#a44137bb65de2396875934e48a6ee5099":[5,0,0,0,7],
-"dc/d22/classvdk__basic__components_1_1AudioListener.html#a576175f76e03f3500424c9cf5e319bf4":[5,0,0,0,0],
-"dc/d22/classvdk__basic__components_1_1AudioListener.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97":[5,0,0,0,6],
-"dc/d22/classvdk__basic__components_1_1AudioListener.html#a9e99e026448ac281010d0d8d1b4f4f64":[5,0,0,0,2],
-"dc/d22/classvdk__basic__components_1_1AudioListener.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0":[5,0,0,0,1],
-"dc/d22/classvdk__basic__components_1_1AudioListener.html#aee7be93617a6078496df31830d454990":[5,0,0,0,3],
-"dc/d22/classvdk__basic__components_1_1AudioListener.html#af041e206014834233cfef8eaa793530b":[5,0,0,0,4],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#a2992e4007d8d98088d435881998a51b6":[5,0,0,0,6],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#a44137bb65de2396875934e48a6ee5099":[5,0,0,0,9],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#a576175f76e03f3500424c9cf5e319bf4":[5,0,0,0,1],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97":[5,0,0,0,8],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#a9e99e026448ac281010d0d8d1b4f4f64":[5,0,0,0,3],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#ab4d890cbaa1fe626c3e774411bfd4848":[5,0,0,0,7],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0":[5,0,0,0,2],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#aee7be93617a6078496df31830d454990":[5,0,0,0,4],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#af041e206014834233cfef8eaa793530b":[5,0,0,0,5],
+"dc/d22/classvdk__basic__components_1_1AudioListener.html#af6b457daf825771634b1eb66eb70bc50":[5,0,0,0,0],
 "dc/db3/structvdk__physics_1_1ShapeData.html":[3,0,6],
 "dc/dde/structvdk__scene__loader_1_1SceneData.html":[5,0,7,3],
 "dc/dde/structvdk__scene__loader_1_1SceneData.html#a6840bcb8be7ccea3751568db49c8a97c":[5,0,7,3,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX2 =
 "index.html#autotoc_md27":[0,1,7,1],
 "index.html#autotoc_md29":[0,1,8],
 "index.html#autotoc_md3":[0,1],
-"index.html#autotoc_md30":[0,1,9],
-"index.html#autotoc_md32":[0,2],
-"index.html#autotoc_md33":[0,3],
-"index.html#autotoc_md4":[0,1,0],
-"index.html#autotoc_md5":[0,1,0,0]
+"index.html#autotoc_md30":[0,1,9]
 };

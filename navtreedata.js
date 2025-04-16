@@ -166,9 +166,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a57cec4137b614c87cb4e24a3d003a3e0",
-"db/da8/classvdk__EC_1_1Component_1_1Reference.html",
-"index.html#autotoc_md7"
+"d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a02129bb861061d1a052c592e2dc6b383",
+"db/d8e/classvdk__input_1_1Action.html#adb873ce4bb4de87dd6f5e35cdaa01398",
+"index.html#autotoc_md32"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';

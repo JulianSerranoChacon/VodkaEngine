@@ -1,5 +1,6 @@
 var classvdk__basic__components_1_1SoundEmitter =
 [
+    [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a61f498053802bc83421c65d03e2dda46", null ],
     [ "awake", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a576175f76e03f3500424c9cf5e319bf4", null ],
     [ "clone", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0", null ],
     [ "getVolume", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#abc34138b4a6abf14269a6a34e901a5c8", null ],
@@ -7,6 +8,7 @@ var classvdk__basic__components_1_1SoundEmitter =
     [ "onDestroy", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#aee7be93617a6078496df31830d454990", null ],
     [ "onDisable", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#af041e206014834233cfef8eaa793530b", null ],
     [ "onEnable", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a2992e4007d8d98088d435881998a51b6", null ],
+    [ "onSceneChange", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#ab4d890cbaa1fe626c3e774411bfd4848", null ],
     [ "pause", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a3f845b19504701119f67b047f409527b", null ],
     [ "play", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a6d58098c6cf63c241ed03bc797256bb1", null ],
     [ "setVolume", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html#a35c7533999826a3706e97f99442d4c7e", null ],
