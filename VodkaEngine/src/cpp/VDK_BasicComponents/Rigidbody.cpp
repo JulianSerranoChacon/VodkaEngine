@@ -1,4 +1,5 @@
 #include "RigidBody.h"
+#include <cassert>
 
 #include <PxPhysics.h>
 #include <PxRigidActor.h>
@@ -10,8 +11,7 @@
 #include "Collider.h"
 #include "VDK_Debug/DebugMain.h"
 #include "Vektor.h"
-
-#include <cassert>
+#include "VDK_Utils/VdkException.h"
 
 vdk_physics::RigidBody::RigidBody() : Component()
 {
@@ -28,19 +28,20 @@ vdk_physics::RigidBody::~RigidBody()
 
 void vdk_physics::RigidBody::awake()
 {
-	createRigidBody(_bodyType, mass, useDamping, damping);
+	try {
+		createRigidBody(_bodyType, mass, useDamping, damping);
+	}
+	catch (...) {
+		throw;
+	}
+}
+
+void vdk_physics::RigidBody::start()
+{
 }
 
 void vdk_physics::RigidBody::update()
 {
-	physx::PxVec3 v = _mActor->getGlobalPose().p;
-	//vdk_debug::log( "x: " + std::to_string( v.x ) +
-	//				" y: " + std::to_string( v.y ) +
-	//				" z: " + std::to_string( v.z ));
-	//physx::PxQuat r = _mActor->getGlobalPose().q;
-	//vdk_debug::log("Rx: " + std::to_string(r.x) +
-	//	" Ry: " + std::to_string(r.y) +
-	//	" Rz: " + std::to_string(r.z));
 }
 
 void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD)
@@ -49,14 +50,23 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 
 	//TODO assert
 	assert( getGameObject()->hasComponent<vdk_physics::Collider>() && "Un RigidBody debe tener un Collider para funcionar" );
+	
+	if (getGameObject()->hasComponent<vdk_physics::Collider>()) {
+		throw vdk_Utils::VdkException("Un RigidBody debe tener un Collider para funcionar");
+	}
 
 
+
+	vdk_physics::Collider* coll = getComponent<vdk_physics::Collider>();
+
+	if (coll->_mActor == nullptr) {
+		coll->createCollider(coll->_mShapeData,coll->_mMaterialData,coll->isTrigger(),coll->_mLayer);
+	}
 
 	switch (type) {
 	case RigidBodyType::DYNAMIC: {
-		phMan->setDynamicBody( getGameObject()->getComponent<vdk_physics::Collider>()->_mActor );
-		_mActor = getGameObject()->getComponent<vdk_physics::Collider>()->_mActor;
-
+		phMan->setDynamicBody( coll->_mActor );
+		_mActor = coll->_mActor;
 		setMass(mass);
 		physx::PxRigidBodyExt::updateMassAndInertia( *static_cast<physx::PxRigidDynamic*>(_mActor), 0.15 );
 		static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
@@ -73,8 +83,8 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 		break;
 	}
 	case RigidBodyType::STATIC: {
-		phMan->setStaticBody( getGameObject()->getComponent<vdk_physics::Collider>()->_mActor );
-		_mActor = getGameObject()->getComponent<vdk_physics::Collider>()->_mActor;
+		phMan->setStaticBody( coll->_mActor );
+		_mActor = coll->_mActor;
 		break;
 	}
 	}
