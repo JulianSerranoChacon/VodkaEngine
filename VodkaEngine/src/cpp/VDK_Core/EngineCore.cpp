@@ -514,14 +514,14 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
         //en cualquier caso, inicializamos los componentes e insertamos la escena 
 		
 
+        //agregamos la escena a la lista de escenas que tienen que ser activadas
+        _toActiveScenes.insert({ newScene });
+
 
         //llamar al awake/start/onEnable de todos los componentes de la escena
         awakeComponentsInScene(newScene);
         startComponentsInScene(newScene);
         enableComponentsInScene(newScene);
-
-        //agregamos la escena a la lista de escenas que tienen que ser activadas
-        _toActiveScenes.insert({ newScene });
 
     }
     else { // si la escena no estaba cargada 

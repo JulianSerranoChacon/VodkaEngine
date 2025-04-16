@@ -59,7 +59,9 @@ void RenderObject::update()
         Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
         _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);
         
-        _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
+        //settear la rotacion
+        Ogre::Quaternion rotationQuat = vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation());
+        _node->setOrientation(rotationQuat);
     }
 
     double deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
