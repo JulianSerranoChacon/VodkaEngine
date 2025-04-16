@@ -2,7 +2,7 @@ var searchData=
 [
   ['action_0',['Action',['../db/d8e/classvdk__input_1_1Action.html#a83286e38e1455c58fbc8a1d6f634dd1a',1,'vdk_input::Action']]],
   ['actionmap_1',['ActionMap',['../df/d80/classvdk__input_1_1ActionMap.html#a9176ecc5cc756d62e59089552e03c719',1,'vdk_input::ActionMap']]],
-  ['activescene_2',['activeScene',['../de/de1/classvdk__main_1_1SceneManager.html#a4fbdbfea2d5d6b6d78d84270684db8f7',1,'vdk_main::SceneManager']]],
+  ['activescene_2',['activeScene',['../da/d65/classvdk__core_1_1SceneManager.html#a4fbdbfea2d5d6b6d78d84270684db8f7',1,'vdk_core::SceneManager']]],
   ['addaction_3',['addAction',['../df/d80/classvdk__input_1_1ActionMap.html#a3568c0488bc2b35b349e20778e4e758b',1,'vdk_input::ActionMap::addAction()'],['../da/d0a/classvdk__input_1_1InputManager.html#aeda61530565721a16a5c90c474a7ae81',1,'vdk_input::InputManager::addAction()']]],
   ['addchannelgroup_4',['addChannelGroup',['../d1/ddb/classvdk__sound_1_1SoundManager.html#a98ebcc209d17277f5384c4961dabdaf3',1,'vdk_sound::SoundManager']]],
   ['addchild_5',['addChild',['../d0/d5b/classvdk__EC_1_1Transform.html#a94c798b93ad113ca1d4fee4b7a15b7f8',1,'vdk_EC::Transform']]],

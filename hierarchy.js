@@ -7,7 +7,8 @@ var hierarchy =
     [ "CollisionData", "d3/dad/structvdk__physics_1_1CollisionData.html", null ],
     [ "ComponentData", "db/d3d/structvdk__scene__loader_1_1ComponentData.html", null ],
     [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", null ],
-    [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", null ],
+    [ "EngineCore", "d6/d86/classvdk__core_1_1EngineCore.html", null ],
+    [ "EngineLauncher", "dd/dbc/classvdk__main_1_1EngineLauncher.html", null ],
     [ "GameObjectData", "d8/de4/structvdk__scene__loader_1_1GameObjectData.html", null ],
     [ "Action::HashFunction", "d4/dbc/structvdk__input_1_1Action_1_1HashFunction.html", null ],
     [ "InputManager", "da/d0a/classvdk__input_1_1InputManager.html", null ],
@@ -42,7 +43,7 @@ var hierarchy =
     [ "Scene", "df/d75/classvdk__EC_1_1Scene.html", null ],
     [ "SceneCreator", "dc/df0/classvdk__scene__loader_1_1SceneCreator.html", null ],
     [ "SceneData", "dc/dde/structvdk__scene__loader_1_1SceneData.html", null ],
-    [ "SceneManager", "de/de1/classvdk__main_1_1SceneManager.html", null ],
+    [ "SceneManager", "da/d65/classvdk__core_1_1SceneManager.html", null ],
     [ "Serializable", "d7/d94/classvdk__EC_1_1Serializable.html", [
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", [
         [ "ChangeSceneTest", "de/d11/classChangeSceneTest.html", null ],

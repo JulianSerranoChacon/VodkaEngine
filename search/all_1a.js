@@ -5,7 +5,7 @@ var searchData=
   ['_7echangescenetest_2',['~ChangeSceneTest',['../de/d11/classChangeSceneTest.html#abe26e9ad87be2adf4e04c7bb99933df4',1,'ChangeSceneTest']]],
   ['_7ecollider_3',['~Collider',['../d4/dc8/group__Fisica.html#ga2157c20f8393a453f67284352b32ab8e',1,'vdk_physics::Collider']]],
   ['_7ecomponent_4',['~Component',['../d1/d2e/classvdk__EC_1_1Component.html#a0df822d4b95a18b1df2529896638daeb',1,'vdk_EC::Component']]],
-  ['_7eenginecore_5',['~EngineCore',['../d4/d8b/classvdk__main_1_1EngineCore.html#afec06f39b762551d565bdc42dd520222',1,'vdk_main::EngineCore']]],
+  ['_7eenginelauncher_5',['~EngineLauncher',['../dd/dbc/classvdk__main_1_1EngineLauncher.html#ade4daad4382b222868c9da4a96558c92',1,'vdk_main::EngineLauncher']]],
   ['_7erenderobject_6',['~RenderObject',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#aff16a4e7803b4bef6cc2c78cd0ac9cfd',1,'vdk_basic_components::RenderObject']]],
   ['_7erigidbody_7',['~RigidBody',['../d4/dc8/group__Fisica.html#gadc72913bb4b23bc6043605df6218c41a',1,'vdk_physics::RigidBody']]],
   ['_7escenecreator_8',['~SceneCreator',['../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#aaa85a7f21c00ac4a4e005c4988172bcd',1,'vdk_scene_loader::SceneCreator']]],

@@ -3,7 +3,7 @@ var searchData=
   ['scene_0',['Scene',['../df/d75/classvdk__EC_1_1Scene.html',1,'vdk_EC']]],
   ['scenecreator_1',['SceneCreator',['../dc/df0/classvdk__scene__loader_1_1SceneCreator.html',1,'vdk_scene_loader']]],
   ['scenedata_2',['SceneData',['../dc/dde/structvdk__scene__loader_1_1SceneData.html',1,'vdk_scene_loader']]],
-  ['scenemanager_3',['SceneManager',['../de/de1/classvdk__main_1_1SceneManager.html',1,'vdk_main']]],
+  ['scenemanager_3',['SceneManager',['../da/d65/classvdk__core_1_1SceneManager.html',1,'vdk_core']]],
   ['serializable_4',['Serializable',['../d7/d94/classvdk__EC_1_1Serializable.html',1,'vdk_EC']]],
   ['serializedobject_5',['SerializedObject',['../db/dd4/classvdk__EC_1_1SerializedObject.html',1,'vdk_EC']]],
   ['serializerlua_6',['SerializerLua',['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html',1,'vdk_scene_loader']]],

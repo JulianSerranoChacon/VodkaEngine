@@ -5,7 +5,7 @@ var searchData=
   ['actioncalllist_2',['ActionCallList',['../db/d8e/classvdk__input_1_1Action.html#adb873ce4bb4de87dd6f5e35cdaa01398',1,'vdk_input::Action']]],
   ['actioncontext_3',['ActionContext',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html',1,'vdk_input::Action']]],
   ['actionmap_4',['ActionMap',['../df/d80/classvdk__input_1_1ActionMap.html#a9176ecc5cc756d62e59089552e03c719',1,'vdk_input::ActionMap::ActionMap()'],['../df/d80/classvdk__input_1_1ActionMap.html',1,'ActionMap']]],
-  ['activescene_5',['activeScene',['../de/de1/classvdk__main_1_1SceneManager.html#a4fbdbfea2d5d6b6d78d84270684db8f7',1,'vdk_main::SceneManager']]],
+  ['activescene_5',['activeScene',['../da/d65/classvdk__core_1_1SceneManager.html#a4fbdbfea2d5d6b6d78d84270684db8f7',1,'vdk_core::SceneManager']]],
   ['addaction_6',['addAction',['../da/d0a/classvdk__input_1_1InputManager.html#aeda61530565721a16a5c90c474a7ae81',1,'vdk_input::InputManager::addAction()'],['../df/d80/classvdk__input_1_1ActionMap.html#a3568c0488bc2b35b349e20778e4e758b',1,'vdk_input::ActionMap::addAction()']]],
   ['addchannelgroup_7',['addChannelGroup',['../d1/ddb/classvdk__sound_1_1SoundManager.html#a98ebcc209d17277f5384c4961dabdaf3',1,'vdk_sound::SoundManager']]],
   ['addchild_8',['addChild',['../d0/d5b/classvdk__EC_1_1Transform.html#a94c798b93ad113ca1d4fee4b7a15b7f8',1,'vdk_EC::Transform']]],

@@ -1,7 +1,7 @@
 var group__Fisica =
 [
     [ "physx", "d9/d9d/namespacephysx.html", null ],
-    [ "vdk_main", "d4/d39/namespacevdk__main.html", null ],
+    [ "vdk_core", "d5/d66/namespacevdk__core.html", null ],
     [ "vdk_physics", "dd/d2d/namespacevdk__physics.html", null ],
     [ "vdk_Utils", "d6/df8/namespacevdk__Utils.html", null ],
     [ "Collider", "db/dde/classvdk__physics_1_1Collider.html", [

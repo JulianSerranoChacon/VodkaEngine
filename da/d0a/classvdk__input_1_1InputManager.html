@@ -109,9 +109,6 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a09c6333fd293240b2a7b6d556c4e1d7a"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a09c6333fd293240b2a7b6d556c4e1d7a">getQuit</a> ()</td></tr>
 <tr class="memdesc:a09c6333fd293240b2a7b6d556c4e1d7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">indica si se ha llamado al evento de cerrar la ventana  <br /></td></tr>
 <tr class="separator:a09c6333fd293240b2a7b6d556c4e1d7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac5c54df7ed3b930268c8d7752c101725"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#ac5c54df7ed3b930268c8d7752c101725">update</a> ()</td></tr>
-<tr class="memdesc:ac5c54df7ed3b930268c8d7752c101725"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el sistema de input.  <br /></td></tr>
-<tr class="separator:ac5c54df7ed3b930268c8d7752c101725"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab62772b0ab6fa395b96b7ba7d5988271"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a> (SDL_Scancode key, const std::string &amp;name)</td></tr>
 <tr class="memdesc:ab62772b0ab6fa395b96b7ba7d5988271"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enlaza una accion a una tecla indicado por key.  <br /></td></tr>
 <tr class="separator:ab62772b0ab6fa395b96b7ba7d5988271"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -144,12 +141,6 @@ Métodos públicos</h2></td></tr>
 Métodos públicos estáticos</h2></td></tr>
 <tr class="memitem:aaca81bb89a566c857472822060188ae2"><td class="memItemLeft" align="right" valign="top">static VDK_API <a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html">vdk_input::InputManager</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#aaca81bb89a566c857472822060188ae2">getInstance</a> ()</td></tr>
 <tr class="separator:aaca81bb89a566c857472822060188ae2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4836c91c2ccf262adc53fa934c8ae318"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a4836c91c2ccf262adc53fa934c8ae318">init</a> (<a class="el" href="../../d1/df0/classvdk__render_1_1Window.html">vdk_render::Window</a> *win)</td></tr>
-<tr class="memdesc:a4836c91c2ccf262adc53fa934c8ae318"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el sistema de Input.  <br /></td></tr>
-<tr class="separator:a4836c91c2ccf262adc53fa934c8ae318"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5ae591df94fc66ccb85cbb6565368bca"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a5ae591df94fc66ccb85cbb6565368bca">close</a> ()</td></tr>
-<tr class="memdesc:a5ae591df94fc66ccb85cbb6565368bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cierra el sistema de Input.  <br /></td></tr>
-<tr class="separator:a5ae591df94fc66ccb85cbb6565368bca"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Clase encargada de gestionar todos los eventos de input. </p>
@@ -417,33 +408,6 @@ Métodos públicos estáticos</h2></td></tr>
 
 </div>
 </div>
-<a id="a5ae591df94fc66ccb85cbb6565368bca" name="a5ae591df94fc66ccb85cbb6565368bca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5ae591df94fc66ccb85cbb6565368bca">&#9670;&#160;</a></span>close()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void close </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Cierra el sistema de Input. </p>
-
-</div>
-</div>
 <a id="aaca81bb89a566c857472822060188ae2" name="aaca81bb89a566c857472822060188ae2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaca81bb89a566c857472822060188ae2">&#9670;&#160;</a></span>getInstance()</h2>
 
@@ -494,40 +458,6 @@ Métodos públicos estáticos</h2></td></tr>
 
 <p>indica si se ha llamado al evento de cerrar la ventana </p>
 <dl class="section return"><dt>Devuelve</dt><dd>true si se quiere cerrar el juego </dd></dl>
-
-</div>
-</div>
-<a id="a4836c91c2ccf262adc53fa934c8ae318" name="a4836c91c2ccf262adc53fa934c8ae318"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4836c91c2ccf262adc53fa934c8ae318">&#9670;&#160;</a></span>init()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void init </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d1/df0/classvdk__render_1_1Window.html">vdk_render::Window</a> *&#160;</td>
-          <td class="paramname"><em>win</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Inicializa el sistema de Input. </p>
-<p>El sistema de input necesita que exista al menos una ventana para poder inicializarse </p><dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">win</td><td>Puntero a Window que observar </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>
@@ -630,26 +560,6 @@ Métodos públicos estáticos</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
-
-</div>
-</div>
-<a id="ac5c54df7ed3b930268c8d7752c101725" name="ac5c54df7ed3b930268c8d7752c101725"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac5c54df7ed3b930268c8d7752c101725">&#9670;&#160;</a></span>update()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void update </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Actualiza el sistema de input. </p>
-<p>Consume todos los eventos de input de la cola y actualiza las acciones del mapa de acciones que tiene asociado </p>
 
 </div>
 </div>

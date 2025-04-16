@@ -12,6 +12,10 @@ var annotated_dup =
       [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", "d1/da1/classvdk__basic__components_1_1SoundEmitter" ],
       [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ]
     ] ],
+    [ "vdk_core", "d5/d66/namespacevdk__core.html", [
+      [ "EngineCore", "d6/d86/classvdk__core_1_1EngineCore.html", null ],
+      [ "SceneManager", "da/d65/classvdk__core_1_1SceneManager.html", "da/d65/classvdk__core_1_1SceneManager" ]
+    ] ],
     [ "vdk_EC", "d9/de8/namespacevdk__EC.html", [
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", "d1/d2e/classvdk__EC_1_1Component" ],
       [ "ComponentFactory", "d2/d39/classvdk__EC_1_1ComponentFactory.html", "d2/d39/classvdk__EC_1_1ComponentFactory" ],
@@ -29,8 +33,7 @@ var annotated_dup =
       [ "InputManager", "da/d0a/classvdk__input_1_1InputManager.html", "da/d0a/classvdk__input_1_1InputManager" ]
     ] ],
     [ "vdk_main", "d4/d39/namespacevdk__main.html", [
-      [ "EngineCore", "d4/d8b/classvdk__main_1_1EngineCore.html", "d4/d8b/classvdk__main_1_1EngineCore" ],
-      [ "SceneManager", "de/de1/classvdk__main_1_1SceneManager.html", "de/de1/classvdk__main_1_1SceneManager" ]
+      [ "EngineLauncher", "dd/dbc/classvdk__main_1_1EngineLauncher.html", "dd/dbc/classvdk__main_1_1EngineLauncher" ]
     ] ],
     [ "vdk_physics", "dd/d2d/namespacevdk__physics.html", [
       [ "Collider", "db/dde/classvdk__physics_1_1Collider.html", "db/dde/classvdk__physics_1_1Collider" ],
