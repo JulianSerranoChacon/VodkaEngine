@@ -55,20 +55,10 @@ VDK_API class InputManager
 {
 
 public:
+
+
     VDK_API static vdk_input::InputManager *getInstance();
 
-    /**
-     * @brief Inicializa el sistema de Input
-     *
-     * El sistema de input necesita que exista al menos una ventana para poder inicializarse
-     * @param win Puntero a Window que observar
-     */
-    VDK_API static void init(vdk_render::Window *win);
-
-    /**
-     * @brief Cierra el sistema de Input
-     */
-    VDK_API static void close();
 
     /**
      * @brief indica si se ha llamado al evento de cerrar la ventana
@@ -76,14 +66,6 @@ public:
      */
     VDK_API inline bool getQuit() { return _quit; };
 
-    /**
-     * @brief Actualiza el sistema de input
-     *
-     * Consume todos los eventos de input de la cola y actualiza las acciones del mapa de acciones
-     * que tiene asociado
-     *
-     */
-    VDK_API void update();
 
 
     /**
@@ -165,6 +147,33 @@ public:
                                                SDL_Scancode left, SDL_Scancode right);
 
 private:
+
+
+    /**
+     * @brief Inicializa el sistema de Input
+     *
+     * El sistema de input necesita que exista al menos una ventana para poder inicializarse
+     * @param win Puntero a Window que observar
+     */
+    VDK_API static void init(vdk_render::Window* win);
+
+    /**
+     * @brief Cierra el sistema de Input
+     */
+    VDK_API static void close();
+
+
+    /**
+     * @brief Actualiza el sistema de input
+     *
+     * Consume todos los eventos de input de la cola y actualiza las acciones del mapa de acciones
+     * que tiene asociado
+     *
+     */
+    VDK_API void update();
+
+
+
     /**
      * @brief Devuelve un puntero a Action si existe una registrada con ese nombre
      * si no devuelve nullptr
@@ -175,6 +184,9 @@ private:
 
     InputManager() = default;
     ~InputManager() = default;
+
+
+
 
     static vdk_input::InputManager *_instance;
 
@@ -198,6 +210,10 @@ private:
      */
     vdk_render::Window *_currentWindow;
 
+
+    //CLASES FRIEND
+
+    //para que solo EngineCore puede llamar a init,close y update, y el usuario no pueda hacerlo
     friend vdk_core::EngineCore;
 };
 

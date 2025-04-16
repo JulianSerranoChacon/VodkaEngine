@@ -23,6 +23,13 @@ typedef enum FMOD_RESULT;
 typedef struct FMOD_VECTOR;
 
 
+namespace vdk_core {
+
+class EngineCore;
+
+}
+
+
 namespace FMOD{
 
 class System;
@@ -66,7 +73,7 @@ namespace vdk_sound {
      */
     VDK_API class SoundManager{
 
-    public:
+    private:
 
         // METODOS BASICOS DE CLASE
 
@@ -81,16 +88,22 @@ namespace vdk_sound {
          */
         VDK_API static void close();
 
+
+        /**
+        * @brief Metodo necesario para actualizar el audio en cada tick     
+        */
+        VDK_API void update();
+
+
+    public:
+
+
         /**
          * @brief crea la instancia y los recursos que necesite el singleton
          */
         VDK_API static SoundManager *getInstance();
 
-        /**
-         * @brief
-         Metodo necesario para actualizar el audio en cada tick         */
-        VDK_API void update();
-
+    
 
 
         // METODOS DE SONIDOS
@@ -222,6 +235,13 @@ namespace vdk_sound {
         std::vector<FMOD::ChannelGroup*> _channelGroupList;
 
         std::vector<bool> _listeners;
+
+
+        //CLASES FRIEND
+
+        //para que solo EngineCore puede llamar a init,close y update, y el usuario no pueda hacerlo
+        friend vdk_core::EngineCore;
+
     };
 
 }
