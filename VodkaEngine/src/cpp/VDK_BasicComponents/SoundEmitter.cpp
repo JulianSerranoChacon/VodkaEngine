@@ -9,6 +9,21 @@
 
 #include <VDK_EC/Transform.h>
 
+vdk_basic_components::SoundEmitter::SoundEmitter(const SoundEmitter& other) {
+    _soundPath = other._soundPath;
+    _soundID = other._soundID;
+    _minDistance = other._minDistance;
+    _maxDistance = other._maxDistance;
+    _soundGroup = other._soundGroup;
+    _paused = other._paused;
+    _loop = other._loop;
+    _playOnAwake = other._loop;
+    _lastPos = other._lastPos;
+}
+
+void vdk_basic_components::SoundEmitter::onSceneChange(const vdk_EC::Scene* scene)
+{
+}
 
 void vdk_basic_components::SoundEmitter::awake()
 {
