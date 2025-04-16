@@ -116,9 +116,16 @@ Diagrama de herencias de CameraComponent</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 M茅todos p煤blicos</h2></td></tr>
+<tr class="memitem:a8c1e5f132f8e3d4e475918ea860fb806"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#a8c1e5f132f8e3d4e475918ea860fb806">CameraComponent</a> ()=default</td></tr>
+<tr class="separator:a8c1e5f132f8e3d4e475918ea860fb806"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac15d21987318aba099d9bb9479f7cb7a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#ac15d21987318aba099d9bb9479f7cb7a">CameraComponent</a> (const <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html">CameraComponent</a> &amp;other)</td></tr>
+<tr class="separator:ac15d21987318aba099d9bb9479f7cb7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0">clone</a> () const override</td></tr>
 <tr class="memdesc:ab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo virtual para hacer clonaciones de los componentes,  <br /></td></tr>
 <tr class="separator:ab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4d890cbaa1fe626c3e774411bfd4848"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#ab4d890cbaa1fe626c3e774411bfd4848">onSceneChange</a> (const <a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> *scene) override</td></tr>
+<tr class="memdesc:ab4d890cbaa1fe626c3e774411bfd4848"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que se llama cuando un objeto cambia de escena, es llamado al final del frame  <br /></td></tr>
+<tr class="separator:ab4d890cbaa1fe626c3e774411bfd4848"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed95e9cb43fc205bee70aef5a643f717"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#aed95e9cb43fc205bee70aef5a643f717">changeFov</a> (int newFov)</td></tr>
 <tr class="separator:aed95e9cb43fc205bee70aef5a643f717"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9d76676cf5ba9a093aba140cb0e48387"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#a9d76676cf5ba9a093aba140cb0e48387">toggleLockMouse</a> ()</td></tr>
@@ -261,7 +268,51 @@ Otros miembros heredados</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripci贸n detallada</h2>
 <div class="textblock"><p>Componente que a馻de la c醡ara a la posici髇 del gameObject que esta asignado, va con transform. Puedes cambiar la direcci髇 de apuntado con lookAt. /* PLANTILLA CAMERA_COMPONENT className = "class vdk_basic_components::CameraComponent", isEnable = true, id = 1, initializationVariables = { { name = "nearClipDistance", value = 5, type0="int"}, { name = "farClipDistance", value = 999999, type0="int"}, { name = "fov", value = 90, type0="int"} }. </p>
-</div><h2 class="groupheader">Documentaci贸n de las funciones miembro</h2>
+</div><h2 class="groupheader">Documentaci贸n del constructor y destructor</h2>
+<a id="a8c1e5f132f8e3d4e475918ea860fb806" name="a8c1e5f132f8e3d4e475918ea860fb806"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c1e5f132f8e3d4e475918ea860fb806">&#9670;&#160;</a></span>CameraComponent() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html">CameraComponent</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac15d21987318aba099d9bb9479f7cb7a" name="ac15d21987318aba099d9bb9479f7cb7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac15d21987318aba099d9bb9479f7cb7a">&#9670;&#160;</a></span>CameraComponent() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html">CameraComponent</a> </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html">CameraComponent</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Documentaci贸n de las funciones miembro</h2>
 <a id="a576175f76e03f3500424c9cf5e319bf4" name="a576175f76e03f3500424c9cf5e319bf4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a576175f76e03f3500424c9cf5e319bf4">&#9670;&#160;</a></span>awake()</h2>
 
@@ -404,6 +455,36 @@ Otros miembros heredados</h2></td></tr>
 <dl class="section note"><dt>Nota</dt><dd>no se recomienda llamar a <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0df3c52dc119b50ba73b9a92cb8adb1c" title="instancia una copia de un objeto , copiando todos sus componentes y toda su jerarquia">instantiate()</a> en este metodo , ya que puede tener un comportamiento inesperado a la hora de destruir las escenas. Los objetos que se instancien en el <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> que es llamado al destruir una escena, seran creados por el motor, y se llamara a su awake/start/enable , pero no se llamara a su <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni a <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, lo cual puede provocar memory leaks si el usuario usaba esos metodos para borrar recursos. Como norma general, mejor no instanciar objetos en <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, pero si es estrictamente necesario, instanciar objetos que no dependan de llamar a su propio <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni <a class="el" href="../../db/d27/classvdk__basic__components_1_1CameraComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> para liberar memoria </dd></dl>
 
 <p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff">Component</a>.</p>
+
+</div>
+</div>
+<a id="ab4d890cbaa1fe626c3e774411bfd4848" name="ab4d890cbaa1fe626c3e774411bfd4848"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4d890cbaa1fe626c3e774411bfd4848">&#9670;&#160;</a></span>onSceneChange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onSceneChange </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> *&#160;</td>
+          <td class="paramname"><em>newScene</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>metodo que se llama cuando un objeto cambia de escena, es llamado al final del frame </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a83170d1cb55880354bf7aa557a3ddcc2">Component</a>.</p>
 
 </div>
 </div>
