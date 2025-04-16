@@ -203,14 +203,14 @@ void vdk_physics::RigidBody::freezeMovement(bool freeze, vdk_physics::PhysicAxes
 	}
 }
 
-physx::PxVec3 vdk_physics::RigidBody::getVelocity()
+vdk_Utils::Vektor3 vdk_physics::RigidBody::getVelocity()
 {
-	return static_cast<physx::PxRigidDynamic*>(_mActor)->getLinearVelocity();
+	return vdk_physics::toVektor(static_cast<physx::PxRigidDynamic*>(_mActor)->getLinearVelocity());
 }
 
-physx::PxVec3 vdk_physics::RigidBody::getAngularVelocity()
+vdk_Utils::Vektor3 vdk_physics::RigidBody::getAngularVelocity()
 {
-	return static_cast<physx::PxRigidDynamic*>(_mActor)->getAngularVelocity();
+	return vdk_physics::toVektor(static_cast<physx::PxRigidDynamic*>(_mActor)->getAngularVelocity());
 }
 
 float vdk_physics::RigidBody::getMass()

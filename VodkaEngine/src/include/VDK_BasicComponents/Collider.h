@@ -5,7 +5,7 @@
 // incluir macros de exportacion/importacion
 #include <PxSimulationEventCallback.h>
 
-#include "Katernion.h"
+//#include "Katernion.h"
 #include "VDK_EC/Scene.h"
 #include "VDK_Physics/PhysicDefs.h"
 #include "Vektor.h"

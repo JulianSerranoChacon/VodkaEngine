@@ -223,47 +223,47 @@ void EngineCore::loadDll()
 
 void EngineCore::loadFirstScene()
 {
-	//asignar el engine core al scene manager
-	SceneManager::setEngineCore(this);
-
-
-	//creamos la escena _persistentScene
-	_persistentScene = new Scene();
-	_persistentScene->_name = std::nullopt;
-
-	//TODO: agregar escena de fisicas a _persistentScene
-
-
-	//CREAR LA ESCENA DE PREFABS
-
-	//TODO: gestion de errores si no se encuentran las rutas de prefabs
-
-	//obtener rutas de prefabs
-	string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
-	string prefabsSceneName = _configData["prefabsFileName"];
-
-	//crear un scene creator 
-	SceneCreator* sceneCreator = new SceneCreator(prefabsFile.c_str());
-
-	//creamos la escena
-	Scene* prefabsScene = sceneCreator->createScene();
-	prefabsScene->_name = prefabsSceneName;
-
-
-	vdk_physics::PhysicsManager::getInstance()->createPhysicScene(prefabsScene->_name.value());
-
-
-	//llamamos al initSerialized fields de los componentes
-	sceneCreator->initializeScene();
-
-	//borramos el scene creator
-	delete sceneCreator;
-
-
-	//TODO: memory leak 
-	Scene::setPrefabsScene(prefabsScene);
-
 	try {
+		//asignar el engine core al scene manager
+		SceneManager::setEngineCore(this);
+
+
+		//creamos la escena _persistentScene
+		_persistentScene = new Scene();
+		_persistentScene->_name = std::nullopt;
+
+		//TODO: agregar escena de fisicas a _persistentScene
+
+
+		//CREAR LA ESCENA DE PREFABS
+
+		//TODO: gestion de errores si no se encuentran las rutas de prefabs
+
+		//obtener rutas de prefabs
+		string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
+		string prefabsSceneName = _configData["prefabsFileName"];
+
+		//crear un scene creator 
+		SceneCreator* sceneCreator = new SceneCreator(prefabsFile.c_str());
+
+		//creamos la escena
+		Scene* prefabsScene = sceneCreator->createScene();
+		prefabsScene->_name = prefabsSceneName;
+
+
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(prefabsScene->_name.value());
+
+
+		//llamamos al initSerialized fields de los componentes
+		sceneCreator->initializeScene();
+
+		//borramos el scene creator
+		delete sceneCreator;
+
+
+		//TODO: memory leak 
+		Scene::setPrefabsScene(prefabsScene);
+
 		//TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
 		activeScene(_configData["firstSceneName"]);
 
