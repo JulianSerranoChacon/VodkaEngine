@@ -25,6 +25,11 @@ VDK_Button::VDK_Button(std::string name, std::string text,std::string font)//: _
     bindInputActionToFunc("UIMouseButton", &VDK_Button::Prueba, this);
 }
 
+VDK_Button::~VDK_Button()
+{
+    delete _text;
+}
+
 VDK_API void VDK_Button::Prueba(const vdk_input::Action::ActionContext &context)
 {    
     if (std::get<bool>(context.pressed))
