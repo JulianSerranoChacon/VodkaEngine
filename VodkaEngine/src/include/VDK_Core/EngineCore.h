@@ -3,20 +3,9 @@
 #define ENGINE_CORE_H
 
 
-#include "VDK_Render/RenderManager.h"
-#include "VDK_Scripting/ScriptingMain.h"
-#include "VDK_UI/UI_Main.h"
-#include "VDK_EC/EC_Main.h"
-
-
-
-//Test del wrapper de window
-
-//para leer la configuracion
-#include <iostream>
-#include <fstream>
-#include <sstream>
+#include <string>
 #include <unordered_map>
+
 
 //para la dll del juego
 #include <Windows.h>
@@ -35,16 +24,19 @@
 
 namespace vdk_scene_loader {
 
-class SceneCreator;
-
+	class SceneCreator;
 }
-
 
 namespace vdk_render {
 
-
 	class RenderManager;
 }
+
+namespace vdk_main {
+
+	class EngineLauncher;
+}
+
 
 namespace vdk_main {
 
@@ -62,15 +54,15 @@ class SceneManager;
 */
 class EngineCore {
 
-public:
-
-	//TODO: cambiar a todo metodos privados y que haya una clase main que sea la unica que puede llamar a todo, para evitar que el usuario lo haga
+	//toda la clase es privada para evitar que el usuario tenga acceso a sus metodos
+private:
 
 	//constructor y destructor vacios ya que todo se gestiona con otros metodos
 	EngineCore() {};
 	~EngineCore() {};
 
-#pragma region Metodos publicos
+	//no son publicos pero son los unicos pensados para llamarse desde fuera
+#pragma region Metodos publicos 
 
 	/**
 	* @brief Inicializa el motor, con la configuracion inicial y sus modulos
@@ -100,7 +92,6 @@ public:
 #pragma endregion
 
 
-private:
 
 	//inicializa los modulos
 	void initModules();
@@ -325,8 +316,11 @@ private:
 
 	//CLASES FRIEND
 
+	//el scene manager llama a los metodos de gestion de escenas del EngineCore
 	friend SceneManager;
 
+	//el engineLauncher se encarga de crear y lanzar el EngineCore
+	friend vdk_main::EngineLauncher;
 
 }; // end EngineCore
 

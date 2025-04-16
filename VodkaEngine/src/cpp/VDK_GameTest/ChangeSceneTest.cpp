@@ -8,6 +8,8 @@
 #include <VDK_EC/Scene.h>
 
 
+
+
 using namespace vdk_EC;
 using namespace vdk_debug;
 
@@ -34,6 +36,10 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
 
 
     prefabGameObject.setVDK_Object(getPrefabReference(map, "prefabReference"));
+
+
+
+    
 
 
 

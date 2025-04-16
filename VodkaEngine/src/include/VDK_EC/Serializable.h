@@ -103,7 +103,7 @@ protected:
 
 
 	/*
-	* @brief devuelve un puntero, pensado para usarse solo con referencias a prefabs
+	* @brief devuelve un puntero a un prefab, pensado para usarse solo con referencias constantes
 	* 
 	* 
 	*/

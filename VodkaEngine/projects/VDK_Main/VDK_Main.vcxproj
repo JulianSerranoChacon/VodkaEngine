@@ -90,6 +90,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_Main\EngineLauncher.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Main\Main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -102,6 +103,9 @@
     <ProjectReference Include="..\VDK_Window\VDK_Window.vcxproj">
       <Project>{de50cf32-2d09-45db-899e-f79458fa8683}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_Main\EngineLauncher.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

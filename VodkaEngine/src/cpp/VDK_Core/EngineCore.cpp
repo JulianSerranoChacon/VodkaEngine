@@ -6,6 +6,8 @@
 
 #include "VDK_Window/Window.h"
 
+#include <fstream>
+#include <sstream>
 
 #include <chrono>
 #include <windows.h>
@@ -55,6 +57,7 @@ namespace vdk_main
 {
 
 
+//no son publicos pero son los unicos pensados para llamarse desde fuera
 #pragma region Metodos publicos
 
 void EngineCore::initEngine()

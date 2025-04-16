@@ -1,65 +1,15 @@
-#include <fstream>
-#include <iostream>
-#include <chrono>
-#include <windows.h>
-#include <SDL_messagebox.h>
-
-#include "VDK_Utils/VdkException.h"
-#include <string>
-
-#include "VDK_Core/EngineCore.h"
+#include "EngineLauncher.h"
 //#include <VDK_Utils/checkML.h>
 
 
-bool useMainLoop = true;
-
-// !TEMPORAL!: llamar a esto si se quiere hacer testeo directamente de funciones sin usar el bucle principal
-void dirtyTest();
 
 int main(int argc, char **argv)
 {
-    if (!useMainLoop) {
-        dirtyTest();
-        return 0;
-    }
-    
-    //Dejo comentado esto del engineCore de abajo hasta que sepamos como manejarnos bien con eso,
-    //despues de hacer las pruebas de funcionamiento de nuestros componentes
+    vdk_main::EngineLauncher launcher;
 
-    //sino... usar el main loop de verdad
-    vdk_main::EngineCore engineCore;
-    
-    try
-    {
-        engineCore.initEngine();
-        vdk_debug::log( "Engine Inicializado" );
-
-        engineCore.loadGame();
-        vdk_debug::log( "Juego Cargado" );
-
-        engineCore.runEngine();
-        
-        engineCore.freeGame();
-
-        engineCore.freeEngine();
-
-    } catch(vdk_Utils::FatalVdkError f)
-    {
-        vdk_debug::error(std::string(f.what()),f.getLocation());
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"ERROR",f.what(), nullptr);
-        return -1;
-    }
-
-    //while (true); //esto es solo para debug
-   
+    launcher.launchEngine();
+       
     return 0;
 }
 
 
-
-
-//de momento tiene lo que tenia antes el main, editar a gusto
-void dirtyTest()
-{
-   
-}
