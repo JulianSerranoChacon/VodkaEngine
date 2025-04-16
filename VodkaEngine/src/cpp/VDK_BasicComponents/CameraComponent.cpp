@@ -18,6 +18,30 @@
 namespace vdk_basic_components
 {
 
+CameraComponent::CameraComponent(const CameraComponent& other)
+{
+    Ogre::SceneManager* sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
+
+    _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+    _cam = sceneManager->createCamera(_cam->getName() + "copy");
+    _cam->setNearClipDistance(other._cam->getNearClipDistance());
+    _cam->setFarClipDistance(other._cam->getFarClipDistance());
+    _cam->setFOVy(other._cam->getFOVy());
+
+    _cam->setAutoAspectRatio(true);
+
+    _camSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
+    _camSceneNode->attachObject(_cam);
+
+    _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
+    _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
+}
+
+void CameraComponent::onSceneChange(const vdk_EC::Scene* scene) 
+{
+    
+}
+
 void CameraComponent::changeFov(int newFov)
 {
     _cam->setFOVy(Ogre::Degree(newFov));
