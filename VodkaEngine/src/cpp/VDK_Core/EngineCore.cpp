@@ -448,20 +448,18 @@ void EngineCore::loadScene(const std::string& sceneName)
 		string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
 	
 		//crear un scene creator con las rutas
-		SceneCreator* sceneCreator =  new SceneCreator(sceneFile.c_str());
+		SceneCreator sceneCreator =  SceneCreator(sceneFile.c_str());
 	
 		//creamos la escena
-		Scene* scene = sceneCreator->createScene();
+		Scene* scene = sceneCreator.createScene();
 		scene->_name = sceneName;
 	
 	
 		vdk_physics::PhysicsManager::getInstance()->createPhysicScene( scene->_name.value() );
 	
 		//llamamos al initSerialized fields de los componentes
-		sceneCreator->initializeScene();
+		sceneCreator.initializeScene();
 	
-		//borramos el scene creator
-		delete sceneCreator;
 	
 		//agregamos la escena como cargada
 		_loadedScenes.insert({ sceneName, scene });
