@@ -20,6 +20,7 @@
 #include "Transform.h"
 #include "BasicComponentsDefs.h"
 #include "VDK_Physics/PhysicDefs.h"
+#include "VdkException.h"
 
 vdk_physics::Collider::Collider() : Component()
 {
@@ -75,57 +76,63 @@ void vdk_physics::Collider::initSerializedFields(
 	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
 	
-
-	vdk_debug::log("Inicializando Campos de Collider");
-	
-
-	ShapeData shapeData;
-
-	shapeData.type = (ShapeType)getValue<int>(map,"colliderType");
-
-	std::unordered_map<std::string, vdk_EC::SerializedObject> shape;
-
-	switch (shapeData.type)
+	try
 	{
-	case ShapeType::BOX:
-		shape = getValue<std::unordered_map<std::string, vdk_EC::SerializedObject>>(map,"boxCollider");
-		shapeData.box.hx = getValue<float>(shape,"sizeX");
-		shapeData.box.hy = getValue<float>(shape,"sizeY");
-		shapeData.box.hz = getValue<float>(shape,"sizeZ");
-		break;
-	case ShapeType::SPHERE:
-		shapeData.sphere.radious = getValue<float>(map, "sphereColliderRadius");
-		break;
-	case ShapeType::CAPSULE:
-		shape = getValue< std::unordered_map<std::string, vdk_EC::SerializedObject>>(map, "capsuleCollider");
-		shapeData.capsule.radious = getValue<float>(shape,"radius");
-		shapeData.capsule.halfHeight = getValue<float>(shape,"halfHeight");
-		break;
-	default:
-		break;
+		vdk_debug::log("Inicializando Campos de Collider");
+
+
+		ShapeData shapeData;
+
+		shapeData.type = (ShapeType)getValue<int>(map, "colliderType");
+
+		std::unordered_map<std::string, vdk_EC::SerializedObject> shape;
+
+		switch (shapeData.type)
+		{
+		case ShapeType::BOX:
+			shape = getValue<std::unordered_map<std::string, vdk_EC::SerializedObject>>(map, "boxCollider");
+			shapeData.box.hx = getValue<float>(shape, "sizeX");
+			shapeData.box.hy = getValue<float>(shape, "sizeY");
+			shapeData.box.hz = getValue<float>(shape, "sizeZ");
+			break;
+		case ShapeType::SPHERE:
+			shapeData.sphere.radious = getValue<float>(map, "sphereColliderRadius");
+			break;
+		case ShapeType::CAPSULE:
+			shape = getValue< std::unordered_map<std::string, vdk_EC::SerializedObject>>(map, "capsuleCollider");
+			shapeData.capsule.radious = getValue<float>(shape, "radius");
+			shapeData.capsule.halfHeight = getValue<float>(shape, "halfHeight");
+			break;
+		default:
+			break;
+		}
+
+		_mShapeData = shapeData;
+
+		MaterialData material;
+		auto materialData = map.at("material").getMap().value();
+		material.staticFriction =
+			std::get<float>(materialData.at("staticFriction").getBasicValue().value());
+		material.dynamicFriction =
+			std::get<float>(materialData.at("dynamicFriction").getBasicValue().value());
+		material.restitution = std::get<float>(materialData.at("restitution").getBasicValue().value());
+
+		_mMaterialData = material;
+
+		int collisionLayer = getValue<int>(map, "collisionLayer");
+		if (collisionLayer < 0 || collisionLayer > MAX_NUM_COLLISION_LAYERS)
+		{
+			vdk_debug::warning("Layer de colisiones fuera de rango (0-31), moviendo a la capa por defecto (0)");
+			collisionLayer = 0; //En caso de error que sea la capa por defecto
+		}
+		_mLayer = collisionLayer;
+
+		_trigger = getValue<bool>(map, "isTrigger");
 	}
-
-	_mShapeData = shapeData;
-
-	MaterialData material;
-	auto materialData = map.at("material").getMap().value();
-	material.staticFriction =
-		std::get<float>(materialData.at("staticFriction").getBasicValue().value());
-	material.dynamicFriction =
-		std::get<float>(materialData.at("dynamicFriction").getBasicValue().value());
-	material.restitution = std::get<float>(materialData.at("restitution").getBasicValue().value());
-
-	_mMaterialData = material;
-
-	int collisionLayer = getValue<int>(map, "collisionLayer");
-	if(collisionLayer < 0 || collisionLayer > MAX_NUM_COLLISION_LAYERS)
+	catch (vdk_Utils::VdkException& e)
 	{
-		vdk_debug::warning("Layer de colisiones fuera de rango (0-31), moviendo a la capa por defecto (0)");
-		collisionLayer = 0; //En caso de error que sea la capa por defecto
+		throw vdk_Utils::VdkException(("Error inicializando collider de la entidad ", getGameObject()->getUID(), e.what()));
 	}
-	_mLayer = collisionLayer;
-
-	_trigger = getValue<bool>(map, "isTrigger");
 }
 
 void vdk_physics::Collider::setMaterial(physx::PxMaterial* material)

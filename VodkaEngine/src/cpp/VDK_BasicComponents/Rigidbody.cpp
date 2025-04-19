@@ -93,19 +93,24 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 void vdk_physics::RigidBody::initSerializedFields(
 	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map )
 {
+	try
+	{
+		vdk_debug::log("Inicializando Campos de RigidBody");
 
-	vdk_debug::log( "Inicializando Campos de RigidBody" );
+		mass = getValue<float>(map, "mass");
 
-	mass = std::get<float>( map.at( "mass" ).getBasicValue().value() );
+		int type = getValue<int>(map, "rigidbodyType");
 
-	int type = std::get<int>( map.at( "rigidbodyType" ).getBasicValue().value() );
+		useDamping = getValue<bool>(map, "useDamping");
 
-	useDamping = std::get<bool>(map.at("useDamping").getBasicValue().value());
+		damping = getValue<float>(map, "damping");
 
-
-	damping = std::get<float>(map.at("damping").getBasicValue().value());
-
-	_bodyType = (RigidBodyType)type;
+		_bodyType = (RigidBodyType)type;
+	}
+	catch (vdk_Utils::VdkException& e)
+	{
+		throw vdk_Utils::VdkException(("Error inicializando rigidBody de la entidad ", getGameObject()->getUID(), e.what()));
+	}
 }
 
 

@@ -23,156 +23,161 @@ void LightComponent::start()
 void LightComponent::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
-
-    Ogre::SceneManager *sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
-    _light = sceneManager->createLight();
-
-    // Obtener el tipo de luz
-    auto iteratorLightType = map.find("lightType");
-    if(iteratorLightType != map.end())
+    try
     {
-        int lightTyp = iteratorLightType->second.getCastedBasicValue<int>();
+        Ogre::SceneManager* sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
+        _light = sceneManager->createLight();
 
-		if (lightTyp >= 0 && lightTyp <= 3)
-			_lightType = static_cast<Ogre::Light::LightTypes>(lightTyp);
-        else {
-            vdk_debug::warning("Error creando luz, valor de lightType no válido. Usando valor predeterminado POINT.");
-        }
-    }
-    else {
-        vdk_debug::warning("Error creando luz, no hay valor de lightType. Usando valor predeterminado POINT.");
-    }
-
-
-    // Obtener la dirección de la luz
-    auto iteratorDirection = map.find("direction");
-    if(iteratorDirection != map.end())
-    {
-        auto it = (*iteratorDirection->second.getMap()).begin();
-        float x = 0, y = 0, z = 0;
-        x = it->second.getCastedBasicValue<float>();
-        it++;
-        y = it->second.getCastedBasicValue<float>();
-        it++;
-        z = it->second.getCastedBasicValue<float>();
-
-        _direction = vdk_Utils::Vektor3(x, y, z);
-    }
-    else {
-        vdk_debug::warning("Error creando luz, no hay valor de direction. Usando valor predeterminado.");
-    }
-
-    // Obtener el estado de la luz
-    auto iteratorActive = map.find("active");
-    if(iteratorActive != map.end())
-        _active = iteratorActive->second.getCastedBasicValue<bool>();
-    else {
-        vdk_debug::warning("Error creando luz, no hay valor de active. Usando valor predeterminado.");
-    }
-
-    // Obtener el estado de las sombras
-    auto iteratorCastShadows = map.find("castShadows");
-    if(iteratorCastShadows != map.end())
-        _castShadows = iteratorCastShadows->second.getCastedBasicValue<bool>();
-    else {
-        vdk_debug::warning("Error creando luz, no hay valor de castShadows. Usando valor predeterminado.");
-    }
-
-    // Obtener la atenuación de la luz
-    auto iteratorAttenuation = map.find("attenuation");
-    if(iteratorAttenuation != map.end())
-    {
-        auto it = (*iteratorAttenuation->second.getMap()).begin();
-
-        _attenuation.range = it->second.getCastedBasicValue<float>();
-        it++;
-        _attenuation.constant = it->second.getCastedBasicValue<float>();
-        it++;
-        _attenuation.linear = it->second.getCastedBasicValue<float>();
-        it++;
-        _attenuation.quadratic = it->second.getCastedBasicValue<float>();
-    }
-    else {
-        vdk_debug::warning("Error creando luz, no hay valor de attenuation. Usando valor predeterminado.");
-    }
-
-    // Obtener diffuseColor (struct RGBColor)
-    auto iteratorDiffuseColor = map.find("diffuseColor");
-    if(iteratorDiffuseColor != map.end())
-    {
-        auto it = (*iteratorDiffuseColor->second.getMap()).begin();
-
-        _diffuseColor.red = it->second.getCastedBasicValue<float>();
-        it++;
-        _diffuseColor.green = it->second.getCastedBasicValue<float>();
-        it++;
-        _diffuseColor.blue = it->second.getCastedBasicValue<float>();
-    }
-    else {
-        vdk_debug::warning("Error creando luz, no hay valor de diffuseColor. Usando valor predeterminado.");
-    }
-
-    // Obtener specularColor (struct RGBColor)
-    auto iteratorSpecularColor = map.find("specularColor");
-    if(iteratorSpecularColor != map.end())
-    {
-        auto it = (*iteratorSpecularColor->second.getMap()).begin();
-
-        _specularColor.red = it->second.getCastedBasicValue<float>();
-        it++;
-        _specularColor.green = it->second.getCastedBasicValue<float>();
-        it++;
-        _specularColor.blue = it->second.getCastedBasicValue<float>();
-    }
-    else {
-        vdk_debug::warning("Error creando luz, no hay valor de specularColor. Usando valor predeterminado.");
-    }
-
-    // Obtener parametros de spotlight (struct SpotLightParams). Solo si _lightType es LT_SPOTLIGHT
-    if(_lightType == Ogre::Light::LightTypes::LT_SPOTLIGHT)
-    {
-        auto iteratorSpotLightParams = map.find("spotLightParams");
-        if(iteratorSpotLightParams != map.end())
+        // Obtener el tipo de luz
+        auto iteratorLightType = map.find("lightType");
+        if (iteratorLightType != map.end())
         {
-            auto it = (*iteratorSpotLightParams->second.getMap()).begin();
+            int lightTyp = iteratorLightType->second.getCastedBasicValue<int>();
 
-            _spotLightParams.innerAngle = it->second.getCastedBasicValue<float>();
-            it++;
-            _spotLightParams.outerAngle = it->second.getCastedBasicValue<float>();
-            it++;
-            _spotLightParams.falloff = it->second.getCastedBasicValue<float>();
+            if (lightTyp >= 0 && lightTyp <= 3)
+                _lightType = static_cast<Ogre::Light::LightTypes>(lightTyp);
+            else {
+                vdk_debug::warning("Error creando luz, valor de lightType no válido. Usando valor predeterminado POINT.");
+            }
         }
         else {
-            vdk_debug::warning("Error creando luz, no hay valor de spotLightParams. Usando valor "
-                "predeterminado.");
+            vdk_debug::warning("Error creando luz, no hay valor de lightType. Usando valor predeterminado POINT.");
         }
-    }
 
-    // Obtener parametros de rectLight (struct RectLightParams). Solo si _lightType es LT_RECTANGLE
-    if(_lightType == Ogre::Light::LightTypes::LT_RECTLIGHT)
-    {
-        auto iteratorRectLightParams = map.find("rectLightParams");
-        if(iteratorRectLightParams != map.end())
+
+        // Obtener la dirección de la luz
+        auto iteratorDirection = map.find("direction");
+        if (iteratorDirection != map.end())
         {
-            auto it = (*iteratorRectLightParams->second.getMap()).begin();
-
-            _rectLightParams.width = it->second.getCastedBasicValue<float>();
+            auto it = (*iteratorDirection->second.getMap()).begin();
+            float x = 0, y = 0, z = 0;
+            x = it->second.getCastedBasicValue<float>();
             it++;
-            _rectLightParams.height = it->second.getCastedBasicValue<float>();
+            y = it->second.getCastedBasicValue<float>();
+            it++;
+            z = it->second.getCastedBasicValue<float>();
+
+            _direction = vdk_Utils::Vektor3(x, y, z);
         }
         else {
-            vdk_debug::warning("Error creando luz, no hay valor de rectLightParams. Usando valor "
-                "predeterminado.");
-
+            vdk_debug::warning("Error creando luz, no hay valor de direction. Usando valor predeterminado.");
         }
+
+        // Obtener el estado de la luz
+        auto iteratorActive = map.find("active");
+        if (iteratorActive != map.end())
+            _active = iteratorActive->second.getCastedBasicValue<bool>();
+        else {
+            vdk_debug::warning("Error creando luz, no hay valor de active. Usando valor predeterminado.");
+        }
+
+        // Obtener el estado de las sombras
+        auto iteratorCastShadows = map.find("castShadows");
+        if (iteratorCastShadows != map.end())
+            _castShadows = iteratorCastShadows->second.getCastedBasicValue<bool>();
+        else {
+            vdk_debug::warning("Error creando luz, no hay valor de castShadows. Usando valor predeterminado.");
+        }
+
+        // Obtener la atenuación de la luz
+        auto iteratorAttenuation = map.find("attenuation");
+        if (iteratorAttenuation != map.end())
+        {
+            auto it = (*iteratorAttenuation->second.getMap()).begin();
+
+            _attenuation.range = it->second.getCastedBasicValue<float>();
+            it++;
+            _attenuation.constant = it->second.getCastedBasicValue<float>();
+            it++;
+            _attenuation.linear = it->second.getCastedBasicValue<float>();
+            it++;
+            _attenuation.quadratic = it->second.getCastedBasicValue<float>();
+        }
+        else {
+            vdk_debug::warning("Error creando luz, no hay valor de attenuation. Usando valor predeterminado.");
+        }
+
+        // Obtener diffuseColor (struct RGBColor)
+        auto iteratorDiffuseColor = map.find("diffuseColor");
+        if (iteratorDiffuseColor != map.end())
+        {
+            auto it = (*iteratorDiffuseColor->second.getMap()).begin();
+
+            _diffuseColor.red = it->second.getCastedBasicValue<float>();
+            it++;
+            _diffuseColor.green = it->second.getCastedBasicValue<float>();
+            it++;
+            _diffuseColor.blue = it->second.getCastedBasicValue<float>();
+        }
+        else {
+            vdk_debug::warning("Error creando luz, no hay valor de diffuseColor. Usando valor predeterminado.");
+        }
+
+        // Obtener specularColor (struct RGBColor)
+        auto iteratorSpecularColor = map.find("specularColor");
+        if (iteratorSpecularColor != map.end())
+        {
+            auto it = (*iteratorSpecularColor->second.getMap()).begin();
+
+            _specularColor.red = it->second.getCastedBasicValue<float>();
+            it++;
+            _specularColor.green = it->second.getCastedBasicValue<float>();
+            it++;
+            _specularColor.blue = it->second.getCastedBasicValue<float>();
+        }
+        else {
+            vdk_debug::warning("Error creando luz, no hay valor de specularColor. Usando valor predeterminado.");
+        }
+
+        // Obtener parametros de spotlight (struct SpotLightParams). Solo si _lightType es LT_SPOTLIGHT
+        if (_lightType == Ogre::Light::LightTypes::LT_SPOTLIGHT)
+        {
+            auto iteratorSpotLightParams = map.find("spotLightParams");
+            if (iteratorSpotLightParams != map.end())
+            {
+                auto it = (*iteratorSpotLightParams->second.getMap()).begin();
+
+                _spotLightParams.innerAngle = it->second.getCastedBasicValue<float>();
+                it++;
+                _spotLightParams.outerAngle = it->second.getCastedBasicValue<float>();
+                it++;
+                _spotLightParams.falloff = it->second.getCastedBasicValue<float>();
+            }
+            else {
+                vdk_debug::warning("Error creando luz, no hay valor de spotLightParams. Usando valor "
+                    "predeterminado.");
+            }
+        }
+
+        // Obtener parametros de rectLight (struct RectLightParams). Solo si _lightType es LT_RECTANGLE
+        if (_lightType == Ogre::Light::LightTypes::LT_RECTLIGHT)
+        {
+            auto iteratorRectLightParams = map.find("rectLightParams");
+            if (iteratorRectLightParams != map.end())
+            {
+                auto it = (*iteratorRectLightParams->second.getMap()).begin();
+
+                _rectLightParams.width = it->second.getCastedBasicValue<float>();
+                it++;
+                _rectLightParams.height = it->second.getCastedBasicValue<float>();
+            }
+            else {
+                vdk_debug::warning("Error creando luz, no hay valor de rectLightParams. Usando valor "
+                    "predeterminado.");
+
+            }
+        }
+
+        _lightSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
+        _lightSceneNode->attachObject(_light);
+        _lightSceneNode->setPosition(0, 0, 0);
+
+        refreshLight();
     }
-
-    _lightSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
-    _lightSceneNode->attachObject(_light);
-    _lightSceneNode->setPosition(0, 0, 0);
-
-    refreshLight();
-
+    catch (Ogre::Exception e)
+    {
+		vdk_debug::error(("Error creando luz. La excepción de Ogre dice:",e.getDescription()));
+    }
 
 }
 
