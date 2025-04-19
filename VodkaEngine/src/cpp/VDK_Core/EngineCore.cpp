@@ -244,10 +244,10 @@ void EngineCore::loadFirstScene()
 		string prefabsSceneName = _configData["prefabsFileName"];
 
 		//crear un scene creator 
-		SceneCreator* sceneCreator = new SceneCreator(prefabsFile.c_str());
+		SceneCreator sceneCreator = SceneCreator(prefabsFile.c_str());
 
 		//creamos la escena
-		Scene* prefabsScene = sceneCreator->createScene();
+		Scene* prefabsScene = sceneCreator.createScene();
 		prefabsScene->_name = prefabsSceneName;
 
 
@@ -255,10 +255,7 @@ void EngineCore::loadFirstScene()
 
 
 		//llamamos al initSerialized fields de los componentes
-		sceneCreator->initializeScene();
-
-		//borramos el scene creator
-		delete sceneCreator;
+		sceneCreator.initializeScene();
 
 
 		//TODO: memory leak 
