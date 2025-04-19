@@ -56,7 +56,7 @@ vdk_scene_loader::SerializerLua::~SerializerLua()
 #pragma endregion
 
 #pragma region Loads
-vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const char* sceneRoute){
+vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const char* sceneRoute,const char* script){
 
 	//Se carga un estado de lua. se puede usar lua_newstate() para hacer una gestion propia de la memoria pero esto se ve innecesario para este caso
 	//En caso de que falte memoria esto devolvera null
@@ -88,6 +88,10 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 		throw vdk_Utils::BadLuaFormat(error.c_str());
 	}
 	else {
+		if (script) {
+			vdk_debug::log("Ejecutando Script de lua");
+			luaL_dofile(L, script);
+		}
 
 		//Se toma la tabla de scene
 		luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");

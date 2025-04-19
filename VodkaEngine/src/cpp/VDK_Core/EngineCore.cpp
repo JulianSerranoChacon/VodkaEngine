@@ -439,16 +439,12 @@ void EngineCore::loadScene(const std::string& sceneName)
 			return;
 		}
 	
-		//TODO: cambiar SceneCreator para que no necesite la ruta de prefabs
-		//TODO: gestion de errores si no se encuentran las rutas de escenas o prefabs
-	
-	
-		//obtener rutas de escenas y prefabs
+		//obtener rutas de escenas y de script
 		string sceneFile = _configData["scenesPath"] + sceneName;
-		string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
+		string script = _configData["scenesPath"] + "magicScript.lua";
 	
 		//crear un scene creator con las rutas
-		SceneCreator* sceneCreator =  new SceneCreator(sceneFile.c_str());
+		SceneCreator* sceneCreator =  new SceneCreator(sceneFile.c_str(), script.c_str());
 	
 		//creamos la escena
 		Scene* scene = sceneCreator->createScene();
