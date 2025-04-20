@@ -32,7 +32,5 @@ function putTree(pos,myId)
     }
 end
 
-putTree({2.5,3.6435,0.9},21341)
+putTree({math.random(-10,10),math.random(-10,10),math.random(-10,10)},21341)
 putTree({2.5,3.6435,0.9},3352)
-
-print(#(Scene.GameObjects))

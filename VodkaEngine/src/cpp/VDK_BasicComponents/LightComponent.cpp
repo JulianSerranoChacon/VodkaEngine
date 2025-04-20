@@ -259,13 +259,11 @@ void LightComponent::onDestroy()
 {
     if(_light)
     {
-        //std::cout << "deleting light...\n";
         _lightSceneNode->detachObject(_light);
         _lightSceneNode->getParentSceneNode()->removeAndDestroyChild(_lightSceneNode);
         vdk_render::RenderManager::getInstance()->getSceneManager()->destroyLight(_light);
         _light = nullptr;
         _lightSceneNode = nullptr;
-        //std::cout << "light deleted\n";
     }
 }
 

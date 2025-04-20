@@ -438,7 +438,7 @@ void EngineCore::loadScene(const std::string& sceneName)
 		if (_loadedScenes.find(sceneName) != _loadedScenes.end()) {
 			return;
 		}
-	
+		
 		//obtener rutas de escenas y de script
 		string sceneFile = _configData["scenesPath"] + sceneName;
 		string script = _configData["scenesPath"] + "magicScript.lua";

@@ -74,6 +74,11 @@ namespace vdk_scene_loader {
 		*/
 		bool isBasic(std::string type);
 
+		/**
+		 * @brief ejecuta los scripts indicados en el fichero de escena en una lista de scripts
+		 * @param L estado de Lua
+		 */
+		void executeScripts(lua_State* L);
 
 	};
 
