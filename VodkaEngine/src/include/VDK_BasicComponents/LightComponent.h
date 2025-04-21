@@ -10,6 +10,7 @@
 #endif
 
 #include "VDK_EC/Component.h"
+#include "Vektor.h"
 
 namespace Ogre
 {
@@ -222,7 +223,7 @@ private:
     Ogre::Light *_light = nullptr;
     Ogre::SceneNode *_lightSceneNode = nullptr;
     uint8_t _lightType = 0;
-    vdk_Utils::Vektor3 *_direction;
+    vdk_Utils::Vektor3 _direction;
     SpotLightParams _spotLightParams;
     RectLightParams _rectLightParams;
     LightAttenuation _attenuation;

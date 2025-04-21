@@ -8,7 +8,23 @@
 #include "VDK_EC/GameObject.h"
 
 #include <VDK_EC/Transform.h>
+#include <VdkException.h>
 
+vdk_basic_components::SoundEmitter::SoundEmitter(const SoundEmitter& other) {
+    _soundPath = other._soundPath;
+    _soundID = other._soundID;
+    _minDistance = other._minDistance;
+    _maxDistance = other._maxDistance;
+    _soundGroup = other._soundGroup;
+    _paused = other._paused;
+    _loop = other._loop;
+    _playOnAwake = other._loop;
+    _lastPos = other._lastPos;
+}
+
+void vdk_basic_components::SoundEmitter::onSceneChange(const vdk_EC::Scene* scene)
+{
+}
 
 void vdk_basic_components::SoundEmitter::awake()
 {
@@ -66,14 +82,21 @@ void vdk_basic_components::SoundEmitter::onDestroy()
 VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
-    _soundPath = getValue<std::string>(map, "audioClip");
-    _soundID = getValue<std::string>(map, "audioID");
-    _minDistance = getValue<float>(map, "maxDistance");
-    _maxDistance = getValue<float>(map, "minDistance");
-    _soundGroup = getValue<int>(map, "soundGroup");
-    _paused = getValue<bool>(map, "paused");
-    _loop = getValue<bool>(map, "loop");
-    _playOnAwake = getValue<bool>(map, "playOnAwake");
+    try
+    {
+        _soundPath = getValue<std::string>(map, "audioClip");
+        _soundID = getValue<std::string>(map, "audioID");
+        _minDistance = getValue<float>(map, "maxDistance");
+        _maxDistance = getValue<float>(map, "minDistance");
+        _soundGroup = getValue<int>(map, "soundGroup");
+        _paused = getValue<bool>(map, "paused");
+        _loop = getValue<bool>(map, "loop");
+        _playOnAwake = getValue<bool>(map, "playOnAwake");
+    }
+	catch (vdk_Utils::VdkException& e)
+	{
+		throw;
+	}
 }
 
 void vdk_basic_components::SoundEmitter::play()

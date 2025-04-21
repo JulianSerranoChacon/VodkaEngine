@@ -59,78 +59,86 @@ vdk_scene_loader::SerializerLua::~SerializerLua()
 vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const char* sceneRoute){
 
 	//Se carga un estado de lua. se puede usar lua_newstate() para hacer una gestion propia de la memoria pero esto se ve innecesario para este caso
-	//En caso de que falte memoria esto devolvera null
-	lua_State* L = luaL_newstate(); 
+		//En caso de que falte memoria esto devolvera null
+	lua_State* L = luaL_newstate();
+	SceneData* data = new SceneData; 
 
+	try {
+		if (!L) {
+			//TODO: lanzar excepcion?
+			vdk_debug::warning("No hay suficiente memoria para el estado de lua ");
+			/*lua_close(L);
+			return data;*/
+		}
 
-	SceneData* data = new SceneData; //MIRAR PARA EVITAR LOS MEMORY LEAKS
+		//se cargan las librerias estandar de lua, esto podria ser omitible para lo que vamos a usar la clase
+		luaL_openlibs(L);
 
-	if (!L ) {
-		//TODO: lanzar excepcion?
-		vdk_debug::warning("No hay suficiente memoria para el estado de lua ");
-		lua_close(L);
-		return data;
-	}
+		//Se abre el fichero .lua en el estado L creado anteriormente
+		if (luaL_dofile(L, sceneRoute) != LUA_OK) {
 
-	//se cargan las librerias estandar de lua, esto podria ser omitible para lo que vamos a usar la clase
-	luaL_openlibs(L); 
+			const char* error_msg = lua_tostring(L, -1);
 
-	//Se abre el fichero .lua en el estado L creado anteriormente
-	if (luaL_dofile(L, sceneRoute) != LUA_OK) {
+			std::string error = std::string("No se ha encontrado el archivo de escena o el formato es invalido , archivo con nombre: ").append(sceneRoute) +
+				std::string("\nLua error: ").append(error_msg);
+			/*delete data;
+			lua_close(L);*/
 
-		const char* error_msg = lua_tostring(L, -1);
-
-		std::string error = std::string("No se ha encontrado el archivo de escena o el formato es invalido , archivo con nombre: ").append(sceneRoute) +
-			std::string("\nLua error: ").append(error_msg);
-		delete data;
-		lua_close(L);
-
-		throw vdk_Utils::BadLuaFormat(error.c_str());
-	}
-	else {
-
-		//Se toma la tabla de scene
-		luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
-
-		if (!tableScene.isTable()) {
-			delete data;
-			lua_close(L);
-
-			throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de escena en archivo lua");
+			throw vdk_Utils::BadLuaFormat(error.c_str());
 		}
 		else {
 
-			//Tomamos de la tabla de escena la tabla de entidades
-			luabridge::LuaRef tableGameObjects = tableScene["GameObjects"];
+			//Se toma la tabla de scene
+			luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
 
+			if (!tableScene.isTable()) {
+				/*delete data;
+				lua_close(L);*/
 
-			if (!tableGameObjects.isTable()) {
-				delete data;
-				lua_close(L);
-
-				throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de GameObjects en archivo lua");
-
+				throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de escena en archivo lua");
 			}
 			else {
 
-				//Se crea un vector de GameObjects
-				std::vector<vdk_scene_loader::GameObjectData> gameObjects;
+				//Tomamos de la tabla de escena la tabla de entidades
+				luabridge::LuaRef tableGameObjects = tableScene["GameObjects"];
 
-				//Al tener keys en palabras hay que usar iterator en la tabla, no se puede poner el index
-				for (luabridge::Iterator it(tableGameObjects); !it.isNil(); ++it) {
 
-					gameObjects.push_back(loadEntity(it.value()));
-					std::cout << "objeto cargado: " << gameObjects.back().name << "\n";
+				if (!tableGameObjects.isTable()) {
+					/*delete data;
+					lua_close(L);*/
+
+					throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de GameObjects en archivo lua");
+
+				}
+				else {
+
+					//Se crea un vector de GameObjects
+					std::vector<vdk_scene_loader::GameObjectData> gameObjects;
+
+					//Al tener keys en palabras hay que usar iterator en la tabla, no se puede poner el index
+					for (luabridge::Iterator it(tableGameObjects); !it.isNil(); ++it) {
+
+						gameObjects.push_back(loadEntity(it.value()));
+						std::cout << "objeto cargado: " << gameObjects.back().name << "\n";
+
+					}
+
+					data->gameObjects = gameObjects;
 
 				}
 
-				data->gameObjects = gameObjects;
-
 			}
-
 		}
-	}
 
+	}
+	//con los refs y todo, tenemos q esperar a salir de ambito para q se destruyan
+	//asiq si da alguna clase de excepción, la gestión de memoria se tiene q hacer aqui
+	//para no dejar memory leaks ni dar errores en ejecución
+	catch (vdk_Utils::VdkException& e) {
+		lua_close(L);
+		delete data;
+		throw;
+	}
 
 	//cerrar las MV de lua
 	lua_close(L);
@@ -139,6 +147,9 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 	vdk_debug::log("escena deserializada\n\n\n");
 
 	return data;
+	
+
+	
 	
 }
 

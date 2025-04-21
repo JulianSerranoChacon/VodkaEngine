@@ -223,49 +223,44 @@ void EngineCore::loadDll()
 
 void EngineCore::loadFirstScene()
 {
-	//asignar el engine core al scene manager
-	SceneManager::setEngineCore(this);
-
-
-	//creamos la escena _persistentScene
-	_persistentScene = new Scene();
-	_persistentScene->_name = std::nullopt;
-
-	//TODO: agregar escena de fisicas a _persistentScene
-	//vdk_physics::PhysicsManager::getInstance()->createPhysicScene(_persistentScene->_name.value());
-
-
-
-
-	//CREAR LA ESCENA DE PREFABS
-
-	//TODO: gestion de errores si no se encuentran las rutas de prefabs
-
-	//obtener rutas de prefabs
-	string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
-	string prefabsSceneName = _configData["prefabsFileName"];
-
-	//crear un scene creator 
-	SceneCreator* sceneCreator = new SceneCreator(prefabsFile.c_str());
-
-	//creamos la escena
-	Scene* prefabsScene = sceneCreator->createScene();
-	prefabsScene->_name = prefabsSceneName;
-
-
-	vdk_physics::PhysicsManager::getInstance()->createPhysicScene(prefabsScene->_name.value());
-
-
-	//llamamos al initSerialized fields de los componentes
-	sceneCreator->initializeScene();
-
-	//borramos el scene creator
-	delete sceneCreator;
-
-
-	Scene::setPrefabsScene(prefabsScene);
-
 	try {
+		//asignar el engine core al scene manager
+		SceneManager::setEngineCore(this);
+
+
+		//creamos la escena _persistentScene
+		_persistentScene = new Scene();
+		_persistentScene->_name = std::nullopt;
+
+		//TODO: agregar escena de fisicas a _persistentScene
+
+
+		//CREAR LA ESCENA DE PREFABS
+
+		//TODO: gestion de errores si no se encuentran las rutas de prefabs
+
+		//obtener rutas de prefabs
+		string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
+		string prefabsSceneName = _configData["prefabsFileName"];
+
+		//crear un scene creator 
+		SceneCreator sceneCreator = SceneCreator(prefabsFile.c_str());
+
+		//creamos la escena
+		Scene* prefabsScene = sceneCreator.createScene();
+		prefabsScene->_name = prefabsSceneName;
+
+
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(prefabsScene->_name.value());
+
+
+		//llamamos al initSerialized fields de los componentes
+		sceneCreator.initializeScene();
+
+
+		//TODO: memory leak 
+		Scene::setPrefabsScene(prefabsScene);
+
 		//TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
 		activeScene(_configData["firstSceneName"]);
 
@@ -449,24 +444,23 @@ void EngineCore::loadScene(const std::string& sceneName)
 		string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
 	
 		//crear un scene creator con las rutas
-		SceneCreator* sceneCreator =  new SceneCreator(sceneFile.c_str());
+		SceneCreator sceneCreator =  SceneCreator(sceneFile.c_str());
 	
 		//creamos la escena
-		Scene* scene = sceneCreator->createScene();
+		Scene* scene = sceneCreator.createScene();
 		scene->_name = sceneName;
 	
 	
 		vdk_physics::PhysicsManager::getInstance()->createPhysicScene( scene->_name.value() );
 	
+		
+		
 		//llamamos al initSerialized fields de los componentes
-		sceneCreator->initializeScene();
+		sceneCreator.initializeScene();
 
 		//despues de inicializar las referencias, reasignamos los UIDs de la escena, para que no colisionen con los de escenas anteriores
-		sceneCreator->setUIDs();
-
+		sceneCreator.setUIDs();
 	
-		//borramos el scene creator
-		delete sceneCreator;
 	
 		//agregamos la escena como cargada
 		_loadedScenes.insert({ sceneName, scene });
@@ -519,14 +513,14 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
         //en cualquier caso, inicializamos los componentes e insertamos la escena 
 		
 
+        //agregamos la escena a la lista de escenas que tienen que ser activadas
+        _toActiveScenes.insert({ newScene });
+
 
         //llamar al awake/start/onEnable de todos los componentes de la escena
         awakeComponentsInScene(newScene);
         startComponentsInScene(newScene);
         enableComponentsInScene(newScene);
-
-        //agregamos la escena a la lista de escenas que tienen que ser activadas
-        _toActiveScenes.insert({ newScene });
 
     }
     else { // si la escena no estaba cargada 

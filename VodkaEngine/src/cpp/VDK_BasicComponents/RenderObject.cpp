@@ -29,17 +29,26 @@ namespace vdk_basic_components
 
 void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
-
-    _meshName = getValue<std::string>(map, "mesh");
-
-    auto iterator = map.find("material");
-    if (iterator != map.end())
+    try
     {
-        _materialName = iterator->second.getCastedBasicValue<std::string>();
-    }
 
-   
-        
+        _meshName = getValue<std::string>(map, "mesh");
+
+        auto iterator = map.find("material");
+        if (iterator != map.end())
+        {
+            _materialName = iterator->second.getCastedBasicValue<std::string>();
+        }
+	}
+    catch (vdk_Utils::VdkException& e)
+    {
+        throw;
+    }
+    catch (Ogre::Exception& e)
+    {
+		throw vdk_Utils::VdkException(("error creando el renderObject. La excepción de Ogre dice:", e.getDescription()).c_str());
+    
+    }    
 }
 
 
@@ -59,7 +68,9 @@ void RenderObject::update()
         Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
         _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);
         
-        _node->setOrientation(vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
+        //settear la rotacion
+        Ogre::Quaternion rotationQuat = vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation());
+        _node->setOrientation(rotationQuat);
     }
 
     double deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime

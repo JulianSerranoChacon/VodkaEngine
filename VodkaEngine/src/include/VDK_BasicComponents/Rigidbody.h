@@ -8,10 +8,9 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include <foundation/PxVec3.h> 
-
 #include "VDK_EC/Component.h"
 #include "VDK_Physics/PhysicDefs.h"
+#include "VDK_Utils/Vektor.h"
 
 
 /** \addtogroup Fisica
@@ -72,6 +71,8 @@ public:
     ~RigidBody();
 
     void awake() override;
+
+    void start() override;
 
     void update() override;
 
@@ -143,12 +144,12 @@ public:
     /**
      * @brief devuelve la velocidad lineal del rigidBody en un vector
      */
-    VDK_API physx::PxVec3 getVelocity();
+    VDK_API vdk_Utils::Vektor3 getVelocity();
     
     /**
      * @brief devuelve la velocidad angular del rigidBody en un vector
      */
-    VDK_API physx::PxVec3 getAngularVelocity();
+    VDK_API vdk_Utils::Vektor3 getAngularVelocity();
 
     /**
      * @brief devuelve la masa del rigidBody
@@ -162,7 +163,8 @@ public:
     void onDestroy() override;
 
 private:
-    physx::PxRigidActor* _mActor;
+
+    physx::PxRigidActor * _mActor;
     RigidBodyType _bodyType;
 
     float mass;

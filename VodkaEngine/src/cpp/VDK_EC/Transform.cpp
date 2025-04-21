@@ -231,13 +231,13 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
 	if (iterator != map.end())
 	{
 		auto it = (*iterator->second.getMap()).begin();
+		e = it->second.getCastedBasicValue<float>();
+		it++;
 		x = it->second.getCastedBasicValue<float>();
 		it++;
 		y = it->second.getCastedBasicValue<float>();
 		it++;
 		z = it->second.getCastedBasicValue<float>();
-		it++;
-		e = it->second.getCastedBasicValue<float>();
 	}
 
 	_rotation = vdk_Utils::Katernion(e, x, y, z);

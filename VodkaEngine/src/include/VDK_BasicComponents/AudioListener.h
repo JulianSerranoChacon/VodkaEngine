@@ -25,9 +25,11 @@ class AudioListener : public vdk_EC::Component
 {
 public:
 
+    AudioListener() = default;
+
     //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
     //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
-    //AudioListener(const AudioListener& other) = default;
+    AudioListener(const AudioListener& other);
 
     inline virtual Component* clone() const override {
         return new AudioListener(*this); 
@@ -35,7 +37,7 @@ public:
 
     //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
     //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
-    //void onSceneChange(const vdk_EC::Scene* scene) override;
+    void onSceneChange(const vdk_EC::Scene* scene) override;
 
 
 

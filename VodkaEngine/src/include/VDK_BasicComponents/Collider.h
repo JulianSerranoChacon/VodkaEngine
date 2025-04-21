@@ -5,7 +5,7 @@
 // incluir macros de exportacion/importacion
 #include <PxSimulationEventCallback.h>
 
-#include "Katernion.h"
+//#include "Katernion.h"
 #include "VDK_EC/Scene.h"
 #include "VDK_Physics/PhysicDefs.h"
 #include "Vektor.h"
@@ -140,6 +140,11 @@ private:
 
     physx::PxRigidActor *_mActor = nullptr;
     physx::PxMaterial *_mMaterial = nullptr;
+
+    ShapeData _mShapeData;
+    MaterialData _mMaterialData;
+
+    int _mLayer = 0;
 
     bool _trigger = false;
 
