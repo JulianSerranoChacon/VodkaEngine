@@ -61,8 +61,9 @@ public class VDK_Collider : ComponentBase
 
     public override void initData(int id)
     {
-        base.initData(id);
-
         _compNamespace = "vdk_physics";
+
+        base.initData(id);
+  
     }
 }

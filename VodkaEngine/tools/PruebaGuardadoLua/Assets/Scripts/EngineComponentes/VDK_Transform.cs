@@ -16,9 +16,10 @@ public class VDK_Transform : ComponentBase
 
     public override void initData(int id)
     {
-        base.initData(id);
-
         _compNamespace = "vdk_EC";
+
+        base.initData(id);
+    
     }
 
 }

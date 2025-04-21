@@ -3,18 +3,18 @@ Scene = {
         {
            name = "box",
            isActive = true,
-           id = 36,
+           id = 8,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 37,
+                   id = 9,
                    initializationVariables = {
 
                     { name = "position", value = {0,3.52,0}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "children", value = { },type0 = "vector"}
+                    { name = "children", value = ,type0 = "GameObject[]"}
                    }
                 },
 
@@ -75,14 +75,14 @@ Scene = {
                     { name = "position", value = {0,0,0}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {0.9999954,0,0.003054288,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {10,0.005,10}, type0 = "vector", type1 = "float"},
-                    { name = "children", value = { },type0 = "vector"}
+                    { name = "children", value = ,type0 = "GameObject[]"}
                    }
                 },
 
                 {
                    className = "class vdk_basic_components::RenderObject",
                    isEnable = true,
-                   id = 38,
+                   id = 15,
                    initializationVariables = {
 
                     { name = "mesh", value = "Cube.mesh",type0 = "string"},
@@ -123,7 +123,7 @@ Scene = {
                     { name = "position", value = {0,2.82,-5.35}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {0.9691587,-0.1766149,-0.05390082,0.1631971}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "children", value = { },type0 = "vector"}
+                    { name = "children", value = ,type0 = "GameObject[]"}
                    }
                 },
 
@@ -158,7 +158,7 @@ Scene = {
                     { name = "position", value = {5.95,9.54,14.44}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "children", value = { },type0 = "vector"}
+                    { name = "children", value = ,type0 = "GameObject[]"}
                    }
                 },
 
@@ -197,7 +197,7 @@ Scene = {
                     { name = "position", value = {2.43,1.492804,-3.02}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "children", value = { },type0 = "vector"}
+                    { name = "children", value = ,type0 = "GameObject[]"}
                    }
                 },
 
@@ -228,28 +228,7 @@ Scene = {
                     { name = "position", value = {2.43,1.492804,-3.02}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "children", value = { },type0 = "vector"}
-                   }
-                }
-
-            }
-        },
-
-        {
-           name = "userTest",
-           isActive = true,
-           id = 28,
-           Components = {
-                {
-                   className = "class vdk_EC::Transform",
-                   isEnable = true,
-                   id = 29,
-                   initializationVariables = {
-
-                    { name = "position", value = {0.03,1.492804,2.25}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
-                    { name = "children", value = { },type0 = "vector"}
+                    { name = "children", value = ,type0 = "GameObject[]"}
                    }
                 }
 

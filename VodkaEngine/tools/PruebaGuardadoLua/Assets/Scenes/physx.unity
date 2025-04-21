@@ -179,6 +179,7 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  children: []
 --- !u!4 &648820055
 Transform:
   m_ObjectHideFlags: 0
@@ -256,6 +257,7 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &759412807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,6 +357,7 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &1313292400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452,6 +455,7 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &1417749255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -537,6 +541,7 @@ MonoBehaviour:
   - 10
   - 0.005
   - 10
+  children: []
 --- !u!4 &1662478197
 Transform:
   m_ObjectHideFlags: 0
@@ -628,7 +633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _compNamespace: vdk_algo
+  _compNamespace: dfggdfgdfg
   position:
   - 0
   - 3.52
@@ -642,6 +647,7 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &2075993845
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -24,9 +24,10 @@ public class VDK_RigidBody : ComponentBase
 
     public override void initData(int id)
     {
+        _compNamespace = "vdk_physics";
+
         base.initData(id);
 
-        _compNamespace = "vdk_physics";
     }
 
 }

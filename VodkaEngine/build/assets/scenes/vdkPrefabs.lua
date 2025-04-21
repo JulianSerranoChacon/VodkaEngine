@@ -48,17 +48,6 @@ Scene = {
                     { name = "mesh", value = "Cube.mesh",type0 = "string"},
                     { name = "material", value = "Rojo.material",type0 = "string"}
                    }
-                },
-
-                {
-                   className = "class vdk_basic_components::RenderObject",
-                   isEnable = true,
-                   id = 4,
-                   initializationVariables = {
-
-                    { name = "mesh", value = "Cube.mesh",type0 = "string"},
-                    { name = "material", value = "Rojo.material",type0 = "string"}
-                   }
                 }
 
             }
