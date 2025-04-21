@@ -3,24 +3,25 @@ Scene = {
         {
            name = "box",
            isActive = true,
-           id = 0,
+           id = 8,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 1,
+                   id = 9,
                    initializationVariables = {
 
                     { name = "position", value = {0,3.52,0}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                    { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
                    }
                 },
 
                 {
                    className = "class vdk_basic_components::RenderObject",
                    isEnable = true,
-                   id = 2,
+                   id = 10,
                    initializationVariables = {
 
                     { name = "mesh", value = "Cube.mesh",type0 = "string"},
@@ -31,7 +32,7 @@ Scene = {
                 {
                    className = "class vdk_physics::Collider",
                    isEnable = true,
-                   id = 3,
+                   id = 11,
                    initializationVariables = {
 
                     { name = "isTrigger", value = false,type0 = "bool"},
@@ -47,7 +48,7 @@ Scene = {
                 {
                    className = "class vdk_physics::RigidBody",
                    isEnable = true,
-                   id = 4,
+                   id = 12,
                    initializationVariables = {
 
                     { name = "rigidbodyType", value =  0, type0 = "int"},
@@ -63,24 +64,25 @@ Scene = {
         {
            name = "floor",
            isActive = true,
-           id = 5,
+           id = 13,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 6,
+                   id = 14,
                    initializationVariables = {
 
                     { name = "position", value = {0,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0.003054288,0,0.9999954}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {10,0.005,10}, type0 = "vector", type1 = "float"}
+                    { name = "rotation", value = {0.9999954,0,0.003054288,0}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {10,0.005,10}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
                    }
                 },
 
                 {
                    className = "class vdk_basic_components::RenderObject",
                    isEnable = true,
-                   id = 7,
+                   id = 15,
                    initializationVariables = {
 
                     { name = "mesh", value = "Cube.mesh",type0 = "string"},
@@ -91,7 +93,7 @@ Scene = {
                 {
                    className = "class vdk_physics::Collider",
                    isEnable = true,
-                   id = 8,
+                   id = 16,
                    initializationVariables = {
 
                     { name = "isTrigger", value = false,type0 = "bool"},
@@ -110,26 +112,28 @@ Scene = {
         {
            name = "camera",
            isActive = true,
-           id = 9,
+           id = 17,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 10,
+                   id = 18,
                    initializationVariables = {
 
                     { name = "position", value = {0,2.82,-5.35}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0.9781294,0.207997,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                    { name = "rotation", value = {0.9691587,-0.1766149,-0.05390082,0.1631971}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
                    }
                 },
 
                 {
                    className = "class vdk_basic_components::CameraComponent",
                    isEnable = true,
-                   id = 11,
+                   id = 19,
                    initializationVariables = {
 
+                    { name = "cameraName", value = "MainCamera",type0 = "string"},
                     { name = "fieldOfView", value = 60,type0 = "float"},
                     { name = "aspectRatio", value = 1.777778,type0 = "float"},
                     { name = "nearClipDistance", value = 0.1,type0 = "float"},
@@ -143,24 +147,25 @@ Scene = {
         {
            name = "light",
            isActive = true,
-           id = 12,
+           id = 20,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 13,
+                   id = 21,
                    initializationVariables = {
 
                     { name = "position", value = {5.95,9.54,14.44}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                    { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
                    }
                 },
 
                 {
                    className = "class vdk_basic_components::LightComponent",
                    isEnable = true,
-                   id = 14,
+                   id = 22,
                    initializationVariables = {
 
                     { name = "lightType", value =  1, type0 = "int"},
@@ -181,24 +186,25 @@ Scene = {
         {
            name = "audioListener",
            isActive = true,
-           id = 15,
+           id = 23,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 16,
+                   id = 24,
                    initializationVariables = {
 
                     { name = "position", value = {2.43,1.492804,-3.02}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                    { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
                    }
                 },
 
                 {
                    className = "class vdk_basic_components::AudioListener",
                    isEnable = true,
-                   id = 17,
+                   id = 25,
                    initializationVariables = {
 
                     { name = "soundGroup", value = 1,type0 = "int"}
@@ -211,54 +217,23 @@ Scene = {
         {
            name = "soundEmitter",
            isActive = true,
-           id = 18,
+           id = 26,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 19,
+                   id = 27,
                    initializationVariables = {
 
                     { name = "position", value = {2.43,1.492804,-3.02}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
-                   }
-                }
-
-            }
-        },
-
-        {
-           name = "userTest",
-           isActive = true,
-           id = 21,
-           Components = {
-                {
-                   className = "class vdk_EC::Transform",
-                   isEnable = true,
-                   id = 22,
-                   initializationVariables = {
-
-                    { name = "position", value = {0.03,1.492804,2.25}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0,0,0,1}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
-                   }
-                },
-
-                {
-                   className = "class vdk_basic_components::UserComponentTest",
-                   isEnable = true,
-                   id = 23,
-                   initializationVariables = {
-
-                    { name = "mapExample", value = {{ name = "uno", value = 1}, { name = "dos", value = 2} }, type0 = "map", type1 = "int"}
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
                    }
                 }
 
             }
         }
 
-    },
-    Prefabs = {
     }
 }

@@ -21,7 +21,13 @@ public class VDK_RigidBody : ComponentBase
     [Header("Damping")]
     public bool useDamping = true;
     public float damping = 0.5f;
-    
-    
+
+    public override void initData(int id)
+    {
+        _compNamespace = "vdk_physics";
+
+        base.initData(id);
+
+    }
 
 }

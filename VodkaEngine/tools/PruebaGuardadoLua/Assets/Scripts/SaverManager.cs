@@ -130,6 +130,8 @@ public class SaverManager : EditorWindow
      */
     private static void createLuaFile()
     {
+        _idIndex = 0;
+
         getPrefabs();
         getGameObjects();
         initPrefabs();
@@ -428,8 +430,19 @@ public class SaverManager : EditorWindow
                 //se castea el valor a un array
                 Array indexedVariable = (Array)initVariables[i].GetValue(comp);
 
-                GetValues(indexedVariable, sb, 0, indexedVariable.Length);
-                GetTypes(indexedVariable, sb, 0);
+                if(indexedVariable.Length > 0)
+                {
+                    GetValues(indexedVariable, sb, 0, indexedVariable.Length);
+                    GetTypes(indexedVariable, sb, 0);
+                }
+                else
+                {
+                    Debug.LogWarning("Index " + initVariables[i].Name + " no tiene elementos");
+
+                    sb.Append($"{{ }},");
+                    sb.Append($"type0 = \"vector\"");
+                }
+                
                  
             }
             //Trato de tipos key/value
@@ -454,7 +467,10 @@ public class SaverManager : EditorWindow
                 }
                 else
                 {
-                    Debug.LogError("No se ha inicializado el map " + initVariables[i].Name);
+                    Debug.LogWarning("No se ha inicializado el map " + initVariables[i].Name);
+
+                    sb.Append($"{{ }},");
+                    sb.Append($"type0 = \"map\"");
                 }
                 
             }

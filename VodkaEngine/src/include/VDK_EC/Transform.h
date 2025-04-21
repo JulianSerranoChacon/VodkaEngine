@@ -159,11 +159,6 @@ private:
      */
     VDK_API inline void setParent(Transform *t) { _parent = t; };
 
-    /**
-     * @brief borra todos sus hijos
-     */
-
-    void deleteAllChildren();
 public:
     friend Scene;
 
