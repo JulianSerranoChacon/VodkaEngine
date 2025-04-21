@@ -8,6 +8,7 @@ public class VDK_TransformEditor : Editor
     private SerializedProperty positionProp;
     private SerializedProperty rotationProp; // Quaternion (w, x, y, z)
     private SerializedProperty scaleProp;
+    private SerializedProperty childrenProp;
     
     private VDK_Transform vdkTransform;
     private Transform unityTransform;
@@ -18,6 +19,7 @@ public class VDK_TransformEditor : Editor
         positionProp = serializedObject.FindProperty("position");
         rotationProp = serializedObject.FindProperty("rotation");
         scaleProp = serializedObject.FindProperty("scale");
+        childrenProp= serializedObject.FindProperty("children");
         
         vdkTransform = (VDK_Transform)target;
         unityTransform = vdkTransform.transform;
@@ -73,7 +75,15 @@ public class VDK_TransformEditor : Editor
             scaleProp.GetArrayElementAtIndex(1).floatValue,
             scaleProp.GetArrayElementAtIndex(2).floatValue);
         localScale = EditorGUILayout.Vector3Field("Local Scale", localScale);
-        
+
+        //Children
+        EditorGUI.BeginChangeCheck();
+        EditorGUILayout.PropertyField(childrenProp);
+        if (EditorGUI.EndChangeCheck())
+        {
+            serializedObject.ApplyModifiedProperties();
+        }
+
         if (EditorGUI.EndChangeCheck())
         {
             // Update position

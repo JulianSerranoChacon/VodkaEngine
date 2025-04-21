@@ -34,7 +34,19 @@ Scene = {
 
                     { name = "position", value = {44.98,2.82,6.05}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
+                   }
+                },
+
+                {
+                   className = "class vdk_basic_components::RenderObject",
+                   isEnable = true,
+                   id = 4,
+                   initializationVariables = {
+
+                    { name = "mesh", value = "Cube.mesh",type0 = "string"},
+                    { name = "material", value = "Rojo.material",type0 = "string"}
                    }
                 },
 
@@ -65,7 +77,8 @@ Scene = {
 
                     { name = "position", value = {8.22,2.82,6.05}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
                    }
                 },
 

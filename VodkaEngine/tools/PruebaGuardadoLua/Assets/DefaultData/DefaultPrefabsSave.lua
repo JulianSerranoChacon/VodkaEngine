@@ -34,7 +34,8 @@ Scene = {
 
                     { name = "position", value = {44.98,2.82,6.05}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
                    }
                 },
 
@@ -65,7 +66,8 @@ Scene = {
 
                     { name = "position", value = {8.22,2.82,6.05}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
-                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                    { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
+                    { name = "children", value = { },type0 = "vector"}
                    }
                 },
 
