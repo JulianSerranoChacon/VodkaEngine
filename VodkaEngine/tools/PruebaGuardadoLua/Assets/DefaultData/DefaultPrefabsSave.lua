@@ -3,12 +3,12 @@ Scene = {
         {
            name = "Prefab01",
            isActive = true,
-           id = 0,
+           id = 28,
            Components = {
                 {
                    className = "class vdk_physics::RigidBody",
                    isEnable = true,
-                   id = 1,
+                   id = 29,
                    initializationVariables = {
 
                     { name = "rigidbodyType", value =  1, type0 = "int"},
@@ -24,12 +24,12 @@ Scene = {
         {
            name = "PruebaPrefab",
            isActive = true,
-           id = 2,
+           id = 30,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 3,
+                   id = 31,
                    initializationVariables = {
 
                     { name = "position", value = {44.98,2.82,6.05}, type0 = "vector", type1 = "float"},
@@ -41,7 +41,7 @@ Scene = {
                 {
                    className = "class vdk_basic_components::RenderObject",
                    isEnable = true,
-                   id = 4,
+                   id = 32,
                    initializationVariables = {
 
                     { name = "mesh", value = "Cube.mesh",type0 = "string"},
@@ -55,12 +55,12 @@ Scene = {
         {
            name = "Prefab02",
            isActive = true,
-           id = 5,
+           id = 33,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 6,
+                   id = 34,
                    initializationVariables = {
 
                     { name = "position", value = {8.22,2.82,6.05}, type0 = "vector", type1 = "float"},
@@ -72,7 +72,7 @@ Scene = {
                 {
                    className = "class vdk_basic_components::LightComponent",
                    isEnable = true,
-                   id = 7,
+                   id = 35,
                    initializationVariables = {
 
                     { name = "lightType", value =  0, type0 = "int"},

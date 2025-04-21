@@ -32,9 +32,20 @@ Scene = {
                    id = 3,
                    initializationVariables = {
 
-                    { name = "position", value = {2.013351,-0.4651088,-1.589389}, type0 = "vector", type1 = "float"},
+                    { name = "position", value = {44.98,2.82,6.05}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"}
+                   }
+                },
+
+                {
+                   className = "class vdk_basic_components::RenderObject",
+                   isEnable = true,
+                   id = 4,
+                   initializationVariables = {
+
+                    { name = "mesh", value = "Cube.mesh",type0 = "string"},
+                    { name = "material", value = "Rojo.material",type0 = "string"}
                    }
                 }
 
@@ -44,12 +55,12 @@ Scene = {
         {
            name = "Prefab02",
            isActive = true,
-           id = 4,
+           id = 5,
            Components = {
                 {
                    className = "class vdk_EC::Transform",
                    isEnable = true,
-                   id = 5,
+                   id = 6,
                    initializationVariables = {
 
                     { name = "position", value = {8.22,2.82,6.05}, type0 = "vector", type1 = "float"},
@@ -61,7 +72,7 @@ Scene = {
                 {
                    className = "class vdk_basic_components::LightComponent",
                    isEnable = true,
-                   id = 6,
+                   id = 7,
                    initializationVariables = {
 
                     { name = "lightType", value =  0, type0 = "int"},

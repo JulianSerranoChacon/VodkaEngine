@@ -12,4 +12,11 @@ public class VDK_Transform : ComponentBase
     
     public float[] scale = new float[3]{1,1,1};
 
+    public override void initData(int id)
+    {
+        base.initData(id);
+
+        _compNamespace = "vdk_EC";
+    }
+
 }
