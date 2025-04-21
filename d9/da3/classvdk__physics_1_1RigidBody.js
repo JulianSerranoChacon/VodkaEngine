@@ -17,6 +17,7 @@ var classvdk__physics_1_1RigidBody =
     [ "getVelocity", "d4/dc8/group__Fisica.html#ga0ca21eba3a23ff34803f1313d00f4015", null ],
     [ "initSerializedFields", "d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1", null ],
     [ "onDestroy", "d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990", null ],
+    [ "onSceneChange", "d4/dc8/group__Fisica.html#ga01068a644efb77659ea35b42262a6b71", null ],
     [ "setAngularVelocity", "d4/dc8/group__Fisica.html#gaed3d1220d5520cfceb98ad20e89123d4", null ],
     [ "setBodyType", "d4/dc8/group__Fisica.html#gabd62e0f6de9657dcb193a5ca18390fd0", null ],
     [ "setMass", "d4/dc8/group__Fisica.html#ga139f2a0ac50e9561cfb542e0b9a8b1d6", null ],
