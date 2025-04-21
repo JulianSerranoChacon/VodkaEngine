@@ -69,6 +69,7 @@ var NAVTREEINDEX2 =
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a64d1ad27d414c6d0d941d57a1c0b7eff":[5,0,7,2,2],
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html#aaa85a7f21c00ac4a4e005c4988172bcd":[5,0,7,2,1],
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html#ade849007604d71c6a33c1b0952cc9fdd":[5,0,7,2,0],
+"dc/df0/classvdk__scene__loader_1_1SceneCreator.html#ae30cd4286e9369eae7d08f27dd9a911c":[5,0,7,2,4],
 "dd/d2d/namespacevdk__physics.html":[3,0,2],
 "dd/d7b/classvdk__render_1_1RenderManager.html":[5,0,6,0],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a1db306a6d72dc00ad3eda49db8adfe7b":[5,0,6,0,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "index.html#autotoc_md17":[0,1,3,0],
 "index.html#autotoc_md19":[0,1,4],
 "index.html#autotoc_md2":[0,0],
-"index.html#autotoc_md21":[0,1,5],
-"index.html#autotoc_md23":[0,1,6]
+"index.html#autotoc_md21":[0,1,5]
 };

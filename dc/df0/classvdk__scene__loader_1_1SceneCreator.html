@@ -112,10 +112,14 @@ Métodos públicos</h2></td></tr>
 <tr class="memdesc:aaa85a7f21c00ac4a4e005c4988172bcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor de la clase <a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html" title="Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a...">SceneCreator</a>, limpia el map con la informacion de los componentes.  <br /></td></tr>
 <tr class="separator:aaa85a7f21c00ac4a4e005c4988172bcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a64d1ad27d414c6d0d941d57a1c0b7eff"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../df/d75/classvdk__EC_1_1Scene.html">vdk_EC::Scene</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a64d1ad27d414c6d0d941d57a1c0b7eff">createScene</a> ()</td></tr>
-<tr class="memdesc:a64d1ad27d414c6d0d941d57a1c0b7eff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. Ademas de esto devuelve la escena que acaba de crear con dicha informacion.  <br /></td></tr>
+<tr class="memdesc:a64d1ad27d414c6d0d941d57a1c0b7eff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se encarga de crear los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. Ademas devuelve la escena que acaba de crear con dicha informacion.  <br /></td></tr>
 <tr class="separator:a64d1ad27d414c6d0d941d57a1c0b7eff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a43821a935520030ea9744da0540d69cc"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#a43821a935520030ea9744da0540d69cc">initializeScene</a> ()</td></tr>
+<tr class="memdesc:a43821a935520030ea9744da0540d69cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se encarga de inicializar los componentes mediante el paso de las variables de inicializacion necesarias.  <br /></td></tr>
 <tr class="separator:a43821a935520030ea9744da0540d69cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae30cd4286e9369eae7d08f27dd9a911c"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#ae30cd4286e9369eae7d08f27dd9a911c">setUIDs</a> ()</td></tr>
+<tr class="memdesc:ae30cd4286e9369eae7d08f27dd9a911c"><td class="mdescLeft">&#160;</td><td class="mdescRight">se encarga de settear los UIDs nuevos a los componentes y objetos de la escena  <br /></td></tr>
+<tr class="separator:ae30cd4286e9369eae7d08f27dd9a911c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Encargada de crear las instancias de las entidades con sus componentes para una escena especifica y a su vez de inicializarlas mas adelante. Para ello utilizara los datos obtenidos de los serializers que deben venir en el formato struct especificado arriba. </p>
@@ -182,7 +186,7 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Se encarga de crear he inicializar los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. Ademas de esto devuelve la escena que acaba de crear con dicha informacion. </p>
+<p>Se encarga de crear los gameObjects y sus componentes segun la informacion de la escena deserializada por el deserializador. Ademas devuelve la escena que acaba de crear con dicha informacion. </p>
 
 </div>
 </div>
@@ -200,6 +204,29 @@ Métodos públicos</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Se encarga de inicializar los componentes mediante el paso de las variables de inicializacion necesarias. </p>
+<p>Llama al initiSerializedFields de todos los componentes </p>
+
+</div>
+</div>
+<a id="ae30cd4286e9369eae7d08f27dd9a911c" name="ae30cd4286e9369eae7d08f27dd9a911c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae30cd4286e9369eae7d08f27dd9a911c">&#9670;&#160;</a></span>setUIDs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setUIDs </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>se encarga de settear los UIDs nuevos a los componentes y objetos de la escena </p>
+<p>El objetivo de esto es que no haya colisiones en los UIDs cuando se carga varias veces la misma escena, ya que sino, cada vez que se carga la escena, los objetos tendrian los mismos UIDs, asi que aqui se les asigna UIDs nuevos </p>
 
 </div>
 </div>

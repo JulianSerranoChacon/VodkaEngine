@@ -337,7 +337,7 @@ Otros miembros heredados</h2></td></tr>
 </div><div class="memdoc">
 
 <p>metodo que inicializa todos los campos serializados </p>
-<p>El usario debe implementar este metodo en cada componente que necesite tener datos serializados</p>
+<p>El usario debe implementar este metodo en cada componente que necesite tener datos serializados Este metodo esta pensado para solo asignar valores de campos serializados, no se debe llamar a funciones como instantiate, destroy, o cambiar objetos de escena, si se hace puede causar errores o comportamiento inesperado</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">map</td><td>Mapa (nombreVariable/SerializedObject) con los datos para inizializar cada atributo de la clase </td></tr>
