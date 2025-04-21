@@ -185,6 +185,14 @@ void Transform::addChild(GameObject *g)
     return false;
 }
 
+
+void Transform::onEnable()
+{
+    for (int id : _initializeChildrenList)
+    {
+        addChild(getGameObject()->findObjectByUid(id));
+    }
+}
 void Transform::onDestroy()
 {
     for(auto t : _children)
@@ -260,6 +268,17 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
     }
 
     _scale = vdk_Utils::Vektor3(x, y, z);
+
+    iterator = map.find("children");
+    _initializeChildrenList.clear();
+    if (iterator != map.end())
+    {
+        for (auto it = iterator->second.getMap().value().begin(); it != iterator->second.getMap().value().end(); ++it)
+        {
+            _initializeChildrenList.push_back(it->second.getCastedBasicValue<int>());
+        }
+    }
+    
 }
 
 

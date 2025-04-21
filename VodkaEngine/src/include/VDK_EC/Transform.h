@@ -125,7 +125,7 @@ public:
 
     VDK_API  void onDisable() override { setActiveAllChildren(false); };
 
-    VDK_API  void onEnable() override { };
+    VDK_API  void onEnable() override;
 
     VDK_API void onDestroy() override;
 
@@ -148,6 +148,7 @@ private:
     vdk_Utils::Katernion _rotation;
 
 
+    std::list<int> _initializeChildrenList;
     /**
      * @brief activa o desactiva a sus hijos en la jerarqu�a
      */
@@ -162,8 +163,6 @@ private:
      */
 
     void deleteAllChildren();
-
-
 public:
     friend Scene;
 
