@@ -436,7 +436,6 @@ void EngineCore::loadScene(const std::string& sceneName)
 			return;
 		}
 	
-		//TODO: cambiar SceneCreator para que no necesite la ruta de prefabs
 		//TODO: gestion de errores si no se encuentran las rutas de escenas o prefabs
 	
 	
@@ -454,8 +453,13 @@ void EngineCore::loadScene(const std::string& sceneName)
 	
 		vdk_physics::PhysicsManager::getInstance()->createPhysicScene( scene->_name.value() );
 	
+		
+		
 		//llamamos al initSerialized fields de los componentes
 		sceneCreator.initializeScene();
+
+		//despues de inicializar las referencias, reasignamos los UIDs de la escena, para que no colisionen con los de escenas anteriores
+		sceneCreator.setUIDs();
 	
 	
 		//agregamos la escena como cargada

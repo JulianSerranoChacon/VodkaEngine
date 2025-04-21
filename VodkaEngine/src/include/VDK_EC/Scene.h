@@ -241,6 +241,10 @@ private:
 	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);
 
 
+	VDK_API void reasingGameObjectId(GameObject* gameObject);
+	VDK_API void reasingComponentId(Component* comp);
+
+
 
 
 #pragma endregion
