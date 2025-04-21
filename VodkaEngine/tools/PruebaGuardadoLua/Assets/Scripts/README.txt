@@ -75,4 +75,13 @@ GUARDADO DE PREFAB
 
 - Dentro de dicha carpeta se pueden generar las subcarpetas y organización que se desee. Además cualquiera otro elemento dentro de dicha carpeta que no sea un prefab será totalmente ignorado en el archivo de guardado.
 
+USO DE VDK_RENDEROBJECT
+Este componente del motor es especial ya que para su uso es necesario tener un conversor de .mesh. Para instalarlo seguir los siguientes pasos: 
+- Pulsad buscar mesh, una vez seleccionado saldra una opcion para elegir un conversor o descargarlo. Para este ejemplo supondremos que no lo teneis por lo cual pulsad en download.
+- Ahora dentro de la pagina debeis descargar el MSVC SDK si usais microsoft. Una vez descargado simplemente necesitaremos dos archivos.
+- Para obtener los archivos hay que meterse en la carpeta bin y en ella tomar el OgreXMLConverter.exe y el archivo OgreMain.dll. Una vez localizados los copias.
+- Por ultimo debeis añadir ambos archivos en una carpeta dentro del propio unity. Ya con ellos podreis usar el .exe para cargar vuestros mesh eligiendolo como opcion en el paso 1.
+
 *Para más información revisar los simples dentro del plugin*
+
+
