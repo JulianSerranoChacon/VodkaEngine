@@ -6,6 +6,7 @@
 #include <extensions/PxRigidBodyExt.h>
 #include <PxRigidStatic.h>
 #include <PxRigidDynamic.h>
+#include <PxScene.h>
 
 #include "VDK_Physics/PhysicsManager.h"
 #include "Collider.h"
@@ -42,6 +43,42 @@ void vdk_physics::RigidBody::start()
 
 void vdk_physics::RigidBody::update()
 {
+}
+
+void vdk_physics::RigidBody::onSceneChange(const vdk_EC::Scene* newScene)
+{
+		auto manager = vdk_physics::PhysicsManager::getInstance();
+
+		physx::PxRigidActor* newActor;
+		switch (_bodyType)
+		{
+		case vdk_physics::RigidBodyType::DYNAMIC:
+			newActor = manager->createDinamicRigidbody(newScene->getName().value());
+			break;
+		case vdk_physics::RigidBodyType::STATIC:
+			newActor = manager->createStaticRigidbody(newScene->getName().value());
+			break;
+		default:
+			newActor = manager->createStaticRigidbody(newScene->getName().value());
+			break;
+		}
+
+		physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());
+		_mActor->getShapes(shapes, _mActor->getNbShapes());
+
+		if (shapes != nullptr) {
+			for (int i = 0; i < _mActor->getNbShapes(); i++)
+			{
+				newActor->attachShape(*shapes[i]);
+			}
+		}
+
+		_mActor->getScene()->removeActor(*_mActor);
+		_mActor->release();
+		free(shapes);
+
+		_mActor = newActor;
+		getComponent<Collider>()->_mActor = _mActor;
 }
 
 void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD)

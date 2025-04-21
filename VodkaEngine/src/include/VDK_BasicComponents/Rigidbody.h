@@ -76,6 +76,8 @@ public:
 
     void update() override;
 
+    void onSceneChange(const vdk_EC::Scene* newScene) override;
+
     /**
      * @brief Crea un RigidBody para el GameObject, si este ya tiene un Collider.
      * Concretamente coge el PXRigidActor del Collider como referencia y hace las modificaciones necesarias.
