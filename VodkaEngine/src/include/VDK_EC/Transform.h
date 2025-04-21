@@ -125,10 +125,11 @@ public:
 
     VDK_API  void onDisable() override { setActiveAllChildren(false); };
 
-    VDK_API  void onEnable() override;
+    VDK_API  void onEnable() override { };
 
     VDK_API void onDestroy() override;
 
+    VDK_API void awake() override;
 
     VDK_API Component* clone() const override { return new Transform(*this); }
 

@@ -186,7 +186,7 @@ void Transform::addChild(GameObject *g)
 }
 
 
-void Transform::onEnable()
+void Transform::awake()
 {
     for (int id : _initializeChildrenList)
     {
