@@ -171,12 +171,15 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:aa701198ab156721388d408fb28b8d447"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#aa701198ab156721388d408fb28b8d447">onDisable</a> () override</td></tr>
 <tr class="memdesc:aa701198ab156721388d408fb28b8d447"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)  <br /></td></tr>
 <tr class="separator:aa701198ab156721388d408fb28b8d447"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2992e4007d8d98088d435881998a51b6"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#a2992e4007d8d98088d435881998a51b6">onEnable</a> () override</td></tr>
-<tr class="memdesc:a2992e4007d8d98088d435881998a51b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)  <br /></td></tr>
-<tr class="separator:a2992e4007d8d98088d435881998a51b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e17b02c63b2a70deff49e2d72b49157"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#a6e17b02c63b2a70deff49e2d72b49157">onEnable</a> () override</td></tr>
+<tr class="memdesc:a6e17b02c63b2a70deff49e2d72b49157"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)  <br /></td></tr>
+<tr class="separator:a6e17b02c63b2a70deff49e2d72b49157"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aee7be93617a6078496df31830d454990"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#aee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
 <tr class="memdesc:aee7be93617a6078496df31830d454990"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
 <tr class="separator:aee7be93617a6078496df31830d454990"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a576175f76e03f3500424c9cf5e319bf4"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#a576175f76e03f3500424c9cf5e319bf4">awake</a> () override</td></tr>
+<tr class="memdesc:a576175f76e03f3500424c9cf5e319bf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)  <br /></td></tr>
+<tr class="separator:a576175f76e03f3500424c9cf5e319bf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b523193981b22da2c3a91d04f96d621"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d5b/classvdk__EC_1_1Transform.html#a0b523193981b22da2c3a91d04f96d621">clone</a> () const override</td></tr>
 <tr class="memdesc:a0b523193981b22da2c3a91d04f96d621"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo virtual para hacer clonaciones de los componentes,  <br /></td></tr>
 <tr class="separator:a0b523193981b22da2c3a91d04f96d621"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -329,6 +332,35 @@ Otros miembros heredados</h2></td></tr>
 </div><div class="memdoc">
 
 <p>a�ade al gameObject como hijo, pero solo si tiene transform </p>
+
+</div>
+</div>
+<a id="a576175f76e03f3500424c9cf5e319bf4" name="a576175f76e03f3500424c9cf5e319bf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a576175f76e03f3500424c9cf5e319bf4">&#9670;&#160;</a></span>awake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void awake </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias) </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a91a49d3df4da2065bb31da5913936bf5">Component</a>.</p>
 
 </div>
 </div>
@@ -677,8 +709,8 @@ Otros miembros heredados</h2></td></tr>
 
 </div>
 </div>
-<a id="a2992e4007d8d98088d435881998a51b6" name="a2992e4007d8d98088d435881998a51b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2992e4007d8d98088d435881998a51b6">&#9670;&#160;</a></span>onEnable()</h2>
+<a id="a6e17b02c63b2a70deff49e2d72b49157" name="a6e17b02c63b2a70deff49e2d72b49157"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e17b02c63b2a70deff49e2d72b49157">&#9670;&#160;</a></span>onEnable()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -687,7 +719,7 @@ Otros miembros heredados</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void onEnable </td>
+          <td class="memname">VDK_API void onEnable </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -695,7 +727,7 @@ Otros miembros heredados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

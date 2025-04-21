@@ -1,6 +1,7 @@
 var classvdk__EC_1_1Transform =
 [
     [ "addChild", "d0/d5b/classvdk__EC_1_1Transform.html#a94c798b93ad113ca1d4fee4b7a15b7f8", null ],
+    [ "awake", "d0/d5b/classvdk__EC_1_1Transform.html#a576175f76e03f3500424c9cf5e319bf4", null ],
     [ "clone", "d0/d5b/classvdk__EC_1_1Transform.html#a0b523193981b22da2c3a91d04f96d621", null ],
     [ "derregisterChild", "d0/d5b/classvdk__EC_1_1Transform.html#a8116cb226717ef1748ce25356870fab7", null ],
     [ "forward", "d0/d5b/classvdk__EC_1_1Transform.html#ac0bba8ad7192a71a04a1a364d1393f35", null ],
@@ -15,7 +16,7 @@ var classvdk__EC_1_1Transform =
     [ "lookAt", "d0/d5b/classvdk__EC_1_1Transform.html#af2e2c4e23d611be611ce1875848de8d9", null ],
     [ "onDestroy", "d0/d5b/classvdk__EC_1_1Transform.html#aee7be93617a6078496df31830d454990", null ],
     [ "onDisable", "d0/d5b/classvdk__EC_1_1Transform.html#aa701198ab156721388d408fb28b8d447", null ],
-    [ "onEnable", "d0/d5b/classvdk__EC_1_1Transform.html#a2992e4007d8d98088d435881998a51b6", null ],
+    [ "onEnable", "d0/d5b/classvdk__EC_1_1Transform.html#a6e17b02c63b2a70deff49e2d72b49157", null ],
     [ "right", "d0/d5b/classvdk__EC_1_1Transform.html#a0dda2dab767ee416051eb9b0e0ece090", null ],
     [ "setAbsolutePosition", "d0/d5b/classvdk__EC_1_1Transform.html#afcab980a9aadd68cd0686ae53a4a9b49", null ],
     [ "setAbsoluteRotation", "d0/d5b/classvdk__EC_1_1Transform.html#ae5dcb35cca9ac9ab44ab57681d7e98eb", null ],
