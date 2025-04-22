@@ -14,7 +14,7 @@
 namespace vdk_physics
 {
 
-
+using SceneId = std::optional<std::string>;
 
 enum class RigidBodyType { DYNAMIC, STATIC };
 
@@ -134,7 +134,7 @@ struct CollisionData
     /**
      * @brief Identificador de la escena en la que ocurre la colison
      */
-    std::string sceneId;
+    SceneId sceneId;
     /**
      * @brief Identificador del objeto base de la colison
      */
