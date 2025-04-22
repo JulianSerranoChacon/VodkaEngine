@@ -24,6 +24,8 @@
 #include <SDL_syswm.h>
 #include "DebugMain.h"
 #include "VDK_Utils/VdkException.h"
+#include "OgrePlugin.h"
+#include "OgreGpuProgramManager.h"
 
 namespace vdk_render
 {
@@ -153,7 +155,13 @@ void RenderManager::initRender()
 
 void RenderManager::freeRender()
 {
-	Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
+	//Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
+	auto groups = Ogre::ResourceGroupManager::getSingleton().getResourceGroups();
+	for (const auto& group : groups)
+	{
+		Ogre::ResourceGroupManager::getSingleton().clearResourceGroup(group);
+		Ogre::ResourceGroupManager::getSingleton().destroyResourceGroup(group);
+	}
 
 	if (_listener) {
 
@@ -163,10 +171,12 @@ void RenderManager::freeRender()
 	}
 
 	Ogre::MaterialManager::getSingleton().removeAll();
+	Ogre::GpuProgramManager::getSingleton().removeAll();
+	Ogre::HighLevelGpuProgramManager::getSingleton().removeAll();
 
 	if (Ogre::RTShader::ShaderGenerator::getSingletonPtr())
 	{
-		Ogre::RTShader::ShaderGenerator::destroy();
+		Ogre::RTShader::ShaderGenerator::getSingletonPtr()->destroy();
 	}
 
 	if (_sceneManager) {
@@ -175,9 +185,19 @@ void RenderManager::freeRender()
 	}
 
 	if (_mainWindow)
+	{
 		delete _mainWindow;
+	}
+		
+
+	auto& pluginList = _root->getInstalledPlugins();
+	for (auto* plugin : pluginList)
+	{
+		_root->unloadPlugin(plugin->getName());
+	}
 
 	if (_root) {
+		_root->shutdown();
 		delete _root;
 		_root = nullptr;
 	}

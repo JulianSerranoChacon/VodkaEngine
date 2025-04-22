@@ -119,7 +119,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					for (luabridge::Iterator it(tableGameObjects); !it.isNil(); ++it) {
 
 						gameObjects.push_back(loadEntity(it.value()));
-						std::cout << "objeto cargado: " << gameObjects.back().name << "\n";
+						//std::cout << "objeto cargado: " << gameObjects.back().name << "\n";
 
 					}
 
