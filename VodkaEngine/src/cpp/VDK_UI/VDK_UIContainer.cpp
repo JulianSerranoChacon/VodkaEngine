@@ -6,7 +6,7 @@ namespace vdk_UI
 {
     VDK_UIContainer::~VDK_UIContainer()
     {
-        delete cont;
+        //delete cont;
     }
     void VDK_UIContainer::registerInOverlay(Ogre::Overlay *overlay)
 {
