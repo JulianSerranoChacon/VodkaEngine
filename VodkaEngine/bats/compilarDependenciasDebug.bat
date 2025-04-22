@@ -26,9 +26,15 @@ set VsDevCmd="%InstallDir%\Common7\Tools\VsDevCmd.bat"
 :: y cuando detecte que se ejecuta desde developer funcione pero eso lo añadiremos en un futuro
 
 :: Llamamos a todos los .bat
+(
 start cmd /c "call %VsDevCmd% && AutoCompileLua.bat Debug x64"
 start cmd /c "call %VsDevCmd% && AutoCompileSDL.bat Debug x64"
 start cmd /c "call %VsDevCmd% && AutoCompileOgre.bat Debug x64"
 start cmd /c "call %VsDevCmd% && call AutoCompilePhysx.bat Debug"
 start cmd /c "call %VsDevCmd% && call AutoCompileSonido.bat Debug x64"
+) | set /P "="
 
+
+echo fin de la compilacion de dependencias
+
+type NUL > DebugCompiled.txt

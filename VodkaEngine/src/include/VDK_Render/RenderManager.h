@@ -46,10 +46,19 @@ class SceneManager;
 class SceneNode;
 } // namespace Ogre
 
-#include <VDK_Utils/checkML.h>
+
+//#include <VDK_Utils/checkML.h>
 #include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>
 #include <OgreVector3.h>
+
+
+
+namespace vdk_core {
+
+class EngineCore;
+
+}
 
 
 class SGTechniqueResolverListener;
@@ -67,17 +76,6 @@ public:
     //@brief para acceder a la instancia del Singleton
     VDK_API static RenderManager *getInstance();
 
-    //@brief crea e inicializa la instancia del Singleton
-    VDK_API static void init();
-
-    //destruye la instancia del Singleton
-    VDK_API static void close();
-
-    //@brief crea una escena, por ahora este metodo es una prueba y altamente refactorizable
-    VDK_API void setUpMockScene();
-
-    //@brief renderiza un �nico frame
-    VDK_API void renderFrame();
 
     //@brief pasa de vektor a vector de ogre
     //@param v vektor a convertir
@@ -93,12 +91,12 @@ public:
         return vdk_Utils::Vektor3(v.x, v.y, v.z);
     }
 
-    VDK_API inline static const vdk_Utils::Katernion &ogreToKaternion(Ogre::Quaternion q)
+    VDK_API inline static const vdk_Utils::Katernion& ogreToKaternion(Ogre::Quaternion q)
     {
         return vdk_Utils::Katernion(q.w, q.x, q.y, q.z);
     }
 
-    VDK_API inline static const Ogre::Quaternion &katernionToOgre(vdk_Utils::Katernion q)
+    VDK_API inline static const Ogre::Quaternion& katernionToOgre(vdk_Utils::Katernion q)
     {
         return Ogre::Quaternion(q.getW(), q.getX(), q.getY(), q.getZ());
     }
@@ -106,15 +104,36 @@ public:
 
     //@brief Devuelve el puntero al sceneManager de Ogre
     //@return puntero al sceneManager;
-    VDK_API inline Ogre::SceneManager *getSceneManager() { return _sceneManager; }
+    VDK_API inline Ogre::SceneManager* getSceneManager() { return _sceneManager; }
 
     // @brief Devuelve el puntero a Window gestionada por el RenderManager
     // @return puntero a Window
-    VDK_API inline Window *getWindow() { return _mainWindow; }
+    VDK_API inline Window* getWindow() { return _mainWindow; }
 
     // @brief Devuelve el puntero a la RenderWindow, ventana de la escena de Ogre
     // @breif puntero a Ogre::RenderWindow
-    VDK_API inline Ogre::RenderWindow *getOgreWindow() { return _mainOgreWindow; }
+    VDK_API inline Ogre::RenderWindow* getOgreWindow() { return _mainOgreWindow; }
+
+
+    //@brief bloquea el ratón y lo oculta y lo desbloquea si se vuelve a llamar
+    VDK_API bool toggleLockMouse();
+
+
+private:
+
+
+    //@brief crea e inicializa la instancia del Singleton
+    VDK_API static void init();
+
+    //destruye la instancia del Singleton
+    VDK_API static void close();
+
+    //@brief renderiza un �nico frame
+    VDK_API void renderFrame();
+
+
+
+ 
 private:
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la
     //carpeta dependencies/ogre
@@ -125,19 +144,27 @@ private:
     //@brief Inicializa el render de Ogre
     VDK_API void initRender();
 
-    VDK_API void createMainCamera();
+    void freeRender();
 
-    Ogre::Root *_root; /**< Root de Ogre */
-    Ogre::RenderSystem *_renderSystem;
-    Ogre::SceneManager *_sceneManager; /**< SceneManger de Ogre */
-    Ogre::SceneNode *_camNode;
-    SGTechniqueResolverListener *_listener;
+    Ogre::Root *_root = nullptr; /**< Root de Ogre */
+    Ogre::RenderSystem *_renderSystem = nullptr;
+    Ogre::SceneManager *_sceneManager = nullptr; /**< SceneManger de Ogre */
+    SGTechniqueResolverListener *_listener = nullptr;
 
-    Window *_mainWindow; /**< Ventana SDL */
-    Ogre::RenderWindow *_mainOgreWindow; /**< Ventana Ogre */
+    Window *_mainWindow = nullptr; /**< Ventana SDL */
+    Ogre::RenderWindow *_mainOgreWindow = nullptr; /**< Ventana Ogre */
         
+    bool lockedMouse = false;
 
     VDK_API static RenderManager *instance;
+
+
+    //CLASES FRIEND
+
+    //para que solo EngineCore puede llamar a init,close y render, y el usuario no pueda hacerlo
+    friend vdk_core::EngineCore;
+
+
 };
 } // namespace vdk_render
 

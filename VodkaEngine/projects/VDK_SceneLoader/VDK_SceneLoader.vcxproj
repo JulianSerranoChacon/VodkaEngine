@@ -96,12 +96,10 @@
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_SceneLoader\SerializerLua.h" />
     <ClInclude Include="..\..\src\include\VDK_SceneLoader\SceneCreator.h" />
-    <ClInclude Include="..\..\src\include\VDK_SceneLoader\SceneLoaderMain.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SerializerLua.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SceneCreator.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_SceneLoader\SceneLoaderMain.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
@@ -109,6 +107,9 @@
     </ProjectReference>
     <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
       <Project>{3e17c880-2cb5-4cbf-8d83-f51b86f4b22c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
+      <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

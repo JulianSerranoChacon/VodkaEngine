@@ -11,9 +11,8 @@
 
 #include <string>
 #include <unordered_map>
-#include <OgrePrerequisites.h>
 #include "VDK_EC/Component.h"
-#include "VDK_Utils/checkML.h"
+//#include "VDK_Utils/checkML.h"
 
 namespace Ogre
 {
@@ -67,6 +66,18 @@ VDK_API struct Keyframe
 VDK_API class RenderObject : public vdk_EC::Component
 {
 public:
+    //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
+    //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
+    RenderObject(const RenderObject& other) = default;
+
+    virtual Component* clone() const override {
+        return new RenderObject(*this);
+    }
+
+    //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
+    //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
+    //void onSceneChange(const vdk_EC::Scene* scene) override;
+
 
     void awake() override;
 
@@ -82,9 +93,7 @@ public:
 
     void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
-    virtual Component* clone() const override {
-        return new RenderObject(*this);
-    }
+    
 
     /**
      * @brief Ejecuta la animacion especificada por el string, puede ser una animacion ya existente o una creada con los keyframes.
@@ -105,6 +114,12 @@ public:
      * @param Vector con todos los keyframe de la animacion.
      * @param Tiempo en segundos de la animacion
      */
+
+
+    // @brief Setea el material de la entidad
+    // @param material Nombre del material
+    VDK_API void SetMaterial(std::string material);
+
     VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
     
     RenderObject() {};
@@ -120,6 +135,7 @@ private:
     void UpdateAnimations(float deltaTime);
 
     std::string _meshName;
+    std::string _materialName;
     Ogre::Entity *_OgreEnt = nullptr;
     Ogre::SceneNode *_node = nullptr;
     std::unordered_map<std::string, Ogre::AnimationState *> _animationStates;

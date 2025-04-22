@@ -48,13 +48,13 @@
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
     <ExternalIncludePath>$(ExternalIncludePath)</ExternalIncludePath>
-    <IncludePath>$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)src\include\VDK_Debug;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)src\include\VDK_Debug;$(SolutionDir)src\include\VDK_Utils\;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
-    <IncludePath>$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)src\include\VDK_Debug;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Dependencies\physx\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)src\include\VDK_Debug;$(SolutionDir)src\include\VDK_Utils\;$(IncludePath)</IncludePath>
     <ExternalIncludePath>$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -97,7 +97,6 @@
     <ClInclude Include="..\..\src\include\VDK_EC\Component.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\ComponentFactory.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Defs.h" />
-    <ClInclude Include="..\..\src\include\VDK_EC\EC_Main.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\GameObject.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Scene.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Serializable.h" />
@@ -108,9 +107,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_EC\ComponentFactory.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_EC\EC_Main.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\GameObject.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\Scene.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_EC\Serializable.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\SerializedObject.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\Transform.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\UID_Manager.cpp" />

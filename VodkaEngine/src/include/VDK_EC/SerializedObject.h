@@ -9,6 +9,8 @@
 #include <optional>
 
 #include "Defs.h"
+#include "../VDK_Utils/VdkException.h"
+
 
 namespace vdk_scene_loader {
 	class SerializerLua;
@@ -75,10 +77,17 @@ public:
 	//en su lugar usar getValue<T>() definido en Serializable
 	template<typename T>
 	inline T getCastedBasicValue() const {
-
-		if (basic) {
-			return std::get<T>(_value.value());
+		try
+		{
+			if (basic) {
+				return std::get<T>(_value.value());
+			}
 		}
+		catch (std::bad_variant_access& e) 
+		{
+			throw vdk_Utils::VdkException(("Error al castear el valor al tipo "  + std::string(e.what())).c_str());
+		}
+		
 	}
 	
 

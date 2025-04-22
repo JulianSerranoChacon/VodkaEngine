@@ -24,6 +24,23 @@ class Transform;
 class Vektor3;
 }*/
 
+/* EJEMPLO LUA
+{ 
+    className = "class vdk_basic_components::SoundEmitter",
+    isEnable = true,
+    id = 25,
+    initializationVariables = {
+        {name = "soundPath", value = "assets/sounds/iceCreamTruck.wav", type0 = "string"},
+        {name = "sId", value = "0", type0 = "string"},
+        {name = "minDis", value = 1, type0 = "float"},
+        {name = "maxDis", value = 100, type0 = "float"},
+        {name = "sGroup", value = 0, type0 = "int"},
+        {name = "paused", value = false, type0 = "bool"},
+        {name = "loops", value = true, type0 = "bool"},
+        {name = "playOnAwake", value = true, type0 = "bool"}
+    }
+}
+*/
 namespace vdk_basic_components
 {
 /**
@@ -32,6 +49,21 @@ namespace vdk_basic_components
 class SoundEmitter : public vdk_EC::Component
 {
 public:
+    SoundEmitter() = default;
+
+    //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
+    //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario    
+    SoundEmitter(const SoundEmitter& other);
+
+    inline virtual Component* clone() const override { 
+        return new SoundEmitter(*this); 
+    }
+
+    //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
+    //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
+    void onSceneChange(const vdk_EC::Scene* scene) override;
+
+
     void awake() override;
 
     void start() override;
@@ -46,7 +78,6 @@ public:
 
     VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
-    inline virtual Component *clone() const override { return new SoundEmitter(*this); }
 
     /**
      * @brief Metodo que crea un canal por el que reproducir el sonido y lo comienza a reproducir, 
@@ -97,6 +128,7 @@ private:
     std::string _soundID;
     bool _paused;
     bool _loop;
+    bool _playOnAwake;
 
     vdk_sound::SoundManager *_soundManager;
 };

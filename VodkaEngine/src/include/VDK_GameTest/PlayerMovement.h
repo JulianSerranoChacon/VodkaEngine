@@ -5,6 +5,7 @@
 
 #include "VDK_EC/Scene.h"
 #include "VDK_Input/Action.h"
+#include "VDK_Utils/Vektor.h"
 
 namespace vdk_Utils
 {
@@ -16,10 +17,25 @@ namespace vdk_EC
 class Transform;
 }
 
+namespace vdk_physics 
+{
+class RigidBody;
+}
+
 
 
 /*
 * @brief Movimiento en primera persona con salto
+* Ejemplo:
+ {
+    className = "class PlayerMovement",
+    isEnable = true,
+    id = 2,
+    initializationVariables = {
+        { name = "movementSpeed", value = 5, type0="float"},
+        { name = "jumpStrength", value = 1, type0="float"}
+    }
+ }
 */
 class PlayerMovement : public vdk_EC::Component
 {
@@ -34,22 +50,27 @@ public:
 
     void update() override;
 
+    void onDestroy() override;
+
+    void onCollisionEnter(const vdk_physics::Collision* collision) override;
+    void onCollisionExit(const vdk_physics::Collision* collision) override;
 
 
-    void moveForward(const vdk_input::Action::ActionContext &context);
-    void moveBackwards(const vdk_input::Action::ActionContext &context);
-    void moveLeft(const vdk_input::Action::ActionContext &context);
-    void moveRight(const vdk_input::Action::ActionContext &context);
+    void move(const vdk_input::Action::ActionContext &context);
     void jump(const vdk_input::Action::ActionContext &context);
 private:
-    float _movementSpeed = 0.5;
-    vdk_Utils::Vektor3 *_direction;
-    vdk_EC::Transform *_transform;
+    float _movementSpeed;
+    float _jumpStrength;
+    bool _grounded;
 
-    vdk_input::Action::ActionCallList::iterator moveForwardActionIt;
-    vdk_input::Action::ActionCallList::iterator moveBackwardsActionIt;
-    vdk_input::Action::ActionCallList::iterator moveLeftActionIt;
-    vdk_input::Action::ActionCallList::iterator moveRightActionIt;
+    float _xInput;
+    float _yInput;
+
+    vdk_Utils::Vektor3 _direction;
+    vdk_EC::Transform *_transform;
+    vdk_physics::RigidBody* _rigidBody;
+
+    vdk_input::Action::ActionCallList::iterator moveActionIt;
     vdk_input::Action::ActionCallList::iterator jumpActionIt;
 };
 

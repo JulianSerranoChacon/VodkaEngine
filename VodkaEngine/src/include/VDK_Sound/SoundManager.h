@@ -5,8 +5,10 @@
 
 #include <unordered_map>
 #include <string>
+#include <source_location>
 
 #include "VDK_Channel.h"
+//#include "checkML.h"
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
 
@@ -19,6 +21,13 @@
 typedef enum FMOD_RESULT;
 
 typedef struct FMOD_VECTOR;
+
+
+namespace vdk_core {
+
+class EngineCore;
+
+}
 
 
 namespace FMOD{
@@ -43,7 +52,7 @@ namespace vdk_sound {
     * @brief Metodo interno que comprueba errores
     * @param result Resultado de una operacion realizada usando fmod
     */
-    VDK_API void errorCheck(FMOD_RESULT result);
+    VDK_API void errorCheck(FMOD_RESULT result, bool fatal,const std::string & msg= "",std::source_location location=std::source_location::current());
 
     /**
      * @brief Enum que define el tipo de sonido que se desea lanzar, puede ser 2D(BIDIMENSIONAL)
@@ -64,7 +73,7 @@ namespace vdk_sound {
      */
     VDK_API class SoundManager{
 
-    public:
+    private:
 
         // METODOS BASICOS DE CLASE
 
@@ -79,16 +88,22 @@ namespace vdk_sound {
          */
         VDK_API static void close();
 
+
+        /**
+        * @brief Metodo necesario para actualizar el audio en cada tick     
+        */
+        VDK_API void update();
+
+
+    public:
+
+
         /**
          * @brief crea la instancia y los recursos que necesite el singleton
          */
         VDK_API static SoundManager *getInstance();
 
-        /**
-         * @brief
-         Metodo necesario para actualizar el audio en cada tick         */
-        VDK_API void update();
-
+    
 
 
         // METODOS DE SONIDOS
@@ -220,6 +235,13 @@ namespace vdk_sound {
         std::vector<FMOD::ChannelGroup*> _channelGroupList;
 
         std::vector<bool> _listeners;
+
+
+        //CLASES FRIEND
+
+        //para que solo EngineCore puede llamar a init,close y update, y el usuario no pueda hacerlo
+        friend vdk_core::EngineCore;
+
     };
 
 }

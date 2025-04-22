@@ -2,6 +2,7 @@
 
 #include <stdexcept>
 #include <source_location>
+#include <string>
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
@@ -20,10 +21,17 @@ VDK_API class VdkException : public std::runtime_error
 public:
     VdkException(const char *what_arg,
                  const std::source_location &location = std::source_location::current());
-    VDK_API const std::source_location &locator();
 
+    VdkException( VdkException& e );
+    VDK_API std::string file();
+    VDK_API int line();
+    const std::source_location& getLocation() {
+        return _location;
+    }
 private:
-    const std::source_location mLocation;
+    std::string _file;
+    int _line;
+    std::source_location _location;
 };
 
 

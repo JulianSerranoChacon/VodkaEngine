@@ -6,8 +6,23 @@
 #include "VDK_EC/Component.h"
 #include "VDK_Input/Action.h"
 
+namespace vdk_EC
+{
+class Transform;
+}
+
+
 /*
- * @brief Movimiento de camara en primera persona con el raton.
+ * @brief Movimiento de camara en primera persona con el raton estilo Doom.
+   Ejemplo:
+    {
+        className = "class PlayerCamera",
+        isEnable = true,
+        id = 3,
+        initializationVariables = {
+            { name = "sensitivityX", value = 0.3, type0="float"}
+        }
+    }
  */
 class PlayerCamera : public vdk_EC::Component
 {
@@ -24,11 +39,16 @@ public:
 
     void look(const vdk_input::Action::ActionContext &context);
 
+    void esc(const vdk_input::Action::ActionContext &context);
 private:
+    vdk_EC::Transform *_transform;
 
+    float _sensitivityX;
 
-    
     vdk_input::Action::ActionCallList::iterator lookActionIt;
+    vdk_input::Action::ActionCallList::iterator escActionIt;
+
+    bool locked = true;
 };
 
 

@@ -182,9 +182,29 @@ vdk_input::Action *vdk_input::ActionMap::getAction(const std::string& name)
         return &_actionList.at(name);
     }
     else {
-        vdk_debug::warning("Action no encontrada");
         return nullptr;
     }
+}
+
+vdk_input::Action *vdk_input::ActionMap::addAction(vdk_input::Action::eActionType type,
+                                        const std::string &name)
+{
+    Action ac(type, name);
+    _actionList.insert(std::pair<std::string, Action>(ac._actionName, std::move(ac)));
+    return getAction(name);
+}
+
+void vdk_input::ActionMap::freeActions()
+{
+
+    _keyboard.clear();
+    _gamepadButtons.clear();
+    _gamepadAxis.clear();
+    _mouseButtons.clear();
+
+    _mouseMotion.clear();
+
+    _actionList.clear();
 }
 
 std::pair<vdk_input::ActionMap::ActionList::iterator, bool> vdk_input::ActionMap::addAction(vdk_input::Action &&action)

@@ -81,6 +81,8 @@ void Transform::lookAt(const vdk_Utils::Vektor3 target)
     _rotation = vdk_Utils::Katernion(cos(halfAngle), axis.getX() * s, axis.getY() * s, axis.getZ() * s);
 }
 
+
+/*
 VDK_API vdk_Utils::Vektor3 Transform::forward()
 {
     vdk_Utils::Vektor3 rot = _rotation.toEuler();
@@ -114,8 +116,24 @@ VDK_API vdk_Utils::Vektor3 Transform::up()
 
     return up;
 }
+*/
 
-  void Transform::addChild(GameObject *g)
+VDK_API vdk_Utils::Vektor3 Transform::forward()
+{
+    return _rotation * vdk_Utils::Vektor3(0, 0, -1);
+}
+
+VDK_API vdk_Utils::Vektor3 Transform::up()
+{
+    return _rotation * vdk_Utils::Vektor3(0, 1, 0);
+}
+
+VDK_API vdk_Utils::Vektor3 Transform::right()
+{
+    return _rotation * vdk_Utils::Vektor3(1, 0, 0);
+}
+
+void Transform::addChild(GameObject *g)
 {
     if(g != nullptr)
     {
@@ -167,6 +185,14 @@ VDK_API vdk_Utils::Vektor3 Transform::up()
     return false;
 }
 
+
+void Transform::awake()
+{
+    for (int id : _initializeChildrenList)
+    {
+        addChild(getGameObject()->findObjectByUid(id));
+    }
+}
 void Transform::onDestroy()
 {
     for(auto t : _children)
@@ -204,6 +230,26 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
     }
     _position = vdk_Utils::Vektor3(x,y,z);
 
+	x = 0;
+	y = 0;
+	z = 0;
+	float e = 0;
+
+	iterator = map.find("rotation");
+	if (iterator != map.end())
+	{
+		auto it = (*iterator->second.getMap()).begin();
+		e = it->second.getCastedBasicValue<float>();
+		it++;
+		x = it->second.getCastedBasicValue<float>();
+		it++;
+		y = it->second.getCastedBasicValue<float>();
+		it++;
+		z = it->second.getCastedBasicValue<float>();
+	}
+
+	_rotation = vdk_Utils::Katernion(e, x, y, z);
+
     x = 1;
     y = 1;
     z = 1;
@@ -222,6 +268,17 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
     }
 
     _scale = vdk_Utils::Vektor3(x, y, z);
+
+    iterator = map.find("children");
+    _initializeChildrenList.clear();
+    if (iterator != map.end())
+    {
+        for (auto it = iterator->second.getMap().value().begin(); it != iterator->second.getMap().value().end(); ++it)
+        {
+            _initializeChildrenList.push_back(it->second.getCastedBasicValue<int>());
+        }
+    }
+    
 }
 
 

@@ -32,7 +32,7 @@ namespace vdk_scene_loader {
 		 * @param route texto con la ruta al archivo .lua a deserializar.
 		 * @return devuelve el struct especifico SceneData definido en el SceneCreator que contiene la informacion necesaria para crear una sola escena.
 		*/
-		SceneData* loadScene(const char* sceneRoute, const char* prefabsRoute);
+		SceneData* loadScene(const char* sceneRoute);
 
 	private:
 		
@@ -43,12 +43,11 @@ namespace vdk_scene_loader {
 		*/
 		GameObjectData loadEntity(luabridge::LuaRef);
 
-		GameObjectData loadPrefabs(luabridge::LuaRef tablePrefabs, luabridge::LuaRef prefabsInformation);
 
 		/**
 		 * @brief deserializa un componente especificado
 		 * @param  tabla de lua que contiene la informacion del componente que queremos deserializar.
-		 * @return devuelve un struct especifico ComponentData definido en el SceneCreator que contiene la información necesaria para crear un solo componente.
+		 * @return devuelve un struct especifico ComponentData definido en el SceneCreator que contiene la informaciï¿½n necesaria para crear un solo componente.
 		*/
 		ComponentData loadComponent(luabridge::LuaRef);
 

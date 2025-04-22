@@ -6,6 +6,9 @@
 #include "Defs.h"
 #include "UID_Manager.h"
 
+
+
+
 namespace vdk_EC {
 
 class Scene;
@@ -28,12 +31,9 @@ public:
 			
 	}
 
-
-protected:
-
 	//para que los componentes puedan acceder a su uid
 	//final para evitar que se pueda sobreescribir, 
-	virtual uid_t getUID() const final {
+	virtual const uid_t & getUID() const final {
 		return _uid;
 	}
 
@@ -47,6 +47,8 @@ public:
 
 	//para que la escena pueda acceder a los uid
 	friend Scene;
+
+
 
 };
 

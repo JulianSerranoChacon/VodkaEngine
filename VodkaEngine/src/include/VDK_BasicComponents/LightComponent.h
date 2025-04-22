@@ -10,6 +10,7 @@
 #endif
 
 #include "VDK_EC/Component.h"
+#include "Vektor.h"
 
 namespace Ogre
 {
@@ -31,15 +32,15 @@ class Vektor3;
 namespace vdk_basic_components
 {
 /**
- *   @brief Struct que contiene los parámetros de atenuación de la luz.
- *   @details La atenuación de la luz se calcula con la fórmula 1.0 / (constant + linear * d +
+ *   @brief Struct que contiene los parï¿½metros de atenuaciï¿½n de la luz.
+ *   @details La atenuaciï¿½n de la luz se calcula con la fï¿½rmula 1.0 / (constant + linear * d +
  * quadratic * d^2)
- *  @param range Rango de la luz. Cuanto más grande, más lejos llega la luz.
- *  @param constant Constante de atenuación. No depende de la distancia.
- *  @param linear Lineal de atenuación. Depende de la distancia, aumenta la atenuación de manera
- * lineal (la distancia no afecta a la intensidad de cambio atenuación)
- *  @param quadratic Cuadrática de atenuación. Depende de la distancia, aumenta la atenuación de
- * manera cuadrática (cuanto más lejos, más drástico el cambio de atenuación)
+ *  @param range Rango de la luz. Cuanto mï¿½s grande, mï¿½s lejos llega la luz.
+ *  @param constant Constante de atenuaciï¿½n. No depende de la distancia.
+ *  @param linear Lineal de atenuaciï¿½n. Depende de la distancia, aumenta la atenuaciï¿½n de manera
+ * lineal (la distancia no afecta a la intensidad de cambio atenuaciï¿½n)
+ *  @param quadratic Cuadrï¿½tica de atenuaciï¿½n. Depende de la distancia, aumenta la atenuaciï¿½n de
+ * manera cuadrï¿½tica (cuanto mï¿½s lejos, mï¿½s drï¿½stico el cambio de atenuaciï¿½n)
  */
 struct LightAttenuation
 {
@@ -63,10 +64,10 @@ struct RGBColor
 };
 
 /**
- * @brief Struct que contiene los parámetros de la luz de tipo spotlight.
- * @param innerAngle Ángulo interior de la luz.
- * @param outerAngle Ángulo exterior de la luz.
- * @param falloff Factor de atenuación de la luz.
+ * @brief Struct que contiene los parï¿½metros de la luz de tipo spotlight.
+ * @param innerAngle ï¿½ngulo interior de la luz.
+ * @param outerAngle ï¿½ngulo exterior de la luz.
+ * @param falloff Factor de atenuaciï¿½n de la luz.
  */
 struct SpotLightParams
 {
@@ -76,7 +77,7 @@ struct SpotLightParams
 };
 
 /**
- * @brief Struct que contiene los parámetros de la luz de tipo rectangular.
+ * @brief Struct que contiene los parï¿½metros de la luz de tipo rectangular.
  */
 
 struct RectLightParams
@@ -86,11 +87,11 @@ struct RectLightParams
 };
 
 /**
- * @brief Componente que añade una fuente de luz a la posición del gameObject que esta asignado, va
+ * @brief Componente que aï¿½ade una fuente de luz a la posiciï¿½n del gameObject que esta asignado, va
  con transform.
- * Hay diferentes métods que cambian parámetros en ejecución, como el color, la atenuación, el tipo
+ * Hay diferentes mï¿½tods que cambian parï¿½metros en ejecuciï¿½n, como el color, la atenuaciï¿½n, el tipo
  de luz, etc.
-    @note Puede crearse una luz sin nunguna varaible inicializada: se creará una luz de tipo SPOT,
+    @note Puede crearse una luz sin nunguna varaible inicializada: se crearï¿½ una luz de tipo SPOT,
  activada y con sombras por defecto.
 
  PLANTILLA LIGHT_COMPONENT:
@@ -114,6 +115,21 @@ VDK_API class LightComponent : public vdk_EC::Component
 {
 
 public:
+
+
+    //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
+    //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
+    //LightComponent(const LightComponent& other) = default;
+
+    virtual Component* clone() const override { 
+        return new LightComponent(*this); 
+    }
+
+    //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
+    //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
+    //void onSceneChange(const vdk_EC::Scene* scene) override;
+
+
     /**
      * @brief Cambia el tipo de luz.
      * @param lightType Tipo de luz a elegir entre LT_POINT, LT_DIRECTIONAL, LT_SPOTLIGHT
@@ -121,20 +137,20 @@ public:
     VDK_API void setLightType(uint8_t lightType);
 
     /**
-     * @brief Cambia los parámetros de atenuación de la luz.
-     * @param attenuation Struct con los parámetros de atenuación de la luz, en orden: range,
+     * @brief Cambia los parï¿½metros de atenuaciï¿½n de la luz.
+     * @param attenuation Struct con los parï¿½metros de atenuaciï¿½n de la luz, en orden: range,
      * constant, linear, quadratic. Cuenta con valores por defecto: 1000, 1, 0, 0.
      */
     VDK_API void setAttenuation(LightAttenuation attenuation);
 
     /**
-     * @brief Apunta la luz hacia una posición.
-     * @param pos Posición a la que apuntar.
+     * @brief Apunta la luz hacia una posiciï¿½n.
+     * @param pos Posiciï¿½n a la que apuntar.
      */
     VDK_API void pointAt(vdk_Utils::Vektor3 dir);
 
     /**
-     *   @brief Cambia el color de difusión de la luz.
+     *   @brief Cambia el color de difusiï¿½n de la luz.
      *   @param red Valor de rojo (0-1).
      *   @param green Valor de verde (0-1).
      *   @param blue Valor de azul (0-1).
@@ -154,9 +170,9 @@ public:
     /**
      * @brief Configura los parametros de la luz de tipo spotlight. Solo se aplica a este tipo de
      * luz.
-     * @param innerAngle Ángulo interior de la luz.
-     * @param outerAngle Ángulo exterior de la luz.
-     * @param falloff Factor de atenuación de la luz.
+     * @param innerAngle ï¿½ngulo interior de la luz.
+     * @param outerAngle ï¿½ngulo exterior de la luz.
+     * @param falloff Factor de atenuaciï¿½n de la luz.
      */
 
     VDK_API void setSpotLightParams(float innerAngle, float outerAngle, float falloff);
@@ -185,17 +201,19 @@ public:
 
     void onDestroy() override;
 
+	void onEnable() override;
+	void onDisable() override;
+
     // LightComponent* clone() override;
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
-    virtual Component *clone() const override { return new LightComponent(*this); }
 
 private:
     /*
-     * @brief Actualiza la luz con los parámetros actuales. Se llama al crear la luz y al cambiar
-     * sus parámetros. Contiene lógica para el uso de LT_SPOTLIGHT.
+     * @brief Actualiza la luz con los parï¿½metros actuales. Se llama al crear la luz y al cambiar
+     * sus parï¿½metros. Contiene lï¿½gica para el uso de LT_SPOTLIGHT.
      */
     VDK_API void refreshLight();
 
@@ -205,7 +223,7 @@ private:
     Ogre::Light *_light = nullptr;
     Ogre::SceneNode *_lightSceneNode = nullptr;
     uint8_t _lightType = 0;
-    vdk_Utils::Vektor3 *_direction;
+    vdk_Utils::Vektor3 _direction;
     SpotLightParams _spotLightParams;
     RectLightParams _rectLightParams;
     LightAttenuation _attenuation;

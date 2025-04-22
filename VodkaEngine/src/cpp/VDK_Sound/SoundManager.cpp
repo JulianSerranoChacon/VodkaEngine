@@ -7,7 +7,8 @@
 #include <fmod_common.h>
 
 #include "VDK_Channel.h"
-#include "../VDK_Utils/Vektor.h"
+#include "Vektor.h"
+#include "VdkException.h"
 #include "DebugMain.h"
 
 
@@ -27,18 +28,20 @@ void SoundManager::init()
 {
     if(_instance == nullptr)
     {
+        vdk_debug::log( "Inicializando Modulo de Sonido..." );
         _instance = new SoundManager();
 
         FMOD_RESULT result;
         result = FMOD::System_Create(&_instance->_system);
-        errorCheck(result);
+        errorCheck(result, true);
 
         result = _instance->_system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
-        errorCheck(result);
+        errorCheck(result, true);
 
         _instance->_listeners = std::vector<bool>(FMOD_MAX_LISTENERS, false);
 
         _instance->defaultChannelSetup();
+        vdk_debug::log( "Modulo de Sonido inicializado" );
     }
 }
 
@@ -47,12 +50,28 @@ void SoundManager::close()
 
     if(_instance != nullptr)
     {
+        vdk_debug::log( "Cerrando Modulo de Sonido..." );
         FMOD_RESULT result;
         result = _instance->_system->release();
-        errorCheck(result);
+
+        try {
+
+            errorCheck(result, true);
+
+        }
+        catch (vdk_Utils::VdkException& e) {
+
+            delete _instance;
+            _instance = nullptr;
+            vdk_debug::log("Modulo de Sonido cerrado");
+            
+            throw e;
+
+        }
 
         delete _instance;
         _instance = nullptr;
+        vdk_debug::log( "Modulo de Sonido cerrado" );
     }
 }
 
@@ -61,7 +80,7 @@ void SoundManager::update()
 
     FMOD_RESULT result;
     result = _system->update();
-    errorCheck(result);
+    errorCheck(result, false);
 }
 
 void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE soundMode,
@@ -74,12 +93,14 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
     FMOD_RESULT result;
     FMOD::Sound *sound;
     result = _system->createSound(fileName, translateSoundMode(soundMode), 0, &sound);
-    errorCheck(result);
+    errorCheck(result, false,fileName);
 
     if(loop)
         sound->setMode(FMOD_LOOP_NORMAL);
 
-    _soundMap[soundId] = sound;
+    if (sound)
+        _soundMap[soundId] = sound;
+
 }
 
 VDK_API VDK_Channel* SoundManager::playSound(std::string soundId, int chanGroup)
@@ -103,7 +124,7 @@ VDK_API VDK_Channel* SoundManager::playSound(std::string soundId, int chanGroup)
             _system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &fChannel);
     }
 
-    errorCheck(result);
+    errorCheck(result, false);
     
     return new VDK_Channel(fChannel);
 }
@@ -128,7 +149,7 @@ VDK_API void SoundManager::addChannelGroup(const char *name, int parentChannel)
 
     _channelGroupList.push_back(newChannel);
 
-    errorCheck(result);
+    errorCheck(result, false);
 }
 
 VDK_API void SoundManager::channelGroupVolume(float newVol, int channelGroup)
@@ -146,7 +167,7 @@ VDK_API void SoundManager::channelGroupVolume(float newVol, int channelGroup)
         result = _channelGroupList[channelGroup]->setVolume(newVol);
     }
 
-    errorCheck(result);
+    errorCheck(result, false);
 }
 
 VDK_API void SoundManager::pauseGroup(bool pause, int channelGroup)
@@ -164,7 +185,7 @@ VDK_API void SoundManager::pauseGroup(bool pause, int channelGroup)
         result = _channelGroupList[channelGroup]->setPaused(pause);
     }
 
-    errorCheck(result);
+    errorCheck(result, false);
 }
 
 VDK_API int SoundManager::getNextListenerIndex()
@@ -191,7 +212,7 @@ VDK_API void SoundManager::updateListenerPosition(int index, vdk_Utils::Vektor3 
 
     result = _system->set3DListenerAttributes(index, &poss, &vell, &forw, &upp);
 
-    errorCheck(result);
+    errorCheck(result, false);
 }
 
 VDK_API void SoundManager::removeListener(int index)
@@ -211,19 +232,15 @@ VDK_API SoundManager *SoundManager::getInstance()
     return _instance;
 }
 
-VDK_API void errorCheck(FMOD_RESULT result)
+VDK_API void errorCheck(FMOD_RESULT result, bool fatal, const std::string& msg , std::source_location location)
 {
-#ifdef DEBUG
-    // ESTE METODO TENEMOS QUE CAMBIARLO A QUE LANZE ERROR CON THROW
     if(result != FMOD_OK)
     {
-
-        printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
-
-        exit(-1);
+        if (!fatal) 
+            vdk_debug::error(std::format("Error de FMOD ({}) {} ",(int) result, FMOD_ErrorString(result))+msg,location);
+        else 
+            throw vdk_Utils::VdkException(std::format("Error de FMOD ({}) {}", (int)result, FMOD_ErrorString(result)).c_str(), location);
     }
-
-#endif // !DEBUG
 }
 
 FMOD_MODE SoundManager::translateSoundMode(SOUNDMODE soundMode)
@@ -262,7 +279,7 @@ void SoundManager::defaultChannelSetup()
     */
     // Crea el canal padre para el resto de canales
     result = _system->createChannelGroup("default", &_defaultGroup);
-    errorCheck(result);
+    errorCheck(result, true);
 
     FMOD::ChannelGroup *music;
     FMOD::ChannelGroup *sfx;
@@ -273,9 +290,9 @@ void SoundManager::defaultChannelSetup()
     */
     // Crea los dos grupos por defecto
     result = _system->createChannelGroup("music", &music);
-    errorCheck(result);
+    errorCheck(result, false);
     result = _system->createChannelGroup("sfx", &sfx);
-    errorCheck(result);
+    errorCheck(result, false);
 
     // Agnade los grupos al grupo padre para que tambien se vean afectados
     // por los cambios a este

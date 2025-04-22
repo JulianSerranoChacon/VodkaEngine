@@ -26,8 +26,14 @@ set VsDevCmd="%InstallDir%\Common7\Tools\VsDevCmd.bat"
 :: y cuando detecte que se ejecuta desde developer funcione pero eso lo añadiremos en un futuro
 
 :: Llamamos a todos los .bat
+(
 start cmd /c "call %VsDevCmd% && AutoCompileLua.bat Release x64"
 start cmd /c "call %VsDevCmd% && AutoCompileSDL.bat Release x64"
 start cmd /c "call %VsDevCmd% && AutoCompileOgre.bat Release x64"
 start cmd /c "call %VsDevCmd% && call AutoCompilePhysx.bat Release"
 start cmd /c "call %VsDevCmd% && call AutoCompileSonido.bat Release x64"
+) | set /P "="
+
+echo fin de la compilacion de dependencias
+
+type NUL > ReleaseCompiled.txt

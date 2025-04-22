@@ -4,7 +4,7 @@
 
 namespace vdk_Utils
 {
-Katernion::Katernion(float e, Vektor3 vec): _w(e)
+Katernion::Katernion(float e, vdk_Utils::Vektor3 vec): _w(e)
 {
     _x = vec.getX();
     _y = vec.getY();
@@ -32,9 +32,9 @@ Katernion::Katernion(float roll, float pitch, float yaw)
     _z = cr * cp * sy - sr * sp * cy;
 }
 
-Vektor3 Katernion::toEuler()
+vdk_Utils::Vektor3 Katernion::toEuler()
 {
-    Vektor3 euler;
+    vdk_Utils::Vektor3 euler;
 
     double sin = 2 * (_w * _x + _y * _z);
     double cos = 1 - 2 * (_w * _x + _y * _z);

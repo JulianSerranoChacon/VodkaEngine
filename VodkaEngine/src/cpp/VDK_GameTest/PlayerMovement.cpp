@@ -4,83 +4,98 @@
 
 #include "VDK_Input/InputManager.h"
 #include "VDK_EC/Transform.h"
+#include "VDK_BasicComponents/Rigidbody.h"
 #include "VDK_Utils/Vektor.h"
+#include "VDK_Debug/DebugMain.h"
+#include "VDK_EC/Transform.h"
+#include "VDK_Input/InputManager.h"
+#include "VDK_Utils/Vektor.h"
+#include "VDK_BasicComponents/BasicComponentsDefs.h"
+#include "VDK_BasicComponents/Collider.h"
 
-
-
-void PlayerMovement::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
+void PlayerMovement::initSerializedFields(
+    std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
+    auto iterator = map.find("movementSpeed");
+    if(iterator != map.end())
+        _movementSpeed = (iterator->second.getCastedBasicValue<float>()) / 10;
+    else
+        throw new std::runtime_error("Error creando PlayerMovement, no hay valor de movementSpeed");
 
+    iterator = map.find("jumpStrength");
+    if(iterator != map.end())
+        _jumpStrength = (iterator->second.getCastedBasicValue<float>());
+    else
+        throw new std::runtime_error("Error creando PlayerCamera, no hay valor de jumpStrength");
 }
 
 void PlayerMovement::onEnable()
 {
-    moveForwardActionIt =  vdk_input::InputManager::getInstance()
-        ->getAction("MoveForward")
-        ->suscribe(std::bind(&PlayerMovement::moveForward, this, std::placeholders::_1));
-    moveBackwardsActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("MoveBackwards")
-        ->suscribe(std::bind(&PlayerMovement::moveBackwards, this, std::placeholders::_1));
-    moveLeftActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("MoveLeft")
-        ->suscribe(std::bind(&PlayerMovement::moveLeft, this, std::placeholders::_1));
-    moveRightActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("MoveRight")
-        ->suscribe(std::bind(&PlayerMovement::moveRight, this, std::placeholders::_1));
-    jumpActionIt = vdk_input::InputManager::getInstance()
-        ->getAction("Jump")
-        ->suscribe(std::bind(&PlayerMovement::jump, this, std::placeholders::_1));
-
-    _direction = new vdk_Utils::Vektor3(0,0,0);
+    bindInputActionToFunc("Move", &PlayerMovement::move, this);
+    bindInputActionToFunc("Jump", &PlayerMovement::jump, this);
+    _direction = vdk_Utils::Vektor3();
 }
 
 void PlayerMovement::onDisable()
 {
-    vdk_input::InputManager::getInstance()->getAction("MoveForward")->unsuscribe(moveForwardActionIt);
-    vdk_input::InputManager::getInstance()->getAction("MoveBackwards")->unsuscribe(moveBackwardsActionIt);
-    vdk_input::InputManager::getInstance()->getAction("MoveLeft")->unsuscribe(moveLeftActionIt);
-    vdk_input::InputManager::getInstance()->getAction("MoveRight")->unsuscribe(moveRightActionIt);
-    vdk_input::InputManager::getInstance()->getAction("Jump")->unsuscribe(jumpActionIt);
+    unbindInputActionToFunc("Move", &PlayerMovement::move, this);
+    unbindInputActionToFunc("Jump", &PlayerMovement::jump, this);
 }
 
 void PlayerMovement::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+    _rigidBody = getGameObject()->getComponent<vdk_physics::RigidBody>();
+
+    if (_rigidBody != nullptr) {
+
+
+        _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::X);
+        _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Y);
+        _rigidBody->freezeRotation(true, vdk_physics::PhysicAxes::Z);
+
+    }
+    _grounded = false;
 }
 
 void PlayerMovement::update()
 {
-    std::cout << (*_direction).getX() << "\n";
-    _transform->setAbsolutePosition(_transform->getAbsolutePosition() +
-                                    ((*_direction) * _movementSpeed));
-    
+    _direction = ((_transform->forward() * _yInput) + (_transform->right() * _xInput));
+    vdk_Utils::Vektor3 newVel = (_direction * _movementSpeed);
+    newVel.setY(_rigidBody->getVelocity().getY());
+
+    _rigidBody->setVelocity(newVel);
 }
 
-void PlayerMovement::moveForward(const vdk_input::Action::ActionContext &context)
+void PlayerMovement::onDestroy()
 {
-    if(std::get<bool>(context.pressed))
-        _direction->setZ(-1);
-    else 
-        _direction->setZ(0);
+    vdk_debug::log("PlayerMovement destroyed\n");
+}
+
+void PlayerMovement::onCollisionEnter(const vdk_physics::Collision* collision) 
+{
+    //if (collision->other->getComponent<vdk_physics::Collider>().)
+    int a = 0;
+    vdk_debug::log("PRUEBA");
+}
+
+void PlayerMovement::onCollisionExit(const vdk_physics::Collision* collision) 
+{
 
 }
 
-void PlayerMovement::moveBackwards(const vdk_input::Action::ActionContext &context)
-{
-    if(std::get<bool>(context.pressed))
-        _direction->setZ(1);
-    else
-        _direction->setZ(0);
-}
 
-void PlayerMovement::moveLeft(const vdk_input::Action::ActionContext &context)
+void PlayerMovement::move(const vdk_input::Action::ActionContext &context)
 {
-}
-
-void PlayerMovement::moveRight(const vdk_input::Action::ActionContext &context)
-{
+    _xInput = std::get<vdk_input::Action::StickStatus>(context.stick).x;
+    _yInput = std::get<vdk_input::Action::StickStatus>(context.stick).y;
 }
 
 void PlayerMovement::jump(const vdk_input::Action::ActionContext &context)
 {
+    vdk_Utils::Vektor3 newVel = (_direction * _movementSpeed);
+    newVel.setY(_jumpStrength);
+
+    _rigidBody->setVelocity(newVel);
 }
+

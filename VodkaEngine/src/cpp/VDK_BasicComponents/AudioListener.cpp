@@ -7,6 +7,14 @@
 
 #include <VDK_EC/Transform.h>
 
+vdk_basic_components::AudioListener::AudioListener(const AudioListener& other) 
+{
+    _lastPos = other._lastPos;
+}
+
+void vdk_basic_components::AudioListener::onSceneChange(const vdk_EC::Scene* scene)
+{
+}
 
 void vdk_basic_components::AudioListener::awake()
 {
