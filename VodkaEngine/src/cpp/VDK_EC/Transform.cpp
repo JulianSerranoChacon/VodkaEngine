@@ -197,7 +197,7 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
 	z = 0;
 	float e = 0;
 
-	iterator = map.find("rotation");
+	auto iterator = map.find("rotation");
 	if (iterator != map.end())
 	{
 		auto it = (*iterator->second.getMap()).begin();
