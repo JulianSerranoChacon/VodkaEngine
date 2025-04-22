@@ -233,21 +233,35 @@ $(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo
 &lt;strong&gt;2.5-Edición/Creación de escenas:&lt;/strong&gt;</h2>
 <p>Las escenas del juego se editaran usando el editor de unity (versión por definir) colocando objetos 3D con un componente que guardará la información que nos interese para el motor (componentes, datos de dichos componentes…), luego un script se ocupará de parsear la información para adaptarla a un formato propio, a partir del cual el propio motor ya será capaz de cargar la escena.</p>
 <h2><a class="anchor" id="autotoc_md83"></a>
-&lt;strong&gt;6-Creación de build/instalador:&lt;/strong&gt;</h2>
+&lt;strong&gt;2.6-Creación de build/instalador:&lt;/strong&gt;</h2>
 <ul>
 <li><b>Debug y Release:</b></li>
 </ul>
 <p>Tendremos dos carpetas para almacenar las build de debug y release, y dentro de cada una la versión 32 bits y 64 bits.</p>
 <h2><a class="anchor" id="autotoc_md84"></a>
-&lt;strong&gt;7-Otros apuntes&lt;/strong&gt;</h2>
+&lt;strong&gt;2.7-Otros apuntes&lt;/strong&gt;</h2>
 <p>El motor estará preparado para poder usar carga en “caliente” de los juegos, evitando la carga innecesaria de las .dll del motor entre varias ejecuciones del juego, recompilando solo el código del juego.</p>
 <p>Para la compilación automática , se subirán todos los archivos de código fuente tanto del motor como de las dependencias del motor al repositorio. El script se encargará de compilar primero todas las dependencias y después los módulos del motor, en sus correspondientes carpetas para dejar la configuración lista para el programador.</p>
 <h2><a class="anchor" id="autotoc_md85"></a>
-&lt;strong&gt;8-Creacion y cargado de Componentes&lt;/strong&gt;</h2>
+&lt;strong&gt;2.8-Creacion y cargado de Componentes&lt;/strong&gt;</h2>
 <p>En este punto vamos a ver como crear, guardar y cargar un componente en el motor de VodkaEngine.</p>
 <p>1º Creacion del componente</p>
-<p><img src="../../img\declaracionComponente.png" alt="alt text" class="inline"/></p>
-<p>Un Componente debe tener las siguientes caracteristicas obligatoriamente.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#ifndef TEST_COMPONENT_H</span></div>
+<div class="line"><span class="preprocessor">#define TEST_COMPONENT_H</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &quot;VDK_EC/Component.h&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">class </span><a class="code hl_class" href="../../d6/d0b/classTestComponent.html">TestComponent</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a> {</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> initSerializedFiels(std::unordered_map&lt;std::string, vd_EC::SerializedObject&gt;) <span class="keyword">const</span>&amp; map) <span class="keyword">override</span>;</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> update() <span class="keyword">override</span>;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#endif </span><span class="comment">// !TEST_COMPONENT_H</span></div>
+<div class="ttc" id="aclassTestComponent_html"><div class="ttname"><a href="../../d6/d0b/classTestComponent.html">TestComponent</a></div><div class="ttdef"><b>Definition:</b> TestComponent.h:11</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1Component_html"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div><div class="ttdoc">clase principal de la que heredaran todos los componentes</div><div class="ttdef"><b>Definition:</b> Component.h:43</div></div>
+</div><!-- fragment --><p>Un Componente debe tener las siguientes caracteristicas obligatoriamente.</p>
 <p>La primera es heredar de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html" title="clase principal de la que heredaran todos los componentes">vdk_EC::Component</a></p>
 <p>La segunda es hacer un override de initSerializedFields, en donde se debe declarar la inicializacion, pasando de un unorderedmap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar al siguiente metodo, el cual comprueba que la variable exista en el mapa y sea del tipo correcto, implementando control de errores y lanzando una excepción si algo falla. Dicho metodo esta definido en Serializable</p>
 <div class="fragment"><div class="line"><span class="comment">//Serializable.h</span></div>
@@ -257,8 +271,15 @@ $(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo
 </div><!-- fragment --><p>Ejemplo de uso :</p>
 <div class="fragment"><div class="line">_meshName = getValue&lt;std::string&gt;(map, <span class="stringliteral">&quot;mesh&quot;</span>);</div>
 </div><!-- fragment --><p>Tambien existe otro metodo definido en el propio SerializedObject, que es el que se muestra a continuación, no se recomienda su uso ya que no tiene control de errores (aunque lanzara una excepcion si el tipo es invalido, del tipo std::bad_variant_access)</p>
-<p><img src="../../img\casteoIntermedio.png" alt="alt text" class="inline"/></p>
-<p>En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.</p>
+<div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><span class="keyword">inline</span> T getCastedBasicValue() {</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (basic) {</div>
+<div class="line">        <span class="keywordflow">return</span> std::get&lt;T&gt;(value.value())</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">}</div>
+</div><!-- fragment --><p>En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.</p>
 <p>Ademas hay que hacer un override del metodo clone(), para que las copias de objetos funcionen correctamente:</p>
 <div class="fragment"><div class="line"><span class="comment">//T es el nombre del componente creado</span></div>
 <div class="line"><span class="keyword">virtual</span> Component* clone()<span class="keyword"> const override </span>{</div>
@@ -268,8 +289,13 @@ $(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo
 <p>2º Declaracion en el bucle principal</p>
 <p>Una vez tienes tu componente montado debes registrarlo para el correcto funcionamiento.</p>
 <p>Para ello dentro de la clase BasicComponentsMain.cpp en el metodo registerEngineComponents() añade la siguiente linea de codigo con tu componente concreto.</p>
-<p><img src="../../img\registrarComponente.png" alt="alt text" class="inline"/></p>
-<p>Es importante que no borres el registro del resto de componentes o fallaran. (Ese es el error que sale del gameObject, <a class="el" href="../../d6/d0b/classTestComponent.html">TestComponent</a> no estaba declarado ahi y por tanto aparecia ese error al no reconocerse el componente.) <img src="../../img\errorFaltaDeRegistro.png" alt="alt text" class="inline"/></p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> registerEngineComponents() {</div>
+<div class="line">    <a class="code hl_function" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#af267b118397b0b92e4d95e013a72e23b">vdk_EC::ComponentFactory::getInstance</a>()-&gt;<a class="code hl_function" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#aa5c250a1d583a309287af21ccd991346">registerComponent</a>&lt;vdk_EC::MyComponent&gt;();</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassvdk__EC_1_1ComponentFactory_html_aa5c250a1d583a309287af21ccd991346"><div class="ttname"><a href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#aa5c250a1d583a309287af21ccd991346">vdk_EC::ComponentFactory::registerComponent</a></div><div class="ttdeci">void registerComponent()</div><div class="ttdoc">registra la constructora y destructora del componente</div><div class="ttdef"><b>Definition:</b> ComponentFactory.h:75</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1ComponentFactory_html_af267b118397b0b92e4d95e013a72e23b"><div class="ttname"><a href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#af267b118397b0b92e4d95e013a72e23b">vdk_EC::ComponentFactory::getInstance</a></div><div class="ttdeci">static VDK_API ComponentFactory * getInstance()</div><div class="ttdoc">devuelve la instancia del singleton, si no hay, devuelve nullptr</div><div class="ttdef"><b>Definition:</b> ComponentFactory.cpp:13</div></div>
+</div><!-- fragment --><p>Es importante que no borres el registro del resto de componentes o fallaran. (Ese es el error que sale del gameObject, <a class="el" href="../../d6/d0b/classTestComponent.html">TestComponent</a> no estaba declarado ahi y por tanto aparecia ese error al no reconocerse el componente.)</p>
+<p><img src="../../img\errorFaltaDeRegistro.png" alt="alt text" class="inline"/></p>
 <p>3º 'Momentaneo' Harcodear el componente en la escena de prueba</p>
 <p>Ahora mismo no esta implementado el guardado de escenas, por lo tanto se debe harcodear la informacion del componente y las entidades en el fichero .lua. Para ello lo primero es entender cada uno de los campos del fichero:</p>
 <div class="fragment"><div class="line">Scene = {</div>
@@ -327,10 +353,10 @@ $(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo
 <p>Si no se es capaz de detectar el bug contactar con Adrian o Samuel en su defecto.</p>
 <p>Para mas informacion revisar el MyComponent en la clase EC_Main.h en donde esta declarado.</p>
 <h2><a class="anchor" id="autotoc_md86"></a>
-&lt;strong&gt;9-Creacion y cargado de Componentes&lt;/strong&gt;</h2>
+&lt;strong&gt;2.9-Creacion y cargado de Componentes&lt;/strong&gt;</h2>
 <p>En este punto vamos a ver como declarar GameObjects y Componentes en Unity para la exportacion de su informacio en un archivo .lua.</p>
-<h1><a class="anchor" id="autotoc_md87"></a>
-Declaracion de GameObjects</h1>
+<h2><a class="anchor" id="autotoc_md87"></a>
+Declaracion de GameObjects</h2>
 <ul>
 <li>Nos creamos un GameObject en la scene de unity, dicho GameObject se le debe asignar el nombre por el que se le quiere guardar y asegurarse que la casilla de isActive este marcada o desmarcada segun como se desee.</li>
 </ul>
@@ -339,8 +365,8 @@ Declaracion de GameObjects</h1>
 <li>Despues a dicho GameObject se debe asignar el script <b>GameObjectInfo</b>. Dicho script cuenta con tres apartados los cuales seran asignados automaticamente, por lo que con asignarlo sera suficiente.</li>
 </ul>
 <p><img src="../../img\gameObjectInfo.png" alt="alt text" class="inline"/></p>
-<h1><a class="anchor" id="autotoc_md88"></a>
-Declaracion de Componentes</h1>
+<h2><a class="anchor" id="autotoc_md88"></a>
+Declaracion de Componentes</h2>
 <p>La declaracion de los componentes es compleja y presenta distintos apartados, por lo tanto vamos a dividir esta seccion en tres subsecciones: creacion de un componente, uso de un componente y variables de un componente.</p>
 <h2><a class="anchor" id="autotoc_md89"></a>
 Creacion de un Componente</h2>
@@ -367,8 +393,14 @@ Variables de Tipo Basico</h3>
 <ul>
 <li>Estas son las declaraciones mas simples, tan solo se escoge el tipo deseado y se hace una referencia a el en el script.</li>
 <li>Su valor se inicializara desde el editor puesto que al ser publico aparecera en el inspector. No obstante se pueden poner algunos valores por defecto en la declaracion de la variable.</li>
-<li>Aqui hay algunos ejemplos de declaraciones:<ul>
-<li><img src="../../img\ejemplosScriptTiposBasicos.png" alt="alt text" class="inline"/></li>
+<li>Aqui hay algunos ejemplos de declaraciones: <div class="fragment"><div class="line">{c#}</div>
+<div class="line">   public class VDK_TestComponent : ComponentBase </div>
+<div class="line">   {</div>
+<div class="line">       public float position;</div>
+<div class="line">       public double scale;</div>
+<div class="line">       public string hola = &quot;Hola&quot;;</div>
+<div class="line">       public bool isReady = true;</div>
+</div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorTiposBasicos.png" alt="alt text" class="inline"/></li>
 </ul>
 </li>
@@ -381,8 +413,10 @@ Variables de Tipos Indexados (vector, list, stack...)</h3>
 <li>En el caso de los unidimensionales sera posible inicializar mediante el editor los distintos apartados del array, por lo que no sera necesario especificarlos por medio del script, aunque es posible poner un valor por defecto.</li>
 <li>En el caso de los arrays multidimensionales, estos deberan declararse siguiendo el estilo de c++ ([ ][ ]) en lugar de el de c# ([ , ]).</li>
 <li>Ademas los arrays multidimensionales solo podran ser inicializados dentro del script del componente.</li>
-<li>El formato para crear los arrays es el siguiente:<ul>
-<li><img src="../../img\ejemplosScriptTiposIndexados.png" alt="alt text" class="inline"/></li>
+<li>El formato para crear los arrays es el siguiente: <div class="fragment"><div class="line">{c#}</div>
+<div class="line">   public float[] testStack;</div>
+<div class="line">   public float[][] testVector = {new float[] {10, 15}, new float[] {45, 50}, new float[] {6, 11}};</div>
+</div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorTiposIndexados.png" alt="alt text" class="inline"/></li>
 </ul>
 </li>
@@ -393,8 +427,15 @@ Variables de Tipos Key/Value (map, unordered_map)</h3>
 <li>Para declarar una variable de este tipo se debera hacer uso de la clase SerializableDictionary, en la cual mediante templates se declarara el tipo de valor para las keys y el tipo de valor para las variables.</li>
 <li>Este tipo de variable es perfectamente serializable desde el editor.</li>
 <li>No obstante, si quisieramos poner valores por defecto seria necesario completar el SerializableDictionary con una instancia de una Lista que sea del tipo de la clase propia PairKeyValue.</li>
-<li>El formato para ambas declaraciones es el siguiente:<ul>
-<li><img src="../../img\ejemplosScriptTiposKeyValue.png" alt="alt text" class="inline"/></li>
+<li>El formato para ambas declaraciones es el siguiente: <div class="fragment"><div class="line">{c#}</div>
+<div class="line">   public SerializableDictionary&lt;string, float&gt; testMap;</div>
+<div class="line"> </div>
+<div class="line">   public SerializableDictionary&lt;string, float&gt; testMap2 = new SerializableDictionary&lt;string, float&gt;(new List&lt;PairKeyValue&lt;string, float&gt;&gt;) </div>
+<div class="line">   {</div>
+<div class="line">       new PairKeyValue&lt;string, float&gt;(&quot;uno&quot;, 1),</div>
+<div class="line">       new PairKeyValue&lt;string, float&gt;(&quot;dos&quot;, 2)</div>
+<div class="line">   }</div>
+</div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorTiposKeyValue.png" alt="alt text" class="inline"/></li>
 </ul>
 </li>
@@ -405,8 +446,16 @@ Variables de Tipos Struct</h3>
 <li>Para declarar una variable de este tipo simplemente dentro del componente debes declarar el struct y despues tener una instancia de este como una variable en dicho componente.</li>
 <li>Las variables dentro del struct siguen el mismo formato que hemos visto anteriormente.</li>
 <li>El struct se inicializara desde el editor. Para ello el struct que te crees debe incluir la linea [System.Serializable]. En caso de querer establecer unos valores por defecto, sera necesario declarar un constructor en el struct para despues inicializarlo con un MyStruct x = new MyStruct()</li>
-<li>El formato para la declaracion es el siguiente:<ul>
-<li><img src="../../img\ejemplosScriptStruts.png" alt="alt text" class="inline"/></li>
+<li>El formato para la declaracion es el siguiente: <div class="fragment"><div class="line">{c#}</div>
+<div class="line">   [System.Serializable]</div>
+<div class="line">   public truct MyStruct</div>
+<div class="line">   {</div>
+<div class="line">       public int myInt;</div>
+<div class="line">       public float myFloat;</div>
+<div class="line">       public string myString;</div>
+<div class="line">   }</div>
+<div class="line">   public MyStruct myStructInstance;</div>
+</div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorStructs.png" alt="alt text" class="inline"/></li>
 </ul>
 </li>
@@ -416,8 +465,18 @@ Variables de Tipo Enum</h3>
 <ul>
 <li>Para declarar una variable de tipo enum, dentro de la propia clase se definira el enum, tras lo cual se hara una instancia publica con el valor especifico del enum que debera de tomar.</li>
 <li>Sera necesario escribir [Serializable] por encima de la declaracion del enum para que este aparezca en el editor.</li>
-<li>El formato para la declaracion es el siguiente:<ul>
-<li><img src="../../img\ejemplosScriptTipoEnum.png" alt="alt text" class="inline"/></li>
+<li>El formato para la declaracion es el siguiente: <div class="fragment"><div class="line">{c#}</div>
+<div class="line">   [Serializable]</div>
+<div class="line">   public enum RigidbodyType</div>
+<div class="line">   {</div>
+<div class="line">       Dynamic, </div>
+<div class="line">       Static</div>
+<div class="line">   }</div>
+<div class="line"> </div>
+<div class="line">   [Tooltip(&quot;Tipo de Rigidbody&quot;)]</div>
+<div class="line">   [Header(&quot;Tipo de Rigidbody&quot;)]</div>
+<div class="line">   public RigidbodyType rigidbodyType = RigidbodyType.Dynamic;</div>
+</div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorTipoEnum.png" alt="alt text" class="inline"/></li>
 </ul>
 </li>
@@ -444,8 +503,8 @@ Guardado de Prefabs</h2>
 <li>Para que un prefab del proyecto sea almacenado dentro del respectivo prefabs.lua sera necesario tener la declaracion del prefab dentro de una carpeta llamada <b>Prefabs</b> obligatoriamente.</li>
 <li>Dentro de dicha carpeta se pueden generar las subcarpetas y organizacion que se desee. Además cualquiero otro elemento dentro de dicha carpeta que no sea un prefab sera totalmente ignorado en el archivo de guardado.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md99"></a>
-Cómo exportar de Blender a Ogre</h1>
+<h2><a class="anchor" id="autotoc_md99"></a>
+Cómo exportar de Blender a Ogre</h2>
 <ul>
 <li>1- Primero bajarse el siguiente repo de github: <a href="https://github.com/OGRECave/blender2ogre">https://github.com/OGRECave/blender2ogre</a></li>
 <li>2- Coger la carpeta io_ogre del repo y ponerla en el directorio de tu instalación de <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a> en <code>/scripts/addons_core</code></li>
@@ -454,15 +513,15 @@ Cómo exportar de Blender a Ogre</h1>
 <li>5- Ahora queda exportar, importante notar que si son varios meshes exportará como varios meshes por lo que se debe hacer varios CTRL-J para unirlo todo a un solo mesh antes.Al hacer CTRL-J es importante que compartan nombre de UV MAP, sino se rompen los UV de textura y salen mal, se puede comprobar el nombre en la sección UV maps en el símbolo del triangulo verde al seleccionar objeto. Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre.</li>
 <li>6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md100"></a>
-Cómo exportar de Unity a Ogre</h1>
+<h2><a class="anchor" id="autotoc_md100"></a>
+Cómo exportar de Unity a Ogre</h2>
 <ul>
 <li>1- En el package manager de unity bajarse el paquete <code>fbx exporter</code></li>
 <li>2- Meter todo el modelo en un GameObject padre, hacer doble clic en él y darle a export as fbx. En el ajuste de <code>export format</code> poner binary en vez de ascii.</li>
 <li>3- Arrastrar el fbx a blender y hacer el mismo procedimiento que arriba.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md101"></a>
-Como gestionar el input</h1>
+<h2><a class="anchor" id="autotoc_md101"></a>
+Como gestionar el input</h2>
 <p>La gestion del input necesita que se definan una serie de acciones que representaran cosas como <em>saltar</em>, <em>moverse</em>, <em>mirar</em>. Una vez creadas las acciones se tienen que asociar a los inputs que haran que sus datos varien. Por ultimo se debe conectar a las acciones funciones atraves de las cuales procesaremos el estado de una accion.</p>
 <blockquote class="doxtable">
 <p>&zwj;Toda la gestion de las acciones se realiza buscando las acciones por su nombre, por lo que es importante no cometer errores de escritura </p>
@@ -532,7 +591,14 @@ Suscripcion a acciones</h2>
 </div><!-- fragment --><blockquote class="doxtable">
 <p>&zwj;Es importante que la suscripcion y la desuscripcion se realicen sobre la misma funcion con el mismo nombre de accion </p>
 </blockquote>
-<h1><a class="anchor" id="autotoc_md104"></a>
+<h2><a class="anchor" id="autotoc_md104"></a>
+Exportar escena y prefabs de Unity a lua para escenas de testing</h2>
+<p>Desde Unity, con la escena abierta. En la barra de acciones superior, hacer click en VodkaEngine - Exportar escena a Lua</p>
+<p><img src="../../image.png" alt="alt text" class="inline"/></p>
+<p>Hacer click en Generar.</p>
+<p>Para probar la escena, cambiar de carpeta a build/Assets/scenes y cambiarle el nombre.</p>
+<p>En la carpeta build, abre vdk_engine.cfg y cambia el valor del parametro <code>firstSceneName:</code> al nombre de la escena de prueba que has creado.</p>
+<h1><a class="anchor" id="autotoc_md105"></a>
 &lt;strong&gt;3-Deployment&lt;/strong&gt;</h1>
 <p>Platform-Specific Builds: Windows.</p>
 <p>Version Control: Git</p>
@@ -543,7 +609,7 @@ Suscripcion a acciones</h2>
 <p>Dependencias de sonido: <a class="el" href="../../d9/dc6/namespaceFMOD.html">FMOD</a></p>
 <p>Project Management: GitHub Proyects, Discord.</p>
 <p>Documentación: Doxygen (Automatizada através de github actions)</p>
-<h1><a class="anchor" id="autotoc_md105"></a>
+<h1><a class="anchor" id="autotoc_md106"></a>
 &lt;strong&gt;4-Modulo gameTest&lt;/strong&gt;</h1>
 <p>El modulo gameTest es un modulo provisional para agilizar y facilitar el testeo del motor en la propia solucion de VS del motor.</p>
 <p>En este modulo estarán todos los componentes de testeo que necesiten usar todas las ramas, con lo cual no debería haber conflictos ya que cada rama tiene sus clases que tienen nombres distintos.</p>

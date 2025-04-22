@@ -113,13 +113,12 @@ var NAVTREE =
         [ "<strong>2.3-Integración con el motor:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md80", null ],
         [ "<strong>2.4-Programación de gameplay:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md81", null ],
         [ "<strong>2.5-Edición/Creación de escenas:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md82", null ],
-        [ "<strong>6-Creación de build/instalador:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md83", null ],
-        [ "<strong>7-Otros apuntes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md84", null ],
-        [ "<strong>8-Creacion y cargado de Componentes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md85", null ],
-        [ "<strong>9-Creacion y cargado de Componentes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md86", null ]
-      ] ],
-      [ "Declaracion de GameObjects", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md87", null ],
-      [ "Declaracion de Componentes", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md88", [
+        [ "<strong>2.6-Creación de build/instalador:</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md83", null ],
+        [ "<strong>2.7-Otros apuntes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md84", null ],
+        [ "<strong>2.8-Creacion y cargado de Componentes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md85", null ],
+        [ "<strong>2.9-Creacion y cargado de Componentes</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md86", null ],
+        [ "Declaracion de GameObjects", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md87", null ],
+        [ "Declaracion de Componentes", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md88", null ],
         [ "Creacion de un Componente", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md89", null ],
         [ "Variables de un Componente", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md90", [
           [ "Variables de Tipo Basico", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md91", null ],
@@ -130,16 +129,16 @@ var NAVTREE =
           [ "Variables Referencia", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md96", null ]
         ] ],
         [ "Uso de un componente", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md97", null ],
-        [ "Guardado de Prefabs", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md98", null ]
-      ] ],
-      [ "Cómo exportar de Blender a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md99", null ],
-      [ "Cómo exportar de Unity a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md100", null ],
-      [ "Como gestionar el input", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md101", [
+        [ "Guardado de Prefabs", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md98", null ],
+        [ "Cómo exportar de Blender a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md99", null ],
+        [ "Cómo exportar de Unity a Ogre", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md100", null ],
+        [ "Como gestionar el input", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md101", null ],
         [ "Registro de aciones y asociacion a botones", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md102", null ],
-        [ "Suscripcion a acciones", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md103", null ]
+        [ "Suscripcion a acciones", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md103", null ],
+        [ "Exportar escena y prefabs de Unity a lua para escenas de testing", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md104", null ]
       ] ],
-      [ "<strong>3-Deployment</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md104", null ],
-      [ "<strong>4-Modulo gameTest</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md105", null ]
+      [ "<strong>3-Deployment</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md105", null ],
+      [ "<strong>4-Modulo gameTest</strong>", "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md106", null ]
     ] ],
     [ "Módulos", "modules.html", "modules" ],
     [ "Miembros del Namespace ", "namespacemembers.html", [
@@ -167,8 +166,8 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a",
-"db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74a9e388340c6d15a821c4f93dfb9f1bd9c",
-"index.html#autotoc_md19"
+"db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74a57b35198356d373bcd2a6e08abcb3795",
+"index.html#autotoc_md17"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';
