@@ -24,13 +24,12 @@ VDK_API class VDK_UIElement
 public:
 
     virtual ~VDK_UIElement();
-
     /**
      * @brief Metodo para setear la posicion de un elemento de UI en la pantalla 
        en funcion de la resolucion.
-     * @param left indica la posición que tendra, de izquierda a derecha y de 0 a 1
+     * @param left indica la posiciï¿½n que tendra, de izquierda a derecha y de 0 a 1
      * en funcion de la resolucion.
-     * @param top indica la posición que tendra, de arriba a abajo y de 0 a 1
+     * @param top indica la posiciï¿½n que tendra, de arriba a abajo y de 0 a 1
      * en funcion de la resolucion.
      */
     VDK_API virtual void setPosition(float left, float top);
@@ -56,13 +55,13 @@ public:
     VDK_API virtual float getWidth();
 
     /**
-    * @brief  Metodo para recibir el punto más a la izquierda del elemento de UI
+    * @brief  Metodo para recibir el punto mï¿½s a la izquierda del elemento de UI
       en la pantalla en funcion de la resolucion.
     */
     VDK_API virtual float getLeft();
 
     /**
-    * @brief  Metodo para recibir el punto más alto del elemento de UI en la 
+    * @brief  Metodo para recibir el punto mï¿½s alto del elemento de UI en la 
       pantalla en funcion de la resolucion.
     */
     VDK_API virtual float getTop();
@@ -85,8 +84,8 @@ protected:
 
     Ogre::OverlayElement *el;
     
-    // sin esto se rompería la encapsulación del contenedor,
-    // ya que al añadir un hijo necesitas acceder a Ogre::OverlayElement *el;.
+    // sin esto se romperï¿½a la encapsulaciï¿½n del contenedor,
+    // ya que al aï¿½adir un hijo necesitas acceder a Ogre::OverlayElement *el;.
     friend class VDK_UIContainer;
 };
 } // namespace vdk_UI

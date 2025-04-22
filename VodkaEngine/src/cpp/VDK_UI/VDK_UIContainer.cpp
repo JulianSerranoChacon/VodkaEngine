@@ -4,6 +4,7 @@
 
 namespace vdk_UI
 {
+    
 VDK_UIContainer::~VDK_UIContainer()
 {
     delete cont;

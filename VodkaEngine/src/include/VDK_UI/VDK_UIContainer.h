@@ -21,7 +21,6 @@ VDK_API class VDK_UIContainer : public VDK_UIElement
 {
 public:
     virtual ~VDK_UIContainer();
-
     /**
      * @brief Metodo que registra el contenedor en un overlay.
      * @param overlay Overlay en el que se registrara el contenedor.
@@ -29,8 +28,8 @@ public:
     VDK_API virtual void registerInOverlay(Ogre::Overlay *overlay);
 
     /**
-     * @brief añade un hijo al contenedor
-     * @param child Hijo que se quiere añadir
+     * @brief aï¿½ade un hijo al contenedor
+     * @param child Hijo que se quiere aï¿½adir
      * @return 
      */
     VDK_API virtual void addChild(VDK_UIElement* child);

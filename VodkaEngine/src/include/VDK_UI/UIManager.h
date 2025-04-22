@@ -19,7 +19,7 @@ class OverlaySystem;
 
 #include "../VDK_Window/Window.h"
 #include <string>
-#include <list>
+#include <vector>
 
 
 namespace vdk_UI
@@ -106,6 +106,31 @@ private:
      * @brief Ventana actual que se usara para ayudar a los elementos del Overlay
      */
     vdk_render::Window* _currentWindow;
+
+    /**
+     * @brief Vector con todos los VDK_Panel que se han creado para borrarse posteriormente
+     */
+    std::vector<VDK_Panel*> _mPanels;
+
+    /**
+     * @brief Vector con todos los VDK_Label que se han creado para borrarse posteriormente
+     */
+    std::vector<VDK_Label*> _mLabels;
+
+    /**
+     * @brief Vector con todos los VDK_Label que se han creado para borrarse posteriormente
+     */
+    std::vector<VDK_Slider*> _mSliders;
+
+    /**
+     * @brief Vector con todos los VDK_Button que se han creado para borrarse posteriormente
+     */
+    std::vector<VDK_Button*> _mButtons;
+
+    /**
+     * @brief Void al que se llama para eliminar todos los elementos de UI generados
+     */
+    void deleteAllElements();
 };
 }
 

@@ -4,6 +4,7 @@
 
 namespace vdk_UI
 {
+    
 VDK_UIElement::~VDK_UIElement()
 {
     delete el;

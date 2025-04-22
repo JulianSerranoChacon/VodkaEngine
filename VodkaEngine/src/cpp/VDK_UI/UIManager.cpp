@@ -82,8 +82,10 @@ VDK_API void UIManager::init(vdk_render::Window* win)
 VDK_API void UIManager::close()
 {
     getInstance()->_currentWindow = nullptr;
+    _instance->deleteAllElements();
     delete _instance;
-    delete _overlay;
+    delete _overlay;    
+
 }
 
 VDK_API UIManager *UIManager::getInstance()
@@ -95,6 +97,7 @@ VDK_API VDK_Panel *UIManager::createPanel(std::string name)
 {
     VDK_Panel *panel;
     panel = new VDK_Panel(name);
+    _mPanels.push_back(panel);
     return panel;
 }
 
@@ -103,6 +106,7 @@ VDK_API VDK_Label *UIManager::createLabel(std::string name, std::string mssg, st
     VDK_Label *label;
     
     label = new VDK_Label(name,mssg,font);
+    _mLabels.push_back(label);
     return label;
 }
 
@@ -111,6 +115,7 @@ VDK_API VDK_Button *UIManager::createButton(std::string name, std::string text,
 {
     VDK_Button *button;
     button = new VDK_Button(name, text);
+    _mButtons.push_back(button);
     return button;
 }
 
@@ -119,7 +124,28 @@ VDK_API VDK_Slider *UIManager::createSlider(std::string name, float value, float
 {
     VDK_Slider *slider;
     slider = new VDK_Slider(name, value, minValue, maxValue);
+    _mSliders.push_back(slider);
     return slider;
+}
+
+void UIManager::deleteAllElements()
+{
+    for (VDK_Button* but : _mButtons) {
+        delete but;
+    }
+    _mButtons.clear();
+    for (VDK_Panel* pan : _mPanels) {
+        delete pan;
+    }
+    _mPanels.clear();
+    for (VDK_Label* lab : _mLabels) {
+        delete lab;
+    }
+    _mLabels.clear();
+    for (VDK_Slider* sli : _mSliders) {
+        delete sli;
+    }
+    _mSliders.clear();
 }
 
 } // namespace vdk_UI
