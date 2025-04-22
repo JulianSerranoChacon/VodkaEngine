@@ -169,12 +169,12 @@ MonoBehaviour:
   position:
   - 0
   - 2.82
-  - -5.35
+  - -6
   rotation:
-  - 0.9691587
-  - -0.17661491
-  - -0.053900816
-  - 0.1631971
+  - 0.99903554
+  - -0.031468336
+  - -0.009603767
+  - 0.029077625
   scale:
   - 1
   - 1
@@ -188,8 +188,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648820051}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.17661491, y: -0.053900816, z: 0.1631971, w: 0.9691587}
-  m_LocalPosition: {x: 0, y: 2.82, z: -5.35}
+  m_LocalRotation: {x: -0.031468336, y: -0.009603767, z: 0.029077625, w: 0.99903554}
+  m_LocalPosition: {x: 0, y: 2.82, z: -6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -633,7 +633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _compNamespace: dfggdfgdfg
+  _compNamespace: vdk_EC
   position:
   - 0
   - 3.52
