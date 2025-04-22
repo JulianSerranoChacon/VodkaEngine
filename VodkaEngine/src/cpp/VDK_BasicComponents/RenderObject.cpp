@@ -10,7 +10,6 @@
 #include <OgreAnimationTrack.h>
 #include <OgreKeyFrame.h>
 #include <OgreMeshManager.h>
-#include <OgreMaterialManager.h>
 
 #include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>
@@ -214,7 +213,7 @@ VDK_API void RenderObject::AddKeyframeAnimation(std::string name, float time,
         Ogre::TransformKeyFrame *frame = track->createNodeKeyFrame(keyframe.time);
 
         frame->setTranslate((vdk_render::RenderManager::vektorToOgre(*(keyframe.position))));
-        frame->setRotation(vdk_render::RenderManager::katernionToOgre (*(keyframe.rotation)));
+        frame->setRotation(vdk_render::RenderManager::katernionToOgre(*(keyframe.rotation)));
         frame->setScale((vdk_render::RenderManager::vektorToOgre(*(keyframe.scale))));
     }
 

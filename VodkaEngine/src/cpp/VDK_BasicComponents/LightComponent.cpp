@@ -37,7 +37,7 @@ void LightComponent::initSerializedFields(
             if (lightTyp >= 0 && lightTyp <= 3)
                 _lightType = static_cast<Ogre::Light::LightTypes>(lightTyp);
             else {
-                vdk_debug::warning("Error creando luz, valor de lightType no válido. Usando valor predeterminado POINT.");
+                vdk_debug::warning("Error creando luz, valor de lightType no vï¿½lido. Usando valor predeterminado POINT.");
             }
         }
         else {
@@ -45,7 +45,7 @@ void LightComponent::initSerializedFields(
         }
 
 
-        // Obtener la dirección de la luz
+        // Obtener la direcciï¿½n de la luz
         auto iteratorDirection = map.find("direction");
         if (iteratorDirection != map.end())
         {
@@ -79,7 +79,7 @@ void LightComponent::initSerializedFields(
             vdk_debug::warning("Error creando luz, no hay valor de castShadows. Usando valor predeterminado.");
         }
 
-        // Obtener la atenuación de la luz
+        // Obtener la atenuaciï¿½n de la luz
         auto iteratorAttenuation = map.find("attenuation");
         if (iteratorAttenuation != map.end())
         {
@@ -176,7 +176,7 @@ void LightComponent::initSerializedFields(
     }
     catch (Ogre::Exception e)
     {
-		vdk_debug::error(("Error creando luz. La excepción de Ogre dice:",e.getDescription()));
+		vdk_debug::error(("Error creando luz. La excepciï¿½n de Ogre dice:",e.getDescription()));
     }
 
 }

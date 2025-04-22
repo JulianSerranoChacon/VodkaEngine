@@ -11,7 +11,6 @@
 #include "Defs.h"
 #include "../VDK_Utils/VdkException.h"
 
-
 namespace vdk_scene_loader {
 	class SerializerLua;
 }

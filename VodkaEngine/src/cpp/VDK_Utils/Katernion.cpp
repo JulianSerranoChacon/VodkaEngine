@@ -4,7 +4,7 @@
 
 namespace vdk_Utils
 {
-Katernion::Katernion(float e, vdk_Utils::Vektor3 vec): _w(e)
+Katernion::Katernion(float e, Vektor3 vec): _w(e)
 {
     _x = vec.getX();
     _y = vec.getY();
@@ -55,7 +55,7 @@ vdk_Utils::Vektor3 Katernion::toEuler()
 //{
 //    return physx::PxQuat(_x, _y, _z, _e);
 //}
-
 }
+
 
 

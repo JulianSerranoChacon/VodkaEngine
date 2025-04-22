@@ -37,4 +37,3 @@ start cmd /c "call %VsDevCmd% && call AutoCompileSonido.bat Debug x64"
 
 echo fin de la compilacion de dependencias
 
-type NUL > DebugCompiled.txt

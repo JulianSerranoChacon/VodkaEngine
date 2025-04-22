@@ -1,14 +1,16 @@
 #include "BasicComponentsMain.h"
 
+#include <iostream>
 #include "VDK_EC/ComponentFactory.h"
 #include "RigidBody.h"
 #include "Collider.h"
 #include <iostream>
 
+#include "VDK_GameTest/TestComponent.h"
+#include "VDK_EC/Transform.h"
+#include "VDK_BasicComponents/RenderObject.h"
 #include "VDK_BasicComponents/CameraComponent.h"
 #include "VDK_BasicComponents/LightComponent.h"
-#include "VDK_BasicComponents/SoundEmitter.h"
-#include "VDK_BasicComponents/AudioListener.h"
 #include "VDK_BasicComponents/RenderObject.h"
 #include "VDK_Debug/DebugMain.h"
 #include "VDK_EC/Transform.h"
@@ -29,9 +31,6 @@ namespace vdk_basic_components
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::CameraComponent>();
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::LightComponent>();
 
-        //componentes de sonido
-        vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::SoundEmitter>();
-        vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::AudioListener>();
 
         //componentes de fisica
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::Collider>();
@@ -40,4 +39,5 @@ namespace vdk_basic_components
 
         
     }
-} // namespace vdk_basic_components
+}
+

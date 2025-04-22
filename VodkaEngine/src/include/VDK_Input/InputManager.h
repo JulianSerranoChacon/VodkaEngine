@@ -44,7 +44,7 @@ struct Action::ActionContext;
 /**
  * @brief Clase encargada de gestionar todos los eventos de input
  *
- * @details Inputs como el teclado, el raton o el mando se procesaran atraves de un ActionMap
+ * Inputs como el teclado, el raton o el mando se procesaran atraves de un mapa de acciones
  * mientras que eventos como la ventana o la conexion y desconexion de mandos se delegaran a
  * otros sistemas para responder ante la informacion del evento
  *

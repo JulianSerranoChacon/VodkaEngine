@@ -15,11 +15,9 @@
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
-
+#include <OgreOverlaySystem.h> 
 
 #include "Window.h"
-//#include "RenderObject.h"
-//#include "GameObject.h"
 #include <SDL.h>
 #include <SDL_syswm.h>
 #include "DebugMain.h"
@@ -88,10 +86,14 @@ void RenderManager::initRender()
 
 		Ogre::NameValuePairList params;
 
-		_root = new Ogre::Root( "Assets/plugins.cfg" );
+		_root = new Ogre::Root("assets/plugins.cfg");
+
+		// Crea el OverlaySystem para la UI
+		_overlaySystem = new Ogre::OverlaySystem();
+		//_overlaySystem = Ogre::OverlaySystem::getSingletonPtr();
 
 		// OPENGL3
-		_renderSystem = _root->getRenderSystemByName( "OpenGL 3+ Rendering Subsystem" );
+		_renderSystem = _root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
 
 		// Si no se encuentra openGL3, intentamos con D3D11
 		if (!_renderSystem)
@@ -129,6 +131,8 @@ void RenderManager::initRender()
 		_mainWindow->_ogreWindow = _mainOgreWindow;
 
 		_sceneManager = _root->createSceneManager();
+
+		_sceneManager->addRenderQueueListener(_overlaySystem);
 
 		// shaders
 		Ogre::RTShader::ShaderGenerator::initialize();

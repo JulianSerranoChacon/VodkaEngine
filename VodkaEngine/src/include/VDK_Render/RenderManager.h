@@ -31,9 +31,11 @@ using namespace DEBUG_BUILD_REQUIRED;
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
-#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
+#else // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
+
+#include <vector>
 
 namespace Ogre
 {
@@ -44,8 +46,8 @@ class RenderSystem;
 class RenderWindow;
 class SceneManager;
 class SceneNode;
+class OverlaySystem;
 } // namespace Ogre
-
 
 //#include <VDK_Utils/checkML.h>
 #include <VDK_Utils/Vektor.h>
@@ -62,6 +64,7 @@ class EngineCore;
 
 
 class SGTechniqueResolverListener;
+
 namespace vdk_render
 {
 class RenderObject;
@@ -69,7 +72,6 @@ class CameraComponent;
 
 struct WindowInfo;
 class Window;
-
 VDK_API class RenderManager
 {
 public:
@@ -100,7 +102,6 @@ public:
     {
         return Ogre::Quaternion(q.getW(), q.getX(), q.getY(), q.getZ());
     }
-
 
     //@brief Devuelve el puntero al sceneManager de Ogre
     //@return puntero al sceneManager;
@@ -136,7 +137,7 @@ private:
  
 private:
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la
-    //carpeta dependencies/ogre
+    // carpeta dependencies/ogre
     VDK_API void initResourceGroups();
     RenderManager();
     ~RenderManager();
@@ -150,6 +151,8 @@ private:
     Ogre::RenderSystem *_renderSystem = nullptr;
     Ogre::SceneManager *_sceneManager = nullptr; /**< SceneManger de Ogre */
     SGTechniqueResolverListener *_listener = nullptr;
+  
+    Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
 
     Window *_mainWindow = nullptr; /**< Ventana SDL */
     Ogre::RenderWindow *_mainOgreWindow = nullptr; /**< Ventana Ogre */
