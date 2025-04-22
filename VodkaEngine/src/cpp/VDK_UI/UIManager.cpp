@@ -38,6 +38,9 @@ VDK_API void UIManager::init(vdk_render::Window* win)
         sceneManager = root->getSceneManager("SceneManagerInstance1"); //SceneManger de Ogre
         sceneManager->addRenderQueueListener(_overlaySystem);*/
 
+
+        //Para probar
+        /*
         _overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
 
         VDK_Panel* panel;
@@ -74,7 +77,7 @@ VDK_API void UIManager::init(vdk_render::Window* win)
         slider->registerInOverlay(_overlay);
 
 
-        _overlay->show();
+        _overlay->show();*/
     }
 }
 
