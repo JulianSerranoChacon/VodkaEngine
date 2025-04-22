@@ -154,6 +154,7 @@ void UIManager::deleteAllElements()
     }
     _mSliders.clear();
 
+    if(_overlay != nullptr)
     _overlay->clear();
 }
 
