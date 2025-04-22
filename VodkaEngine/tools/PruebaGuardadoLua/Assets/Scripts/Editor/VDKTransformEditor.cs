@@ -76,14 +76,6 @@ public class VDK_TransformEditor : Editor
             scaleProp.GetArrayElementAtIndex(2).floatValue);
         localScale = EditorGUILayout.Vector3Field("Local Scale", localScale);
 
-        //Children
-        EditorGUI.BeginChangeCheck();
-        EditorGUILayout.PropertyField(childrenProp);
-        if (EditorGUI.EndChangeCheck())
-        {
-            serializedObject.ApplyModifiedProperties();
-        }
-
         if (EditorGUI.EndChangeCheck())
         {
             // Update position
