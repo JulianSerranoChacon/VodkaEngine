@@ -12,6 +12,14 @@
 
 namespace vdk_EC {
 
+
+//la escena de prefabs empieza nullprt
+Scene* Scene::_prefabsScene = nullptr;
+
+//la escena de instantiate empieza nullprt
+Scene* Scene::_instantiateScene = nullptr;
+
+
 #pragma region Constructor y destructor
 
 	Scene::Scene()
@@ -44,11 +52,11 @@ namespace vdk_EC {
 				//llamar al onDestroy
                 comp.second->onDestroy();
 
+
 				delete comp.second;
 			}
 
 			for (auto& comp : it.disabledComponents) {
-
 
 				//si el componente esta desactivado, solo se llama a onDestrot
 
@@ -59,11 +67,17 @@ namespace vdk_EC {
 			}
 
 
-			//como se ha hecho un refresh, se asume que esta lista esta vacia
-			for (auto& comp : it.newComponents) {
-				//std::cout << "deleting " << comp->getUID() << "\n";
+			//si la escena estaba activa y se borra, se ha hecho un refresh y esta lista esta vacia
 
-                comp->onDestroy();
+			//si la escena estaba solo cargada en memoria, no se ha hecho refresh y todos los componentes estan en esta lista
+			for (auto& comp : it.newComponents) {
+
+				//no hace falta llamar al onDisable()/onDestroy(), ya que estos componentes tampoco han ejecutado su awake/start/enable o update...
+
+				//esto tambien nos sirve para gestionar los componentes que se instancien en el onDestroy de otros componentes
+				//los objetos seran destruidos , pero sin llamar al onDestroy, por lo que no habra leaks (al menos del motor),
+				//si el usuario liberaba memoria en el onDestroy, podria haberlo
+
 				delete comp;
 			}
 		}
@@ -76,6 +90,16 @@ namespace vdk_EC {
 		}
 
 	}
+
+	//constructor por copia
+	Scene::Scene(const Scene& other)
+	{
+		//TODO: implementar constructor por copia para copia de escenas cargadas
+
+
+	}
+
+
 
 #pragma endregion
 
@@ -101,7 +125,76 @@ namespace vdk_EC {
 		return _compTypeDataList[index];
 	}
 
+	
 #pragma endregion
+
+	VDK_Object* Scene::getVDK_Object(uid_t uid) const
+	{
+		VDK_Object* obj = nullptr;
+
+
+		//buscar en los gameObject
+		
+		for (auto& e : _gameObjectList) {
+			
+			if (e.second->getUID() == uid) {
+				obj = e.second;
+				break;
+			}
+		}
+		
+		//si ya lo hemos encontrado, salimos
+		if (obj != nullptr) {
+			return obj;
+		}
+
+
+
+		//buscar en los componentes
+		//TODO: cambiar lista de newComponents por unordered map para busquedas mas rapidas
+
+		for (auto& compList : _compTypeDataList) {
+
+
+			for (auto& e : compList.newComponents) {
+				if (e->getUID() == uid) {
+					obj = e;
+					break;
+				}
+				
+			}
+
+			//si ya lo hemos encontrado, salimos
+			if (obj != nullptr) {
+				return obj;
+			}
+		}
+
+
+		return obj;
+	}
+
+	void Scene::setPrefabsScene(Scene* scene)
+	{
+		_prefabsScene = scene;
+	}
+
+	Scene* Scene::getPrefabsScene()
+	{
+		return _prefabsScene;
+	}
+
+	void Scene::setInstantiateScene(Scene* scene)
+	{
+		_instantiateScene = scene;
+	}
+
+	Scene* Scene::getInstantiateScene()
+	{
+		return _instantiateScene;
+	}
+
+
 
 	
 #pragma region Gestion de listas de componentes
@@ -413,11 +506,16 @@ namespace vdk_EC {
 		std::unordered_map<uid_t,VDK_Object*>& newObjectsList, 
 		std::vector<Component*>& newComponentsList) {
 		
+
 		//copiar el GameObject
 		GameObject* copy = new GameObject(*original);
 
 		//asignarle un nuevo UID y limpiar su lista de componentes
 		copy->_components.clear();
+
+		//asignar la escena, la asignamos a la escena desde la que se ha llamado al instantiate
+		copy->_scene = this;
+
 
 		//insertar el nuevo elemento a la lista
 		newObjectsList.insert({ copy->getUID(),copy });
@@ -508,6 +606,7 @@ namespace vdk_EC {
 		std::vector<Component*> newComponentsList;
 
 
+
 		//copiamos el orignal, con padre nullptr
 		GameObject* copy = instantiate(original,nullptr,copiedObjectsList, newObjectsList,newComponentsList);
 
@@ -551,8 +650,108 @@ namespace vdk_EC {
 			comp->start();
 		}
 
+
 		//devolvemos el objeto nuevo creado
 		return copy;
+	}
+
+	GameObject* Scene::removeGameOjectFromList(uid_t _uid)
+	{
+		//buscamos el gameObject en la lista de GameObjects de la escena
+		auto gameObjectit = _gameObjectList.find(_uid);
+		
+		GameObject* gameObject = gameObjectit->second;
+
+		//lo borramos de la lista instantaneamente
+		_gameObjectList.erase(gameObjectit);
+
+		//recorremos todos sus componentes
+		for (auto& comp : gameObject->_components) {
+
+			//obtenemos el tipo/grupo de componentes al que pertenece este componente
+			std::string typeName = comp.first;
+
+			CompType compType = getCompType(typeName);
+			uid_t compUID = comp.second->_uid;
+
+			//obtenemos la el CompData al que pertenece el componente
+			CompTypeData& compData = getCompTypeData(compType);
+
+			//lo eliminamos de todas las listas posibles de componentes, ya que no pasa nada por eliminar si no esta en la lista
+			compData.enabledComponents.erase({ compUID });
+			compData.disabledComponents.erase({ compUID });
+
+			//eliminado de la lista newComponents coste O(n)
+			auto it = std::find(compData.newComponents.begin(), compData.newComponents.end(), comp.second);
+			if (it !=  compData.newComponents.end()) {
+				compData.newComponents.erase(it);
+			}
+		}
+
+
+		//hacerlo recursivo con toda la jerarquia
+		
+		Transform* transform = gameObject->getComponent<Transform>();
+
+		//si tiene transform
+		if (transform != nullptr) {
+
+			for (auto& e : transform->_children) {
+
+				//llamamos al metodo con todos sus hijos
+				removeGameOjectFromList(e->getGameObject()->getUID());
+			}
+		}
+			
+	
+		//devolvemos el puntero al gameObject para poder usarlo despues, solo se devuelve el puntero al padre	
+		return gameObject;
+	}
+
+	void Scene::addGameOjectToList(GameObject* gameObject)
+	{
+
+		//insetamos el gameObject a la lista de gameObjects de la escena
+		_gameObjectList.insert({gameObject->getUID(),gameObject});
+
+		//recorremos todos sus componentes
+		for (auto& comp : gameObject->_components) {
+
+			std::string typeName = comp.first;
+
+			CompType compType = getCompType(typeName);
+			uid_t compUID = comp.second->_uid; 
+
+			//obtenemos el compData del componente
+			CompTypeData& compData = getCompTypeData(compType); 
+
+			//si esta enabled globalmente , lo metemos a la lista de enabled
+			if (comp.second->_enabled && gameObject->isActive() && gameObject->isActiveInHierarchy()) {
+				compData.enabledComponents.insert({compUID,comp.second});
+			}
+			else { //sino, lo metemos a la lista de disabled
+				compData.disabledComponents.insert({compUID,comp.second});
+			}
+
+			comp.second->onSceneChange(this);
+
+		}
+
+
+
+		//hacerlo recursivo con toda la jerarquia
+
+		Transform* transform = gameObject->getComponent<Transform>();
+		
+		//si tiene transform
+		if (transform != nullptr) {
+
+			for (auto& e : transform->_children) {
+				//llamamos al metodo con todos sus hijos
+				addGameOjectToList(e->getGameObject());
+			}
+		}
+
 	}
 
 
@@ -575,6 +774,8 @@ namespace vdk_EC {
 		
 		//este metodo solo se llama desde el creador de escenas,inmediatamente despues de crear el componente
 		//como no esta agregado a ninguna lista usando su _uid, no hace falta quitarlo y se puede cambiar directamente
+
+		//TODO: si se cambia lista de newComponents , cambiar esto como el setGameObjectID
 		comp->_uid = id;
 	}
 
@@ -588,6 +789,20 @@ namespace vdk_EC {
 		{
 			throw;
 		}
+	}
+
+	void Scene::reasingGameObjectId(GameObject* gameObject)
+	{
+		auto newUID = UID_Manager::getUID();
+
+		setGameObjectId(gameObject, newUID);
+	}
+
+	void Scene::reasingComponentId(Component* comp)
+	{
+		auto newUID = UID_Manager::getUID();
+
+		setComponentId(comp, newUID);
 	}
 
 

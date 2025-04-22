@@ -49,6 +49,19 @@ namespace vdk_basic_components
 VDK_API class CameraComponent : public vdk_EC::Component
 {
 public:
+    CameraComponent() = default;
+
+    CameraComponent(const CameraComponent& other);
+
+    virtual Component* clone() const override {
+        return new CameraComponent(*this);
+    }
+
+    //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
+    //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
+    void onSceneChange(const vdk_EC::Scene* scene) override;
+
+
     //@brief Cambia la amplitud de la cámara
     //@param newFov el nuevo valor en grados
     VDK_API void changeFov(int newFov);
@@ -73,9 +86,7 @@ public:
 
     void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
-    virtual Component* clone() const override {
-        return new CameraComponent(*this);
-    }
+ 
 
 private:
     vdk_EC::Transform *_transform;

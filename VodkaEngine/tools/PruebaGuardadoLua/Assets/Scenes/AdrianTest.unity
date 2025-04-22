@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 337193191}
   - component: {fileID: 337193190}
   - component: {fileID: 337193189}
+  - component: {fileID: 337193192}
   m_Layer: 0
   m_Name: GameObject2
   m_TagString: Untagged
@@ -152,29 +153,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62faf18e9ad7df14384804115f800b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
   lightType: 0
   attenuation:
-    range: 10
-    constant: 1
-    linear: 0.09
-    quadratic: 0.032
+  - 10
+  - 1
+  - 0.09
+  - 0.032
   direction:
   - 1
   - 1
   - 1
   diffuseColor:
-    red: 1
-    green: 1
-    blue: 1
+  - 1
+  - 1
+  - 1
   specularColor:
-    red: 1
-    green: 1
-    blue: 1
-  spotlightParameters:
-    innerAngle: 30
-    outerAngle: 60
-    angleAttenuation: 1
+  - 1
+  - 1
+  - 1
+  spotLightParameters:
+  - 30
+  - 45
+  - 0
   isOn: 1
   castShadows: 1
   intensity: 1
@@ -198,13 +199,39 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 337193188}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0.009163939, y: 0.0000000016647521, z: -0.0105373515, w: 0.9999025}
   m_LocalPosition: {x: -0.20915794, y: 2.6605377, z: 3.74}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 1.05, y: -0.011, z: -1.208}
+--- !u!114 &337193192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 337193188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _compNamespace: vdk_EC
+  position:
+  - -0.20915794
+  - 2.6605377
+  - 3.74
+  rotation:
+  - 0.9999025
+  - 0.009163939
+  - 0.0000000016647521
+  - -0.0105373515
+  scale:
+  - 1
+  - 1
+  - 1
 --- !u!1 &415886086
 GameObject:
   m_ObjectHideFlags: 0
@@ -262,26 +289,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f9f804b62008064ca118a03274d9fac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
-  testStack:
-  - 45
-  - 46
-  testMap:
-    _entries:
-    - _key: hola
-      _value: 0
-    - _key: adios
-      _value: 1
-  testMap2:
-    _entries:
-    - _key: uno
-      _value: 1
-    - _key: dos
-      _value: 2
-  myStructInstance:
-    myInt: 9
-    myFloat: 6
-    myString: que
+  _compNamespace: 
   myGOReference: {fileID: 337193188}
   myComponentReference: {fileID: 337193189}
 --- !u!1660057539 &9223372036854775807

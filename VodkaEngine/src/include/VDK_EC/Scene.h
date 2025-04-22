@@ -7,8 +7,6 @@
 #include "Defs.h"
 
 
-//para el orden in layer
-#include <map>
 
 //para las listas de componentes
 #include <unordered_map>
@@ -18,6 +16,7 @@
 #include <unordered_set>
 
 #include <variant>
+#include <optional>
 
 //para usar typeid()
 #include <typeinfo>
@@ -30,7 +29,7 @@ namespace vdk_scene_loader {
 	class SceneCreator;
 }
 
-namespace vdk_main {
+namespace vdk_core {
 class EngineCore;
 }
 
@@ -50,15 +49,22 @@ class Transform;
 */
 VDK_API class Scene {
 
-
-
-
 public:
 
+	/**
+	* @brief devuelve el nombre de la escena, si es nullopt significa que la escena es _persistentScene
+	*/
+	VDK_API inline std::optional<std::string> getName() const { return _name; }
+
+
+private:
+
 	//deben ser privados para gestionarse solo con loadScene y unloadScene
-	//cuando sean privados quitar VDK_API
 	VDK_API Scene();
 	VDK_API ~Scene();
+
+
+	VDK_API Scene(const Scene& other);
 
 	/*
 	EXPLICACION de para que queremos las listas de componentes en cada caso
@@ -129,7 +135,8 @@ private:
 		//pair UID/type name, ya que necesitamos el typeName para hacer el delete (usando la factory)
 		std::vector<std::pair<uid_t, std::string>> toBeDeleted;
 
-		//componentes que se deben a�adir este frame
+		//componentes que se deben agregar este frame
+		//TODO: cambiar por componentList
 		std::vector<Component*> newComponents;
 
 		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
@@ -194,6 +201,30 @@ private:
 	//GameObject* instantiate(GameObject* original, Vecktor position, Katernion rotation);
 
 
+
+	/**
+	* @brief quita un GameObject de la lista de GameObject de la escena, sin borrar su memoria
+	* 
+	* Ademas de quitar el GameObject, quita todos sus componentes de las respectivas listas instantaneamente,
+	* y repite el mismo proceso por todos los hijos del GameObject.
+	* Este metodo esta pensado para ser llamado unicamente desde en EngineCore y para cambiar objetos entre escenas
+	*/
+	VDK_API GameObject* removeGameOjectFromList(uid_t _uid);
+
+
+	/**
+	* @brief agrega un GameObject a la lista de GameObject de la escena, sin crear memoria nueva, y llama al onSceneChange
+	*
+	* Ademas de agregar el GameObject, agrega todos sus componentes a las respectivas listas,y repite
+	* el mismo proceso con todos los hijos del GameObject.
+	* Este metodo esta pensado para ser llamado unicamente desde en EngineCore y para cambiar objetos entre escenas
+	* Tambien se encarga de llamar al onSceneChange de los Component del GameObject
+	*/
+	VDK_API void addGameOjectToList(GameObject* gameObject);
+
+
+
+
 #pragma endregion
 
 #pragma region Metodos de inicializacion
@@ -208,6 +239,10 @@ private:
 
 	//inicializar los campos serializados de un componente
 	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);
+
+
+	VDK_API void reasingGameObjectId(GameObject* gameObject);
+	VDK_API void reasingComponentId(Component* comp);
 
 
 
@@ -383,6 +418,20 @@ private:
 #pragma endregion
 
 
+	VDK_API VDK_Object* getVDK_Object(uid_t uid) const;
+
+
+	//getters y setters variable estatica 
+
+	
+	VDK_API static void setPrefabsScene(Scene* scene);
+	VDK_API static Scene* getPrefabsScene();
+
+	VDK_API static void setInstantiateScene(Scene* scene);
+	VDK_API static Scene* getInstantiateScene();
+
+private:
+
 #pragma endregion
 
 
@@ -394,11 +443,16 @@ private:
 	//lista de gameObjects actuales (necesaria para find(name) entre otros )
 	std::unordered_map<uid_t, GameObject*> _gameObjectList;
 
-	//nombre de la escena, necesario para la gestion de carga y descarga de escenas
-	std::string _name;
+	//nombre de la escena, necesario para la gestion de carga y descarga de escenas, si es std::nullopt, es la escena _persistentScene
+	//los prefabs se guardan en una escena, que tiene como nombre el nombre del fichero de los prefabs, asi que no se puede usar ese nombre para otras escenas
+	std::optional<std::string> _name;
 
-	//lista de prefabs 
-	std::unordered_map<uid_t, GameObject*> _prefabsList;
+
+	//escena de prefabs, se trata como una variable estatica, para facilitar su acceso desde el modulo EC y los metodos de inicializacion de referecencias
+	static Scene* _prefabsScene;
+
+	// escena en la que se esta instanciando el objeto actual
+	static Scene* _instantiateScene;
 
 
 #pragma endregion
@@ -408,6 +462,9 @@ private:
 
 	//CLASES FRIEND
 
+
+	//para que pueda buscar los objetos 
+	friend Serializable;
 	
 	
 	//para llamar a add/remove/get/has component
@@ -416,7 +473,7 @@ private:
 	//para que pueda llamar a enable 
 	friend Component;
 	
-	friend vdk_main::EngineCore;
+	friend vdk_core::EngineCore;
 	
 public:
 
@@ -548,16 +605,10 @@ inline void GameObject::setActive(bool b)
 }
 
 
-
-
-
 inline void GameObject::setActiveInHierarchy(bool b)
 {
     _scene->setActiveInHierarchy(this, b);
 }
-
-
-
 
 
 #pragma endregion
@@ -572,6 +623,9 @@ inline void Component::setEnabled(bool b)
 
 inline GameObject* Component::instantiate(GameObject* original)
 {
+	//IMPORTANTE: antes de instanciar seteamos la escena de instantiate en la escena a la que pertenece el objeto que esta llamando al instantiate
+	Scene::setInstantiateScene(_gameObject->_scene);
+
 	return _gameObject->_scene->instantiate(original);
 }
 

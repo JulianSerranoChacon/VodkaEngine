@@ -37,7 +37,7 @@ class PxScene;
 // class ContactReportCallback;
 } // namespace physx
 
-namespace vdk_main
+namespace vdk_core
 {
 class EngineCore;
 }
@@ -159,6 +159,8 @@ public:
     VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer = -1);
 
     VDK_API inline uint32_t getLayerMask(int maskNumber) { return _collisionLayersMatrix[maskNumber]; }
+
+    VDK_API void setActivePhysicScene(const SceneId& id, bool active);
 private:
     PhysicsManager() = default;
     ~PhysicsManager() = default;
@@ -202,7 +204,7 @@ private:
 
     physx::PxFoundation *_foundation = nullptr;
     physx::PxPhysics *_physics = nullptr;
-    std::unordered_map<SceneId, physx::PxScene *> _scenes;
+    std::unordered_map<SceneId, std::pair<physx::PxScene *,bool>> _scenes;
     physx::PxDefaultCpuDispatcher *_dispatcher = nullptr;
 
     std::queue<CollisionData> collisionBuffer;
@@ -210,12 +212,31 @@ private:
     //Matriz de las capas de colision de dimension 32x32
     std::vector<uint32_t> _collisionLayersMatrix;
 
-    friend vdk_main::EngineCore;
+    friend vdk_core::EngineCore;
 
     //Filtro custom que usan los raycasts para las capas de colisiones
     CustomRaycastFilter _raycastFilter;
 
 };
+
+inline physx::PxVec3 toPxVec(const vdk_Utils::Vektor3& vec)
+{
+    return physx::PxVec3(vec.getX(), vec.getY(), vec.getZ());
+}
+
+inline physx::PxQuat toPxQuat(const vdk_Utils::Katernion& quat) {
+    return   physx::PxQuat(quat.getX(), quat.getY(), quat.getZ(), quat.getW());
+}
+
+inline vdk_Utils::Vektor3 toVektor(const physx::PxVec3& vec)
+{
+    return vdk_Utils::Vektor3(vec.x, vec.y, vec.z);
+}
+
+inline vdk_Utils::Katernion toKaternion(const physx::PxQuat& quat) {
+    return vdk_Utils::Katernion(quat.w, quat.x, quat.y, quat.z);
+}
+
 } // namespace vdk_physics
 
 #endif

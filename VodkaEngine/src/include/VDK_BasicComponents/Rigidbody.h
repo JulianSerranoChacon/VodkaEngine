@@ -8,10 +8,9 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include <foundation/PxVec3.h> 
-
 #include "VDK_EC/Component.h"
 #include "VDK_Physics/PhysicDefs.h"
+#include "VDK_Utils/Vektor.h"
 
 
 /** \addtogroup Fisica
@@ -55,12 +54,29 @@ enum class RigidBodyType;
 VDK_API class RigidBody : public vdk_EC::Component
 {
 public:
+    //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
+    //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
+    RigidBody(const RigidBody& other) = default;
+
+    virtual Component* clone() const override {
+        return new RigidBody(*this);
+    }
+
+    //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
+    //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
+    //void onSceneChange(const vdk_EC::Scene* scene) override;
+
+
     RigidBody();
     ~RigidBody();
 
     void awake() override;
 
+    void start() override;
+
     void update() override;
+
+    void onSceneChange(const vdk_EC::Scene* newScene) override;
 
     /**
      * @brief Crea un RigidBody para el GameObject, si este ya tiene un Collider.
@@ -130,12 +146,12 @@ public:
     /**
      * @brief devuelve la velocidad lineal del rigidBody en un vector
      */
-    VDK_API physx::PxVec3 getVelocity();
+    VDK_API vdk_Utils::Vektor3 getVelocity();
     
     /**
      * @brief devuelve la velocidad angular del rigidBody en un vector
      */
-    VDK_API physx::PxVec3 getAngularVelocity();
+    VDK_API vdk_Utils::Vektor3 getAngularVelocity();
 
     /**
      * @brief devuelve la masa del rigidBody
@@ -149,7 +165,8 @@ public:
     void onDestroy() override;
 
 private:
-    physx::PxRigidActor* _mActor;
+
+    physx::PxRigidActor * _mActor;
     RigidBodyType _bodyType;
 
     float mass;

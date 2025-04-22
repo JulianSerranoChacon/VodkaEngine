@@ -99,19 +99,14 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\include\VDK_Physics\PhysicDefs.h" />
-    <ClInclude Include="..\..\src\include\VDK_Physics\PhysicsMain.h" />
     <ClInclude Include="..\..\src\include\VDK_Physics\PhysicsManager.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\src\cpp\VDK_Physics\PhysicsMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_Physics\PhysicsManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\VDK_EC\VDK_EC.vcxproj">
-      <Project>{3e17c880-2cb5-4cbf-8d83-f51b86f4b22c}</Project>
     </ProjectReference>
     <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
       <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>

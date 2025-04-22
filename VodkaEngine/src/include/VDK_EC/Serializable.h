@@ -7,13 +7,13 @@
 
 #include "SerializedObject.h"
 
-#include <type_traits>
 #include <stdexcept>
 //#include "../VDK_Utils/checkML.h"
 
 namespace vdk_EC {
 
 class Scene;
+class VDK_Object;
 
 /**
 * @class Serializable
@@ -33,6 +33,8 @@ protected:
 	* @brief metodo que inicializa todos los campos serializados
 	* 
 	* El usario debe implementar este metodo en cada componente que necesite tener datos serializados
+	* Este metodo esta pensado para solo asignar valores de campos serializados, no se debe llamar a funciones como
+	* instantiate, destroy, o cambiar objetos de escena, si se hace puede causar errores o comportamiento inesperado
 	* 
 	* @param map Mapa (nombreVariable/SerializedObject) con los datos para inizializar cada atributo de la clase
 	*/
@@ -40,7 +42,7 @@ protected:
 
 
 	template<typename T>
-	T getValue(std::unordered_map<std::string, SerializedObject> map, std::string variableName) {
+	T getValue(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const {
 
 		auto it = map.find(variableName);
 
@@ -88,6 +90,25 @@ protected:
 
 	}
 
+
+
+	/*
+	* @brief devuelve un puntero al vdk_object con el nombre de variable indicado
+	* 
+	* Metodo auxiliar para falicitar la inicializacion de variables serializadas, cuando serializamos una referencia
+	* a un GameObject o a un Component, su valor es guardado como un UID, este metodo se encarga de obtener el UID
+	* de la referencia y buscar dicha referencia en la escena indicada
+	*/
+	VDK_API VDK_Object* getReference(std::unordered_map<std::string, SerializedObject> map, std::string variableName,const Scene* scene) const;
+
+
+	/*
+	* @brief devuelve un puntero a un prefab, pensado para usarse solo con referencias constantes
+	* 
+	* 
+	*/
+	VDK_API  VDK_Object* getPrefabReference(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
+
 	//para que scene pueda llamarlo
 	friend Scene;
 };
@@ -96,7 +117,25 @@ protected:
 }
 
 
+/*
 
+Serializable{
+
+VDK_Object* getVDK_ObjectWithUID(Scene* scene uid_t uid){
+
+scene->findObjectWithID()
+
+} 
+
+}
+
+
+Reference<TestComponent> test = getGO(scene,id);
+test.setVDK_Object
+
+
+
+*/
 
 
 

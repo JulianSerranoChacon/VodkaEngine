@@ -6,6 +6,9 @@
 #include "Defs.h"
 #include "UID_Manager.h"
 
+
+
+
 namespace vdk_EC {
 
 class Scene;
@@ -44,6 +47,8 @@ public:
 
 	//para que la escena pueda acceder a los uid
 	friend Scene;
+
+
 
 };
 

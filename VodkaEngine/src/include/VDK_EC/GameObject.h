@@ -13,6 +13,11 @@
 
 #include "VDK_Object.h"
 
+namespace vdk_core {
+
+class EngineCore;
+
+}
 
 namespace vdk_EC {
 
@@ -139,6 +144,8 @@ public:
 	*/
 	VDK_API const std::string &getSceneUid() const;
 
+	VDK_API const Scene* getScene() const;
+
 
 	/**
 	* @brief devuelve el GameObject correspondiente al id indicado en la misma escena del GameObject actual
@@ -190,6 +197,8 @@ public:
 
 	//para que pueda acceder a _scene
 	friend Component;
+
+	friend vdk_core::EngineCore;
 
 };
 

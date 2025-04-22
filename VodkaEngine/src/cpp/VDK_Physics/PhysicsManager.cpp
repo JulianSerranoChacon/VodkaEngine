@@ -79,7 +79,7 @@ void vdk_physics::PhysicsManager::close()
 		vdk_debug::log( "Cerrando Modulo de fisica..." );
 		for (auto sc : _instance->_scenes)
 		{
-			sc.second->release();
+			sc.second.first->release();
 		}
 
 		if (_instance->_dispatcher)
@@ -168,8 +168,10 @@ void vdk_physics::PhysicsManager::UpdatePhysics( bool interactive, double t )
 
 	for (auto& sc : _scenes)
 	{
-		sc.second->simulate( t );
-		sc.second->fetchResults( true );
+		if (sc.second.second) {
+			sc.second.first->simulate( t );
+			sc.second.first->fetchResults( true );
+		}
 	}
 }
 
@@ -179,7 +181,7 @@ void vdk_physics::PhysicsManager::cleanupPhysics( bool interactive )
 	// -----------------------------------------------------
 	for (auto& sc : _scenes)
 	{
-		sc.second->release();
+		sc.second.first->release();
 	}
 	_dispatcher->release();
 	// -----------------------------------------------------
@@ -223,12 +225,12 @@ VDK_API void vdk_physics::PhysicsManager::createPhysicScene( const SceneId& id )
 	scene->setSimulationEventCallback( this );
 	// nos guardamos el id de la escena
 	scene->userData = (void*)&id;
-	_scenes.insert( std::pair( id, scene ) );
+	_scenes.insert( std::pair( id, std::pair(scene,true) ) );
 }
 
 VDK_API void vdk_physics::PhysicsManager::freePhysicScene( const SceneId& id )
 {
-	_scenes[id]->release();
+	_scenes[id].first->release();
 	_scenes.erase( id );
 }
 
@@ -237,7 +239,7 @@ vdk_physics::PhysicsManager::createDinamicRigidbody( const SceneId& id )
 {
 	physx::PxRigidDynamic* rigDin =
 		_physics->createRigidDynamic( physx::PxTransform( physx::PxIDENTITY() ) );
-	_scenes[id]->addActor( *rigDin );
+	_scenes[id].first->addActor( *rigDin );
 	return rigDin;
 }
 
@@ -246,7 +248,7 @@ vdk_physics::PhysicsManager::createStaticRigidbody( const SceneId& id )
 {
 	physx::PxRigidStatic* rigStat =
 		_physics->createRigidStatic( physx::PxTransform( physx::PxIDENTITY() ) );
-	_scenes[id]->addActor( *rigStat );
+	_scenes[id].first->addActor( *rigStat );
 	return rigStat;
 }
 
@@ -383,7 +385,7 @@ VDK_API bool vdk_physics::PhysicsManager::raycast( const SceneId& sceneId, const
 		throw vdk_Utils::VdkException( "La capa en la que se esta intentando lanzar el raycast no existe" );
 
 	physx::PxRaycastBuffer hitData;
-	bool hitResult = _scenes[sceneId]->raycast( toPxVec( origin ), toPxVec( direction ).getNormalized(), distance, hitData, physx::PxHitFlag::eDEFAULT, filterData, &_raycastFilter );
+	bool hitResult = _scenes[sceneId].first->raycast( toPxVec( origin ), toPxVec( direction ).getNormalized(), distance, hitData, physx::PxHitFlag::eDEFAULT, filterData, &_raycastFilter );
 
 	if (hitResult)
 	{
@@ -394,6 +396,11 @@ VDK_API bool vdk_physics::PhysicsManager::raycast( const SceneId& sceneId, const
 	}
 
 	return hitResult;
+}
+
+VDK_API void vdk_physics::PhysicsManager::setActivePhysicScene(const SceneId& id,bool active)
+{
+	_scenes[id].second = active;
 }
 
 vdk_physics::CollisionData

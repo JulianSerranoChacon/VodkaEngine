@@ -5,7 +5,7 @@
 // incluir macros de exportacion/importacion
 #include <PxSimulationEventCallback.h>
 
-#include "Katernion.h"
+//#include "Katernion.h"
 #include "VDK_EC/Scene.h"
 #include "VDK_Physics/PhysicDefs.h"
 #include "Vektor.h"
@@ -28,7 +28,7 @@ class PxMaterial;
 class PxShape;
 } // namespace physx
 
-namespace vdk_main
+namespace vdk_core
 {
 class EngineCore;
 }
@@ -78,6 +78,18 @@ class RigidBody;
 class Collider : public vdk_EC::Component
 {
 public:
+    //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
+    //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
+    Collider(const Collider& other) = default;
+
+    virtual Component* clone() const override {
+        return new Collider(*this);
+    }
+
+    //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
+    //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
+    //void onSceneChange(const vdk_EC::Scene* scene) override;
+
     Collider();
     ~Collider();
 
@@ -86,6 +98,8 @@ public:
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
+
+    void onSceneChange(const vdk_EC::Scene* newScene) override;
 
     /**
      * @brief Cambia el material del shape asociado al collider
@@ -111,28 +125,33 @@ public:
     bool isTrigger() const { return _trigger; }
 
     /**
-     * @brief Metodo que debe ser llamado antes de la actualización de las fisicas
+     * @brief Metodo que debe ser llamado antes de la actualizaciï¿½n de las fisicas
      */
     VDK_API void updatePhysicTransform();
 
     /**
-     * @brief Metodo que debe ser llamado despues de la actualización de las fisicas
+     * @brief Metodo que debe ser llamado despues de la actualizaciï¿½n de las fisicas
      */
     VDK_API void updateTrasform();
 
-    void onDestroy() override;
+    VDK_API void onDestroy() override ;
 
 private:
 
     void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger, int collisionLayer);
 
-    physx::PxRigidActor *_mActor;
-    physx::PxMaterial *_mMaterial;
+    physx::PxRigidActor *_mActor = nullptr;
+    physx::PxMaterial *_mMaterial = nullptr;
+
+    ShapeData _mShapeData;
+    MaterialData _mMaterialData;
+
+    int _mLayer = 0;
 
     bool _trigger = false;
 
     // puente seguramente tempolar
-    friend vdk_main::EngineCore;
+    friend vdk_core::EngineCore;
     friend vdk_physics::RigidBody;
 };
 

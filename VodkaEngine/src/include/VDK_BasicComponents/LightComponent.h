@@ -10,6 +10,7 @@
 #endif
 
 #include "VDK_EC/Component.h"
+#include "Vektor.h"
 
 namespace Ogre
 {
@@ -114,6 +115,21 @@ VDK_API class LightComponent : public vdk_EC::Component
 {
 
 public:
+
+
+    //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
+    //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
+    //LightComponent(const LightComponent& other) = default;
+
+    virtual Component* clone() const override { 
+        return new LightComponent(*this); 
+    }
+
+    //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
+    //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
+    //void onSceneChange(const vdk_EC::Scene* scene) override;
+
+
     /**
      * @brief Cambia el tipo de luz.
      * @param lightType Tipo de luz a elegir entre LT_POINT, LT_DIRECTIONAL, LT_SPOTLIGHT
@@ -185,12 +201,14 @@ public:
 
     void onDestroy() override;
 
+	void onEnable() override;
+	void onDisable() override;
+
     // LightComponent* clone() override;
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
-    virtual Component *clone() const override { return new LightComponent(*this); }
 
 private:
     /*
@@ -205,7 +223,7 @@ private:
     Ogre::Light *_light = nullptr;
     Ogre::SceneNode *_lightSceneNode = nullptr;
     uint8_t _lightType = 0;
-    vdk_Utils::Vektor3 *_direction;
+    vdk_Utils::Vektor3 _direction;
     SpotLightParams _spotLightParams;
     RectLightParams _rectLightParams;
     LightAttenuation _attenuation;

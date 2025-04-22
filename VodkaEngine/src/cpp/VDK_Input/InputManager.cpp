@@ -11,8 +11,8 @@
 #include "Action.h"
 #include "DebugMain.h"
 #include "InputManager.h"
-#include "RenderMain.h"
 #include "Window.h"
+#include "..\VDK_Utils\VdkException.h"
 
 // #include "Window.h"
 
@@ -32,11 +32,11 @@ void vdk_input::InputManager::init(vdk_render::Window *win)
 
         // inicializaciones necesarias...
         getInstance()->_currentWindow = win;
-        // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se har� una
-        // ventana temporal para poder hacer pruebas luego se delegar� este trabajo en Ogre
+        // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hara una
+        // ventana temporal para poder hacer pruebas luego se delegar este trabajo en Ogre
         if(SDL_Init(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
         {
-            vdk_debug::error(SDL_GetError());
+            throw vdk_Utils::VdkException(SDL_GetError());
         }
 
         // Comprobacion y conexion de los mandos conectados al ordenador
@@ -228,13 +228,13 @@ VDK_API vdk_input::Action *vdk_input::InputManager::addAction(vdk_input::Action:
 }
 
 void vdk_input::InputManager::bindActionToFunc(const std::string &name,
-                                               const vdk_input::Action::ActionCall &func)
+                                               const vdk_input::Action::ActionCall &func,void* ins)
 {
     vdk_input::Action::ActionCallList::iterator it;
     vdk_input::Action *act = getAction(name);
     if(act != nullptr)
     {
-        act->suscribe(func);
+        act->suscribe(func,ins);
     } else
     {
         vdk_debug::warning("Accion no encontrada no se pudo vincular");
@@ -242,12 +242,12 @@ void vdk_input::InputManager::bindActionToFunc(const std::string &name,
 }
 
 VDK_API void vdk_input::InputManager::unbindActionToFunc(const std::string &name,
-                                                         const vdk_input::Action::ActionCall &func)
+                                                         const vdk_input::Action::ActionCall &func, void* ins)
 {
     vdk_input::Action *act = getAction(name);
     if(act != nullptr)
     {
-        act->unsuscribe(func);
+        act->unsuscribe(func,ins);
     } else
     {
         vdk_debug::warning("Accion no encontrada no nay nada que desvincular");
@@ -269,3 +269,5 @@ VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Sc
         _actionMap.bindAction(right,*act);
     }
 }
+
+

@@ -6,9 +6,10 @@ using UnityEngine;
 public class ComponentBase : MonoBehaviour
 {
 
-    //VDK de la cual proviene dicho componente. La mayoria son vdk_basic_components, por lo que se pone por defecto.
+    //. La mayoria son vdk_basic_components, por lo que se pone por defecto.
+    [Tooltip("namespace al que pertenece el componente, no hace falta poner \"::\", si esta vacio se ignora ")] 
     [SerializeField]
-    protected string vdk_type = "vdk_basic_components";
+    protected string _compNamespace = "vdk_basic_components";
 
     //Nombre de la clase del componente, esto incluye class + el modulo del que viene + nombre del Componente.
     private string _className;
@@ -25,7 +26,18 @@ public class ComponentBase : MonoBehaviour
 
         string[] trueName = this.GetType().Name.Split('_');
 
-        _className = "class " + vdk_type + "::" + trueName[1];
+
+        //si no hay namespace
+        if(_compNamespace.Length == 0)
+        {
+            _className = "class " + trueName[1];
+        }
+        else// si hay namespace
+        {
+            _className = "class " + _compNamespace + "::" + trueName[1];
+        }
+        
+        
         _isEnable = gameObject.activeSelf;
         _id = id;
 

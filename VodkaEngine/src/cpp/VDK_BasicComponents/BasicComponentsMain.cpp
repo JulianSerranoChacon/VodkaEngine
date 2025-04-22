@@ -2,7 +2,6 @@
 
 #include <iostream>
 #include "VDK_EC/ComponentFactory.h"
-#include "VDK_EC/EC_Main.h"
 #include "RigidBody.h"
 #include "Collider.h"
 #include <iostream>
@@ -21,15 +20,10 @@
 
 namespace vdk_basic_components
 {
-    void helloBasicComponents()
-    {
-        vdk_debug::log("Hello from BasicComponents module !!!");
-    }
 
     void registerEngineComponents()
     {
         //componentes de EC
-        vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::MyComponent>();
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::Transform>();
 
         //componentes de render
@@ -41,6 +35,8 @@ namespace vdk_basic_components
         //componentes de fisica
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::Collider>();
 		vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::RigidBody>();
+
+
         
     }
 }

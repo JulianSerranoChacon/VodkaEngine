@@ -97,7 +97,6 @@
     <ClInclude Include="..\..\src\include\VDK_EC\Component.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\ComponentFactory.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Defs.h" />
-    <ClInclude Include="..\..\src\include\VDK_EC\EC_Main.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\GameObject.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Scene.h" />
     <ClInclude Include="..\..\src\include\VDK_EC\Serializable.h" />
@@ -108,9 +107,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\cpp\VDK_EC\ComponentFactory.cpp" />
-    <ClCompile Include="..\..\src\cpp\VDK_EC\EC_Main.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\GameObject.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\Scene.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_EC\Serializable.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\SerializedObject.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\Transform.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_EC\UID_Manager.cpp" />

@@ -128,6 +128,7 @@ public:
 
     VDK_API void onDestroy() override;
 
+    VDK_API void awake() override;
 
     VDK_API Component* clone() const override { return new Transform(*this); }
 
@@ -147,6 +148,7 @@ private:
     vdk_Utils::Katernion _rotation;
 
 
+    std::list<int> _initializeChildrenList;
     /**
      * @brief activa o desactiva a sus hijos en la jerarqu�a
      */
@@ -155,13 +157,6 @@ private:
      * @brief asigna a su padre. Se llama desde setChildren, y no se puede llamar desde fuera.
      */
     VDK_API inline void setParent(Transform *t) { _parent = t; };
-
-    /**
-     * @brief borra todos sus hijos
-     */
-
-    void deleteAllChildren();
-
 
 public:
     friend Scene;

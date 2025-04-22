@@ -31,7 +31,7 @@ namespace vdk_render
 class Window;
 }
 
-namespace vdk_main
+namespace vdk_core
 {
 class EngineCore;
 }
@@ -55,20 +55,10 @@ VDK_API class InputManager
 {
 
 public:
+
+
     VDK_API static vdk_input::InputManager *getInstance();
 
-    /**
-     * @brief Inicializa el sistema de Input
-     *
-     * El sistema de input necesita que exista al menos una ventana para poder inicializarse
-     * @param win Puntero a Window que observar
-     */
-    VDK_API static void init(vdk_render::Window *win);
-
-    /**
-     * @brief Cierra el sistema de Input
-     */
-    VDK_API static void close();
 
     /**
      * @brief indica si se ha llamado al evento de cerrar la ventana
@@ -76,14 +66,6 @@ public:
      */
     VDK_API inline bool getQuit() { return _quit; };
 
-    /**
-     * @brief Actualiza el sistema de input
-     *
-     * Consume todos los eventos de input de la cola y actualiza las acciones del mapa de acciones
-     * que tiene asociado
-     *
-     */
-    VDK_API void update();
 
 
     /**
@@ -141,7 +123,7 @@ public:
      * @return 
      */
     VDK_API void bindActionToFunc(const std::string &name,
-                                  const vdk_input::Action::ActionCall &func);
+                                  const vdk_input::Action::ActionCall &func, void* ins);
 
     /**
      * @brief Vincula una funcion a una accion para que la accion deje de llamar a la funcion
@@ -150,7 +132,7 @@ public:
      * @return 
      */
     VDK_API void unbindActionToFunc(const std::string &name,
-                                    const vdk_input::Action::ActionCall &func);
+                                    const vdk_input::Action::ActionCall &func, void* ins);
 
     /**
      * @brief Determina y enlaza las teclas que se usaran para procesar el teclado como si fuera un
@@ -165,6 +147,33 @@ public:
                                                SDL_Scancode left, SDL_Scancode right);
 
 private:
+
+
+    /**
+     * @brief Inicializa el sistema de Input
+     *
+     * El sistema de input necesita que exista al menos una ventana para poder inicializarse
+     * @param win Puntero a Window que observar
+     */
+    VDK_API static void init(vdk_render::Window* win);
+
+    /**
+     * @brief Cierra el sistema de Input
+     */
+    VDK_API static void close();
+
+
+    /**
+     * @brief Actualiza el sistema de input
+     *
+     * Consume todos los eventos de input de la cola y actualiza las acciones del mapa de acciones
+     * que tiene asociado
+     *
+     */
+    VDK_API void update();
+
+
+
     /**
      * @brief Devuelve un puntero a Action si existe una registrada con ese nombre
      * si no devuelve nullptr
@@ -175,6 +184,9 @@ private:
 
     InputManager() = default;
     ~InputManager() = default;
+
+
+
 
     static vdk_input::InputManager *_instance;
 
@@ -198,7 +210,11 @@ private:
      */
     vdk_render::Window *_currentWindow;
 
-    friend vdk_main::EngineCore;
+
+    //CLASES FRIEND
+
+    //para que solo EngineCore puede llamar a init,close y update, y el usuario no pueda hacerlo
+    friend vdk_core::EngineCore;
 };
 
 /**
@@ -207,7 +223,7 @@ private:
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar
 */
-#define bindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->bindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1))
+#define bindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->bindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1),context)
 
 /**
 @brief Macro empleada para desasociar una funcion a una Accion determinada
@@ -215,7 +231,7 @@ private:
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar
 */
-#define unbindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->unbindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1))
+#define unbindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->unbindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1),context)
 } // namespace vdk_input
 
 #endif

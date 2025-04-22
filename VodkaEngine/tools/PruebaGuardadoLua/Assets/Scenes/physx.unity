@@ -165,20 +165,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - 0
   - 2.82
-  - -5.35
+  - 7.75
   rotation:
-  - 0.03384043
-  - -0.02712098
-  - 0.99905884
-  - 0.0009186502
+  - 0.99890953
+  - 1.9157914e-19
+  - 0.046686288
+  - 0.00044225904
   scale:
   - 1
   - 1
   - 1
+  children: []
 --- !u!4 &648820055
 Transform:
   m_ObjectHideFlags: 0
@@ -187,13 +188,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648820051}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.03384043, y: -0.02712098, z: 0.99905884, w: 0.0009186502}
-  m_LocalPosition: {x: 0, y: 2.82, z: -5.35}
+  m_LocalRotation: {x: 1.9157914e-19, y: 0.046686288, z: 0.00044225904, w: 0.99890953}
+  m_LocalPosition: {x: 0, y: 2.82, z: 7.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 3.11, y: 3.88, z: 180}
+  m_LocalEulerAnglesHint: {x: 8.693, y: 169.72, z: 107.396}
 --- !u!114 &648820056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,7 +207,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ecf59c15822ef344adacbcc20dce10e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
+  cameraName: MainCamera
   fieldOfView: 60
   aspectRatio: 1.7777778
   nearClipDistance: 0.1
@@ -222,7 +224,6 @@ GameObject:
   - component: {fileID: 759412808}
   - component: {fileID: 759412807}
   - component: {fileID: 759412806}
-  - component: {fileID: 759412805}
   m_Layer: 0
   m_Name: soundEmitter
   m_TagString: Untagged
@@ -230,27 +231,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &759412805
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 759412804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e0d61fea8904d24180d3208d44978fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
-  audioClip: C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/sonidos/Basilisco.mp3
-  audioID: 0
-  minDistance: 1
-  maxDistance: 100
-  soundGroup: 0
-  playOnAwake: 1
-  loop: 0
-  paused: 0
 --- !u!114 &759412806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263,20 +243,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - 2.43
   - 1.492804
   - -3.02
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &759412807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -362,20 +343,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - 5.95
   - 9.54
   - 14.44
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &1313292400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -388,7 +370,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62faf18e9ad7df14384804115f800b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
   lightType: 1
   attenuation:
   - 1
@@ -445,7 +427,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4abc15e08f782f441beba62e0d577556, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
   soundGroup: 1
 --- !u!114 &1417749254
 MonoBehaviour:
@@ -459,20 +441,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - 2.43
   - 1.492804
   - -3.02
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &1417749255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -544,20 +527,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - 0
   - 0
   - 0
   rotation:
+  - 0.99999535
   - 0
   - 0.0030542875
   - 0
-  - 0.99999535
   scale:
   - 10
   - 0.005
   - 10
+  children: []
 --- !u!4 &1662478197
 Transform:
   m_ObjectHideFlags: 0
@@ -585,7 +569,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0218f6c38811a134cab60c1c0f886627, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
   mesh: Cube.mesh
   material: 
 --- !u!114 &1662478199
@@ -600,7 +584,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81a81f6c3a748943a4d51b7585ba241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_physics
+  _compNamespace: vdk_physics
   isTrigger: 0
   colliderType: 0
   material:
@@ -649,20 +633,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_EC
+  _compNamespace: vdk_EC
   position:
   - 0
   - 3.52
   - 0
   rotation:
-  - 0
-  - 0
-  - 0
   - 1
+  - 0
+  - 0
+  - 0
   scale:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &2075993845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -702,7 +687,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0218f6c38811a134cab60c1c0f886627, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_basic_components
+  _compNamespace: vdk_basic_components
   mesh: Cube.mesh
   material: Rojo.material
 --- !u!114 &2075993848
@@ -717,7 +702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81a81f6c3a748943a4d51b7585ba241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_physics
+  _compNamespace: vdk_physics
   isTrigger: 0
   colliderType: 0
   material:
@@ -745,7 +730,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbc25739c58622a4e9bf13b685701718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vdk_type: vdk_physics
+  _compNamespace: vdk_physics
   rigidbodyType: 0
   mass: 1
   useDamping: 1

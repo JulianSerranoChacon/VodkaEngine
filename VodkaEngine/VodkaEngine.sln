@@ -31,6 +31,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_GameTest", "projects\VD
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_BasicComponents", "projects\VDK_BasicComponents\VDK_BasicComponents.vcxproj", "{3F02036B-BEE2-42BD-BEC1-B9AFA73D06B6}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VDK_Core", "projects\VDK_Core\VDK_Core.vcxproj", "{1BCEEC94-608B-4D1C-9388-AADF7AC93293}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -93,6 +95,10 @@ Global
 		{3F02036B-BEE2-42BD-BEC1-B9AFA73D06B6}.Debug|x64.Build.0 = Debug|x64
 		{3F02036B-BEE2-42BD-BEC1-B9AFA73D06B6}.Release|x64.ActiveCfg = Release|x64
 		{3F02036B-BEE2-42BD-BEC1-B9AFA73D06B6}.Release|x64.Build.0 = Release|x64
+		{1BCEEC94-608B-4D1C-9388-AADF7AC93293}.Debug|x64.ActiveCfg = Debug|x64
+		{1BCEEC94-608B-4D1C-9388-AADF7AC93293}.Debug|x64.Build.0 = Debug|x64
+		{1BCEEC94-608B-4D1C-9388-AADF7AC93293}.Release|x64.ActiveCfg = Release|x64
+		{1BCEEC94-608B-4D1C-9388-AADF7AC93293}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

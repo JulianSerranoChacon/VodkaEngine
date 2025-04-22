@@ -1,17 +1,18 @@
 #include "RigidBody.h"
+#include <cassert>
 
 #include <PxPhysics.h>
 #include <PxRigidActor.h>
 #include <extensions/PxRigidBodyExt.h>
 #include <PxRigidStatic.h>
 #include <PxRigidDynamic.h>
+#include <PxScene.h>
 
 #include "VDK_Physics/PhysicsManager.h"
 #include "Collider.h"
 #include "VDK_Debug/DebugMain.h"
 #include "Vektor.h"
-
-#include <cassert>
+#include "VDK_Utils/VdkException.h"
 
 vdk_physics::RigidBody::RigidBody() : Component()
 {
@@ -28,19 +29,56 @@ vdk_physics::RigidBody::~RigidBody()
 
 void vdk_physics::RigidBody::awake()
 {
-	createRigidBody(_bodyType, mass, useDamping, damping);
+	try {
+		createRigidBody(_bodyType, mass, useDamping, damping);
+	}
+	catch (...) {
+		throw;
+	}
+}
+
+void vdk_physics::RigidBody::start()
+{
 }
 
 void vdk_physics::RigidBody::update()
 {
-	physx::PxVec3 v = _mActor->getGlobalPose().p;
-	//vdk_debug::log( "x: " + std::to_string( v.x ) +
-	//				" y: " + std::to_string( v.y ) +
-	//				" z: " + std::to_string( v.z ));
-	//physx::PxQuat r = _mActor->getGlobalPose().q;
-	//vdk_debug::log("Rx: " + std::to_string(r.x) +
-	//	" Ry: " + std::to_string(r.y) +
-	//	" Rz: " + std::to_string(r.z));
+}
+
+void vdk_physics::RigidBody::onSceneChange(const vdk_EC::Scene* newScene)
+{
+		auto manager = vdk_physics::PhysicsManager::getInstance();
+
+		physx::PxRigidActor* newActor;
+		switch (_bodyType)
+		{
+		case vdk_physics::RigidBodyType::DYNAMIC:
+			newActor = manager->createDinamicRigidbody(newScene->getName().value());
+			break;
+		case vdk_physics::RigidBodyType::STATIC:
+			newActor = manager->createStaticRigidbody(newScene->getName().value());
+			break;
+		default:
+			newActor = manager->createStaticRigidbody(newScene->getName().value());
+			break;
+		}
+
+		physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());
+		_mActor->getShapes(shapes, _mActor->getNbShapes());
+
+		if (shapes != nullptr) {
+			for (int i = 0; i < _mActor->getNbShapes(); i++)
+			{
+				newActor->attachShape(*shapes[i]);
+			}
+		}
+
+		_mActor->getScene()->removeActor(*_mActor);
+		_mActor->release();
+		free(shapes);
+
+		_mActor = newActor;
+		getComponent<Collider>()->_mActor = _mActor;
 }
 
 void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD)
@@ -49,14 +87,23 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 
 	//TODO assert
 	assert( getGameObject()->hasComponent<vdk_physics::Collider>() && "Un RigidBody debe tener un Collider para funcionar" );
+	
+	if (!getGameObject()->hasComponent<vdk_physics::Collider>()) {
+		throw vdk_Utils::VdkException("Un RigidBody debe tener un Collider para funcionar");
+	}
 
 
+
+	vdk_physics::Collider* coll = getComponent<vdk_physics::Collider>();
+
+	if (coll->_mActor == nullptr) {
+		coll->createCollider(coll->_mShapeData,coll->_mMaterialData,coll->isTrigger(),coll->_mLayer);
+	}
 
 	switch (type) {
 	case RigidBodyType::DYNAMIC: {
-		phMan->setDynamicBody( getGameObject()->getComponent<vdk_physics::Collider>()->_mActor );
-		_mActor = getGameObject()->getComponent<vdk_physics::Collider>()->_mActor;
-
+		phMan->setDynamicBody( coll->_mActor );
+		_mActor = coll->_mActor;
 		setMass(mass);
 		physx::PxRigidBodyExt::updateMassAndInertia( *static_cast<physx::PxRigidDynamic*>(_mActor), 0.15 );
 		static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
@@ -73,8 +120,8 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 		break;
 	}
 	case RigidBodyType::STATIC: {
-		phMan->setStaticBody( getGameObject()->getComponent<vdk_physics::Collider>()->_mActor );
-		_mActor = getGameObject()->getComponent<vdk_physics::Collider>()->_mActor;
+		phMan->setStaticBody( coll->_mActor );
+		_mActor = coll->_mActor;
 		break;
 	}
 	}
@@ -83,19 +130,24 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 void vdk_physics::RigidBody::initSerializedFields(
 	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map )
 {
+	try
+	{
+		vdk_debug::log("Inicializando Campos de RigidBody");
 
-	vdk_debug::log( "Inicializando Campos de RigidBody" );
+		mass = getValue<float>(map, "mass");
 
-	mass = std::get<float>( map.at( "mass" ).getBasicValue().value() );
+		int type = getValue<int>(map, "rigidbodyType");
 
-	int type = std::get<int>( map.at( "rigidbodyType" ).getBasicValue().value() );
+		useDamping = getValue<bool>(map, "useDamping");
 
-	useDamping = std::get<bool>(map.at("useDamping").getBasicValue().value());
+		damping = getValue<float>(map, "damping");
 
-
-	damping = std::get<float>(map.at("damping").getBasicValue().value());
-
-	_bodyType = (RigidBodyType)type;
+		_bodyType = (RigidBodyType)type;
+	}
+	catch (vdk_Utils::VdkException& e)
+	{
+		throw vdk_Utils::VdkException(("Error inicializando rigidBody de la entidad ", getGameObject()->getUID(), e.what()));
+	}
 }
 
 
@@ -203,14 +255,14 @@ void vdk_physics::RigidBody::freezeMovement(bool freeze, vdk_physics::PhysicAxes
 	}
 }
 
-physx::PxVec3 vdk_physics::RigidBody::getVelocity()
+vdk_Utils::Vektor3 vdk_physics::RigidBody::getVelocity()
 {
-	return static_cast<physx::PxRigidDynamic*>(_mActor)->getLinearVelocity();
+	return vdk_physics::toVektor(static_cast<physx::PxRigidDynamic*>(_mActor)->getLinearVelocity());
 }
 
-physx::PxVec3 vdk_physics::RigidBody::getAngularVelocity()
+vdk_Utils::Vektor3 vdk_physics::RigidBody::getAngularVelocity()
 {
-	return static_cast<physx::PxRigidDynamic*>(_mActor)->getAngularVelocity();
+	return vdk_physics::toVektor(static_cast<physx::PxRigidDynamic*>(_mActor)->getAngularVelocity());
 }
 
 float vdk_physics::RigidBody::getMass()

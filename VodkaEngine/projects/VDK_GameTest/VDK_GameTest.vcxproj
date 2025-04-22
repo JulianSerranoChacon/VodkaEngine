@@ -94,24 +94,31 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\include\VDK_GameTest\ChangeSceneTest.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\GameTestMain.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerCamera.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerMovement.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\PlayerShoot.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\SinbadTestDance.h" />
     <ClInclude Include="..\..\src\include\VDK_GameTest\TestComponent.h" />
+    <ClInclude Include="..\..\src\include\VDK_GameTest\UserComponentTest.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\cpp\VDK_GameTest\ChangeSceneTest.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\GameTestMain.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerCamera.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerMovement.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\PlayerShoot.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\SinbadTestDance.cpp" />
     <ClCompile Include="..\..\src\cpp\VDK_GameTest\TestComponent.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_GameTest\UserComponentTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_BasicComponents\VDK_BasicComponents.vcxproj">
       <Project>{3f02036b-bee2-42bd-bec1-b9afa73d06b6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Core\VDK_Core.vcxproj">
+      <Project>{1bceec94-608b-4d1c-9388-aadf7ac93293}</Project>
     </ProjectReference>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
@@ -121,6 +128,9 @@
     </ProjectReference>
     <ProjectReference Include="..\VDK_Input\VDK_Input.vcxproj">
       <Project>{166c49b1-7b66-4b08-8739-50c25efb771a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Main\VDK_Main.vcxproj">
+      <Project>{30406c59-7f96-4850-a515-33a56a49a933}</Project>
     </ProjectReference>
     <ProjectReference Include="..\VDK_Physics\VDK_Physics.vcxproj">
       <Project>{e92ee3ad-6036-4741-93ff-692cb8917a0d}</Project>
