@@ -148,8 +148,10 @@ defines</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 typedefs</h2></td></tr>
-<tr class="memitem:ga3bab05f1913b4b092d24dd3dd2d0ca4b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> = std::string</td></tr>
-<tr class="separator:ga3bab05f1913b4b092d24dd3dd2d0ca4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4796d07c78bcb69c4741b8367544663d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> = std::optional&lt; std::string &gt;</td></tr>
+<tr class="separator:ga4796d07c78bcb69c4741b8367544663d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4796d07c78bcb69c4741b8367544663d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> = std::optional&lt; std::string &gt;</td></tr>
+<tr class="separator:ga4796d07c78bcb69c4741b8367544663d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumeraciones</h2></td></tr>
@@ -305,16 +307,16 @@ Funciones</h2></td></tr>
 <tr class="separator:gabe9db37d497949e1e3922cb15c090c94"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gacb65fb301f58eba18ef8dc34e95907ba"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gacb65fb301f58eba18ef8dc34e95907ba">cleanupPhysics</a> (bool interactive)</td></tr>
 <tr class="separator:gacb65fb301f58eba18ef8dc34e95907ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga57bddbb23bd6b5ddbf214a34fc8f9a56"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga57bddbb23bd6b5ddbf214a34fc8f9a56">createPhysicScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;id)</td></tr>
+<tr class="memitem:ga57bddbb23bd6b5ddbf214a34fc8f9a56"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga57bddbb23bd6b5ddbf214a34fc8f9a56">createPhysicScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;id)</td></tr>
 <tr class="memdesc:ga57bddbb23bd6b5ddbf214a34fc8f9a56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una escena fisica donde correr la simulacion.  <br /></td></tr>
 <tr class="separator:ga57bddbb23bd6b5ddbf214a34fc8f9a56"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga903943c34eb0589dcee278c821dbee7a"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga903943c34eb0589dcee278c821dbee7a">freePhysicScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;id)</td></tr>
+<tr class="memitem:ga903943c34eb0589dcee278c821dbee7a"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga903943c34eb0589dcee278c821dbee7a">freePhysicScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;id)</td></tr>
 <tr class="memdesc:ga903943c34eb0589dcee278c821dbee7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera una escena física eliminando sus elementos.  <br /></td></tr>
 <tr class="separator:ga903943c34eb0589dcee278c821dbee7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga55779ba8e08b71705e11e2be083e82c3"><td class="memItemLeft" align="right" valign="top">VDK_API physx::PxRigidActor *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga55779ba8e08b71705e11e2be083e82c3">createDinamicRigidbody</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;id)</td></tr>
+<tr class="memitem:ga55779ba8e08b71705e11e2be083e82c3"><td class="memItemLeft" align="right" valign="top">VDK_API physx::PxRigidActor *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga55779ba8e08b71705e11e2be083e82c3">createDinamicRigidbody</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;id)</td></tr>
 <tr class="memdesc:ga55779ba8e08b71705e11e2be083e82c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un rigidbody dinamico en la escena inicada.  <br /></td></tr>
 <tr class="separator:ga55779ba8e08b71705e11e2be083e82c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga647cfd1cd57886bfa56bb3d25b064dd8"><td class="memItemLeft" align="right" valign="top">VDK_API physx::PxRigidActor *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga647cfd1cd57886bfa56bb3d25b064dd8">createStaticRigidbody</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;id)</td></tr>
+<tr class="memitem:ga647cfd1cd57886bfa56bb3d25b064dd8"><td class="memItemLeft" align="right" valign="top">VDK_API physx::PxRigidActor *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga647cfd1cd57886bfa56bb3d25b064dd8">createStaticRigidbody</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;id)</td></tr>
 <tr class="memdesc:ga647cfd1cd57886bfa56bb3d25b064dd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un rigidbody estatico en la escena inicada.  <br /></td></tr>
 <tr class="separator:ga647cfd1cd57886bfa56bb3d25b064dd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga7ae1c2fb3eec2289657d5e7eccd160b3"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga7ae1c2fb3eec2289657d5e7eccd160b3">setStaticBody</a> (physx::PxRigidActor *&amp;actor) const</td></tr>
@@ -327,12 +329,12 @@ Funciones</h2></td></tr>
 <tr class="separator:ga1d11f5c0ae4f7b8efc4b3f6af648fa2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga4b1be172ca42b50caeac2aa2207e6ffd"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga4b1be172ca42b50caeac2aa2207e6ffd">scaleShape</a> (physx::PxShape &amp;shape, <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> scale)</td></tr>
 <tr class="separator:ga4b1be172ca42b50caeac2aa2207e6ffd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga7726001f08cfda0657708e010da606b3"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga7726001f08cfda0657708e010da606b3">raycast</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;sceneId, const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;origin, const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;direction, float distance, <a class="el" href="../../d6/d84/structvdk__physics_1_1RaycastHitData.html">RaycastHitData</a> &amp;hit, int layer=-1)</td></tr>
+<tr class="memitem:ga7726001f08cfda0657708e010da606b3"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga7726001f08cfda0657708e010da606b3">raycast</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;sceneId, const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;origin, const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;direction, float distance, <a class="el" href="../../d6/d84/structvdk__physics_1_1RaycastHitData.html">RaycastHitData</a> &amp;hit, int layer=-1)</td></tr>
 <tr class="memdesc:ga7726001f08cfda0657708e010da606b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lanza un Raycast en la escena especificada, devuelve true si se produce un hit y false en el caso contrario.  <br /></td></tr>
 <tr class="separator:ga7726001f08cfda0657708e010da606b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga36e482781e6318762ae39ce6eb599e05"><td class="memItemLeft" align="right" valign="top">VDK_API uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga36e482781e6318762ae39ce6eb599e05">getLayerMask</a> (int maskNumber)</td></tr>
 <tr class="separator:ga36e482781e6318762ae39ce6eb599e05"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga1227ee238ce0ec32e8b6c6c59ccc1705"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga1227ee238ce0ec32e8b6c6c59ccc1705">setActivePhysicScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;id, bool active)</td></tr>
+<tr class="memitem:ga1227ee238ce0ec32e8b6c6c59ccc1705"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga1227ee238ce0ec32e8b6c6c59ccc1705">setActivePhysicScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;id, bool active)</td></tr>
 <tr class="separator:ga1227ee238ce0ec32e8b6c6c59ccc1705"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga3365496d4f9c85f3948efd9ca42e7785"><td class="memItemLeft" align="right" valign="top">physx::PxVec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga3365496d4f9c85f3948efd9ca42e7785">toPxVec</a> (const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;vec)</td></tr>
 <tr class="separator:ga3365496d4f9c85f3948efd9ca42e7785"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -420,9 +422,9 @@ Variables</h2></td></tr>
 <tr class="memitem:ga4b8223163ecd2f497e5e6d51cf551e5b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903">CollisonType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga4b8223163ecd2f497e5e6d51cf551e5b">type</a></td></tr>
 <tr class="memdesc:ga4b8223163ecd2f497e5e6d51cf551e5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de colison.  <br /></td></tr>
 <tr class="separator:ga4b8223163ecd2f497e5e6d51cf551e5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga39beab578650592b57916b814bd095ef"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga39beab578650592b57916b814bd095ef">sceneId</a></td></tr>
-<tr class="memdesc:ga39beab578650592b57916b814bd095ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificador de la escena en la que ocurre la colison.  <br /></td></tr>
-<tr class="separator:ga39beab578650592b57916b814bd095ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga845a3d47d1b962207cea4ccba22207aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga845a3d47d1b962207cea4ccba22207aa">sceneId</a></td></tr>
+<tr class="memdesc:ga845a3d47d1b962207cea4ccba22207aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificador de la escena en la que ocurre la colison.  <br /></td></tr>
+<tr class="separator:ga845a3d47d1b962207cea4ccba22207aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gaf3cabaef3b10d2fe494fae252330b17a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a">objectUid</a></td></tr>
 <tr class="memdesc:gaf3cabaef3b10d2fe494fae252330b17a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificador del objeto base de la colison.  <br /></td></tr>
 <tr class="separator:gaf3cabaef3b10d2fe494fae252330b17a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -466,14 +468,28 @@ Variables</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">DocumentaciÃ³n de los 'typedefs'</h2>
-<a id="ga3bab05f1913b4b092d24dd3dd2d0ca4b" name="ga3bab05f1913b4b092d24dd3dd2d0ca4b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga3bab05f1913b4b092d24dd3dd2d0ca4b">&#9670;&#160;</a></span>SceneId</h2>
+<a id="ga4796d07c78bcb69c4741b8367544663d" name="ga4796d07c78bcb69c4741b8367544663d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4796d07c78bcb69c4741b8367544663d">&#9670;&#160;</a></span>SceneId <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> =  std::string</td>
+          <td class="memname">using <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> =  std::optional&lt;std::string&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga4796d07c78bcb69c4741b8367544663d" name="ga4796d07c78bcb69c4741b8367544663d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4796d07c78bcb69c4741b8367544663d">&#9670;&#160;</a></span>SceneId <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> =  std::optional&lt;std::string&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -874,7 +890,7 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">VDK_API physx::PxRigidActor * createDinamicRigidbody </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;&#160;</td>
           <td class="paramname"><em>id</em></td><td>)</td>
           <td></td>
         </tr>
@@ -903,7 +919,7 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">VDK_API void createPhysicScene </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;&#160;</td>
           <td class="paramname"><em>id</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1008,7 +1024,7 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">VDK_API physx::PxRigidActor * createStaticRigidbody </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;&#160;</td>
           <td class="paramname"><em>id</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1037,7 +1053,7 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">VDK_API void freePhysicScene </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;&#160;</td>
           <td class="paramname"><em>id</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1629,7 +1645,7 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">VDK_API bool raycast </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;&#160;</td>
           <td class="paramname"><em>sceneId</em>, </td>
         </tr>
         <tr>
@@ -1791,7 +1807,7 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">VDK_API void setActivePhysicScene </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga3bab05f1913b4b092d24dd3dd2d0ca4b">SceneId</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;&#160;</td>
           <td class="paramname"><em>id</em>, </td>
         </tr>
         <tr>
@@ -2664,14 +2680,14 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="ga39beab578650592b57916b814bd095ef" name="ga39beab578650592b57916b814bd095ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga39beab578650592b57916b814bd095ef">&#9670;&#160;</a></span>sceneId</h2>
+<a id="ga845a3d47d1b962207cea4ccba22207aa" name="ga845a3d47d1b962207cea4ccba22207aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga845a3d47d1b962207cea4ccba22207aa">&#9670;&#160;</a></span>sceneId</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::string sceneId</td>
+          <td class="memname"><a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> sceneId</td>
         </tr>
       </table>
 </div><div class="memdoc">
