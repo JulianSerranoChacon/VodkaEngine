@@ -120,8 +120,8 @@ Scene = {
                    id = 18,
                    initializationVariables = {
 
-                    { name = "position", value = {0,2.82,-5.35}, type0 = "vector", type1 = "float"},
-                    { name = "rotation", value = {0.9691587,-0.1766149,-0.05390082,0.1631971}, type0 = "vector", type1 = "float"},
+                    { name = "position", value = {0,2.82,7.75}, type0 = "vector", type1 = "float"},
+                    { name = "rotation", value = {0.9989095,1.915791E-19,0.04668629,0.000442259}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
                     { name = "children", value = { },type0 = "vector"}
                    }
