@@ -219,14 +219,21 @@ private:
 
 /**
 @brief Macro empleada para asociar una funcion a una Accion determinada
+
+La funcion tiene que recibir como argumento un "const vdk_input::Action::ActionContext &context"
+
 @param ActionName nombre de la accion a buscar
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar
+
 */
 #define bindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->bindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1),context)
 
 /**
 @brief Macro empleada para desasociar una funcion a una Accion determinada
+
+La funcion tiene que recibir como argumento un "const vdk_input::Action::ActionContext &context"
+
 @param ActionName nombre de la accion a buscar
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar

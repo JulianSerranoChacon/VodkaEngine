@@ -246,20 +246,19 @@ void EngineCore::loadFirstScene()
 		//crear un scene creator 
 		SceneCreator sceneCreator = SceneCreator(prefabsFile.c_str());
 
+
 		//creamos la escena
 		Scene* prefabsScene = sceneCreator.createScene();
 		prefabsScene->_name = prefabsSceneName;
 
-
-		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(prefabsScene->_name.value());
-
+		//la escena de prefabs no necesita escena de fisicas
 
 		//llamamos al initSerialized fields de los componentes
 		sceneCreator.initializeScene();
 
 
-		//TODO: memory leak 
 		Scene::setPrefabsScene(prefabsScene);
+
 
 		//TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
 		activeScene(_configData["firstSceneName"]);
@@ -980,20 +979,19 @@ void EngineCore::refreshScenes()
 		}
 
 
-		//quitar el objeto de la escena original
 
+		//quitar el objeto de la escena original
 		GameObject* gameObject = originalScene->removeGameOjectFromList(uid);
 
 
 		//agregarlo a la escena nueva
-
 		newScene->addGameOjectToList(gameObject);
 
 
 		//settearle la nueva escena al gameObject
 		gameObject->_scene = newScene;
 
-		//
+	
 
 
 	}
@@ -1001,7 +999,6 @@ void EngineCore::refreshScenes()
 
 	//limpiar la lista de objetos a cambiar de escena
 	_toChangeSceneObjects.clear();
-
 
 
     //eliminar escenas
