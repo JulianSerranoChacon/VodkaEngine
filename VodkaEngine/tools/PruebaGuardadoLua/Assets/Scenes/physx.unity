@@ -169,12 +169,12 @@ MonoBehaviour:
   position:
   - 0
   - 2.82
-  - -6
+  - 7.75
   rotation:
-  - 0.99903554
-  - -0.031468336
-  - -0.009603767
-  - 0.029077625
+  - 0.99890953
+  - 1.9157914e-19
+  - 0.046686288
+  - 0.00044225904
   scale:
   - 1
   - 1
@@ -188,13 +188,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648820051}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.031468336, y: -0.009603767, z: 0.029077625, w: 0.99903554}
-  m_LocalPosition: {x: 0, y: 2.82, z: -6}
+  m_LocalRotation: {x: 1.9157914e-19, y: 0.046686288, z: 0.00044225904, w: 0.99890953}
+  m_LocalPosition: {x: 0, y: 2.82, z: 7.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -18.95, y: -9.87, z: 20.768}
+  m_LocalEulerAnglesHint: {x: 8.693, y: 169.72, z: 107.396}
 --- !u!114 &648820056
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,6 +10,7 @@ using System.Text;
 using UnityEngine.UIElements;
 using System.Globalization;
 using UnityEditor.PackageManager.UI;
+using System.Linq;
 
 
 
@@ -32,7 +33,7 @@ public class SaverManager : EditorWindow
     private static int _idIndex = 0;
 
     //Array con los GameObjects de la escena
-    private static GameObject[] _sceneGameObjects;
+    private static List<GameObject> _sceneGameObjects = new List<GameObject>();
 
     //Array con los prefabs del proyecto
     private static List<GameObject> _proyectPrefabs = new List<GameObject>();
@@ -148,11 +149,25 @@ public class SaverManager : EditorWindow
         if (!scene.IsValid()) return;
 
         //Almacenamos unicamente los Root GameObjects, es decir, los que aparecen en el inspector dentro de Scene.
-        _sceneGameObjects = scene.GetRootGameObjects();
+        _sceneGameObjects = scene.GetRootGameObjects().ToList<GameObject>();
 
-        Debug.Log(_sceneGameObjects.Length);
+        int i = 0;
+
+        while(i < _sceneGameObjects.Count)
+        {
+
+            for (int j = 0; j < _sceneGameObjects[i].transform.childCount; j++)
+            {
+                _sceneGameObjects.Add(_sceneGameObjects[i].transform.GetChild(j).gameObject);
+            }
+
+            i++;
+
+        }
 
     }
+
+
 
     //Metodo para tomar todos los GameObjects del proyecto
     private static void getPrefabs()
@@ -302,7 +317,7 @@ public class SaverManager : EditorWindow
 
         sb.AppendLine("            }");
 
-        if(index == _sceneGameObjects.Length - 1)
+        if(index == _sceneGameObjects.Count - 1)
         {
             sb.AppendLine("        }");
         }
