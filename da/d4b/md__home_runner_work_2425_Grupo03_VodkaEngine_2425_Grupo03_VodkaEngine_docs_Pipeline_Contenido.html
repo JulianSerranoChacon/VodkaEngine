@@ -373,10 +373,8 @@ Creacion de un Componente</h2>
 <p>Primero que nada, cabe destacar que como usuario solo debes crear los componentes de funcionalidades propias que hayas creado. Todos los componentes internos del motor ya estan incluidos dentro del PlugIn.</p>
 <ul>
 <li>Para crear un componente primero crea un script con el siguiente nombre: VDK_{Nombre del componente}. Por ejemplo VDK_Transform.</li>
-<li>Una vez este el script creado metete dentro y haz que este herede de ComponentBase en lugar de MonoBehaviour.</li>
-</ul>
-<p><img src="../../img\testComponent1.png" alt="alt text" class="inline"/></p>
-<ul>
+<li>Una vez este el script creado metete dentro y haz que este herede de ComponentBase en lugar de MonoBehaviour. <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">class </span>VDK_TestComponent : ComponenteBase</div>
+</div><!-- fragment --></li>
 <li>Al heredar de ComponentBase el trato del nombre, id y isEnable del componente se hara automaticamente. Simplemente debes asegurarte de tener el componente activado o no segun como se desee. De la misma forma el nombre del componente debe estar construido como se indica anteriormente.</li>
 </ul>
 <h2><a class="anchor" id="autotoc_md90"></a>
@@ -393,13 +391,12 @@ Variables de Tipo Basico</h3>
 <ul>
 <li>Estas son las declaraciones mas simples, tan solo se escoge el tipo deseado y se hace una referencia a el en el script.</li>
 <li>Su valor se inicializara desde el editor puesto que al ser publico aparecera en el inspector. No obstante se pueden poner algunos valores por defecto en la declaracion de la variable.</li>
-<li>Aqui hay algunos ejemplos de declaraciones: <div class="fragment"><div class="line">{c#}</div>
-<div class="line">   public class VDK_TestComponent : ComponentBase </div>
-<div class="line">   {</div>
-<div class="line">       public float position;</div>
-<div class="line">       public double scale;</div>
-<div class="line">       public string hola = &quot;Hola&quot;;</div>
-<div class="line">       public bool isReady = true;</div>
+<li>Aqui hay algunos ejemplos de declaraciones: <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">class </span>VDK_TestComponent : ComponentBase </div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">float</span> position;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">double</span> scale;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">string</span> hola = <span class="stringliteral">&quot;Hola&quot;</span>;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">bool</span> isReady = <span class="keyword">true</span>;</div>
 </div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorTiposBasicos.png" alt="alt text" class="inline"/></li>
 </ul>
@@ -413,9 +410,8 @@ Variables de Tipos Indexados (vector, list, stack...)</h3>
 <li>En el caso de los unidimensionales sera posible inicializar mediante el editor los distintos apartados del array, por lo que no sera necesario especificarlos por medio del script, aunque es posible poner un valor por defecto.</li>
 <li>En el caso de los arrays multidimensionales, estos deberan declararse siguiendo el estilo de c++ ([ ][ ]) en lugar de el de c# ([ , ]).</li>
 <li>Ademas los arrays multidimensionales solo podran ser inicializados dentro del script del componente.</li>
-<li>El formato para crear los arrays es el siguiente: <div class="fragment"><div class="line">{c#}</div>
-<div class="line">   public float[] testStack;</div>
-<div class="line">   public float[][] testVector = {new float[] {10, 15}, new float[] {45, 50}, new float[] {6, 11}};</div>
+<li>El formato para crear los arrays es el siguiente: <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keywordtype">float</span>[] testStack;</div>
+<div class="line"><span class="keyword">public</span> <span class="keywordtype">float</span>[][] testVector = {<span class="keyword">new</span> <span class="keywordtype">float</span>[] {10, 15}, <span class="keyword">new</span> <span class="keywordtype">float</span>[] {45, 50}, <span class="keyword">new</span> <span class="keywordtype">float</span>[] {6, 11}};</div>
 </div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorTiposIndexados.png" alt="alt text" class="inline"/></li>
 </ul>
@@ -427,14 +423,13 @@ Variables de Tipos Key/Value (map, unordered_map)</h3>
 <li>Para declarar una variable de este tipo se debera hacer uso de la clase SerializableDictionary, en la cual mediante templates se declarara el tipo de valor para las keys y el tipo de valor para las variables.</li>
 <li>Este tipo de variable es perfectamente serializable desde el editor.</li>
 <li>No obstante, si quisieramos poner valores por defecto seria necesario completar el SerializableDictionary con una instancia de una Lista que sea del tipo de la clase propia PairKeyValue.</li>
-<li>El formato para ambas declaraciones es el siguiente: <div class="fragment"><div class="line">{c#}</div>
-<div class="line">   public SerializableDictionary&lt;string, float&gt; testMap;</div>
+<li>El formato para ambas declaraciones es el siguiente: <div class="fragment"><div class="line"><span class="keyword">public</span> SerializableDictionary&lt;string, float&gt; testMap;</div>
 <div class="line"> </div>
-<div class="line">   public SerializableDictionary&lt;string, float&gt; testMap2 = new SerializableDictionary&lt;string, float&gt;(new List&lt;PairKeyValue&lt;string, float&gt;&gt;) </div>
-<div class="line">   {</div>
-<div class="line">       new PairKeyValue&lt;string, float&gt;(&quot;uno&quot;, 1),</div>
-<div class="line">       new PairKeyValue&lt;string, float&gt;(&quot;dos&quot;, 2)</div>
-<div class="line">   }</div>
+<div class="line"><span class="keyword">public</span> SerializableDictionary&lt;string, float&gt; testMap2 = <span class="keyword">new</span> SerializableDictionary&lt;string, float&gt;(<span class="keyword">new</span> List&lt;PairKeyValue&lt;string, float&gt;&gt;) </div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">new</span> PairKeyValue&lt;string, float&gt;(<span class="stringliteral">&quot;uno&quot;</span>, 1),</div>
+<div class="line">    <span class="keyword">new</span> PairKeyValue&lt;string, float&gt;(<span class="stringliteral">&quot;dos&quot;</span>, 2)</div>
+<div class="line">}</div>
 </div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorTiposKeyValue.png" alt="alt text" class="inline"/></li>
 </ul>
@@ -446,15 +441,14 @@ Variables de Tipos Struct</h3>
 <li>Para declarar una variable de este tipo simplemente dentro del componente debes declarar el struct y despues tener una instancia de este como una variable en dicho componente.</li>
 <li>Las variables dentro del struct siguen el mismo formato que hemos visto anteriormente.</li>
 <li>El struct se inicializara desde el editor. Para ello el struct que te crees debe incluir la linea [System.Serializable]. En caso de querer establecer unos valores por defecto, sera necesario declarar un constructor en el struct para despues inicializarlo con un MyStruct x = new MyStruct()</li>
-<li>El formato para la declaracion es el siguiente: <div class="fragment"><div class="line">{c#}</div>
-<div class="line">   [System.Serializable]</div>
-<div class="line">   public truct MyStruct</div>
-<div class="line">   {</div>
-<div class="line">       public int myInt;</div>
-<div class="line">       public float myFloat;</div>
-<div class="line">       public string myString;</div>
-<div class="line">   }</div>
-<div class="line">   public MyStruct myStructInstance;</div>
+<li>El formato para la declaracion es el siguiente: <div class="fragment"><div class="line">[System.Serializable]</div>
+<div class="line"><span class="keyword">public</span> truct MyStruct</div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">int</span> myInt;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">float</span> myFloat;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">string</span> myString;</div>
+<div class="line">}</div>
+<div class="line"><span class="keyword">public</span> MyStruct myStructInstance;</div>
 </div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorStructs.png" alt="alt text" class="inline"/></li>
 </ul>
@@ -486,8 +480,10 @@ Variables Referencia</h3>
 <ul>
 <li>Las variables referencia solo pueden ser para GameObjects o Componentes que hereden de ComponentBase, no pudiendo tener referencias de ningun otro tipo.</li>
 <li>Dichas referencias deben de hacerse teniendo la variable publica, no mediante el uso de SerializeField.</li>
-<li>El formato para la declaracion es el siguiente:<ul>
-<li><img src="../../img\ejemplosScriptTiposReferencia.png" alt="alt text" class="inline"/></li>
+<li>El formato para la declaracion es el siguiente: <div class="fragment"><div class="line"><span class="keyword">public</span> GameObject myGOReference;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">public</span> VDK_LightComponent myComponentReference;</div>
+</div><!-- fragment --><ul>
 <li><img src="../../img\ejemplosEditorTiposReferencia.png" alt="alt text" class="inline"/></li>
 </ul>
 </li>
