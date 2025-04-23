@@ -451,7 +451,7 @@ void EngineCore::loadScene(const std::string& sceneName)
 		scene->_name = sceneName;
 	
 	
-		vdk_physics::PhysicsManager::getInstance()->createPhysicScene( scene->_name.value() );
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
 	
 		
 		
