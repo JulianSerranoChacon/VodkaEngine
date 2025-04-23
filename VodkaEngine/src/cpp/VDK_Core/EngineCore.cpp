@@ -697,7 +697,7 @@ void EngineCore::fixedUpdate()
 		pollPhysicsEvents();
 	}
 	catch (std::exception& e) {
-
+		throw vdk_Utils::VdkException(e.what());
 	}
 
 }
