@@ -121,6 +121,7 @@ void RenderObject::awake()
     }
 
     _OgreEnt->setMaterialName(_materialName);
+	_node->setVisible(getGameObject()->isActive() && getGameObject()->isActiveInHierarchy());
 
 }
 
