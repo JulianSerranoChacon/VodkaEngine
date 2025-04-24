@@ -275,7 +275,9 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
     {
         for (auto it = iterator->second.getMap().value().begin(); it != iterator->second.getMap().value().end(); ++it)
         {
-            _initializeChildrenList.push_back(it->second.getCastedBasicValue<int>());
+            int id = it->second.getCastedBasicValue<int>();
+            if (id != -1)
+                _initializeChildrenList.push_back(id);
         }
     }
     
