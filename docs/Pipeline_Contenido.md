@@ -325,8 +325,9 @@ Primero que nada, cabe destacar que como usuario solo debes crear los componente
 - Para crear un componente primero crea un script con el siguiente nombre: VDK_{Nombre del componente}. Por ejemplo VDK_Transform.
 
 - Una vez este el script creado metete dentro y haz que este herede de ComponentBase en lugar de MonoBehaviour.
-
-![alt text](img\testComponent1.png)
+```cs
+public class VDK_TestComponent : ComponenteBase
+```
 
 - Al heredar de ComponentBase el trato del nombre, id y isEnable del componente se hara automaticamente. Simplemente debes asegurarte de tener el componente activado o no segun como se desee. De la misma forma el nombre del componente debe estar construido como se indica anteriormente.
 
@@ -344,7 +345,7 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - Estas son las declaraciones mas simples, tan solo se escoge el tipo deseado y se hace una referencia a el en el script. 
 - Su valor se inicializara desde el editor puesto que al ser publico aparecera en el inspector. No obstante se pueden poner algunos valores por defecto en la declaracion de la variable.
 - Aqui hay algunos ejemplos de declaraciones: 
-    ```c#
+    ```cs
     public class VDK_TestComponent : ComponentBase 
     {
         public float position;
@@ -362,7 +363,7 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - En el caso de los arrays multidimensionales, estos deberan declararse siguiendo el estilo de c++ ([ ][ ]) en lugar de el de c# ([ , ]).
 - Ademas los arrays multidimensionales solo podran ser inicializados dentro del script del componente.
 - El formato para crear los arrays es el siguiente:
-    ```c#
+    ```cs
     public float[] testStack;
     public float[][] testVector = {new float[] {10, 15}, new float[] {45, 50}, new float[] {6, 11}};
     ```
@@ -374,7 +375,7 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - Este tipo de variable es perfectamente serializable desde el editor. 
 - No obstante, si quisieramos poner valores por defecto seria necesario completar el SerializableDictionary con una instancia de una Lista que sea del tipo de la clase propia PairKeyValue.
 - El formato para ambas declaraciones es el siguiente:
-    ```c#
+    ```cs
     public SerializableDictionary<string, float> testMap;
 
     public SerializableDictionary<string, float> testMap2 = new SerializableDictionary<string, float>(new List<PairKeyValue<string, float>>) 
@@ -391,7 +392,7 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - Las variables dentro del struct siguen el mismo formato que hemos visto anteriormente.
 - El struct se inicializara desde el editor. Para ello el struct que te crees debe incluir la linea [System.Serializable]. En caso de querer establecer unos valores por defecto, sera necesario declarar un constructor en el struct para despues inicializarlo con un MyStruct x = new MyStruct()
 - El formato para la declaracion es el siguiente:
-    ```c#
+    ```cs
     [System.Serializable]
     public truct MyStruct
     {
@@ -427,7 +428,11 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - Las variables referencia solo pueden ser para GameObjects o Componentes que hereden de ComponentBase, no pudiendo tener referencias de ningun otro tipo.
 - Dichas referencias deben de hacerse teniendo la variable publica, no mediante el uso de SerializeField.
 - El formato para la declaracion es el siguiente:
-    - ![alt text](img\ejemplosScriptTiposReferencia.png)
+    ```cs
+    public GameObject myGOReference;
+
+    public VDK_LightComponent myComponentReference;
+    ```
 
     - ![alt text](img\ejemplosEditorTiposReferencia.png)
 
