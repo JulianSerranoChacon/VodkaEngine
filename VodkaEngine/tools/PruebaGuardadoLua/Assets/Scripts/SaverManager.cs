@@ -631,13 +631,23 @@ public class SaverManager : EditorWindow
 
             GameObjectInfo infoGO = gameObject.GetComponent<GameObjectInfo>();
 
-            sb.Append($" {infoGO.getId()}, type0 = \"int\"");
+            sb.Append($" {infoGO.getId()}");
+
+            if (!lastElement)
+            {
+                sb.Append(", ");
+            }
 
         }
         else if (value.GetType().IsSubclassOf(typeof(ComponentBase)))
         {
             ComponentBase compBase = (ComponentBase)value;
-            sb.Append($" {compBase.getId()}, type0 = \"int\"");
+            sb.Append($" {compBase.getId()}");
+
+            if (!lastElement)
+            {
+                sb.Append(", ");
+            }
         }
         //Se trata como un tipo basico o PairKeyValue
         else
@@ -730,6 +740,12 @@ public class SaverManager : EditorWindow
             Array indexedVariable = (Array)value;
 
             GetTypes(indexedVariable.GetValue(0), sb, ++index);
+
+        }
+        else if (value.GetType() == typeof(GameObject) || value.GetType().IsSubclassOf(typeof(ComponentBase)))
+        {
+
+            sb.Append($"type{index} = \"int\"");
 
         }
         //En caso de ser un basic value se escribe directamente su valor
