@@ -43,6 +43,14 @@ Scene = {
                     { name = "mesh", value = "Cube.mesh",type0 = "string"},
                     { name = "material", value = "Rojo.material",type0 = "string"}
                    }
+                },
+
+                {
+                  className = "class TestComponent",
+                  isEnable = true,
+                  id = 500,
+                  initializationVariables = {
+                  }
                 }
 
             }

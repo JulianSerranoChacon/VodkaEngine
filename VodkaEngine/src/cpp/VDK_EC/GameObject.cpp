@@ -6,11 +6,6 @@
 
 namespace vdk_EC
 {
-	const std::string& GameObject::getSceneUid() const
-	{
-		return _scene->_name.value();
-	}
-
 	const Scene* GameObject::getScene() const
 	{
 		return _scene;

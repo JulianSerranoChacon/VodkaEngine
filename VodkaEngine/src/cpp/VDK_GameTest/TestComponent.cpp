@@ -4,6 +4,9 @@
 
 #include "VDK_Input/InputManager.h"
 #include "VDK_Debug/DebugMain.h"
+#include "VDK_EC/GameObject.h"
+#include "VDK_EC/Scene.h"
+#include "VDK_Physics/PhysicsManager.h"
 
 
 void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
@@ -13,12 +16,30 @@ void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC:
 
 void TestComponent::onEnable()
 {
+    bindInputActionToFunc("Raycast", &TestComponent::testRaycast, this);
+}
 
+void TestComponent::onDisable()
+{
+    unbindInputActionToFunc("Raycast", &TestComponent::testRaycast, this);
 }
 
 void TestComponent::update()
 {
 	//std::cout << "TestComponent update" << std::endl;
+
+}
+
+void TestComponent::testRaycast(const vdk_input::Action::ActionContext& context)
+{
+    if(std::get<bool>(context.pressed))
+    {
+        vdk_physics::RaycastHitData* hit = new vdk_physics::RaycastHitData;
+        if (vdk_physics::PhysicsManager::getInstance()->raycast(getGameObject()->getScene()->getName(), vdk_Utils::Vektor3(0, 10, 0), vdk_Utils::Vektor3(0, -5, 0), 100, hit))
+        {
+            vdk_debug::log("Hit at: " + std::to_string(hit->distance));
+        }
+    }
 
 }
 
