@@ -329,13 +329,23 @@ Scene* Scene::_instantiateScene = nullptr;
 		//indicar que estamos destruyendo el objeto
 		gameObject->_alive = false;	
 
-		//destruccion de sus componentes
+		/*
 		for (auto& comp : gameObject->_components) {
 
 			//quitar todos sus componentes (llamando a onDisable y onDestroy)
 			removeComponent(comp.first, gameObject);
 		}
+		*/
 		
+
+		//destruccion de sus componentes
+		while (gameObject->_components.size() > 0) {
+			auto comp = gameObject->_components.begin();
+
+			//quitar todos sus componentes (llamando a onDisable y onDestroy)
+			removeComponent(comp->first, gameObject);
+		}
+
 		
 		//quitar el gameObject de la lista 
 		_gameObjectList.erase(gameObject->_uid);

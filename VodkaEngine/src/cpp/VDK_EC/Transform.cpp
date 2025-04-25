@@ -195,9 +195,19 @@ void Transform::awake()
 }
 void Transform::onDestroy()
 {
-    for(auto t : _children)
-    {
-        t->getGameObject()->Destroy();
+    if (getGameObject()->isAlive()) { //si esta vivo, solo desregistramos los hijos
+
+        for (auto t : _children)
+        {
+            derregisterChild(t->getGameObject());
+        }
+    }
+    else { //si esta muerto, hacemos delete de los hijos
+
+        for(auto t : _children)
+        {
+            t->getGameObject()->Destroy();
+        }
     }
 }
 
