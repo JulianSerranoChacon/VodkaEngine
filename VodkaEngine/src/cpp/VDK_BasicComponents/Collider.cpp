@@ -55,7 +55,7 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
 {
 	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
 	
-	_mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid());
+	_mActor = phMan->createStaticRigidbody(getGameObject()->getScene()->getName());
 
 	vdk_EC::Transform* tr = getComponent<vdk_EC::Transform>();
 

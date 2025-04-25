@@ -31,11 +31,10 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
 {
     try
     {
-
         _meshName = getValue<std::string>(map, "mesh");
 
         auto iterator = map.find("material");
-        if (iterator != map.end())
+        if (iterator != map.end() && iterator->second.getCastedBasicValue<std::string>() != "")
         {
             _materialName = iterator->second.getCastedBasicValue<std::string>();
         }

@@ -139,10 +139,6 @@ public:
 	*/
 	inline bool isActiveInHierarchy() const { return _activeInHierarchy; }
 
-	/**
-	* @brief devuelve el nombre de la escena en la que esta el GameObject
-	*/
-	VDK_API const std::string &getSceneUid() const;
 
 	VDK_API const Scene* getScene() const;
 

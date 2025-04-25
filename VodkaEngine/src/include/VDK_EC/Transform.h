@@ -159,6 +159,11 @@ private:
      */
     VDK_API inline void setParent(Transform *t) { _parent = t; };
 
+    //este metodo asume que la posicion rotacion etc es relativa al padre
+    //y por eso no depende de que las posiciones estén inicializadas
+    //y se puede llamar desde el initializeSerializedFields
+    void addInitialChild(GameObject* c);
+
 public:
     friend Scene;
 

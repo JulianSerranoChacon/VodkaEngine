@@ -132,8 +132,8 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 
 	}
 	//con los refs y todo, tenemos q esperar a salir de ambito para q se destruyan
-	//asiq si da alguna clase de excepción, la gestión de memoria se tiene q hacer aqui
-	//para no dejar memory leaks ni dar errores en ejecución
+	//asiq si da alguna clase de excepciï¿½n, la gestiï¿½n de memoria se tiene q hacer aqui
+	//para no dejar memory leaks ni dar errores en ejecuciï¿½n
 	catch (vdk_Utils::VdkException& e) {
 		lua_close(L);
 		delete data;
