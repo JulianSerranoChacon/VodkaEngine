@@ -138,12 +138,14 @@ void Transform::addChild(GameObject *g)
     if(g != nullptr)
     {
         Transform *t = g->getComponent<Transform>();
-        vdk_Utils::Vektor3 p = t->getAbsolutePosition();
-        vdk_Utils::Vektor3 s = t->getAbsoluteScale();
-        vdk_Utils::Katernion r = t->getAbsoluteRotation();
+        
 
         if(t != nullptr && t->getParent() != this && t != this)
         {
+            vdk_Utils::Vektor3 p = t->getAbsolutePosition();
+            vdk_Utils::Vektor3 s = t->getAbsoluteScale();
+            vdk_Utils::Katernion r = t->getAbsoluteRotation();
+
             if(t->getParent() != nullptr)
                 t->getParent()->derregisterChild(g);
 
@@ -188,10 +190,7 @@ void Transform::addChild(GameObject *g)
 
 void Transform::awake()
 {
-    for (int id : _initializeChildrenList)
-    {
-        addChild(getGameObject()->findObjectByUid(id));
-    }
+   
 }
 void Transform::onDestroy()
 {
@@ -208,6 +207,27 @@ void Transform::setActiveAllChildren(bool active)
         t->getGameObject()->setActiveInHierarchy(active);
     }
 }
+
+void Transform::addInitialChild(GameObject* g)
+{
+    if (g != nullptr)
+    {
+        Transform* t = g->getComponent<Transform>();
+
+
+        if (t != nullptr && t->getParent() != this && t != this)
+        {
+            if (t->getParent() != nullptr)
+                t->getParent()->derregisterChild(g);
+
+            t->setParent(this);
+
+            _children.push_back(t);
+        }
+    }
+
+}
+
 
 void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
@@ -279,6 +299,10 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
             if (id != -1)
                 _initializeChildrenList.push_back(id);
         }
+    }
+    for (int id : _initializeChildrenList)
+    {
+        addInitialChild(getGameObject()->findObjectByUid(id));
     }
     
 }

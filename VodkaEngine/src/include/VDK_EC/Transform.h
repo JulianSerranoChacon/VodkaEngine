@@ -158,6 +158,7 @@ private:
      * @brief asigna a su padre. Se llama desde setChildren, y no se puede llamar desde fuera.
      */
     VDK_API inline void setParent(Transform *t) { _parent = t; };
+    void addInitialChildren();
 
 public:
     friend Scene;
