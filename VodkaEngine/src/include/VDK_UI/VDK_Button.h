@@ -94,6 +94,12 @@ public:
     */
     VDK_API void OnClickExit();
 
+    /**
+    * @brief Metodo al que se invoca para centrar el texto
+    * @return
+    */
+    VDK_API void CenterText();
+
 private:    
     VDK_Label*_text;    
     vdk_input::Action::ActionCallList::iterator mouseUI;

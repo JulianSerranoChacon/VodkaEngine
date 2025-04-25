@@ -1,0 +1,87 @@
+#include "ButtonComponent.h"
+
+vdk_basic_components::ButtonComponent::ButtonComponent(const ButtonComponent& other)
+{
+	_posX = other._posX;
+	_posY = other._posY;
+	_width = other._width;
+	_height = other._height;
+
+	_name = other._name;
+
+	_font = other._font;
+	_text = other._text;
+	_material = other._material;
+
+	_uiManager = vdk_UI::UIManager::getInstance();
+	_button = other._button;
+}
+
+void vdk_basic_components::ButtonComponent::changePos(float x, float y)
+{
+	_posX = x;
+	_posY = y;
+	_button->CenterText();
+}
+
+void vdk_basic_components::ButtonComponent::changeSize(float width, float height)
+{
+	_width = width;
+	_height = height;
+	_button->CenterText();
+}
+
+void vdk_basic_components::ButtonComponent::changeMaterial(std::string mat)
+{
+	_material = mat;
+	_button->setMaterialName(_material);
+}
+
+void vdk_basic_components::ButtonComponent::changeText(std::string txt)
+{
+	_text = txt;	
+}
+
+void vdk_basic_components::ButtonComponent::changeFont(std::string font)
+{
+	_font = font;
+	_button->getText()->setFont(font);
+}
+
+void vdk_basic_components::ButtonComponent::awake()
+{
+	_uiManager = vdk_UI::UIManager::getInstance();
+	_button = _uiManager->createButton(_name);
+	
+	_button->setMaterialName(_material);
+	_button->setPosition(_posX,_posY);
+	_button->setDimensions(_width, _height);
+}
+
+void vdk_basic_components::ButtonComponent::update()
+{
+	_button->setPosition(_posX, _posY);
+	_button->setDimensions(_width, _height);
+	_button->getText()->setMssg(_text);
+}
+
+void vdk_basic_components::ButtonComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
+{
+	try
+	{
+		_posX = getValue<float>(map, "posX");
+		_posY = getValue<float>(map, "posY");
+		_width = getValue<float>(map, "width");
+		_height = getValue<float>(map, "height");
+
+		_name = getValue<std::string>(map, "name");
+
+		_material = getValue<std::string>(map, "material");
+		_font = getValue<std::string>(map, "font");
+		_text = getValue<std::string>(map, "text");
+	}
+	catch (vdk_Utils::VdkException& e)
+	{
+		throw;
+	}
+}

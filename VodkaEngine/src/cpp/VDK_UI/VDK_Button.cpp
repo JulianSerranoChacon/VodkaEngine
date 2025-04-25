@@ -23,6 +23,7 @@ VDK_Button::VDK_Button(std::string name, std::string text,std::string font)//: _
     
     addChild(_text);    
     bindInputActionToFunc("UIMouseButton", &VDK_Button::Prueba, this);
+    CenterText();
 }
 
 VDK_Button::~VDK_Button()
@@ -87,6 +88,17 @@ VDK_API void VDK_Button::OnClickExit()
 
     for (CallbackClickeable c : _callbacksClickExitList)
         c();
+}
+
+VDK_API void VDK_Button::CenterText()
+{
+    float hT = _text->getHeight();    
+    float wT = _text->getWidth();
+    float h = getHeight();
+    float w = getWidth();
+    float posTextX = (w-wT)/2.0f;
+    float posTextY = (h-hT)/2.0f;
+    _text->setPosition(posTextX,posTextY);
 }
 
 
