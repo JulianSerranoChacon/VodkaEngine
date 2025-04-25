@@ -12,7 +12,7 @@ var classvdk__physics_1_1PhysicsManager =
     [ "getInstance", "d4/dc8/group__Fisica.html#ga1358b1dbc6698d303c3a4bdae9aa15f0", null ],
     [ "getLayerMask", "d4/dc8/group__Fisica.html#ga36e482781e6318762ae39ce6eb599e05", null ],
     [ "init", "d4/dc8/group__Fisica.html#ga02fd73d861ef2e4aabb38c0c9ff82947", null ],
-    [ "raycast", "d4/dc8/group__Fisica.html#ga7726001f08cfda0657708e010da606b3", null ],
+    [ "raycast", "d4/dc8/group__Fisica.html#ga8e6226c5ae0b7df0a84c6292ad381fa5", null ],
     [ "scaleShape", "d4/dc8/group__Fisica.html#ga4b1be172ca42b50caeac2aa2207e6ffd", null ],
     [ "setActivePhysicScene", "d4/dc8/group__Fisica.html#ga1227ee238ce0ec32e8b6c6c59ccc1705", null ],
     [ "setDynamicBody", "d4/dc8/group__Fisica.html#ga95e80cebe907d31d729b53a2a29ece34", null ],

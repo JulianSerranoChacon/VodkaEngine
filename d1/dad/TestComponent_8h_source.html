@@ -110,17 +110,19 @@ $(document).ready(function(){initNavTree('d1/dad/TestComponent_8h_source.html','
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordtype">void</span> onEnable() <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordtype">void</span> update() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordtype">void</span> onDisable() <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordtype">void</span> update() <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordtype">void</span> getAction(<span class="keyword">const</span> <a class="code hl_struct" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">vdk_input::Action::ActionContext</a> &amp;context);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordtype">void</span> testRaycast(<span class="keyword">const</span> <a class="code hl_struct" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">vdk_input::Action::ActionContext</a>&amp; context);</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>};</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordtype">void</span> getAction(<span class="keyword">const</span> <a class="code hl_struct" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">vdk_input::Action::ActionContext</a> &amp;context);</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>};</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#endif </span><span class="comment">// !TEST_COMPONENT_H</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#endif </span><span class="comment">// !TEST_COMPONENT_H</span></div>
 <div class="ttc" id="aclassTestComponent_html"><div class="ttname"><a href="../../d6/d0b/classTestComponent.html">TestComponent</a></div><div class="ttdef"><b>Definition:</b> TestComponent.h:11</div></div>
 <div class="ttc" id="aclassvdk__EC_1_1Component_html"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div><div class="ttdoc">clase principal de la que heredaran todos los componentes</div><div class="ttdef"><b>Definition:</b> Component.h:43</div></div>
 <div class="ttc" id="astructvdk__input_1_1Action_1_1ActionContext_html"><div class="ttname"><a href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">vdk_input::Action::ActionContext</a></div><div class="ttdoc">Contiene la informacion que se le pasara a las funciones que esten asociadas a la accion.</div><div class="ttdef"><b>Definition:</b> Action.h:110</div></div>
