@@ -334,14 +334,19 @@ VDK_API physx::PxShape* vdk_physics::PhysicsManager::createShape( const ShapeDat
 		material.staticFriction, material.dynamicFriction, material.restitution );
 
 	shape = _physics->createShape( geom.any(), *mat );
+	if (shape != nullptr) {
+		physx::PxFilterData filterData;
+		filterData.word0 = collisionLayer;
+		shape->setSimulationFilterData( filterData );
 
-	physx::PxFilterData filterData;
-	filterData.word0 = collisionLayer;
-	shape->setSimulationFilterData( filterData );
-
-	physx::PxFilterData queryFilterData;
-	queryFilterData.word0 = (1 << collisionLayer);
-	shape->setQueryFilterData( queryFilterData );
+		physx::PxFilterData queryFilterData;
+		queryFilterData.word0 = (1 << collisionLayer);
+		shape->setQueryFilterData( queryFilterData );
+	}
+	else {
+		vdk_debug::warning( "No se pudo crear la shape correspondiente" );
+		return nullptr;
+	}
 
 	return shape;
 }

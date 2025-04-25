@@ -99,6 +99,7 @@ Scene = {
                     { name = "rigidbodyType", value =  0, type0 = "int"},
                     { name = "mass", value = 1,type0 = "float"},
                     { name = "useDamping", value = true,type0 = "bool"},
+                    { name = "damping", value = 0.5,type0 = "float"},
                     { name = "damping", value = 0.5,type0 = "float"}
                    }
                 }
@@ -140,6 +141,7 @@ Scene = {
 
             }
         }
+
 
     }
 }

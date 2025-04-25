@@ -31,7 +31,7 @@ using std::string;
 			return sObject;\
 		}\
 		else {\
-			std::cout << "no se puedo castear el " <<#typeName<< " del valor inicial: " << var["name"];\
+			throw vdk_Utils::VdkException(("no se puedo castear el " + std::string(#typeName) + " del valor inicial: " + var["name"].tostring()).c_str());\
 		}\
 \
 	}\
@@ -261,14 +261,21 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 		std::unordered_map<std::string, vdk_EC::SerializedObject> initVariables;
 
 		for (luabridge::Iterator it(initializationVariables); !it.isNil(); ++it) {
+			try {
 
 			luabridge::LuaRef var = it.value();
 
-			initVariables[var["name"]] = castTypes(var);
+			std::string name = var["name"];
 
-			initVariables[var["name"]].getBasicValue();
-			
+			initVariables[name] = castTypes(var);
+
+			initVariables[name].getBasicValue();
+			}
+			catch (std::exception& e) {
+				throw vdk_Utils::BadLuaFormat( ("Formato de un atributo de " + className.value() + " invalido").c_str() );
+			}
 		}
+
 
 		data.initVariables = initVariables;
 
@@ -288,6 +295,7 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 }
 
 vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::LuaRef var, int typeIndex, luabridge::LuaRef values) {
+	try {
 
 	//Se establece la key para la busqueda del tipo
 	std::string typeFormat = "type" + std::to_string(typeIndex);
@@ -418,6 +426,10 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 			throw vdk_Utils::BadLuaFormat( ("No es posible castear el tipo de la variable: " + var["name"].tostring()).c_str() );
 		}
 
+	}
+	}
+	catch (luabridge::BadExpectedAccess<void>& e) {
+		throw vdk_Utils::BadLuaFormat("Se intento acceder a un valor no valido");
 	}
 
 }
