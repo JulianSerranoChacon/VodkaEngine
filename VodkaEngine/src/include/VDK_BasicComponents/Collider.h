@@ -99,6 +99,8 @@ public:
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const &map) override;
 
+    void onSceneChange(const vdk_EC::Scene* newScene) override;
+
     /**
      * @brief Cambia el material del shape asociado al collider
      */

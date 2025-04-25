@@ -9,6 +9,7 @@
 #include <queue>
 #include <string>
 #include <unordered_map>
+#include <optional>
 
 #include <PxSimulationEventCallback.h>
 
@@ -74,7 +75,7 @@ VDK_API class PhysicsManager : physx::PxSimulationEventCallback
 {
 
 public:
-    using SceneId = std::string;
+    using SceneId = std::optional<std::string>;
 
     /**
      * @brief Devuelve la instancia del singleton, si no hay, devuelve nullptr

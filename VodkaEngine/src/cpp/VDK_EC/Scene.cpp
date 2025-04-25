@@ -506,8 +506,6 @@ Scene* Scene::_instantiateScene = nullptr;
 		std::unordered_map<uid_t,VDK_Object*>& newObjectsList, 
 		std::vector<Component*>& newComponentsList) {
 		
-		//TODO: agregar los componentes y objetos a las listas de su escena 
-
 
 		//copiar el GameObject
 		GameObject* copy = new GameObject(*original);
@@ -652,10 +650,6 @@ Scene* Scene::_instantiateScene = nullptr;
 			comp->start();
 		}
 
-		//TODO: agregar el objeto a la escena correspondiente
-		
-		//de momento lo agregamos a la escena del objeto
-
 
 		//devolvemos el objeto nuevo creado
 		return copy;
@@ -795,6 +789,20 @@ Scene* Scene::_instantiateScene = nullptr;
 		{
 			throw;
 		}
+	}
+
+	void Scene::reasingGameObjectId(GameObject* gameObject)
+	{
+		auto newUID = UID_Manager::getUID();
+
+		setGameObjectId(gameObject, newUID);
+	}
+
+	void Scene::reasingComponentId(Component* comp)
+	{
+		auto newUID = UID_Manager::getUID();
+
+		setComponentId(comp, newUID);
 	}
 
 

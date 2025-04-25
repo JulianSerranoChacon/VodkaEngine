@@ -168,17 +168,18 @@ MonoBehaviour:
   _compNamespace: vdk_EC
   position:
   - 0
-  - 2.82
-  - -5.35
+  - -0.70000005
+  - -7.75
   rotation:
-  - 0.9691587
-  - -0.17661491
-  - -0.053900816
-  - 0.1631971
+  - 0.99890953
+  - -1.9157914e-19
+  - -0.046686288
+  - 0.00044225904
   scale:
   - 1
   - 1
   - 1
+  children: []
 --- !u!4 &648820055
 Transform:
   m_ObjectHideFlags: 0
@@ -187,13 +188,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648820051}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.17661491, y: -0.053900816, z: 0.1631971, w: 0.9691587}
-  m_LocalPosition: {x: 0, y: 2.82, z: -5.35}
+  m_LocalRotation: {x: 1.9157914e-19, y: 0.046686288, z: 0.00044225904, w: 0.99890953}
+  m_LocalPosition: {x: 0, y: -0.70000005, z: 7.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -18.95, y: -9.87, z: 20.768}
+  m_Father: {fileID: 2075993846}
+  m_LocalEulerAnglesHint: {x: 8.693, y: 169.72, z: 107.396}
 --- !u!114 &648820056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,6 +257,7 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &759412807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,6 +357,7 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &1313292400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452,6 +455,7 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &1417749255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -531,12 +535,13 @@ MonoBehaviour:
   rotation:
   - 0.99999535
   - 0
-  - 0.0030542875
+  - -0.0030542875
   - 0
   scale:
   - 10
   - 0.005
   - 10
+  children: []
 --- !u!4 &1662478197
 Transform:
   m_ObjectHideFlags: 0
@@ -595,97 +600,6 @@ MonoBehaviour:
     radius: 1
     halfHeight: 1
   collisionLayer: 1
---- !u!1 &1945091939
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1945091943}
-  - component: {fileID: 1945091942}
-  - component: {fileID: 1945091941}
-  - component: {fileID: 1945091940}
-  m_Layer: 0
-  m_Name: userTest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1945091940
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1945091939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b4eee1e334f8884daff932149eb8d03, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _compNamespace: 
-  mapExample:
-    _entries:
-    - _key: uno
-      _value: 1
-    - _key: dos
-      _value: 2
---- !u!114 &1945091941
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1945091939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _compNamespace: vdk_EC
-  position:
-  - 0.03
-  - 1.492804
-  - 2.25
-  rotation:
-  - 1
-  - 0
-  - 0
-  - 0
-  scale:
-  - 1
-  - 1
-  - 1
---- !u!114 &1945091942
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1945091939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e1060155ae01a9419bfc8b56c06d950, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &1945091943
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1945091939}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.03, y: 1.492804, z: 2.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2075993841
 GameObject:
   m_ObjectHideFlags: 0
@@ -700,6 +614,7 @@ GameObject:
   - component: {fileID: 2075993847}
   - component: {fileID: 2075993848}
   - component: {fileID: 2075993849}
+  - component: {fileID: 2075993850}
   m_Layer: 0
   m_Name: box
   m_TagString: Untagged
@@ -733,6 +648,7 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  children: []
 --- !u!114 &2075993845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -757,7 +673,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 3.52, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 648820055}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2075993847
@@ -774,7 +691,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _compNamespace: vdk_basic_components
   mesh: Cube.mesh
-  material: Rojo.material
+  material: C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-VodkaEngine/VodkaEngine/build/assets/materials/Rojo.material
 --- !u!114 &2075993848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -820,14 +737,54 @@ MonoBehaviour:
   mass: 1
   useDamping: 1
   damping: 0.5
+--- !u!23 &2075993850
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075993841}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2075993846}
   - {fileID: 1662478197}
-  - {fileID: 648820055}
   - {fileID: 1313292398}
   - {fileID: 1417749256}
   - {fileID: 759412808}
-  - {fileID: 1945091943}

@@ -447,7 +447,6 @@ void EngineCore::loadScene(const std::string& sceneName)
 			return;
 		}
 	
-		//TODO: cambiar SceneCreator para que no necesite la ruta de prefabs
 		//TODO: gestion de errores si no se encuentran las rutas de escenas o prefabs
 	
 	
@@ -463,12 +462,17 @@ void EngineCore::loadScene(const std::string& sceneName)
 		scene->_name = sceneName;
 	
 	
-		vdk_physics::PhysicsManager::getInstance()->createPhysicScene( scene->_name.value() );
-
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
 	
+		
+		
 		//llamamos al initSerialized fields de los componentes
 		sceneCreator.initializeScene();
 
+		//despues de inicializar las referencias, reasignamos los UIDs de la escena, para que no colisionen con los de escenas anteriores
+		sceneCreator.setUIDs();
+	
+	
 		//agregamos la escena como cargada
 		_loadedScenes.insert({ sceneName, scene });
 
@@ -706,7 +710,7 @@ void EngineCore::fixedUpdate()
 		pollPhysicsEvents();
 	}
 	catch (std::exception& e) {
-
+		throw vdk_Utils::VdkException(e.what());
 	}
 
 }
@@ -1161,8 +1165,8 @@ void EngineCore::pollPhysicsEvents()
 		//TODO: control de errores en los accesos
 
 		//obtener los 2 objetos involucrados en la colision
-		vdk_EC::GameObject* const gameObjectA = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.objectUid );
-		vdk_EC::GameObject* const gameObjectB = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.otherUid );
+		vdk_EC::GameObject* const gameObjectA = _activeScenes.at( coll.sceneId.value() )->_gameObjectList.at( coll.objectUid );
+		vdk_EC::GameObject* const gameObjectB = _activeScenes.at( coll.sceneId.value() )->_gameObjectList.at( coll.otherUid );
 
 
 

@@ -30,7 +30,7 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
 
     if (minion != nullptr) {
 
-        vdk_core::SceneManager::setPersistent(minion);
+        //vdk_core::SceneManager::setPersistent(minion);
     }
 
 

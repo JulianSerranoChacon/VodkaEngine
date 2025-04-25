@@ -135,6 +135,31 @@ void vdk_physics::Collider::initSerializedFields(
 	}
 }
 
+void vdk_physics::Collider::onSceneChange(const vdk_EC::Scene* newScene)
+{
+	if (getComponent<vdk_physics::RigidBody>() == nullptr) {
+
+		auto manager = vdk_physics::PhysicsManager::getInstance();
+		physx::PxRigidActor* newActor = manager->createStaticRigidbody(newScene->getName().value());
+		
+		physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());
+		_mActor->getShapes(shapes, _mActor->getNbShapes());
+
+		if (shapes != nullptr) {
+			for (int i = 0; i < _mActor->getNbShapes(); i++)
+			{
+				newActor->attachShape(*shapes[i]);
+			}
+		}
+
+		_mActor->getScene()->removeActor(*_mActor);
+		_mActor->release();
+		free(shapes);
+
+		_mActor = newActor;
+	}
+}
+
 void vdk_physics::Collider::setMaterial(physx::PxMaterial* material)
 {
 	physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());

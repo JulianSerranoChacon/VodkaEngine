@@ -129,6 +129,7 @@ public:
 
     VDK_API void onDestroy() override;
 
+    VDK_API void awake() override;
 
     VDK_API Component* clone() const override { return new Transform(*this); }
 
@@ -148,6 +149,7 @@ private:
     vdk_Utils::Katernion _rotation;
 
 
+    std::list<int> _initializeChildrenList;
     /**
      * @brief activa o desactiva a sus hijos en la jerarqu�a
      */
@@ -157,12 +159,10 @@ private:
      */
     VDK_API inline void setParent(Transform *t) { _parent = t; };
 
-    /**
-     * @brief borra todos sus hijos
-     */
-
-    void deleteAllChildren();
-
+    //este metodo asume que la posicion rotacion etc es relativa al padre
+    //y por eso no depende de que las posiciones estén inicializadas
+    //y se puede llamar desde el initializeSerializedFields
+    void addInitialChild(GameObject* c);
 
 public:
     friend Scene;

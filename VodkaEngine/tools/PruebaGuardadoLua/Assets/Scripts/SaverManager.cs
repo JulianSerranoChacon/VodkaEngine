@@ -10,6 +10,7 @@ using System.Text;
 using UnityEngine.UIElements;
 using System.Globalization;
 using UnityEditor.PackageManager.UI;
+using System.Linq;
 
 
 
@@ -32,7 +33,7 @@ public class SaverManager : EditorWindow
     private static int _idIndex = 0;
 
     //Array con los GameObjects de la escena
-    private static GameObject[] _sceneGameObjects;
+    private static List<GameObject> _sceneGameObjects = new List<GameObject>();
 
     //Array con los prefabs del proyecto
     private static List<GameObject> _proyectPrefabs = new List<GameObject>();
@@ -130,6 +131,8 @@ public class SaverManager : EditorWindow
      */
     private static void createLuaFile()
     {
+        _idIndex = 0;
+
         getPrefabs();
         getGameObjects();
         initPrefabs();
@@ -146,11 +149,25 @@ public class SaverManager : EditorWindow
         if (!scene.IsValid()) return;
 
         //Almacenamos unicamente los Root GameObjects, es decir, los que aparecen en el inspector dentro de Scene.
-        _sceneGameObjects = scene.GetRootGameObjects();
+        _sceneGameObjects = scene.GetRootGameObjects().ToList<GameObject>();
 
-        Debug.Log(_sceneGameObjects.Length);
+        int i = 0;
+
+        while(i < _sceneGameObjects.Count)
+        {
+
+            for (int j = 0; j < _sceneGameObjects[i].transform.childCount; j++)
+            {
+                _sceneGameObjects.Add(_sceneGameObjects[i].transform.GetChild(j).gameObject);
+            }
+
+            i++;
+
+        }
 
     }
+
+
 
     //Metodo para tomar todos los GameObjects del proyecto
     private static void getPrefabs()
@@ -300,7 +317,7 @@ public class SaverManager : EditorWindow
 
         sb.AppendLine("            }");
 
-        if(index == _sceneGameObjects.Length - 1)
+        if(index == _sceneGameObjects.Count - 1)
         {
             sb.AppendLine("        }");
         }
@@ -428,8 +445,19 @@ public class SaverManager : EditorWindow
                 //se castea el valor a un array
                 Array indexedVariable = (Array)initVariables[i].GetValue(comp);
 
-                GetValues(indexedVariable, sb, 0, indexedVariable.Length);
-                GetTypes(indexedVariable, sb, 0);
+                if(indexedVariable.Length > 0)
+                {
+                    GetValues(indexedVariable, sb, 0, indexedVariable.Length);
+                    GetTypes(indexedVariable, sb, 0);
+                }
+                else
+                {
+                    Debug.LogWarning("Index " + initVariables[i].Name + " no tiene elementos");
+
+                    sb.Append($"{{ }},");
+                    sb.Append($"type0 = \"vector\"");
+                }
+                
                  
             }
             //Trato de tipos key/value
@@ -454,7 +482,10 @@ public class SaverManager : EditorWindow
                 }
                 else
                 {
-                    Debug.LogError("No se ha inicializado el map " + initVariables[i].Name);
+                    Debug.LogWarning("No se ha inicializado el map " + initVariables[i].Name);
+
+                    sb.Append($"{{ }},");
+                    sb.Append($"type0 = \"map\"");
                 }
                 
             }
@@ -600,13 +631,23 @@ public class SaverManager : EditorWindow
 
             GameObjectInfo infoGO = gameObject.GetComponent<GameObjectInfo>();
 
-            sb.Append($" {infoGO.getId()}, type0 = \"int\"");
+            sb.Append($" {infoGO.getId()}");
+
+            if (!lastElement)
+            {
+                sb.Append(", ");
+            }
 
         }
         else if (value.GetType().IsSubclassOf(typeof(ComponentBase)))
         {
             ComponentBase compBase = (ComponentBase)value;
-            sb.Append($" {compBase.getId()}, type0 = \"int\"");
+            sb.Append($" {compBase.getId()}");
+
+            if (!lastElement)
+            {
+                sb.Append(", ");
+            }
         }
         //Se trata como un tipo basico o PairKeyValue
         else
@@ -699,6 +740,12 @@ public class SaverManager : EditorWindow
             Array indexedVariable = (Array)value;
 
             GetTypes(indexedVariable.GetValue(0), sb, ++index);
+
+        }
+        else if (value.GetType() == typeof(GameObject) || value.GetType().IsSubclassOf(typeof(ComponentBase)))
+        {
+
+            sb.Append($"type{index} = \"int\"");
 
         }
         //En caso de ser un basic value se escribe directamente su valor
