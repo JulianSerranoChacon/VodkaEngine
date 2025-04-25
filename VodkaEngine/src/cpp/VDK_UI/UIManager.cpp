@@ -77,7 +77,7 @@ VDK_API void UIManager::init(vdk_render::Window* win)
         slider->registerInOverlay(_overlay);
 
 
-        _overlay->show();*/
+        _overlay->show();//*/
     }
 }
 

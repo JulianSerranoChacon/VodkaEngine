@@ -34,15 +34,18 @@ VDK_API void VDK_Button::Prueba(const vdk_input::Action::ActionContext &context)
 {    
     if (std::get<bool>(context.pressed))
     {
+        /*
         auto callback = [this, context]() {
-            if(isMouseInBox(context.mouse.x,0 /*context.mouse.y*/))
+            if(isMouseInBox(context.mouse.x,0 //context.mouse.y
+            ))
             {
                 //vdk_debug::log("Coord Y: " + std::to_string(context.mouse.y));
                 vdk_debug::log("Coord X: " + std::to_string(context.mouse.x));
             };
         };
-        registerOnClickEnterCallback(callback);        
-    } else if(!std::get<bool>(context.pressed))
+        registerOnClickEnterCallback(callback);      //*/  
+    } else
+    if(!std::get<bool>(context.pressed))
     {
         OnClickEnter();
     }
