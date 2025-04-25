@@ -268,7 +268,6 @@ void EngineCore::loadFirstScene()
 
 	}
 	catch (vdk_Utils::VdkException& e) {
-		
 		throw;
 	}
 }
@@ -387,6 +386,18 @@ void EngineCore::freeModules()
 
 void EngineCore::freeScenes()
 {
+	log("deleting scenes about to be activated...");
+	for (auto& e : _toActiveScenes) 
+	{
+		log("deleting scene" + e->_name.value());
+		delete e;
+	}
+	log("deleting scenes about to be deactivated...");
+	for (auto& e : _toDesactiveScenes)
+	{
+		log("deleting scene" + e->_name.value());
+		delete e;
+	}
 
     log("deleting loaded scenes...");
     for (auto& e : _loadedScenes) {
@@ -464,6 +475,8 @@ void EngineCore::loadScene(const std::string& sceneName)
 	
 		//agregamos la escena como cargada
 		_loadedScenes.insert({ sceneName, scene });
+
+		
 	}
 	catch (vdk_Utils::VdkException& e) {
 
