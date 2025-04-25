@@ -123,7 +123,8 @@ void RenderObject::awake()
         _OgreEnt->setMaterialName(_materialName);
     else
         vdk_debug::warning("material no asignado, asignando material por defecto de la mesh");
-	_node->setVisible(getGameObject()->isActive() && getGameObject()->isActiveInHierarchy());
+
+	//_node->setVisible(getGameObject()->isActive() && getGameObject()->isActiveInHierarchy());
 
 }
 
