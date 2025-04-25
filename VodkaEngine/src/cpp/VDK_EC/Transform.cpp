@@ -203,10 +203,13 @@ void Transform::onDestroy()
 {
     if (getGameObject()->isAlive()) { //si esta vivo, solo desregistramos los hijos
 
-        for (auto t : _children)
-        {
-            derregisterChild(t->getGameObject());
+        
+        while (_children.size() > 0) {
+            auto t = _children.begin();
+            derregisterChild((*t)->getGameObject());
+
         }
+      
     }
     else { //si esta muerto, hacemos delete de los hijos
 
