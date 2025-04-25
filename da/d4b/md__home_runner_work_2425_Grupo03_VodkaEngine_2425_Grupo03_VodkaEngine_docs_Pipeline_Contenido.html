@@ -243,9 +243,10 @@ $(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo
 <p>El motor estará preparado para poder usar carga en “caliente” de los juegos, evitando la carga innecesaria de las .dll del motor entre varias ejecuciones del juego, recompilando solo el código del juego.</p>
 <p>Para la compilación automática , se subirán todos los archivos de código fuente tanto del motor como de las dependencias del motor al repositorio. El script se encargará de compilar primero todas las dependencias y después los módulos del motor, en sus correspondientes carpetas para dejar la configuración lista para el programador.</p>
 <h2><a class="anchor" id="autotoc_md85"></a>
-&lt;strong&gt;2.8-Creacion y cargado de Componentes&lt;/strong&gt;</h2>
+&lt;strong&gt;2.8-Creacion y cargado de Componentes (proyecto)&lt;/strong&gt;</h2>
 <p>En este punto vamos a ver como crear, guardar y cargar un componente en el motor de VodkaEngine.</p>
-<p>1º Creacion del componente</p>
+<h3><a class="anchor" id="autotoc_md86"></a>
+Creacion del componente</h3>
 <div class="fragment"><div class="line"><span class="preprocessor">#ifndef TEST_COMPONENT_H</span></div>
 <div class="line"><span class="preprocessor">#define TEST_COMPONENT_H</span></div>
 <div class="line"> </div>
@@ -253,7 +254,7 @@ $(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo
 <div class="line"> </div>
 <div class="line"><span class="keyword">class </span><a class="code hl_class" href="../../d6/d0b/classTestComponent.html">TestComponent</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a> {</div>
 <div class="line"> </div>
-<div class="line">    <span class="keywordtype">void</span> initSerializedFiels(std::unordered_map&lt;std::string, vd_EC::SerializedObject&gt;) <span class="keyword">const</span>&amp; map) <span class="keyword">override</span>;</div>
+<div class="line">    <span class="keywordtype">void</span> initSerializedFields(std::unordered_map&lt;std::string, vd_EC::SerializedObject&gt; <span class="keyword">const</span>&amp; map) <span class="keyword">override</span>;</div>
 <div class="line"> </div>
 <div class="line">    <span class="keywordtype">void</span> update() <span class="keyword">override</span>;</div>
 <div class="line">}</div>
@@ -286,7 +287,8 @@ $(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">new</span> T(*<span class="keyword">this</span>);</div>
 <div class="line">}</div>
 </div><!-- fragment --><p>La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.</p>
-<p>2º Declaracion en el bucle principal</p>
+<h3><a class="anchor" id="autotoc_md87"></a>
+Declaracion en el bucle principal</h3>
 <p>Una vez tienes tu componente montado debes registrarlo para el correcto funcionamiento.</p>
 <p>Para ello dentro de la clase BasicComponentsMain.cpp en el metodo registerEngineComponents() añade la siguiente linea de codigo con tu componente concreto.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> registerEngineComponents() {</div>
@@ -296,7 +298,8 @@ $(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo
 <div class="ttc" id="aclassvdk__EC_1_1ComponentFactory_html_af267b118397b0b92e4d95e013a72e23b"><div class="ttname"><a href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#af267b118397b0b92e4d95e013a72e23b">vdk_EC::ComponentFactory::getInstance</a></div><div class="ttdeci">static VDK_API ComponentFactory * getInstance()</div><div class="ttdoc">devuelve la instancia del singleton, si no hay, devuelve nullptr</div><div class="ttdef"><b>Definition:</b> ComponentFactory.cpp:13</div></div>
 </div><!-- fragment --><p>Es importante que no borres el registro del resto de componentes o fallaran. (Ese es el error que sale del gameObject, <a class="el" href="../../d6/d0b/classTestComponent.html">TestComponent</a> no estaba declarado ahi y por tanto aparecia ese error al no reconocerse el componente.)</p>
 <p><img src="../../img\errorFaltaDeRegistro.png" alt="alt text" class="inline"/></p>
-<p>3º 'Momentaneo' Harcodear el componente en la escena de prueba</p>
+<h3><a class="anchor" id="autotoc_md88"></a>
+'Momentaneo' Harcodear el componente en la escena de prueba</h3>
 <p>Ahora mismo no esta implementado el guardado de escenas, por lo tanto se debe harcodear la informacion del componente y las entidades en el fichero .lua. Para ello lo primero es entender cada uno de los campos del fichero:</p>
 <div class="fragment"><div class="line">Scene = {</div>
 <div class="line"> </div>
@@ -352,11 +355,11 @@ $(document).ready(function(){initNavTree('da/d4b/md__home_runner_work_2425_Grupo
 </div><!-- fragment --><p>Una vez entendemos el funcionamiento del fichero ya solo queda crear una nueva instancia y hardcodear los valores segun lo necesitemos. Una vez acabado este paso deberia funcionar perfectamente el cargado del componente establecido. Si no funcionase revisar la consola en busca de errores comunes (Fallo al escribir un nombre, tipo a castear no implementado en el casteo, ruta erronea del archivo, Componente no registrado...).</p>
 <p>Si no se es capaz de detectar el bug contactar con Adrian o Samuel en su defecto.</p>
 <p>Para mas informacion revisar el MyComponent en la clase EC_Main.h en donde esta declarado.</p>
-<h2><a class="anchor" id="autotoc_md86"></a>
-&lt;strong&gt;2.9-Creacion y cargado de Componentes&lt;/strong&gt;</h2>
+<h2><a class="anchor" id="autotoc_md89"></a>
+&lt;strong&gt;2.9-Creacion y cargado de Componentes (Unity)&lt;/strong&gt;</h2>
 <p>En este punto vamos a ver como declarar GameObjects y Componentes en Unity para la exportacion de su informacio en un archivo .lua.</p>
-<h2><a class="anchor" id="autotoc_md87"></a>
-Declaracion de GameObjects</h2>
+<h3><a class="anchor" id="autotoc_md90"></a>
+Declaracion de GameObjects</h3>
 <ul>
 <li>Nos creamos un GameObject en la scene de unity, dicho GameObject se le debe asignar el nombre por el que se le quiere guardar y asegurarse que la casilla de isActive este marcada o desmarcada segun como se desee.</li>
 </ul>
@@ -365,11 +368,11 @@ Declaracion de GameObjects</h2>
 <li>Despues a dicho GameObject se debe asignar el script <b>GameObjectInfo</b>. Dicho script cuenta con tres apartados los cuales seran asignados automaticamente, por lo que con asignarlo sera suficiente.</li>
 </ul>
 <p><img src="../../img\gameObjectInfo.png" alt="alt text" class="inline"/></p>
-<h2><a class="anchor" id="autotoc_md88"></a>
-Declaracion de Componentes</h2>
+<h3><a class="anchor" id="autotoc_md91"></a>
+Declaracion de Componentes</h3>
 <p>La declaracion de los componentes es compleja y presenta distintos apartados, por lo tanto vamos a dividir esta seccion en tres subsecciones: creacion de un componente, uso de un componente y variables de un componente.</p>
-<h2><a class="anchor" id="autotoc_md89"></a>
-Creacion de un Componente</h2>
+<h3><a class="anchor" id="autotoc_md92"></a>
+Creacion de un Componente</h3>
 <p>Primero que nada, cabe destacar que como usuario solo debes crear los componentes de funcionalidades propias que hayas creado. Todos los componentes internos del motor ya estan incluidos dentro del PlugIn.</p>
 <ul>
 <li>Para crear un componente primero crea un script con el siguiente nombre: VDK_{Nombre del componente}. Por ejemplo VDK_Transform.</li>
@@ -377,8 +380,8 @@ Creacion de un Componente</h2>
 </div><!-- fragment --></li>
 <li>Al heredar de ComponentBase el trato del nombre, id y isEnable del componente se hara automaticamente. Simplemente debes asegurarte de tener el componente activado o no segun como se desee. De la misma forma el nombre del componente debe estar construido como se indica anteriormente.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md90"></a>
-Variables de un Componente</h2>
+<h3><a class="anchor" id="autotoc_md93"></a>
+Variables de un Componente</h3>
 <p>El trato a las variables de inicializacion que puede tener un componente se divide en cuatro subgrupos. Independientemente de esto, hay varios puntos globales que deben tener todas la variables:</p>
 <ul>
 <li>El nombre con el que se declaren sera el nombre por que el que se debera buscar en el serializableObject al cargar la escena del archivo .lua.</li>
@@ -386,7 +389,7 @@ Variables de un Componente</h2>
 <li>Todas las variables deben ser declaradas como publicas.</li>
 <li>Hay una variable dentro de ComponentBase llamada Vdk_type, en ella se debe especificar el modulo en el que se encuentra el componente. Por defecto esta puesto vdk_basic_component.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md91"></a>
+<h3><a class="anchor" id="autotoc_md94"></a>
 Variables de Tipo Basico</h3>
 <ul>
 <li>Estas son las declaraciones mas simples, tan solo se escoge el tipo deseado y se hace una referencia a el en el script.</li>
@@ -402,7 +405,7 @@ Variables de Tipo Basico</h3>
 </ul>
 </li>
 </ul>
-<h3><a class="anchor" id="autotoc_md92"></a>
+<h3><a class="anchor" id="autotoc_md95"></a>
 Variables de Tipos Indexados (vector, list, stack...)</h3>
 <ul>
 <li>Estas variables tiene dos formatos, los unidimensionales y los multidimensionales.</li>
@@ -417,7 +420,7 @@ Variables de Tipos Indexados (vector, list, stack...)</h3>
 </ul>
 </li>
 </ul>
-<h3><a class="anchor" id="autotoc_md93"></a>
+<h3><a class="anchor" id="autotoc_md96"></a>
 Variables de Tipos Key/Value (map, unordered_map)</h3>
 <ul>
 <li>Para declarar una variable de este tipo se debera hacer uso de la clase SerializableDictionary, en la cual mediante templates se declarara el tipo de valor para las keys y el tipo de valor para las variables.</li>
@@ -435,7 +438,7 @@ Variables de Tipos Key/Value (map, unordered_map)</h3>
 </ul>
 </li>
 </ul>
-<h3><a class="anchor" id="autotoc_md94"></a>
+<h3><a class="anchor" id="autotoc_md97"></a>
 Variables de Tipos Struct</h3>
 <ul>
 <li>Para declarar una variable de este tipo simplemente dentro del componente debes declarar el struct y despues tener una instancia de este como una variable en dicho componente.</li>
@@ -454,7 +457,7 @@ Variables de Tipos Struct</h3>
 </ul>
 </li>
 </ul>
-<h3><a class="anchor" id="autotoc_md95"></a>
+<h3><a class="anchor" id="autotoc_md98"></a>
 Variables de Tipo Enum</h3>
 <ul>
 <li>Para declarar una variable de tipo enum, dentro de la propia clase se definira el enum, tras lo cual se hara una instancia publica con el valor especifico del enum que debera de tomar.</li>
@@ -475,7 +478,7 @@ Variables de Tipo Enum</h3>
 </ul>
 </li>
 </ul>
-<h3><a class="anchor" id="autotoc_md96"></a>
+<h3><a class="anchor" id="autotoc_md99"></a>
 Variables Referencia</h3>
 <ul>
 <li>Las variables referencia solo pueden ser para GameObjects o Componentes que hereden de ComponentBase, no pudiendo tener referencias de ningun otro tipo.</li>
@@ -488,19 +491,19 @@ Variables Referencia</h3>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md97"></a>
-Uso de un componente</h2>
+<h3><a class="anchor" id="autotoc_md100"></a>
+Uso de un componente</h3>
 <ul>
 <li>Para usar un componente simplemente ubicalo en la seccion de scripts. Una vez ubicado solamente tienes que arrastrarlo al GameObject especifico y ya estara listo.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md98"></a>
-Guardado de Prefabs</h2>
+<h2><a class="anchor" id="autotoc_md101"></a>
+2.10 Guardado de Prefabs</h2>
 <ul>
 <li>Para que un prefab del proyecto sea almacenado dentro del respectivo prefabs.lua sera necesario tener la declaracion del prefab dentro de una carpeta llamada <b>Prefabs</b> obligatoriamente.</li>
 <li>Dentro de dicha carpeta se pueden generar las subcarpetas y organizacion que se desee. Además cualquiero otro elemento dentro de dicha carpeta que no sea un prefab sera totalmente ignorado en el archivo de guardado.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md99"></a>
-Cómo exportar de Blender a Ogre</h2>
+<h2><a class="anchor" id="autotoc_md102"></a>
+2.11 Cómo exportar de Blender a Ogre</h2>
 <ul>
 <li>1- Primero bajarse el siguiente repo de github: <a href="https://github.com/OGRECave/blender2ogre">https://github.com/OGRECave/blender2ogre</a></li>
 <li>2- Coger la carpeta io_ogre del repo y ponerla en el directorio de tu instalación de <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a> en <code>/scripts/addons_core</code></li>
@@ -509,21 +512,21 @@ Cómo exportar de Blender a Ogre</h2>
 <li>5- Ahora queda exportar, importante notar que si son varios meshes exportará como varios meshes por lo que se debe hacer varios CTRL-J para unirlo todo a un solo mesh antes.Al hacer CTRL-J es importante que compartan nombre de UV MAP, sino se rompen los UV de textura y salen mal, se puede comprobar el nombre en la sección UV maps en el símbolo del triangulo verde al seleccionar objeto. Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre.</li>
 <li>6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md100"></a>
-Cómo exportar de Unity a Ogre</h2>
+<h2><a class="anchor" id="autotoc_md103"></a>
+2.12 Cómo exportar de Unity a Ogre</h2>
 <ul>
 <li>1- En el package manager de unity bajarse el paquete <code>fbx exporter</code></li>
 <li>2- Meter todo el modelo en un GameObject padre, hacer doble clic en él y darle a export as fbx. En el ajuste de <code>export format</code> poner binary en vez de ascii.</li>
 <li>3- Arrastrar el fbx a blender y hacer el mismo procedimiento que arriba.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md101"></a>
-Como gestionar el input</h2>
+<h2><a class="anchor" id="autotoc_md104"></a>
+2.13 Como gestionar el input</h2>
 <p>La gestion del input necesita que se definan una serie de acciones que representaran cosas como <em>saltar</em>, <em>moverse</em>, <em>mirar</em>. Una vez creadas las acciones se tienen que asociar a los inputs que haran que sus datos varien. Por ultimo se debe conectar a las acciones funciones atraves de las cuales procesaremos el estado de una accion.</p>
 <blockquote class="doxtable">
 <p>&zwj;Toda la gestion de las acciones se realiza buscando las acciones por su nombre, por lo que es importante no cometer errores de escritura </p>
 </blockquote>
-<h2><a class="anchor" id="autotoc_md102"></a>
-Registro de aciones y asociacion a botones</h2>
+<h3><a class="anchor" id="autotoc_md105"></a>
+Registro de aciones y asociacion a botones</h3>
 <div class="fragment"><div class="line"><span class="comment">//Por ahora se hara la creacion y enlazado con botones en el resgister components</span></div>
 <div class="line"><span class="comment">//Idealmente se dara soporte para cargar los mapas de un fichero</span></div>
 <div class="line"><span class="keywordtype">void</span> registerComponents()</div>
@@ -566,8 +569,8 @@ Registro de aciones y asociacion a botones</h2>
 </div><!-- fragment --><blockquote class="doxtable">
 <p>&zwj;Se recomienda Mirar las opciones de cada tipo de binding </p>
 </blockquote>
-<h2><a class="anchor" id="autotoc_md103"></a>
-Suscripcion a acciones</h2>
+<h3><a class="anchor" id="autotoc_md106"></a>
+Suscripcion a acciones</h3>
 <p>Las acciones solo se asociaran con funciones que sean de al forma <code>void (const ActionContext &amp;)</code> para poder informar del estado de la accion. Para ello se empleara una macro para realizar la suscripcion a esa accion y la desuscripcion en los metodos <code>onEnable</code> y <code>onDisable</code> de los componentes</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> MyClass::onEnable()</div>
 <div class="line">{</div>
@@ -587,14 +590,14 @@ Suscripcion a acciones</h2>
 </div><!-- fragment --><blockquote class="doxtable">
 <p>&zwj;Es importante que la suscripcion y la desuscripcion se realicen sobre la misma funcion con el mismo nombre de accion </p>
 </blockquote>
-<h2><a class="anchor" id="autotoc_md104"></a>
-Exportar escena y prefabs de Unity a lua para escenas de testing</h2>
+<h2><a class="anchor" id="autotoc_md107"></a>
+2.14 Exportar escena y prefabs de Unity a lua para escenas de testing</h2>
 <p>Desde Unity, con la escena abierta. En la barra de acciones superior, hacer click en VodkaEngine - Exportar escena a Lua</p>
 <p><img src="../../image.png" alt="alt text" class="inline"/></p>
 <p>Hacer click en Generar.</p>
 <p>Para probar la escena, cambiar de carpeta a build/Assets/scenes y cambiarle el nombre.</p>
 <p>En la carpeta build, abre vdk_engine.cfg y cambia el valor del parametro <code>firstSceneName:</code> al nombre de la escena de prueba que has creado.</p>
-<h1><a class="anchor" id="autotoc_md105"></a>
+<h1><a class="anchor" id="autotoc_md108"></a>
 &lt;strong&gt;3-Deployment&lt;/strong&gt;</h1>
 <p>Platform-Specific Builds: Windows.</p>
 <p>Version Control: Git</p>
@@ -605,7 +608,7 @@ Exportar escena y prefabs de Unity a lua para escenas de testing</h2>
 <p>Dependencias de sonido: <a class="el" href="../../d9/dc6/namespaceFMOD.html">FMOD</a></p>
 <p>Project Management: GitHub Proyects, Discord.</p>
 <p>Documentación: Doxygen (Automatizada através de github actions)</p>
-<h1><a class="anchor" id="autotoc_md106"></a>
+<h1><a class="anchor" id="autotoc_md109"></a>
 &lt;strong&gt;4-Modulo gameTest&lt;/strong&gt;</h1>
 <p>El modulo gameTest es un modulo provisional para agilizar y facilitar el testeo del motor en la propia solucion de VS del motor.</p>
 <p>En este modulo estarán todos los componentes de testeo que necesiten usar todas las ramas, con lo cual no debería haber conflictos ya que cada rama tiene sus clases que tienen nombres distintos.</p>
