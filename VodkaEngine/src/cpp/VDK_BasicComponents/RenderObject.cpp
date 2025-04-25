@@ -34,7 +34,7 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
         _meshName = getValue<std::string>(map, "mesh");
 
         auto iterator = map.find("material");
-        if (iterator != map.end() && iterator->second.getCastedBasicValue<std::string>() != "")
+        if (iterator != map.end())
         {
             _materialName = iterator->second.getCastedBasicValue<std::string>();
         }
@@ -119,7 +119,10 @@ void RenderObject::awake()
             vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
 
-    _OgreEnt->setMaterialName(_materialName);
+    if (_materialName != "")
+        _OgreEnt->setMaterialName(_materialName);
+    else
+        vdk_debug::warning("material no asignado, asignando material por defecto de la mesh");
 	_node->setVisible(getGameObject()->isActive() && getGameObject()->isActiveInHierarchy());
 
 }
