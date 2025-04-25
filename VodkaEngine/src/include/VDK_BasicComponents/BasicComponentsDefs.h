@@ -1,7 +1,13 @@
 #pragma once
 
+namespace vdk_EC
+{
+class vdk_EC::GameObject;
+class vdk_EC::Transform;
+}
+
 namespace vdk_physics {
-	
+class RigidBody;
 	/**
 	 * @brief Datos que recibiran los componentes cuando su collider colisione con otro
 	 */

@@ -57,4 +57,7 @@ void registerComponents()
     input->addAction(vdk_input::Action::eActionType::BUTTON, "ChangeScene");
     input->bindAction(SDL_SCANCODE_C, "ChangeScene");
 
+    //test raycast
+    input->addAction(vdk_input::Action::eActionType::BUTTON, "Raycast");
+    input->bindAction(SDL_SCANCODE_R, "Raycast");
 }
