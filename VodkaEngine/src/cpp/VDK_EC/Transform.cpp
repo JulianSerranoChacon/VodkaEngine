@@ -2,6 +2,7 @@
 #include "GameObject.h"
 #include "Scene.h"
 #include <cmath>
+#include "../VDK_Debug/DebugMain.h"
 
 namespace vdk_EC
 {
@@ -156,7 +157,13 @@ void Transform::addChild(GameObject *g)
 
             _children.push_back(t);
         }
+        else
+        {
+            vdk_debug::warning("Transform::addChild, the transform in this object is not valid. Check wheater it exists, is already a child, or is trying to adopt itself");
+        }
     }
+    else
+		vdk_debug::warning("Transform::addChild, Trying to add a null gameobject as child");
 }
 
   bool Transform::derregisterChild(GameObject *g)
