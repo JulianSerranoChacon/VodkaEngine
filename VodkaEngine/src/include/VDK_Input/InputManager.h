@@ -164,6 +164,28 @@ public:
      */
     VDK_API inline float getMouseSense() { return _mouseSenese; }
 
+    /**
+     * @brief Establece el valor que tendra la sensibilidad del raton
+     * @param sennse Sensiblidad del raton
+     * @return 
+     */
+    VDK_API inline void setMouseSense(float sennse) { _mouseSenese; }
+
+    /**
+    * @brief Controla si se muestra el raton y si se bloquea el movimiento del cursor en pantalla
+    *
+    * Estas funciones son ideales para cambiar de modo juego a UI entre otras muchas funcionalidades
+    * @param lock
+    * @return
+    */
+    VDK_API void lockMouse(bool lock);
+
+    /**
+     * @brief Devuelve si el raton esta bloqueado en pantalla
+     * @return Estado del raton (bloqueado o no bloqueado)
+     */
+    VDK_API bool isMouseLocked() { return _mouseLocked; }
+
 private:
 
 
@@ -230,6 +252,8 @@ private:
 
 
     float _mouseSenese = 50.0;
+
+    bool _mouseLocked = false;
 
     //CLASES FRIEND
 

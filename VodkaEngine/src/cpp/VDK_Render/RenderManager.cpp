@@ -220,16 +220,6 @@ VDK_API void RenderManager::renderFrame()
 	}
 }
 
-VDK_API bool RenderManager::toggleLockMouse()
-{
-	lockedMouse = !lockedMouse;
-
-	SDL_ShowCursor( lockedMouse ? SDL_DISABLE : SDL_ENABLE );
-	SDL_SetRelativeMouseMode( lockedMouse ? SDL_TRUE : SDL_FALSE );
-
-	return lockedMouse;
-}
-
 VDK_API void RenderManager::initResourceGroups()
 {
 

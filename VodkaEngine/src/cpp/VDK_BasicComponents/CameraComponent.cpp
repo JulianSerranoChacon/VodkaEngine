@@ -49,11 +49,6 @@ void CameraComponent::changeFov(int newFov)
     _cam->setFOVy(Ogre::Degree(newFov));
 }
 
-bool CameraComponent::toggleLockMouse()
-{
-    return vdk_render::RenderManager::getInstance()->toggleLockMouse();
-}
-
 void CameraComponent::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
