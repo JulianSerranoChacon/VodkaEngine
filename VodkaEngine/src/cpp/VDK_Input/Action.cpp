@@ -1,6 +1,7 @@
 #include "Action.h"
 #include <algorithm>
 #include "DebugMain.h"
+#include "InputManager.h"
 
 vdk_input::Action::Action(eActionType type, std::string actionName)
 {
@@ -187,12 +188,19 @@ void vdk_input::Action::processMouseMotion(SDL_MouseMotionEvent &ev)
     switch(_status.type)
     {
         case vdk_input::Action::eActionType::VALUE:
-        case vdk_input::Action::eActionType::AXIS:
+        case vdk_input::Action::eActionType::AXIS: {
+
             _status.mouse.x = ev.x;
             _status.mouse.y = ev.y;
-            _status.mouse.relX = ev.xrel;
-            _status.mouse.relY = ev.yrel;
+            _status.mouse.relX = ev.xrel*5.0 / vdk_input::InputManager::getInstance()->getWindowWidth();
+            _status.mouse.relY = ev.yrel*5.0 / vdk_input::InputManager::getInstance()->getWindowHeith();
+            _status.mouse.relX = std::clamp(_status.mouse.relX, -1.0f, 1.0f);
+            _status.mouse.relY = std::clamp(_status.mouse.relY, -1.0f, 1.0f);
+            StickStatus& stick = std::get<vdk_input::Action::StickStatus>(_status.stick);
+            stick.x = _status.mouse.relX;
+            stick.y = _status.mouse.relY;
             break;
+        }
         default:
             break;
     }

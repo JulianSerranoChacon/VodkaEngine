@@ -17,11 +17,13 @@ void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC:
 void TestComponent::onEnable()
 {
     bindInputActionToFunc("Raycast", &TestComponent::testRaycast, this);
+    bindInputActionToFunc("Look", &TestComponent::getAction, this);
 }
 
 void TestComponent::onDisable()
 {
     unbindInputActionToFunc("Raycast", &TestComponent::testRaycast, this);
+    unbindInputActionToFunc("Look", &TestComponent::getAction, this);
 }
 
 void TestComponent::update()
@@ -45,5 +47,7 @@ void TestComponent::testRaycast(const vdk_input::Action::ActionContext& context)
 
 void TestComponent::getAction(const vdk_input::Action::ActionContext& context)
 {
+    auto s = std::get<vdk_input::Action::StickStatus>(context.stick);
 
+    vdk_debug::log(std::to_string(s.x)+ " "+ std::to_string(s.y));
 }

@@ -253,4 +253,14 @@ VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Sc
     }
 }
 
+VDK_API int vdk_input::InputManager::getWindowHeith()
+{
+    return _currentWindow->_winInfo.height;
+}
+
+VDK_API int vdk_input::InputManager::getWindowWidth()
+{
+    return _currentWindow->_winInfo.width;
+}
+
 

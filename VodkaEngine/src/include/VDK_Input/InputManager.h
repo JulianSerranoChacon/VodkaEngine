@@ -146,6 +146,10 @@ public:
     VDK_API void setKeyAxis(const std::string & name,SDL_Scancode up, SDL_Scancode down,
                                                SDL_Scancode left, SDL_Scancode right);
 
+    VDK_API int getWindowHeith();
+
+    VDK_API int getWindowWidth();
+
 private:
 
 
