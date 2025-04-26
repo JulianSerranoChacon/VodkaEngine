@@ -128,13 +128,11 @@ void RenderObject::awake()
 
 void RenderObject::onEnable()
 {
-	vdk_debug::log("estoy activado:" + _meshName);
     _node->setVisible(true);
 }
 
 void RenderObject::onDisable()
 {
-	vdk_debug::log("estoy desactivado:" + _meshName);
     _node->setVisible(false);
 }
 
