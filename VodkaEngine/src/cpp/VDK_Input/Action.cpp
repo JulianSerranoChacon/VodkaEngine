@@ -199,7 +199,7 @@ void vdk_input::Action::processMouseMotion(SDL_MouseMotionEvent &ev)
                 vdk_input::InputManager::getInstance()->getMouseSense() / 
                 vdk_input::InputManager::getInstance()->getWindowHeith();
             _status.mouse.relX = std::clamp(_status.mouse.relX, -1.0f, 1.0f);
-            _status.mouse.relY = std::clamp(_status.mouse.relY, -1.0f, 1.0f);
+            _status.mouse.relY = std::clamp(_status.mouse.relY, -1.0f, 1.0f)*-1;
             StickStatus& stick = std::get<vdk_input::Action::StickStatus>(_status.stick);
             stick.x = _status.mouse.relX;
             stick.y = _status.mouse.relY;
