@@ -1,6 +1,6 @@
 #pragma once
-#ifndef UI_SLIDER_WRAPPER_H
-#define UI_SLIDER_WRAPPER_H
+#ifndef UI_SLIDER
+#define UI_SLIDER
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
@@ -9,8 +9,14 @@
 #endif
 
 #include "VDK_EC/Component.h"
-#include "../VDK_UI/UIManager.h"
-#include "../VDK_UI/VDK_Slider.h"
+//#include "../VDK_UI/UIManager.h"
+//#include "../VDK_UI/VDK_Slider.h"
+
+namespace vdk_UI {
+	class VDK_Slider;
+	class UIManager;
+}
+
 
 
 namespace vdk_basic_components

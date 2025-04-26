@@ -37,11 +37,10 @@ VDK_API void UIManager::init(vdk_render::Window* win)
         Ogre::SceneManager *sceneManager;
         sceneManager = root->getSceneManager("SceneManagerInstance1"); //SceneManger de Ogre
         sceneManager->addRenderQueueListener(_overlaySystem);*/
-
+        _overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
 
         //Para probar
-        /*
-        _overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
+        /*        
 
         VDK_Panel* panel;
         panel = new VDK_Panel("panel");
@@ -100,6 +99,7 @@ VDK_API VDK_Panel *UIManager::createPanel(std::string name)
     VDK_Panel *panel;
     panel = new VDK_Panel(name);
     _mPanels.push_back(panel);
+    panel->registerInOverlay(_overlay);
     return panel;
 }
 
@@ -109,6 +109,7 @@ VDK_API VDK_Label *UIManager::createLabel(std::string name, std::string mssg, st
     
     label = new VDK_Label(name,mssg,font);
     _mLabels.push_back(label);
+    //label->registerInOverlay(_overlay);
     return label;
 }
 
@@ -118,6 +119,7 @@ VDK_API VDK_Button *UIManager::createButton(std::string name, std::string text,
     VDK_Button *button;
     button = new VDK_Button(name, text);
     _mButtons.push_back(button);
+    button->registerInOverlay(_overlay);
     return button;
 }
 
@@ -127,6 +129,7 @@ VDK_API VDK_Slider *UIManager::createSlider(std::string name, float value, float
     VDK_Slider *slider;
     slider = new VDK_Slider(name, value, minValue, maxValue);
     _mSliders.push_back(slider);
+    slider->registerInOverlay(_overlay);
     return slider;
 }
 

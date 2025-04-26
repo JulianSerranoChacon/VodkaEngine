@@ -1,5 +1,8 @@
 #include "ButtonComponent.h"
 
+#include "../VDK_UI/UIManager.h"
+#include "../VDK_UI/VDK_Button.h"
+
 vdk_basic_components::ButtonComponent::ButtonComponent(const ButtonComponent& other)
 {
 	_posX = other._posX;

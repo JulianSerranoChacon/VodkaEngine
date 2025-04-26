@@ -1,4 +1,6 @@
 #include "ImageComponent.h"
+#include "../VDK_UI/UIManager.h"
+#include "../VDK_UI/VDK_Panel.h"
 
 vdk_basic_components::ImageComponent::ImageComponent(const ImageComponent& other)
 {

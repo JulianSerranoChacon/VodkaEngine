@@ -1,6 +1,6 @@
 #pragma once
-#ifndef UI_BUTTON_WRAPPER_H
-#define UI_BUTTON_WRAPPER_H
+#ifndef UI_BUTTON
+#define UI_BUTTON
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
@@ -9,9 +9,13 @@
 #endif
 
 #include "VDK_EC/Component.h"
-#include "../VDK_UI/UIManager.h"
-#include "../VDK_UI/VDK_Button.h"
+//#include "../VDK_UI/UIManager.h"
+//#include "../VDK_UI/VDK_Button.h"
 
+namespace vdk_UI {
+	class VDK_Button;
+	class UIManager;
+}
 
 namespace vdk_basic_components
 {
