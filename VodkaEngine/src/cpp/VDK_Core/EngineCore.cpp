@@ -90,10 +90,11 @@ void EngineCore::loadGame()
 	catch (vdk_Utils::VdkException& e) {
 		std::string f =e.getLocation().file_name();
 		auto l = e.getLocation().line();
+		std::string msg = e.what();
 
 		freeGame();
 		freeEngine();
-		throw vdk_Utils::FatalVdkError((f + " (" + std::to_string(l) + ") "+ e.what()).c_str());
+		throw vdk_Utils::FatalVdkError((f + " (" + std::to_string(l) + ") "+ msg).c_str());
 	}
 }
 
