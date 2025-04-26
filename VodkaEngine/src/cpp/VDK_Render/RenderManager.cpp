@@ -26,6 +26,7 @@
 #include "VDK_Utils/VdkException.h"
 #include "OgrePlugin.h"
 #include "OgreGpuProgramManager.h"
+#include "OgreLogManager.h"
 
 namespace vdk_render
 {
@@ -87,7 +88,8 @@ void RenderManager::initRender()
 {
 	try
 	{
-
+		new Ogre::LogManager();
+		Ogre::LogManager::getSingleton().createLog("ogre_log.txt", true, false, false);
 		Ogre::NameValuePairList params;
 
 		_root = new Ogre::Root( "Assets/plugins.cfg" );
@@ -201,6 +203,8 @@ void RenderManager::freeRender()
 		delete _root;
 		_root = nullptr;
 	}
+	//Ogre::LogManager::getSingleton().destroyLog("ogre_log.txt");
+	delete Ogre::LogManager::getSingletonPtr();
 }
 
 
