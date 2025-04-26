@@ -66,9 +66,11 @@ void RenderObject::update()
         
         // al parecer pasandole a pelo peta, asi no peta
         Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
+		_node->setScale(scaleVec.x, scaleVec.y, scaleVec.z);
         
         //settear la rotacion
         Ogre::Quaternion rotationQuat = vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation());
+		_node->setOrientation(rotationQuat);
         
     }
 
