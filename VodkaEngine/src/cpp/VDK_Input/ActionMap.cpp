@@ -137,6 +137,9 @@ void vdk_input::ActionMap::updateMouseMotion(SDL_Event &ev)
     {
         (*a).second._toUpdate = true;
         (*a).second.processMouseMotion(ev.motion);
+        auto& stick = std::get<vdk_input::Action::StickStatus>((*a).second._status.stick);
+        stick.x = 0;
+        stick.y = 0;
     }
 }
 

@@ -229,7 +229,7 @@ private:
     vdk_render::Window *_currentWindow;
 
 
-    float _mouseSenese = 20.0;
+    float _mouseSenese = 50.0;
 
     //CLASES FRIEND
 
