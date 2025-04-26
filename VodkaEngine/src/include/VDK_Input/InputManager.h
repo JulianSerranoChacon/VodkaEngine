@@ -145,10 +145,24 @@ public:
      */
     VDK_API void setKeyAxis(const std::string & name,SDL_Scancode up, SDL_Scancode down,
                                                SDL_Scancode left, SDL_Scancode right);
-
+    /**
+     * @brief Devuelve la altura de la ventana
+     * @return Altura de la ventana
+     */
     VDK_API int getWindowHeith();
 
+
+    /**
+     * @brief Devuelve el ancho de la ventana
+     * @return Ancho de la ventana
+     */
     VDK_API int getWindowWidth();
+
+    /**
+     * @brief Devuelve el valor de la sensiblidad del raton
+     * @return Devuelve el valor de la sensibilidad del raton
+     */
+    VDK_API inline float getMouseSense() { return _mouseSenese; }
 
 private:
 
@@ -214,6 +228,8 @@ private:
      */
     vdk_render::Window *_currentWindow;
 
+
+    float _mouseSenese = 20.0;
 
     //CLASES FRIEND
 
