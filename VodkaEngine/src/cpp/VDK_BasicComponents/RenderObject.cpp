@@ -103,10 +103,6 @@ void RenderObject::awake()
 
         _transform = getGameObject()->getComponent<vdk_EC::Transform>();
         assert(_transform && "Los render Object deben tener transform");
-        if (_transform == nullptr)
-        {
-            // lanzar excepcion o algo por favor
-        }
 
 
         Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
@@ -119,10 +115,10 @@ void RenderObject::awake()
             vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
 
-    if (_materialName != "")
+    if (Ogre::MaterialManager::getSingleton().resourceExists(_materialName))
         _OgreEnt->setMaterialName(_materialName);
     else
-        vdk_debug::warning("material no asignado, asignando material por defecto de la mesh");
+        vdk_debug::warning("material no asignado/encontrado, asignando material por defecto de la mesh");
 
 	//_node->setVisible(getGameObject()->isActive() && getGameObject()->isActiveInHierarchy());
 
@@ -130,6 +126,7 @@ void RenderObject::awake()
 
 void RenderObject::onEnable()
 {
+	vdk_debug::log("estoy activado:" + _meshName);
     _node->setVisible(true);
 }
 
