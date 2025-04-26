@@ -1,8 +1,8 @@
 var NAVTREEINDEX1 =
 {
 "d4/dc8/group__Fisica.html#gaf20cb6815a1f74762fab2a3a6e9338c8":[3,0,71],
-"d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a":[3,0,99],
 "d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a":[3,0,98],
+"d4/dc8/group__Fisica.html#gaf3cabaef3b10d2fe494fae252330b17a":[3,0,99],
 "d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585":[3,0,17],
 "d4/dc8/group__Fisica.html#gafb417c8ad378fdffaa1b6e280152b9a7":[3,0,87],
 "d4/dc8/group__Fisica.html#gafef8b7da544981c7ab87ef2bf4cf30f7":[3,0,20],
@@ -173,9 +173,11 @@ var NAVTREEINDEX1 =
 "da/d0a/classvdk__input_1_1InputManager.html#a60fe5971d01250e9200e40337990ac94":[5,0,3,2,2],
 "da/d0a/classvdk__input_1_1InputManager.html#aa0ffda62001a5f9b18a9ba988b5a08fb":[5,0,3,2,5],
 "da/d0a/classvdk__input_1_1InputManager.html#aaca81bb89a566c857472822060188ae2":[5,0,3,2,7],
-"da/d0a/classvdk__input_1_1InputManager.html#aadedd535e630e6281c11376ffbc6dbd2":[5,0,3,2,10],
+"da/d0a/classvdk__input_1_1InputManager.html#aadedd535e630e6281c11376ffbc6dbd2":[5,0,3,2,12],
 "da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271":[5,0,3,2,4],
-"da/d0a/classvdk__input_1_1InputManager.html#acc24738c9a4ae2036813e213430266c8":[5,0,3,2,9],
+"da/d0a/classvdk__input_1_1InputManager.html#ab9fafe6a201e5708866c33bbdc9b65ab":[5,0,3,2,9],
+"da/d0a/classvdk__input_1_1InputManager.html#aca5ceb2866e91da574210e51f3cfd8c0":[5,0,3,2,10],
+"da/d0a/classvdk__input_1_1InputManager.html#acc24738c9a4ae2036813e213430266c8":[5,0,3,2,11],
 "da/d0a/classvdk__input_1_1InputManager.html#aeda61530565721a16a5c90c474a7ae81":[5,0,3,2,0],
 "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html":[2],
 "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md100":[2,1,9,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "db/d3d/structvdk__scene__loader_1_1ComponentData.html#a7441ef0865bcb3db9b8064dd7375c1ea":[5,0,7,0,1],
 "db/d3d/structvdk__scene__loader_1_1ComponentData.html#a7a53726c8d2e28a1e948ed39b24ed607":[5,0,7,0,0],
 "db/d3d/structvdk__scene__loader_1_1ComponentData.html#aa78f97bb824f2b931ddc26bcf51344fa":[5,0,7,0,3],
-"db/d5e/classSinbadTestDance.html":[5,0,15],
-"db/d5e/classSinbadTestDance.html#a2992e4007d8d98088d435881998a51b6":[5,0,15,1],
-"db/d5e/classSinbadTestDance.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,15,0]
+"db/d5e/classSinbadTestDance.html":[5,0,15]
 };
