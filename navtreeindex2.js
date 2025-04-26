@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"db/d5e/classSinbadTestDance.html":[5,0,15],
 "db/d5e/classSinbadTestDance.html#a2992e4007d8d98088d435881998a51b6":[5,0,15,1],
 "db/d5e/classSinbadTestDance.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,15,0],
 "db/d8e/classvdk__input_1_1Action.html":[5,0,3,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "functions_x.html":[5,2,0,23],
 "functions_y.html":[5,2,0,24],
 "functions_~.html":[5,2,0,25],
-"hierarchy.html":[5,1],
-"index.html":[]
+"hierarchy.html":[5,1]
 };
