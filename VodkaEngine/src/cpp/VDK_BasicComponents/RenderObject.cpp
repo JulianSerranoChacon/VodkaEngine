@@ -63,16 +63,16 @@ void RenderObject::update()
     {
 		Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
 		_node->setPosition(posVec.x, posVec.y, posVec.z);
-		vdk_debug::log("actualizando posicion de la malla: " + _meshName);
-		vdk_debug::log("posicion: " + std::to_string(posVec.x) + " " + std::to_string(posVec.y) + " " + std::to_string(posVec.z));
         
         // al parecer pasandole a pelo peta, asi no peta
         Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
         _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);
+		vdk_debug::log("scale: " + std::to_string(scaleVec.x) + " " + std::to_string(scaleVec.y) + " " + std::to_string(scaleVec.z));
         
         //settear la rotacion
         Ogre::Quaternion rotationQuat = vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation());
         _node->setOrientation(rotationQuat);
+		vdk_debug::log("rotacion: " + std::to_string(rotationQuat.x) + " " + std::to_string(rotationQuat.y) + " " + std::to_string(rotationQuat.z) + " " + std::to_string(rotationQuat.w));
     }
 
     double deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
