@@ -88,10 +88,12 @@ void EngineCore::loadGame()
 		loadFirstScene();
 	}
 	catch (vdk_Utils::VdkException& e) {
-		auto location = e.getLocation();
+		std::string f =e.getLocation().file_name();
+		auto l = e.getLocation().line();
+
 		freeGame();
 		freeEngine();
-		throw vdk_Utils::FatalVdkError( e.what(), location );
+		throw vdk_Utils::FatalVdkError((f + " (" + std::to_string(l) + ") "+ e.what()).c_str());
 	}
 }
 
