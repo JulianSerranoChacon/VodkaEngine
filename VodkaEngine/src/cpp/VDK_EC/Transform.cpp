@@ -10,7 +10,10 @@ VDK_API vdk_Utils::Vektor3 Transform::getAbsolutePosition()
 {
     if(_parent != nullptr)
     {
-        return (_position + _parent->getAbsolutePosition()); 
+		vdk_Utils::Vektor3 ps = _parent->getAbsoluteScale();
+        vdk_Utils::Vektor3 scaled_position = vdk_Utils::Vektor3(_position.getX()*ps.getX(), _position.getY()*ps.getY(), _position.getZ()*ps.getZ());
+
+        return (_parent->getAbsolutePosition() + (_parent->getAbsoluteRotation() * scaled_position));
     }
 
     return _position;
@@ -20,7 +23,7 @@ VDK_API void Transform::setAbsolutePosition(const vdk_Utils::Vektor3 &p)
 {
     if(_parent != nullptr)
     {
-        _position = p - _parent->getAbsolutePosition();
+		_position = _parent->getAbsoluteRotation().inverse() * (p - _parent->getAbsolutePosition());
 
     } else
         _position = p;
