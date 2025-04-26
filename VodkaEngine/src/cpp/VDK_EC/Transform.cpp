@@ -30,7 +30,8 @@ VDK_API vdk_Utils::Vektor3 Transform::getAbsoluteScale()
 {
     if(_parent != nullptr)
     {
-        return _scale * _parent->getAbsoluteScale();
+		vdk_Utils::Vektor3 sp = _parent->getAbsoluteScale();
+        return vdk_Utils::Vektor3(_scale.getX()*sp.getX(), _scale.getY()*sp.getY(), _scale.getZ()*sp.getZ());
     }
     return _scale;
 }
