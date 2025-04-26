@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"db/d3d/structvdk__scene__loader_1_1ComponentData.html#a7a53726c8d2e28a1e948ed39b24ed607":[5,0,7,0,0],
+"db/d3d/structvdk__scene__loader_1_1ComponentData.html#aa78f97bb824f2b931ddc26bcf51344fa":[5,0,7,0,3],
 "db/d5e/classSinbadTestDance.html":[5,0,15],
 "db/d5e/classSinbadTestDance.html#a2992e4007d8d98088d435881998a51b6":[5,0,15,1],
 "db/d5e/classSinbadTestDance.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,15,0],
@@ -83,7 +85,6 @@ var NAVTREEINDEX2 =
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html#ae30cd4286e9369eae7d08f27dd9a911c":[5,0,7,2,4],
 "dd/d2d/namespacevdk__physics.html":[3,0,2],
 "dd/d7b/classvdk__render_1_1RenderManager.html":[5,0,6,0],
-"dd/d7b/classvdk__render_1_1RenderManager.html#a1db306a6d72dc00ad3eda49db8adfe7b":[5,0,6,0,7],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a":[5,0,6,0,2],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a450443b645664eb94d572ecb1ce55259":[5,0,6,0,0],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a54dd57df982263330a9a0bd714d77e1f":[5,0,6,0,6],
@@ -91,7 +92,7 @@ var NAVTREEINDEX2 =
 "dd/d7b/classvdk__render_1_1RenderManager.html#a98db81ad72523b934354a99b8865cf17":[5,0,6,0,4],
 "dd/d7b/classvdk__render_1_1RenderManager.html#aa436e8fb61f460b95f60df6af92155ba":[5,0,6,0,5],
 "dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d":[5,0,6,0,3],
-"dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63":[5,0,6,0,8],
+"dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63":[5,0,6,0,7],
 "dd/d7f/structvdk__basic__components_1_1RectLightParams.html":[5,0,0,5],
 "dd/d7f/structvdk__basic__components_1_1RectLightParams.html#a48083b65ac9a863566dc3e3fff09a5b4":[5,0,0,5,0],
 "dd/d7f/structvdk__basic__components_1_1RectLightParams.html#ae426f00e82704fa09578f5446e22d915":[5,0,0,5,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "functions_w.html":[5,2,0,22],
 "functions_x.html":[5,2,0,23],
 "functions_y.html":[5,2,0,24],
-"functions_~.html":[5,2,0,25],
-"hierarchy.html":[5,1]
+"functions_~.html":[5,2,0,25]
 };

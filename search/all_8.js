@@ -15,6 +15,7 @@ var searchData=
   ['isbasictype_12',['isBasicType',['../db/dd4/classvdk__EC_1_1SerializedObject.html#afaaeac2aa76c43e84e78b65e766596c6',1,'vdk_EC::SerializedObject']]],
   ['isenable_13',['isEnable',['../db/d3d/structvdk__scene__loader_1_1ComponentData.html#aa78f97bb824f2b931ddc26bcf51344fa',1,'vdk_scene_loader::ComponentData']]],
   ['isenabled_14',['isEnabled',['../d1/d2e/classvdk__EC_1_1Component.html#aa940ae71a59e8e2887d159c4f090747d',1,'vdk_EC::Component']]],
-  ['istrigger_15',['isTrigger',['../d4/dc8/group__Fisica.html#ga19ef140379eb9e7a2275e6d8948c1f27',1,'vdk_physics::Collider']]],
-  ['isvalid_16',['isValid',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a5bc2a781be2586924afce4e4a4ea6697',1,'vdk_EC::Component::Reference']]]
+  ['ismouselocked_15',['isMouseLocked',['../da/d0a/classvdk__input_1_1InputManager.html#a71026ca19a5fd02f78725606252cd7d5',1,'vdk_input::InputManager']]],
+  ['istrigger_16',['isTrigger',['../d4/dc8/group__Fisica.html#ga19ef140379eb9e7a2275e6d8948c1f27',1,'vdk_physics::Collider']]],
+  ['isvalid_17',['isValid',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a5bc2a781be2586924afce4e4a4ea6697',1,'vdk_EC::Component::Reference']]]
 ];

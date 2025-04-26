@@ -12,6 +12,9 @@ var classvdk__input_1_1InputManager =
     [ "getQuit", "da/d0a/classvdk__input_1_1InputManager.html#a09c6333fd293240b2a7b6d556c4e1d7a", null ],
     [ "getWindowHeith", "da/d0a/classvdk__input_1_1InputManager.html#ab9fafe6a201e5708866c33bbdc9b65ab", null ],
     [ "getWindowWidth", "da/d0a/classvdk__input_1_1InputManager.html#aca5ceb2866e91da574210e51f3cfd8c0", null ],
+    [ "isMouseLocked", "da/d0a/classvdk__input_1_1InputManager.html#a71026ca19a5fd02f78725606252cd7d5", null ],
+    [ "lockMouse", "da/d0a/classvdk__input_1_1InputManager.html#ac01c591abb73a9d768cb412e88c689e1", null ],
     [ "setKeyAxis", "da/d0a/classvdk__input_1_1InputManager.html#acc24738c9a4ae2036813e213430266c8", null ],
+    [ "setMouseSense", "da/d0a/classvdk__input_1_1InputManager.html#aa6dce611f65cc12413b3110718e83345", null ],
     [ "unbindActionToFunc", "da/d0a/classvdk__input_1_1InputManager.html#aadedd535e630e6281c11376ffbc6dbd2", null ]
 ];

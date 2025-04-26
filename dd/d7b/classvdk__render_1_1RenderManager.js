@@ -7,6 +7,5 @@ var classvdk__render_1_1RenderManager =
     [ "katernionToOgre", "dd/d7b/classvdk__render_1_1RenderManager.html#a98db81ad72523b934354a99b8865cf17", null ],
     [ "ogreToKaternion", "dd/d7b/classvdk__render_1_1RenderManager.html#aa436e8fb61f460b95f60df6af92155ba", null ],
     [ "ogreToVektor", "dd/d7b/classvdk__render_1_1RenderManager.html#a54dd57df982263330a9a0bd714d77e1f", null ],
-    [ "toggleLockMouse", "dd/d7b/classvdk__render_1_1RenderManager.html#a1db306a6d72dc00ad3eda49db8adfe7b", null ],
     [ "vektorToOgre", "dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63", null ]
 ];

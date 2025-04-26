@@ -9,6 +9,5 @@ var classvdk__basic__components_1_1CameraComponent =
     [ "onDestroy", "db/d27/classvdk__basic__components_1_1CameraComponent.html#aee7be93617a6078496df31830d454990", null ],
     [ "onSceneChange", "db/d27/classvdk__basic__components_1_1CameraComponent.html#ab4d890cbaa1fe626c3e774411bfd4848", null ],
     [ "start", "db/d27/classvdk__basic__components_1_1CameraComponent.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97", null ],
-    [ "toggleLockMouse", "db/d27/classvdk__basic__components_1_1CameraComponent.html#a9d76676cf5ba9a093aba140cb0e48387", null ],
     [ "update", "db/d27/classvdk__basic__components_1_1CameraComponent.html#a44137bb65de2396875934e48a6ee5099", null ]
 ];
