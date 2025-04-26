@@ -85,7 +85,7 @@ VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
     try
     {
         _soundPath = getValue<std::string>(map, "audioClip");
-        _soundID = getValue<std::string>(map, "audioID");
+        _soundID = getValue<int>(map, "audioID");
         _minDistance = getValue<float>(map, "maxDistance");
         _maxDistance = getValue<float>(map, "minDistance");
         _soundGroup = getValue<int>(map, "soundGroup");
