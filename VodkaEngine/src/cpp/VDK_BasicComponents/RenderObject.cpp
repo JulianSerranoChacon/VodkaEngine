@@ -63,6 +63,9 @@ void RenderObject::update()
     {
 		Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
 		_node->setPosition(posVec.x, posVec.y, posVec.z);
+		vdk_debug::log("actualizando posicion de la malla: " + _meshName);
+		vdk_debug::log("posicion: " + std::to_string(posVec.x) + " " + std::to_string(posVec.y) + " " + std::to_string(posVec.z));
+        
         // al parecer pasandole a pelo peta, asi no peta
         Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
         _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);
@@ -132,6 +135,7 @@ void RenderObject::onEnable()
 
 void RenderObject::onDisable()
 {
+	vdk_debug::log("estoy desactivado:" + _meshName);
     _node->setVisible(false);
 }
 
