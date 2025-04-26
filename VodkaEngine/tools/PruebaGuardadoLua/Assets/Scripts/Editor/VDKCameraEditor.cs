@@ -28,8 +28,8 @@ public class VDKCameraEditor : Editor
         Vector3[] nearCorners = new Vector3[4];
         Vector3[] farCorners = new Vector3[4];
 
-        CalculateFrustumCorners(fov, aspect, near, rotation, position, nearCorners);
-        CalculateFrustumCorners(fov, aspect, far, rotation, position, farCorners);
+        CalculateFrustumCorners(fov, aspect, -near, rotation, position, nearCorners);
+        CalculateFrustumCorners(fov, aspect, -far, rotation, position, farCorners);
 
         // Draw frustum
         Handles.color = Color.cyan;

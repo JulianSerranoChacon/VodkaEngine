@@ -88,9 +88,12 @@ void EngineCore::loadGame()
 		loadFirstScene();
 	}
 	catch (vdk_Utils::VdkException& e) {
-		freeGame();
+		//Limpiamos el mapa de acciones por si no se ha eliminado alguna
+		vdk_input::InputManager::getInstance()->_actionMap.freeActions();
+		freeScenes();
+		freeComponentFactory();
 		freeEngine();
-		throw vdk_Utils::FatalVdkError( e.what(), e.getLocation() );
+		throw vdk_Utils::FatalVdkError(e.what(),e.getLocation());
 	}
 }
 
@@ -267,7 +270,6 @@ void EngineCore::loadFirstScene()
 
 	}
 	catch (vdk_Utils::VdkException& e) {
-		
 		throw;
 	}
 }
@@ -386,6 +388,18 @@ void EngineCore::freeModules()
 
 void EngineCore::freeScenes()
 {
+	log("deleting scenes about to be activated...");
+	for (auto& e : _toActiveScenes) 
+	{
+		log("deleting scene" + e->_name.value());
+		delete e;
+	}
+	log("deleting scenes about to be deactivated...");
+	for (auto& e : _toDesactiveScenes)
+	{
+		log("deleting scene" + e->_name.value());
+		delete e;
+	}
 
     log("deleting loaded scenes...");
     for (auto& e : _loadedScenes) {
@@ -450,7 +464,7 @@ void EngineCore::loadScene(const std::string& sceneName)
 		scene->_name = sceneName;
 	
 	
-		vdk_physics::PhysicsManager::getInstance()->createPhysicScene( scene->_name.value() );
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
 	
 		
 		
@@ -463,6 +477,8 @@ void EngineCore::loadScene(const std::string& sceneName)
 	
 		//agregamos la escena como cargada
 		_loadedScenes.insert({ sceneName, scene });
+
+		
 	}
 	catch (vdk_Utils::VdkException& e) {
 
@@ -696,7 +712,7 @@ void EngineCore::fixedUpdate()
 		pollPhysicsEvents();
 	}
 	catch (std::exception& e) {
-
+		throw vdk_Utils::VdkException(e.what());
 	}
 
 }
@@ -1149,8 +1165,8 @@ void EngineCore::pollPhysicsEvents()
 		//TODO: control de errores en los accesos
 
 		//obtener los 2 objetos involucrados en la colision
-		vdk_EC::GameObject* const gameObjectA = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.objectUid );
-		vdk_EC::GameObject* const gameObjectB = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.otherUid );
+		vdk_EC::GameObject* const gameObjectA = _activeScenes.at( coll.sceneId.value() )->_gameObjectList.at( coll.objectUid );
+		vdk_EC::GameObject* const gameObjectB = _activeScenes.at( coll.sceneId.value() )->_gameObjectList.at( coll.otherUid );
 
 
 

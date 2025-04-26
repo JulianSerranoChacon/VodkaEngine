@@ -84,7 +84,7 @@ protected:
 			std::string errMsg = "Error obteniendo valor de datos serializados, no encontrada variable con nombre: " +
 				variableName;
 
-			throw new std::runtime_error(errMsg.c_str());
+			throw vdk_Utils::VdkException(errMsg.c_str());
 		}
 
 

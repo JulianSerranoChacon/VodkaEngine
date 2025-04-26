@@ -55,7 +55,7 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
 {
 	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
 	
-	_mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid());
+	_mActor = phMan->createStaticRigidbody(getGameObject()->getScene()->getName());
 
 	vdk_EC::Transform* tr = getComponent<vdk_EC::Transform>();
 
@@ -64,10 +64,16 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
 	// creacion de la forma correspondiente
 	physx::PxShape* shape = phMan->createShape(form, material, collisionLayer);
 
-	// establecemos si es un trigger o no
-	shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !isTrigger);
-	shape->setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, isTrigger);
-	_mActor->attachShape(*shape);
+	if (shape != nullptr) {
+		// establecemos si es un trigger o no
+		shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !isTrigger);
+		shape->setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, isTrigger);
+		_mActor->attachShape(*shape);
+	}
+	else {
+		throw vdk_Utils::VdkException("No se pudo crear una shape correcta, parametros invalidos");
+	}
+
 	// la responsabilidad se queda ligada al rigidbody
 	shape->release();
 }
@@ -110,12 +116,10 @@ void vdk_physics::Collider::initSerializedFields(
 		_mShapeData = shapeData;
 
 		MaterialData material;
-		auto materialData = map.at("material").getMap().value();
-		material.staticFriction =
-			std::get<float>(materialData.at("staticFriction").getBasicValue().value());
-		material.dynamicFriction =
-			std::get<float>(materialData.at("dynamicFriction").getBasicValue().value());
-		material.restitution = std::get<float>(materialData.at("restitution").getBasicValue().value());
+		auto materialData = getValue<std::unordered_map<std::string, vdk_EC::SerializedObject>>(map,"material");
+		material.staticFriction = getValue<float>( materialData, "staticFriction" );
+		material.dynamicFriction = getValue<float>( materialData, "dynamicFriction" );
+		material.restitution = getValue<float>( materialData, "restitution" );
 
 		_mMaterialData = material;
 

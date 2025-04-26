@@ -58,4 +58,12 @@ public class VDK_Collider : ComponentBase
     public CapsuleColliderParameters capsuleCollider = new CapsuleColliderParameters { radius = 1, halfHeight = 1 };
 
     public int collisionLayer;
+
+    public override void initData(int id)
+    {
+        _compNamespace = "vdk_physics";
+
+        base.initData(id);
+  
+    }
 }

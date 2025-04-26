@@ -63,7 +63,7 @@ void CameraComponent::initSerializedFields(
         _cam = sceneManager->createCamera(getValue<std::string>(map, "cameraName"));
 
         auto iterator = map.find("nearClipDistance");
-        if (iterator != map.end())
+        if (iterator != map.end() && iterator->second.getCastedBasicValue<float>() > 0)
             _cam->setNearClipDistance(iterator->second.getCastedBasicValue<float>());
         else
         {

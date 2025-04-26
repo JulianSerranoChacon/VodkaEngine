@@ -121,7 +121,7 @@ private:
 	//debe hacerse antes de liberar la dll del juego
 	void freeComponentFactory();
 
-	void freeDll();
+	VDK_API void freeDll();
 
 	void freeModules();
 

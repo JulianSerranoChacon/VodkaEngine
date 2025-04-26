@@ -2,6 +2,7 @@
 #include "GameObject.h"
 #include "Scene.h"
 #include <cmath>
+#include "../VDK_Debug/DebugMain.h"
 
 namespace vdk_EC
 {
@@ -138,12 +139,14 @@ void Transform::addChild(GameObject *g)
     if(g != nullptr)
     {
         Transform *t = g->getComponent<Transform>();
-        vdk_Utils::Vektor3 p = t->getAbsolutePosition();
-        vdk_Utils::Vektor3 s = t->getAbsoluteScale();
-        vdk_Utils::Katernion r = t->getAbsoluteRotation();
+        
 
         if(t != nullptr && t->getParent() != this && t != this)
         {
+            vdk_Utils::Vektor3 p = t->getAbsolutePosition();
+            vdk_Utils::Vektor3 s = t->getAbsoluteScale();
+            vdk_Utils::Katernion r = t->getAbsoluteRotation();
+
             if(t->getParent() != nullptr)
                 t->getParent()->derregisterChild(g);
 
@@ -154,7 +157,13 @@ void Transform::addChild(GameObject *g)
 
             _children.push_back(t);
         }
+        else
+        {
+            vdk_debug::warning("Transform::addChild, the transform in this object is not valid. Check wheater it exists, is already a child, or is trying to adopt itself");
+        }
     }
+    else
+		vdk_debug::warning("Transform::addChild, Trying to add a null gameobject as child");
 }
 
   bool Transform::derregisterChild(GameObject *g)
@@ -186,18 +195,28 @@ void Transform::addChild(GameObject *g)
 }
 
 
-void Transform::onEnable()
+void Transform::awake()
 {
-    for (int id : _initializeChildrenList)
-    {
-        addChild(getGameObject()->findObjectByUid(id));
-    }
+   
 }
 void Transform::onDestroy()
 {
-    for(auto t : _children)
-    {
-        t->getGameObject()->Destroy();
+    if (getGameObject()->isAlive()) { //si esta vivo, solo desregistramos los hijos
+
+        
+        while (_children.size() > 0) {
+            auto t = _children.begin();
+            derregisterChild((*t)->getGameObject());
+
+        }
+      
+    }
+    else { //si esta muerto, hacemos delete de los hijos
+
+        for(auto t : _children)
+        {
+            t->getGameObject()->Destroy();
+        }
     }
 }
 
@@ -208,6 +227,27 @@ void Transform::setActiveAllChildren(bool active)
         t->getGameObject()->setActiveInHierarchy(active);
     }
 }
+
+void Transform::addInitialChild(GameObject* g)
+{
+    if (g != nullptr)
+    {
+        Transform* t = g->getComponent<Transform>();
+
+
+        if (t != nullptr && t->getParent() != this && t != this)
+        {
+            if (t->getParent() != nullptr)
+                t->getParent()->derregisterChild(g);
+
+            t->setParent(this);
+
+            _children.push_back(t);
+        }
+    }
+
+}
+
 
 void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
@@ -275,8 +315,14 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
     {
         for (auto it = iterator->second.getMap().value().begin(); it != iterator->second.getMap().value().end(); ++it)
         {
-            _initializeChildrenList.push_back(it->second.getCastedBasicValue<int>());
+            int id = it->second.getCastedBasicValue<int>();
+            if (id != -1)
+                _initializeChildrenList.push_back(id);
         }
+    }
+    for (int id : _initializeChildrenList)
+    {
+        addInitialChild(getGameObject()->findObjectByUid(id));
     }
     
 }

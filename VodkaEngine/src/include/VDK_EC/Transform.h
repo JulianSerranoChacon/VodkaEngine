@@ -125,10 +125,11 @@ public:
 
     VDK_API  void onDisable() override { setActiveAllChildren(false); };
 
-    VDK_API  void onEnable() override;
+    VDK_API  void onEnable() override { };
 
     VDK_API void onDestroy() override;
 
+    VDK_API void awake() override;
 
     VDK_API Component* clone() const override { return new Transform(*this); }
 
@@ -158,11 +159,11 @@ private:
      */
     VDK_API inline void setParent(Transform *t) { _parent = t; };
 
-    /**
-     * @brief borra todos sus hijos
-     */
+    //este metodo asume que la posicion rotacion etc es relativa al padre
+    //y por eso no depende de que las posiciones estén inicializadas
+    //y se puede llamar desde el initializeSerializedFields
+    void addInitialChild(GameObject* c);
 
-    void deleteAllChildren();
 public:
     friend Scene;
 
