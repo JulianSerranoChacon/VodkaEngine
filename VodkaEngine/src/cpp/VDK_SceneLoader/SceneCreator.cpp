@@ -116,7 +116,8 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
                 //false porque no llamamos a ningun metodo de inicializacion
                 vdk_EC::Component *auxComp = _currentScene->addComponent(compData.className, auxGO, false); 
 
-                if (auxComp) {
+                //solo si el componente existe, es decir si addComponent ha funcionado
+                if (auxComp != nullptr) {
                     //settear el ID al que hemos leido en la escena
                     _currentScene->setComponentId(auxComp, compData.id);
 

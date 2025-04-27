@@ -842,7 +842,8 @@ Scene* Scene::_instantiateScene = nullptr;
 			//de esta manera es consciente de cuando se esta eliminando un componente 
 			// y tambien responsable de llamadas a OnDestroy
 
-			vdk_debug::warning("Ya existe un componente "+ typeName+" asociado al objeto");
+			vdk_debug::warning("No es posible agregar componente, ya existe un componente "+ typeName + " asociado al objeto");
+
 			return nullptr;
 		}
 		//si el componente no estaba en la lista del gameObject
@@ -911,8 +912,11 @@ Scene* Scene::_instantiateScene = nullptr;
 			//despues de hacer removeComponent se espera que getComponent devuelva nullptr
 			gameObject->_components.erase(comp);
 		}
+		else {
+			//si el componente no esta en la lista, no hacemos nada
+			vdk_debug::warning("No es posible quitar componente, no existe un componente " + typeName + " asociado al objeto");
 
-		//si el componente no esta en la lista, no hacemos nada
+		}
 	}
 
 	Component* Scene::getComponent(std::string const& typeName, GameObject* gameObject)
