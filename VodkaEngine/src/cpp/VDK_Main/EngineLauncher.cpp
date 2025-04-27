@@ -39,6 +39,7 @@ namespace vdk_main {
 
             SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "ERROR", msg.c_str(), nullptr);
 
+            //si no hemos liberado la dll del juego ()
             if (engineCore._hModule != nullptr) {
                 engineCore.freeDll();
             }
