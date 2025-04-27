@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _compNamespace: vdk_basic_components
-  mesh: C:/Users/adria/OneDrive/Documentos/GitHub/2425-Grupo03-Damn/assets/renderResources/Cube.mesh
+  mesh: Cube.mesh
   material: 
 --- !u!114 &276983311
 MonoBehaviour:
@@ -178,7 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81a81f6c3a748943a4d51b7585ba241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _compNamespace: vdk_basic_components
+  _compNamespace: vdk_physics
   isTrigger: 0
   colliderType: 0
   material:
@@ -448,7 +448,7 @@ MonoBehaviour:
   position:
   - -0.6424465
   - 1.87
-  - -6.94
+  - 6.94
   rotation:
   - 1
   - 0

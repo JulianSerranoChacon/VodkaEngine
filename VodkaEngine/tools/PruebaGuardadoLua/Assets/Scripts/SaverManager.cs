@@ -454,8 +454,8 @@ public class SaverManager : EditorWindow
                 {
                     Debug.LogWarning("Index " + initVariables[i].Name + " no tiene elementos");
 
-                    sb.Append($"{{ }},");
-                    sb.Append($"type0 = \"vector\"");
+                    sb.Append($"{{ -1 }},");
+                    sb.Append($"type0 = \"vector\", type1 = \"int\"");
                 }
                 
                  
@@ -484,8 +484,8 @@ public class SaverManager : EditorWindow
                 {
                     Debug.LogWarning("No se ha inicializado el map " + initVariables[i].Name);
 
-                    sb.Append($"{{ }},");
-                    sb.Append($"type0 = \"map\"");
+                    sb.Append($"{{ -1 }},");
+                    sb.Append($"type0 = \"map\", type1 = \"int\"");
                 }
                 
             }
@@ -614,14 +614,10 @@ public class SaverManager : EditorWindow
                 index += 1;
             }
 
-            if (!lastElement)
-            {
-                sb.Append("}, ");
-            }
-            else
-            {
-                sb.Append("} ");
-            }
+
+            sb.Append("}, ");
+            
+
 
         }
         else if (value.GetType() == typeof(GameObject))

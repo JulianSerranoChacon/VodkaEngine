@@ -9,6 +9,7 @@
 #include <iostream>
 #include <assert.h>
 #include "VdkException.h"
+#include "DebugMain.h"
 
 namespace vdk_EC {
 
@@ -39,7 +40,7 @@ Scene* Scene::_instantiateScene = nullptr;
 
 		//TODO: cambiar borrado para que use la component factory
 		//TODO: Gestion de instanciacion en onDestroy
-
+		std::vector<vdk_EC::Component*> _deletionList;
 
 		//borrar los componentes
 		for (auto& it : _compTypeDataList) {
@@ -52,8 +53,8 @@ Scene* Scene::_instantiateScene = nullptr;
 				//llamar al onDestroy
                 comp.second->onDestroy();
 
-
-				delete comp.second;
+				_deletionList.push_back(comp.second);
+				//delete comp.second;
 			}
 
 			for (auto& comp : it.disabledComponents) {
@@ -63,7 +64,8 @@ Scene* Scene::_instantiateScene = nullptr;
 				// llamar al onDestroy
                 comp.second->onDestroy();
 
-				delete comp.second;
+				_deletionList.push_back(comp.second);
+				//delete comp.second;
 			}
 
 
@@ -77,9 +79,13 @@ Scene* Scene::_instantiateScene = nullptr;
 				//esto tambien nos sirve para gestionar los componentes que se instancien en el onDestroy de otros componentes
 				//los objetos seran destruidos , pero sin llamar al onDestroy, por lo que no habra leaks (al menos del motor),
 				//si el usuario liberaba memoria en el onDestroy, podria haberlo
-
-				delete comp;
+				_deletionList.push_back(comp);
+				//delete comp;
 			}
+		}
+
+		for (auto c : _deletionList) {
+			delete c;
 		}
 
 		//borrar GameObjects
@@ -835,6 +841,8 @@ Scene* Scene::_instantiateScene = nullptr;
 			//si el usuario quiere agregar un nuevo componente del mismo tipo , debe hacer remove y despues add
 			//de esta manera es consciente de cuando se esta eliminando un componente 
 			// y tambien responsable de llamadas a OnDestroy
+
+			vdk_debug::warning("Ya existe un componente "+ typeName+" asociado al objeto");
 			return nullptr;
 		}
 		//si el componente no estaba en la lista del gameObject

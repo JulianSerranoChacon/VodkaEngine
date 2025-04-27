@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2946853827212784833}
   - component: {fileID: 1834885581343883747}
-  - component: {fileID: 7891921893217447659}
+  - component: {fileID: 2114080929925661245}
+  - component: {fileID: 4975972372672816528}
   m_Layer: 0
   m_Name: Prefab01
   m_TagString: Untagged
@@ -45,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1060155ae01a9419bfc8b56c06d950, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &7891921893217447659
+--- !u!114 &2114080929925661245
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -57,8 +58,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbc25739c58622a4e9bf13b685701718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _compNamespace: vdk_physics
-  rigidbodyType: 1
+  _compNamespace: vdk_basic_components
+  rigidbodyType: 0
   mass: 1
   useDamping: 1
   damping: 0.5
+--- !u!114 &4975972372672816528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8432593008818621894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c81a81f6c3a748943a4d51b7585ba241, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _compNamespace: vdk_basic_components
+  isTrigger: 0
+  colliderType: 0
+  material:
+    staticFriction: 0.5
+    dynamicFriction: 0.5
+    restitution: 0.5
+  boxCollider:
+    sizeX: 1
+    sizeY: 1
+    sizeZ: 1
+  sphereColliderRadius: 1
+  capsuleCollider:
+    radius: 1
+    halfHeight: 1
+  collisionLayer: 0
