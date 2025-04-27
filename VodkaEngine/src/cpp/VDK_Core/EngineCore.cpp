@@ -75,8 +75,10 @@ void EngineCore::initEngine()
 		loadConfig();
 	}
 	catch (vdk_Utils::VdkException& e) {
-		freeModules();
-		vdk_EC::ComponentFactory::close();
+
+		freeComponentFactory();
+		freeEngine();
+
 		throw vdk_Utils::FatalVdkError(e.what(),e.getLocation());
 	}
 }
@@ -88,10 +90,14 @@ void EngineCore::loadGame()
 		loadFirstScene();
 	}
 	catch (vdk_Utils::VdkException& e) {
+
 		//Limpiamos el mapa de acciones por si no se ha eliminado alguna
 		vdk_input::InputManager::getInstance()->_actionMap.freeActions();
 		freeScenes();
 		freeComponentFactory();
+
+		//no liberar la dll, por si el error es de la dll del juego
+
 		freeEngine();
 		throw vdk_Utils::FatalVdkError(e.what(),e.getLocation());
 	}
@@ -122,7 +128,6 @@ void EngineCore::freeGame()
 void EngineCore::freeEngine()
 {
 	freeModules();
-	//freeDll();
 }
 
 #pragma endregion
@@ -373,6 +378,7 @@ void EngineCore::freeDll()
 {
 	// Liberar la DLL
 	FreeLibrary( _hModule );
+	_hModule = nullptr;
 }
 
 void EngineCore::freeModules()

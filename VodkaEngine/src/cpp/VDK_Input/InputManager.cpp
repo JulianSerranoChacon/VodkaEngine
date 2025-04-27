@@ -146,6 +146,13 @@ vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
     }
 }
 
+VDK_API void vdk_input::InputManager::lockMouse(bool lock)
+{
+    _mouseLocked = lock;
+    SDL_ShowCursor(_mouseLocked ? SDL_DISABLE : SDL_ENABLE);
+    SDL_SetRelativeMouseMode(_mouseLocked ? SDL_TRUE : SDL_FALSE);
+}
+
 bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
@@ -251,6 +258,16 @@ VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Sc
     {
         vdk_debug::warning("Accion no encontrada no nay nada que desvincular");
     }
+}
+
+VDK_API int vdk_input::InputManager::getWindowHeith()
+{
+    return _currentWindow->_winInfo.height;
+}
+
+VDK_API int vdk_input::InputManager::getWindowWidth()
+{
+    return _currentWindow->_winInfo.width;
 }
 
 

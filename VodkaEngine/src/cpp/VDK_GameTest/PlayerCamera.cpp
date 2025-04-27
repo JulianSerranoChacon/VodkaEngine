@@ -37,7 +37,8 @@ void PlayerCamera::onDisable()
 void PlayerCamera::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-    locked = getGameObject()->getComponent<vdk_basic_components::CameraComponent>()->toggleLockMouse();
+    vdk_input::InputManager::getInstance()->lockMouse(true);
+    locked = true;
 }
 
 void PlayerCamera::update()
@@ -60,6 +61,8 @@ void PlayerCamera::look(const vdk_input::Action::ActionContext &context)
 
 void PlayerCamera::esc(const vdk_input::Action::ActionContext &context)
 {
-    if(std::get<bool>(context.pressed))
-        locked = getGameObject()->getComponent<vdk_basic_components::CameraComponent>()->toggleLockMouse();
+    if (std::get<bool>(context.pressed)) {
+        vdk_input::InputManager::getInstance()->lockMouse(!locked);
+        locked != locked;
+    }
 }

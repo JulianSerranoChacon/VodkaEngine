@@ -278,7 +278,7 @@ private:
 
 
 	//escena que no es destruida hasta el cierre de la aplicacion
-	vdk_EC::Scene* _persistentScene;
+	vdk_EC::Scene* _persistentScene = nullptr;
 
 	//escenas activas
 	std::unordered_map<std::string,vdk_EC::Scene*> _activeScenes;

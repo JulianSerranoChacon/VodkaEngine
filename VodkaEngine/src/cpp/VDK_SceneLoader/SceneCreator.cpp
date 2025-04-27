@@ -116,15 +116,18 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
                 //false porque no llamamos a ningun metodo de inicializacion
                 vdk_EC::Component *auxComp = _currentScene->addComponent(compData.className, auxGO, false); 
 
-                //settear el ID al que hemos leido en la escena
-                _currentScene->setComponentId(auxComp, compData.id);
+                //solo si el componente existe, es decir si addComponent ha funcionado
+                if (auxComp != nullptr) {
+                    //settear el ID al que hemos leido en la escena
+                    _currentScene->setComponentId(auxComp, compData.id);
 
-                //settear el estado de activacion del componente
-                _currentScene->setEnableWithoutOnEnableOnDisable(auxComp, compData.isEnable);
+                    //settear el estado de activacion del componente
+                    _currentScene->setEnableWithoutOnEnableOnDisable(auxComp, compData.isEnable);
 
 
-                //insertamos el componente con su initData en el map, para luego recorrerlos mas facilmente
-                _initInfoComponentsMap.insert( { (unsigned int)compData.id, {compData.initVariables, auxComp}});
+                    //insertamos el componente con su initData en el map, para luego recorrerlos mas facilmente
+                    _initInfoComponentsMap.insert( { (unsigned int)compData.id, {compData.initVariables, auxComp}});
+                }
 
             } catch (vdk_Utils::VdkException& e)
             {

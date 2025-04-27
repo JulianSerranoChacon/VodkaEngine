@@ -32,10 +32,14 @@ namespace vdk_main {
         catch (vdk_Utils::FatalVdkError f)
         {
             vdk_debug::error(std::string(f.what()), f.getLocation());
+
             std::string msg = std::string(f.getLocation().file_name()) +
                 " (" +
                 std::to_string(f.getLocation().line()) + ") " + f.what();
+
             SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "ERROR", msg.c_str(), nullptr);
+
+            //si no hemos liberado la dll del juego ()
             if (engineCore._hModule != nullptr) {
                 engineCore.freeDll();
             }

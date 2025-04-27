@@ -25,6 +25,8 @@
 #include "Component.h"
 //#include "../VDK_Utils/checkML.h"
 
+#include "VDK_Debug/DebugMain.h"
+
 namespace vdk_scene_loader {
 	class SceneCreator;
 }
@@ -295,6 +297,10 @@ private:
 			//si el usuario quiere agregar un nuevo componente del mismo tipo , debe hacer remove y despues add
 			//de esta manera es consciente de cuando se esta eliminando un componente 
 			// y tambien responsable de llamadas a OnDestroy
+
+			vdk_debug::warning("No es posible agregar componente, ya existe un componente " + typeid(T).name() + " asociado al objeto");
+
+
 			return nullptr;
 		}
 		//si el componente no estaba en la lista del gameObject
@@ -365,9 +371,11 @@ private:
 			gameObject->_components.erase(comp);
 
 		}
+		else {
+			//si el componente no esta en la lista, no hacemos nada
+			vdk_debug::warning("No es posible quitar componente, no existe un componente " + typeName + " asociado al objeto");
 
-		//si el componente no esta en la lista, no hacemos nada
-
+		}
 	}
 
 	template<typename T>
