@@ -104,6 +104,12 @@ void vdk_basic_components::SoundEmitter::play()
     stop();
     _soundChannel = _soundManager->playSound(_soundID, _soundGroup);
     _paused = false;
+
+    //Actualiza la posición antes de que empiece a sonar porque si no 
+    //suena antes del siguiente update
+    _soundChannel->set3DAtributes(_transform->getAbsolutePosition(),
+        _lastPos - _transform->getAbsolutePosition());
+    _lastPos = _transform->getAbsolutePosition();
 }
 
 void vdk_basic_components::SoundEmitter::pause(bool paused)
