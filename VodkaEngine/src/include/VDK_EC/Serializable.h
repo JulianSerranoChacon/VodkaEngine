@@ -10,6 +10,8 @@
 #include <stdexcept>
 //#include "../VDK_Utils/checkML.h"
 
+
+
 namespace vdk_EC {
 
 class Scene;
@@ -109,34 +111,15 @@ protected:
 	*/
 	VDK_API  VDK_Object* getPrefabReference(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
 
+
+
+
+
 	//para que scene pueda llamarlo
 	friend Scene;
 };
 
 
 }
-
-
-/*
-
-Serializable{
-
-VDK_Object* getVDK_ObjectWithUID(Scene* scene uid_t uid){
-
-scene->findObjectWithID()
-
-} 
-
-}
-
-
-Reference<TestComponent> test = getGO(scene,id);
-test.setVDK_Object
-
-
-
-*/
-
-
 
 #endif // !SERIALIZABLE_H

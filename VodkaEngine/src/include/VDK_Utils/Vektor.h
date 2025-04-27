@@ -4,37 +4,6 @@
 #ifndef VEKTOR_H
 #define VEKTOR_H
 
-
-/*
-Lista de includes necesarios para no crear dependencias 
-en VDK_EC, VDK_Physics y demas modulos 
-(se crea una depencencia al usar el vector ya que se necesita codigo de Ogre y de Physx)
-
-
-------OGRE------
-
-OgreMath
-OgreVector
-OgreQuaternion
-
-OgrePrerequisites
-OgrePlatform
-OgreHeaderPrefix
-
-OgreConfig
-OgreExports
-OgreBuildSettings
-
-------PHYSX------
-
-
-PxVec3
-PxMath
-PxConstructor
-PxPreprocessor
-
-*/
-
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
 #else // Si estamos usando la DLL (vamos a importar sus funciones)
@@ -135,11 +104,6 @@ public:
     Vektor3 perpendicular(const Vektor3 &other) const;
 
 
-    /*inline physx::PxVec3 toPhysixVec() const 
-    { 
-        return physx::PxVec3(_x, _y, _z); 
-        
-    }*/
 
     // Operadores
 
@@ -194,15 +158,6 @@ public:
     // @brief Operador de desigualdad de vectores.
     inline bool operator!=(const Vektor3 &other) const { return !(*this == other); }
 
-    /*
-    // @brief multiplicacion de un vector por un quaternion
-    Vektor3 operator*(Katernion &quat) const
-    {
-        Katernion vecQuat(0, _x, _y, _z); // Convertir vector en quaternion (0, x, y, z)
-        Katernion result = quat * vecQuat * quat.inverse(); // Aplicar la rotaci�n
-        return Vektor3(result.getX(), result.getY(), result.getZ());
-    }
-    */
 
 private:
     float _x;

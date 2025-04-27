@@ -5,7 +5,7 @@
 //includes de tads necesarios
 #include <string>
 #include <unordered_map>
-#include <set>
+#include <map>
 #include <optional>
 
 
@@ -141,6 +141,9 @@ private:
 	VDK_API void unloadScene(const std::string& sceneName);
 
 	VDK_API void desactiveScene(const std::string& sceneName);
+
+
+	VDK_API void restartScene(const std::string& sceneName);
 
 
 #pragma endregion
@@ -284,11 +287,13 @@ private:
 	std::unordered_map<std::string,vdk_EC::Scene*> _loadedScenes;
 
 
-	//nombres de escenas que deben ser activadas o desactivadas
-	//set para evitar repeticiones
+
+	//nombres de escenas que deben ser activadas , desactivadas o reiniciadas
+	//map para evitar repeticiones, map : sceneName -> Scene*
 	//solo guardamos el puntero a scene porque la escenas ya tienen el nombre
-	std::set<vdk_EC::Scene*> _toDesactiveScenes;
-	std::set<vdk_EC::Scene*> _toActiveScenes;
+	std::map<std::string, vdk_EC::Scene*> _toDesactiveScenes;
+	std::map<std::string, vdk_EC::Scene*> _toActiveScenes;
+	std::map<std::string, vdk_EC::Scene*> _toRestartScenes;
 
 
 

@@ -25,7 +25,7 @@ class EngineCore;
 * @class SceneManager
 * @brief clase que se encarga de proporcionar al usuario metodos para la gestion de escenas
 * 
-* Expone los metodos loadScene, unLoadScene, activeScene , y desactiveScene
+* Expone los metodos loadScene, unLoadScene, activeScene , desactiveScene y restartScene
 */
 VDK_API class SceneManager {
 
@@ -47,6 +47,8 @@ public:
 
 	/**
 	* @brief activa una escena, agregandola al bucle principal de ejecucion
+	* 
+	* Solo se activa la escena, si no estaba activada (ejecutando su update) previamente , no tiene en cuenta escenas que vayan a ser desactivadas 
 	*
 	* Si la escena ya estaba activa, no hace nada
 	*
@@ -77,10 +79,23 @@ public:
 	/**
 	* @brief si la escena estaba activa, la desactiva y la elimina
 	*
+	* Solo desactiva la escena, si estaba activada (ejecutando su update) previamente y no estaba marcada para ser reiniciada, no tiene en cuenta escenas que vayan a ser activadas
+	* 
 	* Si la escena figuraba como cargada, no la descarga, solo se encarga de la escena que estaba ejecutandose
 	* Tanto la desactivacion como la destruccion ocurren al final del frame
 	*/
 	VDK_API static void desactiveScene(const std::string& sceneName);
+
+
+	/**
+	* @brief si la escena estaba activa, la desactiva y vuelve a cargarla 
+	* 
+	* Solo reinicia la escena si la escena estaba activa (ejecutando su update) y no estaba marcada para ser desactivada
+	* 
+	* La desactivacion y eliminacion de la escena, asi como la creacion de la nueva escena ocurren al final del frame
+	*/
+	VDK_API static void restartScene(const std::string& sceneName);
+
 
 #pragma endregion
 
@@ -91,6 +106,8 @@ public:
 	* @brief cambia el objeto a la escena indicada
 	* 
 	* Si la escena indicada no esta activa, no hace nada
+	* Si la escena indicada va a ser desactivada o reiniciada, el objeto se destruira con la escena
+	* 
 	* El cambio sucede al final del frame
 	*/
 	VDK_API static void changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::optional<std::string>& newSceneName = std::nullopt);

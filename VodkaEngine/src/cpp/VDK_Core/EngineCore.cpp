@@ -389,14 +389,18 @@ void EngineCore::freeModules()
 void EngineCore::freeScenes()
 {
 	log("deleting scenes about to be activated...");
-	for (auto& e : _toActiveScenes) 
+	for (auto& it : _toActiveScenes) 
 	{
+		auto e = it.second;
+
 		log("deleting scene" + e->_name.value());
 		delete e;
 	}
 	log("deleting scenes about to be deactivated...");
-	for (auto& e : _toDesactiveScenes)
+	for (auto& it : _toDesactiveScenes)
 	{
+		auto e = it.second;
+
 		log("deleting scene" + e->_name.value());
 		delete e;
 	}
@@ -491,13 +495,20 @@ void EngineCore::loadScene(const std::string& sceneName)
 
 void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 {
-    //TODO: gestion de desactivar y activar en el mismo frame
 
     //si la escena ya estaba activa ,  no hacemos nada
     if (_activeScenes.find(sceneName) != _activeScenes.end()) {
 
         return;
     }
+
+	//si la escena esta encolada para activar, tampoco hacemos nada
+	
+	if (_toActiveScenes.find(sceneName) != _toActiveScenes.end()) {
+
+		return;
+	}
+
 
     auto it = _loadedScenes.find(sceneName);
 
@@ -529,7 +540,7 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 		
 
         //agregamos la escena a la lista de escenas que tienen que ser activadas
-        _toActiveScenes.insert({ newScene });
+        _toActiveScenes.insert({sceneName, newScene });
 
 
         //llamar al awake/start/onEnable de todos los componentes de la escena
@@ -576,7 +587,6 @@ void EngineCore::unloadScene(const std::string& sceneName)
 
 void EngineCore::desactiveScene(const std::string& sceneName)
 {
-    //TODO: gestion de activar y descativar en el mismo frame
 
     auto it = _activeScenes.find(sceneName);
 
@@ -585,8 +595,38 @@ void EngineCore::desactiveScene(const std::string& sceneName)
         return;
     }
 
+	//si la escena estaba marcada para ser reiniciada, no hacemos nada
+	if (_toRestartScenes.find(sceneName) != _toRestartScenes.end()) {
+		return;
+	}
+
+
+	//si la escena ya estaba marcada para desactivar, no hacemos nada (el insert se ignora)
+
+
+
+
     //agregamos la escena a la lista de escenas a desactivar
-    _toDesactiveScenes.insert({ it->second });
+    _toDesactiveScenes.insert({sceneName,it->second });
+}
+
+void EngineCore::restartScene(const std::string& sceneName)
+{
+	//si la escena no esta activa, no hacemos nada
+	auto it = _activeScenes.find(sceneName);
+
+	if (it == _activeScenes.end()) {
+		return;
+	}
+
+
+	//si la escena estaba marcada para ser desactivada no hacemos nada
+	if (_toRestartScenes.find(sceneName) != _toRestartScenes.end()) {
+		return;
+	}
+
+	//agregamos la escena a la lista de escenas a reiniciar
+	_toRestartScenes.insert({ sceneName,it->second });
 }
 
 
@@ -917,7 +957,6 @@ void EngineCore::changeComponentsEnableStateInScene( vdk_EC::Scene* scene )
 
 void EngineCore::refreshScenes()
 {
-    //TODO: gestion de activar y desactivar en el mismo frame
  
 	//cambiar objetos de escenas
 	for (auto& it : _toChangeSceneObjects) {
@@ -943,12 +982,21 @@ void EngineCore::refreshScenes()
 			}
 			else { // buscar en las que se van a cargar
 
-				for (auto& s : _toActiveScenes) {
-					if (s->_name == originalSceneName) {
-						originalScene = s;
-						break;
-					}
+				auto it = _toActiveScenes.find(originalSceneName.value());
+
+				if (it != _toActiveScenes.end()) {
+					originalScene = it->second;
 				}
+				else {//buscar en las que se van a reiniciar
+
+					it = _toRestartScenes.find(originalSceneName.value());
+
+					if (it != _toRestartScenes.end()) {
+						originalScene = it->second;
+					}
+
+				}
+				
 			}
 
 		} 
@@ -973,12 +1021,21 @@ void EngineCore::refreshScenes()
 			}
 			else { // buscar en las que se van a cargar
 
-				for (auto& s : _toActiveScenes) {
-					if (s->_name == newSceneName) {
-						newScene = s;
-						break;
-					}
+				auto it = _toActiveScenes.find(newSceneName.value());
+
+				if (it != _toActiveScenes.end()) {
+					newScene = it->second;
 				}
+				else {//buscar en las que se van a reiniciar
+
+					it = _toRestartScenes.find(newSceneName.value());
+
+					if (it != _toRestartScenes.end()) {
+						newScene = it->second;
+					}
+
+				}
+
 			}
 
 		}
@@ -1021,7 +1078,7 @@ void EngineCore::refreshScenes()
     for (auto& e : _toDesactiveScenes) {
         
         //buscar la escena en la lista de escenas activas
-        auto it = _activeScenes.find(e->_name.value());
+        auto it = _activeScenes.find(e.second->_name.value());
 
         //si la encontramos (deberiamos encontrarla siempre)
         if (it != _activeScenes.end()) {
@@ -1037,17 +1094,56 @@ void EngineCore::refreshScenes()
     }
 
     //agregar escenas al bucle de ejecucion
-    for (auto& e : _toActiveScenes) {
+    for (auto& it : _toActiveScenes) {
+
+		auto e = it.second;
 
         //agregar la escena a la lista de escenas activas
         _activeScenes.insert({ e->_name.value(),e});
 		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(e->_name.value(), true);
     }
 
+	//reiniciar escenas
+	for (auto& e : _toRestartScenes) {
 
-    //limpiar las listas de activar / desactivar
+
+		//ELIMINAR LA ESCENA
+
+		//buscar la escena en la lista de escenas activas
+		auto it = _activeScenes.find(e.second->_name.value());
+
+		//si la encontramos (deberiamos encontrarla siempre)
+		if (it != _activeScenes.end()) {
+
+			Scene* scene = it->second;
+
+			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene((*it).second->_name.value(), false);
+			//la quitamos de la lista de escenas activas
+			_activeScenes.erase(it);
+			//borramos la escena
+			delete scene;
+		}
+		//else warning?
+		
+		//VOLVER A ACTIVAR LA ESCENA
+		
+		activeScene(e.first);
+		
+		auto queueIt = _toActiveScenes.find(e.first);
+		auto newScene = queueIt->second;
+
+		//agregar la escena a la lista de escenas activas
+		_activeScenes.insert({ newScene->_name.value(),newScene });
+		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(newScene->_name.value(), true);
+	}
+
+
+
+
+    //limpiar las listas de activar / desactivar / reiniciar
     _toDesactiveScenes.clear();
     _toActiveScenes.clear();
+	_toRestartScenes.clear();
 }
 
 #pragma endregion
