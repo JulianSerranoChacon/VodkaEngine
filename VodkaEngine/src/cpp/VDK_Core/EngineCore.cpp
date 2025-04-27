@@ -240,7 +240,8 @@ void EngineCore::loadFirstScene()
 		_persistentScene = new Scene();
 		_persistentScene->_name = std::nullopt;
 
-		//TODO: agregar escena de fisicas a _persistentScene
+		//agregar escena de fisicas a _persistentScene
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(std::nullopt);
 
 
 		//CREAR LA ESCENA DE PREFABS
