@@ -25,6 +25,8 @@
 #include "Component.h"
 //#include "../VDK_Utils/checkML.h"
 
+#include "VDK_Debug/DebugMain.h"
+
 namespace vdk_scene_loader {
 	class SceneCreator;
 }
@@ -296,7 +298,7 @@ private:
 			//de esta manera es consciente de cuando se esta eliminando un componente 
 			// y tambien responsable de llamadas a OnDestroy
 
-			vdk_debug::warning("No es posible agregar componente, ya existe un componente " + typeName + " asociado al objeto");
+			vdk_debug::warning("No es posible agregar componente, ya existe un componente " + typeid(T).name() + " asociado al objeto");
 
 
 			return nullptr;

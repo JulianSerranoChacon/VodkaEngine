@@ -9,7 +9,6 @@
 #include <iostream>
 #include <assert.h>
 #include "VdkException.h"
-#include "DebugMain.h"
 
 namespace vdk_EC {
 

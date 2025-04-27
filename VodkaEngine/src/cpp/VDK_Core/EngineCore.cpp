@@ -122,7 +122,6 @@ void EngineCore::freeGame()
 void EngineCore::freeEngine()
 {
 	freeModules();
-	//freeDll();
 }
 
 #pragma endregion
