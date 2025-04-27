@@ -39,6 +39,8 @@ Scene* Scene::_instantiateScene = nullptr;
 
 		//TODO: cambiar borrado para que use la component factory
 		//TODO: Gestion de instanciacion en onDestroy
+
+		//encolamos la destruccion de componentes, esto permite acceder al resto de componentes en onDestroy
 		std::vector<vdk_EC::Component*> _deletionList;
 
 		//borrar los componentes
@@ -814,13 +816,23 @@ Scene* Scene::_instantiateScene = nullptr;
 
 		if (!gameObject->_alive) return;
 
+		auto it = _gameObjectList.find(gameObject->_uid);
+
 		//lo sacamos de la lista para meterlo con el nuevo uid
-		_gameObjectList.erase(_gameObjectList.find(gameObject->_uid));
+
+		if (it != _gameObjectList.end()) {
+			_gameObjectList.erase(it);
+		}
 		gameObject->_uid = id;
 		auto pair = _gameObjectList.insert({ gameObject->_uid,gameObject });
 
 		//si el elemento no ha podido ser insertado
 		if (!pair.second) {
+
+			//eliminamos la memoria del gameObject que ibamos a insertar
+			gameObject->_alive = false;
+			delete gameObject;
+			
 			throw vdk_Utils::FatalVdkError("Error al settear el id de un GameObject, ya existia un GameObject con el mismo id");
 		}
 	}
@@ -858,6 +870,11 @@ Scene* Scene::_instantiateScene = nullptr;
 		auto newUID = UID_Manager::getUID();
 
 		setComponentId(comp, newUID);
+	}
+
+	void Scene::clearGameObjectsList()
+	{
+		_gameObjectList.clear();
 	}
 
 

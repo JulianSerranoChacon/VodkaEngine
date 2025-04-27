@@ -247,7 +247,7 @@ private:
 	VDK_API void reasingComponentId(Component* comp);
 
 
-
+	VDK_API void clearGameObjectsList();
 
 #pragma endregion
 

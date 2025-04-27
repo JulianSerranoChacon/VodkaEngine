@@ -55,6 +55,22 @@ void vdk_scene_loader::SceneCreator::setUIDs()
     
     try
     {
+        //antes de reasignar los UIDs quitamos todos los GameObject de la lista de la escena,
+        //para que no haya colisiones de UIDs
+        _currentScene->clearGameObjectsList();
+
+
+
+        //reasignar el UID de los gameObjects
+        for (auto& e : _gameObjectsMap) {
+
+            auto& gameObject = e.second;
+
+            _currentScene->reasingGameObjectId(gameObject);
+        }
+
+
+
         //reasignar los UIDs de los componentes 
         for(auto& info : _initInfoComponentsMap){
             
@@ -63,12 +79,7 @@ void vdk_scene_loader::SceneCreator::setUIDs()
             _currentScene->reasingComponentId(comp);
         }
 
-        for (auto& e : _gameObjectsMap) {
-
-            auto& gameObject = e.second;
-
-            _currentScene->reasingGameObjectId(gameObject);
-        }
+      
 
         vdk_debug::log("asignacion de UIDs terminada");
     }
