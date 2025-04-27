@@ -11,8 +11,9 @@ var searchData=
   ['removelistener_8',['removeListener',['../d1/ddb/classvdk__sound_1_1SoundManager.html#aeab53bdc7f3109c66e319ef03f0bd12f',1,'vdk_sound::SoundManager']]],
   ['renderobject_9',['RenderObject',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a1ec63526e1f6e462c13af668f0ba9f44',1,'vdk_basic_components::RenderObject::RenderObject(const RenderObject &amp;other)=default'],['../df/dd6/classvdk__basic__components_1_1RenderObject.html#a1d357fa7957edf17d9b6458ceae62a57',1,'vdk_basic_components::RenderObject::RenderObject()']]],
   ['reset_10',['reset',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#ad20897c5c8bd47f5d4005989bead0e55',1,'vdk_EC::Component::Reference']]],
-  ['right_11',['right',['../d0/d5b/classvdk__EC_1_1Transform.html#a0dda2dab767ee416051eb9b0e0ece090',1,'vdk_EC::Transform']]],
-  ['rigidbody_12',['RigidBody',['../d4/dc8/group__Fisica.html#ga36274a8235a13285aa368da1e937d8aa',1,'vdk_physics::RigidBody::RigidBody(const RigidBody &amp;other)=default'],['../d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7',1,'vdk_physics::RigidBody::RigidBody()']]],
-  ['rotate_13',['rotate',['../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a',1,'vdk_Utils::Vektor3']]],
-  ['rotatearound_14',['rotateAround',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515',1,'vdk_Utils::Vektor3']]]
+  ['restartscene_11',['restartScene',['../da/d65/classvdk__core_1_1SceneManager.html#a633e61cf5022383264e87184cd9e7242',1,'vdk_core::SceneManager']]],
+  ['right_12',['right',['../d0/d5b/classvdk__EC_1_1Transform.html#a0dda2dab767ee416051eb9b0e0ece090',1,'vdk_EC::Transform']]],
+  ['rigidbody_13',['RigidBody',['../d4/dc8/group__Fisica.html#ga36274a8235a13285aa368da1e937d8aa',1,'vdk_physics::RigidBody::RigidBody(const RigidBody &amp;other)=default'],['../d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7',1,'vdk_physics::RigidBody::RigidBody()']]],
+  ['rotate_14',['rotate',['../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a',1,'vdk_Utils::Vektor3']]],
+  ['rotatearound_15',['rotateAround',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515',1,'vdk_Utils::Vektor3']]]
 ];

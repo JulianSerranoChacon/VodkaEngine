@@ -117,6 +117,9 @@ Métodos públicos estáticos</h2></td></tr>
 <tr class="memitem:ab2cf73088d42e5b38deb50797cef77df"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#ab2cf73088d42e5b38deb50797cef77df">desactiveScene</a> (const std::string &amp;sceneName)</td></tr>
 <tr class="memdesc:ab2cf73088d42e5b38deb50797cef77df"><td class="mdescLeft">&#160;</td><td class="mdescRight">si la escena estaba activa, la desactiva y la elimina  <br /></td></tr>
 <tr class="separator:ab2cf73088d42e5b38deb50797cef77df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a633e61cf5022383264e87184cd9e7242"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a633e61cf5022383264e87184cd9e7242">restartScene</a> (const std::string &amp;sceneName)</td></tr>
+<tr class="memdesc:a633e61cf5022383264e87184cd9e7242"><td class="mdescLeft">&#160;</td><td class="mdescRight">si la escena estaba activa, la desactiva y vuelve a cargarla  <br /></td></tr>
+<tr class="separator:a633e61cf5022383264e87184cd9e7242"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39a9df09c55121695fecf99581c65750"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a39a9df09c55121695fecf99581c65750">changeGameObjectScene</a> (<a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">vdk_EC::GameObject</a> *gameObject, const std::optional&lt; std::string &gt; &amp;newSceneName=std::nullopt)</td></tr>
 <tr class="memdesc:a39a9df09c55121695fecf99581c65750"><td class="mdescLeft">&#160;</td><td class="mdescRight">cambia el objeto a la escena indicada  <br /></td></tr>
 <tr class="separator:a39a9df09c55121695fecf99581c65750"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -126,7 +129,7 @@ Métodos públicos estáticos</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>clase que se encarga de proporcionar al usuario metodos para la gestion de escenas </p>
-<p>Expone los metodos loadScene, unLoadScene, activeScene , y desactiveScene </p>
+<p>Expone los metodos loadScene, unLoadScene, activeScene , desactiveScene y restartScene </p>
 </div><h2 class="groupheader">Documentación de las funciones miembro</h2>
 <a id="a4fbdbfea2d5d6b6d78d84270684db8f7" name="a4fbdbfea2d5d6b6d78d84270684db8f7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4fbdbfea2d5d6b6d78d84270684db8f7">&#9670;&#160;</a></span>activeScene()</h2>
@@ -163,6 +166,7 @@ Métodos públicos estáticos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>activa una escena, agregandola al bucle principal de ejecucion </p>
+<p>Solo se activa la escena, si no estaba activada (ejecutando su update) previamente , no tiene en cuenta escenas que vayan a ser desactivadas</p>
 <p>Si la escena ya estaba activa, no hace nada</p>
 <p>Si la escena ya estaba cargada en memoria, y useLoaded esta activo, se usara la escena cargada directamente y la escena dejara de figurar como que esta cargada (se evita leer del fichero de escena y copiar memoria)</p>
 <p>Si la escena ya estaba cargada en memoria, y useLoaded no esta activo, se hara una copia de la escena cargada y sera la copia la que se lance a ejecucion, la escena seguira figurando como cargada (se evita leer del ficheor de escena)</p>
@@ -206,7 +210,8 @@ Métodos públicos estáticos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>cambia el objeto a la escena indicada </p>
-<p>Si la escena indicada no esta activa, no hace nada El cambio sucede al final del frame </p>
+<p>Si la escena indicada no esta activa, no hace nada Si la escena indicada va a ser desactivada o reiniciada, el objeto se destruira con la escena</p>
+<p>El cambio sucede al final del frame </p>
 
 </div>
 </div>
@@ -235,6 +240,7 @@ Métodos públicos estáticos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>si la escena estaba activa, la desactiva y la elimina </p>
+<p>Solo desactiva la escena, si estaba activada (ejecutando su update) previamente y no estaba marcada para ser reiniciada, no tiene en cuenta escenas que vayan a ser activadas</p>
 <p>Si la escena figuraba como cargada, no la descarga, solo se encarga de la escena que estaba ejecutandose Tanto la desactivacion como la destruccion ocurren al final del frame </p>
 
 </div>
@@ -267,6 +273,36 @@ Métodos públicos estáticos</h2></td></tr>
 <p>Para cargar la escena, lee del fichero de escena, y crea la memoria necesaria, llama el initSerializedFields pero no llama a ninguna funcion (awake/start/onEnable) de los componentes</p>
 <p>Solo carga la escena si la escena no esta ya cargada, en cualquier otro caso, no hace nada</p>
 <p>Ocurre en el mismo instante en el que se llama </p>
+
+</div>
+</div>
+<a id="a633e61cf5022383264e87184cd9e7242" name="a633e61cf5022383264e87184cd9e7242"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a633e61cf5022383264e87184cd9e7242">&#9670;&#160;</a></span>restartScene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void restartScene </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>sceneName</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>si la escena estaba activa, la desactiva y vuelve a cargarla </p>
+<p>Solo reinicia la escena si la escena estaba activa (ejecutando su update) y no estaba marcada para ser desactivada</p>
+<p>La desactivacion y eliminacion de la escena, asi como la creacion de la nueva escena ocurren al final del frame </p>
 
 </div>
 </div>

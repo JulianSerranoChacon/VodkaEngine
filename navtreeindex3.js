@@ -1,5 +1,8 @@
 var NAVTREEINDEX3 =
 {
+"functions_w.html":[5,2,0,22],
+"functions_x.html":[5,2,0,23],
+"functions_y.html":[5,2,0,24],
 "functions_~.html":[5,2,0,25],
 "hierarchy.html":[5,1],
 "index.html":[],

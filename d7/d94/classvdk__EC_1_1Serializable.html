@@ -140,6 +140,12 @@ Métodos protegidos</h2></td></tr>
 <tr class="separator:aa8491b51d41fcbe515b4308fada5c33b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aea96e96a4aa07998102261987826e58f"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../d5/d54/classvdk__EC_1_1VDK__Object.html">VDK_Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#aea96e96a4aa07998102261987826e58f">getPrefabReference</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName) const</td></tr>
 <tr class="separator:aea96e96a4aa07998102261987826e58f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72b14d7865045c66d9871043de2b965c"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a72b14d7865045c66d9871043de2b965c">getVektor3</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName) const</td></tr>
+<tr class="memdesc:a72b14d7865045c66d9871043de2b965c"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el Vektor3 asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos  <br /></td></tr>
+<tr class="separator:a72b14d7865045c66d9871043de2b965c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af13cc51ca7fe2a7f53cd6110c7f6ac42"><td class="memItemLeft" align="right" valign="top">VDK_API <a class="el" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#af13cc51ca7fe2a7f53cd6110c7f6ac42">getKaternion</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt; map, std::string variableName) const</td></tr>
+<tr class="memdesc:af13cc51ca7fe2a7f53cd6110c7f6ac42"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el Katernion asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos  <br /></td></tr>
+<tr class="separator:af13cc51ca7fe2a7f53cd6110c7f6ac42"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Atributos protegidos</h2></td></tr>
@@ -150,6 +156,44 @@ Atributos protegidos</h2></td></tr>
 <div class="textblock"><p>interfaz para clases que sean serializables </p>
 <p>Todos los componentes heredan de esta clase Si el usuario quiere declarar structs propios que sean serializables, debe hacer que hereden de esta clase </p>
 </div><h2 class="groupheader">Documentación de las funciones miembro</h2>
+<a id="af13cc51ca7fe2a7f53cd6110c7f6ac42" name="af13cc51ca7fe2a7f53cd6110c7f6ac42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af13cc51ca7fe2a7f53cd6110c7f6ac42">&#9670;&#160;</a></span>getKaternion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a> getKaternion </td>
+          <td>(</td>
+          <td class="paramtype">std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt;&#160;</td>
+          <td class="paramname"><em>map</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>variableName</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>devuelve el Katernion asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos </p>
+
+</div>
+</div>
 <a id="aea96e96a4aa07998102261987826e58f" name="aea96e96a4aa07998102261987826e58f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aea96e96a4aa07998102261987826e58f">&#9670;&#160;</a></span>getPrefabReference()</h2>
 
@@ -261,6 +305,44 @@ Atributos protegidos</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a72b14d7865045c66d9871043de2b965c" name="a72b14d7865045c66d9871043de2b965c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72b14d7865045c66d9871043de2b965c">&#9670;&#160;</a></span>getVektor3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> getVektor3 </td>
+          <td>(</td>
+          <td class="paramtype">std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">SerializedObject</a> &gt;&#160;</td>
+          <td class="paramname"><em>map</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>variableName</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>devuelve el Vektor3 asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos </p>
 
 </div>
 </div>
