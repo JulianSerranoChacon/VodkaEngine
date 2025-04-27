@@ -10,6 +10,9 @@
 #include <stdexcept>
 //#include "../VDK_Utils/checkML.h"
 
+#include "VDK_Utils/Vektor.h"
+#include "VDK_Utils/Katernion.h"
+
 
 
 namespace vdk_EC {
@@ -113,6 +116,15 @@ protected:
 
 
 
+	/**
+	* @brief devuelve el Vektor3 asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos
+	*/
+	VDK_API vdk_Utils::Vektor3 getVektor3(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
+
+	/**
+	* @brief devuelve el Katernion asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos
+	*/
+	VDK_API vdk_Utils::Katernion getKaternion(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
 
 
 	//para que scene pueda llamarlo
