@@ -254,11 +254,22 @@ Scene* Scene::_instantiateScene = nullptr;
 			if (comp->isEnabled() && comp->_gameObject->isActive() && comp->_gameObject->isActiveInHierarchy()) {
 
 				//agregar a lista de enabled
-				enabled.insert({ comp->_uid,comp });
+				auto pair = enabled.insert({ comp->_uid,comp });
+
+				//si el elemento no ha podido ser insertado
+				if (!pair.second) {
+					throw vdk_Utils::FatalVdkError("Error al settear el id de un Component, ya existia un Component con el mismo id");
+				}
+				
 			}
 			else {
 				//agregar a lista de disabled
-				disabled.insert({ comp->_uid,comp });
+				auto pair = disabled.insert({ comp->_uid,comp });
+
+				//si el elemento no ha podido ser insertado
+				if (!pair.second) {
+					throw vdk_Utils::FatalVdkError("Error al settear el id de un Component, ya existia un Component con el mismo id");
+				}
 			}
 		}
 	}
@@ -268,6 +279,8 @@ Scene* Scene::_instantiateScene = nullptr;
 	{
 
 		for (uid_t id : toChangeEnableState) {
+
+			bool isInEnabledList = false;
 
 			//buscar el compoente en los enabled
 			auto it = enabled.find(id);
@@ -286,21 +299,43 @@ Scene* Scene::_instantiateScene = nullptr;
 					continue;
 				}
 			}
+			else {
+				isInEnabledList = true;
+					 
+			}
 
 			//aqui es seguro que el componente existe
 			Component* comp = it->second;
 
 			bool isEnabled = isComponentEnabledInScene(comp);
 
-			//quitar de una lista y insertar en la otra
-			//si no se puede quitar o insertar no pasa nada porque las operaciones fallan pero no modifican el mapa
-			if (isEnabled) {
-				disabled.erase(id);
-				enabled.insert({id,comp});
-			}
-			else {// disabled
-				enabled.erase(id);
-				disabled.insert({ id,comp });
+
+			//si esta en la lista equivocada,cambiar de lista
+			if (isEnabled != isInEnabledList) {
+
+				//quitar de una lista y insertar en la otra
+				if (isEnabled) {
+					disabled.erase(id);
+					
+					auto pair = enabled.insert({id,comp});
+
+					//si el elemento no ha podido ser insertado
+					if (!pair.second) {
+						throw vdk_Utils::FatalVdkError("Error al settear el id de un Component, ya existia un Component con el mismo id");
+					}
+
+				}
+				else {// disabled
+					enabled.erase(id);
+					auto pair =  disabled.insert({ id,comp });
+
+
+					//si el elemento no ha podido ser insertado
+					if (!pair.second) {
+						throw vdk_Utils::FatalVdkError("Error al settear el id de un Component, ya existia un Component con el mismo id");
+					}
+
+				}
 			}
 
 		}
@@ -782,7 +817,12 @@ Scene* Scene::_instantiateScene = nullptr;
 		//lo sacamos de la lista para meterlo con el nuevo uid
 		_gameObjectList.erase(_gameObjectList.find(gameObject->_uid));
 		gameObject->_uid = id;
-		_gameObjectList.insert({ gameObject->_uid,gameObject });
+		auto pair = _gameObjectList.insert({ gameObject->_uid,gameObject });
+
+		//si el elemento no ha podido ser insertado
+		if (!pair.second) {
+			throw vdk_Utils::FatalVdkError("Error al settear el id de un GameObject, ya existia un GameObject con el mismo id");
+		}
 	}
 
 	void Scene::setComponentId(Component* comp, uid_t id) {
