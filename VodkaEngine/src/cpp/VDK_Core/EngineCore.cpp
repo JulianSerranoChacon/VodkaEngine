@@ -483,7 +483,9 @@ void EngineCore::loadScene(const std::string& sceneName)
 
 		//despues de inicializar las referencias, reasignamos los UIDs de la escena, para que no colisionen con los de escenas anteriores
 		sceneCreator.setUIDs();
-	
+		
+
+		
 	
 		//agregamos la escena como cargada
 		_loadedScenes.insert({ sceneName, scene });
@@ -548,6 +550,9 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
         //agregamos la escena a la lista de escenas que tienen que ser activadas
         _toActiveScenes.insert({sceneName, newScene });
 
+
+		//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
+		addComponentsInScene(newScene);
 
         //llamar al awake/start/onEnable de todos los componentes de la escena
         awakeComponentsInScene(newScene);
@@ -1161,10 +1166,19 @@ void EngineCore::awakeComponentsInScene(vdk_EC::Scene *scene)
 {
     for(auto &list : scene->_compTypeDataList)
     {
-        for(auto &c : list.newComponents)
+        for(auto &it : list.enabledComponents)
         {
+			auto& c = it.second;
+
             c->awake();
         }
+
+		for (auto& it : list.disabledComponents)
+		{
+			auto& c = it.second;
+
+			c->awake();
+		}
     }
 }
 
@@ -1172,10 +1186,19 @@ void EngineCore::startComponentsInScene( vdk_EC::Scene* scene )
 {
     for(auto &list : scene->_compTypeDataList)
     {
-        for(auto &c : list.newComponents)
-        {
-            c->start();
-        }
+		for (auto& it : list.enabledComponents)
+		{
+			auto& c = it.second;
+
+			c->start();
+		}
+
+		for (auto& it : list.disabledComponents)
+		{
+			auto& c = it.second;
+
+			c->start();
+		}
     }
 }
 
@@ -1183,16 +1206,34 @@ void EngineCore::enableComponentsInScene( vdk_EC::Scene* scene )
 {
     for(auto &list : scene->_compTypeDataList)
     {
-        for(auto &c : list.newComponents)
-        {
-            //solo llamamos al on enable si corresponde
-            if(c->isEnabled() && c->getGameObject()->isActive() &&
-               c->getGameObject()->isActiveInHierarchy())
-            {
+		for (auto& it : list.enabledComponents)
+		{
+			auto& c = it.second;
 
-                c->onEnable();
-            }
-        }
+
+			//solo llamamos al on enable si corresponde
+			if (c->isEnabled() && c->getGameObject()->isActive() &&
+				c->getGameObject()->isActiveInHierarchy())
+			{
+
+				c->onEnable();
+			}
+		}
+
+		for (auto& it : list.disabledComponents)
+		{
+			auto& c = it.second;
+
+
+			//solo llamamos al on enable si corresponde
+			if (c->isEnabled() && c->getGameObject()->isActive() &&
+				c->getGameObject()->isActiveInHierarchy())
+			{
+
+				c->onEnable();
+			}
+		}
+
     }
 }
 

@@ -59,6 +59,7 @@ void vdk_scene_loader::SceneCreator::setUIDs()
         //para que no haya colisiones de UIDs
         _currentScene->clearGameObjectsList();
 
+        _currentScene->clearComponentsLists();
 
 
         //reasignar el UID de los gameObjects

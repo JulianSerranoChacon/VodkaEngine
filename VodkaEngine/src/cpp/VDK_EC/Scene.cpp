@@ -80,7 +80,7 @@ Scene* Scene::_instantiateScene = nullptr;
 				//esto tambien nos sirve para gestionar los componentes que se instancien en el onDestroy de otros componentes
 				//los objetos seran destruidos , pero sin llamar al onDestroy, por lo que no habra leaks (al menos del motor),
 				//si el usuario liberaba memoria en el onDestroy, podria haberlo
-				_deletionList.push_back(comp);
+				_deletionList.push_back(comp.second);
 				//delete comp;
 			}
 		}
@@ -142,39 +142,28 @@ Scene* Scene::_instantiateScene = nullptr;
 
 		//buscar en los gameObject
 		
-		for (auto& e : _gameObjectList) {
-			
-			if (e.second->getUID() == uid) {
-				obj = e.second;
-				break;
-			}
-		}
-		
-		//si ya lo hemos encontrado, salimos
-		if (obj != nullptr) {
+		auto gameObjectIt = _gameObjectList.find(uid);
+
+		if (gameObjectIt != _gameObjectList.end()) {
+			obj = gameObjectIt->second;
+
 			return obj;
+
 		}
-
-
 
 		//buscar en los componentes
-		//TODO: cambiar lista de newComponents por unordered map para busquedas mas rapidas
-
 		for (auto& compList : _compTypeDataList) {
 
+			//asumimmos que el componente solo estara en la lista de newComponents
 
-			for (auto& e : compList.newComponents) {
-				if (e->getUID() == uid) {
-					obj = e;
-					break;
-				}
-				
-			}
 
-			//si ya lo hemos encontrado, salimos
-			if (obj != nullptr) {
+			auto compIt = compList.newComponents.find(uid);
+
+			if (compIt != compList.newComponents.end()) {
+				obj = compIt->second;
 				return obj;
 			}
+
 		}
 
 
@@ -248,9 +237,11 @@ Scene* Scene::_instantiateScene = nullptr;
 	}
 
 	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o OnEnable
-	void Scene::addComponents(componentList& enabled, componentList& disabled, std::vector<Component*>& newComponents)
+	void Scene::addComponents(componentList& enabled, componentList& disabled, componentList& newComponents)
 	{
-		for (auto& comp : newComponents) {
+		for (auto& it : newComponents) {
+
+			auto comp = it.second;
 
 			//solo si se cumplen las 3 esta activo
 			if (comp->isEnabled() && comp->_gameObject->isActive() && comp->_gameObject->isActiveInHierarchy()) {
@@ -603,7 +594,7 @@ Scene* Scene::_instantiateScene = nullptr;
 
 			CompTypeData& compData = getCompTypeData(compType);
 
-			compData.newComponents.push_back(compCopy);
+			compData.newComponents.insert({ compCopy->getUID() ,compCopy});
 
 		}
 
@@ -734,7 +725,7 @@ Scene* Scene::_instantiateScene = nullptr;
 			compData.disabledComponents.erase({ compUID });
 
 			//eliminado de la lista newComponents coste O(n)
-			auto it = std::find(compData.newComponents.begin(), compData.newComponents.end(), comp.second);
+			auto it = compData.newComponents.find(comp.second->getUID());
 			if (it !=  compData.newComponents.end()) {
 				compData.newComponents.erase(it);
 			}
@@ -837,13 +828,36 @@ Scene* Scene::_instantiateScene = nullptr;
 		}
 	}
 
+	//este metodo solo se llama desde el creador de escenas,inmediatamente despues de crear el componente
 	void Scene::setComponentId(Component* comp, uid_t id) {
 		
-		//este metodo solo se llama desde el creador de escenas,inmediatamente despues de crear el componente
-		//como no esta agregado a ninguna lista usando su _uid, no hace falta quitarlo y se puede cambiar directamente
+		CompType type = comp->_myType;
 
-		//TODO: si se cambia lista de newComponents , cambiar esto como el setGameObjectID
+		auto& compData = getCompTypeData(type);
+
+		auto& list = compData.newComponents;
+
+		auto it = list.find(comp->_uid);
+
+		//lo sacamos de la lista para meterlo con el nuevo uid
+
+		if (it != list.end()) {
+			list.erase(it);
+		}
+
 		comp->_uid = id;
+		auto pair = list.insert({ comp->_uid,comp });
+
+		//si el elemento no ha podido ser insertado
+		if (!pair.second) {
+
+			//eliminamos la memoria del componente que ibamos a insertar
+			delete comp;
+
+			throw vdk_Utils::FatalVdkError("Error al settear el id de un Component, ya existia un Component con el mismo id");
+		}
+
+
 	}
 
 	void Scene::initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component)
@@ -875,6 +889,14 @@ Scene* Scene::_instantiateScene = nullptr;
 	void Scene::clearGameObjectsList()
 	{
 		_gameObjectList.clear();
+	}
+
+	void Scene::clearComponentsLists()
+	{
+		for (auto& it : _compTypeDataList) {
+			it.newComponents.clear();
+		}
+
 	}
 
 
@@ -928,7 +950,7 @@ Scene* Scene::_instantiateScene = nullptr;
 
 		CompTypeData& compData = getCompTypeData(compType);
 
-		compData.newComponents.push_back(newComponent);
+		compData.newComponents.insert({newComponent->getUID() ,newComponent });
 
 		//solo llamar a las funciones de inicializacion si nos lo indican
 		if (init) {

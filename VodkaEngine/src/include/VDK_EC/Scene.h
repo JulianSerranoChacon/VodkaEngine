@@ -138,8 +138,7 @@ private:
 		std::vector<std::pair<uid_t, std::string>> toBeDeleted;
 
 		//componentes que se deben agregar este frame
-		//TODO: cambiar por componentList
-		std::vector<Component*> newComponents;
+		componentList newComponents;
 
 		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
 		//al final del frame se recorre la lista garantizando que pertenecen a la lista correspondiente
@@ -248,6 +247,7 @@ private:
 
 
 	VDK_API void clearGameObjectsList();
+	VDK_API void clearComponentsLists();
 
 #pragma endregion
 
@@ -260,7 +260,7 @@ private:
 
 	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o onEnable
 	VDK_API void addComponents(componentList& enabled, componentList& disabled,
-		std::vector<Component*>& newComponents);
+		componentList& newComponents);
 
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
 	VDK_API void changeEnableStateComponents(componentList& enabled, componentList& disabled,
@@ -328,7 +328,7 @@ private:
 
 		CompTypeData& compData = getCompTypeData(compType, newComponent);
 
-		compData.newComponents.push_back(newComponent);
+		compData.newComponents.insert({ newComponent->getUID() , newComponent});
 
 		//solo llamar a las funciones de inicializacion si nos lo indican
 		if (init) {

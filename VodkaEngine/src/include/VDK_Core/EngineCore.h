@@ -224,7 +224,7 @@ private:
 	//INICIALIZACION DE ESCENAS
 
 	//estos metodos se deben llamar solo despues de cargar la escena,
-	// asumen que todos los componentes estan en la lista de "newComponents"
+	// asumen que todos los componentes estan en las listas de enabled y disabled
 	void awakeComponentsInScene(vdk_EC::Scene* scene);
 	void startComponentsInScene(vdk_EC::Scene* scene);
 
