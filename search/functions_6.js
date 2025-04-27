@@ -26,7 +26,7 @@ var searchData=
   ['getnextlistenerindex_23',['getNextListenerIndex',['../d1/ddb/classvdk__sound_1_1SoundManager.html#a6e109eb758136454cdfd6ebafe81c300',1,'vdk_sound::SoundManager']]],
   ['getogrewindow_24',['getOgreWindow',['../dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09',1,'vdk_render::RenderManager']]],
   ['getparent_25',['getParent',['../d0/d5b/classvdk__EC_1_1Transform.html#a9b58c1153478f617a36ff6e0dde44b50',1,'vdk_EC::Transform']]],
-  ['getprefabreference_26',['getPrefabReference',['../d7/d94/classvdk__EC_1_1Serializable.html#a3decbb48f613a4afc1f462e8eb50d2d1',1,'vdk_EC::Serializable']]],
+  ['getprefabreference_26',['getPrefabReference',['../d7/d94/classvdk__EC_1_1Serializable.html#aea96e96a4aa07998102261987826e58f',1,'vdk_EC::Serializable']]],
   ['getquit_27',['getQuit',['../da/d0a/classvdk__input_1_1InputManager.html#a09c6333fd293240b2a7b6d556c4e1d7a',1,'vdk_input::InputManager']]],
   ['getreference_28',['getReference',['../d7/d94/classvdk__EC_1_1Serializable.html#aa8491b51d41fcbe515b4308fada5c33b',1,'vdk_EC::Serializable']]],
   ['getrelativeposition_29',['getRelativePosition',['../d0/d5b/classvdk__EC_1_1Transform.html#ac84f9edda1eaabe03f5712208e2daecd',1,'vdk_EC::Transform']]],
