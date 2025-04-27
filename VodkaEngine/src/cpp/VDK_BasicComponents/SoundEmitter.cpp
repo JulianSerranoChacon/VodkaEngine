@@ -30,15 +30,16 @@ void vdk_basic_components::SoundEmitter::awake()
 {
     _soundManager = vdk_sound::SoundManager::getInstance();
     _soundManager->addSound(_soundPath.c_str(), _soundID, vdk_sound::SOUNDMODE::TRIDIMENSIONAL, _loop);
+    _soundManager->setMinMax3D(_minDistance, _maxDistance, _soundID);
     _soundChannel = nullptr;
-
-    if (_playOnAwake)
-        play();
 }
 
 void vdk_basic_components::SoundEmitter::start()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+
+    if (_playOnAwake)
+        play();
 }
 
 void vdk_basic_components::SoundEmitter::update()
@@ -86,8 +87,8 @@ VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
     {
         _soundPath = getValue<std::string>(map, "audioClip");
         _soundID = getValue<int>(map, "audioID");
-        _minDistance = getValue<float>(map, "maxDistance");
-        _maxDistance = getValue<float>(map, "minDistance");
+        _minDistance = getValue<float>(map, "minDistance");
+        _maxDistance = getValue<float>(map, "maxDistance");
         _soundGroup = getValue<int>(map, "soundGroup");
         _paused = getValue<bool>(map, "paused");
         _loop = getValue<bool>(map, "loop");

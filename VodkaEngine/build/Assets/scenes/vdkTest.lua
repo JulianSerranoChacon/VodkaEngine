@@ -45,12 +45,12 @@ Scene = {
                    id = 13,
                    initializationVariables = {
 
-                    { name = "audioClip", value = "",type0 = "string"},
+                    { name = "audioClip", value = "Assets/sonidos/hombreOceano.mp3",type0 = "string"},
                     { name = "audioID", value = 0,type0 = "int"},
-                    { name = "minDistance", value = 1,type0 = "float"},
+                    { name = "minDistance", value = 10,type0 = "float"},
                     { name = "maxDistance", value = 100,type0 = "float"},
                     { name = "soundGroup", value = 0,type0 = "int"},
-                    { name = "playOnAwake", value = false,type0 = "bool"},
+                    { name = "playOnAwake", value = true,type0 = "bool"},
                     { name = "loop", value = false,type0 = "bool"},
                     { name = "paused", value = false,type0 = "bool"}
                    }
@@ -88,7 +88,7 @@ Scene = {
                    id = 16,
                    initializationVariables = {
 
-                    { name = "position", value = {0,0,0}, type0 = "vector", type1 = "float"},
+                    { name = "position", value = {0, 0,0}, type0 = "vector", type1 = "float"},
                     { name = "rotation", value = {1,0,0,0}, type0 = "vector", type1 = "float"},
                     { name = "scale", value = {1,1,1}, type0 = "vector", type1 = "float"},
                     { name = "children", value = { -1 },type0 = "vector", type1 = "int"}
