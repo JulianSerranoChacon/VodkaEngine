@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"db/d3d/structvdk__scene__loader_1_1ComponentData.html#a7441ef0865bcb3db9b8064dd7375c1ea":[5,0,7,0,1],
 "db/d3d/structvdk__scene__loader_1_1ComponentData.html#a7a53726c8d2e28a1e948ed39b24ed607":[5,0,7,0,0],
 "db/d3d/structvdk__scene__loader_1_1ComponentData.html#aa78f97bb824f2b931ddc26bcf51344fa":[5,0,7,0,3],
 "db/d5e/classSinbadTestDance.html":[5,0,15],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "functions_vars.html":[5,2,2],
 "functions_w.html":[5,2,0,22],
 "functions_x.html":[5,2,0,23],
-"functions_y.html":[5,2,0,24],
-"functions_~.html":[5,2,0,25]
+"functions_y.html":[5,2,0,24]
 };
