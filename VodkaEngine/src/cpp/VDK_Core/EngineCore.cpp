@@ -1248,44 +1248,57 @@ void EngineCore::updatePositionsBeforeFixedUpdate()
 	// actualizar posiciones de rigidbodies
 	for (auto& it : _activeScenes) {
 
-		//TODO: recorrer tambien los inactivos?
-
-		//recorrer los componentes de fisica activos
-
-		for (auto& comp : it.second->getCompTypeData( vdk_EC::CompType::PHYSICS ).enabledComponents) {
-
-			vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
-
-			if (collider != nullptr) {
-				collider->updatePhysicTransform();
-			}
-		}
+		updatePositionsBeforeFixedUpdateInScene(it.second);
 	}
 
-	//TODO: agregar _persistentScene
+	updatePositionsBeforeFixedUpdateInScene(_persistentScene);
+
 }
 
 void EngineCore::updatePositionsAfterFixedUpdate()
 {
 	// actualizar posiciones de transforms
 	for (auto& it : _activeScenes) {
-
-		//TODO: recorrer tambien los inactivos?
-
-		//recorrer los componentes de fisica activos
-
-		for (auto& comp : it.second->getCompTypeData( vdk_EC::CompType::PHYSICS ).enabledComponents) {
-
-			vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
-
-			if (collider != nullptr) {
-				collider->updateTrasform();
-			}
-		}
+		updatePositionsAfterFixedUpdateInScene(it.second);
+	
 	}
 
-	//TODO: agregar _persistentScene
+	updatePositionsAfterFixedUpdateInScene(_persistentScene);
 
+}
+
+void EngineCore::updatePositionsBeforeFixedUpdateInScene(vdk_EC::Scene* scene)
+{
+
+	//TODO: recorrer tambien los inactivos?
+
+	//recorrer los componentes de fisica activos
+
+	for (auto& comp :scene->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
+
+		vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
+
+		if (collider != nullptr) {
+			collider->updatePhysicTransform();
+		}
+	}
+}
+
+void EngineCore::updatePositionsAfterFixedUpdateInScene(vdk_EC::Scene* scene)
+{
+
+	//TODO: recorrer tambien los inactivos?
+
+	//recorrer los componentes de fisica activos
+
+	for (auto& comp : scene->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
+
+		vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
+
+		if (collider != nullptr) {
+			collider->updateTrasform();
+		}
+	}
 }
 
 

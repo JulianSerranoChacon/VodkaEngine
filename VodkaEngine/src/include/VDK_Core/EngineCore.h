@@ -202,6 +202,10 @@ private:
 
 	void updatePositionsAfterFixedUpdate();
 
+	void updatePositionsBeforeFixedUpdateInScene(vdk_EC::Scene* scene);
+
+	void updatePositionsAfterFixedUpdateInScene(vdk_EC::Scene* scene);
+
 
 	void pollPhysicsEvents();
 
