@@ -1305,9 +1305,6 @@ void EngineCore::updatePositionsAfterFixedUpdateInScene(vdk_EC::Scene* scene)
 
 void EngineCore::pollPhysicsEvents()
 {
-	//TODO: agregar _persistentScene
-
-
 
 	//obtener el buffer de colisiones
 	auto& collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
@@ -1319,14 +1316,28 @@ void EngineCore::pollPhysicsEvents()
 		vdk_physics::CollisionData coll = collBuffer.front();
 		collBuffer.pop();
 
-		//TODO: control de errores en los accesos
+
+
+		//TODO: control de errores en los accesos (de momento asumimos que las escenas son validas)
+
 
 		//obtener los 2 objetos involucrados en la colision
-		vdk_EC::GameObject* const gameObjectA = _activeScenes.at( coll.sceneId.value() )->_gameObjectList.at( coll.objectUid );
-		vdk_EC::GameObject* const gameObjectB = _activeScenes.at( coll.sceneId.value() )->_gameObjectList.at( coll.otherUid );
+		vdk_EC::GameObject* gameObjectA;
+		vdk_EC::GameObject* gameObjectB;
 
+		//si la colision ha ocurrido en la escena _pesistentScene
+		if (coll.sceneId == std::nullopt) {
+			gameObjectA =_persistentScene->_gameObjectList.at(coll.objectUid);
+			gameObjectB = _persistentScene->_gameObjectList.at(coll.otherUid);
 
-
+		}
+		else { // si la colision ha ocurrido en alguna de las escenas activas
+			gameObjectA = _activeScenes.at(coll.sceneId.value())->_gameObjectList.at(coll.objectUid);
+			gameObjectB = _activeScenes.at(coll.sceneId.value())->_gameObjectList.at(coll.otherUid);
+		}
+	
+		
+		
 		//obtener la info de la colision para cada objeto
 
 		//objeto colision de A
