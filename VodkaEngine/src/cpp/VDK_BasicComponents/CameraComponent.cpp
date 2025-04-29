@@ -53,36 +53,55 @@ void CameraComponent::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
     try {
-        Ogre::SceneManager* sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
-
-        _cam = sceneManager->createCamera(getValue<std::string>(map, "cameraName"));
-
+       
         auto iterator = map.find("nearClipDistance");
         if (iterator != map.end() && iterator->second.getCastedBasicValue<float>() > 0)
-            _cam->setNearClipDistance(iterator->second.getCastedBasicValue<float>());
+			nearCliptDistance = iterator->second.getCastedBasicValue<float>();
         else
         {
             vdk_debug::warning("Error creando camara, no hay valor de nearClipDistance. Usando valor predeterminado (0.5).");
-            _cam->setNearClipDistance(0.5);
+			nearCliptDistance = 0.5;
         }
 
         iterator = map.find("farClipDistance");
         if (iterator != map.end())
-            _cam->setFarClipDistance(iterator->second.getCastedBasicValue<float>());
+			farClipDistance = iterator->second.getCastedBasicValue<float>();
         else
         {
             vdk_debug::warning("Error creando camara, no hay valor de farClipDistance. Usando valor predeterminado (1000).");
-			_cam->setFarClipDistance(1000);
+			farClipDistance = 1000;
         }
 			
         iterator = map.find("fieldOfView");
         if (iterator != map.end())
-            changeFov(iterator->second.getCastedBasicValue<float>());
+			fieldOfView = iterator->second.getCastedBasicValue<float>();
         else
         {
             vdk_debug::warning("Error creando camara, no hay valor de fieldOfView. Usando valor predeterminado (60).");
-            changeFov(60);
+            fieldOfView = 60;
         }
+
+        //backgroundColor = getVektor3(map, "backgroundColor"); tendrá q hacerse en un futuro
+
+        
+    }
+    catch (vdk_Utils::VdkException& e)
+    {
+        throw vdk_Utils::VdkException(("Error inicializando cámara de la entidad ", getGameObject()->getUID(), e.what()));
+    }
+	
+	
+}
+
+void CameraComponent::awake()
+{
+    try {
+        Ogre::SceneManager* sceneManager = vdk_render::RenderManager::getInstance()->getSceneManager();
+
+        _cam = sceneManager->createCamera(std::to_string(getGameObject()->getUID()));
+        _cam->setNearClipDistance(nearCliptDistance);
+        _cam->setFarClipDistance(farClipDistance);
+        changeFov(fieldOfView);
 
         _cam->setAutoAspectRatio(true);
 
@@ -90,26 +109,26 @@ void CameraComponent::initSerializedFields(
         _camSceneNode->attachObject(_cam);
 
         _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
+        //_viewport->setBackgroundColour(Ogre::ColourValue(backgroundColor.getX(), backgroundColor.getY(), backgroundColor.getZ()));
         _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
+
+
+        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+	    Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getRelativePosition());
+        _camSceneNode->setPosition(posVec);
+	    Ogre::Quaternion rotQuat = vdk_render::RenderManager::katernionToOgre(_transform->getRelativeRotation());
+	    _camSceneNode->setOrientation(rotQuat);
+
+
+    }
+    catch (Ogre::Exception& e)
+    {
+        vdk_debug::error(("Error creando camara. La excepción de Ogre dice:", e.getDescription()));
     }
     catch (vdk_Utils::VdkException& e)
     {
         throw vdk_Utils::VdkException(("Error inicializando cámara de la entidad ", getGameObject()->getUID(), e.what()));
     }
-	catch (Ogre::Exception & e)
-	{
-		vdk_debug::error(("Error creando camara. La excepción de Ogre dice:", e.getDescription()));
-	}
-	
-}
-
-void CameraComponent::awake()
-{
-    _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-	Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getRelativePosition());
-    _camSceneNode->setPosition(posVec);
-	Ogre::Quaternion rotQuat = vdk_render::RenderManager::katernionToOgre(_transform->getRelativeRotation());
-	_camSceneNode->setOrientation(rotQuat);
 
     // default lookat
     //_transform->lookAt(vdk_Utils::Vektor3(0, 0, 0));

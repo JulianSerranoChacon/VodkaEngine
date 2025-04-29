@@ -90,6 +90,11 @@ private:
     Ogre::Camera *_cam = nullptr;
     Ogre::SceneNode *_camSceneNode = nullptr;
     Ogre::Viewport *_viewport = nullptr;
+
+    float nearCliptDistance;
+	float farClipDistance;
+    float fieldOfView;
+    vdk_Utils::Vektor3 backgroundColor;
 };
 
 }
