@@ -1,3 +1,0 @@
-DEFAULT: 1
-EXCEPTIONS:
-1 + 1
