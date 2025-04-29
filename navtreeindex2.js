@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"db/d27/classvdk__basic__components_1_1CameraComponent.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,0,1,5],
+"db/d27/classvdk__basic__components_1_1CameraComponent.html#aed95e9cb43fc205bee70aef5a643f717":[5,0,0,1,3],
 "db/d27/classvdk__basic__components_1_1CameraComponent.html#aee7be93617a6078496df31830d454990":[5,0,0,1,6],
 "db/d3d/structvdk__scene__loader_1_1ComponentData.html":[5,0,7,0],
 "db/d3d/structvdk__scene__loader_1_1ComponentData.html#a1ec3722b3845e27348dc1dcce734b8b9":[5,0,7,0,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "functions_r.html":[5,2,0,17],
 "functions_s.html":[5,2,0,18],
 "functions_t.html":[5,2,0,19],
-"functions_type.html":[5,2,3],
-"functions_u.html":[5,2,0,20],
-"functions_v.html":[5,2,0,21]
+"functions_type.html":[5,2,3]
 };
