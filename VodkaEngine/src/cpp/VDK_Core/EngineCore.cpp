@@ -539,8 +539,6 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 
             Scene* originalScene = it->second;
 
-            //TODO: implementar constructor por copia de la escena para garantizar que funciona correctamente
-
             //llamamos al constructor por copia de la escena
             newScene = new Scene(*originalScene);
         }

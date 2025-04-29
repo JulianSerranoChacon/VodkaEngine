@@ -62,10 +62,15 @@ public:
 private:
 
 	//deben ser privados para gestionarse solo con loadScene y unloadScene
+
+	//constructor y destructor
 	VDK_API Scene();
 	VDK_API ~Scene();
 
 
+
+	//para copiar las escenas cargadas, usamos el instantiate privado que rellena listas y despues inicializamos en orden todos los componentes nuevos
+	//deja los GameObject en la lista de _gameObjectsList y los componentes en la lista de _newComponents
 	VDK_API Scene(const Scene& other);
 
 	/*
@@ -90,12 +95,6 @@ private:
 		el resto de componentes, llama a su update,lateupdate, fixed update... constantemente (en el bucle de juego)
 	*/
 
-	/*
-	lista de prefabs global?
-
-	destroy (invalidar referencias?) wrapper de referencias?
-	
-	*/
 
 private:
 
@@ -183,6 +182,8 @@ private:
 	* @brief metodo recursivo que instancia un GameObject y todos sus hijos
 	* 
 	* Rellena varias listas para gestionar las referencias de dichos objetos
+	* Se usa tambien en el constructor por copia de la escena
+	* 
 	*/
 	VDK_API GameObject* instantiate(
 		GameObject* original, Transform* copyParent,

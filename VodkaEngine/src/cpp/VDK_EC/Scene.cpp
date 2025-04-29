@@ -38,7 +38,6 @@ Scene* Scene::_instantiateScene = nullptr;
 
 
 		//TODO: cambiar borrado para que use la component factory
-		//TODO: Gestion de instanciacion en onDestroy
 
 		//encolamos la destruccion de componentes, esto permite acceder al resto de componentes en onDestroy
 		std::vector<vdk_EC::Component*> _deletionList;
@@ -101,8 +100,72 @@ Scene* Scene::_instantiateScene = nullptr;
 	//constructor por copia
 	Scene::Scene(const Scene& other)
 	{
-		//TODO: implementar constructor por copia para copia de escenas cargadas
+		//inicializar con el numero de tipos a usar
+		_compTypeDataList.resize((int)CompType::TYPES_COUNT);
 
+		//copiar el nombre de la escena
+		_name = other._name;
+
+
+		//listas para guardar la informacion de los nuevos elementos creados
+		//necesarias para arreglar referencias
+
+		//nuevo UID-> nuevo VDK_Object*
+		std::unordered_map<uid_t, VDK_Object*> newObjectsList;
+
+		//antiguo UID -> nuevo UID
+		std::unordered_map<uid_t, uid_t> copiedObjectsList;
+
+		//nuevos Component* 
+		std::vector<Component*> newComponentsList;
+
+
+		//copiar los gameObjects de la otra escena
+		for (auto& it : other._gameObjectList) {
+
+			//copiamos solo los gameObjects que sean "raiz", es decir,que no tengan padres, para evitar copias repetidas y copiar correctamente la jerarquia
+
+			auto& gameObject = it.second;
+
+			auto transform = gameObject->getComponent<Transform>();
+
+			//solo si tenemos transform y el transform no tiene padre, lo copiamos
+			if (transform != nullptr && transform->getParent() == nullptr) {
+				instantiate(it.second, nullptr, copiedObjectsList, newObjectsList, newComponentsList);
+			}
+		}
+
+
+		//despues de haber creado todos los componentes (y agregarlos a las listas correspondientes)
+		//arreglar referencias
+
+		//para cada componente nuevo
+		for (auto& comp : newComponentsList) {
+
+			//para cada referencia 
+			for (auto& ref : comp->_references) {
+
+				//si la referencia era "interna"
+
+				//buscar la referencia en la lista de objetos copiados
+				auto it = copiedObjectsList.find(ref->getVDK_Object()->getUID());
+
+				//si existe
+				if (it != copiedObjectsList.end()) {
+
+					//setear la referencia, en el nuevo VDK_Object que tenia el nuevo id del VDK_Object original
+					ref->setVDK_Object(newObjectsList.find(it->second)->second);
+				}
+
+
+				//sino, no hacemos nada (la referencia es externa)
+
+			}
+		}
+
+
+		//en este punto hemos creado todos los objetos, sus componentes y arreglado las referencias
+		//desde fuera se hara flush de las listas y se llamara al awake y start de los componentes
 
 	}
 
@@ -556,7 +619,8 @@ Scene* Scene::_instantiateScene = nullptr;
 		//asignarle un nuevo UID y limpiar su lista de componentes
 		copy->_components.clear();
 
-		//asignar la escena, la asignamos a la escena desde la que se ha llamado al instantiate
+		//asignar la escena, la asignamos a la escena desde la que se ha llamado al 
+		//IMPORTANTE: si se cambia esto, cambiar el constructor por copia de la escena
 		copy->_scene = this;
 
 
