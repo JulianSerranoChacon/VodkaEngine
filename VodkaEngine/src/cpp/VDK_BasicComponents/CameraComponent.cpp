@@ -144,7 +144,7 @@ void CameraComponent::update()
 {
     Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
     _camSceneNode->setPosition(posVec.x, posVec.y, posVec.z);
-    Ogre::Quaternion quat = vdk_render::RenderManager::katernionToOgre(_transform->getRelativeRotation());
+    Ogre::Quaternion quat = vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation());
     _camSceneNode->setOrientation(quat);
 }
 
