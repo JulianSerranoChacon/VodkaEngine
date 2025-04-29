@@ -74,7 +74,7 @@ void RenderObject::update()
         
     }
 
-    double deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
+    double deltaTime = vdk_Utils::Time::getInstance()->getDeltaTime(); // operacion de conseguir el deltatime
     UpdateAnimations(deltaTime);
     
 }

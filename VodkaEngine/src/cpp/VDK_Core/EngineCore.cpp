@@ -393,6 +393,8 @@ void EngineCore::freeModules()
 	vdk_sound::SoundManager::close();
 
 	vdk_physics::PhysicsManager::close();
+
+	vdk_Utils::Time::close();
 }
 
 void EngineCore::freeScenes()
