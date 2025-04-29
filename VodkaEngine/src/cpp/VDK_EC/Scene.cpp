@@ -924,6 +924,11 @@ Scene* Scene::_instantiateScene = nullptr;
 
 	}
 
+	void Scene::setGameObjectName(GameObject* gameObject, std::string name)
+	{
+		gameObject->_name = name;
+	}
+
 	void Scene::initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component)
 	{
 		try

@@ -114,6 +114,9 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
         //settear el ID al que hemos leido en la escena
         _currentScene->setGameObjectId(auxGO, gameObjData.id);
 
+        //settear el nombre del GameObject
+        _currentScene->setGameObjectName(auxGO, gameObjData.name);
+
         //settear el estado de activacion del objeto
         _currentScene->setActiveWithoutOnEnableOnDisable(auxGO, gameObjData.isActive);
 

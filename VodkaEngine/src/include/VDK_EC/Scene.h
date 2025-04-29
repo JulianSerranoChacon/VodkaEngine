@@ -238,6 +238,8 @@ private:
 
 	VDK_API void setComponentId(Component* comp, uid_t id);
 
+	VDK_API void setGameObjectName(GameObject* gameObject,std::string name);
+
 
 	//inicializar los campos serializados de un componente
 	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);

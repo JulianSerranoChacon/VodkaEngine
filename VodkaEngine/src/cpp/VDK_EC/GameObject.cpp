@@ -6,10 +6,6 @@
 
 namespace vdk_EC
 {
-	const Scene* GameObject::getScene() const
-	{
-		return _scene;
-	}
 
 	VDK_API GameObject* const GameObject::findObjectByUid(uid_t id) const
 	{
