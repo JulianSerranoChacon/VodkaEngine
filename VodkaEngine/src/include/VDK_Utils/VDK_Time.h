@@ -8,16 +8,13 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
+#include "VDK_Debug/DebugMain.h"
 
 namespace vdk_core
 {
 class EngineCore;
 }
 namespace vdk_Utils {
-
-
-
-
 
 /**
 * @class Time
@@ -27,6 +24,23 @@ class Time {
 
 
 public:
+	VDK_API inline static Time* getInstance() {
+		return _instance;
+	}
+
+	VDK_API static void init()
+	{
+		if (_instance == nullptr)
+		{
+			vdk_debug::log("Inicializando Time...");
+
+			_instance = new Time();
+			_deltaTime = 0;
+			_fixedDeltaTime = 0;
+
+			vdk_debug::log("Time inicializado");
+		}
+	}
 
 	/**
 	* @brief devuelve el delta time del frame actual
@@ -38,10 +52,9 @@ public:
 	/**
 	* @brief devuelve el fixed delta time del frame actual
 	*/
-	inline static double getFixedDeltaTime() {
+	VDK_API inline static double getFixedDeltaTime() {
 		return _fixedDeltaTime;
 	}
-
 
 private:
 
@@ -61,7 +74,7 @@ private:
 	static double _fixedDeltaTime;
 
 	//TODO: timeScale, realDeltaTime...
-
+	static Time* _instance;
 
 	//para que el bucle principal asigne el deltaTime cada frame
 	friend vdk_core::EngineCore;

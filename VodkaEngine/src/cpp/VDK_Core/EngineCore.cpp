@@ -156,6 +156,8 @@ void EngineCore::initModules()
 		//INIT PHISIC
 		vdk_physics::PhysicsManager::init();
 
+		// INIT TIME
+		vdk_Utils::Time::init();
 	}
 	catch (vdk_Utils::VdkException& e)
 	{
@@ -317,7 +319,7 @@ void EngineCore::runMainLoop()
 			//esto en segundos (lo q usa ogre)
 			_deltaTime = (std::chrono::duration<float>( currTime - lastTime )).count();
 
-			vdk_Utils::Time::setDeltaTime( _deltaTime );
+			vdk_Utils::Time::getInstance()->setDeltaTime( _deltaTime );
 
 			fixedUpdateDelay += _deltaTime;
 
@@ -333,7 +335,7 @@ void EngineCore::runMainLoop()
 				//calcular el fixed delta time
 				_fixedDeltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currFixedTime - lastFixedTime)).count();
 
-				vdk_Utils::Time::setFixedDeltaTime( _fixedDeltaTime );
+				vdk_Utils::Time::getInstance()->setFixedDeltaTime( _fixedDeltaTime );
 
 
 				fixedUpdateDelay -= FIXED_DELTA_TIME;
