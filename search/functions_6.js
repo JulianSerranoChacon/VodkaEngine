@@ -23,7 +23,7 @@ var searchData=
   ['getmap_20',['getMap',['../db/dd4/classvdk__EC_1_1SerializedObject.html#a3171f2a1417cb0fe65d3337579050d66',1,'vdk_EC::SerializedObject']]],
   ['getmass_21',['getMass',['../d4/dc8/group__Fisica.html#gaf0de0486587f51b022592f91ede28ea8',1,'vdk_physics::RigidBody']]],
   ['getmousesense_22',['getMouseSense',['../da/d0a/classvdk__input_1_1InputManager.html#af729c61c6ccf0df14a2feb87ba8ebdbb',1,'vdk_input::InputManager']]],
-  ['getname_23',['getName',['../df/d75/classvdk__EC_1_1Scene.html#a34c8cf87d96cd53685a78ea90122f5df',1,'vdk_EC::Scene']]],
+  ['getname_23',['getName',['../df/db3/classvdk__EC_1_1GameObject.html#a8a60438a5b55d0b2ceb35c8674b9d8c5',1,'vdk_EC::GameObject::getName()'],['../df/d75/classvdk__EC_1_1Scene.html#a34c8cf87d96cd53685a78ea90122f5df',1,'vdk_EC::Scene::getName()']]],
   ['getnextlistenerindex_24',['getNextListenerIndex',['../d1/ddb/classvdk__sound_1_1SoundManager.html#a6e109eb758136454cdfd6ebafe81c300',1,'vdk_sound::SoundManager']]],
   ['getogrewindow_25',['getOgreWindow',['../dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09',1,'vdk_render::RenderManager']]],
   ['getparent_26',['getParent',['../d0/d5b/classvdk__EC_1_1Transform.html#a9b58c1153478f617a36ff6e0dde44b50',1,'vdk_EC::Transform']]],
