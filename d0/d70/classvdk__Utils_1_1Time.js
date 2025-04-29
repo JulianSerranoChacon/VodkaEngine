@@ -1,7 +1,8 @@
 var classvdk__Utils_1_1Time =
 [
-    [ "getDeltaTime", "d0/d70/classvdk__Utils_1_1Time.html#aad9bfd51e9e0718265bd358c42880271", null ],
-    [ "getFixedDeltaTime", "d0/d70/classvdk__Utils_1_1Time.html#ad5a4034d8b7a6dfaa16c06a3c9371551", null ],
-    [ "getInstance", "d0/d70/classvdk__Utils_1_1Time.html#ad77616acba9b09655717613ae1557cf8", null ],
-    [ "init", "d0/d70/classvdk__Utils_1_1Time.html#af173b326f939417ed329fd744c3999ba", null ]
+    [ "close", "d0/d70/classvdk__Utils_1_1Time.html#a5ae591df94fc66ccb85cbb6565368bca", null ],
+    [ "getDeltaTime", "d0/d70/classvdk__Utils_1_1Time.html#a26f7149bd6d23b404e6bea7143ac92a4", null ],
+    [ "getFixedDeltaTime", "d0/d70/classvdk__Utils_1_1Time.html#a937da222a60dc699013b2482439a478a", null ],
+    [ "getInstance", "d0/d70/classvdk__Utils_1_1Time.html#ab57b0a307d04245cfc22245d7444ce1e", null ],
+    [ "init", "d0/d70/classvdk__Utils_1_1Time.html#a02fd73d861ef2e4aabb38c0c9ff82947", null ]
 ];
