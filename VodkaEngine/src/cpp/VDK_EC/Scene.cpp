@@ -145,6 +145,9 @@ Scene* Scene::_instantiateScene = nullptr;
 			//para cada referencia 
 			for (auto& ref : comp->_references) {
 
+				//si la referencia era nullptr no hacemos nada
+				if (ref->getVDK_Object() == nullptr) continue;
+
 				//si la referencia era "interna"
 
 				//buscar la referencia en la lista de objetos copiados
@@ -729,8 +732,12 @@ Scene* Scene::_instantiateScene = nullptr;
 			//para cada referencia 
 			for (auto& ref : comp->_references) {
 
-				//si la referencia era "interna"
+
+				//si la referencia era nullptr no hacemos nada
+				if (ref->getVDK_Object() == nullptr) continue;
 				
+				//si la referencia era "interna"
+
 				//buscar la referencia en la lista de objetos copiados
 				auto it = copiedObjectsList.find(ref->getVDK_Object()->getUID());
 
