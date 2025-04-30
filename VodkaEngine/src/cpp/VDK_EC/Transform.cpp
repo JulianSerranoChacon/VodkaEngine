@@ -61,7 +61,7 @@ VDK_API void Transform::setAbsoluteScale(const vdk_Utils::Vektor3& s)
     return _rotation;
 }
 
- void Transform::setAbsoluteRotation(vdk_Utils::Katernion &r)
+ void Transform::setAbsoluteRotation(vdk_Utils::Katernion r)
 {
     if(_parent != nullptr)
     {
