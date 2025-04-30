@@ -88,12 +88,12 @@ public:
     /**
      * @brief asigna una rotacion absoluta
      */
-    VDK_API void setAbsoluteRotation(const vdk_Utils::Katernion&);
+    VDK_API void setAbsoluteRotation(vdk_Utils::Katernion&);
 
     /**
      * @brief asigna una rotacion relativa al padre
      */
-    VDK_API inline void setRelativeRotation(const vdk_Utils::Katernion& r) 
+    VDK_API inline void setRelativeRotation(vdk_Utils::Katernion& r) 
     { 
         _rotation = r; 
     }
