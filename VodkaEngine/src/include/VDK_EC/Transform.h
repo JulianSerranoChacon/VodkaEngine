@@ -76,7 +76,7 @@ public:
     /**
      * @brief consulta la rotacion
      */
-    VDK_API inline vdk_Utils::Katernion getAbsoluteRotation();
+    VDK_API vdk_Utils::Katernion getAbsoluteRotation();
     /**
      * @brief consulta la rotacion relativa al padre
      */
@@ -93,7 +93,7 @@ public:
     /**
      * @brief asigna una rotacion relativa al padre
      */
-    VDK_API inline void setRelativeRotation(const vdk_Utils::Katernion& r) 
+    VDK_API inline void setRelativeRotation(vdk_Utils::Katernion& r) 
     { 
         _rotation = r; 
     }
