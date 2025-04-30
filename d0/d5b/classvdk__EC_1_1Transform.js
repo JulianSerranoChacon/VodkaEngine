@@ -19,10 +19,10 @@ var classvdk__EC_1_1Transform =
     [ "onEnable", "d0/d5b/classvdk__EC_1_1Transform.html#a6e17b02c63b2a70deff49e2d72b49157", null ],
     [ "right", "d0/d5b/classvdk__EC_1_1Transform.html#a0dda2dab767ee416051eb9b0e0ece090", null ],
     [ "setAbsolutePosition", "d0/d5b/classvdk__EC_1_1Transform.html#afcab980a9aadd68cd0686ae53a4a9b49", null ],
-    [ "setAbsoluteRotation", "d0/d5b/classvdk__EC_1_1Transform.html#a9c0956fb70f3c3990bb4b97c6099ae84", null ],
+    [ "setAbsoluteRotation", "d0/d5b/classvdk__EC_1_1Transform.html#ae5dcb35cca9ac9ab44ab57681d7e98eb", null ],
     [ "setAbsoluteScale", "d0/d5b/classvdk__EC_1_1Transform.html#a39f6abadc64a0a32725797c28f93fdb0", null ],
     [ "setRelativePosition", "d0/d5b/classvdk__EC_1_1Transform.html#a7b5a1a73e92ff7dc5bb5ab249f4b489f", null ],
-    [ "setRelativeRotation", "d0/d5b/classvdk__EC_1_1Transform.html#ace903e5d184c95da8c87d2f27dca051e", null ],
+    [ "setRelativeRotation", "d0/d5b/classvdk__EC_1_1Transform.html#ab3fb4dc6b3f4353328fcb0e739cc4477", null ],
     [ "setRelativeScale", "d0/d5b/classvdk__EC_1_1Transform.html#aa8dc4d3f945eba48867b3393e15b6c27", null ],
     [ "up", "d0/d5b/classvdk__EC_1_1Transform.html#ad355405b9685400d7679011fd9a7daab", null ],
     [ "Scene", "d0/d5b/classvdk__EC_1_1Transform.html#ad7d380f4d575a5f22a55d694777fa534", null ]
