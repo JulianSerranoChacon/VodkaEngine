@@ -7,7 +7,7 @@ var searchData=
   ['serializerlua_4',['SerializerLua',['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a5afb7f63db8be7e9f3a853519027542f',1,'vdk_scene_loader::SerializerLua']]],
   ['set3datributes_5',['set3DAtributes',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#a40bfe88a41b60f40d7dd2ffbdaed0d15',1,'vdk_sound::VDK_Channel']]],
   ['setabsoluteposition_6',['setAbsolutePosition',['../d0/d5b/classvdk__EC_1_1Transform.html#afcab980a9aadd68cd0686ae53a4a9b49',1,'vdk_EC::Transform']]],
-  ['setabsoluterotation_7',['setAbsoluteRotation',['../d0/d5b/classvdk__EC_1_1Transform.html#ae5dcb35cca9ac9ab44ab57681d7e98eb',1,'vdk_EC::Transform']]],
+  ['setabsoluterotation_7',['setAbsoluteRotation',['../d0/d5b/classvdk__EC_1_1Transform.html#a9c0956fb70f3c3990bb4b97c6099ae84',1,'vdk_EC::Transform']]],
   ['setabsolutescale_8',['setAbsoluteScale',['../d0/d5b/classvdk__EC_1_1Transform.html#a39f6abadc64a0a32725797c28f93fdb0',1,'vdk_EC::Transform']]],
   ['setactive_9',['setActive',['../d7/db6/classvdk__basic__components_1_1LightComponent.html#a92f6a09fee97399e88ace3f852323f30',1,'vdk_basic_components::LightComponent::setActive()'],['../df/db3/classvdk__EC_1_1GameObject.html#ae24edc30d5392498e092ab6b82282d44',1,'vdk_EC::GameObject::setActive(bool b)']]],
   ['setactiveinhierarchy_10',['setActiveInHierarchy',['../df/db3/classvdk__EC_1_1GameObject.html#a0090d5d72002a011895718191bd245da',1,'vdk_EC::GameObject']]],
