@@ -876,7 +876,13 @@ Scene* Scene::_instantiateScene = nullptr;
 		//lo sacamos de la lista para meterlo con el nuevo uid
 
 		if (it != _gameObjectList.end()) {
-			_gameObjectList.erase(it);
+
+			//solo lo borramos si era nuestro propio objeto
+			if (it->second == gameObject) {
+
+				_gameObjectList.erase(it);
+			}
+
 		}
 		gameObject->_uid = id;
 		auto pair = _gameObjectList.insert({ gameObject->_uid,gameObject });
@@ -906,7 +912,13 @@ Scene* Scene::_instantiateScene = nullptr;
 		//lo sacamos de la lista para meterlo con el nuevo uid
 
 		if (it != list.end()) {
-			list.erase(it);
+
+			//solo lo borramos si era el componente indicado
+			if (it->second == comp) {
+
+				list.erase(it);
+			}
+
 		}
 
 		comp->_uid = id;
