@@ -83,6 +83,7 @@ public:
     * @brief Devuelve un Vektor3 de angulos
     */
     vdk_Utils::Vektor3 toEuler();
+    vdk_Utils::Vektor3 toEulerDegrees();
 
     // Multiplicar por vector3
     inline vdk_Utils::Vektor3 operator*(const vdk_Utils::Vektor3& v) 
