@@ -11,5 +11,6 @@ var classvdk__Utils_1_1Katernion =
     [ "inverse", "d1/d44/classvdk__Utils_1_1Katernion.html#a304f8b890728fcf1b476a90e59252747", null ],
     [ "operator*", "d1/d44/classvdk__Utils_1_1Katernion.html#afdc5f00c88386dc0389b1e134de78621", null ],
     [ "operator*", "d1/d44/classvdk__Utils_1_1Katernion.html#aa4c730a4019c55dfd04e2e4126801aa9", null ],
-    [ "toEuler", "d1/d44/classvdk__Utils_1_1Katernion.html#afb1e610e99a166d73a1eedd464d7ff7c", null ]
+    [ "toEuler", "d1/d44/classvdk__Utils_1_1Katernion.html#afb1e610e99a166d73a1eedd464d7ff7c", null ],
+    [ "toEulerDegrees", "d1/d44/classvdk__Utils_1_1Katernion.html#a2dc26953849c50e18a37426783663ba7", null ]
 ];

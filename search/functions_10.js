@@ -1,7 +1,7 @@
 var searchData=
 [
   ['raycast_0',['raycast',['../d4/dc8/group__Fisica.html#ga8e6226c5ae0b7df0a84c6292ad381fa5',1,'vdk_physics::PhysicsManager']]],
-  ['reference_1',['Reference',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a49acb3f6a0a7144f3076e4db57f222c3',1,'vdk_EC::Component::Reference::Reference(T *ptr=nullptr)'],['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#ab7f9d57651db87f2193b85d62b5a30a4',1,'vdk_EC::Component::Reference::Reference(const T &amp;other)']]],
+  ['reference_1',['Reference',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a49acb3f6a0a7144f3076e4db57f222c3',1,'vdk_EC::Component::Reference::Reference(T *ptr=nullptr)'],['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#ae466ebc67999a7792d9de3cb6bbc9c6c',1,'vdk_EC::Component::Reference::Reference(const Reference&lt; T &gt; &amp;other)']]],
   ['referencevdk_5fobject_2',['ReferenceVDK_Object',['../d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#a19e56c912904d8c692a8e67b66dab61e',1,'vdk_EC::Component::ReferenceVDK_Object::ReferenceVDK_Object()'],['../d8/d79/classvdk__EC_1_1Component_1_1ReferenceVDK__Object.html#a2fe13f528d1a0d069a08b0e38d91a046',1,'vdk_EC::Component::ReferenceVDK_Object::ReferenceVDK_Object(const ReferenceVDK_Object &amp;other)']]],
   ['registercomponent_3',['registerComponent',['../d2/d39/classvdk__EC_1_1ComponentFactory.html#aa5c250a1d583a309287af21ccd991346',1,'vdk_EC::ComponentFactory']]],
   ['registerenginecomponents_4',['registerEngineComponents',['../d3/d18/namespacevdk__basic__components.html#a5caada4ba1454158c514a9959000df69',1,'vdk_basic_components']]],
