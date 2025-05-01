@@ -40,9 +40,16 @@ vdk_Utils::Vektor3 Katernion::toEuler()
     double cos = 1 - 2 * (_w * _x + _y * _z);
     euler.setX(atan2(sin, cos));
 
-    sin = sqrt(1 + 2 * (_w * _y + _x * _z));
+    /*sin = sqrt(1 + 2 * (_w * _y + _x * _z));
     cos = sqrt(1 - 2 * (_w * _y + _x * _z));
-    euler.setY(2 * atan2(sin, cos) - M_PI / 2);
+    euler.setY((2 * atan2(sin, cos) - M_PI / 2)* 180.0 / M_PI);*/
+
+    //para evitar gimbal lock
+    sin = 2 * (_w * _y - _z * _x);
+    if (abs(sin) >= 1)
+        euler.setY((copysign(M_PI / 2, sin))); // use 90� if out of range
+    else
+        euler.setY(asin(sin));
 
     sin = 2 * (_w * _z + _y * _x);
     cos = 1 - 2 * (_w * _z + _y * _x);
@@ -51,10 +58,31 @@ vdk_Utils::Vektor3 Katernion::toEuler()
     return euler;
 }
 
-//physx::PxQuat Katernion::toPhysixQuat()
-//{
-//    return physx::PxQuat(_x, _y, _z, _e);
-//}
+vdk_Utils::Vektor3 Katernion::toEulerDegrees()
+{
+    vdk_Utils::Vektor3 euler;
+
+    double sin = 2 * (_w * _x + _y * _z);
+    double cos = 1 - 2 * (_w * _x + _y * _z);
+    euler.setX(atan2(sin, cos) * 180.0 / M_PI);
+
+
+    sin = 2 * (_w * _y - _z * _x);
+    //para evitar gimbal lock
+    if (abs(sin) >= 1)
+        euler.setY((copysign(M_PI / 2, sin)) * 180.0 / M_PI); // use 90� if out of range
+    else
+        euler.setY(asin(sin) * 180.0 / M_PI);
+
+
+    sin = 2 * (_w * _z + _y * _x);
+    cos = 1 - 2 * (_w * _z + _y * _x);
+    euler.setZ(atan2(sin, cos) * 180.0 / M_PI);
+
+    return euler;
+}
+
+
 }
 
 

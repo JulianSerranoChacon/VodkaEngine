@@ -116,10 +116,6 @@ public:
     VDK_API inline Ogre::RenderWindow* getOgreWindow() { return _mainOgreWindow; }
 
 
-    //@brief bloquea el ratón y lo oculta y lo desbloquea si se vuelve a llamar
-    VDK_API bool toggleLockMouse();
-
-
 private:
 
 

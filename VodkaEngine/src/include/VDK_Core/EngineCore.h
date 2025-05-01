@@ -5,7 +5,7 @@
 //includes de tads necesarios
 #include <string>
 #include <unordered_map>
-#include <set>
+#include <map>
 #include <optional>
 
 
@@ -121,7 +121,7 @@ private:
 	//debe hacerse antes de liberar la dll del juego
 	void freeComponentFactory();
 
-	void freeDll();
+	VDK_API void freeDll();
 
 	void freeModules();
 
@@ -141,6 +141,9 @@ private:
 	VDK_API void unloadScene(const std::string& sceneName);
 
 	VDK_API void desactiveScene(const std::string& sceneName);
+
+
+	VDK_API void restartScene(const std::string& sceneName);
 
 
 #pragma endregion
@@ -199,6 +202,10 @@ private:
 
 	void updatePositionsAfterFixedUpdate();
 
+	void updatePositionsBeforeFixedUpdateInScene(vdk_EC::Scene* scene);
+
+	void updatePositionsAfterFixedUpdateInScene(vdk_EC::Scene* scene);
+
 
 	void pollPhysicsEvents();
 
@@ -221,7 +228,7 @@ private:
 	//INICIALIZACION DE ESCENAS
 
 	//estos metodos se deben llamar solo despues de cargar la escena,
-	// asumen que todos los componentes estan en la lista de "newComponents"
+	// asumen que todos los componentes estan en las listas de enabled y disabled
 	void awakeComponentsInScene(vdk_EC::Scene* scene);
 	void startComponentsInScene(vdk_EC::Scene* scene);
 
@@ -275,7 +282,7 @@ private:
 
 
 	//escena que no es destruida hasta el cierre de la aplicacion
-	vdk_EC::Scene* _persistentScene;
+	vdk_EC::Scene* _persistentScene = nullptr;
 
 	//escenas activas
 	std::unordered_map<std::string,vdk_EC::Scene*> _activeScenes;
@@ -284,11 +291,13 @@ private:
 	std::unordered_map<std::string,vdk_EC::Scene*> _loadedScenes;
 
 
-	//nombres de escenas que deben ser activadas o desactivadas
-	//set para evitar repeticiones
+
+	//nombres de escenas que deben ser activadas , desactivadas o reiniciadas
+	//map para evitar repeticiones, map : sceneName -> Scene*
 	//solo guardamos el puntero a scene porque la escenas ya tienen el nombre
-	std::set<vdk_EC::Scene*> _toDesactiveScenes;
-	std::set<vdk_EC::Scene*> _toActiveScenes;
+	std::map<std::string, vdk_EC::Scene*> _toDesactiveScenes;
+	std::map<std::string, vdk_EC::Scene*> _toActiveScenes;
+	std::map<std::string, vdk_EC::Scene*> _toRestartScenes;
 
 
 

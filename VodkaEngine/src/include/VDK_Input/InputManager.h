@@ -145,6 +145,46 @@ public:
      */
     VDK_API void setKeyAxis(const std::string & name,SDL_Scancode up, SDL_Scancode down,
                                                SDL_Scancode left, SDL_Scancode right);
+    /**
+     * @brief Devuelve la altura de la ventana
+     * @return Altura de la ventana
+     */
+    VDK_API int getWindowHeith();
+
+
+    /**
+     * @brief Devuelve el ancho de la ventana
+     * @return Ancho de la ventana
+     */
+    VDK_API int getWindowWidth();
+
+    /**
+     * @brief Devuelve el valor de la sensiblidad del raton
+     * @return Devuelve el valor de la sensibilidad del raton
+     */
+    VDK_API inline float getMouseSense() { return _mouseSenese; }
+
+    /**
+     * @brief Establece el valor que tendra la sensibilidad del raton
+     * @param sennse Sensiblidad del raton
+     * @return 
+     */
+    VDK_API inline void setMouseSense(float sennse) { _mouseSenese; }
+
+    /**
+    * @brief Controla si se muestra el raton y si se bloquea el movimiento del cursor en pantalla
+    *
+    * Estas funciones son ideales para cambiar de modo juego a UI entre otras muchas funcionalidades
+    * @param lock
+    * @return
+    */
+    VDK_API void lockMouse(bool lock);
+
+    /**
+     * @brief Devuelve si el raton esta bloqueado en pantalla
+     * @return Estado del raton (bloqueado o no bloqueado)
+     */
+    VDK_API bool isMouseLocked() { return _mouseLocked; }
 
 private:
 
@@ -211,6 +251,10 @@ private:
     vdk_render::Window *_currentWindow;
 
 
+    float _mouseSenese = 50.0;
+
+    bool _mouseLocked = false;
+
     //CLASES FRIEND
 
     //para que solo EngineCore puede llamar a init,close y update, y el usuario no pueda hacerlo
@@ -219,14 +263,21 @@ private:
 
 /**
 @brief Macro empleada para asociar una funcion a una Accion determinada
+
+La funcion tiene que recibir como argumento un "const vdk_input::Action::ActionContext &context"
+
 @param ActionName nombre de la accion a buscar
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar
+
 */
 #define bindInputActionToFunc(ActionName, func, context) vdk_input::InputManager::getInstance()->bindActionToFunc(ActionName, std::bind(func, context, std::placeholders::_1),context)
 
 /**
 @brief Macro empleada para desasociar una funcion a una Accion determinada
+
+La funcion tiene que recibir como argumento un "const vdk_input::Action::ActionContext &context"
+
 @param ActionName nombre de la accion a buscar
 @param func puntero a la funcion que enlazar
 @param context puntero a la instancia de la clase que tiene la funcion a llamar

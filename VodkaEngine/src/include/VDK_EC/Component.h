@@ -152,10 +152,11 @@ public:
 		}
 
 		//constructor por copia, igual que el constructor por defecto, para que se llame a registerReference
-		Reference(const T& other) {
+		Reference(const Reference<T>& other) {
 
 			//asignar prt 
-			_ptr = other->_ptr;
+			_ptr = other._ptr;
+			
 
 			//agregar la referencia a la lista de referencias del componente
 			registerReference(static_cast<ReferenceVDK_Object*>(this));

@@ -10,6 +10,11 @@
 #include <stdexcept>
 //#include "../VDK_Utils/checkML.h"
 
+#include "VDK_Utils/Vektor.h"
+#include "VDK_Utils/Katernion.h"
+
+
+
 namespace vdk_EC {
 
 class Scene;
@@ -84,7 +89,7 @@ protected:
 			std::string errMsg = "Error obteniendo valor de datos serializados, no encontrada variable con nombre: " +
 				variableName;
 
-			throw new std::runtime_error(errMsg.c_str());
+			throw vdk_Utils::VdkException(errMsg.c_str());
 		}
 
 
@@ -109,34 +114,24 @@ protected:
 	*/
 	VDK_API  VDK_Object* getPrefabReference(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
 
+
+
+	/**
+	* @brief devuelve el Vektor3 asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos
+	*/
+	VDK_API vdk_Utils::Vektor3 getVektor3(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
+
+	/**
+	* @brief devuelve el Katernion asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos
+	*/
+	VDK_API vdk_Utils::Katernion getKaternion(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
+
+
 	//para que scene pueda llamarlo
 	friend Scene;
 };
 
 
 }
-
-
-/*
-
-Serializable{
-
-VDK_Object* getVDK_ObjectWithUID(Scene* scene uid_t uid){
-
-scene->findObjectWithID()
-
-} 
-
-}
-
-
-Reference<TestComponent> test = getGO(scene,id);
-test.setVDK_Object
-
-
-
-*/
-
-
 
 #endif // !SERIALIZABLE_H

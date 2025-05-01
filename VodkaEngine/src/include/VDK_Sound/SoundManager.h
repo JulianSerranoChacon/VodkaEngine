@@ -149,6 +149,10 @@ namespace vdk_sound {
         VDK_API void pauseGroup(bool pause, int channelGroup = -1);
 
         // METODOS DE EMITER Y LISTENER
+        /**
+        * @brief Metodo para ajustar las distancias minimas y maximas para sonido 3D
+        */
+        VDK_API void setMinMax3D(float min, float max, std::string soundId);
 
         /**
          * @brief Devuelve el indice del primer Listener libre que tiene fmod, si alcanzas el maximo

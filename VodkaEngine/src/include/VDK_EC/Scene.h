@@ -25,6 +25,8 @@
 #include "Component.h"
 //#include "../VDK_Utils/checkML.h"
 
+#include "VDK_Debug/DebugMain.h"
+
 namespace vdk_scene_loader {
 	class SceneCreator;
 }
@@ -60,10 +62,15 @@ public:
 private:
 
 	//deben ser privados para gestionarse solo con loadScene y unloadScene
+
+	//constructor y destructor
 	VDK_API Scene();
 	VDK_API ~Scene();
 
 
+
+	//para copiar las escenas cargadas, usamos el instantiate privado que rellena listas y despues inicializamos en orden todos los componentes nuevos
+	//deja los GameObject en la lista de _gameObjectsList y los componentes en la lista de _newComponents
 	VDK_API Scene(const Scene& other);
 
 	/*
@@ -88,12 +95,6 @@ private:
 		el resto de componentes, llama a su update,lateupdate, fixed update... constantemente (en el bucle de juego)
 	*/
 
-	/*
-	lista de prefabs global?
-
-	destroy (invalidar referencias?) wrapper de referencias?
-	
-	*/
 
 private:
 
@@ -136,8 +137,7 @@ private:
 		std::vector<std::pair<uid_t, std::string>> toBeDeleted;
 
 		//componentes que se deben agregar este frame
-		//TODO: cambiar por componentList
-		std::vector<Component*> newComponents;
+		componentList newComponents;
 
 		//lista de objetos que han (potencialmente), cambiado su estado de enable/disable
 		//al final del frame se recorre la lista garantizando que pertenecen a la lista correspondiente
@@ -182,6 +182,8 @@ private:
 	* @brief metodo recursivo que instancia un GameObject y todos sus hijos
 	* 
 	* Rellena varias listas para gestionar las referencias de dichos objetos
+	* Se usa tambien en el constructor por copia de la escena
+	* 
 	*/
 	VDK_API GameObject* instantiate(
 		GameObject* original, Transform* copyParent,
@@ -236,6 +238,8 @@ private:
 
 	VDK_API void setComponentId(Component* comp, uid_t id);
 
+	VDK_API void setGameObjectName(GameObject* gameObject,std::string name);
+
 
 	//inicializar los campos serializados de un componente
 	VDK_API void initComponent(std::unordered_map<std::string, SerializedObject> const& map, Component* component);
@@ -245,7 +249,8 @@ private:
 	VDK_API void reasingComponentId(Component* comp);
 
 
-
+	VDK_API void clearGameObjectsList();
+	VDK_API void clearComponentsLists();
 
 #pragma endregion
 
@@ -258,7 +263,7 @@ private:
 
 	//solo agrega el componente a su lista correspondiente, para que entre al bucle de juego, NO llama a awake,start o onEnable
 	VDK_API void addComponents(componentList& enabled, componentList& disabled,
-		std::vector<Component*>& newComponents);
+		componentList& newComponents);
 
 	//cambia los componentes de lista, NO llama a OnEnable/OnDisable
 	VDK_API void changeEnableStateComponents(componentList& enabled, componentList& disabled,
@@ -295,6 +300,10 @@ private:
 			//si el usuario quiere agregar un nuevo componente del mismo tipo , debe hacer remove y despues add
 			//de esta manera es consciente de cuando se esta eliminando un componente 
 			// y tambien responsable de llamadas a OnDestroy
+
+			vdk_debug::warning("No es posible agregar componente, ya existe un componente " + typeid(T).name() + " asociado al objeto");
+
+
 			return nullptr;
 		}
 		//si el componente no estaba en la lista del gameObject
@@ -322,7 +331,7 @@ private:
 
 		CompTypeData& compData = getCompTypeData(compType, newComponent);
 
-		compData.newComponents.push_back(newComponent);
+		compData.newComponents.insert({ newComponent->getUID() , newComponent});
 
 		//solo llamar a las funciones de inicializacion si nos lo indican
 		if (init) {
@@ -365,9 +374,11 @@ private:
 			gameObject->_components.erase(comp);
 
 		}
+		else {
+			//si el componente no esta en la lista, no hacemos nada
+			vdk_debug::warning("No es posible quitar componente, no existe un componente " + typeName + " asociado al objeto");
 
-		//si el componente no esta en la lista, no hacemos nada
-
+		}
 	}
 
 	template<typename T>

@@ -174,6 +174,19 @@ void vdk_input::ActionMap::updateActions()
             a.second.updateCalls();
         }
     }
+    for (auto& a : _mouseMotion) {
+        //Si el raton se ha movido y estamos procesando por ejes la accion reiniciamos el delta del raton
+        if (((*a).second._status.mouse.relX != 0 || (*a).second._status.mouse.relY != 0) && 
+            (*a).second._status.type==Action::eActionType::AXIS) {
+            
+            (*a).second._status.mouse.relX = 0;
+            (*a).second._status.mouse.relY = 0;
+            auto& st = std::get<Action::StickStatus>((*a).second._status.stick);
+            st.x = 0;
+            st.y = 0;
+            (*a).second._toUpdate = true;
+        }
+    }
 }
 
 vdk_input::Action *vdk_input::ActionMap::getAction(const std::string& name)

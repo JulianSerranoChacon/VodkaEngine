@@ -454,8 +454,8 @@ public class SaverManager : EditorWindow
                 {
                     Debug.LogWarning("Index " + initVariables[i].Name + " no tiene elementos");
 
-                    sb.Append($"{{ }},");
-                    sb.Append($"type0 = \"vector\"");
+                    sb.Append($"{{ -1 }},");
+                    sb.Append($"type0 = \"vector\", type1 = \"int\"");
                 }
                 
                  
@@ -484,8 +484,8 @@ public class SaverManager : EditorWindow
                 {
                     Debug.LogWarning("No se ha inicializado el map " + initVariables[i].Name);
 
-                    sb.Append($"{{ }},");
-                    sb.Append($"type0 = \"map\"");
+                    sb.Append($"{{ -1 }},");
+                    sb.Append($"type0 = \"map\", type1 = \"int\"");
                 }
                 
             }
@@ -614,14 +614,10 @@ public class SaverManager : EditorWindow
                 index += 1;
             }
 
-            if (!lastElement)
-            {
-                sb.Append("}, ");
-            }
-            else
-            {
-                sb.Append("} ");
-            }
+
+            sb.Append("}, ");
+            
+
 
         }
         else if (value.GetType() == typeof(GameObject))
@@ -631,13 +627,23 @@ public class SaverManager : EditorWindow
 
             GameObjectInfo infoGO = gameObject.GetComponent<GameObjectInfo>();
 
-            sb.Append($" {infoGO.getId()}, type0 = \"int\"");
+            sb.Append($" {infoGO.getId()}");
+
+            if (!lastElement)
+            {
+                sb.Append(", ");
+            }
 
         }
         else if (value.GetType().IsSubclassOf(typeof(ComponentBase)))
         {
             ComponentBase compBase = (ComponentBase)value;
-            sb.Append($" {compBase.getId()}, type0 = \"int\"");
+            sb.Append($" {compBase.getId()}");
+
+            if (!lastElement)
+            {
+                sb.Append(", ");
+            }
         }
         //Se trata como un tipo basico o PairKeyValue
         else
@@ -730,6 +736,12 @@ public class SaverManager : EditorWindow
             Array indexedVariable = (Array)value;
 
             GetTypes(indexedVariable.GetValue(0), sb, ++index);
+
+        }
+        else if (value.GetType() == typeof(GameObject) || value.GetType().IsSubclassOf(typeof(ComponentBase)))
+        {
+
+            sb.Append($"type{index} = \"int\"");
 
         }
         //En caso de ser un basic value se escribe directamente su valor

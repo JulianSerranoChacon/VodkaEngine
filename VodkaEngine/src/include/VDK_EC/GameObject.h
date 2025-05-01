@@ -139,13 +139,14 @@ public:
 	*/
 	inline bool isActiveInHierarchy() const { return _activeInHierarchy; }
 
-	/**
-	* @brief devuelve el nombre de la escena en la que esta el GameObject
-	*/
-	VDK_API const std::string &getSceneUid() const;
 
-	VDK_API const Scene* getScene() const;
+	inline const Scene* getScene() const {
+		return _scene;
+	}
 
+	inline std::string getName() const {
+		return _name;
+	}
 
 	/**
 	* @brief devuelve el GameObject correspondiente al id indicado en la misma escena del GameObject actual
@@ -168,7 +169,8 @@ public:
 		_scene(nullptr),//se debera asignar desde fuera
 		_activeInHierarchy(other._activeInHierarchy),
 		_active(other._active),
-		_alive(other._alive)
+		_alive(other._alive),
+		_name(other._name) //NOTA: usamos el mismo nombre, se podria cambiara para agregarle el sufijo (1)
 
 	{}
 
@@ -181,7 +183,8 @@ public:
 	//escena a la que pertenece el objeto
 	Scene* _scene = nullptr;
 
-
+	//nombre del GameObject
+	std::string _name;
 
 	//alive para eliminar el objeto, active solo lo desactiva en la escena
 	//por defecto los inicializamos con true

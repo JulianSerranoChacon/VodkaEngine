@@ -157,7 +157,7 @@ public:
      * @param hit Datos de salida del hit del Raycast
      * @param layer Indice de la capa de la matriz de colisiones cuya mascara de capa usara el raycast, si no se especifica el raycasta fectara a todas las capas
      */
-    VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer = -1);
+    VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData* hit = nullptr, int layer = -1);
 
     VDK_API inline uint32_t getLayerMask(int maskNumber) { return _collisionLayersMatrix[maskNumber]; }
 

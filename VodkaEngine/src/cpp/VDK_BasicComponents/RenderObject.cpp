@@ -30,7 +30,6 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
 {
     try
     {
-
         _meshName = getValue<std::string>(map, "mesh");
 
         auto iterator = map.find("material");
@@ -63,16 +62,18 @@ void RenderObject::update()
     {
 		Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
 		_node->setPosition(posVec.x, posVec.y, posVec.z);
+        
         // al parecer pasandole a pelo peta, asi no peta
         Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
-        _node->setScale(scaleVec.x,scaleVec.y,scaleVec.z);
+		_node->setScale(scaleVec.x, scaleVec.y, scaleVec.z);
         
         //settear la rotacion
         Ogre::Quaternion rotationQuat = vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation());
-        _node->setOrientation(rotationQuat);
+		_node->setOrientation(rotationQuat);
+        
     }
 
-    double deltaTime = vdk_Utils::Time::getDeltaTime(); // operacion de conseguir el deltatime
+    double deltaTime = vdk_Utils::Time::getInstance()->getDeltaTime(); // operacion de conseguir el deltatime
     UpdateAnimations(deltaTime);
     
 }
@@ -103,10 +104,6 @@ void RenderObject::awake()
 
         _transform = getGameObject()->getComponent<vdk_EC::Transform>();
         assert(_transform && "Los render Object deben tener transform");
-        if (_transform == nullptr)
-        {
-            // lanzar excepcion o algo por favor
-        }
 
 
         Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
@@ -119,7 +116,12 @@ void RenderObject::awake()
             vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
     }
 
-    _OgreEnt->setMaterialName(_materialName);
+    if (Ogre::MaterialManager::getSingleton().resourceExists(_materialName))
+        _OgreEnt->setMaterialName(_materialName);
+    else
+        vdk_debug::warning("material no asignado/encontrado, asignando material por defecto de la mesh");
+
+	//_node->setVisible(getGameObject()->isActive() && getGameObject()->isActiveInHierarchy());
 
 }
 

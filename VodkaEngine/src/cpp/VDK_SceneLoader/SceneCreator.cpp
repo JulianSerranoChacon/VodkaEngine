@@ -55,6 +55,23 @@ void vdk_scene_loader::SceneCreator::setUIDs()
     
     try
     {
+        //antes de reasignar los UIDs quitamos todos los GameObject de la lista de la escena,
+        //para que no haya colisiones de UIDs
+        _currentScene->clearGameObjectsList();
+
+        _currentScene->clearComponentsLists();
+
+
+        //reasignar el UID de los gameObjects
+        for (auto& e : _gameObjectsMap) {
+
+            auto& gameObject = e.second;
+
+            _currentScene->reasingGameObjectId(gameObject);
+        }
+
+
+
         //reasignar los UIDs de los componentes 
         for(auto& info : _initInfoComponentsMap){
             
@@ -63,12 +80,7 @@ void vdk_scene_loader::SceneCreator::setUIDs()
             _currentScene->reasingComponentId(comp);
         }
 
-        for (auto& e : _gameObjectsMap) {
-
-            auto& gameObject = e.second;
-
-            _currentScene->reasingGameObjectId(gameObject);
-        }
+      
 
         vdk_debug::log("asignacion de UIDs terminada");
     }
@@ -102,6 +114,9 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
         //settear el ID al que hemos leido en la escena
         _currentScene->setGameObjectId(auxGO, gameObjData.id);
 
+        //settear el nombre del GameObject
+        _currentScene->setGameObjectName(auxGO, gameObjData.name);
+
         //settear el estado de activacion del objeto
         _currentScene->setActiveWithoutOnEnableOnDisable(auxGO, gameObjData.isActive);
 
@@ -116,15 +131,18 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
                 //false porque no llamamos a ningun metodo de inicializacion
                 vdk_EC::Component *auxComp = _currentScene->addComponent(compData.className, auxGO, false); 
 
-                //settear el ID al que hemos leido en la escena
-                _currentScene->setComponentId(auxComp, compData.id);
+                //solo si el componente existe, es decir si addComponent ha funcionado
+                if (auxComp != nullptr) {
+                    //settear el ID al que hemos leido en la escena
+                    _currentScene->setComponentId(auxComp, compData.id);
 
-                //settear el estado de activacion del componente
-                _currentScene->setEnableWithoutOnEnableOnDisable(auxComp, compData.isEnable);
+                    //settear el estado de activacion del componente
+                    _currentScene->setEnableWithoutOnEnableOnDisable(auxComp, compData.isEnable);
 
 
-                //insertamos el componente con su initData en el map, para luego recorrerlos mas facilmente
-                _initInfoComponentsMap.insert( { (unsigned int)compData.id, {compData.initVariables, auxComp}});
+                    //insertamos el componente con su initData en el map, para luego recorrerlos mas facilmente
+                    _initInfoComponentsMap.insert( { (unsigned int)compData.id, {compData.initVariables, auxComp}});
+                }
 
             } catch (vdk_Utils::VdkException& e)
             {

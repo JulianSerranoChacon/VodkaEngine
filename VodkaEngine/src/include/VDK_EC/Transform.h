@@ -76,7 +76,7 @@ public:
     /**
      * @brief consulta la rotaci�n
      */
-    VDK_API inline vdk_Utils::Katernion getAbsoluteRotation();
+    VDK_API vdk_Utils::Katernion getAbsoluteRotation();
     /**
      * @brief consulta la rotaci�n relativa al padre
      */
@@ -88,12 +88,12 @@ public:
     /**
      * @brief asigna una rotaci�n absoluta
      */
-    VDK_API void setAbsoluteRotation(vdk_Utils::Katernion&);
+    VDK_API void setAbsoluteRotation(vdk_Utils::Katernion);
 
     /**
      * @brief asigna una rotaci�n relativa al padre
      */
-    VDK_API inline void setRelativeRotation(const vdk_Utils::Katernion& r) 
+    VDK_API inline void setRelativeRotation(vdk_Utils::Katernion r) 
     { 
         _rotation = r; 
     }
@@ -157,6 +157,11 @@ private:
      * @brief asigna a su padre. Se llama desde setChildren, y no se puede llamar desde fuera.
      */
     VDK_API inline void setParent(Transform *t) { _parent = t; };
+
+    //este metodo asume que la posicion rotacion etc es relativa al padre
+    //y por eso no depende de que las posiciones estén inicializadas
+    //y se puede llamar desde el initializeSerializedFields
+    void addInitialChild(GameObject* c);
 
 public:
     friend Scene;

@@ -22,6 +22,9 @@
 #include <SDL_syswm.h>
 #include "DebugMain.h"
 #include "VDK_Utils/VdkException.h"
+#include "OgrePlugin.h"
+#include "OgreGpuProgramManager.h"
+#include "OgreLogManager.h"
 
 namespace vdk_render
 {
@@ -83,7 +86,8 @@ void RenderManager::initRender()
 {
 	try
 	{
-
+		new Ogre::LogManager();
+		Ogre::LogManager::getSingleton().createLog("ogre_log.txt", true, false, false);
 		Ogre::NameValuePairList params;
 
 		_root = new Ogre::Root("assets/plugins.cfg");
@@ -157,7 +161,13 @@ void RenderManager::initRender()
 
 void RenderManager::freeRender()
 {
-	Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
+	//Ogre::ResourceGroupManager::getSingleton().clearResourceGroup("General");
+	auto groups = Ogre::ResourceGroupManager::getSingleton().getResourceGroups();
+	for (const auto& group : groups)
+	{
+		Ogre::ResourceGroupManager::getSingleton().clearResourceGroup(group);
+		Ogre::ResourceGroupManager::getSingleton().destroyResourceGroup(group);
+	}
 
 	if (_listener) {
 
@@ -167,10 +177,12 @@ void RenderManager::freeRender()
 	}
 
 	Ogre::MaterialManager::getSingleton().removeAll();
+	Ogre::GpuProgramManager::getSingleton().removeAll();
+	Ogre::HighLevelGpuProgramManager::getSingleton().removeAll();
 
 	if (Ogre::RTShader::ShaderGenerator::getSingletonPtr())
 	{
-		Ogre::RTShader::ShaderGenerator::destroy();
+		Ogre::RTShader::ShaderGenerator::getSingletonPtr()->destroy();
 	}
 
 	if (_sceneManager) {
@@ -179,12 +191,24 @@ void RenderManager::freeRender()
 	}
 
 	if (_mainWindow)
+	{
 		delete _mainWindow;
+	}
+		
+
+	auto& pluginList = _root->getInstalledPlugins();
+	for (auto* plugin : pluginList)
+	{
+		_root->unloadPlugin(plugin->getName());
+	}
 
 	if (_root) {
+		_root->shutdown();
 		delete _root;
 		_root = nullptr;
 	}
+	//Ogre::LogManager::getSingleton().destroyLog("ogre_log.txt");
+	delete Ogre::LogManager::getSingletonPtr();
 }
 
 
@@ -198,16 +222,6 @@ VDK_API void RenderManager::renderFrame()
 	{
 		throw vdk_Utils::VdkException( ("Error al renderizar: " + std::string( e.getDescription() )+" Revisa Instalacion").c_str());
 	}
-}
-
-VDK_API bool RenderManager::toggleLockMouse()
-{
-	lockedMouse = !lockedMouse;
-
-	SDL_ShowCursor( lockedMouse ? SDL_DISABLE : SDL_ENABLE );
-	SDL_SetRelativeMouseMode( lockedMouse ? SDL_TRUE : SDL_FALSE );
-
-	return lockedMouse;
 }
 
 VDK_API void RenderManager::initResourceGroups()
