@@ -82,9 +82,11 @@ VDK_API void UIManager::init(vdk_render::Window* win)
 
 VDK_API void UIManager::close()
 {
-    getInstance()->_currentWindow = nullptr;
-    _instance->deleteAllElements();
-    delete _instance;
+    if (_instance != nullptr) {
+        getInstance()->_currentWindow = nullptr;
+        _instance->deleteAllElements();
+        delete _instance;
+    }
     delete _overlay;    
 
 }
