@@ -453,7 +453,8 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - 3- Hacer doble clic en el .bat compilarToolsOgre.bat y copiar el XMLConverter.exe que ha sacado y moverlo a un lugar seguro. Además necesitas el OgreMain.dll en version release en la misma ubicacion que el XMLConverter.
 - 4- En blender, entrar a ``Edit > Preferences > Add-Ons`` y activar el addon de Ogre. Además en su configuración en la sección ``OGRETOOLS_XML_CONVERTER`` ponemos la ubicación de nuestro XMLConverter.exe
 - 5- Ahora queda exportar, importante notar que si son varios meshes exportará como varios meshes por lo que se debe hacer varios CTRL-J para unirlo todo a un solo mesh antes.Al hacer CTRL-J es importante que compartan nombre de UV MAP, sino se rompen los UV de textura y salen mal, se puede comprobar el nombre en la sección UV maps en el símbolo del triangulo verde al seleccionar objeto.
-  Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre.
+  Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre, para cada animación hay que ponerla en fake user (darle al escudo) y
+  luego darle al botón stash para cada una.
 - 6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.
 
 ### 2.12 Cómo exportar de Unity a Ogre
