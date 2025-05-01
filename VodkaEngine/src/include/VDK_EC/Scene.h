@@ -162,7 +162,7 @@ private:
 	VDK_API GameObject* addGameObject();
 
 	//destruye el gameObject inmediatamente (no estamos recorriendo su lista), destruye todos sus componentes
-	void destroyGameObject(GameObject* gameObject);
+	VDK_API void destroyGameObject(GameObject* gameObject);
 
 	VDK_API void setActive(GameObject* gameObject, bool active);
 	VDK_API  void setActiveInHierarchy(GameObject *gameObject, bool active);
