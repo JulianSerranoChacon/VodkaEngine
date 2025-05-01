@@ -72,7 +72,7 @@ VDK_API void Transform::setAbsoluteScale(const vdk_Utils::Vektor3& s)
 
 void Transform::lookAt(const vdk_Utils::Vektor3 target)
 {
-    vdk_Utils::Vektor3 direction = target - _position;
+    vdk_Utils::Vektor3 direction = target - getAbsolutePosition();
     direction.normalize();
 
     vdk_Utils::Vektor3 forward(0, 0, -1);
