@@ -29,14 +29,36 @@ namespace vdk_basic_components
 			return new ButtonComponent(*this);
 		}
 
+		/**
+		 * @brief Metodo para cambiar la posicion de un boton
+		 * @param x Posicion en el eje x
+		 * @param y Posicion en el eje y
+		 */
 		void changePos(float x, float y);
 		
+		/**
+		 * @brief Metodo para cambiar el tamaño de un boton
+		 * @param width Ancho
+		 * @param height Alto
+		 */
 		void changeSize(float width, float height);
 
+		/**
+		 * @brief Metodo para cambiar el material renderizado como boton
+		 * @param mat Nombre del material
+		 */
 		void changeMaterial(std::string mat);
 
+		/**
+		 * @brief Metodo para cambiar el texto renderizado por el label del boton
+		 * @param txt 
+		 */
 		void changeText(std::string txt);
 		
+		/**
+		 * @brief Metodo para cambiar la fuente de las letras del texto del boton
+		 * @param font Nombre de la fuente
+		 */
 		void changeFont(std::string font);
 
 

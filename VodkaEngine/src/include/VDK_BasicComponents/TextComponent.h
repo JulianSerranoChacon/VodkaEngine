@@ -29,12 +29,30 @@ namespace vdk_basic_components
 			return new TextComponent(*this);
 		}
 
+		/**
+		 * @brief Metodo para cambiar la posicion de un label
+		 * @param x Posicion en el eje x
+		 * @param y Posicion en el eje y
+		 */
 		void changePos(float x, float y);
 		
+		/**
+		 * @brief Metodo para cambiar el tamaño de un label
+		 * @param width Ancho
+		 * @param height Alto
+		 */
 		void changeSize(float width, float height);
 
+		/**
+		 * @brief Metodo para cambiar la fuente de las letras de un label
+		 * @param font Nombre de la fuente 
+		 */
 		void changeFont(std::string font);
 
+		/**
+		 * @brief Metodo para cambiar el texto mostrado por un label
+		 * @param txt Texto a mostrar
+		 */
 		void changeText(std::string txt);
 
 		void awake() override;

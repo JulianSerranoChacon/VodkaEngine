@@ -29,10 +29,24 @@ namespace vdk_basic_components
 			return new ImageComponent(*this);
 		}
 
+		/**
+		 * @brief Metodo para cambiar la posicion de la imagen
+		 * @param x Posicion en el eje x
+		 * @param y Posicion en el eje y		
+		 */
 		void changePos(float x, float y);
 		
+		/**		 
+		 * @brief Metodo para cambiar el tamaño de una imagen
+		 * @param width Ancho
+		 * @param height Alto
+		 */
 		void changeSize(float width, float height);
 
+		/**
+		 * @brief Metodo para cambiar el material de la imagen
+		 * @param mat Nombre del material
+		 */
 		void changeMaterial(std::string mat);
 
 		void awake() override;
