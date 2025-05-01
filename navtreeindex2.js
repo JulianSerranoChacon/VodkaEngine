@@ -1,9 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"db/d27/classvdk__basic__components_1_1CameraComponent.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0":[5,0,0,1,4],
-"db/d27/classvdk__basic__components_1_1CameraComponent.html#ac15d21987318aba099d9bb9479f7cb7a":[5,0,0,1,1],
-"db/d27/classvdk__basic__components_1_1CameraComponent.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,0,1,5],
-"db/d27/classvdk__basic__components_1_1CameraComponent.html#aed95e9cb43fc205bee70aef5a643f717":[5,0,0,1,3],
 "db/d27/classvdk__basic__components_1_1CameraComponent.html#aee7be93617a6078496df31830d454990":[5,0,0,1,6],
 "db/d3d/structvdk__scene__loader_1_1ComponentData.html":[5,0,7,0],
 "db/d3d/structvdk__scene__loader_1_1ComponentData.html#a1ec3722b3845e27348dc1dcce734b8b9":[5,0,7,0,2],
@@ -40,12 +36,12 @@ var NAVTREEINDEX2 =
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#a70a9e772d4d7cc3dacbc3841f114d3f1":[5,0,2,0,0,15],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#a84e9959608997de8fe4355def47ff45a":[5,0,2,0,0,11],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#aa4d131630c367849e659dcc24194a1cb":[5,0,2,0,0,4],
+"db/da8/classvdk__EC_1_1Component_1_1Reference.html#ab7f9d57651db87f2193b85d62b5a30a4":[5,0,2,0,0,2],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#ac5e1035ce820230699a42c4029a5570b":[5,0,2,0,0,12],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#acb26691e867c6da31ac28d8903f4cbf2":[5,0,2,0,0,9],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#ad1f34361de3b0f62c8a1ff0331f9b33d":[5,0,2,0,0,13],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#ad20897c5c8bd47f5d4005989bead0e55":[5,0,2,0,0,16],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#ae094a4f92396511b38739f4fcfc88071":[5,0,2,0,0,17],
-"db/da8/classvdk__EC_1_1Component_1_1Reference.html#ae466ebc67999a7792d9de3cb6bbc9c6c":[5,0,2,0,0,2],
 "db/da8/classvdk__EC_1_1Component_1_1Reference.html#aed182ab5a4742a6fc2f9fe79773c12e1":[5,0,2,0,0,3],
 "db/dc3/structvdk__basic__components_1_1LightAttenuation.html":[5,0,0,3],
 "db/dc3/structvdk__basic__components_1_1LightAttenuation.html#a3930d1e8af0848833f4de0e0e9517dca":[5,0,0,3,3],
@@ -249,5 +245,9 @@ var NAVTREEINDEX2 =
 "functions_p.html":[5,2,0,15],
 "functions_q.html":[5,2,0,16],
 "functions_r.html":[5,2,0,17],
-"functions_s.html":[5,2,0,18]
+"functions_s.html":[5,2,0,18],
+"functions_t.html":[5,2,0,19],
+"functions_type.html":[5,2,3],
+"functions_u.html":[5,2,0,20],
+"functions_v.html":[5,2,0,21]
 };
