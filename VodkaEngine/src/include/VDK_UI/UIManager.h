@@ -70,13 +70,23 @@ public:
         std::string font = "SerifCondensedItalic");
 
     /**
-    * @brief metdodo que genera un VDK_Button y lo devuelve, no se puede repetir el nombre
-    * @return Boton, con VDK_Panel y VDK_Label
-    */
+     * @brief metdodo que genera un VDK_Button y lo devuelve, no se puede repetir el nombre
+     * @param name Nombre del boton
+     * @param text Texto que mostrara el boton
+     * @param font Fuente que mostrara el boton
+     * @return Boton, con VDK_Panel y VDK_Label
+     */
     VDK_API VDK_Button *createButton(std::string name, std::string text = "",
                                      std::string font = "SerifCondensedItalic");    
 
-
+    /**
+     * @brief  metdodo que genera un VDK_Slider y lo devuelve, no se puede repetir el nombre
+     * @param name Nombre del slider
+     * @param value Valor del slider
+     * @param minValue Valor minimo para el slider
+     * @param maxValue Valor maximo para el slider
+     * @return Retornal un VDK_Slider
+     */
     VDK_API VDK_Slider *createSlider(std::string name, float value, float minValue = 0,
                                      float maxValue = 1);
 

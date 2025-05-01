@@ -28,9 +28,8 @@ public:
     VDK_API virtual void registerInOverlay(Ogre::Overlay *overlay);
 
     /**
-     * @brief a�ade un hijo al contenedor
-     * @param child Hijo que se quiere a�adir
-     * @return 
+     * @brief anade un hijo al contenedor
+     * @param child Hijo que se quiere anadir
      */
     VDK_API virtual void addChild(VDK_UIElement* child);
 
