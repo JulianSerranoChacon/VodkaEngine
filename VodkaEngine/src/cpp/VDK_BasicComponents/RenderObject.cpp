@@ -21,6 +21,8 @@
 #include<VDK_Utils/VdkException.h>
 #include <VDK_Debug/DebugMain.h>
 
+#include <OgreMaterialManager.h>
+
 
 namespace vdk_basic_components
 {
