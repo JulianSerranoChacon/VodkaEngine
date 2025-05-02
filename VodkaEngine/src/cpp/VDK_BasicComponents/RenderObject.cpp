@@ -1,4 +1,4 @@
-#include "RenderObject.h"
+ï»¿#include "RenderObject.h"
 #include "VDK_Render/RenderManager.h"
 
 #include <iostream>
@@ -43,11 +43,6 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
     catch (vdk_Utils::VdkException& e)
     {
         throw;
-    }
-    catch (Ogre::Exception& e)
-    {
-		throw vdk_Utils::VdkException(("error creando el renderObject. La excepción de Ogre dice:", e.getDescription()).c_str());
-    
     }    
 }
 
@@ -82,49 +77,59 @@ void RenderObject::update()
 
 void RenderObject::awake()
 {
-    if (vdk_render::RenderManager::getInstance() != nullptr)
+    try
     {
-        _rdrManager = vdk_render::RenderManager::getInstance();
-        Ogre::SceneManager* sM = _rdrManager->getSceneManager();
-
-        // cargamos la malla si no está en memoria, si no existe, excepcion
-        if (!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
+        if (vdk_render::RenderManager::getInstance() != nullptr)
         {
-            try
+            _rdrManager = vdk_render::RenderManager::getInstance();
+            Ogre::SceneManager* sM = _rdrManager->getSceneManager();
+
+            // cargamos la malla si no estÃ¡ en memoria, si no existe, excepcion
+            if (!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
             {
-                Ogre::MeshManager::getSingleton().load(_meshName, "General");
+                try
+                {
+                    Ogre::MeshManager::getSingleton().load(_meshName, "General");
+                }
+                catch (const Ogre::Exception& e)
+                {
+                    throw vdk_Utils::VdkException(e.getDescription().c_str());
+                }
             }
-            catch (const Ogre::Exception& e)
-            {
-                throw vdk_Utils::VdkException(e.getDescription().c_str());
-            }
+
+            _OgreEnt = sM->createEntity(_meshName);
+            _node = sM->getRootSceneNode()->createChildSceneNode();
+            _node->attachObject(_OgreEnt);
+
+            _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+            assert(_transform && "Los render Object deben tener transform");
+
+
+            Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+            _node->setPosition(posVec.x, posVec.y, posVec.z);
+
+            Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
+            _node->setScale(scaleVec.x, scaleVec.y, scaleVec.z);
+
+            _node->setOrientation(
+                vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
         }
 
-        _OgreEnt = sM->createEntity(_meshName);
-        _node = sM->getRootSceneNode()->createChildSceneNode();
-        _node->attachObject(_OgreEnt);
+        if (Ogre::MaterialManager::getSingleton().resourceExists(_materialName))
+            _OgreEnt->setMaterialName(_materialName);
+        else
+            vdk_debug::warning("material no asignado/encontrado, asignando material por defecto de la mesh");
 
-        _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-        assert(_transform && "Los render Object deben tener transform");
-
-
-        Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
-        _node->setPosition(posVec.x, posVec.y, posVec.z);
-
-        Ogre::Vector3 scaleVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsoluteScale());
-        _node->setScale(scaleVec.x, scaleVec.y, scaleVec.z);
-
-        _node->setOrientation(
-            vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation()));
+        _node->setVisible(getGameObject()->isActive() && getGameObject()->isActiveInHierarchy());
     }
-
-    if (Ogre::MaterialManager::getSingleton().resourceExists(_materialName))
-        _OgreEnt->setMaterialName(_materialName);
-    else
-        vdk_debug::warning("material no asignado/encontrado, asignando material por defecto de la mesh");
-
-	//_node->setVisible(getGameObject()->isActive() && getGameObject()->isActiveInHierarchy());
-
+    catch (Ogre::Exception e)
+    {
+        throw vdk_Utils::VdkException(("error creando el renderObject. La excepciï¿½n de Ogre dice:", e.getDescription()).c_str());
+    }
+    catch (vdk_Utils::VdkException& e)
+    {
+        throw;
+    }
 }
 
 void RenderObject::onEnable()
@@ -157,7 +162,7 @@ void RenderObject::onDestroy()
 VDK_API void RenderObject::PlayAnimation(std::string animationName, bool loop)
 {
     auto it = _animationStates.find(animationName);
-    // no esta la anim, buscar en entidad y en escena y añadir
+    // no esta la anim, buscar en entidad y en escena y aÃ±adir
     Ogre::AnimationState *animationState = nullptr;
     if(it == _animationStates.end())
     {
