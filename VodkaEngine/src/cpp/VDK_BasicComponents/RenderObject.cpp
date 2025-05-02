@@ -33,6 +33,19 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
     {
         _meshName = getValue<std::string>(map, "mesh");
 
+        // Iterar sobre todos los grupos de recursos registrados para comprobar que existe el mesh
+        Ogre::ResourceGroupManager& rgm = Ogre::ResourceGroupManager::getSingleton();
+        const auto& grupos = rgm.getResourceGroups();
+        bool exists = false;
+        for (const auto& grupo : grupos) {
+            if (rgm.resourceExists(grupo, _meshName)) {
+                exists = true;
+            }
+        }
+        if (!exists)
+            throw vdk_Utils::VdkException(("Error al crear renderObject, mesh " + _meshName + " no encontrado").c_str());
+
+
         auto iterator = map.find("material");
         if (iterator != map.end())
         {
