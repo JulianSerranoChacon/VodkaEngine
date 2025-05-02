@@ -40,6 +40,7 @@ namespace vdk_EC {
 	class ComponentFactory;
 	class Scene;
 	class GameObject;
+	class Component;
 }
 
 
@@ -209,6 +210,11 @@ private:
 
 	void pollPhysicsEvents();
 
+	//METODOS AUXILIARES
+
+	//para saber si un componente esta activo y el gameObject que lo contiene esta vivo
+	//se usa para evitar hacer update,render,fixedUpdate, de objetos que hayan sido destruidos o desactivados este frame
+	bool isComponentEnabledAndAlive(vdk_EC::Component* component);
 
 #pragma endregion
 
