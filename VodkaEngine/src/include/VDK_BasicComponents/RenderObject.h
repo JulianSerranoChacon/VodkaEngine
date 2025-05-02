@@ -101,6 +101,8 @@ public:
      * @bool Loop
      */
     VDK_API void PlayAnimation(std::string animationName, bool loop);
+    
+    VDK_API void PauseAnimation(std::string animationName);
     /**
      * @brief Detiene la animacion dada un nombre
      * @string Nombre de la animacion

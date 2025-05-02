@@ -199,11 +199,20 @@ VDK_API void RenderObject::PlayAnimation(std::string animationName, bool loop)
     }
 }
 
+VDK_API void RenderObject::PauseAnimation(std::string animationName) 
+{
+    auto it = _animationStates.find(animationName);
+    if (it != _animationStates.end())
+        it->second->setEnabled(false);
+}
+
 VDK_API void RenderObject::StopAnimation(std::string animationName)
 {
     auto it = _animationStates.find(animationName);
-    if(it != _animationStates.end())
+    if (it != _animationStates.end()) {
         it->second->setEnabled(false);
+        it->second->setTimePosition(0);
+    }
 }
 
 void RenderObject::SetMaterial(std::string material)
