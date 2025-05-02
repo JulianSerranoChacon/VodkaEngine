@@ -40,6 +40,7 @@ namespace vdk_EC {
 	class ComponentFactory;
 	class Scene;
 	class GameObject;
+	class Component;
 }
 
 
