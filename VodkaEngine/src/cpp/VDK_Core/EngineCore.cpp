@@ -813,6 +813,12 @@ void EngineCore::render()
 void EngineCore::refresh()
 {
 
+	//destruir los gameObjects de la escena
+	for (auto& it : _activeScenes) {
+		deleteGameObjectsInScene(it.second);
+	}
+
+
     // agregar nuevos componentes
     for(auto &it : _activeScenes)
     {
@@ -959,6 +965,21 @@ void EngineCore::renderUIScene( vdk_EC::Scene* scene )
 
 
 // REFRESH
+
+void EngineCore::deleteGameObjectsInScene(vdk_EC::Scene* scene)
+{
+	for (auto& id : scene->_gameObjectsToBeDeleted) {
+
+		auto gameObject = scene->_gameObjectList.find(id);
+
+		if (gameObject != scene->_gameObjectList.end()) {
+			delete gameObject->second;
+			scene->_gameObjectList.erase(gameObject);
+		}
+
+	}
+	scene->_gameObjectsToBeDeleted.clear();
+}
 
 void EngineCore::addComponentsInScene( vdk_EC::Scene* scene )
 {

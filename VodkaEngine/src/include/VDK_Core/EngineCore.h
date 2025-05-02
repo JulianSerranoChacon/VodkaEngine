@@ -189,6 +189,8 @@ private:
 
 	//REFRESH
 
+	void deleteGameObjectsInScene(vdk_EC::Scene* scene);
+
 	void addComponentsInScene(vdk_EC::Scene* scene);
 	void deleteComponentsInScene(vdk_EC::Scene* scene);
 	void changeComponentsEnableStateInScene(vdk_EC::Scene* scene);
