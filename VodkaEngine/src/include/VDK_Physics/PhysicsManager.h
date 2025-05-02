@@ -81,7 +81,7 @@ public:
      * @brief Devuelve la instancia del singleton, si no hay, devuelve nullptr
      * @return Instancia de singeltone, si no hay, devuelve nullptr
      */
-    VDK_API static PhysicsManager *getInstance();
+    VDK_API static vdk_physics::PhysicsManager *getInstance();
 
     /**
      * @brief inicializa la instancia y los recursos que necesite el singleton
