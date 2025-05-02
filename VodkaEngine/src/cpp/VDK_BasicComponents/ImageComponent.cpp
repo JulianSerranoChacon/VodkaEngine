@@ -42,7 +42,7 @@ void vdk_basic_components::ImageComponent::awake()
 	
 	_panel->setMaterialName(_material);
 	_panel->setPosition(_posX,_posY);
-	_panel->setDimensions(_width, _height);
+	_panel->setDimensions(_width, _height);	
 }
 
 void vdk_basic_components::ImageComponent::update()
@@ -62,7 +62,7 @@ void vdk_basic_components::ImageComponent::initSerializedFields(std::unordered_m
 
 		_name = getValue<std::string>(map, "name");
 
-		_material = getValue<std::string>(map, "material");
+		_material = getValue<std::string>(map, "material");		
 	}
 	catch (vdk_Utils::VdkException& e)
 	{

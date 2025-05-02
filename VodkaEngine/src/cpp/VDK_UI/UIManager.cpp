@@ -16,6 +16,8 @@
 #include "VDK_Button.h"
 #include "VDK_Slider.h"
 
+
+#include "../VDK_Debug/DebugMain.h"
 namespace vdk_UI
 {
 UIManager *UIManager::_instance = nullptr;
@@ -40,8 +42,8 @@ VDK_API void UIManager::init(vdk_render::Window* win)
         _overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
 
         //Para probar
-        /*        
 
+        /*        
         VDK_Panel* panel;
         panel = new VDK_Panel("panel");
 
@@ -50,14 +52,13 @@ VDK_API void UIManager::init(vdk_render::Window* win)
         panel->setMaterialName("Shrek");
 
         VDK_Label *label = new VDK_Label("texto", "Hola");
-
         label->setPosition(0, 0);
         label->setDimensions(1, 1);
         //label->setMaterialName("Shrek");
-
         panel->addChild(label);
 
         panel->registerInOverlay(_overlay);
+
 
         VDK_Button *boton;
         boton = new VDK_Button("boton", "Haz clic aqui");
@@ -75,8 +76,8 @@ VDK_API void UIManager::init(vdk_render::Window* win)
         slider->setFillabletMaterialName("Shrek");
         slider->registerInOverlay(_overlay);
 
-
-        _overlay->show();//*/
+        //*/
+        _overlay->show();
     }
 }
 
@@ -98,6 +99,7 @@ VDK_API UIManager *UIManager::getInstance()
 
 VDK_API VDK_Panel *UIManager::createPanel(std::string name)
 {
+    //vdk_debug::log("\n\n\n\n\n\n\n\n\n\nA");
     VDK_Panel *panel;
     panel = new VDK_Panel(name);
     _mPanels.push_back(panel);
