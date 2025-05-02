@@ -10,6 +10,7 @@ var classvdk__basic__components_1_1RenderObject =
     [ "onDestroy", "df/dd6/classvdk__basic__components_1_1RenderObject.html#aee7be93617a6078496df31830d454990", null ],
     [ "onDisable", "df/dd6/classvdk__basic__components_1_1RenderObject.html#af041e206014834233cfef8eaa793530b", null ],
     [ "onEnable", "df/dd6/classvdk__basic__components_1_1RenderObject.html#a2992e4007d8d98088d435881998a51b6", null ],
+    [ "PauseAnimation", "df/dd6/classvdk__basic__components_1_1RenderObject.html#acefff924c7921c6d2737bf8453410f47", null ],
     [ "PlayAnimation", "df/dd6/classvdk__basic__components_1_1RenderObject.html#a39dce076fd382d192033d9b7f1aa713c", null ],
     [ "SetMaterial", "df/dd6/classvdk__basic__components_1_1RenderObject.html#a0563c2f1a841567d309a9b3318ac26d7", null ],
     [ "start", "df/dd6/classvdk__basic__components_1_1RenderObject.html#a5d5d9ebd12cd3a7d268bc98a3fc7bf97", null ],
