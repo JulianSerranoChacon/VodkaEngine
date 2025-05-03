@@ -158,7 +158,7 @@ public:
 
     VDK_API void setDiffuseColor(float red, float green, float blue);
 
-    /**
+    /*
      *  @brief Cambia el color de especular de la luz.
      *  @param red Valor de rojo (0-1).
      *  @param green Valor de verde (0-1).

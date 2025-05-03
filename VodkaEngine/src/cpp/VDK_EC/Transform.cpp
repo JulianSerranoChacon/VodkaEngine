@@ -89,43 +89,6 @@ void Transform::lookAt(const vdk_Utils::Vektor3 target)
     _rotation = vdk_Utils::Katernion(cos(halfAngle), axis.getX() * s, axis.getY() * s, axis.getZ() * s);
 }
 
-
-/*
-VDK_API vdk_Utils::Vektor3 Transform::forward()
-{
-    vdk_Utils::Vektor3 rot = _rotation.toEuler();
-
-    vdk_Utils::Vektor3 forward;
-
-    rot.setX(rot.getX() * 3.14 / 180);
-    rot.setY(rot.getY() * 3.14 / 180);
-    rot.setZ(rot.getZ() * 3.14 / 180);
-
-    forward.setX(cos(rot.getY()));
-    forward.setY(-tan(rot.getX()));
-    forward.setZ(-sin(rot.getY()));
-
-    return forward;
-}
-
-VDK_API vdk_Utils::Vektor3 Transform::up()
-{
-    vdk_Utils::Vektor3 rot = _rotation.toEuler();
-
-    vdk_Utils::Vektor3 up;
-
-    rot.setX(rot.getX() * 3.14 / 180);
-    rot.setY(rot.getY() * 3.14 / 180);
-    rot.setZ(rot.getZ() * 3.14 / 180);
-
-    up.setX(sin(rot.getX()));
-    up.setY(cos(rot.getX()) * cos(rot.getZ()));
-    up.setZ(cos(rot.getX()) * sin(rot.getZ()));
-
-    return up;
-}
-*/
-
 VDK_API vdk_Utils::Vektor3 Transform::forward()
 {
     return _rotation * vdk_Utils::Vektor3(0, 0, -1);
@@ -141,7 +104,7 @@ VDK_API vdk_Utils::Vektor3 Transform::right()
     return _rotation * vdk_Utils::Vektor3(1, 0, 0);
 }
 
-void Transform::addChild(GameObject *g)
+  void Transform::addChild(GameObject *g)
 {
     if(g != nullptr)
     {
@@ -258,14 +221,12 @@ void Transform::addInitialChild(GameObject* g)
 
 void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
-    float x = 0;
-    float y = 0;
-    float z = 0;
+    float x, y, z = 0;
 
-    auto iterator = map.find("position");
-    if(iterator != map.end())
+    auto iteratorPosition = map.find("position");
+    if(iteratorPosition != map.end())
     {
-        auto it = (*iterator->second.getMap()).begin();
+        auto it = (*iteratorPosition->second.getMap()).begin();
         
         x = it->second.getCastedBasicValue<float>();
         it++;
@@ -274,7 +235,9 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
         it++;
 
         z = it->second.getCastedBasicValue<float>();
+
     }
+
     _position = vdk_Utils::Vektor3(x,y,z);
 
 	x = 0;
@@ -282,7 +245,7 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
 	z = 0;
 	float e = 0;
 
-	iterator = map.find("rotation");
+	auto iterator = map.find("rotation");
 	if (iterator != map.end())
 	{
 		auto it = (*iterator->second.getMap()).begin();

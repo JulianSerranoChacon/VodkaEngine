@@ -4,7 +4,7 @@
 
 namespace vdk_Utils
 {
-Katernion::Katernion(float e, vdk_Utils::Vektor3 vec): _w(e)
+Katernion::Katernion(float e, Vektor3 vec): _w(e)
 {
     _x = vec.getX();
     _y = vec.getY();
@@ -47,7 +47,7 @@ vdk_Utils::Vektor3 Katernion::toEuler()
     //para evitar gimbal lock
     sin = 2 * (_w * _y - _z * _x);
     if (abs(sin) >= 1)
-        euler.setY((copysign(M_PI / 2, sin))); // use 90° if out of range
+        euler.setY((copysign(M_PI / 2, sin))); // use 90ï¿½ if out of range
     else
         euler.setY(asin(sin));
 
@@ -70,7 +70,7 @@ vdk_Utils::Vektor3 Katernion::toEulerDegrees()
     sin = 2 * (_w * _y - _z * _x);
     //para evitar gimbal lock
     if (abs(sin) >= 1)
-        euler.setY((copysign(M_PI / 2, sin)) * 180.0 / M_PI); // use 90° if out of range
+        euler.setY((copysign(M_PI / 2, sin)) * 180.0 / M_PI); // use 90ï¿½ if out of range
     else
         euler.setY(asin(sin) * 180.0 / M_PI);
 
@@ -84,5 +84,6 @@ vdk_Utils::Vektor3 Katernion::toEulerDegrees()
 
 
 }
+
 
 

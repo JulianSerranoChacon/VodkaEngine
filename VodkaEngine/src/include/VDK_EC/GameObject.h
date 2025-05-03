@@ -161,7 +161,7 @@ public:
 	GameObject() {};
 
 	//llama a un destroy de scene, que hace una destruccion optimizada 
-	VDK_API virtual ~GameObject();
+	virtual ~GameObject();
 
 	//constructor por copia
 	GameObject(const GameObject& other)
