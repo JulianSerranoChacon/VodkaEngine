@@ -219,6 +219,12 @@ Funciones</h2></td></tr>
 <tr class="memitem:gaee7be93617a6078496df31830d454990"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
 <tr class="memdesc:gaee7be93617a6078496df31830d454990"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
 <tr class="separator:gaee7be93617a6078496df31830d454990"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa701198ab156721388d408fb28b8d447"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaa701198ab156721388d408fb28b8d447">onDisable</a> () override</td></tr>
+<tr class="memdesc:gaa701198ab156721388d408fb28b8d447"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)  <br /></td></tr>
+<tr class="separator:gaa701198ab156721388d408fb28b8d447"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6e17b02c63b2a70deff49e2d72b49157"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga6e17b02c63b2a70deff49e2d72b49157">onEnable</a> () override</td></tr>
+<tr class="memdesc:ga6e17b02c63b2a70deff49e2d72b49157"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)  <br /></td></tr>
+<tr class="separator:ga6e17b02c63b2a70deff49e2d72b49157"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga36274a8235a13285aa368da1e937d8aa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga36274a8235a13285aa368da1e937d8aa">RigidBody</a> (const <a class="el" href="../../d9/da3/classvdk__physics_1_1RigidBody.html">RigidBody</a> &amp;other)=default</td></tr>
 <tr class="separator:ga36274a8235a13285aa368da1e937d8aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gab94d0ebee0f560d7f9f4cd7a8fca17e0"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gab94d0ebee0f560d7f9f4cd7a8fca17e0">clone</a> () const override</td></tr>
@@ -336,6 +342,9 @@ Funciones</h2></td></tr>
 <tr class="separator:ga36e482781e6318762ae39ce6eb599e05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga1227ee238ce0ec32e8b6c6c59ccc1705"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga1227ee238ce0ec32e8b6c6c59ccc1705">setActivePhysicScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;id, bool active)</td></tr>
 <tr class="separator:ga1227ee238ce0ec32e8b6c6c59ccc1705"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa94f8323fde75f9ee879eeecc5608ab5"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaa94f8323fde75f9ee879eeecc5608ab5">addActorToScene</a> (const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;id, physx::PxActor &amp;actor)</td></tr>
+<tr class="memdesc:gaa94f8323fde75f9ee879eeecc5608ab5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Agrega un actor fisico a una escena.  <br /></td></tr>
+<tr class="separator:gaa94f8323fde75f9ee879eeecc5608ab5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga3365496d4f9c85f3948efd9ca42e7785"><td class="memItemLeft" align="right" valign="top">physx::PxVec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga3365496d4f9c85f3948efd9ca42e7785">toPxVec</a> (const <a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> &amp;vec)</td></tr>
 <tr class="separator:ga3365496d4f9c85f3948efd9ca42e7785"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga39b3c4377cc1dd828b0590450e719856"><td class="memItemLeft" align="right" valign="top">physx::PxQuat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga39b3c4377cc1dd828b0590450e719856">toPxQuat</a> (const <a class="el" href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a> &amp;quat)</td></tr>
@@ -616,6 +625,45 @@ Variables</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Documentación de las funciones</h2>
+<a id="gaa94f8323fde75f9ee879eeecc5608ab5" name="gaa94f8323fde75f9ee879eeecc5608ab5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa94f8323fde75f9ee879eeecc5608ab5">&#9670;&#160;</a></span>addActorToScene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void addActorToScene </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d">SceneId</a> &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">physx::PxActor &amp;&#160;</td>
+          <td class="paramname"><em>actor</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Agrega un actor fisico a una escena. </p>
+<dl class="section remark"><dt>Comentarios</dt><dd>Este metodo es usado por componentes Fisicos del motor</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td></td></tr>
+    <tr><td class="paramname">actor</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
+
+</div>
+</div>
 <a id="gace060f71472f8935480613c788a0ef86" name="gace060f71472f8935480613c788a0ef86"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gace060f71472f8935480613c788a0ef86">&#9670;&#160;</a></span>addForce()</h2>
 
@@ -1443,7 +1491,7 @@ Variables</h2></td></tr>
 
 <p>se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen </p>
 <p>se llama despues de onDisable en la llamada a Destroy</p>
-<dl class="section note"><dt>Nota</dt><dd>no se recomienda llamar a <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0df3c52dc119b50ba73b9a92cb8adb1c" title="instancia una copia de un objeto , copiando todos sus componentes y toda su jerarquia">instantiate()</a> en este metodo , ya que puede tener un comportamiento inesperado a la hora de destruir las escenas. Los objetos que se instancien en el <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> que es llamado al destruir una escena, seran creados por el motor, y se llamara a su awake/start/enable , pero no se llamara a su <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni a <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, lo cual puede provocar memory leaks si el usuario usaba esos metodos para borrar recursos. Como norma general, mejor no instanciar objetos en <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, pero si es estrictamente necesario, instanciar objetos que no dependan de llamar a su propio <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> para liberar memoria </dd></dl>
+<dl class="section note"><dt>Nota</dt><dd>no se recomienda llamar a <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0df3c52dc119b50ba73b9a92cb8adb1c" title="instancia una copia de un objeto , copiando todos sus componentes y toda su jerarquia">instantiate()</a> en este metodo , ya que puede tener un comportamiento inesperado a la hora de destruir las escenas. Los objetos que se instancien en el <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> que es llamado al destruir una escena, seran creados por el motor, y se llamara a su awake/start/enable , pero no se llamara a su <a class="el" href="../../d4/dc8/group__Fisica.html#gaa701198ab156721388d408fb28b8d447" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni a <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, lo cual puede provocar memory leaks si el usuario usaba esos metodos para borrar recursos. Como norma general, mejor no instanciar objetos en <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, pero si es estrictamente necesario, instanciar objetos que no dependan de llamar a su propio <a class="el" href="../../d4/dc8/group__Fisica.html#gaa701198ab156721388d408fb28b8d447" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> para liberar memoria </dd></dl>
 
 <p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff">Component</a>.</p>
 
@@ -1477,6 +1525,66 @@ Variables</h2></td></tr>
 <dl class="section note"><dt>Nota</dt><dd>no se recomienda llamar a <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0df3c52dc119b50ba73b9a92cb8adb1c" title="instancia una copia de un objeto , copiando todos sus componentes y toda su jerarquia">instantiate()</a> en este metodo , ya que puede tener un comportamiento inesperado a la hora de destruir las escenas. Los objetos que se instancien en el <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> que es llamado al destruir una escena, seran creados por el motor, y se llamara a su awake/start/enable , pero no se llamara a su <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni a <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, lo cual puede provocar memory leaks si el usuario usaba esos metodos para borrar recursos. Como norma general, mejor no instanciar objetos en <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, pero si es estrictamente necesario, instanciar objetos que no dependan de llamar a su propio <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni <a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> para liberar memoria </dd></dl>
 
 <p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff">Component</a>.</p>
+
+</div>
+</div>
+<a id="gaa701198ab156721388d408fb28b8d447" name="gaa701198ab156721388d408fb28b8d447"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa701198ab156721388d408fb28b8d447">&#9670;&#160;</a></span>onDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void onDisable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra) </p>
+<p>si el componente no se crea activo, NO se llama al inicio se llama antes de onDestroy , cuando se destruye el objeto </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff">Component</a>.</p>
+
+</div>
+</div>
+<a id="ga6e17b02c63b2a70deff49e2d72b49157" name="ga6e17b02c63b2a70deff49e2d72b49157"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6e17b02c63b2a70deff49e2d72b49157">&#9670;&#160;</a></span>onEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void onEnable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra) </p>
+<p>si el componente se crea activo, se llama despues de el start </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a616aeb5609f6ccb64a9527e0a1147ef1">Component</a>.</p>
 
 </div>
 </div>

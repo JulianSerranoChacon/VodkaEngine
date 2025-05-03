@@ -1,6 +1,7 @@
 var classvdk__physics_1_1PhysicsManager =
 [
     [ "SceneId", "d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d", null ],
+    [ "addActorToScene", "d4/dc8/group__Fisica.html#gaa94f8323fde75f9ee879eeecc5608ab5", null ],
     [ "cleanupPhysics", "d4/dc8/group__Fisica.html#gacb65fb301f58eba18ef8dc34e95907ba", null ],
     [ "close", "d4/dc8/group__Fisica.html#ga5ae591df94fc66ccb85cbb6565368bca", null ],
     [ "configCollisionLayers", "d4/dc8/group__Fisica.html#gaee021b68a19ef19b2f8eadce6bbe259f", null ],

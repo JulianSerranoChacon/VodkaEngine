@@ -13,6 +13,8 @@ var group__Fisica =
       [ "initSerializedFields", "d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1", null ],
       [ "isTrigger", "d4/dc8/group__Fisica.html#ga19ef140379eb9e7a2275e6d8948c1f27", null ],
       [ "onDestroy", "d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990", null ],
+      [ "onDisable", "d4/dc8/group__Fisica.html#gaa701198ab156721388d408fb28b8d447", null ],
+      [ "onEnable", "d4/dc8/group__Fisica.html#ga6e17b02c63b2a70deff49e2d72b49157", null ],
       [ "onSceneChange", "d4/dc8/group__Fisica.html#ga01068a644efb77659ea35b42262a6b71", null ],
       [ "scale", "d4/dc8/group__Fisica.html#ga298eeca293376569c2eb4dff26ad50c9", null ],
       [ "setMaterial", "d4/dc8/group__Fisica.html#ga9097c6b3abc5c4ef81d6c8de38696276", null ],
@@ -83,6 +85,7 @@ var group__Fisica =
     ] ],
     [ "PhysicsManager", "d0/d3d/classvdk__physics_1_1PhysicsManager.html", [
       [ "SceneId", "d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d", null ],
+      [ "addActorToScene", "d4/dc8/group__Fisica.html#gaa94f8323fde75f9ee879eeecc5608ab5", null ],
       [ "cleanupPhysics", "d4/dc8/group__Fisica.html#gacb65fb301f58eba18ef8dc34e95907ba", null ],
       [ "close", "d4/dc8/group__Fisica.html#ga5ae591df94fc66ccb85cbb6565368bca", null ],
       [ "configCollisionLayers", "d4/dc8/group__Fisica.html#gaee021b68a19ef19b2f8eadce6bbe259f", null ],
@@ -124,6 +127,7 @@ var group__Fisica =
       [ "vdk_physics::ShapeType::SPHERE", "d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a6f7cea7381e843e2ee0338b4a92b0d43", null ],
       [ "vdk_physics::ShapeType::CAPSULE", "d4/dc8/group__Fisica.html#gga5a4538eeab397888d88a4eefcc5a1345a67586f12c9792da11a4bdf60360d40e9", null ]
     ] ],
+    [ "vdk_physics::PhysicsManager::addActorToScene", "d4/dc8/group__Fisica.html#gaa94f8323fde75f9ee879eeecc5608ab5", null ],
     [ "vdk_physics::RigidBody::addForce", "d4/dc8/group__Fisica.html#gace060f71472f8935480613c788a0ef86", null ],
     [ "vdk_physics::RigidBody::addTorque", "d4/dc8/group__Fisica.html#gafef8b7da544981c7ab87ef2bf4cf30f7", null ],
     [ "vdk_physics::Collider::awake", "d4/dc8/group__Fisica.html#ga576175f76e03f3500424c9cf5e319bf4", null ],
@@ -156,6 +160,8 @@ var group__Fisica =
     [ "vdk_physics::Collider::isTrigger", "d4/dc8/group__Fisica.html#ga19ef140379eb9e7a2275e6d8948c1f27", null ],
     [ "vdk_physics::Collider::onDestroy", "d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990", null ],
     [ "vdk_physics::RigidBody::onDestroy", "d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990", null ],
+    [ "vdk_physics::Collider::onDisable", "d4/dc8/group__Fisica.html#gaa701198ab156721388d408fb28b8d447", null ],
+    [ "vdk_physics::Collider::onEnable", "d4/dc8/group__Fisica.html#ga6e17b02c63b2a70deff49e2d72b49157", null ],
     [ "vdk_physics::Collider::onSceneChange", "d4/dc8/group__Fisica.html#ga01068a644efb77659ea35b42262a6b71", null ],
     [ "vdk_physics::RigidBody::onSceneChange", "d4/dc8/group__Fisica.html#ga01068a644efb77659ea35b42262a6b71", null ],
     [ "vdk_physics::CustomRaycastFilter::postFilter", "d4/dc8/group__Fisica.html#ga66eafb6eb3dadc3e0ca4b6a019618c44", null ],
