@@ -169,6 +169,7 @@ void vdk_physics::PhysicsManager::UpdatePhysics( bool interactive, double t )
 	for (auto& sc : _scenes)
 	{
 		if (sc.second.second) {
+			sc.second.first->flushSimulation();
 			sc.second.first->simulate( t );
 			sc.second.first->fetchResults( true );
 		}
