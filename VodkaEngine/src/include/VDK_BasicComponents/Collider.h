@@ -136,6 +136,10 @@ public:
 
     VDK_API void onDestroy() override ;
 
+    VDK_API void onDisable() override;
+
+    VDK_API void onEnable() override;
+
 private:
 
     void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger, int collisionLayer);

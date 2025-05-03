@@ -16,6 +16,7 @@
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
 #include <OgreOverlaySystem.h> 
+#include <OgreColourValue.h>
 
 #include "Window.h"
 #include <SDL.h>
@@ -25,7 +26,7 @@
 #include "OgrePlugin.h"
 #include "OgreGpuProgramManager.h"
 #include "OgreLogManager.h"
-
+#include "VDK_Utils/checkML.h"
 namespace vdk_render
 {
 
@@ -42,9 +43,9 @@ VDK_API void RenderManager::init()
 	{
 		try {
 
-			vdk_debug::log( "Inicializando Modulo de Render..." );
+			vdk_debug::log("Inicializando Modulo de Render...");
 			instance = new RenderManager();
-			vdk_debug::log( "Modulo de Render inicializado" );
+			vdk_debug::log("Modulo de Render inicializado");
 		}
 		catch (vdk_Utils::VdkException& e) {
 			throw;
@@ -56,10 +57,10 @@ VDK_API void RenderManager::close()
 {
 	if (instance != nullptr)
 	{
-		vdk_debug::log( "cerrando Render Manager..." );
+		vdk_debug::log("cerrando Render Manager...");
 		delete instance;
 		instance = nullptr;
-		vdk_debug::log( "Render Manager cerrado" );
+		vdk_debug::log("Render Manager cerrado");
 	}
 }
 
@@ -104,30 +105,30 @@ void RenderManager::initRender()
 		{
 
 			// intentamos con DIRECT3D11
-			_renderSystem = _root->getRenderSystemByName( "Direct3D11 Rendering Subsystem" );
+			_renderSystem = _root->getRenderSystemByName("Direct3D11 Rendering Subsystem");
 
 			if (!_renderSystem)
 			{
-				throw vdk_Utils::VdkException( "Error: Ningun Render System encontrado. Revisa la ubicacion de la libreria de renderizado" );
+				throw vdk_Utils::VdkException("Error: Ningun Render System encontrado. Revisa la ubicacion de la libreria de renderizado");
 			}
 		}
 
-		_root->setRenderSystem( _renderSystem );
-		_root->initialise( false );
+		_root->setRenderSystem(_renderSystem);
+		_root->initialise(false);
 
-		_mainWindow = new Window( "Game", 300, 300, 1280, 720 );
+		_mainWindow = new Window("Game", 300, 300, 1280, 720);
 		params["FSAA"] = "4";     // Anti-aliasing
 		params["vsync"] = "true"; // Sincronizacion vertical
 		//params["border"] = "fixed";
 
 		if (_mainWindow->_windowHandler)
 		{
-			params["externalWindowHandle"] = std::to_string( (size_t)_mainWindow->_windowHandler );
+			params["externalWindowHandle"] = std::to_string((size_t)_mainWindow->_windowHandler);
 		}
 
 		WindowInfo& info = _mainWindow->_winInfo;
 
-		_mainOgreWindow = _root->createRenderWindow( info.title, info.width, info.height, false, &params );
+		_mainOgreWindow = _root->createRenderWindow(info.title, info.width, info.height, false, &params);
 		if (!_mainOgreWindow)
 		{
 			throw vdk_Utils::VdkException("No se pudo crear la ventana");
@@ -143,19 +144,21 @@ void RenderManager::initRender()
 		Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
 
 		// Si no hay carpeta para los shaders, se crea (el m�todo hace el check solo)
-		std::filesystem::create_directories( "../tmp/ShaderCache" );
-		shadergen->setShaderCachePath( "../tmp/ShaderCache" );
-		shadergen->addSceneManager( _sceneManager );
+		std::filesystem::create_directories("../tmp/ShaderCache");
+		shadergen->setShaderCachePath("../tmp/ShaderCache");
+		shadergen->addSceneManager(_sceneManager);
 
 		// Listener para los shaders. Se encarga de resolver los shaders al no especificarlos
-		_listener = new SGTechniqueResolverListener( shadergen );
-		Ogre::MaterialManager::getSingleton().addListener( _listener );
+		_listener = new SGTechniqueResolverListener(shadergen);
+		Ogre::MaterialManager::getSingleton().addListener(_listener);
+
 
 		initResourceGroups();
+
 	}
 	catch (const Ogre::Exception& e)
 	{
-		throw vdk_Utils::VdkException((e.getDescription()+" Revisa Instalacion").c_str());
+		throw vdk_Utils::VdkException((e.getDescription() + " Revisa Instalacion").c_str());
 	}
 }
 
@@ -194,7 +197,7 @@ void RenderManager::freeRender()
 	{
 		delete _mainWindow;
 	}
-		
+
 
 	auto& pluginList = _root->getInstalledPlugins();
 	for (auto* plugin : pluginList)
@@ -220,7 +223,7 @@ VDK_API void RenderManager::renderFrame()
 	}
 	catch (Ogre::Exception& e)
 	{
-		throw vdk_Utils::VdkException( ("Error al renderizar: " + std::string( e.getDescription() )+" Revisa Instalacion").c_str());
+		throw vdk_Utils::VdkException(("Error al renderizar: " + std::string(e.getDescription()) + " Revisa Instalacion").c_str());
 	}
 }
 
@@ -228,7 +231,7 @@ VDK_API void RenderManager::initResourceGroups()
 {
 
 	Ogre::ConfigFile cf;
-	cf.load( "Assets/resources.cfg" );
+	cf.load("Assets/resources.cfg");
 
 	Ogre::String section, type, route;
 	for (const auto& secIt : cf.getSettingsBySection())
@@ -239,10 +242,16 @@ VDK_API void RenderManager::initResourceGroups()
 		{
 			type = setting.first;   // FileSystem o Zip
 			route = setting.second; // Ruta de la carpeta o archivo .zip
-
-			Ogre::ResourceGroupManager::getSingleton().addResourceLocation( route, type, section );
+			if (std::filesystem::exists(route))
+				Ogre::ResourceGroupManager::getSingleton().addResourceLocation(route, type, section);
+			else
+				vdk_debug::warning("la ruta " + route + " no ha sido econtrada. Revisa el resources.cfg");
 		}
 	}
 	Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
+}
+
+VDK_API void RenderManager::setAmbientLight(vdk_Utils::Vektor3 v) {
+	_sceneManager->setAmbientLight(Ogre::ColourValue(v.getX(), v.getY(), v.getZ()));
 }
 } // namespace vdk_render
