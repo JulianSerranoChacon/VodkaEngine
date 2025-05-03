@@ -1,12 +1,14 @@
 #include "VDK_UIContainer.h"
 #include <OgreOverlay.h>
 #include <OgreOverlayContainer.h>
+#include "OgreOverlayManager.h"
 
 namespace vdk_UI
 {
     VDK_UIContainer::~VDK_UIContainer()
     {
-        //delete cont;
+        //if(cont != nullptr)
+            //Ogre::OverlayManager::getSingleton().destroyOverlayElement(cont);
     }
     void VDK_UIContainer::registerInOverlay(Ogre::Overlay *overlay)
 {

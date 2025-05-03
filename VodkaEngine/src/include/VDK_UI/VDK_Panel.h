@@ -26,6 +26,7 @@ public:
      * @return 
      */
     VDK_Panel(std::string name);
+    virtual ~VDK_Panel(){ };
 };
 } // namespace vdk_UI
 

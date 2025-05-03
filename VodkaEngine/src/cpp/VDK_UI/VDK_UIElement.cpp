@@ -1,12 +1,14 @@
 #include "VDK_UIElement.h"
 #include <OgreOverlay.h>
 #include <OgreOverlayElement.h>
+#include "OgreOverlayManager.h"
 
 namespace vdk_UI
 {
     VDK_UIElement::~VDK_UIElement()
     {
-        //delete el;
+        if(elem != nullptr)
+           Ogre::OverlayManager::getSingleton().destroyOverlayElement(elem);
     }
     void vdk_UI::VDK_UIElement::setPosition(float left, float top)
 {

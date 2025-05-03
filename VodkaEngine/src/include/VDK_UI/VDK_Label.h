@@ -28,6 +28,8 @@ public:
      */
     VDK_Label(std::string name, std::string mssg = "",std::string font = "SerifCondensedItalic");
 
+    virtual ~VDK_Label() {};
+
     /**
      * @brief Metodo que setea el mensaje del label
      * @param mssg Mensaje que mostrará el label
