@@ -27,6 +27,7 @@ class Transform;
 namespace vdk_Utils
 {
 class Vektor3;
+class Katernion;
 }
 
 namespace vdk_basic_components

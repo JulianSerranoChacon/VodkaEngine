@@ -34,6 +34,19 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
     {
         _meshName = getValue<std::string>(map, "mesh");
 
+        // Iterar sobre todos los grupos de recursos registrados para comprobar que existe el mesh
+        Ogre::ResourceGroupManager& rgm = Ogre::ResourceGroupManager::getSingleton();
+        const auto& grupos = rgm.getResourceGroups();
+        bool exists = false;
+        for (const auto& grupo : grupos) {
+            if (rgm.resourceExists(grupo, _meshName)) {
+                exists = true;
+            }
+        }
+        if (!exists)
+            throw vdk_Utils::VdkException(("Error al crear renderObject, mesh " + _meshName + " no encontrado").c_str());
+
+
         auto iterator = map.find("material");
         if (iterator != map.end())
         {
@@ -187,11 +200,20 @@ VDK_API void RenderObject::PlayAnimation(std::string animationName, bool loop)
     }
 }
 
+VDK_API void RenderObject::PauseAnimation(std::string animationName) 
+{
+    auto it = _animationStates.find(animationName);
+    if (it != _animationStates.end())
+        it->second->setEnabled(false);
+}
+
 VDK_API void RenderObject::StopAnimation(std::string animationName)
 {
     auto it = _animationStates.find(animationName);
-    if(it != _animationStates.end())
+    if (it != _animationStates.end()) {
         it->second->setEnabled(false);
+        it->second->setTimePosition(0);
+    }
 }
 
 void RenderObject::SetMaterial(std::string material)

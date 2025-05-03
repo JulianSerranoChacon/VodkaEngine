@@ -243,27 +243,31 @@ void vdk_physics::Collider::updateTrasform()
 	tr->setAbsoluteRotation(qu);
 }
 
+
 void vdk_physics::Collider::onDestroy()
 {
 	if (_mActor) {
-
-		physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());
-		_mActor->getShapes(shapes, _mActor->getNbShapes());
-
-		if (shapes != nullptr) {
-			for (int i = 0; i < _mActor->getNbShapes(); i++)
-			{
-				shapes[i]->release();
-			}
-		}
-
-		_mActor->getScene()->removeActor(*_mActor);
 		_mActor->userData = nullptr;
 		_mActor->release();
 		_mActor = nullptr;
 
 		_mMaterial = nullptr;
-		free(shapes);
+	}
+}
+
+VDK_API void vdk_physics::Collider::onDisable()
+{
+	if (_mActor && _mActor->getScene()) {
+		_mActor->getScene()->removeActor(*_mActor);
+	}
+}
+
+VDK_API void vdk_physics::Collider::onEnable()
+{
+	if (_mActor) {
+		vdk_physics::PhysicsManager::getInstance()->addActorToScene(
+			getGameObject()->getScene()->getName(), *_mActor
+		);
 	}
 }
 

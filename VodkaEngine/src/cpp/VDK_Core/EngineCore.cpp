@@ -819,6 +819,12 @@ void EngineCore::render()
 void EngineCore::refresh()
 {
 
+	//destruir los gameObjects de la escena
+	for (auto& it : _activeScenes) {
+		deleteGameObjectsInScene(it.second);
+	}
+
+
     // agregar nuevos componentes
     for(auto &it : _activeScenes)
     {
@@ -869,7 +875,10 @@ void EngineCore::updateScene( vdk_EC::Scene* scene )
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->update();
+		if (isComponentEnabledAndAlive(it.second)) {
+
+			it.second->update();
+		}
 	}
 }
 
@@ -883,7 +892,10 @@ void EngineCore::lateUpdateScene( vdk_EC::Scene* scene )
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->lateUpdate();
+		if (isComponentEnabledAndAlive(it.second)) {
+
+			it.second->lateUpdate();
+		}
 	}
 }
 
@@ -897,7 +909,9 @@ void EngineCore::fixedUpdateScene( vdk_EC::Scene* scene )
 	// ejecutar el fixedUpdate de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->fixedUpdate();
+		if (isComponentEnabledAndAlive(it.second)) { //NOTA: aunque sea el primer metodo en llamarse del bucle, hay que comprobarlo, porque se puede llamar varias veces al fixed update y en alguna anterior se pueden haber destruido/desactivado objetos
+			it.second->fixedUpdate();
+		}
 	}
 }
 
@@ -910,7 +924,9 @@ void EngineCore::updatePhysicsComponentsInScene( vdk_EC::Scene* scene )
 	// ejecutar el fixedUpdate de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->update();
+		if (isComponentEnabledAndAlive(it.second)) {
+			it.second->update();
+		}
 	}
 }
 
@@ -924,7 +940,10 @@ void EngineCore::renderScene( vdk_EC::Scene* scene )
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->update();
+		if (isComponentEnabledAndAlive(it.second)) {
+
+			it.second->update();
+		}
 	}
 }
 
@@ -937,7 +956,10 @@ void EngineCore::renderUIScene( vdk_EC::Scene* scene )
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->update();
+		if (isComponentEnabledAndAlive(it.second)) {
+
+			it.second->update();
+		}
 	}
 }
 
@@ -949,6 +971,21 @@ void EngineCore::renderUIScene( vdk_EC::Scene* scene )
 
 
 // REFRESH
+
+void EngineCore::deleteGameObjectsInScene(vdk_EC::Scene* scene)
+{
+	for (auto& id : scene->_gameObjectsToBeDeleted) {
+
+		auto gameObject = scene->_gameObjectList.find(id);
+
+		if (gameObject != scene->_gameObjectList.end()) {
+			delete gameObject->second;
+			scene->_gameObjectList.erase(gameObject);
+		}
+
+	}
+	scene->_gameObjectsToBeDeleted.clear();
+}
 
 void EngineCore::addComponentsInScene( vdk_EC::Scene* scene )
 {
@@ -1139,12 +1176,14 @@ void EngineCore::refreshScenes()
 		if (it != _activeScenes.end()) {
 
 			Scene* scene = it->second;
+			auto name = scene->getName();
 
-			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene((*it).second->_name.value(), false);
 			//la quitamos de la lista de escenas activas
 			_activeScenes.erase(it);
 			//borramos la escena
 			delete scene;
+
+			vdk_physics::PhysicsManager::getInstance()->freePhysicScene(name);
 		}
 		//else warning?
 		
@@ -1290,7 +1329,12 @@ void EngineCore::updatePositionsBeforeFixedUpdateInScene(vdk_EC::Scene* scene)
 		vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
 
 		if (collider != nullptr) {
-			collider->updatePhysicTransform();
+
+			if (isComponentEnabledAndAlive(collider)) {
+
+				collider->updatePhysicTransform();
+			}
+		
 		}
 	}
 }
@@ -1307,7 +1351,11 @@ void EngineCore::updatePositionsAfterFixedUpdateInScene(vdk_EC::Scene* scene)
 		vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
 
 		if (collider != nullptr) {
-			collider->updateTrasform();
+			
+			if (isComponentEnabledAndAlive(collider)) {
+
+				collider->updateTrasform();
+			}
 		}
 	}
 }
@@ -1398,6 +1446,12 @@ void EngineCore::pollPhysicsEvents()
 		}
 
 	}
+}
+
+bool EngineCore::isComponentEnabledAndAlive(vdk_EC::Component* component)
+{
+	return component->isEnabled() && component->getGameObject()->isActive() && component->getGameObject()->isActiveInHierarchy() && //si el componente esta enabled
+			component->getGameObject()->isAlive(); //si el gameObject que lo contiene esta vivo
 }
 
 
