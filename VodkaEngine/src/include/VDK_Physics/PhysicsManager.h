@@ -162,6 +162,18 @@ public:
     VDK_API inline uint32_t getLayerMask(int maskNumber) { return _collisionLayersMatrix[maskNumber]; }
 
     VDK_API void setActivePhysicScene(const SceneId& id, bool active);
+
+    /**
+     * @brief Agrega un actor fisico a una escena
+     * 
+     * @remark Este metodo es usado por componentes Fisicos del motor
+     * 
+     * @param id 
+     * @param actor 
+     * @return 
+     */
+    VDK_API void addActorToScene(const SceneId& id, physx::PxActor& actor);
+
 private:
     PhysicsManager() = default;
     ~PhysicsManager() = default;

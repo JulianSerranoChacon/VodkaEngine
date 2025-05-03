@@ -1170,12 +1170,14 @@ void EngineCore::refreshScenes()
 		if (it != _activeScenes.end()) {
 
 			Scene* scene = it->second;
+			auto name = scene->getName();
 
-			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene((*it).second->_name.value(), false);
 			//la quitamos de la lista de escenas activas
 			_activeScenes.erase(it);
 			//borramos la escena
 			delete scene;
+
+			vdk_physics::PhysicsManager::getInstance()->freePhysicScene(name);
 		}
 		//else warning?
 		
