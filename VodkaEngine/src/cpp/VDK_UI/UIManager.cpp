@@ -141,23 +141,31 @@ void UIManager::deleteAllElements()
     _overlay->clear();
 
     for (VDK_Button* but : _mButtons) {
-        if(but != nullptr)
+        if (but != nullptr) {
             delete but;
+            but = nullptr;
+        }
     }
     _mButtons.clear();
     for (VDK_Panel* pan : _mPanels) {
-        if(pan != nullptr)
+        if (pan != nullptr) {
             delete pan;
+            pan = nullptr;
+        }
     }
     _mPanels.clear();
     for (VDK_Label* lab : _mLabels) {
-        if(lab != nullptr)
+        if (lab != nullptr) {
             delete lab;
+            lab = nullptr;
+        }
     }
     _mLabels.clear();
     for (VDK_Slider* sli : _mSliders) {
-        if(sli != nullptr)
+        if (sli != nullptr) {
             delete sli;
+            sli = nullptr;
+        }
     }
     _mSliders.clear();
 
