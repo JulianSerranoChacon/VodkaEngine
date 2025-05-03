@@ -125,7 +125,7 @@ private:
     //destruye la instancia del Singleton
     VDK_API static void close();
 
-    //@brief renderiza un �nico frame
+    //@brief renderiza un unico frame
     VDK_API void renderFrame();
 
 
@@ -148,7 +148,7 @@ private:
     Ogre::SceneManager *_sceneManager = nullptr; /**< SceneManger de Ogre */
     SGTechniqueResolverListener *_listener = nullptr;
   
-    Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
+    static Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
 
     Window *_mainWindow = nullptr; /**< Ventana SDL */
     Ogre::RenderWindow *_mainOgreWindow = nullptr; /**< Ventana Ogre */
