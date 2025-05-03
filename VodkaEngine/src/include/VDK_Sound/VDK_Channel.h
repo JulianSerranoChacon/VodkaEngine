@@ -16,7 +16,7 @@ class Channel;
 
 namespace vdk_Utils
 {
-    class Vektor3;
+class Vektor3;
 };
 
 namespace vdk_sound
@@ -35,7 +35,7 @@ public:
     VDK_API ~VDK_Channel();
     
     /**
-     * @brief Pausa o reanuda el canal
+     * @brief Pausa o reanuda el canal, no libera la memoria y se puede reactivar
      * @param paused Estado de pausa (true = pausado, false = en ejecucion)
      */
     VDK_API void pauseChannel(bool paused);
@@ -53,7 +53,7 @@ public:
 
     /**
      * @brief Metodo que detiene la ejecución de un sonido y libera la memoria que utilizaba
-     * @return
+     * @return 
      */
     VDK_API void stopChannel();
 
@@ -62,10 +62,9 @@ public:
      * a partir de una posicion y con una velocidad asignada.
      * @param pos Posicion del objeto que emite el sonido
      * @param vel velocidad del objeto que emite el sonido
-     * @return
+     * @return 
      */
     VDK_API void set3DAtributes(vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel);
-
 
 private:
     FMOD::Channel *_ch = nullptr;
