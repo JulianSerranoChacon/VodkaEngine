@@ -184,12 +184,20 @@ void LightComponent::initSerializedFields(
 void LightComponent::awake()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
-    _lightSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+    Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+    _lightSceneNode->setPosition(posVec.x, posVec.y, posVec.z);
+    //settear la rotacion
+    Ogre::Quaternion rotationQuat = vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation());
+    _lightSceneNode->setOrientation(rotationQuat);
 }
 
 void LightComponent::update()
 {
-    _lightSceneNode->setPosition(vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition()));
+    Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
+    _lightSceneNode->setPosition(posVec.x, posVec.y, posVec.z);
+    //settear la rotacion
+    Ogre::Quaternion rotationQuat = vdk_render::RenderManager::katernionToOgre(_transform->getAbsoluteRotation());
+    _lightSceneNode->setOrientation(rotationQuat);
 }
 
 void LightComponent::setLightType(uint8_t lightType)
