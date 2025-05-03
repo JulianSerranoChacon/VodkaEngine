@@ -7,7 +7,6 @@
 #include <string>
 #include <source_location>
 
-#include "Vektor.h"
 #include "VDK_Channel.h"
 //#include "checkML.h"
 
@@ -41,6 +40,11 @@ class ChannelGroup;
 
 };
 
+namespace vdk_Utils
+{
+class Vektor3;
+}
+
 namespace vdk_sound {
     //class VDK_Channel;
 
@@ -65,7 +69,7 @@ namespace vdk_sound {
 
     /**
      * @brief Clase que se encarga de gestionar la carga, reproduccion de sonidos,
-     * ademï¿½s de la gestion de los canales que utilizan.
+     * además de la gestion de los canales que utilizan.
      */
     VDK_API class SoundManager{
 
@@ -148,6 +152,8 @@ namespace vdk_sound {
         */
         VDK_API void pauseGroup(bool pause, int channelGroup = -1);
 
+
+
         // METODOS DE EMITER Y LISTENER
         /**
         * @brief Metodo para ajustar las distancias minimas y maximas para sonido 3D
@@ -157,27 +163,27 @@ namespace vdk_sound {
         /**
          * @brief Devuelve el indice del primer Listener libre que tiene fmod, si alcanzas el maximo
          * numero de listeners que permite utilizar fmod devuelve -1
-         * @return
+         * @return 
          */
         VDK_API int getNextListenerIndex();
 
         /**
-         * @brief
+         * @brief 
          * @param index Indice del listener a actualizar
          * @param up vector up que apunta hacia arriba del objeto listener
          * @param forward vector que indica a donde esta mirando el listener en funcion de su rotacion
          * @param pos Posicion del listener
          * @param vel velocidad del listener
-         * @return
+         * @return 
          */
         VDK_API void updateListenerPosition(int index, vdk_Utils::Vektor3 up,
-            vdk_Utils::Vektor3 forward, vdk_Utils::Vektor3 pos,
-            vdk_Utils::Vektor3 vel);
+                                            vdk_Utils::Vektor3 forward, vdk_Utils::Vektor3 pos,
+                                            vdk_Utils::Vektor3 vel);
 
         /**
          * @brief Metodo que borra el listener
          * @param index indice del listener a eliminar
-         * @return
+         * @return 
          */
         VDK_API void removeListener(int index);
 
@@ -201,6 +207,8 @@ namespace vdk_sound {
         void defaultChannelSetup();
 
         FMOD_VECTOR toFmodVector(vdk_Utils::Vektor3 vek);
+
+
 
         //PROPIEDADES
 
