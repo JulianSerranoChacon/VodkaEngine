@@ -7,8 +7,9 @@ namespace vdk_UI
 {
     VDK_UIContainer::~VDK_UIContainer()
     {
-        if(cont != elem && cont != nullptr)
-            Ogre::OverlayManager::getSingleton().destroyOverlayElement(cont);
+        if (cont != elem && cont != nullptr)
+            delete cont;
+            //Ogre::OverlayManager::getSingleton().destroyOverlayElement(cont);
     }
     void VDK_UIContainer::registerInOverlay(Ogre::Overlay *overlay)
 {

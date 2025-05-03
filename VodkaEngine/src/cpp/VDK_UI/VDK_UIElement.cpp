@@ -7,8 +7,9 @@ namespace vdk_UI
 {
     VDK_UIElement::~VDK_UIElement()
     {
-        if(elem != nullptr)
-           Ogre::OverlayManager::getSingleton().destroyOverlayElement(elem);
+        if (elem != nullptr)
+            delete elem;
+           //Ogre::OverlayManager::getSingleton().destroyOverlayElement(elem);
     }
     void vdk_UI::VDK_UIElement::setPosition(float left, float top)
 {
