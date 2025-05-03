@@ -88,7 +88,6 @@ VDK_API void UIManager::close()
         _instance->deleteAllElements();
         delete _instance;
     }
-    delete _overlay;    
 
 }
 
@@ -139,6 +138,7 @@ VDK_API VDK_Slider *UIManager::createSlider(std::string name, float value, float
 
 void UIManager::deleteAllElements()
 {
+    _overlay->clear();
 
     for (VDK_Button* but : _mButtons) {
         if(but != nullptr)
@@ -161,8 +161,9 @@ void UIManager::deleteAllElements()
     }
     _mSliders.clear();
 
+
     if(_overlay != nullptr)
-    _overlay->clear();
+    delete _overlay;
 }
 
 } // namespace vdk_UI
