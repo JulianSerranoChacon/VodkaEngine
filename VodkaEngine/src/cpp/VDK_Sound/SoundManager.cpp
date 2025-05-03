@@ -4,6 +4,7 @@
 
 #include <fmod.hpp>
 #include <fmod_errors.h>
+#include <fmod_common.h>
 
 #include "VDK_Channel.h"
 #include "Vektor.h"
@@ -36,6 +37,8 @@ void SoundManager::init()
 
         result = _instance->_system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
         errorCheck(result, true);
+
+        _instance->_listeners = std::vector<bool>(FMOD_MAX_LISTENERS, false);
 
         _instance->defaultChannelSetup();
         vdk_debug::log( "Modulo de Sonido inicializado" );

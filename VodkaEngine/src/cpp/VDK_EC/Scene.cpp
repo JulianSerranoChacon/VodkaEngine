@@ -450,8 +450,8 @@ Scene* Scene::_instantiateScene = nullptr;
 		_gameObjectList.erase(gameObject->_uid);
 
 		//destruccion del propio GameObject
-		delete gameObject;
-
+		//delete gameObject;
+		_gameObjectsToBeDeleted.insert({ gameObject->getUID() });
 
 		//IMPORTANTE: el onDestroy del transform es el que tiene la responsabilidad de destruir todos los hijos de este
 	}
