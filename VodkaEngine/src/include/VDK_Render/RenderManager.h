@@ -115,6 +115,10 @@ public:
     // @breif puntero a Ogre::RenderWindow
     VDK_API inline Ogre::RenderWindow* getOgreWindow() { return _mainOgreWindow; }
 
+    VDK_API void deleteOgreOverlay() {
+        delete _overlaySystem;
+        _overlaySystem = nullptr;
+    }
 
 private:
 
