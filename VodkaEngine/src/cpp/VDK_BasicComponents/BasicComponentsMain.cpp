@@ -35,6 +35,9 @@ namespace vdk_basic_components
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::CameraComponent>();
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::LightComponent>();
 
+        //componentes de sonido
+        vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::SoundEmitter>();
+        vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::AudioListener>();
 
         //componentes de fisica
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_physics::Collider>();
