@@ -27,7 +27,7 @@
 #include "OgrePlugin.h"
 #include "OgreGpuProgramManager.h"
 #include "OgreLogManager.h"
-
+#include "VDK_Utils/checkML.h"
 namespace vdk_render
 {
 
@@ -147,7 +147,9 @@ void RenderManager::initRender()
 		_listener = new SGTechniqueResolverListener( shadergen );
 		Ogre::MaterialManager::getSingleton().addListener( _listener );
 
+		
 		initResourceGroups();
+		
 	}
 	catch (const Ogre::Exception& e)
 	{
@@ -235,8 +237,10 @@ VDK_API void RenderManager::initResourceGroups()
 		{
 			type = setting.first;   // FileSystem o Zip
 			route = setting.second; // Ruta de la carpeta o archivo .zip
-
-			Ogre::ResourceGroupManager::getSingleton().addResourceLocation( route, type, section );
+			if (std::filesystem::exists(route))
+				Ogre::ResourceGroupManager::getSingleton().addResourceLocation(route, type, section);
+			else
+				vdk_debug::warning("la ruta " + route + " no ha sido econtrada. Revisa el resources.cfg");
 		}
 	}
 	Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();

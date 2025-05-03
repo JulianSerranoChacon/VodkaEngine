@@ -408,6 +408,16 @@ VDK_API void vdk_physics::PhysicsManager::setActivePhysicScene(const SceneId& id
 	_scenes[id].second = active;
 }
 
+VDK_API void vdk_physics::PhysicsManager::addActorToScene(const SceneId& id,physx::PxActor& actor)
+{
+	try {
+		_scenes[id].first->addActor(actor);
+	}
+	catch (std::out_of_range e) {
+		vdk_debug::warning("La escena " + id.value() + " no se encuentra en la lista de escenas fisicas");
+	}
+}
+
 vdk_physics::CollisionData
 vdk_physics::PhysicsManager::generateCollisonData( physx::PxActor* object, physx::PxActor* other,
 												   physx::PxPairFlags flags )
@@ -415,7 +425,11 @@ vdk_physics::PhysicsManager::generateCollisonData( physx::PxActor* object, physx
 	vdk_physics::CollisionData data;
 
 	// identificamos de que escena proviene
-	data.sceneId = *static_cast<SceneId*>(object->getScene()->userData);
+	physx::PxScene* scene = object->getScene();
+	if (!scene) {
+		scene = other->getScene();
+	}
+	data.sceneId = *static_cast<SceneId*>(scene->userData);
 
 	// identificamos los miembros de la colision
 	data.objectUid = *static_cast<uint32_t*>(object->userData);
@@ -448,7 +462,12 @@ vdk_physics::PhysicsManager::generateTriggerData( physx::PxActor* object, physx:
 	vdk_physics::CollisionData data;
 
 	// identificamos de que escena proviene
-	data.sceneId = *static_cast<SceneId*>(object->getScene()->userData);
+
+	physx::PxScene* scene = object->getScene();
+	if (!scene) {
+		scene = other->getScene();
+	}
+	data.sceneId = *static_cast<SceneId*>(scene->userData);
 
 	// identificamos los miembros de la colision
 	data.objectUid = *static_cast<uint32_t*>(object->userData);
