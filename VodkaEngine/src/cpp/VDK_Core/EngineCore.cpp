@@ -395,13 +395,13 @@ void EngineCore::freeModules()
 {
 	vdk_input::InputManager::close();
 
+	vdk_UI::UIManager::close();
+
 	vdk_render::RenderManager::close();
 
 	vdk_sound::SoundManager::close();
 
 	vdk_physics::PhysicsManager::close();
-
-	vdk_UI::UIManager::close();
 	
 	vdk_Utils::Time::close();
 }

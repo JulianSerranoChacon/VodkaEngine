@@ -115,6 +115,10 @@ public:
     // @breif puntero a Ogre::RenderWindow
     VDK_API inline Ogre::RenderWindow* getOgreWindow() { return _mainOgreWindow; }
 
+    VDK_API void deleteOgreOverlay() {
+        delete _overlaySystem;
+        _overlaySystem = nullptr;
+    }
 
 private:
 
@@ -148,7 +152,7 @@ private:
     Ogre::SceneManager *_sceneManager = nullptr; /**< SceneManger de Ogre */
     SGTechniqueResolverListener *_listener = nullptr;
   
-    static Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
+    Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
 
     Window *_mainWindow = nullptr; /**< Ventana SDL */
     Ogre::RenderWindow *_mainOgreWindow = nullptr; /**< Ventana Ogre */
