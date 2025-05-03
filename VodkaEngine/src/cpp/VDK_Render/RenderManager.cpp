@@ -57,6 +57,7 @@ VDK_API void RenderManager::close()
 {
 	if (instance != nullptr)
 	{
+		instance->deleteOgreOverlay();
 		vdk_debug::log("cerrando Render Manager...");
 		delete instance;
 		instance = nullptr;
