@@ -10,41 +10,41 @@ namespace vdk_UI
     }
     void vdk_UI::VDK_UIElement::setPosition(float left, float top)
 {
-    el->setPosition(left, top);
+    elem->setPosition(left, top);
 }
 
 void vdk_UI::VDK_UIElement::setDimensions(float widht, float height)
 {
-    el->setDimensions(widht, height);
+    elem->setDimensions(widht, height);
 }
 
 VDK_API float VDK_UIElement::getHeight()
 {
-    return el->getHeight();
+    return elem->getHeight();
 }
 
 VDK_API float VDK_UIElement::getWidth()
 {
-    return el->getWidth();
+    return elem->getWidth();
 }
 
 VDK_API float VDK_UIElement::getLeft()
 {
-    return el->getLeft();
+    return elem->getLeft();
 }
 
 VDK_API float VDK_UIElement::getTop()
 {
-    return el->getTop();
+    return elem->getTop();
 }
 
 void VDK_UIElement::show()
 {
-    el->show();
+    elem->show();
 }
 
 void VDK_UIElement::setMaterialName(std::string name)
 {
-    el->setMaterialName(name);
+    elem->setMaterialName(name);
 }
 } // namespace vdk_UI

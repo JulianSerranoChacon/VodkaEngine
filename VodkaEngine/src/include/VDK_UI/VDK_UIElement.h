@@ -83,10 +83,10 @@ public:
 
 protected:
 
-    Ogre::OverlayElement *el;
+    Ogre::OverlayElement *elem;
     
     // sin esto se rompería la encapsulación del contenedor,
-    // ya que al añadir un hijo necesitas acceder a Ogre::OverlayElement *el;.
+    // ya que al añadir un hijo necesitas acceder a Ogre::OverlayElement *elem;.
     friend class VDK_UIContainer;
 };
 } // namespace vdk_UI

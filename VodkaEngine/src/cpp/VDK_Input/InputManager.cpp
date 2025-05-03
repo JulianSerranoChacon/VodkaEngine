@@ -78,42 +78,29 @@ void vdk_input::InputManager::update()
         {
             // caso de teclado
             case SDL_KEYDOWN:
-            case SDL_KEYUP:
-                // std::cout << "key " << ev.key.keysym.sym << " " << ev.key.type << "\n";
+            case SDL_KEYUP:                
                 _actionMap.updateKey(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_MOUSEBUTTONUP:
-            case SDL_MOUSEBUTTONDOWN:
-                // std::cout << "mouse button " << (int)ev.button.button << " " << ev.button.type
-                //           << "\n";
+            case SDL_MOUSEBUTTONDOWN:                
                 _actionMap.updateButton(ev);
                 break;
 
             // caso del movimiento del raton
-            case SDL_MOUSEMOTION:
-                // std::cout << "mouse motion " << ev.motion.x << " " << ev.motion.y << "\n";
+            case SDL_MOUSEMOTION:                
                 _actionMap.updateMouseMotion(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_CONTROLLERBUTTONDOWN:
-            case SDL_CONTROLLERBUTTONUP:
-                // std::cout << "Controller "
-                //           << SDL_GameControllerName(
-                //                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
-                //           << " button " << (int)ev.cbutton.button << " " << ev.cbutton.type <<
-                //           "\n";
+            case SDL_CONTROLLERBUTTONUP:                
                 _actionMap.updateControllerButton(ev);
                 break;
 
             // caso de los sticks y los gatillos del mando
-            case SDL_CONTROLLERAXISMOTION:
-                // std::cout << "Controller "
-                //           << SDL_GameControllerName(
-                //                  SDL_GameControllerFromInstanceID(ev.cbutton.which))
-                //           << " axis " << (int)ev.caxis.axis << " " << ev.caxis.value << "\n";
+            case SDL_CONTROLLERAXISMOTION:                
                 _actionMap.updateControllerAxis(ev);
                 break;
 
@@ -137,16 +124,8 @@ void vdk_input::InputManager::update()
                 break;
             case SDL_QUIT:
                 _quit = true;
-                break;
-            // case SDL_JOYBUTTONDOWN:
-            // case SDL_JOYBUTTONUP:
-            //     std::cout << "Controller "
-            //               << SDL_JoystickName(
-            //                      SDL_JoystickFromInstanceID(ev.jbutton.which))
-            //               << " button " << ev.jbutton.button << " " << ev.jbutton.type << "\n";
-            //     break;
-            default:
-                // std::cout << "Undefined event type " << ev.type << "\n";
+                break;            
+            default:                
                 break;
         }
     }

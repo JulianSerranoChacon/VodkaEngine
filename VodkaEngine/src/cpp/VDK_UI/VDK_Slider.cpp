@@ -9,20 +9,20 @@
 
 
 vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, float maxValue,
-    DIRECTION direction /*, FILLMODE fillMode*/) :
+    DIRECTION direction /*, FILL_MODE fillMode*/) :
     _value(value), _maxValue(maxValue),_minValue(minValue), _direction(direction)//, _fillMode(fillMode)
 {
     cont = static_cast<Ogre::OverlayContainer *>(
         Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", name));
 
-    el = cont;
+    elem = cont;
 
     _front = UIManager::getInstance()->createPanel(name + "frontSlider");    
     
     addChild(_front);
     //Por defecto el metodo de relleno es por resize. En un futuro puede que se proponga la
     //opcion de tambien hacerlo por el metodo FILL
-    _fillMode = FILLMODE::RESIZE;
+    _fillMode = FILL_MODE::RESIZE;
 }
 
 vdk_UI::VDK_Slider::~VDK_Slider()
@@ -60,7 +60,7 @@ VDK_API void vdk_UI::VDK_Slider::setMinValue(float minValue)
 
 VDK_API void vdk_UI::VDK_Slider::setDimensions(float widht, float height)
 {
-    el->setDimensions(widht, height);
+    elem->setDimensions(widht, height);
 
     float value = _value;
     Ogre::Math::Clamp(value, _minValue, _maxValue);
@@ -74,10 +74,10 @@ void vdk_UI::VDK_Slider::updateUI(float ratio)
 {
     switch(_fillMode)
     {
-        case vdk_UI::FILLMODE::FILL:
+        case vdk_UI::FILL_MODE::FILL:
             fillUI(ratio);
             break;
-        case vdk_UI::FILLMODE::RESIZE:
+        case vdk_UI::FILL_MODE::RESIZE:
             resizeUI(ratio);
             break;
         default:

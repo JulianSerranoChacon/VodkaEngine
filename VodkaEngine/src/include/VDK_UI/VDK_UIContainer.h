@@ -28,7 +28,7 @@ public:
     VDK_API virtual void registerInOverlay(Ogre::Overlay *overlay);
 
     /**
-     * @brief añade un hijo al contenedor
+     * @brief incluye un hijo al contenedor
      * @param child Hijo que se quiere añadir
      * @return 
      */

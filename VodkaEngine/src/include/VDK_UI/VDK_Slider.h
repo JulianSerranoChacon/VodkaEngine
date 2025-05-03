@@ -19,7 +19,7 @@ namespace vdk_UI
 class VDK_Panel;
 
 
-VDK_API enum class FILLMODE { FILL, RESIZE};
+VDK_API enum class FILL_MODE { FILL, RESIZE};
 VDK_API enum class DIRECTION { RIGHTTOLEFT, LEFTTORIGHT, DOWNTOUP, UPTODOWN };
 
 VDK_API class VDK_Slider : public VDK_UIContainer
@@ -35,7 +35,7 @@ public:
      * @param fillMode Modo en el que se llenará el slider
      */
     VDK_Slider(std::string name, float value, float minValue = 0, float maxValue = 1,
-        DIRECTION direction = DIRECTION::LEFTTORIGHT/*, FILLMODE fillMode = FILLMODE::RESIZE*/);
+        DIRECTION direction = DIRECTION::LEFTTORIGHT/*, FILL_MODE fillMode = FILLMODE::RESIZE*/);
 
     virtual ~VDK_Slider();
 
@@ -86,7 +86,7 @@ private:
     float _minValue;
     float _value;
 
-    FILLMODE _fillMode;
+    FILL_MODE _fillMode;
     DIRECTION _direction;
 
     void updateUI(float ratio);

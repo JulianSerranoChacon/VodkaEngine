@@ -15,6 +15,6 @@ namespace vdk_UI
 
 void VDK_UIContainer::addChild(VDK_UIElement* child)
 {
-    cont->addChild(child->el);
+    cont->addChild(child->elem);
 }
 } // namespace vdk_UI

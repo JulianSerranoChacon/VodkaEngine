@@ -17,7 +17,7 @@ VDK_Button::VDK_Button(std::string name, std::string text,std::string font)//: _
     cont = static_cast<Ogre::OverlayContainer *>(
         Ogre::OverlayManager::getSingletonPtr()->createOverlayElement("Panel", name));
 
-    el = cont;
+    elem = cont;
     
     _text = UIManager::getInstance()->createLabel(name + "textButton", text, font);    
     
