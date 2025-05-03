@@ -35,8 +35,6 @@ using namespace DEBUG_BUILD_REQUIRED;
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include <vector>
-
 namespace Ogre
 {
 OGRE_DEBUG_NS_BEGIN
