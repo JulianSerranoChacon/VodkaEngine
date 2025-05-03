@@ -1,7 +1,5 @@
 #pragma once
 #include "TestComponent.h"
-
-
 #include <iostream>
 
 #include "VDK_Input/InputManager.h"
@@ -13,7 +11,7 @@
 
 void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
-    //vdk_debug::log("Se llama a initSerializedFiedls");
+    vdk_debug::log("Se llama a initSerializedFiedls");
 }
 
 void TestComponent::onEnable()

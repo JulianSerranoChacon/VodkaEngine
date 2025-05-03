@@ -78,29 +78,29 @@ void vdk_input::InputManager::update()
         {
             // caso de teclado
             case SDL_KEYDOWN:
-            case SDL_KEYUP:                
+            case SDL_KEYUP:
                 _actionMap.updateKey(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_MOUSEBUTTONUP:
-            case SDL_MOUSEBUTTONDOWN:                
+            case SDL_MOUSEBUTTONDOWN:
                 _actionMap.updateButton(ev);
                 break;
 
             // caso del movimiento del raton
-            case SDL_MOUSEMOTION:                
+            case SDL_MOUSEMOTION:
                 _actionMap.updateMouseMotion(ev);
                 break;
 
             // caso de los botones del raton
             case SDL_CONTROLLERBUTTONDOWN:
-            case SDL_CONTROLLERBUTTONUP:                
+            case SDL_CONTROLLERBUTTONUP:
                 _actionMap.updateControllerButton(ev);
                 break;
 
             // caso de los sticks y los gatillos del mando
-            case SDL_CONTROLLERAXISMOTION:                
+            case SDL_CONTROLLERAXISMOTION:
                 _actionMap.updateControllerAxis(ev);
                 break;
 
@@ -124,8 +124,9 @@ void vdk_input::InputManager::update()
                 break;
             case SDL_QUIT:
                 _quit = true;
-                break;            
-            default:                
+                break;
+            default:
+                // "Undefined event type " + std::to_string(ev.type) + "\n";
                 break;
         }
     }
@@ -253,6 +254,9 @@ VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Sc
         _actionMap.bindAction(down,*act);
         _actionMap.bindAction(left,*act);
         _actionMap.bindAction(right,*act);
+    } else
+    {
+        vdk_debug::warning("Accion no encontrada no nay nada que desvincular");
     }
 }
 
