@@ -148,7 +148,7 @@ private:
     Ogre::SceneManager *_sceneManager = nullptr; /**< SceneManger de Ogre */
     SGTechniqueResolverListener *_listener = nullptr;
   
-    static Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
+    Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
 
     Window *_mainWindow = nullptr; /**< Ventana SDL */
     Ogre::RenderWindow *_mainOgreWindow = nullptr; /**< Ventana Ogre */
