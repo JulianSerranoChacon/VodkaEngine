@@ -194,7 +194,6 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  children: []
 --- !u!114 &337193193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,7 +271,7 @@ MonoBehaviour:
   position:
   - 8.46
   - 2.82
-  - -6.05
+  - 6.05
   rotation:
   - 1
   - 0
@@ -282,7 +281,6 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  children: []
 --- !u!43 &672330010
 Mesh:
   m_ObjectHideFlags: 0
@@ -448,78 +446,6 @@ Mesh:
     offset: 0
     size: 0
     path: 
---- !u!1 &838822591
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 838822594}
-  - component: {fileID: 838822593}
-  - component: {fileID: 838822592}
-  m_Layer: 0
-  m_Name: GameObjectUI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &838822592
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 838822591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b97b98b49c74f641899203b60064db8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _compNamespace: vdk_basic_components
-  position:
-  - 0
-  - 0
-  - 0
-  rotation:
-  - 1
-  - 0
-  - 0
-  - 0
-  scale:
-  - 1
-  - 1
-  - 1
-  children: []
---- !u!114 &838822593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 838822591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e1060155ae01a9419bfc8b56c06d950, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &838822594
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 838822591}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1443238536
 GameObject:
   m_ObjectHideFlags: 0
@@ -632,7 +558,6 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  children: []
 --- !u!114 &1443238541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -705,7 +630,6 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  children: []
 --- !u!114 &1608331135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -813,7 +737,6 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  children: []
 --- !u!114 &1734564941
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -900,4 +823,3 @@ SceneRoots:
   - {fileID: 1734564942}
   - {fileID: 1443238542}
   - {fileID: 1608331136}
-  - {fileID: 838822594}
