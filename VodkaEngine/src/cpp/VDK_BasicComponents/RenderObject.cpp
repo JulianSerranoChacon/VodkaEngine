@@ -43,7 +43,7 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
             }
         }
         if (!exists)
-            throw vdk_Utils::VdkException(("Error al crear renderObject, mesh " + _meshName + " no encontrado").c_str());
+            throw vdk_Utils::VdkException(("Error al crear renderObject, mesh " + _meshName + " en "+getGameObject()->getName() + " no encontrado").c_str());
 
 
         auto iterator = map.find("material");
