@@ -227,7 +227,12 @@ void Transform::onDestroy()
     }
 
     //en cualquier caso, nos desregistramos del padre
-    _parent->derregisterChild(getGameObject());
+
+    if (_parent != nullptr) {
+
+        _parent->derregisterChild(getGameObject());
+    }
+
 
 }
 
