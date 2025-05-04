@@ -220,11 +220,23 @@ void Transform::onDestroy()
     }
     else { //si esta muerto, hacemos delete de los hijos
 
-        for(auto t : _children)
-        {
-            t->getGameObject()->Destroy();
+
+        while (_children.size() > 0) { // lo recorremos asi porque el propio hijo se encarga de desregistrarse
+            auto t = _children.begin();
+            (*t)->getGameObject()->Destroy();
         }
+
+
     }
+
+    //en cualquier caso, nos desregistramos del padre
+
+    if (_parent != nullptr) {
+
+        _parent->derregisterChild(getGameObject());
+    }
+
+
 }
 
 void Transform::setActiveAllChildren(bool active)

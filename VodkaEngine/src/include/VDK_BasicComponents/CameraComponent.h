@@ -64,7 +64,7 @@ public:
 
     //@brief Cambia la amplitud de la cámara
     //@param newFov el nuevo valor en grados
-    VDK_API void changeFov(int newFov);
+    VDK_API void changeFov(float newFov);
 
     void awake() override;
 

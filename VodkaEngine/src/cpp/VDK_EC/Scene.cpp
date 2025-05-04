@@ -445,9 +445,6 @@ Scene* Scene::_instantiateScene = nullptr;
 			removeComponent(comp->first, gameObject);
 		}
 
-		
-		//quitar el gameObject de la lista 
-		_gameObjectList.erase(gameObject->_uid);
 
 		//destruccion del propio GameObject
 		//delete gameObject;

@@ -44,7 +44,7 @@ void CameraComponent::onSceneChange(const vdk_EC::Scene* scene)
     
 }
 
-void CameraComponent::changeFov(int newFov)
+void CameraComponent::changeFov(float newFov)
 {
     _cam->setFOVy(Ogre::Degree(newFov));
 }
