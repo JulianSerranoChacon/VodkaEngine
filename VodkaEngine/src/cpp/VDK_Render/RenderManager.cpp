@@ -252,6 +252,13 @@ VDK_API void RenderManager::initResourceGroups()
 	Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
 }
 
+VDK_API void RenderManager::deleteOgreOverlay()
+{
+	_sceneManager->removeRenderQueueListener(_overlaySystem);
+	delete _overlaySystem;
+	_overlaySystem = nullptr;
+}
+
 VDK_API void RenderManager::setAmbientLight(vdk_Utils::Vektor3 v) {
 	_sceneManager->setAmbientLight(Ogre::ColourValue(v.getX(), v.getY(), v.getZ()));
 }

@@ -113,10 +113,7 @@ public:
     // @breif puntero a Ogre::RenderWindow
     VDK_API inline Ogre::RenderWindow* getOgreWindow() { return _mainOgreWindow; }
 
-    VDK_API void deleteOgreOverlay() {
-        delete _overlaySystem;
-        _overlaySystem = nullptr;
-    }
+    VDK_API void deleteOgreOverlay();
 
     // @brief ajusta la luz global ambiental
     VDK_API void setAmbientLight(vdk_Utils::Vektor3 v);
