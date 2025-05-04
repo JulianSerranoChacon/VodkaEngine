@@ -225,6 +225,10 @@ void Transform::onDestroy()
             t->getGameObject()->Destroy();
         }
     }
+
+    //en cualquier caso, nos desregistramos del padre
+    _parent->derregisterChild(getGameObject());
+
 }
 
 void Transform::setActiveAllChildren(bool active)
