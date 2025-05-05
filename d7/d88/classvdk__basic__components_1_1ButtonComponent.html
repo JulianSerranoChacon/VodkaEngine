@@ -147,6 +147,12 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a71cc9fc9fd06f3a5415aa71e68c376d6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a71cc9fc9fd06f3a5415aa71e68c376d6">deRegisterOnClickExitCallback</a> (std::list&lt; CallbackClickeable &gt;::iterator callbackIt)</td></tr>
 <tr class="memdesc:a71cc9fc9fd06f3a5415aa71e68c376d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desregistra un callback del boton.  <br /></td></tr>
 <tr class="separator:a71cc9fc9fd06f3a5415aa71e68c376d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf171936a24cd40a0746cb4c71c0840a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#adf171936a24cd40a0746cb4c71c0840a">getIsPressed</a> ()</td></tr>
+<tr class="memdesc:adf171936a24cd40a0746cb4c71c0840a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna si el raton esta clicando encima del boton.  <br /></td></tr>
+<tr class="separator:adf171936a24cd40a0746cb4c71c0840a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb578dcb63603fbb31118a546aa9fa3b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#abb578dcb63603fbb31118a546aa9fa3b">getIsHover</a> ()</td></tr>
+<tr class="memdesc:abb578dcb63603fbb31118a546aa9fa3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna si el raton esta encima del boton.  <br /></td></tr>
+<tr class="separator:abb578dcb63603fbb31118a546aa9fa3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a576175f76e03f3500424c9cf5e319bf4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a576175f76e03f3500424c9cf5e319bf4">awake</a> () override</td></tr>
 <tr class="memdesc:a576175f76e03f3500424c9cf5e319bf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)  <br /></td></tr>
 <tr class="separator:a576175f76e03f3500424c9cf5e319bf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -156,8 +162,6 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a9e99e026448ac281010d0d8d1b4f4f64"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a9e99e026448ac281010d0d8d1b4f4f64">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a> &gt; const &amp;map) override</td></tr>
 <tr class="memdesc:a9e99e026448ac281010d0d8d1b4f4f64"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
 <tr class="separator:a9e99e026448ac281010d0d8d1b4f4f64"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5d043f8f707a6d696cb068eb06d887d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a5d043f8f707a6d696cb068eb06d887d4">Prueba</a> (const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">vdk_input::Action::ActionContext</a> &amp;context)</td></tr>
-<tr class="separator:a5d043f8f707a6d696cb068eb06d887d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classvdk__EC_1_1Component"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classvdk__EC_1_1Component')"><img src="../../closed.png" alt="-"/>&#160;Métodos públicos heredados desde <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html">Component</a></td></tr>
 <tr class="memitem:a122d53c1dcff20171d944f4f38f39e8c inherit pub_methods_classvdk__EC_1_1Component"><td class="memTemplParams" colspan="2">template&lt;typename T , typename ... Ts&gt; </td></tr>
 <tr class="memitem:a122d53c1dcff20171d944f4f38f39e8c inherit pub_methods_classvdk__EC_1_1Component"><td class="memTemplItemLeft" align="right" valign="top">T *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a122d53c1dcff20171d944f4f38f39e8c">addComponent</a> (Ts &amp;&amp;... args)</td></tr>
@@ -595,6 +599,62 @@ Otros miembros heredados</h2></td></tr>
 
 </div>
 </div>
+<a id="abb578dcb63603fbb31118a546aa9fa3b" name="abb578dcb63603fbb31118a546aa9fa3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb578dcb63603fbb31118a546aa9fa3b">&#9670;&#160;</a></span>getIsHover()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool getIsHover </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna si el raton esta encima del boton. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>True si el raton est� encima, false si no </dd></dl>
+
+</div>
+</div>
+<a id="adf171936a24cd40a0746cb4c71c0840a" name="adf171936a24cd40a0746cb4c71c0840a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf171936a24cd40a0746cb4c71c0840a">&#9670;&#160;</a></span>getIsPressed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool getIsPressed </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna si el raton esta clicando encima del boton. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>True si el raton est� encima y clicando, false si no </dd></dl>
+
+</div>
+</div>
 <a id="a9e99e026448ac281010d0d8d1b4f4f64" name="a9e99e026448ac281010d0d8d1b4f4f64"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9e99e026448ac281010d0d8d1b4f4f64">&#9670;&#160;</a></span>initSerializedFields()</h2>
 
@@ -629,24 +689,6 @@ Otros miembros heredados</h2></td></tr>
 </dl>
 
 <p>Reimplementado de <a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a649fa8e5aeb73f8905fbd0229877251b">Serializable</a>.</p>
-
-</div>
-</div>
-<a id="a5d043f8f707a6d696cb068eb06d887d4" name="a5d043f8f707a6d696cb068eb06d887d4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5d043f8f707a6d696cb068eb06d887d4">&#9670;&#160;</a></span>Prueba()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void Prueba </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../da/da3/structvdk__input_1_1Action_1_1ActionContext.html">vdk_input::Action::ActionContext</a> &amp;&#160;</td>
-          <td class="paramname"><em>context</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
 
 </div>
 </div>
