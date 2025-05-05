@@ -12,10 +12,8 @@
 #include <functional>
 #include <list>
 //#include "../VDK_UI/UIManager.h"
-//#include "../VDK_UI/VDK_Button.h"
+//#include "../VDK_UI/VDK_Button.h
 
-
-#include "../VDK_Input/ActionMap.h"
 #include "../VDK_Input/Action.h"
 #include "../VDK_Input/InputManager.h"
 
@@ -39,35 +37,35 @@ namespace vdk_basic_components
 		}
 
 		/**
-		 * @brief Metodo para cambiar la posicion de un boton
-		 * @param x Posicion en el eje x
-		 * @param y Posicion en el eje y
-		 */
+		* @brief Metodo para cambiar la posicion de un boton
+		* @param x Posicion en el eje x
+		* @param y Posicion en el eje y
+		*/
 		void changePos(float x, float y);
 		
 		/**
-		 * @brief Metodo para cambiar el tamaño de un boton
-		 * @param width Ancho
-		 * @param height Alto
-		 */
+		* @brief Metodo para cambiar el tamaño de un boton
+		* @param width Ancho
+		* @param height Alto
+		*/
 		void changeSize(float width, float height);
 
 		/**
-		 * @brief Metodo para cambiar el material renderizado como boton
-		 * @param mat Nombre del material
-		 */
+		* @brief Metodo para cambiar el material renderizado como boton
+		* @param mat Nombre del material
+		*/
 		void changeMaterial(std::string mat);
 
 		/**
-		 * @brief Metodo para cambiar el texto renderizado por el label del boton
-		 * @param txt 
-		 */
+		* @brief Metodo para cambiar el texto renderizado por el label del boton
+		* @param txt 
+		*/
 		void changeText(std::string txt);
 		
 		/**
-		 * @brief Metodo para cambiar la fuente de las letras del texto del boton
-		 * @param font Nombre de la fuente
-		 */
+		* @brief Metodo para cambiar la fuente de las letras del texto del boton
+		* @param font Nombre de la fuente
+		*/
 		void changeFont(std::string font);
 
 		/**
@@ -75,30 +73,42 @@ namespace vdk_basic_components
 		* @param callback Callback a registrar
 		* @return retorna un iterador al callback de dentro de la lista del boton
 		*/
-		 std::list<CallbackClickeable>::iterator registerOnClickEnterCallback(const CallbackClickeable& callback);
+		std::list<CallbackClickeable>::iterator registerOnClickEnterCallback(const CallbackClickeable& callback);
 
 
 		/**
-		 * @brief Desregistra un callback del boton.
-		 * @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
-		 * @return
-		 */		
-		 void deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt);
+		* @brief Desregistra un callback del boton.
+		* @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
+		* @return
+		*/		
+		void deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt);
 
 
 		/**
-		 * @brief Registra un callback dentro del boton
-		 * @param callback Callback a registrar
-		 * @return retorna un iterador al callback de dentro de la lista del boton
+		* @brief Registra un callback dentro del boton
+		* @param callback Callback a registrar
+		* @return retorna un iterador al callback de dentro de la lista del boton
+		*/
+		std::list<CallbackClickeable>::iterator registerOnClickExitCallback(const CallbackClickeable& callback);
+
+		/**
+		* @brief Desregistra un callback del boton.
+		* @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
+		* @return
+		*/
+		void deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt);
+
+		/**
+		 * @brief Retorna si el raton esta clicando encima del boton
+		 * @return True si el raton está encima y clicando, false si no
 		 */
-		 std::list<CallbackClickeable>::iterator registerOnClickExitCallback(const CallbackClickeable& callback);
+		bool getIsPressed() { return _isPressed; };
 
 		/**
-		 * @brief Desregistra un callback del boton.
-		 * @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
-		 * @return
+		 * @brief Retorna si el raton esta encima del boton
+		 * @return True si el raton está encima, false si no
 		 */
-		 void deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt);
+		bool getIsHover() { return _isHover; };
 
 		void awake() override;
 
@@ -113,8 +123,6 @@ namespace vdk_basic_components
 		//void onDestroy() override;
 
 		VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
-
-		void Prueba(const vdk_input::Action::ActionContext& context);
 
 	private:
 		//De 0 a 1
@@ -132,7 +140,12 @@ namespace vdk_basic_components
 		vdk_UI::UIManager* _uiManager;
 		vdk_UI::VDK_Button* _button;
 
+		bool _isPressed = false;
+		bool _isHover = false;
+
 		bool isMouseInBox(const vdk_input::Action::ActionContext& context);
+
+		void inputLogic(const vdk_input::Action::ActionContext& context);
 	};
 }
 #endif

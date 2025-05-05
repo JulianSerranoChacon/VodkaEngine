@@ -5,9 +5,6 @@
 #include <OgreOverlayContainer.h>
 #include <OgreOverlayElement.h>
 
-#include "../VDK_Input/Action.h"
-#include "../VDK_Input/InputManager.h"
-
 vdk_basic_components::ButtonComponent::ButtonComponent(const ButtonComponent& other)
 {
 	_posX = other._posX;
@@ -87,7 +84,7 @@ void vdk_basic_components::ButtonComponent::awake()
 	_button->setPosition(_posX,_posY);
 	_button->setDimensions(_width, _height);
 
-	bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::Prueba, this);
+	bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
 }
 
 void vdk_basic_components::ButtonComponent::update()
@@ -118,10 +115,33 @@ VDK_API void vdk_basic_components::ButtonComponent::initSerializedFields(std::un
 	}
 }
 
-void vdk_basic_components::ButtonComponent::Prueba(const vdk_input::Action::ActionContext& context)
+void vdk_basic_components::ButtonComponent::inputLogic(const vdk_input::Action::ActionContext& context)
 {
+	_isHover = false;
+
 	if (isMouseInBox(context)) {
 
+		_isHover = true;
+
+		if (std::get<bool>(context.pressed)){
+			_isPressed = true;
+			_button->OnClickEnter();    //
+		}
+		else if (!std::get<bool>(context.pressed))
+		{
+			if (_isPressed) {
+				_button->OnClickExit();
+				_isPressed = false;
+			}
+
+			_button->OnClickExit();
+		}
+	}
+
+	if (_isPressed) {
+		_button->OnClickExit();
+		_isHover = true;
+		_isPressed = false;
 	}
 }
 
@@ -129,3 +149,20 @@ bool vdk_basic_components::ButtonComponent::isMouseInBox(const vdk_input::Action
 {
 	return _button->isMouseInBox(context.mouse.x, context.mouse.y);
 }
+
+	/*
+	auto callback = [this, context]() {
+		if(isMouseInBox(context.mouse.x,0 //context.mouse.y
+		))
+		{
+			//vdk_debug::log("Coord Y: " + std::to_string(context.mouse.y));
+			vdk_debug::log("Coord X: " + std::to_string(context.mouse.x));
+		};
+	};
+	registerOnClickEnterCallback(callback);      //
+}
+ else
+	 if (!std::get<bool>(context.pressed))
+	 {
+		 OnClickEnter();
+	 }*/
