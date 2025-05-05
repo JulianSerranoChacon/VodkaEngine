@@ -133,8 +133,6 @@ void vdk_basic_components::ButtonComponent::inputLogic(const vdk_input::Action::
 				_button->OnClickExit();
 				_isPressed = false;
 			}
-
-			_button->OnClickExit();
 		}
 	}
 
