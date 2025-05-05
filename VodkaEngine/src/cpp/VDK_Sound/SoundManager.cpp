@@ -18,7 +18,7 @@ namespace vdk_sound
 const int DEFAULT_CHANNELS = 128;
 
 /**
- * Nota: Siempre que haya llamada a un m�todo de FMOD hay que comprobar si dan algun error.
+ * Nota: Siempre que haya llamada a un metodo de FMOD hay que comprobar si dan algun error.
  * Esto se va a hacer llamando a ErrorCheck, metodo que ya lanzara el correspondiente error.
  */
 

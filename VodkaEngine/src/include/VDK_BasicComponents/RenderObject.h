@@ -109,6 +109,11 @@ public:
      */
     VDK_API void StopAnimation(std::string animationName);
 
+
+    // @brief Setea el material de la entidad
+    // @param material Nombre del material
+    VDK_API void SetMaterial(std::string material);
+
     /**
      * @brief Crea un animationState en base a keyframes de movimiento de la entidad, sirve para animaciones sin input, cutscenes o movimientos de cámara principalmente.
      * 
@@ -116,12 +121,6 @@ public:
      * @param Vector con todos los keyframe de la animacion.
      * @param Tiempo en segundos de la animacion
      */
-
-
-    // @brief Setea el material de la entidad
-    // @param material Nombre del material
-    VDK_API void SetMaterial(std::string material);
-
     VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
     
     RenderObject() {};

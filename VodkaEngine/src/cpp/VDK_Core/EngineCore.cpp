@@ -19,6 +19,7 @@
 #include  "VDK_Utils/VDK_Time.h"
 #include "VDK_Sound/SoundManager.h"
 #include <VDK_Utils/VDK_Time.h>
+#include "VDK_UI/UIManager.h"
 
 #include <VDK_Input/InputManager.h>
 #include <VDK_Render/RenderManager.h>
@@ -156,6 +157,9 @@ void EngineCore::initModules()
 		//INIT PHISIC
 		vdk_physics::PhysicsManager::init();
 
+		//INIT UI
+		vdk_UI::UIManager::init(window);
+		
 		// INIT TIME
 		vdk_Utils::Time::init();
 	}
@@ -391,12 +395,14 @@ void EngineCore::freeModules()
 {
 	vdk_input::InputManager::close();
 
+	vdk_UI::UIManager::close();
+
 	vdk_render::RenderManager::close();
 
 	vdk_sound::SoundManager::close();
 
 	vdk_physics::PhysicsManager::close();
-
+	
 	vdk_Utils::Time::close();
 }
 

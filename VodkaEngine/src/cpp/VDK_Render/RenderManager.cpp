@@ -15,11 +15,10 @@
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
+#include <OgreOverlaySystem.h> 
 #include <OgreColourValue.h>
 
 #include "Window.h"
-//#include "RenderObject.h"
-//#include "GameObject.h"
 #include <SDL.h>
 #include <SDL_syswm.h>
 #include "DebugMain.h"
@@ -58,6 +57,7 @@ VDK_API void RenderManager::close()
 {
 	if (instance != nullptr)
 	{
+		instance->deleteOgreOverlay();
 		vdk_debug::log("cerrando Render Manager...");
 		delete instance;
 		instance = nullptr;
@@ -92,7 +92,11 @@ void RenderManager::initRender()
 		Ogre::LogManager::getSingleton().createLog("ogre_log.txt", true, false, false);
 		Ogre::NameValuePairList params;
 
-		_root = new Ogre::Root("Assets/plugins.cfg");
+		_root = new Ogre::Root("assets/plugins.cfg");
+
+		// Crea el OverlaySystem para la UI
+		_overlaySystem = new Ogre::OverlaySystem();
+		//_overlaySystem = Ogre::OverlaySystem::getSingletonPtr();
 
 		// OPENGL3
 		_renderSystem = _root->getRenderSystemByName("OpenGL 3+ Rendering Subsystem");
@@ -133,6 +137,8 @@ void RenderManager::initRender()
 		_mainWindow->_ogreWindow = _mainOgreWindow;
 
 		_sceneManager = _root->createSceneManager();
+
+		_sceneManager->addRenderQueueListener(_overlaySystem);
 
 		// shaders
 		Ogre::RTShader::ShaderGenerator::initialize();
@@ -244,6 +250,13 @@ VDK_API void RenderManager::initResourceGroups()
 		}
 	}
 	Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
+}
+
+VDK_API void RenderManager::deleteOgreOverlay()
+{
+	_sceneManager->removeRenderQueueListener(_overlaySystem);
+	delete _overlaySystem;
+	_overlaySystem = nullptr;
 }
 
 VDK_API void RenderManager::setAmbientLight(vdk_Utils::Vektor3 v) {
