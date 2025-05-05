@@ -88,10 +88,16 @@ public:
     // Multiplicar por vector3
     inline vdk_Utils::Vektor3 operator*(const vdk_Utils::Vektor3& v) 
     {
-        vdk_Utils::Vektor3 qv(_x, _y, _z);
+        Katernion vQuat(0, v.getX(), v.getY(), v.getZ());
+        Katernion qInv = this->inverse(); // NO asumás unitario aquí
+        Katernion result = (*this) * vQuat * qInv;
+
+        return vdk_Utils::Vektor3(result._x, result._y, result._z);
+
+       /* vdk_Utils::Vektor3 qv(_x, _y, _z);
         vdk_Utils::Vektor3 uv = qv.cross(v);
         vdk_Utils::Vektor3 uuv = qv.cross(uv);
-        return v + (uv * 2 * _w) + (uuv * 2);
+        return v + (uv * 2 * _w) + (uuv * 2);*/
     }
 
 private:
