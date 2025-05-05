@@ -3,6 +3,7 @@
 #include <OgreOverlayElement.h>
 #include <OgreOverlayManager.h>
 #include <OgreTextAreaOverlayElement.h>
+#include <OgreOverlayElement.h>
 namespace vdk_UI
 {
 VDK_Label::VDK_Label(std::string name, std::string mssg, std::string font)

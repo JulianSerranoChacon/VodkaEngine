@@ -5,6 +5,7 @@
 #include <OgreOverlayContainer.h>
 #include <OgreTextureManager.h>
 #include <OgreOverlaySystem.h> 
+#include <OgreOverlayElement.h>
 
 namespace vdk_UI
 {

@@ -12,7 +12,11 @@
 #endif
 
 #include "VDK_UIElement.h"
-#include <string>
+
+namespace Ogre {
+    class OverlayContainer;
+    class Overlay;
+}
 
 namespace vdk_UI
 {

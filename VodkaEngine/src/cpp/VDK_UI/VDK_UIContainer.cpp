@@ -1,5 +1,6 @@
 #include "VDK_UIContainer.h"
 #include <OgreOverlay.h>
+#include <OgreOverlayElement.h>
 #include <OgreOverlayContainer.h>
 #include "OgreOverlayManager.h"
 

@@ -2,6 +2,8 @@
 
 #include "../VDK_UI/UIManager.h"
 #include "../VDK_UI/VDK_Button.h"
+#include <OgreOverlayContainer.h>
+#include <OgreOverlayElement.h>
 
 vdk_basic_components::ButtonComponent::ButtonComponent(const ButtonComponent& other)
 {

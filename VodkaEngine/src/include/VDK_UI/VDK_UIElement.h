@@ -12,7 +12,11 @@
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
-#include <OgreOverlayElement.h>
+#include "string"
+
+namespace Ogre {
+    class OverlayElement;
+}
 
 namespace vdk_UI
 {
