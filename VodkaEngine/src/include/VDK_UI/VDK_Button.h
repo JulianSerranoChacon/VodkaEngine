@@ -51,7 +51,7 @@ public:
         return _text;
     }
 
-    VDK_API void Prueba(const vdk_input::Action::ActionContext &context);
+    //VDK_API void Prueba(const vdk_input::Action::ActionContext &context);
 
     /**
      * @brief Registra un callback dentro del boton
@@ -100,12 +100,14 @@ public:
     */
     VDK_API void CenterText();
 
+    VDK_API bool isMouseInBox(float x, float y);
+
+
 private:    
     VDK_Label*_text;    
     vdk_input::Action::ActionCallList::iterator mouseUI;
 
     //bool _isPressed;
-    bool isMouseInBox(float x, float y);
     std::list<CallbackClickeable> _callbacksClickEnterList;
 
     std::list<CallbackClickeable> _callbacksClickExitList;

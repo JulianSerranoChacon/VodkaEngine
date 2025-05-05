@@ -23,7 +23,7 @@ VDK_Button::VDK_Button(std::string name, std::string text,std::string font)//: _
     _text = UIManager::getInstance()->createLabel(name + "textButton", text, font);    
     
     addChild(_text);    
-    bindInputActionToFunc("UIMouseButton", &VDK_Button::Prueba, this);
+    //bindInputActionToFunc("UIMouseButton", &VDK_Button::Prueba, this);
     CenterText();
 }
 
@@ -32,7 +32,8 @@ VDK_Button::~VDK_Button()
     delete _text;
 }
 
-VDK_API void VDK_Button::Prueba(const vdk_input::Action::ActionContext &context)
+/*
+* VDK_API void VDK_Button::Prueba(const vdk_input::Action::ActionContext &context)
 {    
     if (std::get<bool>(context.pressed))
     {
@@ -45,13 +46,15 @@ VDK_API void VDK_Button::Prueba(const vdk_input::Action::ActionContext &context)
                 vdk_debug::log("Coord X: " + std::to_string(context.mouse.x));
             };
         };
-        registerOnClickEnterCallback(callback);      //*/  
-    } else
-    if(!std::get<bool>(context.pressed))
-    {
-        OnClickEnter();
-    }
+        registerOnClickEnterCallback(callback);      //
 }
+ else
+     if (!std::get<bool>(context.pressed))
+     {
+         OnClickEnter();
+     }
+}
+*/
 
 VDK_API std::list<CallbackClickeable>::iterator VDK_Button::registerOnClickEnterCallback(const CallbackClickeable &callback)
 {
@@ -66,9 +69,7 @@ VDK_API void VDK_Button::deRegisterOnClickEnterCallback(std::list<CallbackClicke
 
 VDK_API void VDK_Button::OnClickEnter()
 {
-    //_isPressed = true;
-
-    for(CallbackClickeable c : _callbacksClickEnterList)
+    for (CallbackClickeable c : _callbacksClickEnterList)
         c();
 }
 
@@ -109,7 +110,7 @@ VDK_API void VDK_Button::setMaterialName(std::string name)
 }
 
 
-bool VDK_Button::isMouseInBox(float x, float y)
+VDK_API bool VDK_Button::isMouseInBox(float x, float y)
 {
     bool aux = true;
     aux = x > cont->getLeft() * UIManager::getInstance()->getWindowWidth() &&

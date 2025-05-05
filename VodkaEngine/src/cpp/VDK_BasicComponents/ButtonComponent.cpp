@@ -5,6 +5,9 @@
 #include <OgreOverlayContainer.h>
 #include <OgreOverlayElement.h>
 
+#include "../VDK_Input/Action.h"
+#include "../VDK_Input/InputManager.h"
+
 vdk_basic_components::ButtonComponent::ButtonComponent(const ButtonComponent& other)
 {
 	_posX = other._posX;
@@ -53,24 +56,24 @@ void vdk_basic_components::ButtonComponent::changeFont(std::string font)
 	_button->getText()->setFont(font);
 }
 
-VDK_API std::list<CallbackClickeable>::iterator vdk_basic_components::ButtonComponent::registerOnClickEnterCallback(const CallbackClickeable& callback)
+std::list<CallbackClickeable>::iterator vdk_basic_components::ButtonComponent::registerOnClickEnterCallback(const CallbackClickeable& callback)
 {
 	return _button->registerOnClickEnterCallback(callback);
 }
 
-VDK_API void vdk_basic_components::ButtonComponent::deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt)
+void vdk_basic_components::ButtonComponent::deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt)
 {
 	_button->deRegisterOnClickEnterCallback(callbackIt);
 }
 
-VDK_API std::list<CallbackClickeable>::iterator vdk_basic_components::ButtonComponent::registerOnClickExitCallback(const CallbackClickeable& callback)
+std::list<CallbackClickeable>::iterator vdk_basic_components::ButtonComponent::registerOnClickExitCallback(const CallbackClickeable& callback)
 {
 	return _button->registerOnClickExitCallback(callback);
 }
 
 
 
-VDK_API void vdk_basic_components::ButtonComponent::deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt)
+void vdk_basic_components::ButtonComponent::deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt)
 {
 	_button->deRegisterOnClickExitCallback(callbackIt);
 }
@@ -83,6 +86,8 @@ void vdk_basic_components::ButtonComponent::awake()
 	_button->setMaterialName(_material);
 	_button->setPosition(_posX,_posY);
 	_button->setDimensions(_width, _height);
+
+	//bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::Prueba, this);
 }
 
 void vdk_basic_components::ButtonComponent::update()
@@ -92,7 +97,7 @@ void vdk_basic_components::ButtonComponent::update()
 	_button->getText()->setMssg(_text);
 }
 
-void vdk_basic_components::ButtonComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
+VDK_API void vdk_basic_components::ButtonComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
 	try
 	{
@@ -111,4 +116,16 @@ void vdk_basic_components::ButtonComponent::initSerializedFields(std::unordered_
 	{
 		throw;
 	}
+}
+
+void vdk_basic_components::ButtonComponent::Prueba(const vdk_input::Action::ActionContext& context)
+{
+	if (isMouseInBox(context)) {
+
+	}
+}
+
+bool vdk_basic_components::ButtonComponent::isMouseInBox(const vdk_input::Action::ActionContext& context)
+{
+	return _button->isMouseInBox(context.mouse.x, context.mouse.y);
 }

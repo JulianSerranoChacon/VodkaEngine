@@ -14,6 +14,9 @@
 //#include "../VDK_UI/UIManager.h"
 //#include "../VDK_UI/VDK_Button.h"
 
+#include "../VDK_Input/Action.h"
+#include "../VDK_Input/InputManager.h"
+
 using CallbackClickeable = std::function<void(void)>;
 
 namespace vdk_UI {
@@ -70,15 +73,15 @@ namespace vdk_basic_components
 		* @param callback Callback a registrar
 		* @return retorna un iterador al callback de dentro de la lista del boton
 		*/
-		VDK_API std::list<CallbackClickeable>::iterator registerOnClickEnterCallback(const CallbackClickeable& callback);
+		 std::list<CallbackClickeable>::iterator registerOnClickEnterCallback(const CallbackClickeable& callback);
 
 
 		/**
 		 * @brief Desregistra un callback del boton.
 		 * @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
 		 * @return
-		 */
-		VDK_API void deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt);
+		 */		
+		 void deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt);
 
 
 		/**
@@ -86,16 +89,14 @@ namespace vdk_basic_components
 		 * @param callback Callback a registrar
 		 * @return retorna un iterador al callback de dentro de la lista del boton
 		 */
-		VDK_API std::list<CallbackClickeable>::iterator registerOnClickExitCallback(const CallbackClickeable& callback);
+		 std::list<CallbackClickeable>::iterator registerOnClickExitCallback(const CallbackClickeable& callback);
 
 		/**
 		 * @brief Desregistra un callback del boton.
 		 * @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
 		 * @return
 		 */
-		VDK_API void deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt);
-
-
+		 void deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt);
 
 		void awake() override;
 
@@ -109,7 +110,9 @@ namespace vdk_basic_components
 
 		//void onDestroy() override;
 
-		void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
+		VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
+
+		void Prueba(const vdk_input::Action::ActionContext& context);
 	private:
 		//De 0 a 1
 		float _posX;
@@ -125,6 +128,8 @@ namespace vdk_basic_components
 
 		vdk_UI::UIManager* _uiManager;
 		vdk_UI::VDK_Button* _button;
+
+		bool isMouseInBox(const vdk_input::Action::ActionContext& context);
 	};
 }
 #endif
