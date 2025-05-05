@@ -171,8 +171,8 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "d4/dc8/group__Fisica.html#ga903943c34eb0589dcee278c821dbee7a",
-"d9/d47/classSGTechniqueResolverListener.html#a6ed9c173660ae91bf09055378ee92e21",
-"df/d75/classvdk__EC_1_1Scene.html"
+"d9/d47/classSGTechniqueResolverListener.html#a52606acaa43d63da3e9c81d9e5e03102",
+"df/d20/group__Bites.html"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';
