@@ -140,7 +140,6 @@ void vdk_basic_components::ButtonComponent::inputLogic(const vdk_input::Action::
 
 	if (_isPressed) {
 		_button->OnClickExit();
-		_isHover = true;
 		_isPressed = false;
 	}
 }
