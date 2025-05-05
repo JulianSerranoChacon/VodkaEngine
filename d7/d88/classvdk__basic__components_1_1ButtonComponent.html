@@ -135,6 +135,18 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a3676b3d9864152543465114630a88d2f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a3676b3d9864152543465114630a88d2f">changeFont</a> (std::string font)</td></tr>
 <tr class="memdesc:a3676b3d9864152543465114630a88d2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metodo para cambiar la fuente de las letras del texto del boton.  <br /></td></tr>
 <tr class="separator:a3676b3d9864152543465114630a88d2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfde1004685bf79e208c990047e594da"><td class="memItemLeft" align="right" valign="top">VDK_API std::list&lt; CallbackClickeable &gt;::iterator&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#adfde1004685bf79e208c990047e594da">registerOnClickEnterCallback</a> (const CallbackClickeable &amp;callback)</td></tr>
+<tr class="memdesc:adfde1004685bf79e208c990047e594da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra un callback dentro del boton.  <br /></td></tr>
+<tr class="separator:adfde1004685bf79e208c990047e594da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73359c3bed3070f72c92317f28c441cf"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a73359c3bed3070f72c92317f28c441cf">deRegisterOnClickEnterCallback</a> (std::list&lt; CallbackClickeable &gt;::iterator callbackIt)</td></tr>
+<tr class="memdesc:a73359c3bed3070f72c92317f28c441cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desregistra un callback del boton.  <br /></td></tr>
+<tr class="separator:a73359c3bed3070f72c92317f28c441cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c113b16f2e4fefbf9dc15b9b6e865af"><td class="memItemLeft" align="right" valign="top">VDK_API std::list&lt; CallbackClickeable &gt;::iterator&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a1c113b16f2e4fefbf9dc15b9b6e865af">registerOnClickExitCallback</a> (const CallbackClickeable &amp;callback)</td></tr>
+<tr class="memdesc:a1c113b16f2e4fefbf9dc15b9b6e865af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra un callback dentro del boton.  <br /></td></tr>
+<tr class="separator:a1c113b16f2e4fefbf9dc15b9b6e865af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a687c536070ac2a35c5cd16960b0de154"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a687c536070ac2a35c5cd16960b0de154">deRegisterOnClickExitCallback</a> (std::list&lt; CallbackClickeable &gt;::iterator callbackIt)</td></tr>
+<tr class="memdesc:a687c536070ac2a35c5cd16960b0de154"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desregistra un callback del boton.  <br /></td></tr>
+<tr class="separator:a687c536070ac2a35c5cd16960b0de154"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a576175f76e03f3500424c9cf5e319bf4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a576175f76e03f3500424c9cf5e319bf4">awake</a> () override</td></tr>
 <tr class="memdesc:a576175f76e03f3500424c9cf5e319bf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama 1 sola vez al crear el componente, en el instante en el que se crea (despues de todas las asignaciones de referencias)  <br /></td></tr>
 <tr class="separator:a576175f76e03f3500424c9cf5e319bf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -527,6 +539,60 @@ Otros miembros heredados</h2></td></tr>
 
 </div>
 </div>
+<a id="a73359c3bed3070f72c92317f28c441cf" name="a73359c3bed3070f72c92317f28c441cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73359c3bed3070f72c92317f28c441cf">&#9670;&#160;</a></span>deRegisterOnClickEnterCallback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void deRegisterOnClickEnterCallback </td>
+          <td>(</td>
+          <td class="paramtype">std::list&lt; CallbackClickeable &gt;::iterator&#160;</td>
+          <td class="paramname"><em>callbackIt</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Desregistra un callback del boton. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callbackIt</td><td>Iterador que apunta a la posici�n del callback en la lista del boton. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
+
+</div>
+</div>
+<a id="a687c536070ac2a35c5cd16960b0de154" name="a687c536070ac2a35c5cd16960b0de154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a687c536070ac2a35c5cd16960b0de154">&#9670;&#160;</a></span>deRegisterOnClickExitCallback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void deRegisterOnClickExitCallback </td>
+          <td>(</td>
+          <td class="paramtype">std::list&lt; CallbackClickeable &gt;::iterator&#160;</td>
+          <td class="paramname"><em>callbackIt</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Desregistra un callback del boton. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callbackIt</td><td>Iterador que apunta a la posici�n del callback en la lista del boton. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd></dd></dl>
+
+</div>
+</div>
 <a id="aed1db928b427056b0ce4b3c51a0df3b1" name="aed1db928b427056b0ce4b3c51a0df3b1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aed1db928b427056b0ce4b3c51a0df3b1">&#9670;&#160;</a></span>initSerializedFields()</h2>
 
@@ -561,6 +627,60 @@ Otros miembros heredados</h2></td></tr>
 </dl>
 
 <p>Reimplementado de <a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a649fa8e5aeb73f8905fbd0229877251b">Serializable</a>.</p>
+
+</div>
+</div>
+<a id="adfde1004685bf79e208c990047e594da" name="adfde1004685bf79e208c990047e594da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfde1004685bf79e208c990047e594da">&#9670;&#160;</a></span>registerOnClickEnterCallback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API std::list&lt; CallbackClickeable &gt;::iterator registerOnClickEnterCallback </td>
+          <td>(</td>
+          <td class="paramtype">const CallbackClickeable &amp;&#160;</td>
+          <td class="paramname"><em>callback</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra un callback dentro del boton. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callback</td><td>Callback a registrar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>retorna un iterador al callback de dentro de la lista del boton </dd></dl>
+
+</div>
+</div>
+<a id="a1c113b16f2e4fefbf9dc15b9b6e865af" name="a1c113b16f2e4fefbf9dc15b9b6e865af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c113b16f2e4fefbf9dc15b9b6e865af">&#9670;&#160;</a></span>registerOnClickExitCallback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API std::list&lt; CallbackClickeable &gt;::iterator registerOnClickExitCallback </td>
+          <td>(</td>
+          <td class="paramtype">const CallbackClickeable &amp;&#160;</td>
+          <td class="paramname"><em>callback</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra un callback dentro del boton. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callback</td><td>Callback a registrar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>retorna un iterador al callback de dentro de la lista del boton </dd></dl>
 
 </div>
 </div>
