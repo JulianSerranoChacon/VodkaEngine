@@ -110,6 +110,11 @@ void RenderManager::initRender()
 
 			if (!_renderSystem)
 			{
+				if (_overlaySystem != nullptr)
+				{
+					delete _overlaySystem;
+					_overlaySystem = nullptr;
+				}
 				throw vdk_Utils::VdkException("Error: Ningun Render System encontrado. Revisa la ubicacion de la libreria de renderizado");
 			}
 		}
@@ -132,6 +137,12 @@ void RenderManager::initRender()
 		_mainOgreWindow = _root->createRenderWindow(info.title, info.width, info.height, false, &params);
 		if (!_mainOgreWindow)
 		{
+			if (_overlaySystem != nullptr)
+			{
+				delete _overlaySystem;
+				_overlaySystem = nullptr;
+			}
+
 			throw vdk_Utils::VdkException("No se pudo crear la ventana");
 		}
 		_mainWindow->_ogreWindow = _mainOgreWindow;
@@ -159,6 +170,12 @@ void RenderManager::initRender()
 	}
 	catch (const Ogre::Exception& e)
 	{
+		if (_overlaySystem != nullptr)
+		{
+			delete _overlaySystem;
+			_overlaySystem = nullptr;
+		}
+		
 		throw vdk_Utils::VdkException((e.getDescription() + " Revisa Instalacion").c_str());
 	}
 }
