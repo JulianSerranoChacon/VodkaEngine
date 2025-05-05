@@ -53,6 +53,28 @@ void vdk_basic_components::ButtonComponent::changeFont(std::string font)
 	_button->getText()->setFont(font);
 }
 
+VDK_API std::list<CallbackClickeable>::iterator vdk_basic_components::ButtonComponent::registerOnClickEnterCallback(const CallbackClickeable& callback)
+{
+	return _button->registerOnClickEnterCallback(callback);
+}
+
+VDK_API void vdk_basic_components::ButtonComponent::deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt)
+{
+	_button->deRegisterOnClickEnterCallback(callbackIt);
+}
+
+VDK_API std::list<CallbackClickeable>::iterator vdk_basic_components::ButtonComponent::registerOnClickExitCallback(const CallbackClickeable& callback)
+{
+	return _button->registerOnClickExitCallback(callback);
+}
+
+
+
+VDK_API void vdk_basic_components::ButtonComponent::deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt)
+{
+	_button->deRegisterOnClickExitCallback(callbackIt);
+}
+
 void vdk_basic_components::ButtonComponent::awake()
 {
 	_uiManager = vdk_UI::UIManager::getInstance();

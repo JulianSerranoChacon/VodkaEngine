@@ -9,8 +9,12 @@
 #endif
 
 #include "VDK_EC/Component.h"
+#include <functional>
+#include <list>
 //#include "../VDK_UI/UIManager.h"
 //#include "../VDK_UI/VDK_Button.h"
+
+using CallbackClickeable = std::function<void(void)>;
 
 namespace vdk_UI {
 	class VDK_Button;
@@ -60,6 +64,37 @@ namespace vdk_basic_components
 		 * @param font Nombre de la fuente
 		 */
 		void changeFont(std::string font);
+
+		/**
+		* @brief Registra un callback dentro del boton
+		* @param callback Callback a registrar
+		* @return retorna un iterador al callback de dentro de la lista del boton
+		*/
+		VDK_API std::list<CallbackClickeable>::iterator registerOnClickEnterCallback(const CallbackClickeable& callback);
+
+
+		/**
+		 * @brief Desregistra un callback del boton.
+		 * @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
+		 * @return
+		 */
+		VDK_API void deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt);
+
+
+		/**
+		 * @brief Registra un callback dentro del boton
+		 * @param callback Callback a registrar
+		 * @return retorna un iterador al callback de dentro de la lista del boton
+		 */
+		VDK_API std::list<CallbackClickeable>::iterator registerOnClickExitCallback(const CallbackClickeable& callback);
+
+		/**
+		 * @brief Desregistra un callback del boton.
+		 * @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
+		 * @return
+		 */
+		VDK_API void deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt);
+
 
 
 		void awake() override;
