@@ -149,20 +149,3 @@ bool vdk_basic_components::ButtonComponent::isMouseInBox(const vdk_input::Action
 {
 	return _button->isMouseInBox(context.mouse.x, context.mouse.y);
 }
-
-	/*
-	auto callback = [this, context]() {
-		if(isMouseInBox(context.mouse.x,0 //context.mouse.y
-		))
-		{
-			//vdk_debug::log("Coord Y: " + std::to_string(context.mouse.y));
-			vdk_debug::log("Coord X: " + std::to_string(context.mouse.x));
-		};
-	};
-	registerOnClickEnterCallback(callback);      //
-}
- else
-	 if (!std::get<bool>(context.pressed))
-	 {
-		 OnClickEnter();
-	 }*/
