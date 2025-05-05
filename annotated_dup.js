@@ -2,15 +2,19 @@ var annotated_dup =
 [
     [ "vdk_basic_components", "d3/d18/namespacevdk__basic__components.html", [
       [ "AudioListener", "dc/d22/classvdk__basic__components_1_1AudioListener.html", "dc/d22/classvdk__basic__components_1_1AudioListener" ],
+      [ "ButtonComponent", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html", "d7/d88/classvdk__basic__components_1_1ButtonComponent" ],
       [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", "db/d27/classvdk__basic__components_1_1CameraComponent" ],
+      [ "ImageComponent", "d4/d60/classvdk__basic__components_1_1ImageComponent.html", "d4/d60/classvdk__basic__components_1_1ImageComponent" ],
       [ "Keyframe", "db/ddb/structvdk__basic__components_1_1Keyframe.html", "db/ddb/structvdk__basic__components_1_1Keyframe" ],
       [ "LightAttenuation", "db/dc3/structvdk__basic__components_1_1LightAttenuation.html", "db/dc3/structvdk__basic__components_1_1LightAttenuation" ],
       [ "LightComponent", "d7/db6/classvdk__basic__components_1_1LightComponent.html", "d7/db6/classvdk__basic__components_1_1LightComponent" ],
       [ "RectLightParams", "dd/d7f/structvdk__basic__components_1_1RectLightParams.html", "dd/d7f/structvdk__basic__components_1_1RectLightParams" ],
       [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", "df/dd6/classvdk__basic__components_1_1RenderObject" ],
       [ "RGBColor", "d9/d2f/structvdk__basic__components_1_1RGBColor.html", "d9/d2f/structvdk__basic__components_1_1RGBColor" ],
+      [ "SliderComponent", "d8/db8/classvdk__basic__components_1_1SliderComponent.html", "d8/db8/classvdk__basic__components_1_1SliderComponent" ],
       [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", "d1/da1/classvdk__basic__components_1_1SoundEmitter" ],
-      [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ]
+      [ "SpotLightParams", "d0/d47/structvdk__basic__components_1_1SpotLightParams.html", "d0/d47/structvdk__basic__components_1_1SpotLightParams" ],
+      [ "TextComponent", "d2/d33/classvdk__basic__components_1_1TextComponent.html", "d2/d33/classvdk__basic__components_1_1TextComponent" ]
     ] ],
     [ "vdk_core", "d5/d66/namespacevdk__core.html", [
       [ "EngineCore", "d6/d86/classvdk__core_1_1EngineCore.html", null ],
@@ -61,6 +65,15 @@ var annotated_dup =
     [ "vdk_sound", "d3/d43/namespacevdk__sound.html", [
       [ "SoundManager", "d1/ddb/classvdk__sound_1_1SoundManager.html", "d1/ddb/classvdk__sound_1_1SoundManager" ],
       [ "VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html", "d9/d71/classvdk__sound_1_1VDK__Channel" ]
+    ] ],
+    [ "vdk_UI", "db/d6e/namespacevdk__UI.html", [
+      [ "UIManager", "dc/d93/classvdk__UI_1_1UIManager.html", "dc/d93/classvdk__UI_1_1UIManager" ],
+      [ "VDK_Button", "d6/d98/classvdk__UI_1_1VDK__Button.html", "d6/d98/classvdk__UI_1_1VDK__Button" ],
+      [ "VDK_Label", "da/d77/classvdk__UI_1_1VDK__Label.html", "da/d77/classvdk__UI_1_1VDK__Label" ],
+      [ "VDK_Panel", "df/d96/classvdk__UI_1_1VDK__Panel.html", "df/d96/classvdk__UI_1_1VDK__Panel" ],
+      [ "VDK_Slider", "d4/df2/classvdk__UI_1_1VDK__Slider.html", "d4/df2/classvdk__UI_1_1VDK__Slider" ],
+      [ "VDK_UIContainer", "d4/de5/classvdk__UI_1_1VDK__UIContainer.html", "d4/de5/classvdk__UI_1_1VDK__UIContainer" ],
+      [ "VDK_UIElement", "d3/d5a/classvdk__UI_1_1VDK__UIElement.html", "d3/d5a/classvdk__UI_1_1VDK__UIElement" ]
     ] ],
     [ "vdk_Utils", "d6/df8/namespacevdk__Utils.html", [
       [ "BadLuaFormat", "db/dde/classvdk__Utils_1_1BadLuaFormat.html", "db/dde/classvdk__Utils_1_1BadLuaFormat" ],

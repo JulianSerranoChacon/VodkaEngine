@@ -55,10 +55,14 @@ var hierarchy =
         [ "UserComponentTest", "d1/d41/classUserComponentTest.html", null ],
         [ "Transform", "d0/d5b/classvdk__EC_1_1Transform.html", null ],
         [ "AudioListener", "dc/d22/classvdk__basic__components_1_1AudioListener.html", null ],
+        [ "ButtonComponent", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html", null ],
         [ "CameraComponent", "db/d27/classvdk__basic__components_1_1CameraComponent.html", null ],
+        [ "ImageComponent", "d4/d60/classvdk__basic__components_1_1ImageComponent.html", null ],
         [ "LightComponent", "d7/db6/classvdk__basic__components_1_1LightComponent.html", null ],
         [ "RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html", null ],
+        [ "SliderComponent", "d8/db8/classvdk__basic__components_1_1SliderComponent.html", null ],
         [ "SoundEmitter", "d1/da1/classvdk__basic__components_1_1SoundEmitter.html", null ],
+        [ "TextComponent", "d2/d33/classvdk__basic__components_1_1TextComponent.html", null ],
         [ "Collider", "db/dde/classvdk__physics_1_1Collider.html", null ],
         [ "RigidBody", "d9/da3/classvdk__physics_1_1RigidBody.html", null ]
       ] ]
@@ -71,10 +75,19 @@ var hierarchy =
     [ "Action::StickStatus", "d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html", null ],
     [ "Time", "d0/d70/classvdk__Utils_1_1Time.html", null ],
     [ "UID_Manager", "d2/df2/classvdk__EC_1_1UID__Manager.html", null ],
+    [ "UIManager", "dc/d93/classvdk__UI_1_1UIManager.html", null ],
     [ "VDK_Channel", "d9/d71/classvdk__sound_1_1VDK__Channel.html", null ],
     [ "VDK_Object", "d5/d54/classvdk__EC_1_1VDK__Object.html", [
       [ "Component", "d1/d2e/classvdk__EC_1_1Component.html", null ],
       [ "GameObject", "df/db3/classvdk__EC_1_1GameObject.html", null ]
+    ] ],
+    [ "VDK_UIElement", "d3/d5a/classvdk__UI_1_1VDK__UIElement.html", [
+      [ "VDK_Label", "da/d77/classvdk__UI_1_1VDK__Label.html", null ],
+      [ "VDK_UIContainer", "d4/de5/classvdk__UI_1_1VDK__UIContainer.html", [
+        [ "VDK_Button", "d6/d98/classvdk__UI_1_1VDK__Button.html", null ],
+        [ "VDK_Panel", "df/d96/classvdk__UI_1_1VDK__Panel.html", null ],
+        [ "VDK_Slider", "d4/df2/classvdk__UI_1_1VDK__Slider.html", null ]
+      ] ]
     ] ],
     [ "Vektor3", "d7/d49/classvdk__Utils_1_1Vektor3.html", null ],
     [ "Window", "d1/df0/classvdk__render_1_1Window.html", null ],

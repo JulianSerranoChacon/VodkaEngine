@@ -1,5 +1,6 @@
 var classvdk__render_1_1RenderManager =
 [
+    [ "deleteOgreOverlay", "dd/d7b/classvdk__render_1_1RenderManager.html#a67c43ce254f38617dc66daa08a1fd2ef", null ],
     [ "getInstance", "dd/d7b/classvdk__render_1_1RenderManager.html#a450443b645664eb94d572ecb1ce55259", null ],
     [ "getOgreWindow", "dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09", null ],
     [ "getSceneManager", "dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a", null ],

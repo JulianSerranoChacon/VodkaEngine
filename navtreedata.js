@@ -170,9 +170,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d4/dc8/group__Fisica.html#gaed3d1220d5520cfceb98ad20e89123d4",
-"db/d27/classvdk__basic__components_1_1CameraComponent.html#a576175f76e03f3500424c9cf5e319bf4",
-"functions_o.html"
+"d4/dc8/group__Fisica.html#ga903943c34eb0589dcee278c821dbee7a",
+"d9/d71/classvdk__sound_1_1VDK__Channel.html#a40bfe88a41b60f40d7dd2ffbdaed0d15",
+"df/d80/classvdk__input_1_1ActionMap.html#a11218324c9ac3d6f2b6b60b5a6fa8d16"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';

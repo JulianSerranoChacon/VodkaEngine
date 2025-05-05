@@ -11,6 +11,12 @@ var searchData=
   ['_7escenecreator_8',['~SceneCreator',['../dc/df0/classvdk__scene__loader_1_1SceneCreator.html#aaa85a7f21c00ac4a4e005c4988172bcd',1,'vdk_scene_loader::SceneCreator']]],
   ['_7eserializedobject_9',['~SerializedObject',['../db/dd4/classvdk__EC_1_1SerializedObject.html#a8b2fd3af29579057e01d7613c0f63f37',1,'vdk_EC::SerializedObject']]],
   ['_7eserializerlua_10',['~SerializerLua',['../d5/dec/classvdk__scene__loader_1_1SerializerLua.html#a3a2330f2565ce31ee10bfb064cd1d0cf',1,'vdk_scene_loader::SerializerLua']]],
-  ['_7evdk_5fchannel_11',['~VDK_Channel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#afba055e8080cb2fa83b13b09c36f3a79',1,'vdk_sound::VDK_Channel']]],
-  ['_7ewindow_12',['~Window',['../d1/df0/classvdk__render_1_1Window.html#a254ab61160c1cd5eaa46cc0475bb7a06',1,'vdk_render::Window']]]
+  ['_7evdk_5fbutton_11',['~VDK_Button',['../d6/d98/classvdk__UI_1_1VDK__Button.html#a0172b2c58210fbe554cdfa2fc3a951e4',1,'vdk_UI::VDK_Button']]],
+  ['_7evdk_5fchannel_12',['~VDK_Channel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#afba055e8080cb2fa83b13b09c36f3a79',1,'vdk_sound::VDK_Channel']]],
+  ['_7evdk_5flabel_13',['~VDK_Label',['../da/d77/classvdk__UI_1_1VDK__Label.html#abc9a9334845b063891285c283e5d68d3',1,'vdk_UI::VDK_Label']]],
+  ['_7evdk_5fpanel_14',['~VDK_Panel',['../df/d96/classvdk__UI_1_1VDK__Panel.html#a693a07c77301eab0cdd92af3239d5753',1,'vdk_UI::VDK_Panel']]],
+  ['_7evdk_5fslider_15',['~VDK_Slider',['../d4/df2/classvdk__UI_1_1VDK__Slider.html#a943076ba8edaa392bc6c7e951560b8da',1,'vdk_UI::VDK_Slider']]],
+  ['_7evdk_5fuicontainer_16',['~VDK_UIContainer',['../d4/de5/classvdk__UI_1_1VDK__UIContainer.html#ad4dadb1320ddd0abd53e9c5d1f572baa',1,'vdk_UI::VDK_UIContainer']]],
+  ['_7evdk_5fuielement_17',['~VDK_UIElement',['../d3/d5a/classvdk__UI_1_1VDK__UIElement.html#af81acb0e0b762de7d448297f09fe4a4b',1,'vdk_UI::VDK_UIElement']]],
+  ['_7ewindow_18',['~Window',['../d1/df0/classvdk__render_1_1Window.html#a254ab61160c1cd5eaa46cc0475bb7a06',1,'vdk_render::Window']]]
 ];

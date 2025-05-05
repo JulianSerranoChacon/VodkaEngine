@@ -127,7 +127,7 @@ $(document).ready(function(){initNavTree('d3/d9b/RenderManager_8h_source.html','
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#ifdef EXPORTING_LIB </span><span class="comment">// Si estamos compilando la DLL (vamos a exportar sus funciones)</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#define VDK_API __declspec(dllexport) </span><span class="comment">// Exporta las funciones</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#else                                 </span><span class="comment">// Si estamos usando la DLL (vamos a importar sus funciones)</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#else </span><span class="comment">// Si estamos usando la DLL (vamos a importar sus funciones)</span></div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#define VDK_API __declspec(dllimport) </span><span class="comment">// Importa las funciones</span></div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
@@ -140,8 +140,8 @@ $(document).ready(function(){initNavTree('d3/d9b/RenderManager_8h_source.html','
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">class </span>RenderWindow;</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">class </span>SceneManager;</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">class </span>SceneNode;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>} <span class="comment">// namespace Ogre</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">class </span>OverlaySystem;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>} <span class="comment">// namespace Ogre</span></div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment">//#include &lt;VDK_Utils/checkML.h&gt;</span></div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">#include &lt;VDK_Utils/Vektor.h&gt;</span></div>
@@ -158,14 +158,14 @@ $(document).ready(function(){initNavTree('d3/d9b/RenderManager_8h_source.html','
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">class </span><a class="code hl_class" href="../../d9/d47/classSGTechniqueResolverListener.html">SGTechniqueResolverListener</a>;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../db/d3d/namespacevdk__render.html">vdk_render</a></div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>{</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keyword">class </span>RenderObject;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">class </span>CameraComponent;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keyword">struct </span>WindowInfo;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">class </span>Window;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../db/d3d/namespacevdk__render.html">vdk_render</a></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>{</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">class </span>RenderObject;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="keyword">class </span>CameraComponent;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">struct </span>WindowInfo;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keyword">class </span>Window;</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="../../dd/d7b/classvdk__render_1_1RenderManager.html">   73</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../dd/d7b/classvdk__render_1_1RenderManager.html">RenderManager</a></div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>{</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="keyword">public</span>:</div>
@@ -197,70 +197,72 @@ $(document).ready(function(){initNavTree('d3/d9b/RenderManager_8h_source.html','
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <span class="keywordflow">return</span> Ogre::Quaternion(q.<a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a97ac4384926a343ef4df84d2f3edad8a">getW</a>(), q.<a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a1da8aa3a43aa06db29c286dc0a87987a">getX</a>(), q.<a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a0a3f71b2c1cfb1387019fc4c32f9994c">getY</a>(), q.<a class="code hl_function" href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a2edb8bc9da8833de796803d1463951af">getZ</a>());</div>
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="comment">//@brief Devuelve el puntero al sceneManager de Ogre</span></div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="comment">//@return puntero al sceneManager;</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a">  107</a></span>    VDK_API <span class="keyword">inline</span> Ogre::SceneManager* <a class="code hl_function" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a">getSceneManager</a>() { <span class="keywordflow">return</span> _sceneManager; }</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="comment">// @brief Devuelve el puntero a Window gestionada por el RenderManager</span></div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="comment">// @return puntero a Window</span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d">  111</a></span>    VDK_API <span class="keyword">inline</span> <a class="code hl_class" href="../../d1/df0/classvdk__render_1_1Window.html">Window</a>* <a class="code hl_function" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d">getWindow</a>() { <span class="keywordflow">return</span> _mainWindow; }</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="comment">// @brief Devuelve el puntero a la RenderWindow, ventana de la escena de Ogre</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="comment">// @breif puntero a Ogre::RenderWindow</span></div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09">  115</a></span>    VDK_API <span class="keyword">inline</span> Ogre::RenderWindow* <a class="code hl_function" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09">getOgreWindow</a>() { <span class="keywordflow">return</span> _mainOgreWindow; }</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="comment">// @brief ajusta la luz global ambiental</span></div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a46f8028086d0aa64320e9f166003f3d1">setAmbientLight</a>(<a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> v);</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="comment">//@brief Devuelve el puntero al sceneManager de Ogre</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="comment">//@return puntero al sceneManager;</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a">  106</a></span>    VDK_API <span class="keyword">inline</span> Ogre::SceneManager* <a class="code hl_function" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a">getSceneManager</a>() { <span class="keywordflow">return</span> _sceneManager; }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="comment">// @brief Devuelve el puntero a Window gestionada por el RenderManager</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="comment">// @return puntero a Window</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d">  110</a></span>    VDK_API <span class="keyword">inline</span> <a class="code hl_class" href="../../d1/df0/classvdk__render_1_1Window.html">Window</a>* <a class="code hl_function" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d">getWindow</a>() { <span class="keywordflow">return</span> _mainWindow; }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="comment">// @brief Devuelve el puntero a la RenderWindow, ventana de la escena de Ogre</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="comment">// @breif puntero a Ogre::RenderWindow</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09">  114</a></span>    VDK_API <span class="keyword">inline</span> Ogre::RenderWindow* <a class="code hl_function" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09">getOgreWindow</a>() { <span class="keywordflow">return</span> _mainOgreWindow; }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a67c43ce254f38617dc66daa08a1fd2ef">deleteOgreOverlay</a>();</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="comment">// @brief ajusta la luz global ambiental</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a46f8028086d0aa64320e9f166003f3d1">setAmbientLight</a>(<a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> v);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="keyword">private</span>:</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="comment">//@brief crea e inicializa la instancia del Singleton</span></div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    VDK_API <span class="keyword">static</span> <span class="keywordtype">void</span> init();</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="comment">//destruye la instancia del Singleton</span></div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    VDK_API <span class="keyword">static</span> <span class="keywordtype">void</span> close();</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="comment">//@brief renderiza un �nico frame</span></div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    VDK_API <span class="keywordtype">void</span> renderFrame();</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="comment">//@brief crea e inicializa la instancia del Singleton</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    VDK_API <span class="keyword">static</span> <span class="keywordtype">void</span> init();</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="comment">//destruye la instancia del Singleton</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    VDK_API <span class="keyword">static</span> <span class="keywordtype">void</span> close();</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="comment">//@brief renderiza un unico frame</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    VDK_API <span class="keywordtype">void</span> renderFrame();</div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="comment">//@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la</span></div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="comment">//carpeta dependencies/ogre</span></div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    VDK_API <span class="keywordtype">void</span> initResourceGroups();</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <a class="code hl_class" href="../../dd/d7b/classvdk__render_1_1RenderManager.html">RenderManager</a>();</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <a class="code hl_class" href="../../dd/d7b/classvdk__render_1_1RenderManager.html">~RenderManager</a>();</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="comment">//@brief Inicializa el render de Ogre</span></div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    VDK_API <span class="keywordtype">void</span> initRender();</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="keywordtype">void</span> freeRender();</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    Ogre::Root* _root = <span class="keyword">nullptr</span>; </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    Ogre::RenderSystem* _renderSystem = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    Ogre::SceneManager* _sceneManager = <span class="keyword">nullptr</span>; </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <a class="code hl_class" href="../../d9/d47/classSGTechniqueResolverListener.html">SGTechniqueResolverListener</a>* _listener = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <a class="code hl_class" href="../../d1/df0/classvdk__render_1_1Window.html">Window</a>* _mainWindow = <span class="keyword">nullptr</span>; </div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    Ogre::RenderWindow* _mainOgreWindow = <span class="keyword">nullptr</span>; </div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordtype">bool</span> lockedMouse = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    VDK_API <span class="keyword">static</span> <a class="code hl_class" href="../../dd/d7b/classvdk__render_1_1RenderManager.html">RenderManager</a>* instance;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="comment">//@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="comment">// carpeta dependencies/ogre</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    VDK_API <span class="keywordtype">void</span> initResourceGroups();</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <a class="code hl_class" href="../../dd/d7b/classvdk__render_1_1RenderManager.html">RenderManager</a>();</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <a class="code hl_class" href="../../dd/d7b/classvdk__render_1_1RenderManager.html">~RenderManager</a>();</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="comment">//@brief Inicializa el render de Ogre</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    VDK_API <span class="keywordtype">void</span> initRender();</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordtype">void</span> freeRender();</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    Ogre::Root* _root = <span class="keyword">nullptr</span>; </div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    Ogre::RenderSystem* _renderSystem = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    Ogre::SceneManager* _sceneManager = <span class="keyword">nullptr</span>; </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <a class="code hl_class" href="../../d9/d47/classSGTechniqueResolverListener.html">SGTechniqueResolverListener</a>* _listener = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    Ogre::OverlaySystem *_overlaySystem; </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <a class="code hl_class" href="../../d1/df0/classvdk__render_1_1Window.html">Window</a>* _mainWindow = <span class="keyword">nullptr</span>; </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    Ogre::RenderWindow* _mainOgreWindow = <span class="keyword">nullptr</span>; </div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">bool</span> lockedMouse = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="comment">//CLASES FRIEND</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    VDK_API <span class="keyword">static</span> <a class="code hl_class" href="../../dd/d7b/classvdk__render_1_1RenderManager.html">RenderManager</a>* instance;</div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="comment">//para que solo EngineCore puede llamar a init,close y render, y el usuario no pueda hacerlo</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keyword">friend</span> <a class="code hl_class" href="../../d6/d86/classvdk__core_1_1EngineCore.html">vdk_core::EngineCore</a>;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="comment">//CLASES FRIEND</span></div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>};</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>} <span class="comment">// namespace vdk_render</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="comment">//para que solo EngineCore puede llamar a init,close y render, y el usuario no pueda hacerlo</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keyword">friend</span> <a class="code hl_class" href="../../d6/d86/classvdk__core_1_1EngineCore.html">vdk_core::EngineCore</a>;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>};</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>} <span class="comment">// namespace vdk_render</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassSGTechniqueResolverListener_html"><div class="ttname"><a href="../../d9/d47/classSGTechniqueResolverListener.html">SGTechniqueResolverListener</a></div><div class="ttdef"><b>Definition:</b> OgreSGTechniqueResolverListener.h:44</div></div>
 <div class="ttc" id="aclassvdk__Utils_1_1Katernion_html"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html">vdk_Utils::Katernion</a></div><div class="ttdef"><b>Definition:</b> Katernion.h:19</div></div>
 <div class="ttc" id="aclassvdk__Utils_1_1Katernion_html_a0a3f71b2c1cfb1387019fc4c32f9994c"><div class="ttname"><a href="../../d1/d44/classvdk__Utils_1_1Katernion.html#a0a3f71b2c1cfb1387019fc4c32f9994c">vdk_Utils::Katernion::getY</a></div><div class="ttdeci">float getY() const</div><div class="ttdef"><b>Definition:</b> Katernion.h:73</div></div>
@@ -273,14 +275,15 @@ $(document).ready(function(){initNavTree('d3/d9b/RenderManager_8h_source.html','
 <div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a2edb8bc9da8833de796803d1463951af"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a2edb8bc9da8833de796803d1463951af">vdk_Utils::Vektor3::getZ</a></div><div class="ttdeci">float getZ() const</div><div class="ttdef"><b>Definition:</b> Vektor.h:47</div></div>
 <div class="ttc" id="aclassvdk__core_1_1EngineCore_html"><div class="ttname"><a href="../../d6/d86/classvdk__core_1_1EngineCore.html">vdk_core::EngineCore</a></div><div class="ttdoc">Clase que se encarga del manejo principal del motor.</div><div class="ttdef"><b>Definition:</b> EngineCore.h:62</div></div>
 <div class="ttc" id="aclassvdk__render_1_1RenderManager_html"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html">vdk_render::RenderManager</a></div><div class="ttdef"><b>Definition:</b> RenderManager.h:74</div></div>
-<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a238fa50631689cd0a698e7aa0fd0b84a"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a">vdk_render::RenderManager::getSceneManager</a></div><div class="ttdeci">VDK_API Ogre::SceneManager * getSceneManager()</div><div class="ttdef"><b>Definition:</b> RenderManager.h:107</div></div>
-<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a450443b645664eb94d572ecb1ce55259"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a450443b645664eb94d572ecb1ce55259">vdk_render::RenderManager::getInstance</a></div><div class="ttdeci">static VDK_API RenderManager * getInstance()</div><div class="ttdef"><b>Definition:</b> RenderManager.cpp:36</div></div>
-<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a46f8028086d0aa64320e9f166003f3d1"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a46f8028086d0aa64320e9f166003f3d1">vdk_render::RenderManager::setAmbientLight</a></div><div class="ttdeci">VDK_API void setAmbientLight(vdk_Utils::Vektor3 v)</div><div class="ttdef"><b>Definition:</b> RenderManager.cpp:249</div></div>
+<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a238fa50631689cd0a698e7aa0fd0b84a"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a">vdk_render::RenderManager::getSceneManager</a></div><div class="ttdeci">VDK_API Ogre::SceneManager * getSceneManager()</div><div class="ttdef"><b>Definition:</b> RenderManager.h:106</div></div>
+<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a450443b645664eb94d572ecb1ce55259"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a450443b645664eb94d572ecb1ce55259">vdk_render::RenderManager::getInstance</a></div><div class="ttdeci">static VDK_API RenderManager * getInstance()</div><div class="ttdef"><b>Definition:</b> RenderManager.cpp:35</div></div>
+<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a46f8028086d0aa64320e9f166003f3d1"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a46f8028086d0aa64320e9f166003f3d1">vdk_render::RenderManager::setAmbientLight</a></div><div class="ttdeci">VDK_API void setAmbientLight(vdk_Utils::Vektor3 v)</div><div class="ttdef"><b>Definition:</b> RenderManager.cpp:262</div></div>
 <div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a54dd57df982263330a9a0bd714d77e1f"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a54dd57df982263330a9a0bd714d77e1f">vdk_render::RenderManager::ogreToVektor</a></div><div class="ttdeci">static VDK_API const vdk_Utils::Vektor3 &amp; ogreToVektor(Ogre::Vector3 v)</div><div class="ttdef"><b>Definition:</b> RenderManager.h:89</div></div>
-<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a808246843a95dca63a4f005458c90f09"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09">vdk_render::RenderManager::getOgreWindow</a></div><div class="ttdeci">VDK_API Ogre::RenderWindow * getOgreWindow()</div><div class="ttdef"><b>Definition:</b> RenderManager.h:115</div></div>
+<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a67c43ce254f38617dc66daa08a1fd2ef"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a67c43ce254f38617dc66daa08a1fd2ef">vdk_render::RenderManager::deleteOgreOverlay</a></div><div class="ttdeci">VDK_API void deleteOgreOverlay()</div><div class="ttdef"><b>Definition:</b> RenderManager.cpp:255</div></div>
+<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a808246843a95dca63a4f005458c90f09"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09">vdk_render::RenderManager::getOgreWindow</a></div><div class="ttdeci">VDK_API Ogre::RenderWindow * getOgreWindow()</div><div class="ttdef"><b>Definition:</b> RenderManager.h:114</div></div>
 <div class="ttc" id="aclassvdk__render_1_1RenderManager_html_a98db81ad72523b934354a99b8865cf17"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#a98db81ad72523b934354a99b8865cf17">vdk_render::RenderManager::katernionToOgre</a></div><div class="ttdeci">static VDK_API const Ogre::Quaternion &amp; katernionToOgre(vdk_Utils::Katernion q)</div><div class="ttdef"><b>Definition:</b> RenderManager.h:99</div></div>
 <div class="ttc" id="aclassvdk__render_1_1RenderManager_html_aa436e8fb61f460b95f60df6af92155ba"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#aa436e8fb61f460b95f60df6af92155ba">vdk_render::RenderManager::ogreToKaternion</a></div><div class="ttdeci">static VDK_API const vdk_Utils::Katernion &amp; ogreToKaternion(Ogre::Quaternion q)</div><div class="ttdef"><b>Definition:</b> RenderManager.h:94</div></div>
-<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_aca07628805e13fe3e0aa669c95f78c8d"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d">vdk_render::RenderManager::getWindow</a></div><div class="ttdeci">VDK_API Window * getWindow()</div><div class="ttdef"><b>Definition:</b> RenderManager.h:111</div></div>
+<div class="ttc" id="aclassvdk__render_1_1RenderManager_html_aca07628805e13fe3e0aa669c95f78c8d"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d">vdk_render::RenderManager::getWindow</a></div><div class="ttdeci">VDK_API Window * getWindow()</div><div class="ttdef"><b>Definition:</b> RenderManager.h:110</div></div>
 <div class="ttc" id="aclassvdk__render_1_1RenderManager_html_ad63d7fccfc8368098cfb7e5455056d63"><div class="ttname"><a href="../../dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63">vdk_render::RenderManager::vektorToOgre</a></div><div class="ttdeci">static VDK_API const Ogre::Vector3 &amp; vektorToOgre(vdk_Utils::Vektor3 v)</div><div class="ttdef"><b>Definition:</b> RenderManager.h:82</div></div>
 <div class="ttc" id="aclassvdk__render_1_1Window_html"><div class="ttname"><a href="../../d1/df0/classvdk__render_1_1Window.html">vdk_render::Window</a></div><div class="ttdoc">Clase que representa la ventana del juego.</div><div class="ttdef"><b>Definition:</b> Window.h:52</div></div>
 <div class="ttc" id="anamespaceOgre_html"><div class="ttname"><a href="../../d1/ddd/namespaceOgre.html">Ogre</a></div><div class="ttdef"><b>Definition:</b> CameraComponent.h:16</div></div>

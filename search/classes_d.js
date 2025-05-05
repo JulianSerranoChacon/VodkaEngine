@@ -10,8 +10,9 @@ var searchData=
   ['sgtechniqueresolverlistener_7',['SGTechniqueResolverListener',['../d9/d47/classSGTechniqueResolverListener.html',1,'']]],
   ['shapedata_8',['ShapeData',['../dc/db3/structvdk__physics_1_1ShapeData.html',1,'vdk_physics']]],
   ['sinbadtestdance_9',['SinbadTestDance',['../db/d5e/classSinbadTestDance.html',1,'']]],
-  ['soundemitter_10',['SoundEmitter',['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html',1,'vdk_basic_components']]],
-  ['soundmanager_11',['SoundManager',['../d1/ddb/classvdk__sound_1_1SoundManager.html',1,'vdk_sound']]],
-  ['spotlightparams_12',['SpotLightParams',['../d0/d47/structvdk__basic__components_1_1SpotLightParams.html',1,'vdk_basic_components']]],
-  ['stickstatus_13',['StickStatus',['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html',1,'vdk_input::Action']]]
+  ['slidercomponent_10',['SliderComponent',['../d8/db8/classvdk__basic__components_1_1SliderComponent.html',1,'vdk_basic_components']]],
+  ['soundemitter_11',['SoundEmitter',['../d1/da1/classvdk__basic__components_1_1SoundEmitter.html',1,'vdk_basic_components']]],
+  ['soundmanager_12',['SoundManager',['../d1/ddb/classvdk__sound_1_1SoundManager.html',1,'vdk_sound']]],
+  ['spotlightparams_13',['SpotLightParams',['../d0/d47/structvdk__basic__components_1_1SpotLightParams.html',1,'vdk_basic_components']]],
+  ['stickstatus_14',['StickStatus',['../d2/d3c/structvdk__input_1_1Action_1_1StickStatus.html',1,'vdk_input::Action']]]
 ];
