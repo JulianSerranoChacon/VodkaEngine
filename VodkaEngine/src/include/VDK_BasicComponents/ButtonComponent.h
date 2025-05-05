@@ -14,6 +14,8 @@
 //#include "../VDK_UI/UIManager.h"
 //#include "../VDK_UI/VDK_Button.h"
 
+
+#include "../VDK_Input/ActionMap.h"
 #include "../VDK_Input/Action.h"
 #include "../VDK_Input/InputManager.h"
 
@@ -113,6 +115,7 @@ namespace vdk_basic_components
 		VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
 
 		void Prueba(const vdk_input::Action::ActionContext& context);
+
 	private:
 		//De 0 a 1
 		float _posX;

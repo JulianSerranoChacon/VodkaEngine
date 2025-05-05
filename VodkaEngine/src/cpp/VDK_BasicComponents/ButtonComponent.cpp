@@ -87,7 +87,7 @@ void vdk_basic_components::ButtonComponent::awake()
 	_button->setPosition(_posX,_posY);
 	_button->setDimensions(_width, _height);
 
-	//bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::Prueba, this);
+	bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::Prueba, this);
 }
 
 void vdk_basic_components::ButtonComponent::update()

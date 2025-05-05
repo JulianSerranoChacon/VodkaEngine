@@ -14,8 +14,6 @@
 #include "VDK_Panel.h"
 #include "VDK_Label.h"
 #include "VDK_UIContainer.h"
-
-#include "../VDK_Input/Action.h"
 #include <functional> 
 #include <list>
 
@@ -100,12 +98,18 @@ public:
     */
     VDK_API void CenterText();
 
+    /**
+     * @brief Metodo que comprueba si se está clicando encima del boton
+     * @param x X del raton
+     * @param y Y del raton
+     * @return 
+     */
     VDK_API bool isMouseInBox(float x, float y);
 
 
 private:    
     VDK_Label*_text;    
-    vdk_input::Action::ActionCallList::iterator mouseUI;
+    //vdk_input::Action::ActionCallList::iterator mouseUI;
 
     //bool _isPressed;
     std::list<CallbackClickeable> _callbacksClickEnterList;

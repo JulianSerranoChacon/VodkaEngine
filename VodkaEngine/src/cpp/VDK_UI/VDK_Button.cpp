@@ -8,7 +8,6 @@
 #include <OgreOverlayElement.h>
 #include <UIManager.h>
 
-#include "../VDK_Input/InputManager.h"
 #include "../VDK_Debug/DebugMain.h"
 
 namespace vdk_UI
