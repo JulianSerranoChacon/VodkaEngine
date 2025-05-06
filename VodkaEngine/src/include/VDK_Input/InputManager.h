@@ -186,6 +186,12 @@ public:
      */
     VDK_API bool isMouseLocked() { return _mouseLocked; }
 
+    /**
+     * @brief Vincula unas funcion void() para ejecutarse al ganar el foco de la ventana de juego
+     * 
+     * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter 
+     */
+    VDK_API void bindFunctionToWindowsFocusGained(std::function<void()> func);
 private:
 
 
@@ -250,6 +256,12 @@ private:
      */
     vdk_render::Window *_currentWindow;
 
+    /**
+     * @brief Vector de acciones que se lanzaran cuando la ventana sea seleccionada
+     * 
+     * Esta lista no se abstrae como accion ya que es un caso particular muy especifico
+     */
+    std::vector<std::function<void()>> _focusGainedEvent;
 
     float _mouseSenese = 50.0;
 

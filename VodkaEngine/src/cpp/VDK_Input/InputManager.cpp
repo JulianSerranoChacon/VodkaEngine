@@ -120,6 +120,13 @@ void vdk_input::InputManager::update()
                 if(_currentWindow != nullptr)
                 {
                     _currentWindow->manageWindowEv(ev.window);
+                    
+                    if (ev.window.type == SDL_WINDOWEVENT_FOCUS_GAINED) {
+                        for (auto func : _focusGainedEvent) {
+                            func();
+                        }
+                    }
+                break;
                 }
                 break;
             case SDL_QUIT:
@@ -151,6 +158,11 @@ VDK_API void vdk_input::InputManager::lockMouse(bool lock)
     _mouseLocked = lock;
     SDL_ShowCursor(_mouseLocked ? SDL_DISABLE : SDL_ENABLE);
     SDL_SetRelativeMouseMode(_mouseLocked ? SDL_TRUE : SDL_FALSE);
+}
+
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusGained(std::function<void()> func)
+{
+    _focusGainedEvent.push_back(func);
 }
 
 bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &name)
