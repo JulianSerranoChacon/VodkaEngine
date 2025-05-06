@@ -211,7 +211,8 @@ var NAVTREEINDEX2 =
 "dd/d7b/classvdk__render_1_1RenderManager.html#a98db81ad72523b934354a99b8865cf17":[5,0,6,0,5],
 "dd/d7b/classvdk__render_1_1RenderManager.html#aa436e8fb61f460b95f60df6af92155ba":[5,0,6,0,6],
 "dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d":[5,0,6,0,4],
-"dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63":[5,0,6,0,9],
+"dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63":[5,0,6,0,10],
+"dd/d7b/classvdk__render_1_1RenderManager.html#af6ced5290693f1a6569b6d4dd9c6a382":[5,0,6,0,9],
 "dd/d7f/structvdk__basic__components_1_1RectLightParams.html":[5,0,0,7],
 "dd/d7f/structvdk__basic__components_1_1RectLightParams.html#a48083b65ac9a863566dc3e3fff09a5b4":[5,0,0,7,0],
 "dd/d7f/structvdk__basic__components_1_1RectLightParams.html#ae426f00e82704fa09578f5446e22d915":[5,0,0,7,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "de/df5/structvdk__physics_1_1Collision.html":[5,0,5,1],
 "de/df5/structvdk__physics_1_1Collision.html#a282762b56c3d93488659ca5600e2e5cb":[5,0,5,1,4],
 "de/df5/structvdk__physics_1_1Collision.html#a47263e5a9315f88fcf9822a9ee75b017":[5,0,5,1,2],
-"de/df5/structvdk__physics_1_1Collision.html#a9ce8c579b12b013e453d4054fe9e7563":[5,0,5,1,0],
-"de/df5/structvdk__physics_1_1Collision.html#adcbd2725bb55351e15ced3affab8532d":[5,0,5,1,3]
+"de/df5/structvdk__physics_1_1Collision.html#a9ce8c579b12b013e453d4054fe9e7563":[5,0,5,1,0]
 };

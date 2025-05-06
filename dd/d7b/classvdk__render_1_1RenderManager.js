@@ -9,5 +9,6 @@ var classvdk__render_1_1RenderManager =
     [ "ogreToKaternion", "dd/d7b/classvdk__render_1_1RenderManager.html#aa436e8fb61f460b95f60df6af92155ba", null ],
     [ "ogreToVektor", "dd/d7b/classvdk__render_1_1RenderManager.html#a54dd57df982263330a9a0bd714d77e1f", null ],
     [ "setAmbientLight", "dd/d7b/classvdk__render_1_1RenderManager.html#a46f8028086d0aa64320e9f166003f3d1", null ],
+    [ "setSkyPlane", "dd/d7b/classvdk__render_1_1RenderManager.html#af6ced5290693f1a6569b6d4dd9c6a382", null ],
     [ "vektorToOgre", "dd/d7b/classvdk__render_1_1RenderManager.html#ad63d7fccfc8368098cfb7e5455056d63", null ]
 ];
