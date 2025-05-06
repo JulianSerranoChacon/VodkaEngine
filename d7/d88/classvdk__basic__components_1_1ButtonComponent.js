@@ -3,7 +3,6 @@ var classvdk__basic__components_1_1ButtonComponent =
     [ "ButtonComponent", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#aa596221d45423e0a53aa40f28b470859", null ],
     [ "ButtonComponent", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a350ca8d7191f29f37e50c692eb68b3f3", null ],
     [ "awake", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a576175f76e03f3500424c9cf5e319bf4", null ],
-    [ "changeFont", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a3676b3d9864152543465114630a88d2f", null ],
     [ "changeMaterial", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a956db6d6bcf9f91f526f556f0c788276", null ],
     [ "changePos", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#abfbafd7172a97b605f8ce22901deccfa", null ],
     [ "changeSize", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#aa3a7125e4ec95c90b448babec57253f2", null ],
@@ -16,5 +15,6 @@ var classvdk__basic__components_1_1ButtonComponent =
     [ "initSerializedFields", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a9e99e026448ac281010d0d8d1b4f4f64", null ],
     [ "registerOnClickEnterCallback", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a0686ed85c2e97f83d618202831759d03", null ],
     [ "registerOnClickExitCallback", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#ac7e901b2dd9ce5a46b0d20adc25ec782", null ],
+    [ "setFont", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a66604df25cdeace2aef0b71012a3cf36", null ],
     [ "update", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a44137bb65de2396875934e48a6ee5099", null ]
 ];
