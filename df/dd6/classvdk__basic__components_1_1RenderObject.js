@@ -5,6 +5,7 @@ var classvdk__basic__components_1_1RenderObject =
     [ "~RenderObject", "df/dd6/classvdk__basic__components_1_1RenderObject.html#aff16a4e7803b4bef6cc2c78cd0ac9cfd", null ],
     [ "AddKeyframeAnimation", "df/dd6/classvdk__basic__components_1_1RenderObject.html#ace5bc820855ba9b1ddc3d3b9c261d4ad", null ],
     [ "awake", "df/dd6/classvdk__basic__components_1_1RenderObject.html#a576175f76e03f3500424c9cf5e319bf4", null ],
+    [ "changeMesh", "df/dd6/classvdk__basic__components_1_1RenderObject.html#a8aba3381dfe4e94949ec7266a1eeb970", null ],
     [ "clone", "df/dd6/classvdk__basic__components_1_1RenderObject.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0", null ],
     [ "initSerializedFields", "df/dd6/classvdk__basic__components_1_1RenderObject.html#aed1db928b427056b0ce4b3c51a0df3b1", null ],
     [ "onDestroy", "df/dd6/classvdk__basic__components_1_1RenderObject.html#aee7be93617a6078496df31830d454990", null ],
