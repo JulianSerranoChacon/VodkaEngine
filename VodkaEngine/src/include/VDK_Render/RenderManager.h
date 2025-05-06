@@ -117,6 +117,9 @@ public:
 
     // @brief ajusta la luz global ambiental
     VDK_API void setAmbientLight(vdk_Utils::Vektor3 v);
+
+    // @brief pone un fondo a partir de una ruta de imagen
+    VDK_API void setSkyPlane(const std::string& text);
 private:
 
 
