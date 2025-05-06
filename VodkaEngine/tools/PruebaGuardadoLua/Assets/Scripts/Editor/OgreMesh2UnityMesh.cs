@@ -402,7 +402,7 @@ public static class OgreMesh2UnityMesh
 private static string GetOgreConverterPath()
 {
     // Define the default path where the converter is expected to be
-    string ogreConverterPath = Path.Combine(Application.dataPath, "Editor/OgreXMLConverter", "OgreXMLConverter.exe");
+    string ogreConverterPath = Path.Combine(Application.dataPath, "Scripts/Editor/OgreXMLConverter", "OgreXMLConverter.exe");
     
     // Check if the converter exists at the default path
     if (File.Exists(ogreConverterPath))
