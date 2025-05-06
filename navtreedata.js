@@ -172,7 +172,7 @@ var NAVTREEINDEX =
 "annotated.html",
 "d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903",
 "d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a9b45b3e13bd9167aab02e17e08916231",
-"de/d2d/structvdk__render_1_1WindowInfo.html#ac30fed21fe991cc8475ce543929f8b72"
+"de/d2d/structvdk__render_1_1WindowInfo.html#a2474a5474cbff19523a51eb1de01cda4"
 ];
 
 var SYNCONMSG = 'click en deshabilitar sincronización';

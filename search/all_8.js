@@ -20,5 +20,6 @@ var searchData=
   ['ismouseinbox_17',['isMouseInBox',['../d6/d98/classvdk__UI_1_1VDK__Button.html#a90c2b387511a11c0e0e916de0edb9999',1,'vdk_UI::VDK_Button']]],
   ['ismouselocked_18',['isMouseLocked',['../da/d0a/classvdk__input_1_1InputManager.html#a71026ca19a5fd02f78725606252cd7d5',1,'vdk_input::InputManager']]],
   ['istrigger_19',['isTrigger',['../d4/dc8/group__Fisica.html#ga19ef140379eb9e7a2275e6d8948c1f27',1,'vdk_physics::Collider']]],
-  ['isvalid_20',['isValid',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a5bc2a781be2586924afce4e4a4ea6697',1,'vdk_EC::Component::Reference']]]
+  ['isvalid_20',['isValid',['../db/da8/classvdk__EC_1_1Component_1_1Reference.html#a5bc2a781be2586924afce4e4a4ea6697',1,'vdk_EC::Component::Reference']]],
+  ['iswindowfocused_21',['isWindowFocused',['../da/d0a/classvdk__input_1_1InputManager.html#a56fd9fbe8367237189bff52eb7b1b650',1,'vdk_input::InputManager']]]
 ];
