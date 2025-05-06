@@ -83,8 +83,6 @@ public class SaverManager : EditorWindow
         // Título de la ventana.
         GUILayout.Label(tituloVentana, EditorStyles.boldLabel);
 
-
-
         // Campo para la ruta de la escena.
         GUILayout.BeginHorizontal();
         _scenePath = EditorGUILayout.TextField(textoEscena, _scenePath,rightAlignedTextField);
@@ -188,6 +186,20 @@ public class SaverManager : EditorWindow
             _proyectPrefabs.Add(AssetDatabase.LoadAssetAtPath<GameObject>(path));
 
             counter++;
+        }
+
+        int i = 0;
+
+        while (i < _proyectPrefabs.Count)
+        {
+
+            for (int j = 0; j < _proyectPrefabs[i].transform.childCount; j++)
+            {
+                _proyectPrefabs.Add(_proyectPrefabs[i].transform.GetChild(j).gameObject);
+            }
+
+            i++;
+
         }
 
     }
@@ -626,6 +638,9 @@ public class SaverManager : EditorWindow
             GameObject gameObject = (GameObject)value;
 
             GameObjectInfo infoGO = gameObject.GetComponent<GameObjectInfo>();
+
+            Debug.Log(gameObject);
+            Debug.Log(infoGO);
 
             sb.Append($" {infoGO.getId()}");
 

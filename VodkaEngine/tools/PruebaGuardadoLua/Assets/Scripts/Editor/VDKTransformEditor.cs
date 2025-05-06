@@ -6,7 +6,7 @@ public class VDK_TransformEditor : Editor
 {
     private SerializedProperty namespaceProp;
     private SerializedProperty positionProp;
-    private SerializedProperty rotationProp; // Quaternion (w, x, y, z)
+    private SerializedProperty rotationProp;
     private SerializedProperty scaleProp;
     private SerializedProperty childrenProp;
     
@@ -19,7 +19,7 @@ public class VDK_TransformEditor : Editor
         positionProp = serializedObject.FindProperty("position");
         rotationProp = serializedObject.FindProperty("rotation");
         scaleProp = serializedObject.FindProperty("scale");
-        childrenProp= serializedObject.FindProperty("children");
+        childrenProp = serializedObject.FindProperty("children");
         
         vdkTransform = (VDK_Transform)target;
         unityTransform = vdkTransform.transform;
@@ -43,35 +43,48 @@ public class VDK_TransformEditor : Editor
         
         EditorGUI.BeginChangeCheck();
         
-        // Position (Vector3) - Convert from Unity's left-handed to right-handed (flip Z)
-        Vector3 localPosition = new Vector3(
+        // Position handling - stored as RH (Ogre), display as LH (Unity)
+        Vector3 storedPosition = new Vector3(
             positionProp.GetArrayElementAtIndex(0).floatValue,
             positionProp.GetArrayElementAtIndex(1).floatValue,
-            -positionProp.GetArrayElementAtIndex(2).floatValue); // Flip Z for display
+            positionProp.GetArrayElementAtIndex(2).floatValue);
         
-        localPosition = EditorGUILayout.Vector3Field("Local Position (Right-handed)", localPosition);
+        // Convert to LH display for Unity: (x, y, z) → (-x, y, z)
+        Vector3 displayedPosition = new Vector3(
+            -storedPosition.x,  // Flip X
+            storedPosition.y,
+            storedPosition.z);
         
-        // Rotation (Quaternion - display all 4 components)
-        EditorGUILayout.LabelField("Local Rotation (Right-handed Quaternion)");
+        displayedPosition = EditorGUILayout.Vector3Field("Local Position (Unity)", displayedPosition);
+        
+        // Rotation handling - convert stored RH to displayed LH
+        EditorGUILayout.LabelField("Local Rotation (Unity Quaternion)");
         EditorGUI.indentLevel++;
         
-        // Convert quaternion from left-handed to right-handed (negate x and y)
-        Quaternion localRotation = new Quaternion(
-            -rotationProp.GetArrayElementAtIndex(1).floatValue, // -x
-            -rotationProp.GetArrayElementAtIndex(2).floatValue, // -y
-            rotationProp.GetArrayElementAtIndex(3).floatValue,  // z
-            rotationProp.GetArrayElementAtIndex(0).floatValue   // w
+        Quaternion storedRotation = new Quaternion(
+            rotationProp.GetArrayElementAtIndex(1).floatValue, // x
+            rotationProp.GetArrayElementAtIndex(2).floatValue, // y
+            rotationProp.GetArrayElementAtIndex(3).floatValue, // z
+            rotationProp.GetArrayElementAtIndex(0).floatValue  // w
         );
         
-        float w = EditorGUILayout.FloatField("W", localRotation.w);
-        float x = EditorGUILayout.FloatField("X", localRotation.x);
-        float y = EditorGUILayout.FloatField("Y", localRotation.y);
-        float z = EditorGUILayout.FloatField("Z", localRotation.z);
+        // Convert to LH display: (x, y, z, w) → (-x, y, z, w)
+        Quaternion displayedRotation = new Quaternion(
+            storedRotation.x, // Flip X
+            -storedRotation.y,
+            -storedRotation.z,
+            storedRotation.w
+        );
         
-        Quaternion newRotation = new Quaternion(x, y, z, w).normalized;
+        float w = EditorGUILayout.FloatField("W", displayedRotation.w);
+        float x = EditorGUILayout.FloatField("X", displayedRotation.x);
+        float y = EditorGUILayout.FloatField("Y", displayedRotation.y);
+        float z = EditorGUILayout.FloatField("Z", displayedRotation.z);
+        
+        Quaternion newDisplayedRotation = new Quaternion(x, y, z, w).normalized;
         EditorGUI.indentLevel--;
         
-        // Scale (Vector3) - No conversion needed as scale is uniform
+        // Scale handling (no conversion needed)
         Vector3 localScale = new Vector3(
             scaleProp.GetArrayElementAtIndex(0).floatValue,
             scaleProp.GetArrayElementAtIndex(1).floatValue,
@@ -80,16 +93,23 @@ public class VDK_TransformEditor : Editor
 
         if (EditorGUI.EndChangeCheck())
         {
-            // Update position - convert back to left-handed (flip Z)
-            positionProp.GetArrayElementAtIndex(0).floatValue = localPosition.x;
-            positionProp.GetArrayElementAtIndex(1).floatValue = localPosition.y;
-            positionProp.GetArrayElementAtIndex(2).floatValue = -localPosition.z; // Flip Z back
+            // Update position - convert from displayed LH back to stored RH
+            positionProp.GetArrayElementAtIndex(0).floatValue = -displayedPosition.x; // Flip X back
+            positionProp.GetArrayElementAtIndex(1).floatValue = displayedPosition.y;
+            positionProp.GetArrayElementAtIndex(2).floatValue = displayedPosition.z;
             
-            // Update rotation - convert back to left-handed (negate x and y)
-            rotationProp.GetArrayElementAtIndex(0).floatValue = newRotation.w;
-            rotationProp.GetArrayElementAtIndex(1).floatValue = -newRotation.x; // -x
-            rotationProp.GetArrayElementAtIndex(2).floatValue = -newRotation.y; // -y
-            rotationProp.GetArrayElementAtIndex(3).floatValue = newRotation.z;
+            // Update rotation - convert LH back to RH for storage
+            Quaternion newStoredRotation = new Quaternion(
+                newDisplayedRotation.x, // Flip X back
+                -newDisplayedRotation.y,
+                -newDisplayedRotation.z,
+                newDisplayedRotation.w
+            );
+            
+            rotationProp.GetArrayElementAtIndex(0).floatValue = newStoredRotation.w;
+            rotationProp.GetArrayElementAtIndex(1).floatValue = newStoredRotation.x;
+            rotationProp.GetArrayElementAtIndex(2).floatValue = newStoredRotation.y;
+            rotationProp.GetArrayElementAtIndex(3).floatValue = newStoredRotation.z;
             
             // Update scale
             scaleProp.GetArrayElementAtIndex(0).floatValue = localScale.x;
@@ -98,13 +118,14 @@ public class VDK_TransformEditor : Editor
             
             serializedObject.ApplyModifiedProperties();
             
-            // Update Unity transform - use converted values
+            // Update Unity transform
             if (unityTransform != null)
             {
                 Undo.RecordObject(unityTransform, "Change VDK Transform");
-                unityTransform.localPosition = new Vector3(localPosition.x, localPosition.y, -localPosition.z);
-                unityTransform.localRotation = new Quaternion(-newRotation.x, -newRotation.y, newRotation.z, newRotation.w);
+                unityTransform.localPosition = displayedPosition;
+                unityTransform.localRotation = newDisplayedRotation;
                 unityTransform.localScale = localScale;
+                EditorUtility.SetDirty(unityTransform);
             }
         }
         
@@ -120,26 +141,29 @@ public class VDK_TransformEditor : Editor
     {
         if (unityTransform == null) return;
         
-        // Get Unity's left-handed values
-        Vector3 localPos = unityTransform.localPosition;
-        Quaternion localRot = unityTransform.localRotation;
-        Vector3 localScl = unityTransform.localScale;
+        // Convert Unity's LH position to RH for storage
+        positionProp.GetArrayElementAtIndex(0).floatValue = -unityTransform.localPosition.x; // Flip X
+        positionProp.GetArrayElementAtIndex(1).floatValue = unityTransform.localPosition.y;
+        positionProp.GetArrayElementAtIndex(2).floatValue = unityTransform.localPosition.z;
         
-        // Convert to right-handed for storage
-        positionProp.GetArrayElementAtIndex(0).floatValue = localPos.x;
-        positionProp.GetArrayElementAtIndex(1).floatValue = localPos.y;
-        positionProp.GetArrayElementAtIndex(2).floatValue = -localPos.z; // Flip Z
+        // Convert Unity's LH rotation to RH for storage
+        Quaternion unityRot = unityTransform.localRotation;
+        Quaternion storedRotation = new Quaternion(
+            unityRot.x, // Flip X
+            -unityRot.y,
+            -unityRot.z,
+            unityRot.w
+        );
         
-        // Convert quaternion (negate x and y)
-        rotationProp.GetArrayElementAtIndex(0).floatValue = localRot.w;
-        rotationProp.GetArrayElementAtIndex(1).floatValue = -localRot.x; // -x
-        rotationProp.GetArrayElementAtIndex(2).floatValue = -localRot.y; // -y
-        rotationProp.GetArrayElementAtIndex(3).floatValue = localRot.z;
+        rotationProp.GetArrayElementAtIndex(0).floatValue = storedRotation.w;
+        rotationProp.GetArrayElementAtIndex(1).floatValue = storedRotation.x;
+        rotationProp.GetArrayElementAtIndex(2).floatValue = storedRotation.y;
+        rotationProp.GetArrayElementAtIndex(3).floatValue = storedRotation.z;
         
-        // Scale remains the same
-        scaleProp.GetArrayElementAtIndex(0).floatValue = localScl.x;
-        scaleProp.GetArrayElementAtIndex(1).floatValue = localScl.y;
-        scaleProp.GetArrayElementAtIndex(2).floatValue = localScl.z;
+        // Store scale
+        scaleProp.GetArrayElementAtIndex(0).floatValue = unityTransform.localScale.x;
+        scaleProp.GetArrayElementAtIndex(1).floatValue = unityTransform.localScale.y;
+        scaleProp.GetArrayElementAtIndex(2).floatValue = unityTransform.localScale.z;
         
         serializedObject.ApplyModifiedProperties();
     }

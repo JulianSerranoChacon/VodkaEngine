@@ -18,30 +18,21 @@ public class VDKMeshEditor : Editor
         meshComponent.mesh = EditorGUILayout.TextField(meshComponent.mesh);
         if (GUILayout.Button("Buscar Mesh"))
         {
-            string path = EditorUtility.OpenFilePanel("Selecciona una malla...", Application.dataPath, "mesh");
+            string path = EditorUtility.OpenFilePanel("Selecciona una malla...", "", "mesh");
             if (!string.IsNullOrEmpty(path))
             {
-                meshComponent.mesh = path.StartsWith(Application.dataPath) ? 
-                    "Assets" + path.Substring(Application.dataPath.Length) : 
-                    path;
                 OgreMesh2UnityMesh.LoadOgreMesh(meshComponent, path);
+                // Only keep the name of the file and its extension
+                path = Path.GetFileName(path);
+                meshComponent.mesh = path;
+   
             }
         }
 
         // Material path field
-        GUILayout.Label("Archivo de material (.material)", EditorStyles.boldLabel);
+        GUILayout.Label("Nombre del material", EditorStyles.boldLabel);
         meshComponent.material = EditorGUILayout.TextField(meshComponent.material);
-        if (GUILayout.Button("Buscar Material"))
-        {
-            string path = EditorUtility.OpenFilePanel("Selecciona un material...", Application.dataPath, "material");
-            if (!string.IsNullOrEmpty(path))
-            {
-                meshComponent.material = path.StartsWith(Application.dataPath) ? 
-                    "Assets" + path.Substring(Application.dataPath.Length) : 
-                    path;
-                LoadMaterial(meshComponent);
-            }
-        }
+
 
         if (GUI.changed)
         {
