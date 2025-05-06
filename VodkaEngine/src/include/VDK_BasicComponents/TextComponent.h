@@ -47,7 +47,7 @@ namespace vdk_basic_components
 		 * @brief Metodo para cambiar la fuente de las letras de un label
 		 * @param font Nombre de la fuente 
 		 */
-		void changeFont(std::string font);
+		void setFont(std::string font);
 
 		/**
 		 * @brief Metodo para cambiar el texto mostrado por un label
