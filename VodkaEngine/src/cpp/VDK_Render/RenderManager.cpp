@@ -172,6 +172,10 @@ void RenderManager::initRender()
 	{
 		if (_overlaySystem != nullptr)
 		{
+			if (_sceneManager != nullptr)
+			{
+				_sceneManager->removeRenderQueueListener(_overlaySystem);
+			}
 			delete _overlaySystem;
 			_overlaySystem = nullptr;
 		}
