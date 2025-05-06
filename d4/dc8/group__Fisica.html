@@ -177,6 +177,13 @@ Enumeraciones</h2></td></tr>
 , <a class="el" href="../../d4/dc8/group__Fisica.html#gga8e6ba91d95ee37e70eb80047bcd95903a4cfe6c32c0588b2a42c993966006a67c">TRIGGER_EXIT</a>
  }</td></tr>
 <tr class="separator:ga8e6ba91d95ee37e70eb80047bcd95903"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab87eebdd70bc32704a2efa5e7f5aa12a"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gab87eebdd70bc32704a2efa5e7f5aa12a">ForceType</a> { <a class="el" href="../../d4/dc8/group__Fisica.html#ggab87eebdd70bc32704a2efa5e7f5aa12aa2884c991e71a112e70c186a5c4458a24">FORCE</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#ggab87eebdd70bc32704a2efa5e7f5aa12aa088ae75055323518ba811d33fed05fe4">IMPULSE</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#ggab87eebdd70bc32704a2efa5e7f5aa12aa9e4decb6bc303db6b576cc0c9ab7a0ee">VELOCITY_CHANGE</a>
+, <a class="el" href="../../d4/dc8/group__Fisica.html#ggab87eebdd70bc32704a2efa5e7f5aa12aaee49d439f92c07271c132560998b73e1">ACCELERATION</a>
+ }</td></tr>
+<tr class="memdesc:gab87eebdd70bc32704a2efa5e7f5aa12a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forma en la que se aplicara la fuerza.  <a href="../../d4/dc8/group__Fisica.html#gab87eebdd70bc32704a2efa5e7f5aa12a">Más...</a><br /></td></tr>
+<tr class="separator:gab87eebdd70bc32704a2efa5e7f5aa12a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Funciones</h2></td></tr>
@@ -252,12 +259,12 @@ Funciones</h2></td></tr>
 <tr class="memitem:gaed1db928b427056b0ce4b3c51a0df3b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a> &gt; const &amp;map) override</td></tr>
 <tr class="memdesc:gaed1db928b427056b0ce4b3c51a0df3b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
 <tr class="separator:gaed1db928b427056b0ce4b3c51a0df3b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gace060f71472f8935480613c788a0ef86"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gace060f71472f8935480613c788a0ef86">addForce</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> force)</td></tr>
-<tr class="memdesc:gace060f71472f8935480613c788a0ef86"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodos para manipular el rigidbody, basandose en la clase de Unity, he escogido los basicos Para consultar mas metodos del rigidBody y demas de Unity, ir al enlace: <a href="https://docs.unity3d.com/es/2019.4/ScriptReference/Rigidbody.html">https://docs.unity3d.com/es/2019.4/ScriptReference/Rigidbody.html</a>  <br /></td></tr>
-<tr class="separator:gace060f71472f8935480613c788a0ef86"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gafef8b7da544981c7ab87ef2bf4cf30f7"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gafef8b7da544981c7ab87ef2bf4cf30f7">addTorque</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> torque)</td></tr>
-<tr class="memdesc:gafef8b7da544981c7ab87ef2bf4cf30f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se quiere aplicar un esfuerzo de torsion al rigidBody en un eje  <br /></td></tr>
-<tr class="separator:gafef8b7da544981c7ab87ef2bf4cf30f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga685321b30676fa1a34ed5c03a33eba01"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga685321b30676fa1a34ed5c03a33eba01">addForce</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> force, <a class="el" href="../../d4/dc8/group__Fisica.html#gab87eebdd70bc32704a2efa5e7f5aa12a">vdk_physics::ForceType</a> type=<a class="el" href="../../d4/dc8/group__Fisica.html#ggab87eebdd70bc32704a2efa5e7f5aa12aa088ae75055323518ba811d33fed05fe4">vdk_physics::ForceType::IMPULSE</a>)</td></tr>
+<tr class="memdesc:ga685321b30676fa1a34ed5c03a33eba01"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodos para manipular el rigidbody, basandose en la clase de Unity, he escogido los basicos Para consultar mas metodos del rigidBody y demas de Unity, ir al enlace: <a href="https://docs.unity3d.com/es/2019.4/ScriptReference/Rigidbody.html">https://docs.unity3d.com/es/2019.4/ScriptReference/Rigidbody.html</a>  <br /></td></tr>
+<tr class="separator:ga685321b30676fa1a34ed5c03a33eba01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafe340e55fafea21bc5bc27cf4850eb67"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gafe340e55fafea21bc5bc27cf4850eb67">addTorque</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> torque, <a class="el" href="../../d4/dc8/group__Fisica.html#gab87eebdd70bc32704a2efa5e7f5aa12a">vdk_physics::ForceType</a> type=<a class="el" href="../../d4/dc8/group__Fisica.html#ggab87eebdd70bc32704a2efa5e7f5aa12aa088ae75055323518ba811d33fed05fe4">vdk_physics::ForceType::IMPULSE</a>)</td></tr>
+<tr class="memdesc:gafe340e55fafea21bc5bc27cf4850eb67"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se quiere aplicar un esfuerzo de torsion al rigidBody en un eje  <br /></td></tr>
+<tr class="separator:gafe340e55fafea21bc5bc27cf4850eb67"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gaef96ddfadd73b1273d65fc8534cdc65e"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaef96ddfadd73b1273d65fc8534cdc65e">setVelocity</a> (<a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> velocity)</td></tr>
 <tr class="memdesc:gaef96ddfadd73b1273d65fc8534cdc65e"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se quiere que el rigidBody se mueva en una direccion si se quiere hacer constante la velocidad, hay que llamar al metodo en todo momento  <br /></td></tr>
 <tr class="separator:gaef96ddfadd73b1273d65fc8534cdc65e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -292,6 +299,9 @@ Funciones</h2></td></tr>
 <tr class="memitem:gaee7be93617a6078496df31830d454990"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
 <tr class="memdesc:gaee7be93617a6078496df31830d454990"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
 <tr class="separator:gaee7be93617a6078496df31830d454990"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafb29a3fd1c5a38876e82c92aa88056a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gafb29a3fd1c5a38876e82c92aa88056a6">setGravityEnabled</a> (bool active)</td></tr>
+<tr class="memdesc:gafb29a3fd1c5a38876e82c92aa88056a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestiona si el objeto se vera afectado por la gravedad.  <br /></td></tr>
+<tr class="separator:gafb29a3fd1c5a38876e82c92aa88056a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gac530970351367f50f133d16844ce3a7e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#gac530970351367f50f133d16844ce3a7e">ShapeData</a> ()</td></tr>
 <tr class="separator:gac530970351367f50f133d16844ce3a7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga9608c71331c3b6ae5d65aba9f87c5821"><td class="memItemLeft" align="right" valign="top">physx::PxQueryHitType::Enum&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/dc8/group__Fisica.html#ga9608c71331c3b6ae5d65aba9f87c5821">preFilter</a> (const physx::PxFilterData &amp;filterData, const physx::PxShape *shape, const physx::PxRigidActor *actor, physx::PxHitFlags &amp;queryFlags) override</td></tr>
@@ -534,6 +544,40 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="gab87eebdd70bc32704a2efa5e7f5aa12a" name="gab87eebdd70bc32704a2efa5e7f5aa12a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab87eebdd70bc32704a2efa5e7f5aa12a">&#9670;&#160;</a></span>ForceType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="../../d4/dc8/group__Fisica.html#gab87eebdd70bc32704a2efa5e7f5aa12a">ForceType</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Forma en la que se aplicara la fuerza. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="ggab87eebdd70bc32704a2efa5e7f5aa12aa2884c991e71a112e70c186a5c4458a24" name="ggab87eebdd70bc32704a2efa5e7f5aa12aa2884c991e71a112e70c186a5c4458a24"></a>FORCE&#160;</td><td class="fielddoc"><p>parameter has unit of mass * length / time^2, i.e., a force </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab87eebdd70bc32704a2efa5e7f5aa12aa088ae75055323518ba811d33fed05fe4" name="ggab87eebdd70bc32704a2efa5e7f5aa12aa088ae75055323518ba811d33fed05fe4"></a>IMPULSE&#160;</td><td class="fielddoc"><p>parameter has unit of mass * length / time, i.e., force * time </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab87eebdd70bc32704a2efa5e7f5aa12aa9e4decb6bc303db6b576cc0c9ab7a0ee" name="ggab87eebdd70bc32704a2efa5e7f5aa12aa9e4decb6bc303db6b576cc0c9ab7a0ee"></a>VELOCITY_CHANGE&#160;</td><td class="fielddoc"><p>parameter has unit of length / time, i.e., the effect is mass independent: a velocity change. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab87eebdd70bc32704a2efa5e7f5aa12aaee49d439f92c07271c132560998b73e1" name="ggab87eebdd70bc32704a2efa5e7f5aa12aaee49d439f92c07271c132560998b73e1"></a>ACCELERATION&#160;</td><td class="fielddoc"><p>parameter has unit of length/ time^2, i.e., an acceleration. It gets treated just like a force except the mass is not divided out before integration. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="ga2d8d4ed60be3df58c10c1355ba5eac40" name="ga2d8d4ed60be3df58c10c1355ba5eac40"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga2d8d4ed60be3df58c10c1355ba5eac40">&#9670;&#160;</a></span>PhysicAxes</h2>
 
@@ -664,8 +708,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="gace060f71472f8935480613c788a0ef86" name="gace060f71472f8935480613c788a0ef86"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gace060f71472f8935480613c788a0ef86">&#9670;&#160;</a></span>addForce()</h2>
+<a id="ga685321b30676fa1a34ed5c03a33eba01" name="ga685321b30676fa1a34ed5c03a33eba01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga685321b30676fa1a34ed5c03a33eba01">&#9670;&#160;</a></span>addForce()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -674,8 +718,18 @@ Variables</h2></td></tr>
           <td class="memname">void addForce </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
-          <td class="paramname"><em>force</em></td><td>)</td>
+          <td class="paramname"><em>force</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="../../d4/dc8/group__Fisica.html#gab87eebdd70bc32704a2efa5e7f5aa12a">vdk_physics::ForceType</a>&#160;</td>
+          <td class="paramname"><em>type</em> = <code><a class="el" href="../../d4/dc8/group__Fisica.html#ggab87eebdd70bc32704a2efa5e7f5aa12aa088ae75055323518ba811d33fed05fe4">vdk_physics::ForceType::IMPULSE</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -685,8 +739,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="gafef8b7da544981c7ab87ef2bf4cf30f7" name="gafef8b7da544981c7ab87ef2bf4cf30f7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gafef8b7da544981c7ab87ef2bf4cf30f7">&#9670;&#160;</a></span>addTorque()</h2>
+<a id="gafe340e55fafea21bc5bc27cf4850eb67" name="gafe340e55fafea21bc5bc27cf4850eb67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafe340e55fafea21bc5bc27cf4850eb67">&#9670;&#160;</a></span>addTorque()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -695,8 +749,18 @@ Variables</h2></td></tr>
           <td class="memname">void addTorque </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a>&#160;</td>
-          <td class="paramname"><em>torque</em></td><td>)</td>
+          <td class="paramname"><em>torque</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="../../d4/dc8/group__Fisica.html#gab87eebdd70bc32704a2efa5e7f5aa12a">vdk_physics::ForceType</a>&#160;</td>
+          <td class="paramname"><em>type</em> = <code><a class="el" href="../../d4/dc8/group__Fisica.html#ggab87eebdd70bc32704a2efa5e7f5aa12aa088ae75055323518ba811d33fed05fe4">vdk_physics::ForceType::IMPULSE</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1994,6 +2058,32 @@ Variables</h2></td></tr>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">actor</td><td>Rigidbody a cambiar </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gafb29a3fd1c5a38876e82c92aa88056a6" name="gafb29a3fd1c5a38876e82c92aa88056a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafb29a3fd1c5a38876e82c92aa88056a6">&#9670;&#160;</a></span>setGravityEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setGravityEnabled </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>active</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gestiona si el objeto se vera afectado por la gravedad. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">active</td><td></td></tr>
   </table>
   </dd>
 </dl>

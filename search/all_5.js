@@ -10,9 +10,11 @@ var searchData=
   ['fixedupdate_7',['fixedUpdate',['../d1/d2e/classvdk__EC_1_1Component.html#ae3e8ea04decc2765f946442b6f1c3372',1,'vdk_EC::Component']]],
   ['fmod_8',['FMOD',['../d9/dc6/namespaceFMOD.html',1,'']]],
   ['fmod_5fmode_9',['FMOD_MODE',['../d9/dc6/namespaceFMOD.html#ab817628375dd23c707108f7d9fd302ca',1,'FMOD']]],
-  ['forward_10',['forward',['../d0/d5b/classvdk__EC_1_1Transform.html#ac0bba8ad7192a71a04a1a364d1393f35',1,'vdk_EC::Transform']]],
-  ['freeactions_11',['freeActions',['../df/d80/classvdk__input_1_1ActionMap.html#ae1ac3bd2eaddc548970ced5c780a1b78',1,'vdk_input::ActionMap']]],
-  ['freephysicscene_12',['freePhysicScene',['../d4/dc8/group__Fisica.html#ga903943c34eb0589dcee278c821dbee7a',1,'vdk_physics::PhysicsManager']]],
-  ['freezemovement_13',['freezeMovement',['../d4/dc8/group__Fisica.html#gabd1ae9dd5074db89f157975efdc842e3',1,'vdk_physics::RigidBody']]],
-  ['freezerotation_14',['freezeRotation',['../d4/dc8/group__Fisica.html#ga3e9791d92f73f3e65a635cce2dd7c29d',1,'vdk_physics::RigidBody']]]
+  ['force_10',['FORCE',['../d4/dc8/group__Fisica.html#ggab87eebdd70bc32704a2efa5e7f5aa12aa2884c991e71a112e70c186a5c4458a24',1,'vdk_physics']]],
+  ['forcetype_11',['ForceType',['../d4/dc8/group__Fisica.html#gab87eebdd70bc32704a2efa5e7f5aa12a',1,'vdk_physics']]],
+  ['forward_12',['forward',['../d0/d5b/classvdk__EC_1_1Transform.html#ac0bba8ad7192a71a04a1a364d1393f35',1,'vdk_EC::Transform']]],
+  ['freeactions_13',['freeActions',['../df/d80/classvdk__input_1_1ActionMap.html#ae1ac3bd2eaddc548970ced5c780a1b78',1,'vdk_input::ActionMap']]],
+  ['freephysicscene_14',['freePhysicScene',['../d4/dc8/group__Fisica.html#ga903943c34eb0589dcee278c821dbee7a',1,'vdk_physics::PhysicsManager']]],
+  ['freezemovement_15',['freezeMovement',['../d4/dc8/group__Fisica.html#gabd1ae9dd5074db89f157975efdc842e3',1,'vdk_physics::RigidBody']]],
+  ['freezerotation_16',['freezeRotation',['../d4/dc8/group__Fisica.html#ga3e9791d92f73f3e65a635cce2dd7c29d',1,'vdk_physics::RigidBody']]]
 ];
