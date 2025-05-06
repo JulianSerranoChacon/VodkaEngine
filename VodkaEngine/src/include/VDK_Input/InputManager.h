@@ -192,6 +192,15 @@ public:
      * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter 
      */
     VDK_API void bindFunctionToWindowsFocusGained(std::function<void()> func);
+
+    /**
+     * @brief Indica si la ventana tiene el foco
+     * @return true tiene foco, false no lo tiene
+     */
+    VDK_API inline bool isWindowFocused() { return _windowFocused; }
+
+    VDK_API inline void clearWindowEvents() { _focusGainedEvent.clear(); _focusLostEvent.clear(); };
+
 private:
 
 
@@ -263,9 +272,18 @@ private:
      */
     std::vector<std::function<void()>> _focusGainedEvent;
 
+    /**
+     * @brief Vector de acciones que se lanzaran cuando la ventana sea seleccionada
+     *
+     * Esta lista no se abstrae como accion ya que es un caso particular muy especifico
+     */
+    std::vector<std::function<void()>> _focusLostEvent;
+
     float _mouseSenese = 50.0;
 
     bool _mouseLocked = false;
+
+    bool _windowFocused;
 
     //CLASES FRIEND
 

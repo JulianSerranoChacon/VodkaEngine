@@ -121,11 +121,20 @@ void vdk_input::InputManager::update()
                 {
                     _currentWindow->manageWindowEv(ev.window);
                     
-                    if (ev.window.type == SDL_WINDOWEVENT_FOCUS_GAINED) {
+                    if (ev.window.event == SDL_WINDOWEVENT_FOCUS_GAINED) {
+                        _windowFocused = true;
                         for (auto func : _focusGainedEvent) {
                             func();
                         }
                     }
+
+                    if (ev.window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
+                        _windowFocused = false;
+                        for (auto func : _focusLostEvent) {
+                            func();
+                        }
+                    }
+
                 break;
                 }
                 break;
