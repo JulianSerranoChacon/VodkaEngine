@@ -157,10 +157,14 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a58f24e403bf7a60a4086eb78d28896d8"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a58f24e403bf7a60a4086eb78d28896d8">bindFunctionToWindowsFocusGained</a> (std::function&lt; void()&gt; func)</td></tr>
 <tr class="memdesc:a58f24e403bf7a60a4086eb78d28896d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vincula unas funcion void() para ejecutarse al ganar el foco de la ventana de juego.  <br /></td></tr>
 <tr class="separator:a58f24e403bf7a60a4086eb78d28896d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfa3583f4f7f9f7f9847ccbed87d4d90"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#adfa3583f4f7f9f7f9847ccbed87d4d90">bindFunctionToWindowsFocusLost</a> (std::function&lt; void()&gt; func)</td></tr>
+<tr class="memdesc:adfa3583f4f7f9f7f9847ccbed87d4d90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vincula unas funcion void() para ejecutarse al perder el foco de la ventana de juego.  <br /></td></tr>
+<tr class="separator:adfa3583f4f7f9f7f9847ccbed87d4d90"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a56fd9fbe8367237189bff52eb7b1b650"><td class="memItemLeft" align="right" valign="top">VDK_API bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a56fd9fbe8367237189bff52eb7b1b650">isWindowFocused</a> ()</td></tr>
 <tr class="memdesc:a56fd9fbe8367237189bff52eb7b1b650"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la ventana tiene el foco.  <br /></td></tr>
 <tr class="separator:a56fd9fbe8367237189bff52eb7b1b650"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1911bc02f04fc5a064aa503d0cf6984a"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d0a/classvdk__input_1_1InputManager.html#a1911bc02f04fc5a064aa503d0cf6984a">clearWindowEvents</a> ()</td></tr>
+<tr class="memdesc:a1911bc02f04fc5a064aa503d0cf6984a"><td class="mdescLeft">&#160;</td><td class="mdescRight">limpia los eventos de ventana  <br /></td></tr>
 <tr class="separator:a1911bc02f04fc5a064aa503d0cf6984a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
@@ -455,6 +459,27 @@ Métodos públicos estáticos</h2></td></tr>
 
 </div>
 </div>
+<a id="adfa3583f4f7f9f7f9847ccbed87d4d90" name="adfa3583f4f7f9f7f9847ccbed87d4d90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfa3583f4f7f9f7f9847ccbed87d4d90">&#9670;&#160;</a></span>bindFunctionToWindowsFocusLost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void bindFunctionToWindowsFocusLost </td>
+          <td>(</td>
+          <td class="paramtype">std::function&lt; void()&gt;&#160;</td>
+          <td class="paramname"><em>func</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Vincula unas funcion void() para ejecutarse al perder el foco de la ventana de juego. </p>
+<p>Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter </p>
+
+</div>
+</div>
 <a id="a1911bc02f04fc5a064aa503d0cf6984a" name="a1911bc02f04fc5a064aa503d0cf6984a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1911bc02f04fc5a064aa503d0cf6984a">&#9670;&#160;</a></span>clearWindowEvents()</h2>
 
@@ -477,6 +502,9 @@ Métodos públicos estáticos</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>limpia los eventos de ventana </p>
+<p>Esta funcion se llama previo a cerra el juego para evitar referencias a memoria invalida </p>
 
 </div>
 </div>

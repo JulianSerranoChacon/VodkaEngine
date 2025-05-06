@@ -30,11 +30,12 @@ var searchData=
   ['right_27',['right',['../d2/d00/structvdk__input_1_1Action_1_1KeyAxis.html#abae87f422e3790f1f57cfb0a47b4ccd4',1,'vdk_input::Action::KeyAxis::right()'],['../d0/d5b/classvdk__EC_1_1Transform.html#a0dda2dab767ee416051eb9b0e0ece090',1,'vdk_EC::Transform::right()']]],
   ['right_5fstick_28',['RIGHT_STICK',['../df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5da9db352d269e5eb7d00365ab2f6e985b3',1,'vdk_input::ActionMap']]],
   ['righttoleft_29',['RIGHTTOLEFT',['../db/d6e/namespacevdk__UI.html#aa268a41a13430b18e933ed40207178d0af576a4db6ef85e022ddf36d906e2e02d',1,'vdk_UI']]],
-  ['rigidbody_30',['rigidBody',['../de/df5/structvdk__physics_1_1Collision.html#adcbd2725bb55351e15ced3affab8532d',1,'vdk_physics::Collision']]],
-  ['rigidbody_31',['RigidBody',['../d4/dc8/group__Fisica.html#ga36274a8235a13285aa368da1e937d8aa',1,'vdk_physics::RigidBody::RigidBody(const RigidBody &amp;other)=default'],['../d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7',1,'vdk_physics::RigidBody::RigidBody()'],['../d9/da3/classvdk__physics_1_1RigidBody.html',1,'RigidBody']]],
-  ['rigidbodytype_32',['RigidBodyType',['../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585',1,'vdk_physics']]],
-  ['rigt_5ftrilgger_33',['RIGT_TRILGGER',['../df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5da9b2340fd4ab54eb21a843b33f57b28c0',1,'vdk_input::ActionMap']]],
-  ['rotate_34',['rotate',['../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a',1,'vdk_Utils::Vektor3']]],
-  ['rotatearound_35',['rotateAround',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515',1,'vdk_Utils::Vektor3']]],
-  ['rotation_36',['rotation',['../db/ddb/structvdk__basic__components_1_1Keyframe.html#a2f6ca08003be622dc85d9ef3c182fe3e',1,'vdk_basic_components::Keyframe']]]
+  ['rigidbody_30',['RigidBody',['../d4/dc8/group__Fisica.html#ga36274a8235a13285aa368da1e937d8aa',1,'vdk_physics::RigidBody::RigidBody(const RigidBody &amp;other)=default'],['../d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7',1,'vdk_physics::RigidBody::RigidBody()']]],
+  ['rigidbody_31',['rigidBody',['../de/df5/structvdk__physics_1_1Collision.html#adcbd2725bb55351e15ced3affab8532d',1,'vdk_physics::Collision']]],
+  ['rigidbody_32',['RigidBody',['../d9/da3/classvdk__physics_1_1RigidBody.html',1,'vdk_physics']]],
+  ['rigidbodytype_33',['RigidBodyType',['../d4/dc8/group__Fisica.html#gafa062a6a839a5127af1ec7ba30ab4585',1,'vdk_physics']]],
+  ['rigt_5ftrilgger_34',['RIGT_TRILGGER',['../df/d80/classvdk__input_1_1ActionMap.html#aaa968f3167c57c605022e668b2be5a5da9b2340fd4ab54eb21a843b33f57b28c0',1,'vdk_input::ActionMap']]],
+  ['rotate_35',['rotate',['../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a',1,'vdk_Utils::Vektor3']]],
+  ['rotatearound_36',['rotateAround',['../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515',1,'vdk_Utils::Vektor3']]],
+  ['rotation_37',['rotation',['../db/ddb/structvdk__basic__components_1_1Keyframe.html#a2f6ca08003be622dc85d9ef3c182fe3e',1,'vdk_basic_components::Keyframe']]]
 ];
