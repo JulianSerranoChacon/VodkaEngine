@@ -62,6 +62,29 @@ enum class CollisonType {
     TRIGGER_EXIT 
 };
 
+/**
+ * @brief Forma en la que se aplicara la fuerza
+ */
+enum class ForceType {
+    /**
+     * @brief  parameter has unit of mass * length / time^2, i.e., a force
+     */
+    FORCE,
+    /**
+     * @brief parameter has unit of mass * length / time, i.e., force * time
+     */
+    IMPULSE,
+    /**
+     * @brief parameter has unit of length / time, i.e., the effect is mass independent: a velocity change.
+     */
+    VELOCITY_CHANGE,
+    /**
+     * @brief parameter has unit of length/ time^2, i.e., an acceleration. 
+     * It gets treated just like a force except the mass is not divided out before integration.
+     */
+    ACCELERATION
+};
+
 
 /**
  * @brief Datos para crear las mallas de colison

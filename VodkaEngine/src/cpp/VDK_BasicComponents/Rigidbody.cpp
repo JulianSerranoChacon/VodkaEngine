@@ -151,19 +151,19 @@ void vdk_physics::RigidBody::initSerializedFields(
 }
 
 
-void vdk_physics::RigidBody::addForce(vdk_Utils::Vektor3 force)
+void vdk_physics::RigidBody::addForce(vdk_Utils::Vektor3 force, vdk_physics::ForceType type )
 {
 	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
 	{
-		static_cast<physx::PxRigidDynamic*>(_mActor)->addForce( {force.getX(), force.getY(), force.getZ()}, physx::PxForceMode::eIMPULSE);
+		static_cast<physx::PxRigidDynamic*>(_mActor)->addForce( {force.getX(), force.getY(), force.getZ()}, static_cast<physx::PxForceMode::Enum>(type));
 	}
 }
 
-void  vdk_physics::RigidBody::addTorque(vdk_Utils::Vektor3 torque)
+void  vdk_physics::RigidBody::addTorque(vdk_Utils::Vektor3 torque, vdk_physics::ForceType type )
 {
 	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
 	{
-		static_cast<physx::PxRigidDynamic*>(_mActor)->addTorque({ torque.getX(), torque.getY(), torque.getZ() }, physx::PxForceMode::eIMPULSE);
+		static_cast<physx::PxRigidDynamic*>(_mActor)->addTorque({ torque.getX(), torque.getY(), torque.getZ() }, static_cast<physx::PxForceMode::Enum>(type) );
 	}
 }
 
@@ -284,5 +284,13 @@ void vdk_physics::RigidBody::onDestroy()
 {
 	if (_mActor) {
 		_mActor = nullptr;
+	}
+}
+
+void vdk_physics::RigidBody::setGravityEnabled(bool active)
+{
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
+	{
+		static_cast<physx::PxRigidDynamic*>(_mActor)->setActorFlag( physx::PxActorFlag::eDISABLE_GRAVITY, active );
 	}
 }

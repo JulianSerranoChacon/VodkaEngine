@@ -54,17 +54,11 @@ enum class RigidBodyType;
 VDK_API class RigidBody : public vdk_EC::Component
 {
 public:
-    //TODO: implementar constructor por copia, se usa en el instantiate, asi que debe
-    //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
     RigidBody(const RigidBody& other) = default;
 
     virtual Component* clone() const override {
         return new RigidBody(*this);
     }
-
-    //TODO: implementar onSceneChange, al igual que en el constructor por copia, se debe tener en cuenta 
-    //la gestion en la escena de los motores de tecnologia y si es necesario hacer una copia profunda y destruir la instancia original
-    //void onSceneChange(const vdk_EC::Scene* scene) override;
 
 
     RigidBody();
@@ -101,12 +95,12 @@ public:
      * @brief se llama cuando se quiere aplicar una fuerza en una direccion
      * si se quiere hacer constante la fuerza, hay que llamar al metodo en todo momento
      */
-    VDK_API void addForce(vdk_Utils::Vektor3 force); // Cambiar floats por un vector de tipo float
+    VDK_API void addForce(vdk_Utils::Vektor3 force,vdk_physics::ForceType type = vdk_physics::ForceType::IMPULSE);
 
     /**
      * @brief se llama cuando se quiere aplicar un esfuerzo de torsion al rigidBody en un eje
      */
-    VDK_API void addTorque(vdk_Utils::Vektor3 torque);
+    VDK_API void addTorque(vdk_Utils::Vektor3 torque, vdk_physics::ForceType type = vdk_physics::ForceType::IMPULSE );
 
     /**
      * @brief se llama cuando se quiere que el rigidBody se mueva en una direccion
@@ -163,6 +157,12 @@ public:
     VDK_API physx::PxRigidActor *getActor();
     
     void onDestroy() override;
+
+    /**
+     * @brief Gestiona si el objeto se vera afectado por la gravedad
+     * @param active 
+     */
+    void setGravityEnabled(bool active);
 
 private:
 
