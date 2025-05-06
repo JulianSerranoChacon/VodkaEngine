@@ -24,6 +24,7 @@ public:
      * @brief Elemento de UI que muestra un texto, no puede haber duplicidad de nombres
      * @param name Nombre del elemento
      * @param mssg Mensaje que muestra el elemento
+     * @param font Fuente que utiliza el texto (Por defecto es SerifCondensedItalic)
      * @return 
      */
     VDK_Label(std::string name, std::string mssg = "",std::string font = "SerifCondensedItalic");
@@ -39,7 +40,7 @@ public:
 
     /**
      * @brief Metodo que setea la fuente del label
-     * @param Font Fuente con la que se verá el texto del label
+     * @param Font Fuente con la que se verá el texto del label (Por defecto es SerifCondensedItalic)
      * @return 
      */
     VDK_API void setFont(std::string font);

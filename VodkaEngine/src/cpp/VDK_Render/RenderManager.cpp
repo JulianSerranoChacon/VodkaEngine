@@ -172,6 +172,10 @@ void RenderManager::initRender()
 	{
 		if (_overlaySystem != nullptr)
 		{
+			if (_sceneManager != nullptr)
+			{
+				_sceneManager->removeRenderQueueListener(_overlaySystem);
+			}
 			delete _overlaySystem;
 			_overlaySystem = nullptr;
 		}
@@ -278,5 +282,12 @@ VDK_API void RenderManager::deleteOgreOverlay()
 
 VDK_API void RenderManager::setAmbientLight(vdk_Utils::Vektor3 v) {
 	_sceneManager->setAmbientLight(Ogre::ColourValue(v.getX(), v.getY(), v.getZ()));
+}
+VDK_API void RenderManager::setSkyPlane(const std::string& text)
+{
+	Ogre::Plane plane;
+	plane.d = 5000;
+	plane.normal = Ogre::Vector3::NEGATIVE_UNIT_Y;
+	_sceneManager->setSkyPlane(true, plane, text, 1500, 50, true, 1.5, 50, 50);
 }
 } // namespace vdk_render

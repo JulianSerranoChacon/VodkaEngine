@@ -66,7 +66,7 @@ namespace vdk_basic_components
 		* @brief Metodo para cambiar la fuente de las letras del texto del boton
 		* @param font Nombre de la fuente
 		*/
-		void changeFont(std::string font);
+		void setFont(std::string font);
 
 		/**
 		* @brief Registra un callback dentro del boton

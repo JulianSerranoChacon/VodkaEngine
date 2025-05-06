@@ -47,7 +47,7 @@ void vdk_basic_components::ButtonComponent::changeText(std::string txt)
 	_text = txt;	
 }
 
-void vdk_basic_components::ButtonComponent::changeFont(std::string font)
+void vdk_basic_components::ButtonComponent::setFont(std::string font)
 {
 	_font = font;
 	_button->getText()->setFont(font);
@@ -83,6 +83,9 @@ void vdk_basic_components::ButtonComponent::awake()
 	_button->setMaterialName(_material);
 	_button->setPosition(_posX,_posY);
 	_button->setDimensions(_width, _height);
+
+	setFont(_font);
+	//_button->CenterText();
 
 	bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
 }
