@@ -7,6 +7,7 @@ var classvdk__input_1_1InputManager =
     [ "bindAction", "da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271", null ],
     [ "bindAction", "da/d0a/classvdk__input_1_1InputManager.html#aa0ffda62001a5f9b18a9ba988b5a08fb", null ],
     [ "bindActionToFunc", "da/d0a/classvdk__input_1_1InputManager.html#a4f92f40e4e3fbd39b1d0a79210a7bde3", null ],
+    [ "bindFunctionToWindowsFocusGained", "da/d0a/classvdk__input_1_1InputManager.html#a58f24e403bf7a60a4086eb78d28896d8", null ],
     [ "getInstance", "da/d0a/classvdk__input_1_1InputManager.html#aaca81bb89a566c857472822060188ae2", null ],
     [ "getMouseSense", "da/d0a/classvdk__input_1_1InputManager.html#af729c61c6ccf0df14a2feb87ba8ebdbb", null ],
     [ "getQuit", "da/d0a/classvdk__input_1_1InputManager.html#a09c6333fd293240b2a7b6d556c4e1d7a", null ],
