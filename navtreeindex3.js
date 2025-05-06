@@ -1,6 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"de/d2d/structvdk__render_1_1WindowInfo.html#ac30fed21fe991cc8475ce543929f8b72":[5,0,6,2,1],
 "de/d2d/structvdk__render_1_1WindowInfo.html#ad12fc34ce789bce6c8a05d8a17138534":[5,0,6,2,0],
 "de/df5/structvdk__physics_1_1Collision.html":[5,0,5,1],
 "de/df5/structvdk__physics_1_1Collision.html#a282762b56c3d93488659ca5600e2e5cb":[5,0,5,1,4],

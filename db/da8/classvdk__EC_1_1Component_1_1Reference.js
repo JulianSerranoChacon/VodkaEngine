@@ -1,6 +1,5 @@
 var classvdk__EC_1_1Component_1_1Reference =
 [
-    [ "ArgType", "db/da8/classvdk__EC_1_1Component_1_1Reference.html#a5ecd4367c65b6902a3817df30150ca5e", null ],
     [ "Reference", "db/da8/classvdk__EC_1_1Component_1_1Reference.html#a49acb3f6a0a7144f3076e4db57f222c3", null ],
     [ "Reference", "db/da8/classvdk__EC_1_1Component_1_1Reference.html#ae466ebc67999a7792d9de3cb6bbc9c6c", null ],
     [ "get", "db/da8/classvdk__EC_1_1Component_1_1Reference.html#aed182ab5a4742a6fc2f9fe79773c12e1", null ],
