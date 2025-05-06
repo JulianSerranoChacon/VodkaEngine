@@ -32,7 +32,7 @@ void vdk_basic_components::TextComponent::changeSize(float width, float height)
 	_height = height;
 }
 
-void vdk_basic_components::TextComponent::changeFont(std::string font)
+void vdk_basic_components::TextComponent::setFont(std::string font)
 {
 	_font = font;
 	_label->setFont(_font);
