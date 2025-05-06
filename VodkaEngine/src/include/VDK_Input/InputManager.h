@@ -194,11 +194,23 @@ public:
     VDK_API void bindFunctionToWindowsFocusGained(std::function<void()> func);
 
     /**
+    * @brief Vincula unas funcion void() para ejecutarse al perder el foco de la ventana de juego
+    *
+    * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter
+    */
+    VDK_API void bindFunctionToWindowsFocusLost(std::function<void()> func);
+
+    /**
      * @brief Indica si la ventana tiene el foco
      * @return true tiene foco, false no lo tiene
      */
     VDK_API inline bool isWindowFocused() { return _windowFocused; }
 
+    /**
+     * @brief limpia los eventos de ventana
+     *  
+     * Esta funcion se llama previo a cerra el juego para evitar referencias a memoria invalida
+     */
     VDK_API inline void clearWindowEvents() { _focusGainedEvent.clear(); _focusLostEvent.clear(); };
 
 private:

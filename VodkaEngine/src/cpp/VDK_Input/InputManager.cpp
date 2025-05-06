@@ -174,6 +174,11 @@ VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusGained(std::func
     _focusGainedEvent.push_back(func);
 }
 
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusLost(std::function<void()> func)
+{
+    _focusLostEvent.push_back(func);
+}
+
 bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
