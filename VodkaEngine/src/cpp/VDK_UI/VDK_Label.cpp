@@ -26,6 +26,7 @@ VDK_API void VDK_Label::setMssg(std::string mssg)
 
 VDK_API void VDK_Label::setFont(std::string font)
 {
+    if (font == "") font = "SerifCondensedItalic";
     static_cast<Ogre::TextAreaOverlayElement *>(elem)->setFontName(font);
 }
 } // namespace vdk_UI
