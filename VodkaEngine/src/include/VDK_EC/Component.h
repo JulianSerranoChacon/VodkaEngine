@@ -251,15 +251,6 @@ public:
 			return _ptr;
 		}
 
-		//condicional para cambiar el tipo del argumento, para evitar que una referencia normal haga referencia a un prefab
-		//asi solo las referencias const pueden hacer referencia un prefab
-		using ArgType = typename std::conditional<
-			std::is_const<T>::value,
-			const VDK_Object*,
-			VDK_Object*
-		>::type;
-
-
 		virtual void setVDK_Object(VDK_Object* object) override {
 
 			_ptr = dynamic_cast<T*>(object);

@@ -611,7 +611,9 @@ Scene* Scene::_instantiateScene = nullptr;
 		std::unordered_map<uid_t, uid_t>& copiedObjectsList,
 		std::unordered_map<uid_t,VDK_Object*>& newObjectsList, 
 		std::vector<Component*>& newComponentsList) {
-		
+		 
+
+		assert(original != nullptr, "no se puede instanciar un GameObject que sea nullptr");
 
 		//copiar el GameObject
 		GameObject* copy = new GameObject(*original);
