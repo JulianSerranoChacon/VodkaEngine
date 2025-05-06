@@ -221,15 +221,26 @@ private:
 #pragma endregion
 
 
-	/**
-	* @brief se encarga de cambiar objetos de escenas, eliminar escenas activas y activar escenas nuevas
-	* 
-	* El orden de ejecucion es:
-	* 1. se cambian los objetos de escenas
-	* 2. se eliminan las escenas que estaban marcadas para eliminar
-	* 3. se activan (agregan al bucle de ejecucion), las escenas nuevas
-	*/
-	void refreshScenes();
+
+	void refreshDeleteGameObjects();
+
+	void refreshAddComponents();
+
+	void refreshDeleteComponents();
+
+	void refreshChangeEnableState();
+
+	void refreshChangeSceneObjects();
+
+	void refreshDeleteScenes();
+
+	void refreshAddScenes();	
+
+	void refreshRestartScenes();
+
+
+
+
 
 
 
