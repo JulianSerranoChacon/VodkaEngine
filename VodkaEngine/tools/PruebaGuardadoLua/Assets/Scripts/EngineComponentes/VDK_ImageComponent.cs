@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class VDK_ImageComponent : ComponentBase
 {
-    [Header("Posición X de la imagen")]
-    [Tooltip("Posición X de la imagen")]
+    [Header("Posicion X de la imagen")]
+    [Tooltip("Posicion X de la imagen")]
     public float posX = 0;
 
     [Header("Posición Y de la imagen")]

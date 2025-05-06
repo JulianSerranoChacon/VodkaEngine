@@ -85,6 +85,7 @@ void vdk_basic_components::ButtonComponent::awake()
 	_button->setDimensions(_width, _height);
 
 	setFont(_font);
+	//_button->CenterText();
 
 	bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
 }
