@@ -159,6 +159,12 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a44137bb65de2396875934e48a6ee5099"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a44137bb65de2396875934e48a6ee5099">update</a> () override</td></tr>
 <tr class="memdesc:a44137bb65de2396875934e48a6ee5099"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama todos los frames  <br /></td></tr>
 <tr class="separator:a44137bb65de2396875934e48a6ee5099"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2992e4007d8d98088d435881998a51b6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a2992e4007d8d98088d435881998a51b6">onEnable</a> () override</td></tr>
+<tr class="memdesc:a2992e4007d8d98088d435881998a51b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra)  <br /></td></tr>
+<tr class="separator:a2992e4007d8d98088d435881998a51b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af041e206014834233cfef8eaa793530b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#af041e206014834233cfef8eaa793530b">onDisable</a> () override</td></tr>
+<tr class="memdesc:af041e206014834233cfef8eaa793530b"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra)  <br /></td></tr>
+<tr class="separator:af041e206014834233cfef8eaa793530b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed1db928b427056b0ce4b3c51a0df3b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#aed1db928b427056b0ce4b3c51a0df3b1">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a> &gt; const &amp;map) override</td></tr>
 <tr class="memdesc:aed1db928b427056b0ce4b3c51a0df3b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
 <tr class="separator:aed1db928b427056b0ce4b3c51a0df3b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -663,6 +669,66 @@ Otros miembros heredados</h2></td></tr>
 </dl>
 
 <p>Reimplementado de <a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a649fa8e5aeb73f8905fbd0229877251b">Serializable</a>.</p>
+
+</div>
+</div>
+<a id="af041e206014834233cfef8eaa793530b" name="af041e206014834233cfef8eaa793530b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af041e206014834233cfef8eaa793530b">&#9670;&#160;</a></span>onDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onDisable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra) </p>
+<p>si el componente no se crea activo, NO se llama al inicio se llama antes de onDestroy , cuando se destruye el objeto </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff">Component</a>.</p>
+
+</div>
+</div>
+<a id="a2992e4007d8d98088d435881998a51b6" name="a2992e4007d8d98088d435881998a51b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2992e4007d8d98088d435881998a51b6">&#9670;&#160;</a></span>onEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onEnable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama cuando el componente pasa a la lista de componentes que se ejecutan (las veces que ocurra) </p>
+<p>si el componente se crea activo, se llama despues de el start </p>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a616aeb5609f6ccb64a9527e0a1147ef1">Component</a>.</p>
 
 </div>
 </div>

@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a44310624042c1e085c2b81c39a6947bf":[5,0,7,1,0],
+"d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a7441ef0865bcb3db9b8064dd7375c1ea":[5,0,7,1,1],
 "d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a96eff8420fb9ee1b4c5d5f1bcace116d":[5,0,7,1,2],
 "d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a9b45b3e13bd9167aab02e17e08916231":[5,0,7,1,3],
 "d9/d2f/structvdk__basic__components_1_1RGBColor.html":[5,0,0,9],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "de/d11/classChangeSceneTest.html#a48bfa85a32e87956caea3cee9b9e9ad0":[5,0,11,0],
 "de/d11/classChangeSceneTest.html#a576175f76e03f3500424c9cf5e319bf4":[5,0,11,2],
 "de/d11/classChangeSceneTest.html#abe26e9ad87be2adf4e04c7bb99933df4":[5,0,11,1],
-"de/d11/classChangeSceneTest.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,11,4],
-"de/d11/classChangeSceneTest.html#af041e206014834233cfef8eaa793530b":[5,0,11,5],
-"de/d11/classChangeSceneTest.html#afe0c348f02ad49f8cf0df0916143a427":[5,0,11,3]
+"de/d11/classChangeSceneTest.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,11,4]
 };

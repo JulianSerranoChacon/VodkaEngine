@@ -13,6 +13,8 @@ var classvdk__basic__components_1_1ButtonComponent =
     [ "getIsHover", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a7eb4be547d88d18381f308d786e1b504", null ],
     [ "getIsPressed", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#add59e3af675f5abf79c5287eca888a4b", null ],
     [ "initSerializedFields", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#aed1db928b427056b0ce4b3c51a0df3b1", null ],
+    [ "onDisable", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#af041e206014834233cfef8eaa793530b", null ],
+    [ "onEnable", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a2992e4007d8d98088d435881998a51b6", null ],
     [ "registerOnClickEnterCallback", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a0686ed85c2e97f83d618202831759d03", null ],
     [ "registerOnClickExitCallback", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#ac7e901b2dd9ce5a46b0d20adc25ec782", null ],
     [ "setFont", "d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a66604df25cdeace2aef0b71012a3cf36", null ],
