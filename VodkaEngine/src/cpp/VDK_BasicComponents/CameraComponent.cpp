@@ -55,8 +55,13 @@ void CameraComponent::initSerializedFields(
     try {
        
         auto iterator = map.find("nearClipDistance");
-        if (iterator != map.end() && iterator->second.getCastedBasicValue<float>() > 0)
+        if (iterator != map.end() && iterator->second.getCastedBasicValue<float>() > 0) {
 			nearCliptDistance = iterator->second.getCastedBasicValue<float>();
+            assert( nearCliptDistance >= 0.0 && "No se permiten valores de frustrum negativos" );
+            if (nearCliptDistance < 0.0) {
+                throw vdk_Utils::VdkException( "No se permiten valores de frustrum negativos" );
+            }
+        }
         else
         {
             vdk_debug::warning("Error creando camara, no hay valor de nearClipDistance. Usando valor predeterminado (0.5).");
@@ -65,7 +70,13 @@ void CameraComponent::initSerializedFields(
 
         iterator = map.find("farClipDistance");
         if (iterator != map.end())
+        { 
 			farClipDistance = iterator->second.getCastedBasicValue<float>();
+            assert( farClipDistance >= 0.0 && "No se permiten valores de frustrum negativos" );
+            if (farClipDistance < 0.0) {
+                throw vdk_Utils::VdkException( "No se permiten valores de frustrum negativos" );
+            }
+        }
         else
         {
             vdk_debug::warning("Error creando camara, no hay valor de farClipDistance. Usando valor predeterminado (1000).");
@@ -81,7 +92,15 @@ void CameraComponent::initSerializedFields(
             fieldOfView = 60;
         }
 
-        //backgroundColor = getVektor3(map, "backgroundColor"); tendrá q hacerse en un futuro
+        try
+        {
+            backgroundColor = getVektor3(map, "backgroundColor"); 
+        }
+        catch (...)
+        {
+            vdk_debug::warning("Error creando camara, no hay valor de color de fondo. Usando valor predeterminado (azul claro).");
+            backgroundColor = vdk_Utils::Vektor3(0.4, 0.4, 0.8);
+        }
 
         
     }
@@ -109,8 +128,7 @@ void CameraComponent::awake()
         _camSceneNode->attachObject(_cam);
 
         _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
-        //_viewport->setBackgroundColour(Ogre::ColourValue(backgroundColor.getX(), backgroundColor.getY(), backgroundColor.getZ()));
-        _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
+        _viewport->setBackgroundColour(Ogre::ColourValue(backgroundColor.getX(), backgroundColor.getY(), backgroundColor.getZ()));
 
 
         _transform = getGameObject()->getComponent<vdk_EC::Transform>();
