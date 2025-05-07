@@ -433,6 +433,9 @@ void EngineCore::freeScenes()
 	for (auto& it : _toDesactiveScenes)
 	{
 		auto e = it.second;
+		auto ae = _activeScenes.find(it.second->getName().value());
+		if (ae != _activeScenes.end())
+			_activeScenes.erase(ae);
 
 		log("deleting scene" + e->_name.value());
 		delete e;
