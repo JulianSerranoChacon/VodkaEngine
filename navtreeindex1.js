@@ -1,11 +1,12 @@
 var NAVTREEINDEX1 =
 {
+"d4/dc8/group__Fisica.html#ga845a3d47d1b962207cea4ccba22207aa":[3,0,111],
 "d4/dc8/group__Fisica.html#ga8e6226c5ae0b7df0a84c6292ad381fa5":[3,0,59],
 "d4/dc8/group__Fisica.html#ga8e6ba91d95ee37e70eb80047bcd95903":[3,0,14],
 "d4/dc8/group__Fisica.html#ga903943c34eb0589dcee278c821dbee7a":[3,0,36],
 "d4/dc8/group__Fisica.html#ga9097c6b3abc5c4ef81d6c8de38696276":[3,0,70],
-"d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a":[3,0,90],
 "d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a":[3,0,89],
+"d4/dc8/group__Fisica.html#ga92b49dce0dc5578b9d07967201b7f24a":[3,0,90],
 "d4/dc8/group__Fisica.html#ga95e80cebe907d31d729b53a2a29ece34":[3,0,67],
 "d4/dc8/group__Fisica.html#ga9608c71331c3b6ae5d65aba9f87c5821":[3,0,58],
 "d4/dc8/group__Fisica.html#ga9ce8c579b12b013e453d4054fe9e7563":[3,0,86],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#aa3a7125e4ec95c90b448babec57253f2":[5,0,0,10,6],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0":[5,0,0,10,7],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#abfbafd7172a97b605f8ce22901deccfa":[5,0,0,10,5],
-"d8/db8/classvdk__basic__components_1_1SliderComponent.html#ae101f3cd36cb4f712779fd734c99cac4":[5,0,0,10,0],
-"d8/db8/classvdk__basic__components_1_1SliderComponent.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,0,10,8]
+"d8/db8/classvdk__basic__components_1_1SliderComponent.html#ae101f3cd36cb4f712779fd734c99cac4":[5,0,0,10,0]
 };

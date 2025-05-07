@@ -8,6 +8,7 @@ var classvdk__basic__components_1_1TextComponent =
     [ "changeText", "d2/d33/classvdk__basic__components_1_1TextComponent.html#ac46651d80cbbb0b8639823324cf363ef", null ],
     [ "clone", "d2/d33/classvdk__basic__components_1_1TextComponent.html#aff7dc687364e9cef8e89e24f45a9190a", null ],
     [ "initSerializedFields", "d2/d33/classvdk__basic__components_1_1TextComponent.html#aed1db928b427056b0ce4b3c51a0df3b1", null ],
+    [ "onDestroy", "d2/d33/classvdk__basic__components_1_1TextComponent.html#aee7be93617a6078496df31830d454990", null ],
     [ "setFont", "d2/d33/classvdk__basic__components_1_1TextComponent.html#a66604df25cdeace2aef0b71012a3cf36", null ],
     [ "update", "d2/d33/classvdk__basic__components_1_1TextComponent.html#a44137bb65de2396875934e48a6ee5099", null ]
 ];

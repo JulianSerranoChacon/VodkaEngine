@@ -138,6 +138,9 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a44137bb65de2396875934e48a6ee5099"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d33/classvdk__basic__components_1_1TextComponent.html#a44137bb65de2396875934e48a6ee5099">update</a> () override</td></tr>
 <tr class="memdesc:a44137bb65de2396875934e48a6ee5099"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama todos los frames  <br /></td></tr>
 <tr class="separator:a44137bb65de2396875934e48a6ee5099"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee7be93617a6078496df31830d454990"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d33/classvdk__basic__components_1_1TextComponent.html#aee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
+<tr class="memdesc:aee7be93617a6078496df31830d454990"><td class="mdescLeft">&#160;</td><td class="mdescRight">se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen  <br /></td></tr>
+<tr class="separator:aee7be93617a6078496df31830d454990"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed1db928b427056b0ce4b3c51a0df3b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d33/classvdk__basic__components_1_1TextComponent.html#aed1db928b427056b0ce4b3c51a0df3b1">initSerializedFields</a> (std::unordered_map&lt; std::string, <a class="el" href="../../db/dd4/classvdk__EC_1_1SerializedObject.html">vdk_EC::SerializedObject</a> &gt; const &amp;map) override</td></tr>
 <tr class="memdesc:aed1db928b427056b0ce4b3c51a0df3b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo que inicializa todos los campos serializados  <br /></td></tr>
 <tr class="separator:aed1db928b427056b0ce4b3c51a0df3b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -506,6 +509,37 @@ Otros miembros heredados</h2></td></tr>
 </dl>
 
 <p>Reimplementado de <a class="el" href="../../d7/d94/classvdk__EC_1_1Serializable.html#a649fa8e5aeb73f8905fbd0229877251b">Serializable</a>.</p>
+
+</div>
+</div>
+<a id="aee7be93617a6078496df31830d454990" name="aee7be93617a6078496df31830d454990"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee7be93617a6078496df31830d454990">&#9670;&#160;</a></span>onDestroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onDestroy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruye el objeto o escena a la que pertenecen </p>
+<p>se llama despues de onDisable en la llamada a Destroy</p>
+<dl class="section note"><dt>Nota</dt><dd>no se recomienda llamar a <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a0df3c52dc119b50ba73b9a92cb8adb1c" title="instancia una copia de un objeto , copiando todos sus componentes y toda su jerarquia">instantiate()</a> en este metodo , ya que puede tener un comportamiento inesperado a la hora de destruir las escenas. Los objetos que se instancien en el <a class="el" href="../../d2/d33/classvdk__basic__components_1_1TextComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> que es llamado al destruir una escena, seran creados por el motor, y se llamara a su awake/start/enable , pero no se llamara a su <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni a <a class="el" href="../../d2/d33/classvdk__basic__components_1_1TextComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, lo cual puede provocar memory leaks si el usuario usaba esos metodos para borrar recursos. Como norma general, mejor no instanciar objetos en <a class="el" href="../../d2/d33/classvdk__basic__components_1_1TextComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a>, pero si es estrictamente necesario, instanciar objetos que no dependan de llamar a su propio <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#aa1c0098ca337cc923ebf5b97e4ecbaff" title="se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...">onDisable()</a> ni <a class="el" href="../../d2/d33/classvdk__basic__components_1_1TextComponent.html#aee7be93617a6078496df31830d454990" title="se llama cuando se destruye el componente, puede ocurrir al usar remove component o cuando se destruy...">onDestroy()</a> para liberar memoria </dd></dl>
+
+<p>Reimplementado de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html#a1c6897bccca4a6d764008fe3b36b25ff">Component</a>.</p>
 
 </div>
 </div>
