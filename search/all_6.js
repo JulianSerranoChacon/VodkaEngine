@@ -24,7 +24,7 @@ var searchData=
   ['getishover_21',['getIsHover',['../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#a7eb4be547d88d18381f308d786e1b504',1,'vdk_basic_components::ButtonComponent']]],
   ['getispressed_22',['getIsPressed',['../d7/d88/classvdk__basic__components_1_1ButtonComponent.html#add59e3af675f5abf79c5287eca888a4b',1,'vdk_basic_components::ButtonComponent']]],
   ['getkaternion_23',['getKaternion',['../d7/d94/classvdk__EC_1_1Serializable.html#af13cc51ca7fe2a7f53cd6110c7f6ac42',1,'vdk_EC::Serializable']]],
-  ['getlayer_24',['getLayer',['../d4/dc8/group__Fisica.html#ga5b4df54b0e268839998175628116d79d',1,'vdk_physics::Collider']]],
+  ['getlayer_24',['getLayer',['../d4/dc8/group__Fisica.html#gaff7290c14eddd7593e561104251d55b5',1,'vdk_physics::Collider']]],
   ['getlayermask_25',['getLayerMask',['../d4/dc8/group__Fisica.html#ga36e482781e6318762ae39ce6eb599e05',1,'vdk_physics::PhysicsManager']]],
   ['getleft_26',['getLeft',['../d3/d5a/classvdk__UI_1_1VDK__UIElement.html#a61267a622348ee5e1f3f796d4be2a003',1,'vdk_UI::VDK_UIElement']]],
   ['getlocation_27',['getLocation',['../d6/d47/classvdk__Utils_1_1VdkException.html#a370c9a31b0facc0c2100e66365231477',1,'vdk_Utils::VdkException']]],
