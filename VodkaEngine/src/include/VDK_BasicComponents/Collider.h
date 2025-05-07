@@ -144,7 +144,7 @@ public:
     /**
      * @brief Metodo que devuelve el numero de capa en la que esta el objeto
      */
-    VDK_API int getLayer();
+    inline VDK_API int getLayer() { return _mLayer; }
 private:
 
     void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger, int collisionLayer);

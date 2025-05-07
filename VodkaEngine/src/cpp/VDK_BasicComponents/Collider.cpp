@@ -271,8 +271,3 @@ VDK_API void vdk_physics::Collider::onEnable()
 	}
 }
 
-int vdk_physics::Collider::getLayer()
-{
-	return (int)_mActor->userData;
-}
-
