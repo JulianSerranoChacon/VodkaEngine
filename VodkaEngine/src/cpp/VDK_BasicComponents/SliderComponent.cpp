@@ -86,6 +86,13 @@ void vdk_basic_components::SliderComponent::update()
 	_slider->updateValue(_value);
 }
 
+void vdk_basic_components::SliderComponent::onDestroy()
+{
+	if (_slider != nullptr) {
+		delete _slider;
+	}
+}
+
 void vdk_basic_components::SliderComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
 	try
