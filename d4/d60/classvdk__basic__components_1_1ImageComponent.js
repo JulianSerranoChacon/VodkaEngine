@@ -6,7 +6,7 @@ var classvdk__basic__components_1_1ImageComponent =
     [ "changeMaterial", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#a956db6d6bcf9f91f526f556f0c788276", null ],
     [ "changePos", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#abfbafd7172a97b605f8ce22901deccfa", null ],
     [ "changeSize", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#aa3a7125e4ec95c90b448babec57253f2", null ],
-    [ "clone", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0", null ],
+    [ "clone", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#aff7dc687364e9cef8e89e24f45a9190a", null ],
     [ "initSerializedFields", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#aed1db928b427056b0ce4b3c51a0df3b1", null ],
     [ "update", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#a44137bb65de2396875934e48a6ee5099", null ]
 ];
