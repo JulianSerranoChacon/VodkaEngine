@@ -47,10 +47,8 @@ void vdk_input::InputManager::init(vdk_render::Window *win)
         vdk_debug::log( "Modulo de input inicializado" );
 
         // Para los botones de UI
-        _instance->addAction(vdk_input::Action::eActionType::AXIS, "UIMouseButton");
-        _instance->bindAction("UIMouseButton");
-        _instance->bindAction(SDL_CONTROLLER_AXIS_RIGHTX, "UIMouseButton");
-        _instance->bindAction(SDL_CONTROLLER_AXIS_RIGHTY, "UIMouseButton");
+        _instance->addAction(vdk_input::Action::eActionType::BUTTON, "UIMouseButton");
+        _instance->bindAction(0,"UIMouseButton");
     }
 }
 
