@@ -4,9 +4,7 @@
 #define TRANSFORM_H
 
 #include "Component.h"
-#include "Defs.h"
 
-#include <vector> //podemos cambiarlo por otra cosa, pero por ahora eso
 #include <list>
 
 #include "../VDK_Utils/Vektor.h"

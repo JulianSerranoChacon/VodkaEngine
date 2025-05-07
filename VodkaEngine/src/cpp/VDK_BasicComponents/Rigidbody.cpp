@@ -1,17 +1,14 @@
 #include "RigidBody.h"
 #include <cassert>
 
-#include <PxPhysics.h>
 #include <PxRigidActor.h>
 #include <extensions/PxRigidBodyExt.h>
-#include <PxRigidStatic.h>
 #include <PxRigidDynamic.h>
 #include <PxScene.h>
 
 #include "VDK_Physics/PhysicsManager.h"
 #include "Collider.h"
 #include "VDK_Debug/DebugMain.h"
-#include "Vektor.h"
 #include "VDK_Utils/VdkException.h"
 
 vdk_physics::RigidBody::RigidBody() : Component()

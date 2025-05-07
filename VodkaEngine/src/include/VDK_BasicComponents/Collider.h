@@ -5,13 +5,9 @@
 // incluir macros de exportacion/importacion
 #include <PxSimulationEventCallback.h>
 
-//#include "Katernion.h"
-
 #include "VDK_EC/Scene.h"
 #include "VDK_Physics/PhysicDefs.h"
 #include "Vektor.h"
-
-// #include "PxRigidBody.h"
 
 
 /** \addtogroup Fisica
@@ -40,41 +36,6 @@ class RigidBody;
 
 /**
  * @brief Encargado de informar de los contactos fisicos al resto de componentes en el GameObject al que este asociado
- * 
- * 
- * Ejemplo formato para LUA:
- * 
- * ``` LUA
- * className = "class vdk_physics::Collider",
- * isEnable = true,
- * id = ---,
- * initializationVariables = {
- *     trigger = {name = "isTrigger", value = false, type0 = "bool"},
- *     shape = {
- *         name = "shapeData", 
- *         value = { 
- *             {name = "type", value = 0, type0 = "int"},
- *             {name = "hx", value = 1, type0 = "float"},
- *             {name = "hy", value = 1, type0 = "float"},
- *             {name = "hz", value = 1, type0 = "float"}
- *         }, 
- *         type0 = "struct"
- *     },                        
- *     
- *     material ={
- *         name = "materialData", 
- *         value = { 
- *             {name = "staticFriction", value = 1, type0 = "float"},
- *             {name = "dynamicFriction", value = 1, type0 = "float"},
- *             {name = "restitution", value = 1, type0 = "float"}
- *         }, 
- *         type0 = "struct"
- *     },
- *     int = {name = "collisionLayer", value = 0, type0 = "int"} 
- * }
- * ```
- * 
- * El struct shape varia su formatdo dependiendo de que geometria represente (mirar ShapeData)
  **/
 class Collider : public vdk_EC::Component
 {

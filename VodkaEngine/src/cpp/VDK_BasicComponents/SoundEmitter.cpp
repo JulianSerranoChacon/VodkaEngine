@@ -1,11 +1,8 @@
 #include "SoundEmitter.h"
 
 #include "checkML.h"
-#include "VDK_Sound/SoundManager.h"
-#include "VDK_Sound/VDK_Channel.h"
 
 #include "VDK_EC/Scene.h"
-#include "VDK_EC/GameObject.h"
 
 #include <VDK_EC/Transform.h>
 #include <VdkException.h>

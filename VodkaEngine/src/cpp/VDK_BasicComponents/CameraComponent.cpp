@@ -9,10 +9,8 @@
 
 #include <VDK_EC/Scene.h>
 #include "VDK_Render/RenderManager.h"
-#include "VDK_Utils/Vektor.h"
 #include <VDK_EC/Transform.h>
 
-#include <iostream>
 #include <VdkException.h>
 #include "VDK_Debug/DebugMain.h"
 

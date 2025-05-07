@@ -1,7 +1,6 @@
 #include "ImageComponent.h"
 #include "../VDK_UI/UIManager.h"
 #include "../VDK_UI/VDK_Panel.h"
-#include <OgreOverlayContainer.h>
 #include <OgreOverlayElement.h>
 
 vdk_basic_components::ImageComponent::ImageComponent(const ImageComponent& other)

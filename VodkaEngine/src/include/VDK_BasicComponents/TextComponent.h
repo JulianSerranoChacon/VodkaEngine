@@ -9,8 +9,6 @@
 #endif
 
 #include "VDK_EC/Component.h"
-//#include "../VDK_UI/UIManager.h"
-//#include "../VDK_UI/VDK_Label.h"
 
 namespace vdk_UI {
 	class VDK_Label;

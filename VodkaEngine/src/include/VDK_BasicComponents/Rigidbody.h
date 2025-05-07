@@ -17,9 +17,6 @@
 *  @{
 */
 
-namespace vdk_Utils {
-    class Vektor3;
-}
 
 namespace physx {
     class PxRigidActor;
@@ -34,22 +31,6 @@ enum class RigidBodyType;
 
 /**
  * @brief Encargado de manipular el PxRigidActor del Collider
- *
- *
- * Ejemplo formato para LUA:
- *
- * ``` LUA
- * className = "class vdk_physics::RigidBody",
- * isEnable = true,
- * id = ---,
- * initializationVariables = {
- *      float = {name = "mass", value = 20.0, type0 = "float"},
- *      int = {name = "myBodyType", value = 0, type0 = "int"}, --0 es Dinamico, cualquier otro valor es Estatico
- *      canUseDamping = {name = "useDamping", value = true, type0 = "bool"},
- *      damping = {name = "damping", value = 0.05, type0 = "float"} --Valores no muy altos son aconsejados o la velocidad se corta abruptamente al usar addForce
- * }
- * ```
- *
  **/
 VDK_API class RigidBody : public vdk_EC::Component
 {

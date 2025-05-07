@@ -11,10 +11,7 @@
 #include "VDK_EC/Component.h"
 #include <functional>
 #include <list>
-//#include "../VDK_UI/UIManager.h"
-//#include "../VDK_UI/VDK_Button.h
 
-#include "../VDK_Input/Action.h"
 #include "../VDK_Input/InputManager.h"
 
 using CallbackClickeable = std::function<void(void)>;

@@ -1,8 +1,6 @@
 ﻿#include "RenderObject.h"
 #include "VDK_Render/RenderManager.h"
 
-#include <iostream>
-
 #include <OgreSceneNode.h>
 #include <OgreEntity.h>
 #include <OgreSceneManager.h>
@@ -11,10 +9,7 @@
 #include <OgreKeyFrame.h>
 #include <OgreMeshManager.h>
 
-#include <VDK_Utils/Vektor.h>
-#include <VDK_Utils/Katernion.h>
 #include <VDK_EC/Transform.h>
-
 
 #include <VDK_EC/Scene.h>
 #include<VDK_Utils/VDK_Time.h>

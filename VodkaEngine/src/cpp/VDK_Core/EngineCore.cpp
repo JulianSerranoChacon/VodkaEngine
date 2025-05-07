@@ -14,16 +14,13 @@
 #include <SDL_messagebox.h>
 
 #include "VDK_BasicComponents/Collider.h"
-#include "VDK_Physics/PhysicDefs.h"
 #include "VDK_Physics/PhysicsManager.h"
-#include  "VDK_Utils/VDK_Time.h"
+#include "VDK_Utils/VDK_Time.h"
 #include "VDK_Sound/SoundManager.h"
-#include <VDK_Utils/VDK_Time.h>
 #include "VDK_UI/UIManager.h"
 
 #include <VDK_Input/InputManager.h>
 #include <VDK_Render/RenderManager.h>
-
 
 #include "VDK_BasicComponents/BasicComponentsDefs.h"
 
@@ -32,7 +29,6 @@
 
 
 #include "VDK_Debug/DebugMain.h"
-#include "VDK_Sound/SoundManager.h"
 
 
 #include "VDK_Utils/VdkException.h"
@@ -42,8 +38,6 @@
 #include "VDK_EC/Scene.h"
 
 #include <VDK_EC/ComponentFactory.h>
-#include <VDK_EC/Scene.h>
-
 
 
 

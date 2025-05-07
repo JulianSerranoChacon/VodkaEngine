@@ -3,11 +3,8 @@
 #include <OgreLight.h>
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
-#include <iostream>
 
 #include "VDK_Debug/DebugMain.h"
-#include "VDK_Utils/Vektor.h"
-#include "VDK_Utils/Katernion.h"
 
 #include "VDK_EC/Scene.h"
 #include "VDK_EC/Transform.h"

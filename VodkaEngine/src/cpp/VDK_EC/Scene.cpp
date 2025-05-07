@@ -6,7 +6,6 @@
 #include "ComponentFactory.h"
 
 #include "Transform.h"
-#include <iostream>
 #include <assert.h>
 #include "VdkException.h"
 

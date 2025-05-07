@@ -1,12 +1,5 @@
 #include "Collider.h"
 
-#include <ctype.h>
-#include <list>
-#include <vector>
-
-#include <PxPhysicsAPI.h> //Se quitara despues, ahora es para ver si funciona
-#include <extensions/PxRigidBodyExt.h>
-
 #include <PxMaterial.h>
 #include <PxPhysics.h>
 #include <PxRigidActor.h>
@@ -14,12 +7,8 @@
 
 #include "vdk_Debug/DebugMain.h"
 #include "RigidBody.h"
-#include "VDK_EC/GameObject.h"
 #include "VDK_Physics/PhysicsManager.h"
-#include "Vektor.h"
 #include "Transform.h"
-#include "BasicComponentsDefs.h"
-#include "VDK_Physics/PhysicDefs.h"
 #include "VdkException.h"
 
 vdk_physics::Collider::Collider() : Component()

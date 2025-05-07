@@ -10,8 +10,6 @@
 #define OGRE_DEBUG_NS_BEGIN namespace DEBUG_BUILD_REQUIRED {
 #define OGRE_DEBUG_NS_END }
 
-#include <map>
-#include <string>
 
 namespace Ogre
 {
@@ -47,6 +45,7 @@ class SceneNode;
 class OverlaySystem;
 } // namespace Ogre
 
+#include <string>
 //#include <VDK_Utils/checkML.h>
 #include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>

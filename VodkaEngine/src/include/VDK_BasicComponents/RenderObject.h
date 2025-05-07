@@ -12,7 +12,6 @@
 #include <string>
 #include <unordered_map>
 #include "VDK_EC/Component.h"
-//#include "VDK_Utils/checkML.h"
 
 namespace Ogre
 {
@@ -33,11 +32,6 @@ namespace vdk_EC
 class Transform;
 }
 
-namespace vdk_Utils
-{
-class Vektor3;
-class Katernion;
-}
 
 namespace vdk_basic_components{
     /**

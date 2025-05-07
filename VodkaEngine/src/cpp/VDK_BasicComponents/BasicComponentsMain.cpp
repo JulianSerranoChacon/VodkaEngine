@@ -1,13 +1,10 @@
 #include "BasicComponentsMain.h"
 
-#include <iostream>
 #include "VDK_EC/ComponentFactory.h"
-#include "RigidBody.h"
-#include "Collider.h"
-#include <iostream>
 
-#include "VDK_GameTest/TestComponent.h"
 #include "VDK_EC/Transform.h"
+#include "VDK_BasicComponents/Collider.h"
+#include "VDK_BasicComponents/Rigidbody.h"
 #include "VDK_BasicComponents/RenderObject.h"
 #include "VDK_BasicComponents/CameraComponent.h"
 #include "VDK_BasicComponents/LightComponent.h"
@@ -17,8 +14,6 @@
 #include "VDK_BasicComponents/TextComponent.h"
 #include "VDK_BasicComponents/SoundEmitter.h"
 #include "VDK_BasicComponents/AudioListener.h"
-#include "VDK_Debug/DebugMain.h"
-#include "VDK_Input/InputManager.h"
 
 
 namespace vdk_basic_components

@@ -1,7 +1,6 @@
 #include "TextComponent.h"
 #include "../VDK_UI/UIManager.h"
 #include "../VDK_UI/VDK_Label.h"
-#include <OgreOverlayContainer.h>
 #include <OgreOverlayElement.h>
 
 vdk_basic_components::TextComponent::TextComponent(const TextComponent& other)
