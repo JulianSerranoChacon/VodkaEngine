@@ -132,6 +132,7 @@ void CameraComponent::awake()
 
 
         _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        assert(_transform != nullptr);
 	    Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getRelativePosition());
         _camSceneNode->setPosition(posVec);
 	    Ogre::Quaternion rotQuat = vdk_render::RenderManager::katernionToOgre(_transform->getRelativeRotation());
