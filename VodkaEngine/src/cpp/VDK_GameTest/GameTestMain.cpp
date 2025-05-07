@@ -52,6 +52,11 @@ void registerComponents()
     input->addAction(vdk_input::Action::eActionType::BUTTON, "Esc");
     input->bindAction(SDL_SCANCODE_ESCAPE, "Esc");
 
+    // Para los botones de UI
+    input->addAction(vdk_input::Action::eActionType::AXIS, "UIMouseButton");
+    input->bindAction("UIMouseButton");
+    input->bindAction(SDL_CONTROLLER_AXIS_RIGHTX, "UIMouseButton");
+    input->bindAction(SDL_CONTROLLER_AXIS_RIGHTY, "UIMouseButton");    
 
     //cambiar de escena
     input->addAction(vdk_input::Action::eActionType::BUTTON, "ChangeScene");
