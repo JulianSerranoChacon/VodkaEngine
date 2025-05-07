@@ -63,7 +63,7 @@ namespace vdk_basic_components
 
 		//void onDisable() override;
 
-		//void onDestroy() override;
+		void onDestroy() override;
 
 		void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
 	private:
@@ -80,6 +80,7 @@ namespace vdk_basic_components
 
 		vdk_UI::UIManager* _uiManager;
 		vdk_UI::VDK_Label* _label;
+		vdk_UI::VDK_Panel* _panel;
 	};
 }
 #endif

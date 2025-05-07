@@ -2,6 +2,7 @@
 #include "../VDK_UI/UIManager.h"
 #include "../VDK_UI/VDK_Label.h"
 #include <OgreOverlayElement.h>
+#include <../VDK_UI/VDK_Panel.h>
 
 vdk_basic_components::TextComponent::TextComponent(const TextComponent& other)
 {
@@ -23,12 +24,14 @@ void vdk_basic_components::TextComponent::changePos(float x, float y)
 {
 	_posX = x;
 	_posY = y;
+	_panel->setPosition(_posX, _posY);
 }
 
 void vdk_basic_components::TextComponent::changeSize(float width, float height)
 {
 	_width = width;
 	_height = height;
+	_panel->setDimensions(_width,_height);
 }
 
 void vdk_basic_components::TextComponent::setFont(std::string font)
@@ -57,6 +60,17 @@ void vdk_basic_components::TextComponent::update()
 {
 	_label->setPosition(_posX, _posY);
 	_label->setDimensions(_width, _height);
+}
+
+void vdk_basic_components::TextComponent::onDestroy()
+{
+	if(_panel != nullptr)
+		delete _panel;
+	_panel = nullptr;
+
+	if (_label != nullptr)
+		delete _label;
+	_label = nullptr;
 }
 
 void vdk_basic_components::TextComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
