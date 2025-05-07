@@ -224,7 +224,7 @@ void RenderObject::SetMaterial(std::string material)
 
 VDK_API void RenderObject::changeMesh(std::string mesh)
 {
-    if (Ogre::MeshManager::getSingleton().resourceExists(mesh))
+    if (Ogre::ResourceGroupManager::getSingleton().resourceExistsInAnyGroup(mesh))
     {
         Ogre::SceneManager* sM = _rdrManager->getSceneManager();
         _node->detachObject(_OgreEnt);
@@ -234,7 +234,10 @@ VDK_API void RenderObject::changeMesh(std::string mesh)
         _node->attachObject(_OgreEnt);
     }
     else
-        vdk_debug::warning("malla con nombre: " + mesh + " no encontrada para el cambio de malla");
+    {
+            vdk_debug::warning("malla con nombre: " + mesh + " no encontrada para el cambio de malla");
+    }
+        
     
 
 }
