@@ -152,7 +152,7 @@ void RenderObject::onEnable()
 
 void RenderObject::onDisable()
 {
-    _node->setVisible(false);
+    if(_node != nullptr) _node->setVisible(false);
 }
 
 void RenderObject::onDestroy()

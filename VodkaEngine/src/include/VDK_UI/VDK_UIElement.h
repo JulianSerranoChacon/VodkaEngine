@@ -87,7 +87,7 @@ public:
 
 protected:
 
-    Ogre::OverlayElement *elem;
+    Ogre::OverlayElement *elem = nullptr;
     
     // sin esto se rompería la encapsulación del contenedor,
     // ya que al añadir un hijo necesitas acceder a Ogre::OverlayElement *elem;.

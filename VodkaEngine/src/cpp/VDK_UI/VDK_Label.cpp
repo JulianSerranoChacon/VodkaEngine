@@ -3,6 +3,7 @@
 #include <OgreOverlayElement.h>
 #include <OgreOverlayManager.h>
 #include <OgreTextAreaOverlayElement.h>
+#include "VdkException.h"
 namespace vdk_UI
 {
 VDK_Label::VDK_Label(std::string name, std::string mssg, std::string font)
@@ -27,6 +28,11 @@ VDK_API void VDK_Label::setMssg(std::string mssg)
 VDK_API void VDK_Label::setFont(std::string font)
 {
     if (font == "") font = "SerifCondensedItalic";
-    static_cast<Ogre::TextAreaOverlayElement *>(elem)->setFontName(font);
+    try {
+        static_cast<Ogre::TextAreaOverlayElement *>(elem)->setFontName(font);
+    }
+    catch (Ogre::Exception e) {
+        throw vdk_Utils::VdkException( e.getDescription().c_str());
+    }
 }
 } // namespace vdk_UI

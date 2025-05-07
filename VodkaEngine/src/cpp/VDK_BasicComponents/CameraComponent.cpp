@@ -154,8 +154,9 @@ void CameraComponent::onDestroy()
 
     sceneManager->destroyCamera("CameraMain");
 
-    
-    vdk_render::RenderManager::getInstance()->getOgreWindow()->removeViewport(_viewport->getZOrder());
+    if (_viewport != nullptr) {
+        vdk_render::RenderManager::getInstance()->getOgreWindow()->removeViewport(_viewport->getZOrder());
+    }
 }
 
 
