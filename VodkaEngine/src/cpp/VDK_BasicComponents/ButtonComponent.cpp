@@ -87,7 +87,6 @@ void vdk_basic_components::ButtonComponent::awake()
 	setFont(_font);
 	//_button->CenterText();
 
-	bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
 }
 
 void vdk_basic_components::ButtonComponent::update()
@@ -95,6 +94,16 @@ void vdk_basic_components::ButtonComponent::update()
 	_button->setPosition(_posX, _posY);
 	_button->setDimensions(_width, _height);
 	_button->getText()->setMssg(_text);
+}
+
+void vdk_basic_components::ButtonComponent::onEnable()
+{
+	bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
+}
+
+void vdk_basic_components::ButtonComponent::onDisable()
+{
+	unbindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
 }
 
 void vdk_basic_components::ButtonComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)

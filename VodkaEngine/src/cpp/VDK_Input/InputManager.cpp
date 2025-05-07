@@ -1,6 +1,7 @@
 #include <functional>
 #include <iostream>
 #include <string>
+#include <assert.h>
 
 #include <SDL.h>
 #include <SDL_events.h>
@@ -45,10 +46,6 @@ void vdk_input::InputManager::init(vdk_render::Window *win)
             getInstance()->_gamePad = SDL_GameControllerOpen(0);
         }
         vdk_debug::log( "Modulo de input inicializado" );
-
-        // Para los botones de UI
-        _instance->addAction(vdk_input::Action::eActionType::BUTTON, "UIMouseButton");
-        _instance->bindAction(0,"UIMouseButton");
     }
 }
 
@@ -207,6 +204,7 @@ bool vdk_input::InputManager::bindAction(SDL_GameControllerButton button, const 
 
 bool vdk_input::InputManager::bindAction(uint8_t button, const std::string &name)
 {
+    assert(button >0 && button <4 && "Los valores del procesado de raton deben ser entre (1 y 3)");
     Action *ac = _actionMap.getAction(name);
     if(ac == nullptr)
         return false;

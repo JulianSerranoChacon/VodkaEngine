@@ -86,7 +86,7 @@ public:
 
     /**
      * @brief Enlaza una accion a un boton del raton indicado por button
-     * @param button Boton del raton a enlazar (SDL_BUTTON_LEFT, SDL_BUTTON_RIGHT o SDL_BUTTON_MIDDLE)
+     * @param button Boton del raton a enlazar (SDL_BUTTON_LEFT (1), SDL_BUTTON_RIGHT (3) o SDL_BUTTON_MIDDLE (2))
      * @param name Nombre de la accion
      * @return true si ha sido posible enlazar
      */
