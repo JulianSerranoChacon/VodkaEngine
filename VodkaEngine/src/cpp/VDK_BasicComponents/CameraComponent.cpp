@@ -127,7 +127,14 @@ void CameraComponent::awake()
         _camSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
         _camSceneNode->attachObject(_cam);
 
-        _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
+        int i = vdk_render::RenderManager::getInstance()->getOgreWindow()->getNumViewports();
+        int zorder;
+        if (i > 0)
+            zorder = vdk_render::RenderManager::getInstance()->getOgreWindow()->getViewport(i)->getZOrder() + 1;
+        else
+            zorder = 0;
+            
+        _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam, zorder);
         _viewport->setBackgroundColour(Ogre::ColourValue(backgroundColor.getX(), backgroundColor.getY(), backgroundColor.getZ()));
 
 
@@ -142,7 +149,7 @@ void CameraComponent::awake()
     }
     catch (Ogre::Exception& e)
     {
-        vdk_debug::error(("Error creando camara. La excepción de Ogre dice:", e.getDescription()));
+        throw vdk_Utils::VdkException(("Error creando camara. La excepción de Ogre dice:", e.getDescription().c_str()));
     }
     catch (vdk_Utils::VdkException& e)
     {
