@@ -35,7 +35,7 @@ public:
     //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
     AudioListener(const AudioListener& other);
 
-    inline virtual Component* clone() const override {
+    VDK_API inline virtual Component* clone() const override {
         return new AudioListener(*this); 
     }
 

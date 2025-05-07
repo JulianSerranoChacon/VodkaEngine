@@ -25,7 +25,7 @@ namespace vdk_basic_components
 
 		TextComponent(const TextComponent& other);
 
-		virtual Component* clone() const override {
+		VDK_API virtual Component* clone() const override {
 			return new TextComponent(*this);
 		}
 
@@ -34,26 +34,26 @@ namespace vdk_basic_components
 		 * @param x Posicion en el eje x
 		 * @param y Posicion en el eje y
 		 */
-		void changePos(float x, float y);
+		VDK_API void changePos(float x, float y);
 		
 		/**
 		 * @brief Metodo para cambiar el tamaño de un label
 		 * @param width Ancho
 		 * @param height Alto
 		 */
-		void changeSize(float width, float height);
+		VDK_API void changeSize(float width, float height);
 
 		/**
 		 * @brief Metodo para cambiar la fuente de las letras de un label
 		 * @param font Nombre de la fuente 
 		 */
-		void setFont(std::string font);
+		VDK_API void setFont(std::string font);
 
 		/**
 		 * @brief Metodo para cambiar el texto mostrado por un label
 		 * @param txt Texto a mostrar
 		 */
-		void changeText(std::string txt);
+		VDK_API void changeText(std::string txt);
 
 		void awake() override;
 

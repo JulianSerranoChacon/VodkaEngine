@@ -36,44 +36,44 @@ namespace vdk_basic_components
 		 * @param x Posicion en el eje x
 		 * @param y Posicion en el eje y		 
 		 */
-		void changePos(float x, float y);
+		VDK_API void changePos(float x, float y);
 		
 		/**
 		 * @brief Metodo para cambiar el tamaño de un slider
 		 * @param width Ancho
 		 * @param height Alto
 		 */
-		void changeSize(float width, float height);
+		VDK_API void changeSize(float width, float height);
 
 		/**
 		 * @brief Metodo para cambiar el material del fondo del slider
 		 * @param mat Nombre del material
 		 */
-		void changeMaterial(std::string mat);
+		VDK_API void changeMaterial(std::string mat);
 
 		/**
 		 * @brief Metodo para cambiar el material que se fillea
 		 * @param mat Nombre del material
 		 */
-		void changeMaterialFront(std::string mat);
+		VDK_API void changeMaterialFront(std::string mat);
 
 		/**
 		 * @brief Metodo pata setear el valor minimo del slider
 		 * @param min Valor minimo del slider
 		 */
-		void setMinValue(float min);
+		VDK_API void setMinValue(float min);
 
 		/**
 		 * @brief Metodo pata setear el valor maximo del slider
 		 * @param max Valor maximo del slider
 		 */
-		void setMaxValue(float max);
+		VDK_API void setMaxValue(float max);
 		
 		/**
 		 * @brief Metodo pata setear el valor del slider
 		 * @param val Nuevo valor del slider
 		 */
-		void setValue(float val);
+		VDK_API void setValue(float val);
 
 
 		void awake() override;

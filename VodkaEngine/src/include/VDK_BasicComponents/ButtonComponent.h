@@ -32,7 +32,7 @@ namespace vdk_basic_components
 
 		ButtonComponent(const ButtonComponent& other);
 
-		virtual Component* clone() const override {
+		VDK_API virtual Component* clone() const override {
 			return new ButtonComponent(*this);
 		}
 
@@ -41,39 +41,39 @@ namespace vdk_basic_components
 		* @param x Posicion en el eje x
 		* @param y Posicion en el eje y
 		*/
-		void changePos(float x, float y);
+		VDK_API void changePos(float x, float y);
 		
 		/**
 		* @brief Metodo para cambiar el tamaño de un boton
 		* @param width Ancho
 		* @param height Alto
 		*/
-		void changeSize(float width, float height);
+		VDK_API void changeSize(float width, float height);
 
 		/**
 		* @brief Metodo para cambiar el material renderizado como boton
 		* @param mat Nombre del material
 		*/
-		void changeMaterial(std::string mat);
+		VDK_API void changeMaterial(std::string mat);
 
 		/**
 		* @brief Metodo para cambiar el texto renderizado por el label del boton
 		* @param txt 
 		*/
-		void changeText(std::string txt);
+		VDK_API void changeText(std::string txt);
 		
 		/**
 		* @brief Metodo para cambiar la fuente de las letras del texto del boton
 		* @param font Nombre de la fuente
 		*/
-		void setFont(std::string font);
+		VDK_API void setFont(std::string font);
 
 		/**
 		* @brief Registra un callback dentro del boton
 		* @param callback Callback a registrar
 		* @return retorna un iterador al callback de dentro de la lista del boton
 		*/
-		std::list<CallbackClickeable>::iterator registerOnClickEnterCallback(const CallbackClickeable& callback);
+		VDK_API std::list<CallbackClickeable>::iterator registerOnClickEnterCallback(const CallbackClickeable& callback);
 
 
 		/**
@@ -81,7 +81,7 @@ namespace vdk_basic_components
 		* @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
 		* @return
 		*/		
-		void deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt);
+		VDK_API void deRegisterOnClickEnterCallback(std::list<CallbackClickeable>::iterator callbackIt);
 
 
 		/**
@@ -89,26 +89,26 @@ namespace vdk_basic_components
 		* @param callback Callback a registrar
 		* @return retorna un iterador al callback de dentro de la lista del boton
 		*/
-		std::list<CallbackClickeable>::iterator registerOnClickExitCallback(const CallbackClickeable& callback);
+		VDK_API std::list<CallbackClickeable>::iterator registerOnClickExitCallback(const CallbackClickeable& callback);
 
 		/**
 		* @brief Desregistra un callback del boton.
 		* @param callbackIt Iterador que apunta a la posición del callback en la lista del boton.
 		* @return
 		*/
-		void deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt);
+		VDK_API void deRegisterOnClickExitCallback(std::list<CallbackClickeable>::iterator callbackIt);
 
 		/**
 		 * @brief Retorna si el raton esta clicando encima del boton
 		 * @return True si el raton está encima y clicando, false si no
 		 */
-		bool getIsPressed() { return _isPressed; };
+		VDK_API bool getIsPressed() { return _isPressed; };
 
 		/**
 		 * @brief Retorna si el raton esta encima del boton
 		 * @return True si el raton está encima, false si no
 		 */
-		bool getIsHover() { return _isHover; };
+		VDK_API bool getIsHover() { return _isHover; };
 
 		void awake() override;
 
@@ -122,7 +122,7 @@ namespace vdk_basic_components
 
 		//void onDestroy() override;
 
-		VDK_API void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
+		void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
 
 	private:
 		//De 0 a 1

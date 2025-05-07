@@ -25,7 +25,7 @@ namespace vdk_basic_components
 
 		ImageComponent(const ImageComponent& other);
 
-		virtual Component* clone() const override {
+		VDK_API virtual Component* clone() const override {
 			return new ImageComponent(*this);
 		}
 
@@ -34,20 +34,20 @@ namespace vdk_basic_components
 		 * @param x Posicion en el eje x
 		 * @param y Posicion en el eje y		
 		 */
-		void changePos(float x, float y);
+		VDK_API void changePos(float x, float y);
 		
 		/**		 
 		 * @brief Metodo para cambiar el tamaño de una imagen
 		 * @param width Ancho
 		 * @param height Alto
 		 */
-		void changeSize(float width, float height);
+		VDK_API void changeSize(float width, float height);
 
 		/**
 		 * @brief Metodo para cambiar el material de la imagen
 		 * @param mat Nombre del material
 		 */
-		void changeMaterial(std::string mat);
+		VDK_API void changeMaterial(std::string mat);
 
 		void awake() override;
 
