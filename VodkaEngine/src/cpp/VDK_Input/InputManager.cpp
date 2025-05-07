@@ -45,6 +45,12 @@ void vdk_input::InputManager::init(vdk_render::Window *win)
             getInstance()->_gamePad = SDL_GameControllerOpen(0);
         }
         vdk_debug::log( "Modulo de input inicializado" );
+
+        // Para los botones de UI
+        _instance->addAction(vdk_input::Action::eActionType::AXIS, "UIMouseButton");
+        _instance->bindAction("UIMouseButton");
+        _instance->bindAction(SDL_CONTROLLER_AXIS_RIGHTX, "UIMouseButton");
+        _instance->bindAction(SDL_CONTROLLER_AXIS_RIGHTY, "UIMouseButton");
     }
 }
 
