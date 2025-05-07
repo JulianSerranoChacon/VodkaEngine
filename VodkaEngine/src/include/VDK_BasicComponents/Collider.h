@@ -6,6 +6,7 @@
 #include <PxSimulationEventCallback.h>
 
 //#include "Katernion.h"
+
 #include "VDK_EC/Scene.h"
 #include "VDK_Physics/PhysicDefs.h"
 #include "Vektor.h"
@@ -104,42 +105,46 @@ public:
     /**
      * @brief Cambia el material del shape asociado al collider
      */
-    void setMaterial(physx::PxMaterial *material);
+    VDK_API void setMaterial(physx::PxMaterial *material);
 
     /**
      * @brief Actualiza la escala del collider
      * @param scale
      */
-    void scale(vdk_Utils::Vektor3 scale);
+    VDK_API void scale(vdk_Utils::Vektor3 scale);
 
     /**
      * @brief Cambia el comportamiento del collider para ser trigger o collider
      * @param trigger Indica si va a ser trigger
      */
-    void setTrigger(bool trigger);
+    VDK_API void setTrigger(bool trigger);
 
     /**
      * @brief Indica si el collider es trigger
      * @return Valor de _trigger
      */
-    bool isTrigger() const { return _trigger; }
+    inline VDK_API bool isTrigger() const { return _trigger; }
 
     /**
-     * @brief Metodo que debe ser llamado antes de la actualizaci�n de las fisicas
+     * @brief Metodo que debe ser llamado antes de la actualizacion de las fisicas
      */
     VDK_API void updatePhysicTransform();
 
     /**
-     * @brief Metodo que debe ser llamado despues de la actualizaci�n de las fisicas
+     * @brief Metodo que debe ser llamado despues de la actualizacion de las fisicas
      */
     VDK_API void updateTrasform();
 
-    VDK_API void onDestroy() override ;
+    VDK_API void onDestroy() override;
 
     VDK_API void onDisable() override;
 
     VDK_API void onEnable() override;
 
+    /**
+     * @brief Metodo que devuelve el numero de capa en la que esta el objeto
+     */
+    inline VDK_API int getLayer() { return _mLayer; }
 private:
 
     void createCollider(const ShapeData &form, const MaterialData &material, bool isTrigger, int collisionLayer);
