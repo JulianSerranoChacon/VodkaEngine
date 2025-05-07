@@ -122,7 +122,7 @@ void vdk_basic_components::ButtonComponent::inputLogic(const vdk_input::Action::
 {
 	_isHover = false;
 
-	if (/*isMouseInBox(context)*/ true) {
+	if (isMouseInBox(context)) {
 
 		_isHover = true;
 
