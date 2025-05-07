@@ -39,7 +39,7 @@ public:
     VDK_API virtual void addChild(VDK_UIElement* child);
 
 protected:
-    Ogre::OverlayContainer *cont;
+    Ogre::OverlayContainer *cont = nullptr;
 };
 } // namespace vdk_UI
 

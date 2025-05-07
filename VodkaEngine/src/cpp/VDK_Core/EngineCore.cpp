@@ -834,7 +834,6 @@ void EngineCore::render()
 void EngineCore::refresh()
 {
 
-	refreshDeleteGameObjects();
 
 	refreshAddComponents();
 
@@ -843,6 +842,8 @@ void EngineCore::refresh()
 	refreshChangeEnableState();
 
 	refreshChangeSceneObjects();
+
+	refreshDeleteGameObjects();
 
 	refreshDeleteScenes();
 
