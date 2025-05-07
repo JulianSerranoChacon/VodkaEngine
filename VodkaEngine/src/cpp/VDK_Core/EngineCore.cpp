@@ -847,6 +847,8 @@ void EngineCore::refresh()
 	refreshDeleteScenes();
 
 	refreshAddScenes();
+
+	refreshRestartScenes();
 	
 }
 
