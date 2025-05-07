@@ -184,7 +184,9 @@ namespace vdk_basic_components
 
     void LightComponent::awake()
     {
+        
         _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+        assert(_transform != nullptr && "lightComponent no tiene transform");
         Ogre::Vector3 posVec = vdk_render::RenderManager::vektorToOgre(_transform->getAbsolutePosition());
         _lightSceneNode->setPosition(posVec.x, posVec.y, posVec.z);
     }
