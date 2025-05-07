@@ -76,7 +76,11 @@ public:
 				return;
 			}
 
-			UID_Manager::getLastComponentCreated()->_references.push_back(ref);
+			if (UID_Manager::getLastComponentCreated() != nullptr) {
+
+				UID_Manager::getLastComponentCreated()->_references.push_back(ref);
+			}
+
 		}
 
 		virtual VDK_Object* getVDK_Object() {

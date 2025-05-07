@@ -662,6 +662,8 @@ Scene* Scene::_instantiateScene = nullptr;
 
 			compData.newComponents.insert({ compCopy->getUID() ,compCopy});
 
+			//marcamos el ultimo componente creado porque las referencias ya se han registrado
+			UID_Manager::setLastComponentCreated(nullptr);
 		}
 
 
