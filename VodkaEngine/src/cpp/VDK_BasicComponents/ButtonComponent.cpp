@@ -97,7 +97,7 @@ void vdk_basic_components::ButtonComponent::update()
 	_button->getText()->setMssg(_text);
 }
 
-VDK_API void vdk_basic_components::ButtonComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
+void vdk_basic_components::ButtonComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
 	try
 	{
