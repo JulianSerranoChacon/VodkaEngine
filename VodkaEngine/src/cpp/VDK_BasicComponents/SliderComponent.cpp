@@ -51,16 +51,19 @@ void vdk_basic_components::SliderComponent::changeMaterialFront(std::string mat)
 
 void vdk_basic_components::SliderComponent::setMinValue(float min)
 {
+	_minValue = min;
 	_slider->setMinValue(min);
 }
 
 void vdk_basic_components::SliderComponent::setMaxValue(float max)
 {
+	_maxValue = max;
 	_slider->setMaxValue(max);
 }
 
 void vdk_basic_components::SliderComponent::setValue(float val)
 {
+	_value = val;
 	_slider->updateValue(val);
 }
 
