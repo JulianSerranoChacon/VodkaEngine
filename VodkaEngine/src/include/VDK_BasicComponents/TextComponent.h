@@ -12,6 +12,7 @@
 
 namespace vdk_UI {
 	class VDK_Label;
+	class VDK_Panel;
 	class UIManager;
 }
 
