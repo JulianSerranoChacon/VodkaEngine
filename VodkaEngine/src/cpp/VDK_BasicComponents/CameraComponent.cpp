@@ -81,7 +81,15 @@ void CameraComponent::initSerializedFields(
             fieldOfView = 60;
         }
 
-        //backgroundColor = getVektor3(map, "backgroundColor"); tendrá q hacerse en un futuro
+        try
+        {
+            backgroundColor = getVektor3(map, "backgroundColor"); 
+        }
+        catch (...)
+        {
+            vdk_debug::warning("Error creando camara, no hay valor de color de fondo. Usando valor predeterminado (azul claro).");
+            backgroundColor = vdk_Utils::Vektor3(0.4, 0.4, 0.8);
+        }
 
         
     }
@@ -109,8 +117,7 @@ void CameraComponent::awake()
         _camSceneNode->attachObject(_cam);
 
         _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
-        //_viewport->setBackgroundColour(Ogre::ColourValue(backgroundColor.getX(), backgroundColor.getY(), backgroundColor.getZ()));
-        _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
+        _viewport->setBackgroundColour(Ogre::ColourValue(backgroundColor.getX(), backgroundColor.getY(), backgroundColor.getZ()));
 
 
         _transform = getGameObject()->getComponent<vdk_EC::Transform>();
