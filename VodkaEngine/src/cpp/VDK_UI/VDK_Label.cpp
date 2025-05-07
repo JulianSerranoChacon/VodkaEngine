@@ -14,7 +14,7 @@ VDK_Label::VDK_Label(std::string name, std::string mssg, std::string font)
     // Establecer el texto que aparecera en el boton
     elem->setCaption(mssg);
     elem->setColour(Ogre::ColourValue(1.0f, 1.0f, 0.0f)); // Color amarillo
-    static_cast<Ogre::TextAreaOverlayElement *>(elem)->setFontName(font);
+    setFont(font);
     //elem->show();
 }
 
