@@ -127,7 +127,7 @@ void CameraComponent::awake()
         _camSceneNode = sceneManager->getRootSceneNode()->createChildSceneNode();
         _camSceneNode->attachObject(_cam);
 
-        int i = vdk_render::RenderManager::getInstance()->getOgreWindow()->getNumViewports();
+        int i = vdk_render::RenderManager::getInstance()->getOgreWindow()->getNumViewports() - 1;
         int zorder;
         if (i > 0)
             zorder = vdk_render::RenderManager::getInstance()->getOgreWindow()->getViewport(i)->getZOrder() + 1;
