@@ -26,9 +26,14 @@ out/
 
 #Ficheros generados
 #No nos interesa ir subiendo el ogre log de cada uno
-Ogre.log 
+Ogre.log
+ogre_log.txt 
 packman-repo/
 VodkaEngine/tools/PruebaGuardadoLua/ProjectSettings/ProjectVersion.txt
 VodkaEngine/tools/PruebaGuardadoLua/ProjectSettings/Packages/com.unity.testtools.codecoverage/Settings.json
 DebugCompiled.txt
 ReleaseCompiled.txt
+
+*.meta
+
+[Aa]ssets/

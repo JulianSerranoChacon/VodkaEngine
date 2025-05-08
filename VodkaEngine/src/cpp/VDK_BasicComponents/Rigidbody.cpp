@@ -1,16 +1,14 @@
 #include "RigidBody.h"
 #include <cassert>
 
-#include <PxPhysics.h>
 #include <PxRigidActor.h>
 #include <extensions/PxRigidBodyExt.h>
-#include <PxRigidStatic.h>
 #include <PxRigidDynamic.h>
+#include <PxScene.h>
 
 #include "VDK_Physics/PhysicsManager.h"
 #include "Collider.h"
 #include "VDK_Debug/DebugMain.h"
-#include "Vektor.h"
 #include "VDK_Utils/VdkException.h"
 
 vdk_physics::RigidBody::RigidBody() : Component()
@@ -42,6 +40,42 @@ void vdk_physics::RigidBody::start()
 
 void vdk_physics::RigidBody::update()
 {
+}
+
+void vdk_physics::RigidBody::onSceneChange(const vdk_EC::Scene* newScene)
+{
+		auto manager = vdk_physics::PhysicsManager::getInstance();
+
+		physx::PxRigidActor* newActor;
+		switch (_bodyType)
+		{
+		case vdk_physics::RigidBodyType::DYNAMIC:
+			newActor = manager->createDinamicRigidbody(newScene->getName().value());
+			break;
+		case vdk_physics::RigidBodyType::STATIC:
+			newActor = manager->createStaticRigidbody(newScene->getName().value());
+			break;
+		default:
+			newActor = manager->createStaticRigidbody(newScene->getName().value());
+			break;
+		}
+
+		physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());
+		_mActor->getShapes(shapes, _mActor->getNbShapes());
+
+		if (shapes != nullptr) {
+			for (int i = 0; i < _mActor->getNbShapes(); i++)
+			{
+				newActor->attachShape(*shapes[i]);
+			}
+		}
+
+		_mActor->getScene()->removeActor(*_mActor);
+		_mActor->release();
+		free(shapes);
+
+		_mActor = newActor;
+		getComponent<Collider>()->_mActor = _mActor;
 }
 
 void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD)
@@ -93,35 +127,40 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 void vdk_physics::RigidBody::initSerializedFields(
 	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map )
 {
-
-	vdk_debug::log( "Inicializando Campos de RigidBody" );
-
-	mass = std::get<float>( map.at( "mass" ).getBasicValue().value() );
-
-	int type = std::get<int>( map.at( "rigidbodyType" ).getBasicValue().value() );
-
-	useDamping = std::get<bool>(map.at("useDamping").getBasicValue().value());
-
-
-	damping = std::get<float>(map.at("damping").getBasicValue().value());
-
-	_bodyType = (RigidBodyType)type;
-}
-
-
-void vdk_physics::RigidBody::addForce(vdk_Utils::Vektor3 force)
-{
-	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
+	try
 	{
-		static_cast<physx::PxRigidDynamic*>(_mActor)->addForce( {force.getX(), force.getY(), force.getZ()}, physx::PxForceMode::eIMPULSE);
+		vdk_debug::log("Inicializando Campos de RigidBody");
+
+		mass = getValue<float>(map, "mass");
+
+		int type = getValue<int>(map, "rigidbodyType");
+
+		useDamping = getValue<bool>(map, "useDamping");
+
+		damping = getValue<float>(map, "damping");
+
+		_bodyType = (RigidBodyType)type;
+	}
+	catch (vdk_Utils::VdkException& e)
+	{
+		throw vdk_Utils::VdkException(("Error inicializando rigidBody de la entidad ", getGameObject()->getUID(), e.what()));
 	}
 }
 
-void  vdk_physics::RigidBody::addTorque(vdk_Utils::Vektor3 torque)
+
+void vdk_physics::RigidBody::addForce(vdk_Utils::Vektor3 force, vdk_physics::ForceType type )
 {
 	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
 	{
-		static_cast<physx::PxRigidDynamic*>(_mActor)->addTorque({ torque.getX(), torque.getY(), torque.getZ() }, physx::PxForceMode::eIMPULSE);
+		static_cast<physx::PxRigidDynamic*>(_mActor)->addForce( {force.getX(), force.getY(), force.getZ()}, static_cast<physx::PxForceMode::Enum>(type));
+	}
+}
+
+void  vdk_physics::RigidBody::addTorque(vdk_Utils::Vektor3 torque, vdk_physics::ForceType type )
+{
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
+	{
+		static_cast<physx::PxRigidDynamic*>(_mActor)->addTorque({ torque.getX(), torque.getY(), torque.getZ() }, static_cast<physx::PxForceMode::Enum>(type) );
 	}
 }
 
@@ -242,5 +281,13 @@ void vdk_physics::RigidBody::onDestroy()
 {
 	if (_mActor) {
 		_mActor = nullptr;
+	}
+}
+
+void vdk_physics::RigidBody::setGravityEnabled(bool active)
+{
+	if (_mActor->is<physx::PxRigidDynamic>() && _bodyType == RigidBodyType::DYNAMIC)
+	{
+		static_cast<physx::PxRigidDynamic*>(_mActor)->setActorFlag( physx::PxActorFlag::eDISABLE_GRAVITY, active );
 	}
 }

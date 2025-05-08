@@ -2,6 +2,7 @@
 #include "GameObject.h"
 #include "Scene.h"
 #include <cmath>
+#include "../VDK_Debug/DebugMain.h"
 
 namespace vdk_EC
 {
@@ -9,7 +10,10 @@ VDK_API vdk_Utils::Vektor3 Transform::getAbsolutePosition()
 {
     if(_parent != nullptr)
     {
-        return (_position + _parent->getAbsolutePosition()); 
+		vdk_Utils::Vektor3 ps = _parent->getAbsoluteScale();
+        vdk_Utils::Vektor3 scaled_position = vdk_Utils::Vektor3(_position.getX()*ps.getX(), _position.getY()*ps.getY(), _position.getZ()*ps.getZ());
+
+        return (_parent->getAbsolutePosition() + (_parent->getAbsoluteRotation() * scaled_position));
     }
 
     return _position;
@@ -19,7 +23,10 @@ VDK_API void Transform::setAbsolutePosition(const vdk_Utils::Vektor3 &p)
 {
     if(_parent != nullptr)
     {
-        _position = p - _parent->getAbsolutePosition();
+		vdk_Utils::Vektor3 ps = _parent->getAbsoluteScale();
+        vdk_Utils::Vektor3 withoutScale = _parent->getAbsoluteRotation().inverse() * (p - _parent->getAbsolutePosition());
+
+		_position = vdk_Utils::Vektor3(withoutScale.getX() / ps.getX(), withoutScale.getY() / ps.getY(), withoutScale.getZ() / ps.getZ());
 
     } else
         _position = p;
@@ -29,7 +36,8 @@ VDK_API vdk_Utils::Vektor3 Transform::getAbsoluteScale()
 {
     if(_parent != nullptr)
     {
-        return _scale * _parent->getAbsoluteScale();
+		vdk_Utils::Vektor3 sp = _parent->getAbsoluteScale();
+        return vdk_Utils::Vektor3(_scale.getX()*sp.getX(), _scale.getY()*sp.getY(), _scale.getZ()*sp.getZ());
     }
     return _scale;
 }
@@ -53,7 +61,7 @@ VDK_API void Transform::setAbsoluteScale(const vdk_Utils::Vektor3& s)
     return _rotation;
 }
 
- void Transform::setAbsoluteRotation(vdk_Utils::Katernion &r)
+ void Transform::setAbsoluteRotation(vdk_Utils::Katernion r)
 {
     if(_parent != nullptr)
     {
@@ -64,7 +72,7 @@ VDK_API void Transform::setAbsoluteScale(const vdk_Utils::Vektor3& s)
 
 void Transform::lookAt(const vdk_Utils::Vektor3 target)
 {
-    vdk_Utils::Vektor3 direction = target - _position;
+    vdk_Utils::Vektor3 direction = target - getAbsolutePosition();
     direction.normalize();
 
     vdk_Utils::Vektor3 forward(0, 0, -1);
@@ -138,12 +146,14 @@ void Transform::addChild(GameObject *g)
     if(g != nullptr)
     {
         Transform *t = g->getComponent<Transform>();
-        vdk_Utils::Vektor3 p = t->getAbsolutePosition();
-        vdk_Utils::Vektor3 s = t->getAbsoluteScale();
-        vdk_Utils::Katernion r = t->getAbsoluteRotation();
+        
 
         if(t != nullptr && t->getParent() != this && t != this)
         {
+            vdk_Utils::Vektor3 p = t->getAbsolutePosition();
+            vdk_Utils::Vektor3 s = t->getAbsoluteScale();
+            vdk_Utils::Katernion r = t->getAbsoluteRotation();
+
             if(t->getParent() != nullptr)
                 t->getParent()->derregisterChild(g);
 
@@ -154,7 +164,13 @@ void Transform::addChild(GameObject *g)
 
             _children.push_back(t);
         }
+        else
+        {
+            vdk_debug::warning("Transform::addChild, the transform in this object is not valid. Check wheater it exists, is already a child, or is trying to adopt itself");
+        }
     }
+    else
+		vdk_debug::warning("Transform::addChild, Trying to add a null gameobject as child");
 }
 
   bool Transform::derregisterChild(GameObject *g)
@@ -185,12 +201,42 @@ void Transform::addChild(GameObject *g)
     return false;
 }
 
+
+void Transform::awake()
+{
+   
+}
 void Transform::onDestroy()
 {
-    for(auto t : _children)
-    {
-        t->getGameObject()->Destroy();
+    if (getGameObject()->isAlive()) { //si esta vivo, solo desregistramos los hijos
+
+        
+        while (_children.size() > 0) {
+            auto t = _children.begin();
+            derregisterChild((*t)->getGameObject());
+
+        }
+      
     }
+    else { //si esta muerto, hacemos delete de los hijos
+
+
+        while (_children.size() > 0) { // lo recorremos asi porque el propio hijo se encarga de desregistrarse
+            auto t = _children.begin();
+            (*t)->getGameObject()->Destroy();
+        }
+
+
+    }
+
+    //en cualquier caso, nos desregistramos del padre
+
+    if (_parent != nullptr) {
+
+        _parent->derregisterChild(getGameObject());
+    }
+
+
 }
 
 void Transform::setActiveAllChildren(bool active)
@@ -200,6 +246,27 @@ void Transform::setActiveAllChildren(bool active)
         t->getGameObject()->setActiveInHierarchy(active);
     }
 }
+
+void Transform::addInitialChild(GameObject* g)
+{
+    if (g != nullptr)
+    {
+        Transform* t = g->getComponent<Transform>();
+
+
+        if (t != nullptr && t->getParent() != this && t != this)
+        {
+            if (t->getParent() != nullptr)
+                t->getParent()->derregisterChild(g);
+
+            t->setParent(this);
+
+            _children.push_back(t);
+        }
+    }
+
+}
+
 
 void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
@@ -225,7 +292,7 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
 	x = 0;
 	y = 0;
 	z = 0;
-	float e = 0;
+	float e = 1;
 
 	iterator = map.find("rotation");
 	if (iterator != map.end())
@@ -260,6 +327,23 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
     }
 
     _scale = vdk_Utils::Vektor3(x, y, z);
+
+    iterator = map.find("children");
+    _initializeChildrenList.clear();
+    if (iterator != map.end())
+    {
+        for (auto it = iterator->second.getMap().value().begin(); it != iterator->second.getMap().value().end(); ++it)
+        {
+            int id = it->second.getCastedBasicValue<int>();
+            if (id != -1)
+                _initializeChildrenList.push_back(id);
+        }
+    }
+    for (int id : _initializeChildrenList)
+    {
+        addInitialChild(getGameObject()->findObjectByUid(id));
+    }
+    
 }
 
 

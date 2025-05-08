@@ -1,9 +1,8 @@
 #include "SceneCreator.h"
+
 #include "SerializerLua.h"
 #include "VDK_Debug/DebugMain.h"
-#include "VDK_EC/Component.h"
 #include "VDK_EC/ComponentFactory.h"
-#include "VDK_EC/GameObject.h"
 #include "VDK_EC/Scene.h"
 
 #include "VDK_Utils/checkML.h"
@@ -50,57 +49,111 @@ void vdk_scene_loader::SceneCreator::initializeScene()
     }
 }
 
+void vdk_scene_loader::SceneCreator::setUIDs()
+{
+    
+    try
+    {
+        //antes de reasignar los UIDs quitamos todos los GameObject de la lista de la escena,
+        //para que no haya colisiones de UIDs
+        _currentScene->clearGameObjectsList();
+
+        _currentScene->clearComponentsLists();
+
+
+        //reasignar el UID de los gameObjects
+        for (auto& e : _gameObjectsMap) {
+
+            auto& gameObject = e.second;
+
+            _currentScene->reasingGameObjectId(gameObject);
+        }
+
+
+
+        //reasignar los UIDs de los componentes 
+        for(auto& info : _initInfoComponentsMap){
+            
+            auto& comp = info.second.second;
+            
+            _currentScene->reasingComponentId(comp);
+        }
+
+      
+
+        vdk_debug::log("asignacion de UIDs terminada");
+    }
+    catch (vdk_Utils::VdkException& e)
+    {
+        delete _currentScene;
+        throw;
+    }
+    
+}
+
 vdk_scene_loader::SceneCreator::~SceneCreator()
 {
 
 	//Se asume que la escena se encarga de borrar cada uno de los componentes evitando los memory leaks.
-	_infoObjectsMap.clear();
+	_initInfoComponentsMap.clear();
+    _gameObjectsMap.clear();
     delete _deserializedData;
 }
 
 void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 {
+    //reccoremos todos los datos de los GameObject 
 
-    // Primero se recorre los datos deserializados
-
-    for(GameObjectData& GOD : _deserializedData->gameObjects)
+    for(GameObjectData& gameObjData : _deserializedData->gameObjects)
     {
-        // Se van a�adiendo los gameObjects vacios a la escena
+        // Se van agregando los gameObjects vacios a la escena
+
         vdk_EC::GameObject *auxGO = _currentScene->addGameObject();
 
-        _currentScene->setGameObjectId(auxGO, GOD.id);
+        //settear el ID al que hemos leido en la escena
+        _currentScene->setGameObjectId(auxGO, gameObjData.id);
 
-        _currentScene->setActiveWithoutOnEnableOnDisable(auxGO, GOD.isActive);
+        //settear el nombre del GameObject
+        _currentScene->setGameObjectName(auxGO, gameObjData.name);
 
-        for(ComponentData& CD : GOD.components)
+        //settear el estado de activacion del objeto
+        _currentScene->setActiveWithoutOnEnableOnDisable(auxGO, gameObjData.isActive);
+
+
+        //reccoremos todos los datos de los Componentes
+
+        for(ComponentData& compData : gameObjData.components)
         {
             try
-            {
-                vdk_EC::Component *auxComp = _currentScene->addComponent(CD.className, auxGO, false);
+            {  
+                //agregar el componente a la escena
+                //false porque no llamamos a ningun metodo de inicializacion
+                vdk_EC::Component *auxComp = _currentScene->addComponent(compData.className, auxGO, false); 
 
-                _currentScene->setComponentId(auxComp, CD.id);
+                //solo si el componente existe, es decir si addComponent ha funcionado
+                if (auxComp != nullptr) {
+                    //settear el ID al que hemos leido en la escena
+                    _currentScene->setComponentId(auxComp, compData.id);
 
-                _currentScene->setEnableWithoutOnEnableOnDisable(auxComp, CD.isEnable);
+                    //settear el estado de activacion del componente
+                    _currentScene->setEnableWithoutOnEnableOnDisable(auxComp, compData.isEnable);
 
-                // Formato que se sigue para guardar la informacion de los componentes en el
-                // unordered_map
-                std::pair<vdk_EC::uid_t,
-                      std::pair<std::unordered_map<std::string, vdk_EC::SerializedObject>,
-                                vdk_EC::Component *>>
-                    ComponentData = {
-                        unsigned(CD.id),
-                        {CD.initVariables, auxComp}
-                    };
 
-                _infoObjectsMap.insert(ComponentData);
+                    //insertamos el componente con su initData en el map, para luego recorrerlos mas facilmente
+                    _initInfoComponentsMap.insert( { (unsigned int)compData.id, {compData.initVariables, auxComp}});
+                }
+
             } catch (vdk_Utils::VdkException& e)
             {
                 throw;
             } 
         }
+
+        //insertar el gameObject en la lista de gameObjects
+        _gameObjectsMap.insert({ (unsigned int)gameObjData.id,auxGO});
+
     }
 
-    // TODO Creacion de los prefabs junto a sus componentes
     vdk_debug::log("Creacion sin problemas");
 }
 
@@ -108,14 +161,15 @@ void vdk_scene_loader::SceneCreator::componetsInitialitation()
 {
     try
     {
-        for(auto& info : _infoObjectsMap)
+        for(auto& info : _initInfoComponentsMap)
         {
+            auto& initMap = info.second.first;
 
-            _currentScene->initComponent(info.second.first, info.second.second);
+            auto& compPtr = info.second.second;
+
+            //llamar al initSerializedFields de cada componente
+            _currentScene->initComponent(initMap,compPtr);
         }
-
-        //TODO: despues de haber llamado al init, reasignar UIDs para que no haya repeticiones
-
 
         vdk_debug::log("inicializacion sin problemas");
     }

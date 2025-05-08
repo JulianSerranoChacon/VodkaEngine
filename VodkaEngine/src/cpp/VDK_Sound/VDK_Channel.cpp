@@ -4,9 +4,6 @@
 
 #include "SoundManager.h"
 
-#include "Vektor.h"
-#include "checkML.h"
-
 vdk_sound::VDK_Channel::VDK_Channel()
 {
 }

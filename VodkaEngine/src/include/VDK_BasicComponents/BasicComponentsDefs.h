@@ -1,7 +1,15 @@
 #pragma once
 
+#include "VDK_Utils/Vektor.h"
+
+namespace vdk_EC
+{
+	class GameObject;
+	class Transform;
+}
+
 namespace vdk_physics {
-	
+	class RigidBody;
 	/**
 	 * @brief Datos que recibiran los componentes cuando su collider colisione con otro
 	 */
@@ -10,7 +18,7 @@ namespace vdk_physics {
 		//Este struct se puede mover a otro sistio si es necesario auque teniendo en cuenta que necesita de tener componetes aqui deberia estar bien
 
 		/**
-		 * @brief 
+		 * @brief
 		 */
 		vdk_EC::GameObject* other;
 		vdk_EC::Transform* transform;

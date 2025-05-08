@@ -3,7 +3,6 @@
 #define PHYSIC_DEFS_H
 
 #include "Vektor.h"
-#include "Katernion.h"
 
 /** \addtogroup Fisica
 *  @{
@@ -14,7 +13,7 @@
 namespace vdk_physics
 {
 
-
+using SceneId = std::optional<std::string>;
 
 enum class RigidBodyType { DYNAMIC, STATIC };
 
@@ -60,6 +59,29 @@ enum class CollisonType {
     COLLISON_EXIT, 
     TRIGGER_ENTER, 
     TRIGGER_EXIT 
+};
+
+/**
+ * @brief Forma en la que se aplicara la fuerza
+ */
+enum class ForceType {
+    /**
+     * @brief  parameter has unit of mass * length / time^2, i.e., a force
+     */
+    FORCE,
+    /**
+     * @brief parameter has unit of mass * length / time, i.e., force * time
+     */
+    IMPULSE,
+    /**
+     * @brief parameter has unit of length / time, i.e., the effect is mass independent: a velocity change.
+     */
+    VELOCITY_CHANGE,
+    /**
+     * @brief parameter has unit of length/ time^2, i.e., an acceleration. 
+     * It gets treated just like a force except the mass is not divided out before integration.
+     */
+    ACCELERATION
 };
 
 
@@ -134,7 +156,7 @@ struct CollisionData
     /**
      * @brief Identificador de la escena en la que ocurre la colison
      */
-    std::string sceneId;
+    SceneId sceneId;
     /**
      * @brief Identificador del objeto base de la colison
      */

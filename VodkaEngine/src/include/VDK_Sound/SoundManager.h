@@ -7,7 +7,11 @@
 #include <string>
 #include <source_location>
 
-#include "VDK_Channel.h"
+namespace vdk_sound
+{
+class VDK_Channel;
+}
+#include "Vektor.h"
 //#include "checkML.h"
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 
@@ -40,10 +44,6 @@ class ChannelGroup;
 
 };
 
-namespace vdk_Utils
-{
-class Vektor3;
-}
 
 namespace vdk_sound {
     //class VDK_Channel;
@@ -155,6 +155,10 @@ namespace vdk_sound {
 
 
         // METODOS DE EMITER Y LISTENER
+        /**
+        * @brief Metodo para ajustar las distancias minimas y maximas para sonido 3D
+        */
+        VDK_API void setMinMax3D(float min, float max, std::string soundId);
 
         /**
          * @brief Devuelve el indice del primer Listener libre que tiene fmod, si alcanzas el maximo

@@ -10,7 +10,6 @@
 #endif
 
 #include "VDK_EC/Component.h"
-//#include "VDK_Utils/checkML.h"
 
 namespace Ogre
 {
@@ -25,10 +24,6 @@ namespace vdk_EC
 class Transform;
 }
 
-namespace vdk_Utils
-{
-class Vektor3;
-}
 
 namespace vdk_basic_components
 {
@@ -64,11 +59,7 @@ public:
 
     //@brief Cambia la amplitud de la cámara
     //@param newFov el nuevo valor en grados
-    VDK_API void changeFov(int newFov);
-    
-    //@brief alterna entre ocultar el mouse y bloquearlo en mtiad de pantalla y liberarlo
-    //@return devuelve si esta bloqueado o no
-    VDK_API bool toggleLockMouse();
+    VDK_API void changeFov(float newFov);
 
     void awake() override;
 
@@ -94,6 +85,11 @@ private:
     Ogre::Camera *_cam = nullptr;
     Ogre::SceneNode *_camSceneNode = nullptr;
     Ogre::Viewport *_viewport = nullptr;
+
+    float nearCliptDistance;
+	float farClipDistance;
+    float fieldOfView;
+    vdk_Utils::Vektor3 backgroundColor;
 };
 
 }

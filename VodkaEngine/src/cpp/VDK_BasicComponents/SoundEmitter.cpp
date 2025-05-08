@@ -1,13 +1,11 @@
 #include "SoundEmitter.h"
 
 #include "checkML.h"
-#include "VDK_Sound/SoundManager.h"
-#include "VDK_Sound/VDK_Channel.h"
 
 #include "VDK_EC/Scene.h"
-#include "VDK_EC/GameObject.h"
 
 #include <VDK_EC/Transform.h>
+#include <VdkException.h>
 
 vdk_basic_components::SoundEmitter::SoundEmitter(const SoundEmitter& other) {
     _soundPath = other._soundPath;
@@ -29,15 +27,16 @@ void vdk_basic_components::SoundEmitter::awake()
 {
     _soundManager = vdk_sound::SoundManager::getInstance();
     _soundManager->addSound(_soundPath.c_str(), _soundID, vdk_sound::SOUNDMODE::TRIDIMENSIONAL, _loop);
+    _soundManager->setMinMax3D(_minDistance, _maxDistance, _soundID);
     _soundChannel = nullptr;
-
-    if (_playOnAwake)
-        play();
 }
 
 void vdk_basic_components::SoundEmitter::start()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+
+    if (_playOnAwake)
+        play();
 }
 
 void vdk_basic_components::SoundEmitter::update()
@@ -81,14 +80,21 @@ void vdk_basic_components::SoundEmitter::onDestroy()
 VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
     std::unordered_map<std::string, vdk_EC::SerializedObject> const &map)
 {
-    _soundPath = getValue<std::string>(map, "audioClip");
-    _soundID = getValue<std::string>(map, "audioID");
-    _minDistance = getValue<float>(map, "maxDistance");
-    _maxDistance = getValue<float>(map, "minDistance");
-    _soundGroup = getValue<int>(map, "soundGroup");
-    _paused = getValue<bool>(map, "paused");
-    _loop = getValue<bool>(map, "loop");
-    _playOnAwake = getValue<bool>(map, "playOnAwake");
+    try
+    {
+        _soundPath = getValue<std::string>(map, "audioClip");
+        _soundID = getValue<int>(map, "audioID");
+        _minDistance = getValue<float>(map, "minDistance");
+        _maxDistance = getValue<float>(map, "maxDistance");
+        _soundGroup = getValue<int>(map, "soundGroup");
+        _paused = getValue<bool>(map, "paused");
+        _loop = getValue<bool>(map, "loop");
+        _playOnAwake = getValue<bool>(map, "playOnAwake");
+    }
+	catch (vdk_Utils::VdkException& e)
+	{
+		throw;
+	}
 }
 
 void vdk_basic_components::SoundEmitter::play()
@@ -96,6 +102,12 @@ void vdk_basic_components::SoundEmitter::play()
     stop();
     _soundChannel = _soundManager->playSound(_soundID, _soundGroup);
     _paused = false;
+
+    //Actualiza la posición antes de que empiece a sonar porque si no 
+    //suena antes del siguiente update
+    _soundChannel->set3DAtributes(_transform->getAbsolutePosition(),
+        _lastPos - _transform->getAbsolutePosition());
+    _lastPos = _transform->getAbsolutePosition();
 }
 
 void vdk_basic_components::SoundEmitter::pause(bool paused)

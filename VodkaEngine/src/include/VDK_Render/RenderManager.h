@@ -10,8 +10,6 @@
 #define OGRE_DEBUG_NS_BEGIN namespace DEBUG_BUILD_REQUIRED {
 #define OGRE_DEBUG_NS_END }
 
-#include <map>
-#include <string>
 
 namespace Ogre
 {
@@ -31,24 +29,24 @@ using namespace DEBUG_BUILD_REQUIRED;
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
-#else                                 // Si estamos usando la DLL (vamos a importar sus funciones)
+#else // Si estamos usando la DLL (vamos a importar sus funciones)
 #define VDK_API __declspec(dllimport) // Importa las funciones
 #endif
 
 namespace Ogre
 {
 OGRE_DEBUG_NS_BEGIN
-class Root;
+    class Root;
 OGRE_DEBUG_NS_END
-class RenderSystem;
+    class RenderSystem;
 class RenderWindow;
 class SceneManager;
 class SceneNode;
+class OverlaySystem;
 } // namespace Ogre
 
-
+#include <string>
 //#include <VDK_Utils/checkML.h>
-#include <VDK_Utils/Vektor.h>
 #include <VDK_Utils/Katernion.h>
 #include <OgreVector3.h>
 
@@ -62,6 +60,7 @@ class EngineCore;
 
 
 class SGTechniqueResolverListener;
+
 namespace vdk_render
 {
 class RenderObject;
@@ -69,12 +68,11 @@ class CameraComponent;
 
 struct WindowInfo;
 class Window;
-
 VDK_API class RenderManager
 {
 public:
     //@brief para acceder a la instancia del Singleton
-    VDK_API static RenderManager *getInstance();
+    VDK_API static RenderManager* getInstance();
 
 
     //@brief pasa de vektor a vector de ogre
@@ -101,7 +99,6 @@ public:
         return Ogre::Quaternion(q.getW(), q.getX(), q.getY(), q.getZ());
     }
 
-
     //@brief Devuelve el puntero al sceneManager de Ogre
     //@return puntero al sceneManager;
     VDK_API inline Ogre::SceneManager* getSceneManager() { return _sceneManager; }
@@ -114,11 +111,13 @@ public:
     // @breif puntero a Ogre::RenderWindow
     VDK_API inline Ogre::RenderWindow* getOgreWindow() { return _mainOgreWindow; }
 
+    VDK_API void deleteOgreOverlay();
 
-    //@brief bloquea el ratón y lo oculta y lo desbloquea si se vuelve a llamar
-    VDK_API bool toggleLockMouse();
+    // @brief ajusta la luz global ambiental
+    VDK_API void setAmbientLight(vdk_Utils::Vektor3 v);
 
-
+    // @brief pone un fondo a partir de una ruta de imagen
+    VDK_API void setSkyPlane(const std::string& text);
 private:
 
 
@@ -128,15 +127,15 @@ private:
     //destruye la instancia del Singleton
     VDK_API static void close();
 
-    //@brief renderiza un �nico frame
+    //@brief renderiza un unico frame
     VDK_API void renderFrame();
 
 
 
- 
+
 private:
     //@brief Inicializa los grupos de recursos de ogre accediendo al resources.cfg situado en la
-    //carpeta dependencies/ogre
+    // carpeta dependencies/ogre
     VDK_API void initResourceGroups();
     RenderManager();
     ~RenderManager();
@@ -146,17 +145,19 @@ private:
 
     void freeRender();
 
-    Ogre::Root *_root = nullptr; /**< Root de Ogre */
-    Ogre::RenderSystem *_renderSystem = nullptr;
-    Ogre::SceneManager *_sceneManager = nullptr; /**< SceneManger de Ogre */
-    SGTechniqueResolverListener *_listener = nullptr;
+    Ogre::Root* _root = nullptr; /**< Root de Ogre */
+    Ogre::RenderSystem* _renderSystem = nullptr;
+    Ogre::SceneManager* _sceneManager = nullptr; /**< SceneManger de Ogre */
+    SGTechniqueResolverListener* _listener = nullptr;
 
-    Window *_mainWindow = nullptr; /**< Ventana SDL */
-    Ogre::RenderWindow *_mainOgreWindow = nullptr; /**< Ventana Ogre */
-        
+    Ogre::OverlaySystem *_overlaySystem; /**< OverlaySystem para la UI */
+    
+    Window* _mainWindow = nullptr; /**< Ventana SDL */
+    Ogre::RenderWindow* _mainOgreWindow = nullptr; /**< Ventana Ogre */
+
     bool lockedMouse = false;
 
-    VDK_API static RenderManager *instance;
+    VDK_API static RenderManager* instance;
 
 
     //CLASES FRIEND

@@ -43,6 +43,9 @@ class Vektor3;
 */
 namespace vdk_basic_components
 {
+/**
+ * @brief Componente que emite un sonido a una cierta distancia y desde una determinada posicion.
+ */
 class SoundEmitter : public vdk_EC::Component
 {
 public:

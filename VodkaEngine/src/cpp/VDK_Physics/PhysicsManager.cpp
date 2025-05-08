@@ -17,16 +17,12 @@
 #include <PxPhysics.h>
 #include <PxScene.h>
 #include <PxSceneDesc.h>
-#include <pvd/PxPvd.h>
 
-// Esto es para crear objetos en la escena y luego ver su comportamiento, a futuro no estara aqui
 #include <PxActor.h>
 #include <PxRigidDynamic.h>
 #include <PxRigidStatic.h>
 
 #include <filesystem>
-
-#include <ctype.h>
 
 #include <vector>
 
@@ -169,6 +165,7 @@ void vdk_physics::PhysicsManager::UpdatePhysics( bool interactive, double t )
 	for (auto& sc : _scenes)
 	{
 		if (sc.second.second) {
+			sc.second.first->flushSimulation();
 			sc.second.first->simulate( t );
 			sc.second.first->fetchResults( true );
 		}
@@ -219,7 +216,7 @@ VDK_API void vdk_physics::PhysicsManager::createPhysicScene( const SceneId& id )
 	sceneDesc.cpuDispatcher = _dispatcher;
 	//sceneDesc.filterShader = physx::PxDefaultSimulationFilterShader;
 	sceneDesc.filterShader = customFilterShader;
-	sceneDesc.flags |= physx::PxSceneFlag::eENABLE_CCD;
+	//sceneDesc.flags |= physx::PxSceneFlag::eENABLE_CCD;
 	// sceneDesc.simulationEventCallback = &gContactReportCallback;
 	physx::PxScene* scene = _physics->createScene( sceneDesc );
 	scene->setSimulationEventCallback( this );
@@ -334,14 +331,19 @@ VDK_API physx::PxShape* vdk_physics::PhysicsManager::createShape( const ShapeDat
 		material.staticFriction, material.dynamicFriction, material.restitution );
 
 	shape = _physics->createShape( geom.any(), *mat );
+	if (shape != nullptr) {
+		physx::PxFilterData filterData;
+		filterData.word0 = collisionLayer;
+		shape->setSimulationFilterData( filterData );
 
-	physx::PxFilterData filterData;
-	filterData.word0 = collisionLayer;
-	shape->setSimulationFilterData( filterData );
-
-	physx::PxFilterData queryFilterData;
-	queryFilterData.word0 = (1 << collisionLayer);
-	shape->setQueryFilterData( queryFilterData );
+		physx::PxFilterData queryFilterData;
+		queryFilterData.word0 = (1 << collisionLayer);
+		shape->setQueryFilterData( queryFilterData );
+	}
+	else {
+		vdk_debug::warning( "No se pudo crear la shape correspondiente" );
+		return nullptr;
+	}
 
 	return shape;
 }
@@ -373,13 +375,13 @@ VDK_API void vdk_physics::PhysicsManager::scaleShape( physx::PxShape& shape,
 	}
 }
 
-VDK_API bool vdk_physics::PhysicsManager::raycast( const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer )
+VDK_API bool vdk_physics::PhysicsManager::raycast( const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData* hit, int layer )
 {
 	physx::PxQueryFilterData filterData;
 	filterData.flags |= physx::PxQueryFlag::ePREFILTER | physx::PxQueryFlag::eDYNAMIC | physx::PxQueryFlag::eSTATIC; //hay que especificar que incluya objetos estaticos y dinamicos y que use el filtro custom
 	if (layer == -1) //por defecto colisionara con todas las capas
 		filterData.data.word0 = UINT32_MAX;
-	else if (layer >= 0 && layer < 32)
+	else if (layer >= 0 && layer < MAX_NUM_COLLISION_LAYERS)
 		filterData.data.word0 = _collisionLayersMatrix[layer];
 	else
 		throw vdk_Utils::VdkException( "La capa en la que se esta intentando lanzar el raycast no existe" );
@@ -387,12 +389,12 @@ VDK_API bool vdk_physics::PhysicsManager::raycast( const SceneId& sceneId, const
 	physx::PxRaycastBuffer hitData;
 	bool hitResult = _scenes[sceneId].first->raycast( toPxVec( origin ), toPxVec( direction ).getNormalized(), distance, hitData, physx::PxHitFlag::eDEFAULT, filterData, &_raycastFilter );
 
-	if (hitResult)
+	if (hitResult && hit != nullptr) //si hay hit y queremos los datos del hit
 	{
-		hit.position = toVektor( hitData.block.position );
-		hit.normal = toVektor( hitData.block.normal );
-		hit.distance = hitData.block.distance;
-		hit.objectUid = *static_cast<uint32_t*>(hitData.block.actor->userData);
+		hit->position = toVektor( hitData.block.position );
+		hit->normal = toVektor( hitData.block.normal );
+		hit->distance = hitData.block.distance;
+		hit->objectUid = *static_cast<uint32_t*>(hitData.block.actor->userData);
 	}
 
 	return hitResult;
@@ -403,6 +405,16 @@ VDK_API void vdk_physics::PhysicsManager::setActivePhysicScene(const SceneId& id
 	_scenes[id].second = active;
 }
 
+VDK_API void vdk_physics::PhysicsManager::addActorToScene(const SceneId& id,physx::PxActor& actor)
+{
+	try {
+		_scenes[id].first->addActor(actor);
+	}
+	catch (std::out_of_range e) {
+		vdk_debug::warning("La escena " + id.value() + " no se encuentra en la lista de escenas fisicas");
+	}
+}
+
 vdk_physics::CollisionData
 vdk_physics::PhysicsManager::generateCollisonData( physx::PxActor* object, physx::PxActor* other,
 												   physx::PxPairFlags flags )
@@ -410,7 +422,11 @@ vdk_physics::PhysicsManager::generateCollisonData( physx::PxActor* object, physx
 	vdk_physics::CollisionData data;
 
 	// identificamos de que escena proviene
-	data.sceneId = *static_cast<SceneId*>(object->getScene()->userData);
+	physx::PxScene* scene = object->getScene();
+	if (!scene) {
+		scene = other->getScene();
+	}
+	data.sceneId = *static_cast<SceneId*>(scene->userData);
 
 	// identificamos los miembros de la colision
 	data.objectUid = *static_cast<uint32_t*>(object->userData);
@@ -443,7 +459,12 @@ vdk_physics::PhysicsManager::generateTriggerData( physx::PxActor* object, physx:
 	vdk_physics::CollisionData data;
 
 	// identificamos de que escena proviene
-	data.sceneId = *static_cast<SceneId*>(object->getScene()->userData);
+
+	physx::PxScene* scene = object->getScene();
+	if (!scene) {
+		scene = other->getScene();
+	}
+	data.sceneId = *static_cast<SceneId*>(scene->userData);
 
 	// identificamos los miembros de la colision
 	data.objectUid = *static_cast<uint32_t*>(object->userData);

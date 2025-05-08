@@ -9,12 +9,12 @@
 #include <queue>
 #include <string>
 #include <unordered_map>
+#include <optional>
 
 #include <PxSimulationEventCallback.h>
 
 #include "Katernion.h"
 #include "PhysicDefs.h"
-#include "Vektor.h"
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones
@@ -74,13 +74,13 @@ VDK_API class PhysicsManager : physx::PxSimulationEventCallback
 {
 
 public:
-    using SceneId = std::string;
+    using SceneId = std::optional<std::string>;
 
     /**
      * @brief Devuelve la instancia del singleton, si no hay, devuelve nullptr
      * @return Instancia de singeltone, si no hay, devuelve nullptr
      */
-    VDK_API static PhysicsManager *getInstance();
+    VDK_API static vdk_physics::PhysicsManager *getInstance();
 
     /**
      * @brief inicializa la instancia y los recursos que necesite el singleton
@@ -156,11 +156,23 @@ public:
      * @param hit Datos de salida del hit del Raycast
      * @param layer Indice de la capa de la matriz de colisiones cuya mascara de capa usara el raycast, si no se especifica el raycasta fectara a todas las capas
      */
-    VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData& hit, int layer = -1);
+    VDK_API bool raycast(const SceneId& sceneId, const vdk_Utils::Vektor3& origin, const vdk_Utils::Vektor3& direction, float distance, RaycastHitData* hit = nullptr, int layer = -1);
 
     VDK_API inline uint32_t getLayerMask(int maskNumber) { return _collisionLayersMatrix[maskNumber]; }
 
     VDK_API void setActivePhysicScene(const SceneId& id, bool active);
+
+    /**
+     * @brief Agrega un actor fisico a una escena
+     * 
+     * @remark Este metodo es usado por componentes Fisicos del motor
+     * 
+     * @param id 
+     * @param actor 
+     * @return 
+     */
+    VDK_API void addActorToScene(const SceneId& id, physx::PxActor& actor);
+
 private:
     PhysicsManager() = default;
     ~PhysicsManager() = default;

@@ -1,12 +1,5 @@
 #include "Collider.h"
 
-#include <ctype.h>
-#include <list>
-#include <vector>
-
-#include <PxPhysicsAPI.h> //Se quitara despues, ahora es para ver si funciona
-#include <extensions/PxRigidBodyExt.h>
-
 #include <PxMaterial.h>
 #include <PxPhysics.h>
 #include <PxRigidActor.h>
@@ -14,12 +7,9 @@
 
 #include "vdk_Debug/DebugMain.h"
 #include "RigidBody.h"
-#include "VDK_EC/GameObject.h"
 #include "VDK_Physics/PhysicsManager.h"
-#include "Vektor.h"
 #include "Transform.h"
-#include "BasicComponentsDefs.h"
-#include "VDK_Physics/PhysicDefs.h"
+#include "VdkException.h"
 
 vdk_physics::Collider::Collider() : Component()
 {
@@ -54,7 +44,7 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
 {
 	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
 	
-	_mActor = phMan->createStaticRigidbody(getGameObject()->getSceneUid());
+	_mActor = phMan->createStaticRigidbody(getGameObject()->getScene()->getName());
 
 	vdk_EC::Transform* tr = getComponent<vdk_EC::Transform>();
 
@@ -63,10 +53,16 @@ void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
 	// creacion de la forma correspondiente
 	physx::PxShape* shape = phMan->createShape(form, material, collisionLayer);
 
-	// establecemos si es un trigger o no
-	shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !isTrigger);
-	shape->setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, isTrigger);
-	_mActor->attachShape(*shape);
+	if (shape != nullptr) {
+		// establecemos si es un trigger o no
+		shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !isTrigger);
+		shape->setFlag(physx::PxShapeFlag::eTRIGGER_SHAPE, isTrigger);
+		_mActor->attachShape(*shape);
+	}
+	else {
+		throw vdk_Utils::VdkException("No se pudo crear una shape correcta, parametros invalidos");
+	}
+
 	// la responsabilidad se queda ligada al rigidbody
 	shape->release();
 }
@@ -75,57 +71,86 @@ void vdk_physics::Collider::initSerializedFields(
 	std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
 	
-
-	vdk_debug::log("Inicializando Campos de Collider");
-	
-
-	ShapeData shapeData;
-
-	shapeData.type = (ShapeType)getValue<int>(map,"colliderType");
-
-	std::unordered_map<std::string, vdk_EC::SerializedObject> shape;
-
-	switch (shapeData.type)
+	try
 	{
-	case ShapeType::BOX:
-		shape = getValue<std::unordered_map<std::string, vdk_EC::SerializedObject>>(map,"boxCollider");
-		shapeData.box.hx = getValue<float>(shape,"sizeX");
-		shapeData.box.hy = getValue<float>(shape,"sizeY");
-		shapeData.box.hz = getValue<float>(shape,"sizeZ");
-		break;
-	case ShapeType::SPHERE:
-		shapeData.sphere.radious = getValue<float>(map, "sphereColliderRadius");
-		break;
-	case ShapeType::CAPSULE:
-		shape = getValue< std::unordered_map<std::string, vdk_EC::SerializedObject>>(map, "capsuleCollider");
-		shapeData.capsule.radious = getValue<float>(shape,"radius");
-		shapeData.capsule.halfHeight = getValue<float>(shape,"halfHeight");
-		break;
-	default:
-		break;
+		vdk_debug::log("Inicializando Campos de Collider");
+
+
+		ShapeData shapeData;
+
+		shapeData.type = (ShapeType)getValue<int>(map, "colliderType");
+
+		std::unordered_map<std::string, vdk_EC::SerializedObject> shape;
+
+		switch (shapeData.type)
+		{
+		case ShapeType::BOX:
+			shape = getValue<std::unordered_map<std::string, vdk_EC::SerializedObject>>(map, "boxCollider");
+			shapeData.box.hx = getValue<float>(shape, "sizeX");
+			shapeData.box.hy = getValue<float>(shape, "sizeY");
+			shapeData.box.hz = getValue<float>(shape, "sizeZ");
+			break;
+		case ShapeType::SPHERE:
+			shapeData.sphere.radious = getValue<float>(map, "sphereColliderRadius");
+			break;
+		case ShapeType::CAPSULE:
+			shape = getValue< std::unordered_map<std::string, vdk_EC::SerializedObject>>(map, "capsuleCollider");
+			shapeData.capsule.radious = getValue<float>(shape, "radius");
+			shapeData.capsule.halfHeight = getValue<float>(shape, "halfHeight");
+			break;
+		default:
+			break;
+		}
+
+		_mShapeData = shapeData;
+
+		MaterialData material;
+		auto materialData = getValue<std::unordered_map<std::string, vdk_EC::SerializedObject>>(map,"material");
+		material.staticFriction = getValue<float>( materialData, "staticFriction" );
+		material.dynamicFriction = getValue<float>( materialData, "dynamicFriction" );
+		material.restitution = getValue<float>( materialData, "restitution" );
+
+		_mMaterialData = material;
+
+		int collisionLayer = getValue<int>(map, "collisionLayer");
+		if (collisionLayer < 0 || collisionLayer > MAX_NUM_COLLISION_LAYERS)
+		{
+			vdk_debug::warning("Layer de colisiones fuera de rango (0-31), moviendo a la capa por defecto (0)");
+			collisionLayer = 0; //En caso de error que sea la capa por defecto
+		}
+		_mLayer = collisionLayer;
+
+		_trigger = getValue<bool>(map, "isTrigger");
 	}
-
-	_mShapeData = shapeData;
-
-	MaterialData material;
-	auto materialData = map.at("material").getMap().value();
-	material.staticFriction =
-		std::get<float>(materialData.at("staticFriction").getBasicValue().value());
-	material.dynamicFriction =
-		std::get<float>(materialData.at("dynamicFriction").getBasicValue().value());
-	material.restitution = std::get<float>(materialData.at("restitution").getBasicValue().value());
-
-	_mMaterialData = material;
-
-	int collisionLayer = getValue<int>(map, "collisionLayer");
-	if(collisionLayer < 0 || collisionLayer > MAX_NUM_COLLISION_LAYERS)
+	catch (vdk_Utils::VdkException& e)
 	{
-		vdk_debug::warning("Layer de colisiones fuera de rango (0-31), moviendo a la capa por defecto (0)");
-		collisionLayer = 0; //En caso de error que sea la capa por defecto
+		throw vdk_Utils::VdkException(("Error inicializando collider de la entidad ", getGameObject()->getUID(), e.what()));
 	}
-	_mLayer = collisionLayer;
+}
 
-	_trigger = getValue<bool>(map, "isTrigger");
+void vdk_physics::Collider::onSceneChange(const vdk_EC::Scene* newScene)
+{
+	if (getComponent<vdk_physics::RigidBody>() == nullptr) {
+
+		auto manager = vdk_physics::PhysicsManager::getInstance();
+		physx::PxRigidActor* newActor = manager->createStaticRigidbody(newScene->getName().value());
+		
+		physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());
+		_mActor->getShapes(shapes, _mActor->getNbShapes());
+
+		if (shapes != nullptr) {
+			for (int i = 0; i < _mActor->getNbShapes(); i++)
+			{
+				newActor->attachShape(*shapes[i]);
+			}
+		}
+
+		_mActor->getScene()->removeActor(*_mActor);
+		_mActor->release();
+		free(shapes);
+
+		_mActor = newActor;
+	}
 }
 
 void vdk_physics::Collider::setMaterial(physx::PxMaterial* material)
@@ -207,27 +232,31 @@ void vdk_physics::Collider::updateTrasform()
 	tr->setAbsoluteRotation(qu);
 }
 
+
 void vdk_physics::Collider::onDestroy()
 {
 	if (_mActor) {
-
-		physx::PxShape** shapes = (physx::PxShape**)malloc(sizeof(physx::PxShape*) * _mActor->getNbShapes());
-		_mActor->getShapes(shapes, _mActor->getNbShapes());
-
-		if (shapes != nullptr) {
-			for (int i = 0; i < _mActor->getNbShapes(); i++)
-			{
-				shapes[i]->release();
-			}
-		}
-
-		_mActor->getScene()->removeActor(*_mActor);
 		_mActor->userData = nullptr;
 		_mActor->release();
 		_mActor = nullptr;
 
 		_mMaterial = nullptr;
-		free(shapes);
+	}
+}
+
+VDK_API void vdk_physics::Collider::onDisable()
+{
+	if (_mActor && _mActor->getScene()) {
+		_mActor->getScene()->removeActor(*_mActor);
+	}
+}
+
+VDK_API void vdk_physics::Collider::onEnable()
+{
+	if (_mActor) {
+		vdk_physics::PhysicsManager::getInstance()->addActorToScene(
+			getGameObject()->getScene()->getName(), *_mActor
+		);
 	}
 }
 

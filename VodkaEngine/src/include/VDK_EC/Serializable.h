@@ -3,12 +3,15 @@
 #ifndef SERIALIZABLE_H
 #define SERIALIZABLE_H
 
-#include "Defs.h"
 
 #include "SerializedObject.h"
 
 #include <stdexcept>
 //#include "../VDK_Utils/checkML.h"
+
+#include "VDK_Utils/Katernion.h"
+
+
 
 namespace vdk_EC {
 
@@ -33,6 +36,8 @@ protected:
 	* @brief metodo que inicializa todos los campos serializados
 	* 
 	* El usario debe implementar este metodo en cada componente que necesite tener datos serializados
+	* Este metodo esta pensado para solo asignar valores de campos serializados, no se debe llamar a funciones como
+	* instantiate, destroy, o cambiar objetos de escena, si se hace puede causar errores o comportamiento inesperado
 	* 
 	* @param map Mapa (nombreVariable/SerializedObject) con los datos para inizializar cada atributo de la clase
 	*/
@@ -82,7 +87,7 @@ protected:
 			std::string errMsg = "Error obteniendo valor de datos serializados, no encontrada variable con nombre: " +
 				variableName;
 
-			throw new std::runtime_error(errMsg.c_str());
+			throw vdk_Utils::VdkException(errMsg.c_str());
 		}
 
 
@@ -107,34 +112,24 @@ protected:
 	*/
 	VDK_API  VDK_Object* getPrefabReference(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
 
+
+
+	/**
+	* @brief devuelve el Vektor3 asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos
+	*/
+	VDK_API vdk_Utils::Vektor3 getVektor3(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
+
+	/**
+	* @brief devuelve el Katernion asociado a la variable indicada, gestionando los posibles errores que pudieran ocurrir al leer los datos
+	*/
+	VDK_API vdk_Utils::Katernion getKaternion(std::unordered_map<std::string, SerializedObject> map, std::string variableName) const ;
+
+
 	//para que scene pueda llamarlo
 	friend Scene;
 };
 
 
 }
-
-
-/*
-
-Serializable{
-
-VDK_Object* getVDK_ObjectWithUID(Scene* scene uid_t uid){
-
-scene->findObjectWithID()
-
-} 
-
-}
-
-
-Reference<TestComponent> test = getGO(scene,id);
-test.setVDK_Object
-
-
-
-*/
-
-
 
 #endif // !SERIALIZABLE_H

@@ -10,7 +10,6 @@
 #endif
 
 #include "VDK_EC/Component.h"
-#include "Vektor.h"
 
 namespace Ogre
 {
@@ -22,11 +21,6 @@ class SceneNode;
 namespace vdk_EC
 {
 class Transform;
-}
-
-namespace vdk_Utils
-{
-class Vektor3;
 }
 
 namespace vdk_basic_components

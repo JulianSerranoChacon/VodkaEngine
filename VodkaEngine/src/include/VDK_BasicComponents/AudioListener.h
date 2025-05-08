@@ -10,9 +10,7 @@
 #endif
 
 #include "VDK_EC/Component.h"
-#include "../VDK_Utils/Vektor.h"
 #include "../VDK_Sound/SoundManager.h"
-#include "../VDK_Sound/VDK_Channel.h"
 
 namespace vdk_EC
 {
@@ -21,6 +19,10 @@ class Transform;
 
 namespace vdk_basic_components
 {
+/**
+ * @brief Componente que escucha los sonidos que se emiten teniendo en cuenta la posicion
+ * y orientacion del objeto al que este atachado.
+ */
 class AudioListener : public vdk_EC::Component
 {
 public:
@@ -31,7 +33,7 @@ public:
     //ser una copia profunda generando un nuevo objeto en el motor de tecnologia correspondiente si es necesario
     AudioListener(const AudioListener& other);
 
-    inline virtual Component* clone() const override {
+    VDK_API inline virtual Component* clone() const override {
         return new AudioListener(*this); 
     }
 

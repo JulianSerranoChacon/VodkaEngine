@@ -1,14 +1,10 @@
 #include <functional>
-#include <iostream>
 #include <string>
+#include <assert.h>
 
 #include <SDL.h>
 #include <SDL_events.h>
-#include <SDL_syswm.h>
 
-#include <SDL_syswm.h>
-
-#include "Action.h"
 #include "DebugMain.h"
 #include "InputManager.h"
 #include "Window.h"
@@ -120,6 +116,22 @@ void vdk_input::InputManager::update()
                 if(_currentWindow != nullptr)
                 {
                     _currentWindow->manageWindowEv(ev.window);
+                    
+                    if (ev.window.event == SDL_WINDOWEVENT_FOCUS_GAINED) {
+                        _windowFocused = true;
+                        for (auto func : _focusGainedEvent) {
+                            func();
+                        }
+                    }
+
+                    if (ev.window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
+                        _windowFocused = false;
+                        for (auto func : _focusLostEvent) {
+                            func();
+                        }
+                    }
+
+                break;
                 }
                 break;
             case SDL_QUIT:
@@ -146,6 +158,23 @@ vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
     }
 }
 
+VDK_API void vdk_input::InputManager::lockMouse(bool lock)
+{
+    _mouseLocked = lock;
+    SDL_ShowCursor(_mouseLocked ? SDL_DISABLE : SDL_ENABLE);
+    SDL_SetRelativeMouseMode(_mouseLocked ? SDL_TRUE : SDL_FALSE);
+}
+
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusGained(std::function<void()> func)
+{
+    _focusGainedEvent.push_back(func);
+}
+
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusLost(std::function<void()> func)
+{
+    _focusLostEvent.push_back(func);
+}
+
 bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
@@ -170,6 +199,7 @@ bool vdk_input::InputManager::bindAction(SDL_GameControllerButton button, const 
 
 bool vdk_input::InputManager::bindAction(uint8_t button, const std::string &name)
 {
+    assert(button >0 && button <4 && "Los valores del procesado de raton deben ser entre (1 y 3)");
     Action *ac = _actionMap.getAction(name);
     if(ac == nullptr)
         return false;
@@ -251,6 +281,16 @@ VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Sc
     {
         vdk_debug::warning("Accion no encontrada no nay nada que desvincular");
     }
+}
+
+VDK_API int vdk_input::InputManager::getWindowHeith()
+{
+    return _currentWindow->_winInfo.height;
+}
+
+VDK_API int vdk_input::InputManager::getWindowWidth()
+{
+    return _currentWindow->_winInfo.width;
 }
 
 

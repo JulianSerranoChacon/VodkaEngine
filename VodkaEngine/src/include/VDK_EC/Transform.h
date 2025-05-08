@@ -4,12 +4,9 @@
 #define TRANSFORM_H
 
 #include "Component.h"
-#include "Defs.h"
 
-#include <vector> //podemos cambiarlo por otra cosa, pero por ahora eso
 #include <list>
 
-#include "../VDK_Utils/Vektor.h"
 #include "../VDK_Utils/Katernion.h"
 
 
@@ -76,7 +73,7 @@ public:
     /**
      * @brief consulta la rotacion
      */
-    VDK_API inline vdk_Utils::Katernion getAbsoluteRotation();
+    VDK_API vdk_Utils::Katernion getAbsoluteRotation();
     /**
      * @brief consulta la rotacion relativa al padre
      */
@@ -88,12 +85,12 @@ public:
     /**
      * @brief asigna una rotacion absoluta
      */
-    VDK_API void setAbsoluteRotation(vdk_Utils::Katernion&);
+    VDK_API void setAbsoluteRotation(vdk_Utils::Katernion);
 
     /**
      * @brief asigna una rotacion relativa al padre
      */
-    VDK_API inline void setRelativeRotation(const vdk_Utils::Katernion& r) 
+    VDK_API inline void setRelativeRotation(vdk_Utils::Katernion r) 
     { 
         _rotation = r; 
     }
@@ -129,6 +126,7 @@ public:
 
     VDK_API void onDestroy() override;
 
+    VDK_API void awake() override;
 
     VDK_API Component* clone() const override { return new Transform(*this); }
 
@@ -148,6 +146,7 @@ private:
     vdk_Utils::Katernion _rotation;
 
 
+    std::list<int> _initializeChildrenList;
     /**
      * @brief activa o desactiva a sus hijos en la jerarqu�a
      */
@@ -157,12 +156,10 @@ private:
      */
     VDK_API inline void setParent(Transform *t) { _parent = t; };
 
-    /**
-     * @brief borra todos sus hijos
-     */
-
-    void deleteAllChildren();
-
+    //este metodo asume que la posicion rotacion etc es relativa al padre
+    //y por eso no depende de que las posiciones estén inicializadas
+    //y se puede llamar desde el initializeSerializedFields
+    void addInitialChild(GameObject* c);
 
 public:
     friend Scene;

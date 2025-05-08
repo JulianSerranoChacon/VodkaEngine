@@ -5,7 +5,7 @@
 //includes de tads necesarios
 #include <string>
 #include <unordered_map>
-#include <set>
+#include <map>
 #include <optional>
 
 
@@ -40,6 +40,7 @@ namespace vdk_EC {
 	class ComponentFactory;
 	class Scene;
 	class GameObject;
+	class Component;
 }
 
 
@@ -121,7 +122,7 @@ private:
 	//debe hacerse antes de liberar la dll del juego
 	void freeComponentFactory();
 
-	void freeDll();
+	VDK_API void freeDll();
 
 	void freeModules();
 
@@ -141,6 +142,9 @@ private:
 	VDK_API void unloadScene(const std::string& sceneName);
 
 	VDK_API void desactiveScene(const std::string& sceneName);
+
+
+	VDK_API void restartScene(const std::string& sceneName);
 
 
 #pragma endregion
@@ -185,6 +189,8 @@ private:
 
 	//REFRESH
 
+	void deleteGameObjectsInScene(vdk_EC::Scene* scene);
+
 	void addComponentsInScene(vdk_EC::Scene* scene);
 	void deleteComponentsInScene(vdk_EC::Scene* scene);
 	void changeComponentsEnableStateInScene(vdk_EC::Scene* scene);
@@ -199,29 +205,49 @@ private:
 
 	void updatePositionsAfterFixedUpdate();
 
+	void updatePositionsBeforeFixedUpdateInScene(vdk_EC::Scene* scene);
+
+	void updatePositionsAfterFixedUpdateInScene(vdk_EC::Scene* scene);
+
 
 	void pollPhysicsEvents();
 
+	//METODOS AUXILIARES
+
+	//para saber si un componente esta activo y el gameObject que lo contiene esta vivo
+	//se usa para evitar hacer update,render,fixedUpdate, de objetos que hayan sido destruidos o desactivados este frame
+	bool isComponentEnabledAndAlive(vdk_EC::Component* component);
 
 #pragma endregion
 
 
-	/**
-	* @brief se encarga de cambiar objetos de escenas, eliminar escenas activas y activar escenas nuevas
-	* 
-	* El orden de ejecucion es:
-	* 1. se cambian los objetos de escenas
-	* 2. se eliminan las escenas que estaban marcadas para eliminar
-	* 3. se activan (agregan al bucle de ejecucion), las escenas nuevas
-	*/
-	void refreshScenes();
+
+	void refreshDeleteGameObjects();
+
+	void refreshAddComponents();
+
+	void refreshDeleteComponents();
+
+	void refreshChangeEnableState();
+
+	void refreshChangeSceneObjects();
+
+	void refreshDeleteScenes();
+
+	void refreshAddScenes();	
+
+	void refreshRestartScenes();
+
+
+
+
 
 
 
 	//INICIALIZACION DE ESCENAS
 
 	//estos metodos se deben llamar solo despues de cargar la escena,
-	// asumen que todos los componentes estan en la lista de "newComponents"
+	// asumen que todos los componentes estan en las listas de enabled y disabled
 	void awakeComponentsInScene(vdk_EC::Scene* scene);
 	void startComponentsInScene(vdk_EC::Scene* scene);
 
@@ -275,7 +301,7 @@ private:
 
 
 	//escena que no es destruida hasta el cierre de la aplicacion
-	vdk_EC::Scene* _persistentScene;
+	vdk_EC::Scene* _persistentScene = nullptr;
 
 	//escenas activas
 	std::unordered_map<std::string,vdk_EC::Scene*> _activeScenes;
@@ -284,11 +310,13 @@ private:
 	std::unordered_map<std::string,vdk_EC::Scene*> _loadedScenes;
 
 
-	//nombres de escenas que deben ser activadas o desactivadas
-	//set para evitar repeticiones
+
+	//nombres de escenas que deben ser activadas , desactivadas o reiniciadas
+	//map para evitar repeticiones, map : sceneName -> Scene*
 	//solo guardamos el puntero a scene porque la escenas ya tienen el nombre
-	std::set<vdk_EC::Scene*> _toDesactiveScenes;
-	std::set<vdk_EC::Scene*> _toActiveScenes;
+	std::map<std::string, vdk_EC::Scene*> _toDesactiveScenes;
+	std::map<std::string, vdk_EC::Scene*> _toActiveScenes;
+	std::map<std::string, vdk_EC::Scene*> _toRestartScenes;
 
 
 

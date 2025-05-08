@@ -52,9 +52,15 @@ void registerComponents()
     input->addAction(vdk_input::Action::eActionType::BUTTON, "Esc");
     input->bindAction(SDL_SCANCODE_ESCAPE, "Esc");
 
+    // Para los botones de UI
+    input->addAction(vdk_input::Action::eActionType::BUTTON, "UIMouseButton");
+    input->bindAction(1,"UIMouseButton");  
 
     //cambiar de escena
     input->addAction(vdk_input::Action::eActionType::BUTTON, "ChangeScene");
     input->bindAction(SDL_SCANCODE_C, "ChangeScene");
 
+    //test raycast
+    input->addAction(vdk_input::Action::eActionType::BUTTON, "Raycast");
+    input->bindAction(SDL_SCANCODE_R, "Raycast");
 }

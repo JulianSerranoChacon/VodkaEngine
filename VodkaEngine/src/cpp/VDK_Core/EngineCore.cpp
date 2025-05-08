@@ -14,15 +14,13 @@
 #include <SDL_messagebox.h>
 
 #include "VDK_BasicComponents/Collider.h"
-#include "VDK_Physics/PhysicDefs.h"
 #include "VDK_Physics/PhysicsManager.h"
-#include  "VDK_Utils/VDK_Time.h"
+#include "VDK_Utils/VDK_Time.h"
 #include "VDK_Sound/SoundManager.h"
-#include <VDK_Utils/VDK_Time.h>
+#include "VDK_UI/UIManager.h"
 
 #include <VDK_Input/InputManager.h>
 #include <VDK_Render/RenderManager.h>
-
 
 #include "VDK_BasicComponents/BasicComponentsDefs.h"
 
@@ -31,7 +29,6 @@
 
 
 #include "VDK_Debug/DebugMain.h"
-#include "VDK_Sound/SoundManager.h"
 
 
 #include "VDK_Utils/VdkException.h"
@@ -41,8 +38,6 @@
 #include "VDK_EC/Scene.h"
 
 #include <VDK_EC/ComponentFactory.h>
-#include <VDK_EC/Scene.h>
-
 
 
 
@@ -75,8 +70,10 @@ void EngineCore::initEngine()
 		loadConfig();
 	}
 	catch (vdk_Utils::VdkException& e) {
-		freeModules();
-		vdk_EC::ComponentFactory::close();
+
+		freeComponentFactory();
+		freeEngine();
+
 		throw vdk_Utils::FatalVdkError(e.what(),e.getLocation());
 	}
 }
@@ -88,9 +85,17 @@ void EngineCore::loadGame()
 		loadFirstScene();
 	}
 	catch (vdk_Utils::VdkException& e) {
-		freeGame();
+
+		//Limpiamos el mapa de acciones por si no se ha eliminado alguna
+		vdk_input::InputManager::getInstance()->_actionMap.freeActions();
+		vdk_input::InputManager::getInstance()->clearWindowEvents();
+		freeScenes();
+		freeComponentFactory();
+
+		//no liberar la dll, por si el error es de la dll del juego
+
 		freeEngine();
-		throw vdk_Utils::FatalVdkError( e.what(), e.getLocation() );
+		throw vdk_Utils::FatalVdkError(e.what(),e.getLocation());
 	}
 }
 
@@ -111,6 +116,7 @@ void EngineCore::freeGame()
 {
 	//Limpiamos el mapa de acciones por si no se ha eliminado alguna
 	vdk_input::InputManager::getInstance()->_actionMap.freeActions();
+	vdk_input::InputManager::getInstance()->clearWindowEvents();
 	freeScenes();
 	freeComponentFactory();
 	freeDll();
@@ -119,7 +125,6 @@ void EngineCore::freeGame()
 void EngineCore::freeEngine()
 {
 	freeModules();
-	//freeDll();
 }
 
 #pragma endregion
@@ -148,6 +153,11 @@ void EngineCore::initModules()
 		//INIT PHISIC
 		vdk_physics::PhysicsManager::init();
 
+		//INIT UI
+		vdk_UI::UIManager::init(window);
+		
+		// INIT TIME
+		vdk_Utils::Time::init();
 	}
 	catch (vdk_Utils::VdkException& e)
 	{
@@ -232,7 +242,8 @@ void EngineCore::loadFirstScene()
 		_persistentScene = new Scene();
 		_persistentScene->_name = std::nullopt;
 
-		//TODO: agregar escena de fisicas a _persistentScene
+		//agregar escena de fisicas a _persistentScene
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(std::nullopt);
 
 
 		//CREAR LA ESCENA DE PREFABS
@@ -244,34 +255,43 @@ void EngineCore::loadFirstScene()
 		string prefabsSceneName = _configData["prefabsFileName"];
 
 		//crear un scene creator 
-		SceneCreator* sceneCreator = new SceneCreator(prefabsFile.c_str());
+		SceneCreator sceneCreator = SceneCreator(prefabsFile.c_str());
+
 
 		//creamos la escena
-		Scene* prefabsScene = sceneCreator->createScene();
+		Scene* prefabsScene = sceneCreator.createScene();
 		prefabsScene->_name = prefabsSceneName;
 
 
-		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(prefabsScene->_name.value());
 
+		//settear la escena como la escena de prefabs (para poder asignar las referencias de los prefabs)
+		Scene::setPrefabsScene(prefabsScene);
+
+		//la escena de prefabs no necesita escena de fisicas
 
 		//llamamos al initSerialized fields de los componentes
-		sceneCreator->initializeScene();
-
-		//borramos el scene creator
-		delete sceneCreator;
+		sceneCreator.initializeScene();
 
 
-		//TODO: memory leak 
-		Scene::setPrefabsScene(prefabsScene);
+
 
 		//TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
 		activeScene(_configData["firstSceneName"]);
 
-		refreshScenes();
+
+
+		//REFRESH SCENES
+
+		refreshChangeEnableState();
+
+		refreshChangeSceneObjects();
+
+		refreshDeleteScenes();
+
+		refreshAddScenes();
 
 	}
 	catch (vdk_Utils::VdkException& e) {
-		
 		throw;
 	}
 }
@@ -313,7 +333,7 @@ void EngineCore::runMainLoop()
 			//esto en segundos (lo q usa ogre)
 			_deltaTime = (std::chrono::duration<float>( currTime - lastTime )).count();
 
-			vdk_Utils::Time::setDeltaTime( _deltaTime );
+			vdk_Utils::Time::getInstance()->setDeltaTime( _deltaTime );
 
 			fixedUpdateDelay += _deltaTime;
 
@@ -329,7 +349,7 @@ void EngineCore::runMainLoop()
 				//calcular el fixed delta time
 				_fixedDeltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currFixedTime - lastFixedTime)).count();
 
-				vdk_Utils::Time::setFixedDeltaTime( _fixedDeltaTime );
+				vdk_Utils::Time::getInstance()->setFixedDeltaTime( _fixedDeltaTime );
 
 
 				fixedUpdateDelay -= FIXED_DELTA_TIME;
@@ -375,21 +395,45 @@ void EngineCore::freeDll()
 {
 	// Liberar la DLL
 	FreeLibrary( _hModule );
+	_hModule = nullptr;
 }
 
 void EngineCore::freeModules()
 {
 	vdk_input::InputManager::close();
 
+	vdk_UI::UIManager::close();
+
 	vdk_render::RenderManager::close();
 
 	vdk_sound::SoundManager::close();
 
 	vdk_physics::PhysicsManager::close();
+	
+	vdk_Utils::Time::close();
 }
 
 void EngineCore::freeScenes()
 {
+	log("deleting scenes about to be activated...");
+	for (auto& it : _toActiveScenes) 
+	{
+		auto e = it.second;
+
+		log("deleting scene" + e->_name.value());
+		delete e;
+	}
+	log("deleting scenes about to be deactivated...");
+	for (auto& it : _toDesactiveScenes)
+	{
+		auto e = it.second;
+		auto ae = _activeScenes.find(it.second->getName().value());
+		if (ae != _activeScenes.end())
+			_activeScenes.erase(ae);
+
+		log("deleting scene" + e->_name.value());
+		delete e;
+	}
 
     log("deleting loaded scenes...");
     for (auto& e : _loadedScenes) {
@@ -418,7 +462,9 @@ void EngineCore::freeScenes()
 
 
 	log("deleting prefabs...");
-	delete Scene::getPrefabsScene();
+	if (Scene::getPrefabsScene()) {
+		delete Scene::getPrefabsScene();
+	}
 	Scene::setPrefabsScene(nullptr);
 	log("prefabs deleted \n");
 
@@ -438,29 +484,39 @@ void EngineCore::loadScene(const std::string& sceneName)
 		if (_loadedScenes.find(sceneName) != _loadedScenes.end()) {
 			return;
 		}
-		
-		//obtener rutas de escenas y de script
+	
+		//TODO: gestion de errores si no se encuentran las rutas de escenas o prefabs
+	
+	
+		//obtener rutas de escenas y prefabs
 		string sceneFile = _configData["scenesPath"] + sceneName;
 		string script = _configData["scenesPath"] + "magicScript.lua";
 	
 		//crear un scene creator con las rutas
-		SceneCreator* sceneCreator =  new SceneCreator(sceneFile.c_str(), script.c_str());
+		SceneCreator sceneCreator =  SceneCreator(sceneFile.c_str());
 	
 		//creamos la escena
-		Scene* scene = sceneCreator->createScene();
+		Scene* scene = sceneCreator.createScene();
 		scene->_name = sceneName;
 	
 	
-		vdk_physics::PhysicsManager::getInstance()->createPhysicScene( scene->_name.value() );
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
 	
+		
+		
 		//llamamos al initSerialized fields de los componentes
-		sceneCreator->initializeScene();
-	
-		//borramos el scene creator
-		delete sceneCreator;
+		sceneCreator.initializeScene();
+
+		//despues de inicializar las referencias, reasignamos los UIDs de la escena, para que no colisionen con los de escenas anteriores
+		sceneCreator.setUIDs();
+		
+
+		
 	
 		//agregamos la escena como cargada
 		_loadedScenes.insert({ sceneName, scene });
+
+		
 	}
 	catch (vdk_Utils::VdkException& e) {
 
@@ -473,13 +529,20 @@ void EngineCore::loadScene(const std::string& sceneName)
 
 void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 {
-    //TODO: gestion de desactivar y activar en el mismo frame
 
     //si la escena ya estaba activa ,  no hacemos nada
     if (_activeScenes.find(sceneName) != _activeScenes.end()) {
 
         return;
     }
+
+	//si la escena esta encolada para activar, tampoco hacemos nada
+	
+	if (_toActiveScenes.find(sceneName) != _toActiveScenes.end()) {
+
+		return;
+	}
+
 
     auto it = _loadedScenes.find(sceneName);
 
@@ -501,8 +564,6 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 
             Scene* originalScene = it->second;
 
-            //TODO: implementar constructor por copia de la escena para garantizar que funciona correctamente
-
             //llamamos al constructor por copia de la escena
             newScene = new Scene(*originalScene);
         }
@@ -511,8 +572,11 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 		
 
         //agregamos la escena a la lista de escenas que tienen que ser activadas
-        _toActiveScenes.insert({ newScene });
+        _toActiveScenes.insert({sceneName, newScene });
 
+
+		//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
+		addComponentsInScene(newScene);
 
         //llamar al awake/start/onEnable de todos los componentes de la escena
         awakeComponentsInScene(newScene);
@@ -558,7 +622,6 @@ void EngineCore::unloadScene(const std::string& sceneName)
 
 void EngineCore::desactiveScene(const std::string& sceneName)
 {
-    //TODO: gestion de activar y descativar en el mismo frame
 
     auto it = _activeScenes.find(sceneName);
 
@@ -567,8 +630,38 @@ void EngineCore::desactiveScene(const std::string& sceneName)
         return;
     }
 
+	//si la escena estaba marcada para ser reiniciada, no hacemos nada
+	if (_toRestartScenes.find(sceneName) != _toRestartScenes.end()) {
+		return;
+	}
+
+
+	//si la escena ya estaba marcada para desactivar, no hacemos nada (el insert se ignora)
+
+
+
+
     //agregamos la escena a la lista de escenas a desactivar
-    _toDesactiveScenes.insert({ it->second });
+    _toDesactiveScenes.insert({sceneName,it->second });
+}
+
+void EngineCore::restartScene(const std::string& sceneName)
+{
+	//si la escena no esta activa, no hacemos nada
+	auto it = _activeScenes.find(sceneName);
+
+	if (it == _activeScenes.end()) {
+		return;
+	}
+
+
+	//si la escena estaba marcada para ser desactivada no hacemos nada
+	if (_toRestartScenes.find(sceneName) != _toRestartScenes.end()) {
+		return;
+	}
+
+	//agregamos la escena a la lista de escenas a reiniciar
+	_toRestartScenes.insert({ sceneName,it->second });
 }
 
 
@@ -694,7 +787,7 @@ void EngineCore::fixedUpdate()
 		pollPhysicsEvents();
 	}
 	catch (std::exception& e) {
-
+		throw vdk_Utils::VdkException(e.what());
 	}
 
 }
@@ -738,35 +831,23 @@ void EngineCore::render()
 void EngineCore::refresh()
 {
 
-    // agregar nuevos componentes
-    for(auto &it : _activeScenes)
-    {
-        addComponentsInScene(it.second);
-    }
 
-    addComponentsInScene(_persistentScene);
+	refreshAddComponents();
 
-    // eliminar componentes
-    for(auto &it : _activeScenes)
-    {
-        deleteComponentsInScene(it.second);
-    }
+	refreshDeleteComponents();
 
-    deleteComponentsInScene(_persistentScene);
+	refreshChangeEnableState();
 
-    // cambiar de listas los componentes
-    for(auto &it : _activeScenes)
-    {
-        changeComponentsEnableStateInScene(it.second);
-    }
+	refreshChangeSceneObjects();
 
-    changeComponentsEnableStateInScene(_persistentScene);
+	refreshDeleteGameObjects();
 
-    // No hace falta hacer flush/refresh en los GameObjects, ya que al no estar recorriendo su lista
-    // se agregan y se quitan inmediatamente al llamar a un Destroy/Instantiate
+	refreshDeleteScenes();
 
-    // gestion de cambios de escenas
-    refreshScenes();
+	refreshAddScenes();
+
+	refreshRestartScenes();
+	
 }
 
 #pragma endregion
@@ -788,7 +869,10 @@ void EngineCore::updateScene( vdk_EC::Scene* scene )
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->update();
+		if (isComponentEnabledAndAlive(it.second)) {
+
+			it.second->update();
+		}
 	}
 }
 
@@ -802,7 +886,10 @@ void EngineCore::lateUpdateScene( vdk_EC::Scene* scene )
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->lateUpdate();
+		if (isComponentEnabledAndAlive(it.second)) {
+
+			it.second->lateUpdate();
+		}
 	}
 }
 
@@ -816,7 +903,9 @@ void EngineCore::fixedUpdateScene( vdk_EC::Scene* scene )
 	// ejecutar el fixedUpdate de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->fixedUpdate();
+		if (isComponentEnabledAndAlive(it.second)) { //NOTA: aunque sea el primer metodo en llamarse del bucle, hay que comprobarlo, porque se puede llamar varias veces al fixed update y en alguna anterior se pueden haber destruido/desactivado objetos
+			it.second->fixedUpdate();
+		}
 	}
 }
 
@@ -829,7 +918,9 @@ void EngineCore::updatePhysicsComponentsInScene( vdk_EC::Scene* scene )
 	// ejecutar el fixedUpdate de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->update();
+		if (isComponentEnabledAndAlive(it.second)) {
+			it.second->update();
+		}
 	}
 }
 
@@ -843,7 +934,10 @@ void EngineCore::renderScene( vdk_EC::Scene* scene )
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->update();
+		if (isComponentEnabledAndAlive(it.second)) {
+
+			it.second->update();
+		}
 	}
 }
 
@@ -856,7 +950,10 @@ void EngineCore::renderUIScene( vdk_EC::Scene* scene )
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
 	{
-		it.second->update();
+		if (isComponentEnabledAndAlive(it.second)) {
+
+			it.second->update();
+		}
 	}
 }
 
@@ -868,6 +965,21 @@ void EngineCore::renderUIScene( vdk_EC::Scene* scene )
 
 
 // REFRESH
+
+void EngineCore::deleteGameObjectsInScene(vdk_EC::Scene* scene)
+{
+	for (auto& id : scene->_gameObjectsToBeDeleted) {
+
+		auto gameObject = scene->_gameObjectList.find(id);
+
+		if (gameObject != scene->_gameObjectList.end()) {
+			delete gameObject->second;
+			scene->_gameObjectList.erase(gameObject);
+		}
+
+	}
+	scene->_gameObjectsToBeDeleted.clear();
+}
 
 void EngineCore::addComponentsInScene( vdk_EC::Scene* scene )
 {
@@ -897,142 +1009,7 @@ void EngineCore::changeComponentsEnableStateInScene( vdk_EC::Scene* scene )
 	}
 }
 
-void EngineCore::refreshScenes()
-{
-    //TODO: gestion de activar y desactivar en el mismo frame
- 
-	//cambiar objetos de escenas
-	for (auto& it : _toChangeSceneObjects) {
 
-		uid_t uid = it.first;
-		std::optional<string> originalSceneName = it.second.first;
-		std::optional<string> newSceneName = it.second.second;
-
-		//asumimos que las escenas existen
-
-		Scene* originalScene = nullptr;
-		Scene* newScene = nullptr;
-
-		//obtener la escena original
-
-		if (originalSceneName.has_value()) {
-
-
-			auto sceneIt = _activeScenes.find(originalSceneName.value());
-
-			if (sceneIt != _activeScenes.end()) {
-				originalScene =  sceneIt->second;
-			}
-			else { // buscar en las que se van a cargar
-
-				for (auto& s : _toActiveScenes) {
-					if (s->_name == originalSceneName) {
-						originalScene = s;
-						break;
-					}
-				}
-			}
-
-		} 
-		else {
-			originalScene = _persistentScene;
-		}
-
-		//si no hemos encontrado la escena, no hacemos nada
-		if (originalScene == nullptr) {
-			continue;
-		}
-
-		//obtener la escena nueva
-
-		if (newSceneName.has_value()) {
-
-
-			auto sceneIt = _activeScenes.find(newSceneName.value());
-
-			if (sceneIt != _activeScenes.end()) {
-				newScene = sceneIt->second;
-			}
-			else { // buscar en las que se van a cargar
-
-				for (auto& s : _toActiveScenes) {
-					if (s->_name == newSceneName) {
-						newScene = s;
-						break;
-					}
-				}
-			}
-
-		}
-		else {
-			newScene = _persistentScene;
-		}
-
-
-
-
-		//si no hemos encontrado la escena, no hacemos nada
-		if (originalScene == nullptr) {
-			continue;
-		}
-
-
-		//quitar el objeto de la escena original
-
-		GameObject* gameObject = originalScene->removeGameOjectFromList(uid);
-
-
-		//agregarlo a la escena nueva
-
-		newScene->addGameOjectToList(gameObject);
-
-
-		//settearle la nueva escena al gameObject
-		gameObject->_scene = newScene;
-
-		//
-
-
-	}
-
-
-	//limpiar la lista de objetos a cambiar de escena
-	_toChangeSceneObjects.clear();
-
-
-
-    //eliminar escenas
-    for (auto& e : _toDesactiveScenes) {
-        
-        //buscar la escena en la lista de escenas activas
-        auto it = _activeScenes.find(e->_name.value());
-
-        //si la encontramos (deberiamos encontrarla siempre)
-        if (it != _activeScenes.end()) {
-            
-            Scene* scene = it->second;
-
-			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene((*it).second->_name.value(), false);
-            //la quitamos de la lista de escenas activas
-            _activeScenes.erase(it);
-            //borramos la escena
-            delete scene;
-        }
-    }
-
-    //agregar escenas al bucle de ejecucion
-    for (auto& e : _toActiveScenes) {
-
-        //agregar la escena a la lista de escenas activas
-        _activeScenes.insert({ e->_name.value(),e});
-		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(e->_name.value(), true);
-    }
-
-
-    //limpiar las listas de activar / desactivar
-    _toDesactiveScenes.clear();
-    _toActiveScenes.clear();
-}
 
 #pragma endregion
 
@@ -1043,10 +1020,19 @@ void EngineCore::awakeComponentsInScene(vdk_EC::Scene *scene)
 {
     for(auto &list : scene->_compTypeDataList)
     {
-        for(auto &c : list.newComponents)
+        for(auto &it : list.enabledComponents)
         {
+			auto& c = it.second;
+
             c->awake();
         }
+
+		for (auto& it : list.disabledComponents)
+		{
+			auto& c = it.second;
+
+			c->awake();
+		}
     }
 }
 
@@ -1054,10 +1040,19 @@ void EngineCore::startComponentsInScene( vdk_EC::Scene* scene )
 {
     for(auto &list : scene->_compTypeDataList)
     {
-        for(auto &c : list.newComponents)
-        {
-            c->start();
-        }
+		for (auto& it : list.enabledComponents)
+		{
+			auto& c = it.second;
+
+			c->start();
+		}
+
+		for (auto& it : list.disabledComponents)
+		{
+			auto& c = it.second;
+
+			c->start();
+		}
     }
 }
 
@@ -1065,16 +1060,34 @@ void EngineCore::enableComponentsInScene( vdk_EC::Scene* scene )
 {
     for(auto &list : scene->_compTypeDataList)
     {
-        for(auto &c : list.newComponents)
-        {
-            //solo llamamos al on enable si corresponde
-            if(c->isEnabled() && c->getGameObject()->isActive() &&
-               c->getGameObject()->isActiveInHierarchy())
-            {
+		for (auto& it : list.enabledComponents)
+		{
+			auto& c = it.second;
 
-                c->onEnable();
-            }
-        }
+
+			//solo llamamos al on enable si corresponde
+			if (c->isEnabled() && c->getGameObject()->isActive() &&
+				c->getGameObject()->isActiveInHierarchy())
+			{
+
+				c->onEnable();
+			}
+		}
+
+		for (auto& it : list.disabledComponents)
+		{
+			auto& c = it.second;
+
+
+			//solo llamamos al on enable si corresponde
+			if (c->isEnabled() && c->getGameObject()->isActive() &&
+				c->getGameObject()->isActiveInHierarchy())
+			{
+
+				c->onEnable();
+			}
+		}
+
     }
 }
 
@@ -1088,53 +1101,72 @@ void EngineCore::updatePositionsBeforeFixedUpdate()
 	// actualizar posiciones de rigidbodies
 	for (auto& it : _activeScenes) {
 
-		//TODO: recorrer tambien los inactivos?
-
-		//recorrer los componentes de fisica activos
-
-		for (auto& comp : it.second->getCompTypeData( vdk_EC::CompType::PHYSICS ).enabledComponents) {
-
-			vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
-
-			if (collider != nullptr) {
-				collider->updatePhysicTransform();
-			}
-		}
+		updatePositionsBeforeFixedUpdateInScene(it.second);
 	}
 
-	//TODO: agregar _persistentScene
+	updatePositionsBeforeFixedUpdateInScene(_persistentScene);
+
 }
 
 void EngineCore::updatePositionsAfterFixedUpdate()
 {
 	// actualizar posiciones de transforms
 	for (auto& it : _activeScenes) {
+		updatePositionsAfterFixedUpdateInScene(it.second);
+	
+	}
 
-		//TODO: recorrer tambien los inactivos?
+	updatePositionsAfterFixedUpdateInScene(_persistentScene);
 
-		//recorrer los componentes de fisica activos
+}
 
-		for (auto& comp : it.second->getCompTypeData( vdk_EC::CompType::PHYSICS ).enabledComponents) {
+void EngineCore::updatePositionsBeforeFixedUpdateInScene(vdk_EC::Scene* scene)
+{
 
-			vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
+	//TODO: recorrer tambien los inactivos?
 
-			if (collider != nullptr) {
+	//recorrer los componentes de fisica activos
+
+	for (auto& comp :scene->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
+
+		vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
+
+		if (collider != nullptr) {
+
+			if (isComponentEnabledAndAlive(collider)) {
+
+				collider->updatePhysicTransform();
+			}
+		
+		}
+	}
+}
+
+void EngineCore::updatePositionsAfterFixedUpdateInScene(vdk_EC::Scene* scene)
+{
+
+	//TODO: recorrer tambien los inactivos?
+
+	//recorrer los componentes de fisica activos
+
+	for (auto& comp : scene->getCompTypeData(vdk_EC::CompType::PHYSICS).enabledComponents) {
+
+		vdk_physics::Collider* collider = dynamic_cast<vdk_physics::Collider*>(comp.second);
+
+		if (collider != nullptr) {
+			
+			if (isComponentEnabledAndAlive(collider)) {
+
 				collider->updateTrasform();
 			}
 		}
 	}
-
-	//TODO: agregar _persistentScene
-
 }
 
 
 
 void EngineCore::pollPhysicsEvents()
 {
-	//TODO: agregar _persistentScene
-
-
 
 	//obtener el buffer de colisiones
 	auto& collBuffer = vdk_physics::PhysicsManager::getInstance()->collisionBuffer;
@@ -1146,14 +1178,28 @@ void EngineCore::pollPhysicsEvents()
 		vdk_physics::CollisionData coll = collBuffer.front();
 		collBuffer.pop();
 
-		//TODO: control de errores en los accesos
+
+
+		//TODO: control de errores en los accesos (de momento asumimos que las escenas son validas)
+
 
 		//obtener los 2 objetos involucrados en la colision
-		vdk_EC::GameObject* const gameObjectA = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.objectUid );
-		vdk_EC::GameObject* const gameObjectB = _activeScenes.at( coll.sceneId )->_gameObjectList.at( coll.otherUid );
+		vdk_EC::GameObject* gameObjectA;
+		vdk_EC::GameObject* gameObjectB;
 
+		//si la colision ha ocurrido en la escena _pesistentScene
+		if (coll.sceneId == std::nullopt) {
+			gameObjectA =_persistentScene->_gameObjectList.at(coll.objectUid);
+			gameObjectB = _persistentScene->_gameObjectList.at(coll.otherUid);
 
-
+		}
+		else { // si la colision ha ocurrido en alguna de las escenas activas
+			gameObjectA = _activeScenes.at(coll.sceneId.value())->_gameObjectList.at(coll.objectUid);
+			gameObjectB = _activeScenes.at(coll.sceneId.value())->_gameObjectList.at(coll.otherUid);
+		}
+	
+		
+		
 		//obtener la info de la colision para cada objeto
 
 		//objeto colision de A
@@ -1205,6 +1251,13 @@ void EngineCore::pollPhysicsEvents()
 	}
 }
 
+bool EngineCore::isComponentEnabledAndAlive(vdk_EC::Component* component)
+{
+	return component->isEnabled() && component->getGameObject()->isActive() && component->getGameObject()->isActiveInHierarchy() && //si el componente esta enabled
+			component->getGameObject()->isAlive(); //si el gameObject que lo contiene esta vivo
+}
+
+
 
 
 
@@ -1213,6 +1266,263 @@ void EngineCore::pollPhysicsEvents()
 
 
 #pragma endregion
+
+
+void EngineCore::refreshDeleteGameObjects()
+{
+	//destruir los gameObjects de la escena
+	for (auto& it : _activeScenes) {
+		deleteGameObjectsInScene(it.second);
+	}
+
+	deleteGameObjectsInScene(_persistentScene);
+
+}
+
+void EngineCore::refreshAddComponents()
+{
+
+	// agregar nuevos componentes
+	for (auto& it : _activeScenes)
+	{
+		addComponentsInScene(it.second);
+	}
+
+	addComponentsInScene(_persistentScene);
+}
+
+void EngineCore::refreshDeleteComponents()
+{
+	// eliminar componentes
+	for (auto& it : _activeScenes)
+	{
+		deleteComponentsInScene(it.second);
+	}
+
+	deleteComponentsInScene(_persistentScene);
+}
+
+void EngineCore::refreshChangeEnableState()
+{
+	// cambiar de listas los componentes
+	for (auto& it : _activeScenes)
+	{
+		changeComponentsEnableStateInScene(it.second);
+	}
+
+	changeComponentsEnableStateInScene(_persistentScene);
+}
+
+void EngineCore::refreshChangeSceneObjects()
+{
+	//cambiar objetos de escenas
+	for (auto& it : _toChangeSceneObjects) {
+
+		uid_t uid = it.first;
+		std::optional<string> originalSceneName = it.second.first;
+		std::optional<string> newSceneName = it.second.second;
+
+		//asumimos que las escenas existen
+
+		Scene* originalScene = nullptr;
+		Scene* newScene = nullptr;
+
+		//obtener la escena original
+
+		if (originalSceneName.has_value()) {
+
+
+			auto sceneIt = _activeScenes.find(originalSceneName.value());
+
+			if (sceneIt != _activeScenes.end()) {
+				originalScene = sceneIt->second;
+			}
+			else { // buscar en las que se van a cargar
+
+				auto it = _toActiveScenes.find(originalSceneName.value());
+
+				if (it != _toActiveScenes.end()) {
+					originalScene = it->second;
+				}
+				else {//buscar en las que se van a reiniciar
+
+					it = _toRestartScenes.find(originalSceneName.value());
+
+					if (it != _toRestartScenes.end()) {
+						originalScene = it->second;
+					}
+
+				}
+
+			}
+
+		}
+		else {
+			originalScene = _persistentScene;
+		}
+
+		//si no hemos encontrado la escena, no hacemos nada
+		if (originalScene == nullptr) {
+			continue;
+		}
+
+		//obtener la escena nueva
+
+		if (newSceneName.has_value()) {
+
+
+			auto sceneIt = _activeScenes.find(newSceneName.value());
+
+			if (sceneIt != _activeScenes.end()) {
+				newScene = sceneIt->second;
+			}
+			else { // buscar en las que se van a cargar
+
+				auto it = _toActiveScenes.find(newSceneName.value());
+
+				if (it != _toActiveScenes.end()) {
+					newScene = it->second;
+				}
+				else {//buscar en las que se van a reiniciar
+
+					it = _toRestartScenes.find(newSceneName.value());
+
+					if (it != _toRestartScenes.end()) {
+						newScene = it->second;
+					}
+
+				}
+
+			}
+
+		}
+		else {
+			newScene = _persistentScene;
+		}
+
+
+
+
+		//si no hemos encontrado la escena, no hacemos nada
+		if (originalScene == nullptr) {
+			continue;
+		}
+
+
+
+		//quitar el objeto de la escena original
+		GameObject* gameObject = originalScene->removeGameOjectFromList(uid);
+
+
+		//agregarlo a la escena nueva
+		newScene->addGameOjectToList(gameObject);
+
+
+		//settearle la nueva escena al gameObject
+		gameObject->_scene = newScene;
+
+
+
+
+	}
+
+
+	//limpiar la lista de objetos a cambiar de escena
+	_toChangeSceneObjects.clear();
+}
+
+void EngineCore::refreshDeleteScenes()
+{
+
+	//eliminar escenas
+	for (auto& e : _toDesactiveScenes) {
+
+		//buscar la escena en la lista de escenas activas
+		auto it = _activeScenes.find(e.second->_name.value());
+
+		//si la encontramos (deberiamos encontrarla siempre)
+		if (it != _activeScenes.end()) {
+
+			Scene* scene = it->second;
+
+			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene((*it).second->_name.value(), false);
+			//la quitamos de la lista de escenas activas
+			_activeScenes.erase(it);
+			//borramos la escena
+			delete scene;
+		}
+	}
+
+	_toDesactiveScenes.clear();
+}
+
+void EngineCore::refreshAddScenes()
+{
+	//agregar escenas al bucle de ejecucion
+	for (auto& it : _toActiveScenes) {
+
+		auto e = it.second;
+
+		//agregar la escena a la lista de escenas activas
+		_activeScenes.insert({ e->_name.value(),e });
+		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(e->_name.value(), true);
+	}
+
+
+
+	_toActiveScenes.clear();
+}
+
+void EngineCore::refreshRestartScenes()
+{
+
+
+	//reiniciar escenas
+	for (auto& e : _toRestartScenes) {
+
+
+		//ELIMINAR LA ESCENA
+
+		//buscar la escena en la lista de escenas activas
+		auto it = _activeScenes.find(e.second->_name.value());
+
+		//si la encontramos (deberiamos encontrarla siempre)
+		if (it != _activeScenes.end()) {
+
+			Scene* scene = it->second;
+			auto name = scene->getName();
+
+			//la quitamos de la lista de escenas activas
+			_activeScenes.erase(it);
+			//borramos la escena
+			delete scene;
+
+			vdk_physics::PhysicsManager::getInstance()->freePhysicScene(name);
+		}
+		else {
+
+			warning("No se encontro escena con el nombre: " + e.second->_name.value());
+		}
+
+
+		//VOLVER A ACTIVAR LA ESCENA
+
+		activeScene(e.first);
+
+		auto queueIt = _toActiveScenes.find(e.first);
+		auto newScene = queueIt->second;
+
+		//agregar la escena a la lista de escenas activas
+		_activeScenes.insert({ newScene->_name.value(),newScene });
+		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(newScene->_name.value(), true);
+	}
+
+	_toRestartScenes.clear();
+
+
+}
+
+
 
 
 } // namespace vdk_core

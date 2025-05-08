@@ -136,25 +136,39 @@ Se crean los script en cualquier IDE que soporte lua, serán procesados por el m
 
 Las escenas del juego se editaran usando el editor de unity (versión por definir) colocando objetos 3D con un componente que guardará la información que nos interese para el motor (componentes, datos de dichos componentes…), luego un script se ocupará de parsear la información para adaptarla a un formato propio, a partir del cual el propio motor ya será capaz de cargar la escena.
 
-### **6-Creación de build/instalador:**
+### **2.6-Creación de build/instalador:**
 
 - **Debug y Release:**
 
 Tendremos dos carpetas para almacenar las build de debug y release, y dentro de cada una la versión 32 bits y 64 bits.
 
-### **7-Otros apuntes**
+### **2.7-Otros apuntes**
 
 El motor estará preparado para poder usar carga en “caliente” de los juegos, evitando la carga innecesaria de las .dll del motor entre varias ejecuciones del juego, recompilando solo el código del juego.
 
 Para la compilación automática , se subirán todos los archivos de código fuente tanto del motor como de las dependencias del motor al repositorio. El script se encargará de compilar primero todas las dependencias y después los módulos del motor, en sus correspondientes carpetas para dejar la configuración lista para el programador.
 
-### **8-Creacion y cargado de Componentes**
+### **2.8-Creacion y cargado de Componentes (proyecto)**
 
 En este punto vamos a ver como crear, guardar y cargar un componente en el motor de VodkaEngine.
 
-1º Creacion del componente
+#### Creacion del componente
 
-![alt text](img\declaracionComponente.png)
+```cpp
+#ifndef TEST_COMPONENT_H
+#define TEST_COMPONENT_H
+
+#include "VDK_EC/Component.h"
+
+class TestComponent : public vdk_EC::Component {
+
+    void initSerializedFields(std::unordered_map<std::string, vd_EC::SerializedObject> const& map) override;
+
+    void update() override;
+}
+
+#endif // !TEST_COMPONENT_H
+```
 
 Un Componente debe tener las siguientes caracteristicas obligatoriamente.
 
@@ -179,7 +193,16 @@ _meshName = getValue<std::string>(map, "mesh");
 
 Tambien existe otro metodo definido en el propio SerializedObject, que es el que se muestra a continuación, no se recomienda su uso ya que no tiene control de errores (aunque lanzara una excepcion si el tipo es invalido, del tipo std::bad_variant_access)
 
-![alt text](img\casteoIntermedio.png)
+```cpp
+template<typename T>
+inline T getCastedBasicValue() {
+
+    if (basic) {
+        return std::get<T>(value.value())
+    }
+
+}
+```
 
 En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.
 
@@ -190,24 +213,27 @@ Ademas hay que hacer un override del metodo clone(), para que las copias de obje
 virtual Component* clone() const override {
     return new T(*this);
 }
-
-
 ```
 
 La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.
 
-2º Declaracion en el bucle principal
+#### Declaracion en el bucle principal
 
 Una vez tienes tu componente montado debes registrarlo para el correcto funcionamiento.
 
 Para ello dentro de la clase BasicComponentsMain.cpp en el metodo registerEngineComponents() añade la siguiente linea de codigo con tu componente concreto.
 
-![alt text](img\registrarComponente.png)
+```cpp
+void registerEngineComponents() {
+    vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_EC::MyComponent>();
+}
+```
 
 Es importante que no borres el registro del resto de componentes o fallaran. (Ese es el error que sale del gameObject, TestComponent no estaba declarado ahi y por tanto aparecia ese error al no reconocerse el componente.)
+
 ![alt text](img\errorFaltaDeRegistro.png)
 
-3º 'Momentaneo' Harcodear el componente en la escena de prueba
+#### 'Momentaneo' Harcodear el componente en la escena de prueba
 
 Ahora mismo no esta implementado el guardado de escenas, por lo tanto se debe harcodear la informacion del componente y las entidades en el fichero .lua. Para ello lo primero es entender cada uno de los campos del fichero:
 
@@ -274,11 +300,11 @@ Si no se es capaz de detectar el bug contactar con Adrian o Samuel en su defecto
 Para mas informacion revisar el MyComponent en la clase EC_Main.h en donde esta declarado.
 
 
-### **9-Creacion y cargado de Componentes**
+### **2.9-Creacion y cargado de Componentes (Unity)**
 
 En este punto vamos a ver como declarar GameObjects y Componentes en Unity para la exportacion de su informacio en un archivo .lua.
 
-## Declaracion de GameObjects
+#### Declaracion de GameObjects
 
 - Nos creamos un GameObject en la scene de unity, dicho GameObject se le debe asignar el nombre por el que se le quiere guardar y asegurarse que la casilla de isActive este marcada o desmarcada segun como se desee.
 
@@ -288,23 +314,24 @@ En este punto vamos a ver como declarar GameObjects y Componentes en Unity para 
 
 ![alt text](img\gameObjectInfo.png)
 
-## Declaracion de Componentes
+#### Declaracion de Componentes
 
 La declaracion de los componentes es compleja y presenta distintos apartados, por lo tanto vamos a dividir esta seccion en tres subsecciones: creacion de un componente, uso de un componente y variables de un componente.
 
-### Creacion de un Componente
+#### Creacion de un Componente
 
 Primero que nada, cabe destacar que como usuario solo debes crear los componentes de funcionalidades propias que hayas creado. Todos los componentes internos del motor ya estan incluidos dentro del PlugIn.
 
 - Para crear un componente primero crea un script con el siguiente nombre: VDK_{Nombre del componente}. Por ejemplo VDK_Transform.
 
 - Una vez este el script creado metete dentro y haz que este herede de ComponentBase en lugar de MonoBehaviour.
-
-![alt text](img\testComponent1.png)
+```cs
+public class VDK_TestComponent : ComponenteBase
+```
 
 - Al heredar de ComponentBase el trato del nombre, id y isEnable del componente se hara automaticamente. Simplemente debes asegurarte de tener el componente activado o no segun como se desee. De la misma forma el nombre del componente debe estar construido como se indica anteriormente.
 
-### Variables de un Componente
+#### Variables de un Componente
 
 El trato a las variables de inicializacion que puede tener un componente se divide en cuatro subgrupos. Independientemente de esto, hay varios puntos globales que deben tener todas la variables:
 
@@ -318,7 +345,14 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - Estas son las declaraciones mas simples, tan solo se escoge el tipo deseado y se hace una referencia a el en el script. 
 - Su valor se inicializara desde el editor puesto que al ser publico aparecera en el inspector. No obstante se pueden poner algunos valores por defecto en la declaracion de la variable.
 - Aqui hay algunos ejemplos de declaraciones: 
-    - ![alt text](img\ejemplosScriptTiposBasicos.png)
+    ```cs
+    public class VDK_TestComponent : ComponentBase 
+    {
+        public float position;
+        public double scale;
+        public string hola = "Hola";
+        public bool isReady = true;
+    ```
 
     - ![alt text](img\ejemplosEditorTiposBasicos.png)
 
@@ -329,7 +363,10 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - En el caso de los arrays multidimensionales, estos deberan declararse siguiendo el estilo de c++ ([ ][ ]) en lugar de el de c# ([ , ]).
 - Ademas los arrays multidimensionales solo podran ser inicializados dentro del script del componente.
 - El formato para crear los arrays es el siguiente:
-    - ![alt text](img\ejemplosScriptTiposIndexados.png)
+    ```cs
+    public float[] testStack;
+    public float[][] testVector = {new float[] {10, 15}, new float[] {45, 50}, new float[] {6, 11}};
+    ```
 
     - ![alt text](img\ejemplosEditorTiposIndexados.png)
 
@@ -338,7 +375,15 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - Este tipo de variable es perfectamente serializable desde el editor. 
 - No obstante, si quisieramos poner valores por defecto seria necesario completar el SerializableDictionary con una instancia de una Lista que sea del tipo de la clase propia PairKeyValue.
 - El formato para ambas declaraciones es el siguiente:
-    - ![alt text](img\ejemplosScriptTiposKeyValue.png)
+    ```cs
+    public SerializableDictionary<string, float> testMap;
+
+    public SerializableDictionary<string, float> testMap2 = new SerializableDictionary<string, float>(new List<PairKeyValue<string, float>>) 
+    {
+        new PairKeyValue<string, float>("uno", 1),
+        new PairKeyValue<string, float>("dos", 2)
+    }
+    ```
 
     - ![alt text](img\ejemplosEditorTiposKeyValue.png)
 
@@ -347,7 +392,16 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - Las variables dentro del struct siguen el mismo formato que hemos visto anteriormente.
 - El struct se inicializara desde el editor. Para ello el struct que te crees debe incluir la linea [System.Serializable]. En caso de querer establecer unos valores por defecto, sera necesario declarar un constructor en el struct para despues inicializarlo con un MyStruct x = new MyStruct()
 - El formato para la declaracion es el siguiente:
-    - ![alt text](img\ejemplosScriptStruts.png)
+    ```cs
+    [System.Serializable]
+    public truct MyStruct
+    {
+        public int myInt;
+        public float myFloat;
+        public string myString;
+    }
+    public MyStruct myStructInstance;
+    ```
 
     - ![alt text](img\ejemplosEditorStructs.png)
 
@@ -355,7 +409,18 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - Para declarar una variable de tipo enum, dentro de la propia clase se definira el enum, tras lo cual se hara una instancia publica con el valor especifico del enum que debera de tomar.
 - Sera necesario escribir [Serializable] por encima de la declaracion del enum para que este aparezca en el editor.
 - El formato para la declaracion es el siguiente:
-    - ![alt text](img\ejemplosScriptTipoEnum.png)
+    ```c#
+    [Serializable]
+    public enum RigidbodyType
+    {
+        Dynamic, 
+        Static
+    }
+
+    [Tooltip("Tipo de Rigidbody")]
+    [Header("Tipo de Rigidbody")]
+    public RigidbodyType rigidbodyType = RigidbodyType.Dynamic;
+    ```
 
     - ![alt text](img\ejemplosEditorTipoEnum.png)
 
@@ -363,21 +428,25 @@ El trato a las variables de inicializacion que puede tener un componente se divi
 - Las variables referencia solo pueden ser para GameObjects o Componentes que hereden de ComponentBase, no pudiendo tener referencias de ningun otro tipo.
 - Dichas referencias deben de hacerse teniendo la variable publica, no mediante el uso de SerializeField.
 - El formato para la declaracion es el siguiente:
-    - ![alt text](img\ejemplosScriptTiposReferencia.png)
+    ```cs
+    public GameObject myGOReference;
+
+    public VDK_LightComponent myComponentReference;
+    ```
 
     - ![alt text](img\ejemplosEditorTiposReferencia.png)
 
-### Uso de un componente
+#### Uso de un componente
 
 - Para usar un componente simplemente ubicalo en la seccion de scripts. Una vez ubicado solamente tienes que arrastrarlo al GameObject especifico y ya estara listo.
 
-### Guardado de Prefabs
+### 2.10 Guardado de Prefabs
 - Para que un prefab del proyecto sea almacenado dentro del respectivo prefabs.lua sera necesario tener la declaracion del prefab dentro de una carpeta llamada **Prefabs** obligatoriamente.
 
 - Dentro de dicha carpeta se pueden generar las subcarpetas y organizacion que se desee. Además cualquiero otro elemento dentro de dicha carpeta que no sea un prefab sera totalmente ignorado en el archivo de guardado.
 
 
-## Cómo exportar de Blender a Ogre
+### 2.11 Cómo exportar de Blender a Ogre
 
 - 1- Primero bajarse el siguiente repo de github: https://github.com/OGRECave/blender2ogre
 - 2- Coger la carpeta io_ogre del repo y ponerla en el directorio de tu instalación de Ogre en ``/scripts/addons_core``
@@ -387,19 +456,19 @@ El trato a las variables de inicializacion que puede tener un componente se divi
   Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre.
 - 6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.
 
-## Cómo exportar de Unity a Ogre
+### 2.12 Cómo exportar de Unity a Ogre
 
 - 1- En el package manager de unity bajarse el paquete ``fbx exporter``
 - 2- Meter todo el modelo en un GameObject padre, hacer doble clic en él y darle a export as fbx. En el ajuste de ``export format`` poner binary en vez de ascii.
 - 3- Arrastrar el fbx a blender y hacer el mismo procedimiento que arriba.
 
-## Como gestionar el input
+### 2.13 Como gestionar el input
 
 La gestion del input necesita que se definan una serie de acciones que representaran cosas como _saltar_, _moverse_, _mirar_. Una vez creadas las acciones se tienen que asociar a los inputs que haran que sus datos varien. Por ultimo se debe conectar a las acciones funciones atraves de las cuales procesaremos el estado de una accion.
 
 > Toda la gestion de las acciones se realiza buscando las acciones por su nombre, por lo que es importante no cometer errores de escritura
 
-### Registro de aciones y asociacion a botones
+#### Registro de aciones y asociacion a botones
 
 ```CPP
 //Por ahora se hara la creacion y enlazado con botones en el resgister components
@@ -438,7 +507,7 @@ void registerComponents()
 
 > Se recomienda Mirar las opciones de cada tipo de binding
 
-### Suscripcion a acciones
+#### Suscripcion a acciones
 
 Las acciones solo se asociaran con funciones que sean de al forma `void (const ActionContext &)` para poder informar del estado de la accion. Para ello se empleara una macro para realizar la suscripcion a esa accion y la desuscripcion en los metodos `onEnable` y `onDisable` de los componentes
 
@@ -459,6 +528,18 @@ void PlayerMovement::onDisable()
 ```
 
 > Es importante que la suscripcion y la desuscripcion se realicen sobre la misma funcion con el mismo nombre de accion
+
+### 2.14 Exportar escena y prefabs de Unity a lua para escenas de testing
+
+Desde Unity, con la escena abierta. En la barra de acciones superior, hacer click en VodkaEngine - Exportar escena a Lua
+
+![alt text](image.png)
+
+Hacer click en Generar.
+
+Para probar la escena, cambiar de carpeta a build/Assets/scenes y cambiarle el nombre. 
+
+En la carpeta build, abre vdk_engine.cfg y cambia el valor del parametro `firstSceneName:` al nombre de la escena de prueba que has creado.
 
 
 ## **3-Deployment**

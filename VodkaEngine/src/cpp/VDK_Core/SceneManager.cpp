@@ -39,6 +39,12 @@ void SceneManager::desactiveScene(const std::string& sceneName)
 	_engineCore->desactiveScene(sceneName);
 }
 
+void SceneManager::restartScene(const std::string& sceneName)
+{
+	_engineCore->restartScene(sceneName);
+
+}
+
 #pragma endregion
 
 

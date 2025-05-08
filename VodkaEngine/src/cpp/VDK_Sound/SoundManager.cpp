@@ -7,7 +7,6 @@
 #include <fmod_common.h>
 
 #include "VDK_Channel.h"
-#include "Vektor.h"
 #include "VdkException.h"
 #include "DebugMain.h"
 
@@ -18,7 +17,7 @@ namespace vdk_sound
 const int DEFAULT_CHANNELS = 128;
 
 /**
- * Nota: Siempre que haya llamada a un m�todo de FMOD hay que comprobar si dan algun error.
+ * Nota: Siempre que haya llamada a un metodo de FMOD hay que comprobar si dan algun error.
  * Esto se va a hacer llamando a ErrorCheck, metodo que ya lanzara el correspondiente error.
  */
 
@@ -119,9 +118,17 @@ VDK_API VDK_Channel* SoundManager::playSound(std::string soundId, int chanGroup)
 
     } else
     {
-
-        result =
-            _system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &fChannel);
+        try {
+            result =
+                _system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &fChannel);
+        }
+        catch (...) {
+            vdk_debug::warning(
+                std::format("Error de sonido: El canal por el que querias reproducir el sonido {} no existe.\n"
+                    "Reproduciendo por el canal por defecto.", soundId));
+            result =
+                _system->playSound(_soundMap[soundId], _defaultGroup, false, &fChannel);
+        }
     }
 
     errorCheck(result, false);
@@ -143,8 +150,15 @@ VDK_API void SoundManager::addChannelGroup(const char *name, int parentChannel)
 
     } else
     {
-
-        _channelGroupList[parentChannel]->addGroup(newChannel);
+        try {
+            _channelGroupList[parentChannel]->addGroup(newChannel);
+        }
+        catch (...) {
+            vdk_debug::warning(
+                std::format("Error de sonido: El canal al cual querias añadir el hijo {} no existe.\n"
+                    "Heredando del canal por defecto.", name));
+            _defaultGroup->addGroup(newChannel);
+        }
     }
 
     _channelGroupList.push_back(newChannel);
@@ -163,8 +177,12 @@ VDK_API void SoundManager::channelGroupVolume(float newVol, int channelGroup)
 
     } else
     {
-
-        result = _channelGroupList[channelGroup]->setVolume(newVol);
+        try {
+            result = _channelGroupList[channelGroup]->setVolume(newVol);
+        }
+        catch (...) {
+            vdk_debug::warning("El canal al cual querias cambiar el volumen no existe.");
+        }
     }
 
     errorCheck(result, false);
@@ -181,10 +199,29 @@ VDK_API void SoundManager::pauseGroup(bool pause, int channelGroup)
 
     } else
     {
-
-        result = _channelGroupList[channelGroup]->setPaused(pause);
+        try {
+            result = _channelGroupList[channelGroup]->setPaused(pause);
+        }
+        catch (...) {
+            vdk_debug::warning("El canal al cual querias pausar no existe.");
+        }
     }
 
+    errorCheck(result, false);
+}
+
+VDK_API void SoundManager::setMinMax3D(float min, float max, std::string soundId)
+{
+    if (_soundMap.count(soundId) == 0)
+        return;
+
+    FMOD::Sound* theSound = _soundMap[soundId];
+    FMOD_RESULT result;
+
+    result = theSound->set3DMinMaxDistance(min, max);
+    errorCheck(result, false);
+
+    result = theSound->setMode(FMOD_3D_LINEARSQUAREROLLOFF);
     errorCheck(result, false);
 }
 
@@ -299,6 +336,7 @@ void SoundManager::defaultChannelSetup()
     _defaultGroup->addGroup(music);
     _defaultGroup->addGroup(sfx);
 
+    _channelGroupList.push_back(_defaultGroup);
     _channelGroupList.push_back(music);
     _channelGroupList.push_back(sfx);
 
