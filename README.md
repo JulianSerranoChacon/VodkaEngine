@@ -6,7 +6,7 @@ El motor se compone de varios módulos (*dll implicitas*),
 el motor carga la *.dll* donde está el código del juego. 
 Cada módulo se encargará de un apartado referente a la ejecución del
 juego o contendrán código auxiliar para facilitar el desarrollo
- a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI o Scripts.** Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
+ a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI**, entre otros. Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
 
 ## Estructura de la solución
 
@@ -188,7 +188,7 @@ básicos que facilitarán la labor del desarrollador y servirán
 de interfaz de cara a interacturar con partes de 
 los módulos del motor. El resto de componentes que 
 se quieran crear se harán heredando de la clase `Component` en 
-c++ y también se podra usar LUA como lenguaje de scripting.
+c++.
 
 #### Detalles del modulo
 
@@ -316,9 +316,11 @@ Módulo usado para facilitar la vida de los desarrolladores
 
 ### Main 💡
 
-Módulo donde se ejecuta el bucle principal del motor. Además de ser el módulo desde donde se inicializan y se desactivan el resto.
+Módulo donde se ejecuta el bucle principal del motor, es el punto de entrada del .exe del motor, y el unico modulo que no es una dll, lo unico que contiene es la clase EngineLauncher, la cual se encarga de crear y lanzar el motor y mostrar la ventana de error en caso de errores. 
 
-El bucle del motor llamará a las actualizaciones de los módulos pertinentes estos son: **Físicas, Render, EC, Input y UI**.
+Este módulo al ser un .exe no puede exportar ninguna clase ni funcionalidad al usuario, por ello es lo mas sencillo posible.
+
+Usamos la clase EngineLauncher, para "esconder" las funciones de gestion del bucle de juego al usuario, para que no las pueda llamar por error.
 
 ---
 
