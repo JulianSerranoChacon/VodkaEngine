@@ -16,7 +16,7 @@ var searchData=
   ['getcastedbasicvalue_13',['getCastedBasicValue',['../db/dd4/classvdk__EC_1_1SerializedObject.html#abde1ea39d59d280b457ace2371c077ed',1,'vdk_EC::SerializedObject']]],
   ['getchannelvolume_14',['getChannelVolume',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#aef7176b7db92c03f4a2d4ae7c9354ace',1,'vdk_sound::VDK_Channel']]],
   ['getcomponent_15',['getComponent',['../d1/d2e/classvdk__EC_1_1Component.html#af3fc709644a6ee3ffe6496d8fe2fe521',1,'vdk_EC::Component::getComponent()'],['../d1/d2e/classvdk__EC_1_1Component.html#a51321ae854f4623d5992bb86f155d089',1,'vdk_EC::Component::getComponent(std::string const &amp;typeName)'],['../df/db3/classvdk__EC_1_1GameObject.html#af3fc709644a6ee3ffe6496d8fe2fe521',1,'vdk_EC::GameObject::getComponent()'],['../df/db3/classvdk__EC_1_1GameObject.html#a51321ae854f4623d5992bb86f155d089',1,'vdk_EC::GameObject::getComponent(std::string const &amp;typeName)']]],
-  ['getcomponentonchildren_16',['getComponentOnChildren',['../d0/d5b/classvdk__EC_1_1Transform.html#a1751644cf6f8857644e31ce0bbb95e5d',1,'vdk_EC::Transform']]],
+  ['getcomponentonchildren_16',['getComponentOnChildren',['../d0/d5b/classvdk__EC_1_1Transform.html#a842c8eede0e4e7789d45a351dafc6205',1,'vdk_EC::Transform']]],
   ['getdeltatime_17',['getDeltaTime',['../d0/d70/classvdk__Utils_1_1Time.html#a26f7149bd6d23b404e6bea7143ac92a4',1,'vdk_Utils::Time']]],
   ['getfixeddeltatime_18',['getFixedDeltaTime',['../d0/d70/classvdk__Utils_1_1Time.html#a937da222a60dc699013b2482439a478a',1,'vdk_Utils::Time']]],
   ['getgameobject_19',['getGameObject',['../d1/d2e/classvdk__EC_1_1Component.html#ab2c704ef0501f789e3053f13d73a633a',1,'vdk_EC::Component']]],

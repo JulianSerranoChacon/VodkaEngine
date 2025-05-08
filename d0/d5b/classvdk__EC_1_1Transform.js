@@ -8,7 +8,7 @@ var classvdk__EC_1_1Transform =
     [ "getAbsolutePosition", "d0/d5b/classvdk__EC_1_1Transform.html#a85eda79c2ab7cd8e5e38b64f7de89d25", null ],
     [ "getAbsoluteRotation", "d0/d5b/classvdk__EC_1_1Transform.html#ad3f2616379f9de93a250bf6f0322d100", null ],
     [ "getAbsoluteScale", "d0/d5b/classvdk__EC_1_1Transform.html#af92db681d94ebef85d6346845beecec6", null ],
-    [ "getComponentOnChildren", "d0/d5b/classvdk__EC_1_1Transform.html#a1751644cf6f8857644e31ce0bbb95e5d", null ],
+    [ "getComponentOnChildren", "d0/d5b/classvdk__EC_1_1Transform.html#a842c8eede0e4e7789d45a351dafc6205", null ],
     [ "getParent", "d0/d5b/classvdk__EC_1_1Transform.html#a9b58c1153478f617a36ff6e0dde44b50", null ],
     [ "getRelativePosition", "d0/d5b/classvdk__EC_1_1Transform.html#ac84f9edda1eaabe03f5712208e2daecd", null ],
     [ "getRelativeRotation", "d0/d5b/classvdk__EC_1_1Transform.html#a14c46f21ea2a728ec95206944cb0d3cb", null ],
