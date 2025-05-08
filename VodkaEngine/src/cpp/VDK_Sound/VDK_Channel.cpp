@@ -98,5 +98,5 @@ bool vdk_sound::VDK_Channel::channelPlaying()
 {
     bool playing;
     _ch->isPlaying(&playing);
-    return &playing;
+    return playing;
 }
