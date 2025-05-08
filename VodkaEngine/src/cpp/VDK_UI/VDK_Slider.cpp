@@ -28,6 +28,7 @@ vdk_UI::VDK_Slider::~VDK_Slider()
 {    
     if (_front != nullptr) {
         //delete _front;
+        UIManager::getInstance()->addPanel(_front);
     }    
 }
 
