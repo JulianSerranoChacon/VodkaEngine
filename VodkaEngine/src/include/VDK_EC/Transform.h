@@ -130,7 +130,7 @@ public:
 
     VDK_API Component* clone() const override { return new Transform(*this); }
 
-    VDK_API std::list<Transform*> getComponentOnChildren()
+    VDK_API std::list<Transform*> getAllChildren()
     {
         return _children;
     }
