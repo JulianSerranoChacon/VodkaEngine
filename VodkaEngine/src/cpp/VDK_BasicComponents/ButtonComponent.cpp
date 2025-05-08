@@ -102,6 +102,7 @@ void vdk_basic_components::ButtonComponent::onEnable()
 
 void vdk_basic_components::ButtonComponent::onDisable()
 {
+	unbindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
 }
 
 void vdk_basic_components::ButtonComponent::onDestroy()
@@ -109,7 +110,6 @@ void vdk_basic_components::ButtonComponent::onDestroy()
 	if (_button != nullptr) {
 		delete _button;
 	}
-	unbindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
 }
 
 void vdk_basic_components::ButtonComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
