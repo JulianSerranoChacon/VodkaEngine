@@ -114,7 +114,7 @@ void vdk_basic_components::SoundEmitter::pause(bool paused)
 {
     _paused = paused;
 
-    if(_soundChannel != nullptr)
+    if(_soundChannel != nullptr && _soundChannel->validChannel())
         _soundChannel->pauseChannel(paused);
 }
 
@@ -122,19 +122,19 @@ void vdk_basic_components::SoundEmitter::stop()
 {
     _paused = true;
 
-    if(_soundChannel != nullptr)
+    if(_soundChannel != nullptr && _soundChannel->validChannel())
         _soundChannel->stopChannel();
 }
 
 void vdk_basic_components::SoundEmitter::setVolume(float vol)
 {
-    if(_soundChannel != nullptr)
+    if(_soundChannel != nullptr && _soundChannel->validChannel())
         _soundChannel->setChannelVolume(vol);
 }
 
 float vdk_basic_components::SoundEmitter::getVolume()
 {
-    if(_soundChannel != nullptr)
+    if(_soundChannel != nullptr && _soundChannel->validChannel())
     {
         return _soundChannel->getChannelVolume();
     } else
