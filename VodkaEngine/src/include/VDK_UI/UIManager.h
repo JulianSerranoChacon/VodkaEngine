@@ -102,6 +102,7 @@ public:
     }
 
     VDK_API void deleteFunnySliders() {
+        _overlay->clear();
         for (VDK_Panel* p : _funnySliderPanels) {
             if (p != nullptr) {
                 delete p;
