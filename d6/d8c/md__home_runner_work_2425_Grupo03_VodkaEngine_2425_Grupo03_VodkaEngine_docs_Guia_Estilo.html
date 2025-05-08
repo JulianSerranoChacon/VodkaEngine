@@ -94,15 +94,15 @@ $(document).ready(function(){initNavTree('d6/d8c/md__home_runner_work_2425_Grupo
   <div class="headertitle"><div class="title">GUIA DE ESTILO </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1><a class="anchor" id="autotoc_md35"></a>
+<div class="textblock"><h1><a class="anchor" id="autotoc_md46"></a>
 1. Lenguaje</h1>
 <p>Se usará el inglés para nombres de clases, métodos, funciones y variables junto a todo lo referente a la programación Se usará el español para los comentarios, no obstante se evitaran caracteres especiales comunes al lenguaje, mediante omisión o sustitución: Tildes: total omisión de estas <b>…</b>: se sustituirá por etc. <b>Ñ</b>: se sustituirá por ny</p>
-<h1><a class="anchor" id="autotoc_md36"></a>
+<h1><a class="anchor" id="autotoc_md47"></a>
 2. Comentarios del código</h1>
 <p>Para los comentarios externos al interior de las funciones y métodos usaremos el formato doxygen <code>/***/</code> ya que nos permitirá generar una página donde poder leer la documentación de la API del motor de manera más fácil. Los comentarios se harán en el archivo .h de la clase</p>
-<h2><a class="anchor" id="autotoc_md37"></a>
+<h2><a class="anchor" id="autotoc_md48"></a>
 Cómo comentar para que doxygen lo reconozca:</h2>
-<h3><a class="anchor" id="autotoc_md38"></a>
+<h3><a class="anchor" id="autotoc_md49"></a>
 Comentarios de Función:</h3>
 <div class="fragment"><div class="line"><span class="comment">/*</span></div>
 <div class="line"><span class="comment">* @brief Suma dos números enteros.</span></div>
@@ -116,7 +116,7 @@ Comentarios de Función:</h3>
 <div class="line">  <span class="keywordtype">int</span> sumar(<span class="keywordtype">int</span> a, <span class="keywordtype">int</span> b) {</div>
 <div class="line">  <span class="keywordflow">return</span> a + b;</div>
 <div class="line">  }</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md39"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md50"></a>
 Comentarios de Clase:</h3>
 <div class="fragment"><div class="line">  <span class="comment">/*</span></div>
 <div class="line"><span class="comment">* @brief Una clase de ejemplo.</span></div>
@@ -141,7 +141,7 @@ Comentarios de Clase:</h3>
 <div class="line">    };</div>
 <div class="line">    Comentarios de Variable:</div>
 <div class="line">    <span class="keywordtype">int</span> contador; </div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md40"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md51"></a>
 Comentar dentro de métodos/funciones:</h2>
 <p>Comentarios de variables locales:</p>
 <div class="fragment"><div class="line"><span class="comment">//Contador para la repetición del bucle while encargado de…</span></div>
@@ -159,7 +159,7 @@ Comentar dentro de métodos/funciones:</h2>
 <div class="line"><span class="keywordflow">while</span>(){</div>
 <div class="line">…</div>
 <div class="line">}</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md41"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md52"></a>
 3. Espaciado</h1>
 <p>El espacio que se reservara seguirá el siguiente criterio:</p>
 <ul>
@@ -178,13 +178,13 @@ Comentar dentro de métodos/funciones:</h2>
 </div><!-- fragment --><ul>
 <li><b>Espaciado en ()</b>: no se dejará ningún espacio entre el nombre de la estructura y el () que la conforma.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md42"></a>
+<h1><a class="anchor" id="autotoc_md53"></a>
 4. Llaves</h1>
 <p>Las llaves que conforman el inicio de ciertas estructuras seguirán el siguiente criterio: La llave inicial se colocará en la misma línea que la declaración de la estructura y la final se colocará en una línea posterior. Entre las llaves y el código en el interior de una estructura se dejará una línea de espaciado con ambas. En caso de que una estructura solo cuente con una línea en su interior se omitirá el uso de llaves y se pondrá el código en una línea inferior a la declaración con un espacio de un tab respecto a ella.</p>
-<h1><a class="anchor" id="autotoc_md43"></a>
+<h1><a class="anchor" id="autotoc_md54"></a>
 5. Nomenclaturas</h1>
 <p>Todos los nombres (de cualquier tipo de datos) deberán tener significado, prohibido nombrar variables “cosa”, los nombres deben ser descriptivos y ayudar a entender el código.</p>
-<h2><a class="anchor" id="autotoc_md44"></a>
+<h2><a class="anchor" id="autotoc_md55"></a>
 Convenciones de nombres</h2>
 <ul>
 <li><b>Variables locales</b>: <em>lower camelcase</em> <code>int unNumero = 0;</code></li>
@@ -199,18 +199,18 @@ Convenciones de nombres</h2>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md45"></a>
+<h2><a class="anchor" id="autotoc_md56"></a>
 Nombres cortos aceptables:</h2>
 <p>No obstante se pueden utilizar caracteres para variables de uso común índices: i, j, k. contadores: n iteradores: it</p>
-<h2><a class="anchor" id="autotoc_md46"></a>
+<h2><a class="anchor" id="autotoc_md57"></a>
 Nombres de archivo(código, recursos…)</h2>
 <ul>
 <li><b>Archivos de código</b>: si son archivos de clase, usarán el propio nombre de clase(MiClase.h/MiClase.cpp) con el mismo formato (<em>upper camelcase</em>). Si no son archivos de clase, deberán tener un nombre descriptivo de su contenido</li>
 <li><b>Archivos de recursos</b>: se usará el formato snake case (<em>mi_foto_chula.png</em>), para todos los tipos de archivos (*.mp3 , .png , …*)</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md47"></a>
+<h1><a class="anchor" id="autotoc_md58"></a>
 6. Variables y Estructuras</h1>
-<h2><a class="anchor" id="autotoc_md48"></a>
+<h2><a class="anchor" id="autotoc_md59"></a>
 Uso de variables</h2>
 <p>Siempre que se pueda se inicializarán las variables locales una vez declaradas.</p>
 <p>Respecto a las variables empleadas para estructuras de iteración se anima a realizar la declaración del iterador dentro de la declaración del bucle. Para así poder utilizar el mismo nombre de variable en bucles distintos consecutivos (no anidados)</p>
@@ -219,22 +219,22 @@ Uso de variables</h2>
 <div class="line">    i++;</div>
 <div class="line">}</div>
 </div><!-- fragment --><p>En la medida de lo posible evitar el uso de variables globales o constantes, solo usarlas con causa justificada.</p>
-<h2><a class="anchor" id="autotoc_md49"></a>
+<h2><a class="anchor" id="autotoc_md60"></a>
 Uso de enum</h2>
 <p>Se usará <code>enum class</code> para definir los distintos enums dentro del código</p>
 <p>Esto debido a que nos evita conflictos de nombre, nos ayudará a tener el código más legible y además se recomienda su uso desde su implementación en el estándar de C++11</p>
-<h2><a class="anchor" id="autotoc_md50"></a>
+<h2><a class="anchor" id="autotoc_md61"></a>
 Smart pointers</h2>
 <p>No se usarán smart pointers, teniendo nosotros el control completo de la creación y liberación de memoria, <code>new/delete</code> explícito, siendo responsabilidad del programador liberar la memoria en el momento deseado.</p>
-<h1><a class="anchor" id="autotoc_md51"></a>
+<h1><a class="anchor" id="autotoc_md62"></a>
 7. Clases</h1>
-<h2><a class="anchor" id="autotoc_md52"></a>
+<h2><a class="anchor" id="autotoc_md63"></a>
 Uso de clases y structs</h2>
 <p>Se usarán structs para cualquier objeto que se encargue únicamente de almacenar datos(sin ningún tipo de método). Si se necesita implementar métodos, se usarán clases</p>
-<h2><a class="anchor" id="autotoc_md53"></a>
+<h2><a class="anchor" id="autotoc_md64"></a>
 Uso de herencia</h2>
 <p>Se usará la herencia que sea necesaria (private/protected/public) en cada caso, según las necesidades de la arquitectura, pero por lo general se suele usar public, en casos donde sea necesario usar otro tipo de herencia, comentar y justificar su uso.</p>
-<h2><a class="anchor" id="autotoc_md54"></a>
+<h2><a class="anchor" id="autotoc_md65"></a>
 Orden de métodos/atributos de las clases</h2>
 <p>Los atributos de las clases se expondrán en orden de accesibiliad a los miembros de la calse por otra externa, vease de lo más publico a los más privados (public/protected/private). Dentro de cada uno de los bloques se escribirá en orden:</p>
 <ol type="1">
@@ -244,20 +244,20 @@ Orden de métodos/atributos de las clases</h2>
 <li>El resto de métodos</li>
 <li>Variables.</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md55"></a>
+<h2><a class="anchor" id="autotoc_md66"></a>
 Uso de funciones virtuales</h2>
 <p>Se recomienda muy fuertemente el uso de las palabras reservadas “override” y “final” para indicar respectivamente, cuando una función virtual sobreescribe a una función de una clase padre y cuando una función no será sobreescrita por clases hijas.</p>
 <p><b>Recordatorio</b>: los destructores de clases que tendrán clases hijas, deben ser siempre <code>virtual</code>, de lo contrario puede haber MEMORY LEAKS.</p>
-<h1><a class="anchor" id="autotoc_md56"></a>
+<h1><a class="anchor" id="autotoc_md67"></a>
 8. Cabeceras y Directivas</h1>
-<h2><a class="anchor" id="autotoc_md57"></a>
+<h2><a class="anchor" id="autotoc_md68"></a>
 Directiva para evitar la inclusión múltiple</h2>
 <p>Se utilizará la directiva <code>#ifndef/#define/#endif</code> en lugar de la <code>#pragma</code> once en las clases ya que es un formato estandarizado soportado por todos los IDEs cosa que no sucede con la directiva <code>#pragma</code></p>
-<h2><a class="anchor" id="autotoc_md58"></a>
+<h2><a class="anchor" id="autotoc_md69"></a>
 &lt;tt&gt;#include&lt;/tt&gt;</h2>
 <p>El fichero <code>.cpp</code> contiene la mayoría de los includes, dejando al <code>.h</code> con los mínimos necesarios. Se evitará emplear cabeceras de inclusión generales de las librerías. En su lugar se usarán includes específicos. Vease evitar <code>#include&lt;SDL.h&gt;</code> en favor de <code>#include&lt;SDL_main.h&gt;</code></p>
 <p>Exceptuando los casos en los cuales se necesite incluir un <code>.h</code> para la implementación de alguna función en otro <code>.h</code>, se priorizará el uso de <em>forward declaration</em>.</p>
-<h2><a class="anchor" id="autotoc_md59"></a>
+<h2><a class="anchor" id="autotoc_md70"></a>
 Orden de inclusiones</h2>
 <p>El orden de las inclusiones junto a los símbolos para su inclusión será el siguiente:</p>
 <ol type="1">
@@ -278,7 +278,7 @@ Orden de inclusiones</h2>
 <p>Entre cada bloque indicado en el orden de inclusiones se añadirá <b>obligatoriamente</b> al menos un salto de línea para facilitar la diferenciación.</p>
 <p>Es usar <code>&lt;&gt;</code> solo para inclusiones de código que no sea generado por nosotros y <code>“”</code> para el que sí, de esta forma nos será más fácil poder saber y reconocer de donde proceden las dependencias</p>
 <p>Es recomendable añadir comentarios en las inclusiones siempre que ayuden a la legibilidad del código y a la comprensión de las dependencias del fichero.</p>
-<h2><a class="anchor" id="autotoc_md60"></a>
+<h2><a class="anchor" id="autotoc_md71"></a>
 Uso de &lt;tt&gt;#region&lt;/tt&gt;</h2>
 <p>Se hará uso del <code>#region</code> dentro del código para agrupar metodos y funciones del mismo, siguiendo el criterio de:</p>
 <ul>
@@ -286,34 +286,34 @@ Uso de &lt;tt&gt;#region&lt;/tt&gt;</h2>
 <li>Agrupar métodos y funciones que actúan sobre una misma variable o estructura dentro de una clase, por ejemplo todos los métodos que accedan y editen una lista dentro de una clase. El uso de #region NO sustituye al comentado del código, es sólo una ayuda más.</li>
 </ul>
 <p>El empleo de la directiva <code>#region</code> es con la intención de facilitar la estructuración del código</p>
-<h2><a class="anchor" id="autotoc_md61"></a>
+<h2><a class="anchor" id="autotoc_md72"></a>
 Uso de alias &lt;tt&gt;using aliasName = original name;&lt;/tt&gt;</h2>
 <p>Se realizará en el ámbito en el que se vayan a usar las variables con el alias, es decir, si se usa para variables o métodos de la clase, que vayan a ser consultados desde fuera, deberán ir en el <code>.h</code> (siempre que sea dentro de una clase y no en el scope global), si se usa para facilitar implementaciones internas de la clase, pueden ir en el <code>.cpp</code></p>
-<h1><a class="anchor" id="autotoc_md62"></a>
+<h1><a class="anchor" id="autotoc_md73"></a>
 9. &lt;tt&gt;namespace&lt;/tt&gt;</h1>
-<h2><a class="anchor" id="autotoc_md63"></a>
+<h2><a class="anchor" id="autotoc_md74"></a>
 Uso de &lt;tt&gt;using namespace&lt;/tt&gt;</h2>
 <p>Queda totalmente prohibido usar “using namespace = …” en los ficheros <code>.h</code>.</p>
 <p>En los ficheros <code>.cpp</code>, se permite su uso, siempre y cuando esté bien comentado y teniendo mucho cuidado de no generar conflictos de nombres.</p>
-<h2><a class="anchor" id="autotoc_md64"></a>
+<h2><a class="anchor" id="autotoc_md75"></a>
 Uso de &lt;tt&gt;namespace&lt;/tt&gt;</h2>
 <p>Usar al menos 1 namespace por módulo, dependiendo del módulo puede ser necesario usar más namespaces internos.</p>
 <p>Los namespaces deberán usarse en los .h así como en los .cpp que contengan implementación de código dentro del namespace</p>
-<h2><a class="anchor" id="autotoc_md65"></a>
+<h2><a class="anchor" id="autotoc_md76"></a>
 Indentación en &lt;tt&gt;namespace&lt;/tt&gt;</h2>
 <p>No indendar namespaces: El código dentro del namespace no tendrá otro nivel de indentación. Esto se hace ya que la gran parte del código estrá dentro de un namespace y añade un nivel de identación que no aporta a la legibilidad del código.</p>
-<h1><a class="anchor" id="autotoc_md66"></a>
+<h1><a class="anchor" id="autotoc_md77"></a>
 10. Implementación en &lt;tt&gt;.h&lt;/tt&gt;</h1>
 <p>Se realizan implementaciones en los .h sólo cuando sea estrictamente necesario, por lo general las implementaciones deben ir en los .cpp.</p>
 <p>Se permite esta práctica en los siguientes casos especiales, en los cuales además se debe acompañar de la directiva inline: Getters y setters Métodos simples de menos de 5 líneas no recursivos</p>
 <p>En cuanto a los métodos simples , no se usará en métodos recursivos, que cuenten con un switch o con un bucle, ya que en estos casos es ineficiente para el compilador.</p>
-<h1><a class="anchor" id="autotoc_md67"></a>
+<h1><a class="anchor" id="autotoc_md78"></a>
 11. Macros</h1>
-<h2><a class="anchor" id="autotoc_md68"></a>
+<h2><a class="anchor" id="autotoc_md79"></a>
 Uso de macros</h2>
 <p>Se evitará lo máximo posible el uso de las macros, excepto en casos en los que sea estrictamente necesario.</p>
 <p>Se toma como referencia la <a href="https://google.github.io/styleguide/cppguide.html#Friends">guia de estilo de C++ de google</a> realizando ciertas modificaciones que se ajustan al desarrollo de videojuegos</p>
-<h1><a class="anchor" id="autotoc_md69"></a>
+<h1><a class="anchor" id="autotoc_md80"></a>
 12. Singletons</h1>
 <p>Ejemplo de codigo de singletons basico:</p>
 <p>Nota: init() y close() pueden lanzar excepciones en su creacion/liberacion de recursos segun el caso.</p>
