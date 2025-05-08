@@ -29,12 +29,14 @@ void vdk_basic_components::SliderComponent::changePos(float x, float y)
 {
 	_posX = x;
 	_posY = y;
+	_slider->setPosition(_posX, _posY);
 }
 
 void vdk_basic_components::SliderComponent::changeSize(float width, float height)
 {
 	_width = width;
 	_height = height;
+	_slider->setDimensions(_width, _height);
 }
 
 void vdk_basic_components::SliderComponent::changeMaterial(std::string mat)
@@ -80,10 +82,6 @@ void vdk_basic_components::SliderComponent::awake()
 
 void vdk_basic_components::SliderComponent::update()
 {
-	_slider->setPosition(_posX, _posY);
-	_slider->setDimensions(_width, _height);
-
-	_slider->updateValue(_value);
 }
 
 void vdk_basic_components::SliderComponent::onEnable()
