@@ -240,6 +240,8 @@ VDK_API void SoundManager::updateListenerPosition(int index, vdk_Utils::Vektor3 
                                                   vdk_Utils::Vektor3 forward,
                                                   vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel)
 {
+    up.normalize();
+    forward.normalize();
     FMOD_VECTOR upp = toFmodVector(up);
     FMOD_VECTOR forw = toFmodVector(forward);
     FMOD_VECTOR poss = toFmodVector(pos);
