@@ -9,7 +9,6 @@
 // #define VDK_API __declspec(dllimport) // Import functions
 // #endif
 
-#include <map>
 #include <string>
 #include <SDL_events.h>
 #include "../VDK_Utils/checkML.h"

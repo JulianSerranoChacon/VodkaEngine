@@ -1,15 +1,10 @@
 #include <functional>
-#include <iostream>
 #include <string>
 #include <assert.h>
 
 #include <SDL.h>
 #include <SDL_events.h>
-#include <SDL_syswm.h>
 
-#include <SDL_syswm.h>
-
-#include "Action.h"
 #include "DebugMain.h"
 #include "InputManager.h"
 #include "Window.h"

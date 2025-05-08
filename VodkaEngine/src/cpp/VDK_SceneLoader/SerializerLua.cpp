@@ -1,13 +1,10 @@
+#include "SerializerLua.h"
 
-#include <variant>
-#include <map>
 #include <unordered_map>
 
-#include "SerializerLua.h"
 #include "lua.hpp"
 #include "LuaBridge.h"
 
-#include "SceneCreator.h"
 //#include "VDK_Utils/checkML.h"
 #include "VDK_Debug/DebugMain.h"
 #include "VDK_Utils/VdkException.h"

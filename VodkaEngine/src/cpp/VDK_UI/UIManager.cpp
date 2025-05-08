@@ -1,16 +1,9 @@
 #include "UIManager.h"
 
 #include <iostream>
-#include "OgreSingleton.h"
 #include "OgreOverlayManager.h"
 #include "OgreOverlay.h"
-#include "OgreMaterial.h"
 #include "OgreMaterialManager.h"
-#include <OgreOverlayContainer.h>
-#include <OgreOverlayElement.h>
-#include <OgreTechnique.h>
-#include "OgreTextureManager.h"
-#include <OgreOverlaySystem.h> 
 #include "VDK_Panel.h"
 #include "VDK_Label.h"
 #include "VDK_Button.h"

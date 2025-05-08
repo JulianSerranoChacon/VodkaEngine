@@ -3,14 +3,12 @@
 #ifndef SERIALIZABLE_H
 #define SERIALIZABLE_H
 
-#include "Defs.h"
 
 #include "SerializedObject.h"
 
 #include <stdexcept>
 //#include "../VDK_Utils/checkML.h"
 
-#include "VDK_Utils/Vektor.h"
 #include "VDK_Utils/Katernion.h"
 
 

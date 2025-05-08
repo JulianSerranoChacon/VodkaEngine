@@ -7,7 +7,6 @@
 #include <fmod_common.h>
 
 #include "VDK_Channel.h"
-#include "Vektor.h"
 #include "VdkException.h"
 #include "DebugMain.h"
 

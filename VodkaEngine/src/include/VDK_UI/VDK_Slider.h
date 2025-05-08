@@ -12,7 +12,6 @@
 #endif
 
 #include "VDK_UIContainer.h"
-#include <string>
 
 namespace vdk_UI
 {

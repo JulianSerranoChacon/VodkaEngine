@@ -4,8 +4,6 @@
 #include "VDK_Panel.h"
 #include <OgreOverlayContainer.h>
 #include <OgreOverlayElement.h>
-#include <OgreTextureManager.h>
-#include <OgreOverlaySystem.h> 
 #include <OgreMath.h>
 
 

@@ -7,7 +7,6 @@
 
 #include <list>
 
-#include "../VDK_Utils/Vektor.h"
 #include "../VDK_Utils/Katernion.h"
 
 
