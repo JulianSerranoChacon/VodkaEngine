@@ -7,5 +7,6 @@ var classvdk__sound_1_1VDK__Channel =
     [ "pauseChannel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#a615d3df591d7039c767f056b54b864d9", null ],
     [ "set3DAtributes", "d9/d71/classvdk__sound_1_1VDK__Channel.html#a40bfe88a41b60f40d7dd2ffbdaed0d15", null ],
     [ "setChannelVolume", "d9/d71/classvdk__sound_1_1VDK__Channel.html#a5c83bf0f30fa224a892e526537b41142", null ],
-    [ "stopChannel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a", null ]
+    [ "stopChannel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a", null ],
+    [ "validChannel", "d9/d71/classvdk__sound_1_1VDK__Channel.html#a9c30522fd673f904cd2151392e12a6c1", null ]
 ];
