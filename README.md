@@ -325,13 +325,32 @@ Usamos la clase EngineLauncher, para "esconder" las funciones de gestion del buc
 ---
 
 ### Core
-Módulo encargado de la gestión de escenas y demás
+
+Modulo que se encarga de la gestion completa del bucle principal del juego , actualizacion de entidades, actualizacion del resto de modulos, gestion de destruccion de escenas y entidades...
+Depende de todos los modulos de tecnologia y del modulo de componentes basicos
+
+Lo componen la clase EngineCore y SceneManager
+
+
+La clase EngineCore, es la que se encarga de todo el ciclo de ejecucion del motor, cargando el motor, los modulos, el juego y todo lo necesario para ejecutar. 
+
+Se encarga tambien de la gestion de escenas, pudiendo distinguir entre precarga y activacion de escena, uso de varias escenas simultaneamente, y con una escena persistente que no se elimina hasta el cierre del motor. Llama a la actualizacion de todas las escenas y todos sus componentes. 
+
+
+Tambien se encarga de toda la gestion de memoria, eliminando objetos, escenas, actualizando listas, y llamando a la limpieza de los distintos modulos cuando es necesario.
+
+Al encargarse del bucle principal, tambien se encarga de gestionar el deltaTime y fixedDeltaTime.
+
+La clase SceneManager es una clase que expone varias funciones de gestion de escenas y cambios de objetos entre escenas al usuario.
+
 
 ---
 
 ### GameTest
 
 Módulo completamente separado del resto que actúa exactamente igual que un juego para testeos rápidos desde el repositorio del motor. Se compila aparte del motor al ser igual que un juego.
+
+El objetivo del modulo es facilitar el desarrollo a los desarrolladores del motor. 
 
 ---
 
