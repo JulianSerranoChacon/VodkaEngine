@@ -1449,11 +1449,12 @@ void EngineCore::refreshDeleteScenes()
 			Scene* scene = it->second;
 
 			//vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene((*it).second->_name.value(), false);
-			vdk_physics::PhysicsManager::getInstance()->freePhysicScene(scene->_name.value());
+			std:: string name = scene->_name.value();
 			//la quitamos de la lista de escenas activas
 			_activeScenes.erase(it);
 			//borramos la escena
 			delete scene;
+			vdk_physics::PhysicsManager::getInstance()->freePhysicScene(name);
 		}
 	}
 
