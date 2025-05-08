@@ -77,7 +77,7 @@ void vdk_basic_components::ButtonComponent::deRegisterOnClickExitCallback(std::l
 void vdk_basic_components::ButtonComponent::awake()
 {
 	_uiManager = vdk_UI::UIManager::getInstance();
-	_button = _uiManager->createButton(_name);
+	_button = _uiManager->createButton(_name + std::to_string(getUID()));
 	
 	_button->setMaterialName(_material);
 	_button->setPosition(_posX,_posY);

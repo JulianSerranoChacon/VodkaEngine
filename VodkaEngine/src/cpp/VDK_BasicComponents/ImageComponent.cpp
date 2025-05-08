@@ -39,7 +39,7 @@ void vdk_basic_components::ImageComponent::changeMaterial(std::string mat)
 void vdk_basic_components::ImageComponent::awake()
 {
 	_uiManager = vdk_UI::UIManager::getInstance();
-	_panel = _uiManager->createPanel(_name);
+	_panel = _uiManager->createPanel(_name + std::to_string(getUID()));
 	
 	_panel->setMaterialName(_material);
 	_panel->setPosition(_posX,_posY);
