@@ -98,6 +98,9 @@ VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
 void vdk_basic_components::SoundEmitter::play()
 {
     stop();
+    if (_soundChannel != nullptr) {
+        delete _soundChannel;
+    }
     _soundChannel = vdk_sound::SoundManager::getInstance()->playSound(_soundID, _soundGroup);
     _paused = false;
 
