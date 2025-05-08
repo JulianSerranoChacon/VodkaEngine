@@ -102,7 +102,6 @@ void vdk_basic_components::SliderComponent::onDestroy()
 	if (_slider != nullptr) {
 		delete _slider;
 	}
-	_uiManager->deleteFunnySliders();
 }
 
 void vdk_basic_components::SliderComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
