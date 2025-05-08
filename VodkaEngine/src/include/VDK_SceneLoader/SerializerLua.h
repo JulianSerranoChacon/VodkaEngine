@@ -28,11 +28,10 @@ namespace vdk_scene_loader {
 		~SerializerLua();
 
 		/**
-		 * @brief deserializa una escena definida en un fichero .lua
-		 * @param route texto con la ruta al archivo .lua a deserializar.
+		 * @brief deserializa una escena definida en un fichero .lua, ademas ejecuta los scripts que indique la escena
 		 * @return devuelve el struct especifico SceneData definido en el SceneCreator que contiene la informacion necesaria para crear una sola escena.
 		*/
-		SceneData* loadScene(const char* sceneRoute, const char* script);
+		SceneData* loadScene(const char* sceneRoute);
 
 	private:
 		

@@ -54,7 +54,7 @@ vdk_scene_loader::SerializerLua::~SerializerLua()
 #pragma endregion
 
 #pragma region Loads
-vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const char* sceneRoute,const char* script){
+vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const char* sceneRoute){
 
 	//Se carga un estado de lua. se puede usar lua_newstate() para hacer una gestion propia de la memoria pero esto se ve innecesario para este caso
 		//En caso de que falte memoria esto devolvera null
@@ -97,10 +97,12 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 			}
 			else {
 
-			executeScripts(L);
 
-			//Tomamos de la tabla de escena la tabla de entidades
-			luabridge::LuaRef tableGameObjects = tableScene["GameObjects"];
+				//ejecutamos los scripts que esten indicados en la escena
+				executeScripts(L);
+
+				//Tomamos de la tabla de escena la tabla de entidades
+				luabridge::LuaRef tableGameObjects = tableScene["GameObjects"];
 
 
 				if (!tableGameObjects.isTable()) {
@@ -457,13 +459,19 @@ void vdk_scene_loader::SerializerLua::executeScripts(lua_State* L)
 {
 	//Se toma la tabla de scene
 	luabridge::LuaRef scriptsList = luabridge::getGlobal(L, "Scripts");
+
+
 	if (scriptsList.isNil()) {
 		vdk_debug::warning("No se encontro ningun script que ejecutar");
 	}
 	else {
+
 		for (luabridge::Iterator it(scriptsList); !it.isNil(); ++it) {
+
 			vdk_debug::log("Ejecutando " + it.value().tostring());
+			
 			if (luaL_dofile(L, it.value().tostring().c_str()) != LUA_OK) {
+				
 				const char* error_msg = lua_tostring(L, -1);
 
 				std::string error = std::string("Error al ejecutal el script , archivo con nombre: ").

@@ -77,7 +77,7 @@ namespace vdk_scene_loader {
 		 * @param sceneRoute ruta al fichero de texto con la informacion de la escena a cargar
 		 * @param prefabsRoute ruta al fichero de texto con la informacion de los prefabs que se tienen declarados en el proyecto
 		*/
-		VDK_API SceneCreator(const char* sceneRoute, const char* script = nullptr);
+		VDK_API SceneCreator(const char* sceneRoute);
 
 		/**
 		 * @brief Destructor de la clase SceneCreator, limpia el map con la informacion de los componentes
@@ -148,7 +148,6 @@ namespace vdk_scene_loader {
 		*/
 		const char* _routeScene;
 
-		const char* _routeScript;
 
 		/*
 		* @brief puntero a la escena que ha creado este sceneCreator

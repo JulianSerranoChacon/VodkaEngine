@@ -493,7 +493,6 @@ void EngineCore::loadScene(const std::string& sceneName)
 	
 		//obtener rutas de escenas y prefabs
 		string sceneFile = _configData["scenesPath"] + sceneName;
-		string script = _configData["scenesPath"] + "magicScript.lua";
 	
 		//crear un scene creator con las rutas
 		SceneCreator sceneCreator =  SceneCreator(sceneFile.c_str());
