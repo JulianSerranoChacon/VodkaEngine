@@ -43,8 +43,38 @@ Cada punto representa un directorio, si está entre parentesis se debe interpret
 ### Render 📷
 
 Este módulo se encargará de gestionar tanto la **ventana** como de gestionar el pintado de los **modelos 3D y Texturas** que necesite el juego, así como también del procesado de la imagen (**shaders**).
+
+Para el correcto funcionamiento de este módulo, se necesetirán los archivos resources.cfg y plugins.cfg. El resources.cfg debe estar localizado en la carpeta assets, dentro de la carpeta build, y debe contener las siguientes entradas:
+
+[General]
+FileSystem=../build/OgreMainAssets
+FileSystem=../build/RTShaderLib
+
+Ambas carpetas corresponden a las carpetas encontradas en ogre/src/Media/Main y ogre/src/Media/RTShaderLib respectivamente, y deberán encontrarse dentro de la carpeta build, al lado de la carpeta assets. 
+
+El plugins.cfg debe estar también incluido en la carpeta assets, y contener las sigueintes entradas:
+PluginFolder=../
+
+Plugin=RenderSystem_Direct3D11
+Plugin=RenderSystem_GL3Plus
+Plugin=Plugin_OctreeSceneManager
+Plugin=Codec_STBI
+
+Este módulo generará la carpeta tmp. Esta carpeta y todo su contenido puede borrarse sin ninguna clase de problema fuera de la ejecución del juego. En esta carpeta se guardan todos los shaders generados para objetos que no los tengan asignados.
+
+
 #### Diseño del módulo
-La clase principal de este módulo es **`RenderManager`**, que es un singleton. Esta clase se encarga de guardar el sceneManager, esencial para crear cualquier objeto renderizable, y de renderizar en pantalla. Adicionalmente, existen las clases *RenderObject, LightComponent y cameraComponent, que son cada uno un wrapper. El **`RenderObject`** permite crear un objeto renderizable a partir del nombre de su malla. Será necesario para crear este objeto la existencia de un objeto transform, para poder actualizar la posción, rotación y escala del objeto en cada frame. **`LightComponent`** permite crear luces de manera igual de sencilla. Adicionalmente, al ser un componente, puede atacharse a un gameObject que ya tenga render, haciéndolo brillar. **`cameraComponent`** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla.
+La clase principal de este módulo es **`RenderManager`**, que es un singleton. Esta clase se encarga de guardar el sceneManager, esencial para crear cualquier objeto renderizable, y de renderizar en pantalla. Adicionalmente, existen las clases **RenderObject**, **LightComponent** y **cameraComponent**, que son cada uno un wrapper. 
+
+Los siguientes componentes son definidos en el módulo y el namespace vdk_basic_components, pero son explicados aqui por su relevancia:
+
+El **`RenderObject`** permite crear un objeto renderizable a partir del nombre de su malla. Será necesario para crear este objeto la existencia de un objeto transform, para poder actualizar la posción, rotación y escala del objeto en cada frame. Este objeto tiene los métodos play y pause animation, para reproducir o pausar animaciones. Adicionalmente, se podrán crear animaciones, a través del struct **keyframe**, setteando valores de posición, escala, rotación y tiempo. Cabe destacar que las actualizaciones de posición, rotación y escala de los keyframes NO influirá a la posición, rotación y escala real del objeto: será solo un efecto visual, y ningun otro componente será afectado.
+
+**`LightComponent`** permite crear luces de manera igual de sencilla. Adicionalmente, al ser un componente, puede atacharse a un gameObject que ya tenga render, haciéndolo brillar. 
+
+**`cameraComponent`** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla. Se le puede añadir un color de fondo a partir de tres valores RGB 0-1. La gestión del tamaño y orden del viewport no son parametrizables.
+
+A través del RenderManager se podrán acceder a métodos para convertir entre vectores y quaterniones de Ogre y vektores y katerniones. También se podrá acceder a setAmbientLight y setSkyPlane, para añadir ambiente a la escena.
 
 ---
 
@@ -190,8 +220,13 @@ con el objetivo de poder serializar structs propios y acceder a ellos en cascada
 ---
 
 ### Basic Components
+Este módulo contiene los componentes básicos que puedes agregar a tu game object, excluyendo el Transform.
 
-Módulo que contiene los componentes básicos del motor y se encarga de registrarlos
+El **`RenderObject`** permite crear un objeto renderizable a partir del nombre de su malla. Será necesario para crear este objeto la existencia de un objeto transform, para poder actualizar la posción, rotación y escala del objeto en cada frame. Este objeto tiene los métodos play y pause animation, para reproducir o pausar animaciones. Adicionalmente, se podrán crear animaciones, a través del struct **keyframe**, setteando valores de posición, escala, rotación y tiempo. Cabe destacar que las actualizaciones de posición, rotación y escala de los keyframes NO influirá a la posición, rotación y escala real del objeto: será solo un efecto visual, y ningun otro componente será afectado.
+
+**`LightComponent`** permite crear luces de manera igual de sencilla. Adicionalmente, al ser un componente, puede atacharse a un gameObject que ya tenga render, haciéndolo brillar. 
+
+**`cameraComponent`** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla. Se le puede añadir un color de fondo a partir de tres valores RGB 0-1. La gestión del tamaño y orden del viewport no son parametrizables.
 
 ---
 
