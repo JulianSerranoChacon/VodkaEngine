@@ -1,5 +1,6 @@
 var classvdk__UI_1_1UIManager =
 [
+    [ "addPanel", "dc/d93/classvdk__UI_1_1UIManager.html#aa299456a9adf8cdfad52aae1de05b178", null ],
     [ "close", "dc/d93/classvdk__UI_1_1UIManager.html#ad6d031696c8e562a2490b6ae9b2625b8", null ],
     [ "createButton", "dc/d93/classvdk__UI_1_1UIManager.html#a2a10eace5e265aab4aa8080f4edb04d0", null ],
     [ "createLabel", "dc/d93/classvdk__UI_1_1UIManager.html#ae8dad5694be098d57b9ceef84d8dc03a", null ],
