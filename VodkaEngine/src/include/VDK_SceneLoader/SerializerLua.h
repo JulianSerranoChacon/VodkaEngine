@@ -29,7 +29,11 @@ namespace vdk_scene_loader {
 
 		/**
 		 * @brief deserializa una escena definida en un fichero .lua, ademas ejecuta los scripts que indique la escena
+		 * 
 		 * @return devuelve el struct especifico SceneData definido en el SceneCreator que contiene la informacion necesaria para crear una sola escena.
+		 * 
+		 * Si el .lua, tiene una tabla con nombre _scriptsTableName, se intentaran ejecutar todas las entradas de esta tabla, suponiendo que rutas a 
+		 * ficheros .lua desde el directorio de trabajo. Si la tabla no existe o el formato es incorrecto, no se ejecutara ningun script de lua
 		*/
 		SceneData* loadScene(const char* sceneRoute);
 
@@ -78,6 +82,9 @@ namespace vdk_scene_loader {
 		 * @param L estado de Lua
 		 */
 		void executeScripts(lua_State* L);
+
+
+		const static char* _scriptsTableName;
 
 	};
 

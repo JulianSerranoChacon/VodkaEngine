@@ -14,6 +14,8 @@
 //usamos std::string, para facilitar la macro
 using std::string;
 
+const char* vdk_scene_loader::SerializerLua::_scriptsTableName = "Scripts";
+
 
 //macro para el casting de tipos
 #define LuaTypeCast(typeName)							\
@@ -458,7 +460,7 @@ bool vdk_scene_loader::SerializerLua::isBasic(std::string type){
 void vdk_scene_loader::SerializerLua::executeScripts(lua_State* L)
 {
 	//Se toma la tabla de scene
-	luabridge::LuaRef scriptsList = luabridge::getGlobal(L, "Scripts");
+	luabridge::LuaRef scriptsList = luabridge::getGlobal(L, _scriptsTableName);
 
 
 	if (scriptsList.isNil()) {
