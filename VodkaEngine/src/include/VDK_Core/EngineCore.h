@@ -40,6 +40,7 @@ namespace vdk_EC {
 	class ComponentFactory;
 	class Scene;
 	class GameObject;
+	class Component;
 }
 
 
@@ -188,6 +189,8 @@ private:
 
 	//REFRESH
 
+	void deleteGameObjectsInScene(vdk_EC::Scene* scene);
+
 	void addComponentsInScene(vdk_EC::Scene* scene);
 	void deleteComponentsInScene(vdk_EC::Scene* scene);
 	void changeComponentsEnableStateInScene(vdk_EC::Scene* scene);
@@ -209,19 +212,35 @@ private:
 
 	void pollPhysicsEvents();
 
+	//METODOS AUXILIARES
+
+	//para saber si un componente esta activo y el gameObject que lo contiene esta vivo
+	//se usa para evitar hacer update,render,fixedUpdate, de objetos que hayan sido destruidos o desactivados este frame
+	bool isComponentEnabledAndAlive(vdk_EC::Component* component);
 
 #pragma endregion
 
 
-	/**
-	* @brief se encarga de cambiar objetos de escenas, eliminar escenas activas y activar escenas nuevas
-	* 
-	* El orden de ejecucion es:
-	* 1. se cambian los objetos de escenas
-	* 2. se eliminan las escenas que estaban marcadas para eliminar
-	* 3. se activan (agregan al bucle de ejecucion), las escenas nuevas
-	*/
-	void refreshScenes();
+
+	void refreshDeleteGameObjects();
+
+	void refreshAddComponents();
+
+	void refreshDeleteComponents();
+
+	void refreshChangeEnableState();
+
+	void refreshChangeSceneObjects();
+
+	void refreshDeleteScenes();
+
+	void refreshAddScenes();	
+
+	void refreshRestartScenes();
+
+
+
+
 
 
 

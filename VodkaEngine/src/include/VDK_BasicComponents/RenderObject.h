@@ -12,7 +12,6 @@
 #include <string>
 #include <unordered_map>
 #include "VDK_EC/Component.h"
-//#include "VDK_Utils/checkML.h"
 
 namespace Ogre
 {
@@ -33,11 +32,6 @@ namespace vdk_EC
 class Transform;
 }
 
-namespace vdk_Utils
-{
-class Vektor3;
-class Katernion;
-}
 
 namespace vdk_basic_components{
     /**
@@ -101,11 +95,19 @@ public:
      * @bool Loop
      */
     VDK_API void PlayAnimation(std::string animationName, bool loop);
+    
+    VDK_API void PauseAnimation(std::string animationName);
     /**
      * @brief Detiene la animacion dada un nombre
      * @string Nombre de la animacion
      */
     VDK_API void StopAnimation(std::string animationName);
+
+
+    // @brief Setea el material de la entidad
+    // @param material Nombre del material
+    VDK_API void SetMaterial(std::string material);
+    VDK_API void changeMesh(std::string mesh);
 
     /**
      * @brief Crea un animationState en base a keyframes de movimiento de la entidad, sirve para animaciones sin input, cutscenes o movimientos de cámara principalmente.
@@ -114,12 +116,6 @@ public:
      * @param Vector con todos los keyframe de la animacion.
      * @param Tiempo en segundos de la animacion
      */
-
-
-    // @brief Setea el material de la entidad
-    // @param material Nombre del material
-    VDK_API void SetMaterial(std::string material);
-
     VDK_API void AddKeyframeAnimation(std::string name, float time, std::vector<vdk_basic_components::Keyframe> keyframes);
     
     RenderObject() {};

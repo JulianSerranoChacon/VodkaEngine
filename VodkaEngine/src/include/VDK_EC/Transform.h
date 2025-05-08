@@ -4,9 +4,7 @@
 #define TRANSFORM_H
 
 #include "Component.h"
-#include "Defs.h"
 
-#include <vector> //podemos cambiarlo por otra cosa, pero por ahora eso
 #include <list>
 
 #include "../VDK_Utils/Vektor.h"
@@ -76,7 +74,7 @@ public:
     /**
      * @brief consulta la rotacion
      */
-    VDK_API inline vdk_Utils::Katernion getAbsoluteRotation();
+    VDK_API vdk_Utils::Katernion getAbsoluteRotation();
     /**
      * @brief consulta la rotacion relativa al padre
      */
@@ -88,12 +86,12 @@ public:
     /**
      * @brief asigna una rotacion absoluta
      */
-    VDK_API void setAbsoluteRotation(vdk_Utils::Katernion&);
+    VDK_API void setAbsoluteRotation(vdk_Utils::Katernion);
 
     /**
      * @brief asigna una rotacion relativa al padre
      */
-    VDK_API inline void setRelativeRotation(const vdk_Utils::Katernion& r) 
+    VDK_API inline void setRelativeRotation(vdk_Utils::Katernion r) 
     { 
         _rotation = r; 
     }

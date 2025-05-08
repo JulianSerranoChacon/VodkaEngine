@@ -23,7 +23,6 @@
 
 #include "GameObject.h"
 #include "Component.h"
-//#include "../VDK_Utils/checkML.h"
 
 #include "VDK_Debug/DebugMain.h"
 
@@ -162,7 +161,7 @@ private:
 	VDK_API GameObject* addGameObject();
 
 	//destruye el gameObject inmediatamente (no estamos recorriendo su lista), destruye todos sus componentes
-	void destroyGameObject(GameObject* gameObject);
+	VDK_API void destroyGameObject(GameObject* gameObject);
 
 	VDK_API void setActive(GameObject* gameObject, bool active);
 	VDK_API  void setActiveInHierarchy(GameObject *gameObject, bool active);
@@ -453,6 +452,9 @@ private:
 
 	//lista de gameObjects actuales (necesaria para find(name) entre otros )
 	std::unordered_map<uid_t, GameObject*> _gameObjectList;
+
+
+	std::set<uid_t> _gameObjectsToBeDeleted;
 
 	//nombre de la escena, necesario para la gestion de carga y descarga de escenas, si es std::nullopt, es la escena _persistentScene
 	//los prefabs se guardan en una escena, que tiene como nombre el nombre del fichero de los prefabs, asi que no se puede usar ese nombre para otras escenas

@@ -76,7 +76,11 @@ public:
 				return;
 			}
 
-			UID_Manager::getLastComponentCreated()->_references.push_back(ref);
+			if (UID_Manager::getLastComponentCreated() != nullptr) {
+
+				UID_Manager::getLastComponentCreated()->_references.push_back(ref);
+			}
+
 		}
 
 		virtual VDK_Object* getVDK_Object() {
@@ -152,10 +156,11 @@ public:
 		}
 
 		//constructor por copia, igual que el constructor por defecto, para que se llame a registerReference
-		Reference(const T& other) {
+		Reference(const Reference<T>& other) {
 
 			//asignar prt 
-			_ptr = other->_ptr;
+			_ptr = other._ptr;
+			
 
 			//agregar la referencia a la lista de referencias del componente
 			registerReference(static_cast<ReferenceVDK_Object*>(this));
@@ -249,15 +254,6 @@ public:
 
 			return _ptr;
 		}
-
-		//condicional para cambiar el tipo del argumento, para evitar que una referencia normal haga referencia a un prefab
-		//asi solo las referencias const pueden hacer referencia un prefab
-		using ArgType = typename std::conditional<
-			std::is_const<T>::value,
-			const VDK_Object*,
-			VDK_Object*
-		>::type;
-
 
 		virtual void setVDK_Object(VDK_Object* object) override {
 

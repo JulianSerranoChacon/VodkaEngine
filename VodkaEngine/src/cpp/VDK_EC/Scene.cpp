@@ -6,7 +6,6 @@
 #include "ComponentFactory.h"
 
 #include "Transform.h"
-#include <iostream>
 #include <assert.h>
 #include "VdkException.h"
 
@@ -144,6 +143,9 @@ Scene* Scene::_instantiateScene = nullptr;
 
 			//para cada referencia 
 			for (auto& ref : comp->_references) {
+
+				//si la referencia era nullptr no hacemos nada
+				if (ref->getVDK_Object() == nullptr) continue;
 
 				//si la referencia era "interna"
 
@@ -442,13 +444,10 @@ Scene* Scene::_instantiateScene = nullptr;
 			removeComponent(comp->first, gameObject);
 		}
 
-		
-		//quitar el gameObject de la lista 
-		_gameObjectList.erase(gameObject->_uid);
 
 		//destruccion del propio GameObject
-		delete gameObject;
-
+		//delete gameObject;
+		_gameObjectsToBeDeleted.insert({ gameObject->getUID() });
 
 		//IMPORTANTE: el onDestroy del transform es el que tiene la responsabilidad de destruir todos los hijos de este
 	}
@@ -611,7 +610,9 @@ Scene* Scene::_instantiateScene = nullptr;
 		std::unordered_map<uid_t, uid_t>& copiedObjectsList,
 		std::unordered_map<uid_t,VDK_Object*>& newObjectsList, 
 		std::vector<Component*>& newComponentsList) {
-		
+		 
+
+		assert(original != nullptr, "no se puede instanciar un GameObject que sea nullptr");
 
 		//copiar el GameObject
 		GameObject* copy = new GameObject(*original);
@@ -660,6 +661,8 @@ Scene* Scene::_instantiateScene = nullptr;
 
 			compData.newComponents.insert({ compCopy->getUID() ,compCopy});
 
+			//marcamos el ultimo componente creado porque las referencias ya se han registrado
+			UID_Manager::setLastComponentCreated(nullptr);
 		}
 
 
@@ -729,8 +732,12 @@ Scene* Scene::_instantiateScene = nullptr;
 			//para cada referencia 
 			for (auto& ref : comp->_references) {
 
-				//si la referencia era "interna"
+
+				//si la referencia era nullptr no hacemos nada
+				if (ref->getVDK_Object() == nullptr) continue;
 				
+				//si la referencia era "interna"
+
 				//buscar la referencia en la lista de objetos copiados
 				auto it = copiedObjectsList.find(ref->getVDK_Object()->getUID());
 
@@ -876,7 +883,13 @@ Scene* Scene::_instantiateScene = nullptr;
 		//lo sacamos de la lista para meterlo con el nuevo uid
 
 		if (it != _gameObjectList.end()) {
-			_gameObjectList.erase(it);
+
+			//solo lo borramos si era nuestro propio objeto
+			if (it->second == gameObject) {
+
+				_gameObjectList.erase(it);
+			}
+
 		}
 		gameObject->_uid = id;
 		auto pair = _gameObjectList.insert({ gameObject->_uid,gameObject });
@@ -906,7 +919,13 @@ Scene* Scene::_instantiateScene = nullptr;
 		//lo sacamos de la lista para meterlo con el nuevo uid
 
 		if (it != list.end()) {
-			list.erase(it);
+
+			//solo lo borramos si era el componente indicado
+			if (it->second == comp) {
+
+				list.erase(it);
+			}
+
 		}
 
 		comp->_uid = id;

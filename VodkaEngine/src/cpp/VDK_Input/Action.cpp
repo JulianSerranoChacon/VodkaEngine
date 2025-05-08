@@ -162,7 +162,10 @@ void vdk_input::Action::processMouseButtonEv(SDL_MouseButtonEvent &ev)
         case vdk_input::Action::eActionType::BUTTON:
             _status.pressed = ev.state == SDL_PRESSED;
             _status.mouse.x = ev.x;
+            _status.mouse.y = ev.y;
+            
             _status.mouse.relX = 0;
+            _status.mouse.relY = 0;
             //_status.pressed = ev.state == SDL_PRESSED;
             break;
         case vdk_input::Action::eActionType::VALUE:

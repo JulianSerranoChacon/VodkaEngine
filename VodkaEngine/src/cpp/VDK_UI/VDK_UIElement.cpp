@@ -1,0 +1,55 @@
+#include "VDK_UIElement.h"
+#include <OgreOverlay.h>
+#include <OgreOverlayElement.h>
+#include "OgreOverlayManager.h"
+
+namespace vdk_UI
+{
+    VDK_UIElement::~VDK_UIElement()
+    {
+        if (elem != nullptr)
+        {
+            Ogre::OverlayManager::getSingleton().destroyOverlayElement(elem);
+            elem = nullptr;
+        }
+    }
+    void vdk_UI::VDK_UIElement::setPosition(float left, float top)
+{
+    elem->setPosition(left, top);
+}
+
+void vdk_UI::VDK_UIElement::setDimensions(float widht, float height)
+{
+    elem->setDimensions(widht, height);
+}
+
+VDK_API float VDK_UIElement::getHeight()
+{
+    return elem->getHeight();
+}
+
+VDK_API float VDK_UIElement::getWidth()
+{
+    return elem->getWidth();
+}
+
+VDK_API float VDK_UIElement::getLeft()
+{
+    return elem->getLeft();
+}
+
+VDK_API float VDK_UIElement::getTop()
+{
+    return elem->getTop();
+}
+
+void VDK_UIElement::show()
+{
+    elem->show();
+}
+
+void VDK_UIElement::setMaterialName(std::string name)
+{
+    elem->setMaterialName(name);
+}
+} // namespace vdk_UI

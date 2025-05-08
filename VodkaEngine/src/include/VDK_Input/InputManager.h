@@ -86,7 +86,7 @@ public:
 
     /**
      * @brief Enlaza una accion a un boton del raton indicado por button
-     * @param button Boton del raton a enlazar (SDL_BUTTON_LEFT, SDL_BUTTON_RIGHT o SDL_BUTTON_MIDDLE)
+     * @param button Boton del raton a enlazar (SDL_BUTTON_LEFT (1), SDL_BUTTON_RIGHT (3) o SDL_BUTTON_MIDDLE (2))
      * @param name Nombre de la accion
      * @return true si ha sido posible enlazar
      */
@@ -186,6 +186,33 @@ public:
      */
     VDK_API bool isMouseLocked() { return _mouseLocked; }
 
+    /**
+     * @brief Vincula unas funcion void() para ejecutarse al ganar el foco de la ventana de juego
+     * 
+     * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter 
+     */
+    VDK_API void bindFunctionToWindowsFocusGained(std::function<void()> func);
+
+    /**
+    * @brief Vincula unas funcion void() para ejecutarse al perder el foco de la ventana de juego
+    *
+    * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter
+    */
+    VDK_API void bindFunctionToWindowsFocusLost(std::function<void()> func);
+
+    /**
+     * @brief Indica si la ventana tiene el foco
+     * @return true tiene foco, false no lo tiene
+     */
+    VDK_API inline bool isWindowFocused() { return _windowFocused; }
+
+    /**
+     * @brief limpia los eventos de ventana
+     *  
+     * Esta funcion se llama previo a cerra el juego para evitar referencias a memoria invalida
+     */
+    VDK_API inline void clearWindowEvents() { _focusGainedEvent.clear(); _focusLostEvent.clear(); };
+
 private:
 
 
@@ -250,10 +277,25 @@ private:
      */
     vdk_render::Window *_currentWindow;
 
+    /**
+     * @brief Vector de acciones que se lanzaran cuando la ventana sea seleccionada
+     * 
+     * Esta lista no se abstrae como accion ya que es un caso particular muy especifico
+     */
+    std::vector<std::function<void()>> _focusGainedEvent;
+
+    /**
+     * @brief Vector de acciones que se lanzaran cuando la ventana sea seleccionada
+     *
+     * Esta lista no se abstrae como accion ya que es un caso particular muy especifico
+     */
+    std::vector<std::function<void()>> _focusLostEvent;
 
     float _mouseSenese = 50.0;
 
     bool _mouseLocked = false;
+
+    bool _windowFocused;
 
     //CLASES FRIEND
 

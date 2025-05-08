@@ -61,7 +61,7 @@ VDK_API void Transform::setAbsoluteScale(const vdk_Utils::Vektor3& s)
     return _rotation;
 }
 
- void Transform::setAbsoluteRotation(vdk_Utils::Katernion &r)
+ void Transform::setAbsoluteRotation(vdk_Utils::Katernion r)
 {
     if(_parent != nullptr)
     {
@@ -72,7 +72,7 @@ VDK_API void Transform::setAbsoluteScale(const vdk_Utils::Vektor3& s)
 
 void Transform::lookAt(const vdk_Utils::Vektor3 target)
 {
-    vdk_Utils::Vektor3 direction = target - _position;
+    vdk_Utils::Vektor3 direction = target - getAbsolutePosition();
     direction.normalize();
 
     vdk_Utils::Vektor3 forward(0, 0, -1);
@@ -220,11 +220,23 @@ void Transform::onDestroy()
     }
     else { //si esta muerto, hacemos delete de los hijos
 
-        for(auto t : _children)
-        {
-            t->getGameObject()->Destroy();
+
+        while (_children.size() > 0) { // lo recorremos asi porque el propio hijo se encarga de desregistrarse
+            auto t = _children.begin();
+            (*t)->getGameObject()->Destroy();
         }
+
+
     }
+
+    //en cualquier caso, nos desregistramos del padre
+
+    if (_parent != nullptr) {
+
+        _parent->derregisterChild(getGameObject());
+    }
+
+
 }
 
 void Transform::setActiveAllChildren(bool active)
@@ -280,7 +292,7 @@ void Transform::initSerializedFields(std::unordered_map<std::string, vdk_EC::Ser
 	x = 0;
 	y = 0;
 	z = 0;
-	float e = 0;
+	float e = 1;
 
 	iterator = map.find("rotation");
 	if (iterator != map.end())

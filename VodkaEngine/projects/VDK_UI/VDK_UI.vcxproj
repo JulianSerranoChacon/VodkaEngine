@@ -47,11 +47,15 @@
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
+    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\Overlay\include;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_Utils\;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)lib\VDK_UI;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\</OutDir>
     <IntDir>$(SolutionDir)tmp\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <TargetName>$(ProjectName)_$(Platform)_$(Configuration)</TargetName>
+    <IncludePath>$(SolutionDir)dependencies\ogre\src\OgreMain\include;$(SolutionDir)dependencies\ogre\out\$(Platform)\include;$(SolutionDir)dependencies\ogre\src\Components\Overlay\include;$(SolutionDir)src\include\VDK_Window\;$(SolutionDir)Dependencies\SDL\include\;$(SolutionDir)src\include\VDK_Utils\;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)lib\VDK_UI;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -67,6 +71,8 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ImportLibrary>$(SolutionDir)lib\$(ProjectName)\$(TargetName).lib</ImportLibrary>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);OgreOverlay_d.lib;OgreMain_d.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -87,17 +93,34 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ImportLibrary>$(SolutionDir)lib\$(ProjectName)\$(TargetName).lib</ImportLibrary>
+      <AdditionalLibraryDirectories>$(SolutionDir)dependencies\ogre\out\$(Platform)\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);OgreOverlay.lib;OgreMain.lib</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\src\include\VDK_UI\UI_Main.h" />
+    <ClInclude Include="..\..\src\include\VDK_UI\UIManager.h" />
+    <ClInclude Include="..\..\src\include\VDK_UI\VDK_Button.h" />
+    <ClInclude Include="..\..\src\include\VDK_UI\VDK_Panel.h" />
+    <ClInclude Include="..\..\src\include\VDK_UI\VDK_Slider.h" />
+    <ClInclude Include="..\..\src\include\VDK_UI\VDK_UIContainer.h" />
+    <ClInclude Include="..\..\src\include\VDK_UI\VDK_UIElement.h" />
+    <ClInclude Include="..\..\src\include\VDK_UI\VDK_Label.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\src\cpp\VDK_UI\UI_Main.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_UI\UIManager.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_Button.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_Panel.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_Slider.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_UIContainer.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_UIElement.cpp" />
+    <ClCompile Include="..\..\src\cpp\VDK_UI\VDK_Label.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VDK_Debug\VDK_Debug.vcxproj">
       <Project>{600312a4-e2ea-47ed-888e-3a56a630f365}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\VDK_Utils\VDK_Utils.vcxproj">
+      <Project>{15477d4a-2799-4e4f-b9cb-1f1eb4172cfc}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

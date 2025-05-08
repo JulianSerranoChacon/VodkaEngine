@@ -1,10 +1,6 @@
 #include "AudioListener.h"
 
-#include "VDK_Sound/SoundManager.h"
-
 #include "VDK_EC/Scene.h"
-#include "VDK_EC/GameObject.h"
-
 #include <VDK_EC/Transform.h>
 
 vdk_basic_components::AudioListener::AudioListener(const AudioListener& other) 

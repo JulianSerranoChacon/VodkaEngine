@@ -40,10 +40,6 @@ class ChannelGroup;
 
 };
 
-namespace vdk_Utils
-{
-class Vektor3;
-}
 
 namespace vdk_sound {
     //class VDK_Channel;

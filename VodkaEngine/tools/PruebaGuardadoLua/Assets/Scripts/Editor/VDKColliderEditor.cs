@@ -104,59 +104,94 @@ public class VDKColliderEditor : Editor
     private void DrawBoxColliderGizmo(VDK_Collider collider, Color color)
     {
         Handles.color = color;
-        Vector3 size = new Vector3(collider.boxCollider.sizeX, collider.boxCollider.sizeY, collider.boxCollider.sizeZ);
+        Vector3 size = new Vector3(collider.boxCollider.sizeX, 
+                                 collider.boxCollider.sizeY, 
+                                 collider.boxCollider.sizeZ);
         
-        // Draw wireframe box
-        Handles.DrawWireCube(collider.transform.position, size);
+        // Set up transformation matrix with rotation but no scale
+        Matrix4x4 matrix = Matrix4x4.TRS(
+            collider.transform.position,
+            collider.transform.rotation,
+            Vector3.one
+        );
         
-        // Draw solid box (semi-transparent)
-        Color solidColor = color;
-        solidColor.a = 0.1f;
-        Handles.color = solidColor;
-        Handles.DrawWireCube(collider.transform.position, size);
+        using (new Handles.DrawingScope(matrix))
+        {
+            // Draw wireframe box
+            Handles.DrawWireCube(Vector3.zero, size);
+            
+            // Draw solid box (semi-transparent)
+            Color solidColor = color;
+            solidColor.a = 0.1f;
+            Handles.color = solidColor;
+            Handles.DrawWireCube(Vector3.zero, size);
+        }
     }
 
     private void DrawSphereColliderGizmo(VDK_Collider collider, Color color)
     {
         Handles.color = color;
         
-        // Draw wireframe sphere
-        Handles.DrawWireDisc(collider.transform.position, Vector3.up, collider.sphereColliderRadius);
-        Handles.DrawWireDisc(collider.transform.position, Vector3.forward, collider.sphereColliderRadius);
-        Handles.DrawWireDisc(collider.transform.position, Vector3.right, collider.sphereColliderRadius);
+        // Set up transformation matrix with rotation but no scale
+        Matrix4x4 matrix = Matrix4x4.TRS(
+            collider.transform.position,
+            collider.transform.rotation,
+            Vector3.one
+        );
         
-        // Draw solid sphere (semi-transparent)
-        Color solidColor = color;
-        solidColor.a = 0.1f;
-        Handles.color = solidColor;
-        Handles.SphereHandleCap(0, collider.transform.position, Quaternion.identity, collider.sphereColliderRadius * 2, EventType.Repaint);
+        using (new Handles.DrawingScope(matrix))
+        {
+            // Draw wireframe sphere
+            Handles.DrawWireDisc(Vector3.zero, Vector3.up, collider.sphereColliderRadius);
+            Handles.DrawWireDisc(Vector3.zero, Vector3.forward, collider.sphereColliderRadius);
+            Handles.DrawWireDisc(Vector3.zero, Vector3.right, collider.sphereColliderRadius);
+            
+            // Draw solid sphere (semi-transparent)
+            Color solidColor = color;
+            solidColor.a = 0.1f;
+            Handles.color = solidColor;
+            Handles.SphereHandleCap(0, Vector3.zero, Quaternion.identity, collider.sphereColliderRadius * 2, EventType.Repaint);
+        }
     }
 
     private void DrawCapsuleColliderGizmo(VDK_Collider collider, Color color)
     {
         Handles.color = color;
-        Vector3 position = collider.transform.position;
         float radius = collider.capsuleCollider.radius;
         float halfHeight = collider.capsuleCollider.halfHeight;
+        
+        // Set up transformation matrix with rotation but no scale
+        Matrix4x4 matrix = Matrix4x4.TRS(
+            collider.transform.position,
+            collider.transform.rotation,
+            Vector3.one
+        );
+        
+        using (new Handles.DrawingScope(matrix))
+        {
+            Vector3 up = Vector3.up;
+            Vector3 right = Vector3.right;
+            Vector3 forward = Vector3.forward;
+            
+            // Calculate top and bottom points
+            Vector3 top = up * halfHeight;
+            Vector3 bottom = -up * halfHeight;
 
-        // Calculate top and bottom points
-        Vector3 top = position + Vector3.up * halfHeight;
-        Vector3 bottom = position - Vector3.up * halfHeight;
+            // Draw side lines
+            Handles.DrawLine(top + right * radius, bottom + right * radius);
+            Handles.DrawLine(top - right * radius, bottom - right * radius);
+            Handles.DrawLine(top + forward * radius, bottom + forward * radius);
+            Handles.DrawLine(top - forward * radius, bottom - forward * radius);
 
-        // Draw side lines
-        Handles.DrawLine(top + Vector3.right * radius, bottom + Vector3.right * radius);
-        Handles.DrawLine(top - Vector3.right * radius, bottom - Vector3.right * radius);
-        Handles.DrawLine(top + Vector3.forward * radius, bottom + Vector3.forward * radius);
-        Handles.DrawLine(top - Vector3.forward * radius, bottom - Vector3.forward * radius);
+            // Draw top and bottom hemispheres
+            DrawWireHemisphere(top, up, radius);
+            DrawWireHemisphere(bottom, -up, radius);
 
-        // Draw top and bottom hemispheres
-        DrawWireHemisphere(top, Vector3.up, radius);
-        DrawWireHemisphere(bottom, Vector3.down, radius);
-
-        // Draw middle cylinder
-        Handles.DrawWireDisc(position, Vector3.up, radius);
-        Handles.DrawWireDisc(top, Vector3.up, radius);
-        Handles.DrawWireDisc(bottom, Vector3.up, radius);
+            // Draw middle cylinder
+            Handles.DrawWireDisc(Vector3.zero, up, radius);
+            Handles.DrawWireDisc(top, up, radius);
+            Handles.DrawWireDisc(bottom, up, radius);
+        }
     }
 
     private void DrawWireHemisphere(Vector3 center, Vector3 normal, float radius)

@@ -8,7 +8,6 @@
 #include <unordered_map>
 #include <optional>
 
-#include "Defs.h"
 #include "../VDK_Utils/VdkException.h"
 
 
