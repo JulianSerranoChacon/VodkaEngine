@@ -1,5 +1,9 @@
 var NAVTREEINDEX2 =
 {
+"d8/db8/classvdk__basic__components_1_1SliderComponent.html#a44137bb65de2396875934e48a6ee5099":[5,0,0,10,15],
+"d8/db8/classvdk__basic__components_1_1SliderComponent.html#a576175f76e03f3500424c9cf5e319bf4":[5,0,0,10,2],
+"d8/db8/classvdk__basic__components_1_1SliderComponent.html#a89170b91d05e463d09212ad92b17a170":[5,0,0,10,12],
+"d8/db8/classvdk__basic__components_1_1SliderComponent.html#a8e198d489fa78ff5bbd35dcd259f1107":[5,0,0,10,13],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a914730d3e7cbdf9e02f435d715a58c04":[5,0,0,10,1],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a956db6d6bcf9f91f526f556f0c788276":[5,0,0,10,3],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#aa3a7125e4ec95c90b448babec57253f2":[5,0,0,10,6],
@@ -8,6 +12,7 @@ var NAVTREEINDEX2 =
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#ae101f3cd36cb4f712779fd734c99cac4":[5,0,0,10,0],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,0,10,8],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#aee7be93617a6078496df31830d454990":[5,0,0,10,9],
+"d8/db8/classvdk__basic__components_1_1SliderComponent.html#af041e206014834233cfef8eaa793530b":[5,0,0,10,10],
 "d8/de4/structvdk__scene__loader_1_1GameObjectData.html":[5,0,7,1],
 "d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a44310624042c1e085c2b81c39a6947bf":[5,0,7,1,0],
 "d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a7441ef0865bcb3db9b8064dd7375c1ea":[5,0,7,1,1],
@@ -244,10 +249,5 @@ var NAVTREEINDEX2 =
 "dd/dbc/classvdk__main_1_1EngineLauncher.html#a974ac0d1281379a78023ff4b1243ae71":[5,0,4,0,2],
 "dd/dbc/classvdk__main_1_1EngineLauncher.html#ade4daad4382b222868c9da4a96558c92":[5,0,4,0,1],
 "de/d0b/classPlayerMovement.html":[5,0,13],
-"de/d0b/classPlayerMovement.html#a288be8465af3056cc42a3500c66dd6ce":[5,0,13,2],
-"de/d0b/classPlayerMovement.html#a2992e4007d8d98088d435881998a51b6":[5,0,13,8],
-"de/d0b/classPlayerMovement.html#a358b714fc9cff2461bd5a58bb04c44cb":[5,0,13,3],
-"de/d0b/classPlayerMovement.html#a44137bb65de2396875934e48a6ee5099":[5,0,13,9],
-"de/d0b/classPlayerMovement.html#a576175f76e03f3500424c9cf5e319bf4":[5,0,13,0],
-"de/d0b/classPlayerMovement.html#a6708674874d1dc9bbc45bdc142efce1c":[5,0,13,5]
+"de/d0b/classPlayerMovement.html#a288be8465af3056cc42a3500c66dd6ce":[5,0,13,2]
 };

@@ -1,5 +1,10 @@
 var NAVTREEINDEX3 =
 {
+"de/d0b/classPlayerMovement.html#a2992e4007d8d98088d435881998a51b6":[5,0,13,8],
+"de/d0b/classPlayerMovement.html#a358b714fc9cff2461bd5a58bb04c44cb":[5,0,13,3],
+"de/d0b/classPlayerMovement.html#a44137bb65de2396875934e48a6ee5099":[5,0,13,9],
+"de/d0b/classPlayerMovement.html#a576175f76e03f3500424c9cf5e319bf4":[5,0,13,0],
+"de/d0b/classPlayerMovement.html#a6708674874d1dc9bbc45bdc142efce1c":[5,0,13,5],
 "de/d0b/classPlayerMovement.html#a92fe78c1ff1897eb6375bcb5129564bc":[5,0,13,4],
 "de/d0b/classPlayerMovement.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,13,1],
 "de/d0b/classPlayerMovement.html#aee7be93617a6078496df31830d454990":[5,0,13,6],

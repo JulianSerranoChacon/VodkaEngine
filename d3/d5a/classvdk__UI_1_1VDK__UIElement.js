@@ -5,6 +5,7 @@ var classvdk__UI_1_1VDK__UIElement =
     [ "getLeft", "d3/d5a/classvdk__UI_1_1VDK__UIElement.html#a61267a622348ee5e1f3f796d4be2a003", null ],
     [ "getTop", "d3/d5a/classvdk__UI_1_1VDK__UIElement.html#a29aead3db1df5f4e4596bafb773eb456", null ],
     [ "getWidth", "d3/d5a/classvdk__UI_1_1VDK__UIElement.html#a249de4284d2dab17b0c41c0ce10026df", null ],
+    [ "hide", "d3/d5a/classvdk__UI_1_1VDK__UIElement.html#ad1f06917899e3a7ec896ace3ada2bb8a", null ],
     [ "setDimensions", "d3/d5a/classvdk__UI_1_1VDK__UIElement.html#a40b7c635cd404b2f821cc532ef370f08", null ],
     [ "setMaterialName", "d3/d5a/classvdk__UI_1_1VDK__UIElement.html#ab133cb630a3ed92d8371fc7f795591c4", null ],
     [ "setPosition", "d3/d5a/classvdk__UI_1_1VDK__UIElement.html#aa8d21822cb756dc2fc248b622df82588", null ],
