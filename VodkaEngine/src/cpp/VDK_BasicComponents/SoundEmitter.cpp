@@ -41,7 +41,7 @@ void vdk_basic_components::SoundEmitter::start()
 
 void vdk_basic_components::SoundEmitter::update()
 {
-    if (_soundChannel)
+    if (_soundChannel != nullptr)
     {
         //TODO comprobar que el sonido es 2d o 3d para lanzar esta funcion
         _soundChannel->set3DAtributes(_transform->getAbsolutePosition(),

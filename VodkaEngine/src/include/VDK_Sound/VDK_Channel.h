@@ -69,6 +69,8 @@ public:
     VDK_API void set3DAtributes(vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel);
 
 private:
+    bool channelPlaying();
+
     FMOD::Channel *_ch = nullptr;
 };
 
