@@ -71,6 +71,7 @@ void vdk_basic_components::ImageComponent::onDestroy()
 {
 	if (_panel != nullptr) {
 		delete _panel;
+		_panel = nullptr;
 	}
 }
 
