@@ -24,9 +24,8 @@ VDK_Button::VDK_Button(std::string name, std::string text,std::string font)//: _
 }
 
 VDK_Button::~VDK_Button()
-{
-    //Esto no hace falta, el propio UIManager lo borra
-    //delete _text;
+{    
+    delete _text;
     _callbacksClickEnterList.clear();
     _callbacksClickExitList.clear();
 }

@@ -94,7 +94,7 @@ VDK_API VDK_Panel *UIManager::createPanel(std::string name)
     //vdk_debug::log("\n\n\n\n\n\n\n\n\n\nA");
     VDK_Panel *panel;
     panel = new VDK_Panel(name);
-    _mPanels.push_back(panel);
+    //_mPanels.push_back(panel);
     panel->registerInOverlay(_overlay);
     return panel;
 }
@@ -104,7 +104,7 @@ VDK_API VDK_Label *UIManager::createLabel(std::string name, std::string mssg, st
     VDK_Label *label;
     
     label = new VDK_Label(name,mssg,font);
-    _mLabels.push_back(label);
+    //_mLabels.push_back(label);
     //label->registerInOverlay(_overlay);
     return label;
 }
@@ -114,7 +114,7 @@ VDK_API VDK_Button *UIManager::createButton(std::string name, std::string text,
 {
     VDK_Button *button;
     button = new VDK_Button(name, text);
-    _mButtons.push_back(button);
+    //_mButtons.push_back(button);
     button->registerInOverlay(_overlay);
     return button;
 }
@@ -124,7 +124,7 @@ VDK_API VDK_Slider *UIManager::createSlider(std::string name, float value, float
 {
     VDK_Slider *slider;
     slider = new VDK_Slider(name, value, minValue, maxValue);
-    _mSliders.push_back(slider);
+    //_mSliders.push_back(slider);
     slider->registerInOverlay(_overlay);
     return slider;
 }

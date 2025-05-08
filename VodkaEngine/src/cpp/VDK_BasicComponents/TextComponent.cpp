@@ -65,16 +65,14 @@ void vdk_basic_components::TextComponent::update()
 }
 
 void vdk_basic_components::TextComponent::onDestroy()
-{
-	/*
+{	
 	if(_panel != nullptr)
 		delete _panel;
 	_panel = nullptr;
 
 	if (_label != nullptr)
 		delete _label;
-	_label = nullptr;
-	*/
+	_label = nullptr;	
 }
 
 void vdk_basic_components::TextComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
