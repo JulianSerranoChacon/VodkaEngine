@@ -10,7 +10,7 @@ var searchData=
   ['addcomponent_7',['addComponent',['../df/db3/classvdk__EC_1_1GameObject.html#a122d53c1dcff20171d944f4f38f39e8c',1,'vdk_EC::GameObject::addComponent(Ts &amp;&amp;... args)'],['../df/db3/classvdk__EC_1_1GameObject.html#a80fde911e8d802c750cebc568d24e774',1,'vdk_EC::GameObject::addComponent(std::string const &amp;typeName)'],['../d1/d2e/classvdk__EC_1_1Component.html#a80fde911e8d802c750cebc568d24e774',1,'vdk_EC::Component::addComponent(std::string const &amp;typeName)'],['../d1/d2e/classvdk__EC_1_1Component.html#a122d53c1dcff20171d944f4f38f39e8c',1,'vdk_EC::Component::addComponent(Ts &amp;&amp;... args)']]],
   ['addforce_8',['addForce',['../d4/dc8/group__Fisica.html#ga685321b30676fa1a34ed5c03a33eba01',1,'vdk_physics::RigidBody']]],
   ['addkeyframeanimation_9',['AddKeyframeAnimation',['../df/dd6/classvdk__basic__components_1_1RenderObject.html#ace5bc820855ba9b1ddc3d3b9c261d4ad',1,'vdk_basic_components::RenderObject']]],
-  ['addpanel_10',['addPanel',['../dc/d93/classvdk__UI_1_1UIManager.html#aa299456a9adf8cdfad52aae1de05b178',1,'vdk_UI::UIManager']]],
+  ['addpaneltofunnysliders_10',['addPanelToFunnySliders',['../dc/d93/classvdk__UI_1_1UIManager.html#a12050cb841867234033348f19deecfb8',1,'vdk_UI::UIManager']]],
   ['addsound_11',['addSound',['../d1/ddb/classvdk__sound_1_1SoundManager.html#a5561525626405b402107dfe1e5be1789',1,'vdk_sound::SoundManager']]],
   ['addtorque_12',['addTorque',['../d4/dc8/group__Fisica.html#gafe340e55fafea21bc5bc27cf4850eb67',1,'vdk_physics::RigidBody']]],
   ['afterilluminationpassescreated_13',['afterIlluminationPassesCreated',['../d9/d47/classSGTechniqueResolverListener.html#a52606acaa43d63da3e9c81d9e5e03102',1,'SGTechniqueResolverListener']]],
