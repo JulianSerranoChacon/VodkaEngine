@@ -1,11 +1,11 @@
 var NAVTREEINDEX2 =
 {
-"d8/db8/classvdk__basic__components_1_1SliderComponent.html#a956db6d6bcf9f91f526f556f0c788276":[5,0,0,10,3],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#aa3a7125e4ec95c90b448babec57253f2":[5,0,0,10,6],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#ab94d0ebee0f560d7f9f4cd7a8fca17e0":[5,0,0,10,7],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#abfbafd7172a97b605f8ce22901deccfa":[5,0,0,10,5],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#ae101f3cd36cb4f712779fd734c99cac4":[5,0,0,10,0],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#aed1db928b427056b0ce4b3c51a0df3b1":[5,0,0,10,8],
+"d8/db8/classvdk__basic__components_1_1SliderComponent.html#aee7be93617a6078496df31830d454990":[5,0,0,10,9],
 "d8/de4/structvdk__scene__loader_1_1GameObjectData.html":[5,0,7,1],
 "d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a44310624042c1e085c2b81c39a6947bf":[5,0,7,1,0],
 "d8/de4/structvdk__scene__loader_1_1GameObjectData.html#a7441ef0865bcb3db9b8064dd7375c1ea":[5,0,7,1,1],
