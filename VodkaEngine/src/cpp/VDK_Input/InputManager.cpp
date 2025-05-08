@@ -45,6 +45,9 @@ void vdk_input::InputManager::init(vdk_render::Window *win)
         {
             getInstance()->_gamePad = SDL_GameControllerOpen(0);
         }
+
+        getInstance()->addUIAction();
+
         vdk_debug::log( "Modulo de input inicializado" );
     }
 }
@@ -161,6 +164,12 @@ vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
     {
         return nullptr;
     }
+}
+
+void vdk_input::InputManager::addUIAction()
+{
+    addAction(vdk_input::Action::eActionType::BUTTON, "UIMouseButton");
+    bindAction(0, "UIMouseButton");
 }
 
 VDK_API void vdk_input::InputManager::lockMouse(bool lock)
