@@ -58,12 +58,12 @@ void vdk_basic_components::ImageComponent::awake()
 
 void vdk_basic_components::ImageComponent::onEnable()
 {
-	_panel->show();
+	if(_panel != nullptr) _panel->show();
 }
 
 void vdk_basic_components::ImageComponent::onDisable()
 {
-	_panel->hide();
+	if (_panel != nullptr) _panel->hide();
 }
 
 

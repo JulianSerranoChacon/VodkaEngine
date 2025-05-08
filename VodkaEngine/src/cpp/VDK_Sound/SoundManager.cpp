@@ -92,7 +92,7 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
     FMOD_RESULT result;
     FMOD::Sound *sound;
     result = _system->createSound(fileName, translateSoundMode(soundMode), 0, &sound);
-    errorCheck(result, false,fileName);
+    errorCheck(result, true,fileName);
 
     if(loop)
         sound->setMode(FMOD_LOOP_NORMAL);

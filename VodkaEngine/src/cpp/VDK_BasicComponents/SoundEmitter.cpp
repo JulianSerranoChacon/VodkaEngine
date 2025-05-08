@@ -25,9 +25,8 @@ void vdk_basic_components::SoundEmitter::onSceneChange(const vdk_EC::Scene* scen
 
 void vdk_basic_components::SoundEmitter::awake()
 {
-    _soundManager = vdk_sound::SoundManager::getInstance();
-    _soundManager->addSound(_soundPath.c_str(), _soundID, vdk_sound::SOUNDMODE::TRIDIMENSIONAL, _loop);
-    _soundManager->setMinMax3D(_minDistance, _maxDistance, _soundID);
+    vdk_sound::SoundManager::getInstance()->addSound(_soundPath.c_str(), _soundID, vdk_sound::SOUNDMODE::TRIDIMENSIONAL, _loop);
+    vdk_sound::SoundManager::getInstance()->setMinMax3D(_minDistance, _maxDistance, _soundID);
     _soundChannel = nullptr;
 }
 
@@ -99,7 +98,7 @@ VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
 void vdk_basic_components::SoundEmitter::play()
 {
     stop();
-    _soundChannel = _soundManager->playSound(_soundID, _soundGroup);
+    _soundChannel = vdk_sound::SoundManager::getInstance()->playSound(_soundID, _soundGroup);
     _paused = false;
 
     //Actualiza la posición antes de que empiece a sonar porque si no 

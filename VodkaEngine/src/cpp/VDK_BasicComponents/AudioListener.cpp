@@ -3,6 +3,8 @@
 #include "VDK_EC/Scene.h"
 #include <VDK_EC/Transform.h>
 
+#include<VDK_Sound/SoundManager.h>
+
 vdk_basic_components::AudioListener::AudioListener(const AudioListener& other) 
 {
     _lastPos = other._lastPos;
@@ -14,7 +16,7 @@ void vdk_basic_components::AudioListener::onSceneChange(const vdk_EC::Scene* sce
 
 void vdk_basic_components::AudioListener::awake()
 {
-    _soundManager = vdk_sound::SoundManager::getInstance();
+
 }
 
 void vdk_basic_components::AudioListener::start()
@@ -29,19 +31,19 @@ void vdk_basic_components::AudioListener::update()
     vdk_Utils::Vektor3 up = _transform->up();
     vdk_Utils::Vektor3 forward = _transform->forward();
 
-    _soundManager->updateListenerPosition(_index, up, forward, pos, vel);
+    vdk_sound::SoundManager::getInstance()->updateListenerPosition(_index, up, forward, pos, vel);
 
     _lastPos = pos;
 }
 
 void vdk_basic_components::AudioListener::onEnable()
 {
-    _index = _soundManager->getNextListenerIndex();
+    _index = vdk_sound::SoundManager::getInstance()->getNextListenerIndex();
 }
 
 void vdk_basic_components::AudioListener::onDisable()
 {
-    _soundManager->removeListener(_index);
+    vdk_sound::SoundManager::getInstance()->removeListener(_index);
 }
 
 void vdk_basic_components::AudioListener::onDestroy()
