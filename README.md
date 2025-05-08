@@ -86,7 +86,7 @@ Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como
 
 ### Window
 
-Módulo encargado de gestionar la ventana
+Módulo encargado de gestionar la ventana. Este modulo actua de puente entre la ventana generada por SDL y la ventana que tiene Ogre. De esta forma se evita la dependencia de render con el modulo de Input en general. Además la clase `Window` procesa los eventos de redimension de ventana y movimiento de la ventana. 
 
 ---
 
