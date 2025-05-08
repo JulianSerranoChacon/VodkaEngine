@@ -116,6 +116,11 @@ public:
      */
     VDK_API float getVolume();
 
+    /**
+    * @brief Metodo que retorna si el sonido hace loop.
+    */
+    VDK_API bool getLoop();
+
 private:
     float _minDistance;
     float _maxDistance;

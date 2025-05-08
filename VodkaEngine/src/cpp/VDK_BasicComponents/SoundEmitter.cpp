@@ -120,6 +120,8 @@ void vdk_basic_components::SoundEmitter::pause(bool paused)
 
 void vdk_basic_components::SoundEmitter::stop()
 {
+    _paused = true;
+
     if(_soundChannel != nullptr)
         _soundChannel->stopChannel();
 }
@@ -139,4 +141,9 @@ float vdk_basic_components::SoundEmitter::getVolume()
     {
         return -1;
     }
+}
+
+VDK_API bool vdk_basic_components::SoundEmitter::getLoop()
+{
+    return _loop;
 }
