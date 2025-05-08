@@ -359,7 +359,7 @@ private:
 			CompType compType = getCompType<T>();
 			uid_t compUID = comp->second->_uid;
 
-			CompTypeData& compData = getCompTypeData(compType, comp->second);
+			CompTypeData& compData = getCompTypeData(compType);
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 			
@@ -378,7 +378,10 @@ private:
 		}
 		else {
 			//si el componente no esta en la lista, no hacemos nada
-			vdk_debug::warning("No es posible quitar componente, no existe un componente " + typeName + " asociado al objeto");
+			vdk_debug::warning(
+				std::string( "No es posible quitar componente, no existe un componente ") +
+				typeName +
+				std::string(" asociado al objeto"));
 
 		}
 	}
