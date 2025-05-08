@@ -256,10 +256,20 @@ Detalles del modulo</h4>
 <hr  />
 <h3><a class="anchor" id="autotoc_md26"></a>
 Basic Components</h3>
-<p>Este módulo contiene los componentes básicos que puedes agregar a tu game object, excluyendo el Transform.</p>
-<p>El **<code>RenderObject</code>** permite crear un objeto renderizable a partir del nombre de su malla. Será necesario para crear este objeto la existencia de un objeto transform, para poder actualizar la posción, rotación y escala del objeto en cada frame. Este objeto tiene los métodos play y pause animation, para reproducir o pausar animaciones. Adicionalmente, se podrán crear animaciones, a través del struct <b>keyframe</b>, setteando valores de posición, escala, rotación y tiempo. Cabe destacar que las actualizaciones de posición, rotación y escala de los keyframes NO influirá a la posición, rotación y escala real del objeto: será solo un efecto visual, y ningun otro componente será afectado.</p>
-<p>**<code>LightComponent</code>** permite crear luces de manera igual de sencilla. Adicionalmente, al ser un componente, puede atacharse a un gameObject que ya tenga render, haciéndolo brillar.</p>
-<p>**<code>cameraComponent</code>** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla. Se le puede añadir un color de fondo a partir de tres valores RGB 0-1. La gestión del tamaño y orden del viewport no son parametrizables.</p>
+<p>Este módulo contiene los componentes básicos que puedes agregar a tu game object, excluyendo el Transform. Está formado por la clase <code>BasicComponentsMain</code>, encargada de registrar los componentes básicos, la clase <code>BasicComponentsDefs</code>, que contiene algunas definiciones que pueden necesitar los componentes, y por los siguientes componentes (cada uno con su propia página dedicada en la <a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/">documentación del código</a>):</p>
+<ul>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/dc/d22/classvdk__basic__components_1_1AudioListener.html">AudioListener</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d7/d88/classvdk__basic__components_1_1ButtonComponent.html">ButtonComponent</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/db/d27/classvdk__basic__components_1_1CameraComponent.html">CameraComponent</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/db/dde/classvdk__physics_1_1Collider.html">Collider</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d4/d60/classvdk__basic__components_1_1ImageComponent.html">ImageComponent</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d7/db6/classvdk__basic__components_1_1LightComponent.html">LightComponent</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/df/dd6/classvdk__basic__components_1_1RenderObject.html">RenderObject</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d9/da3/classvdk__physics_1_1RigidBody.html">RigidBody</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d8/db8/classvdk__basic__components_1_1SliderComponent.html">SliderComponent</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d1/da1/classvdk__basic__components_1_1SoundEmitter.html">SoundEmitter</a></li>
+<li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d2/d33/classvdk__basic__components_1_1TextComponent.html">TextComponent</a></li>
+</ul>
 <hr  />
 <h3><a class="anchor" id="autotoc_md28"></a>
 Cargador de escenas</h3>
@@ -339,7 +349,7 @@ Utils 🔨</h3>
 <hr  />
 <h3><a class="anchor" id="autotoc_md35"></a>
 Debug</h3>
-<p>Módulo usado para facilitar la vida de los desarrolladores</p>
+<p>Módulo usado para facilitar la vida de los desarrolladores a la hora de hacer debugs lanzando <code>logs</code>, <code>warnings</code> y <code>errores</code> a través de la consola y permitiendo añadir información extra a estos mensajes como el archivo y la línea donde se lanzan, además de poder personalizarlos con colores.</p>
 <hr  />
 <h3><a class="anchor" id="autotoc_md37"></a>
 Main 💡</h3>
