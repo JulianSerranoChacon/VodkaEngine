@@ -28,7 +28,7 @@ void TestComponent::onDisable()
 
 void TestComponent::update()
 {
-	//std::cout << "TestComponent update" << std::endl;
+	
 
 }
 
