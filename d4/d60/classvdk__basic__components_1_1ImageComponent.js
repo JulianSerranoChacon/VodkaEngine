@@ -10,6 +10,5 @@ var classvdk__basic__components_1_1ImageComponent =
     [ "initSerializedFields", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#aed1db928b427056b0ce4b3c51a0df3b1", null ],
     [ "onDestroy", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#aee7be93617a6078496df31830d454990", null ],
     [ "onDisable", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#af041e206014834233cfef8eaa793530b", null ],
-    [ "onEnable", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#a2992e4007d8d98088d435881998a51b6", null ],
-    [ "update", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#a44137bb65de2396875934e48a6ee5099", null ]
+    [ "onEnable", "d4/d60/classvdk__basic__components_1_1ImageComponent.html#a2992e4007d8d98088d435881998a51b6", null ]
 ];

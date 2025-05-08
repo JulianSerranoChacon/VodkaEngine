@@ -191,7 +191,6 @@ var NAVTREEINDEX0 =
 "d4/d1b/group__Optional.html":[3,1],
 "d4/d60/classvdk__basic__components_1_1ImageComponent.html":[5,0,0,3],
 "d4/d60/classvdk__basic__components_1_1ImageComponent.html#a2992e4007d8d98088d435881998a51b6":[5,0,0,3,10],
-"d4/d60/classvdk__basic__components_1_1ImageComponent.html#a44137bb65de2396875934e48a6ee5099":[5,0,0,3,11],
 "d4/d60/classvdk__basic__components_1_1ImageComponent.html#a576175f76e03f3500424c9cf5e319bf4":[5,0,0,3,2],
 "d4/d60/classvdk__basic__components_1_1ImageComponent.html#a77a1c7466c58168317bd10121658af56":[5,0,0,3,1],
 "d4/d60/classvdk__basic__components_1_1ImageComponent.html#a956db6d6bcf9f91f526f556f0c788276":[5,0,0,3,3],
@@ -217,8 +216,8 @@ var NAVTREEINDEX0 =
 "d4/dc8/group__Fisica.html#ga171a456afb8bd1afabb4d3454af99257":[3,0,102],
 "d4/dc8/group__Fisica.html#ga1d11f5c0ae4f7b8efc4b3f6af648fa2b":[3,0,34],
 "d4/dc8/group__Fisica.html#ga2157c20f8393a453f67284352b32ab8e":[3,0,84],
-"d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7":[3,0,88],
 "d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7":[3,0,87],
+"d4/dc8/group__Fisica.html#ga2188b467769242f42892c18b9859f8c7":[3,0,88],
 "d4/dc8/group__Fisica.html#ga257af5ec0038ebc857c52cc2aef9c0c4":[3,0,83],
 "d4/dc8/group__Fisica.html#ga28cd584679ca789c785e1148cac29578":[3,0,29],
 "d4/dc8/group__Fisica.html#ga298eeca293376569c2eb4dff26ad50c9":[3,0,62],
@@ -231,8 +230,8 @@ var NAVTREEINDEX0 =
 "d4/dc8/group__Fisica.html#ga39b3c4377cc1dd828b0590450e719856":[3,0,77],
 "d4/dc8/group__Fisica.html#ga3e5bea609dc05655cf373de4ec9e7845":[3,0,41],
 "d4/dc8/group__Fisica.html#ga3e9791d92f73f3e65a635cce2dd7c29d":[3,0,38],
-"d4/dc8/group__Fisica.html#ga40d74c98b4223f99ef7760e6cc5a495d":[3,0,95],
 "d4/dc8/group__Fisica.html#ga40d74c98b4223f99ef7760e6cc5a495d":[3,0,96],
+"d4/dc8/group__Fisica.html#ga40d74c98b4223f99ef7760e6cc5a495d":[3,0,95],
 "d4/dc8/group__Fisica.html#ga44137bb65de2396875934e48a6ee5099":[3,0,80],
 "d4/dc8/group__Fisica.html#ga46370e6f21a6580945f0cd87ef478bef":[3,0,82],
 "d4/dc8/group__Fisica.html#ga4796d07c78bcb69c4741b8367544663d":[3,0,12],
@@ -249,5 +248,6 @@ var NAVTREEINDEX0 =
 "d4/dc8/group__Fisica.html#ga5a4538eeab397888d88a4eefcc5a1345":[3,0,18],
 "d4/dc8/group__Fisica.html#ga5ae591df94fc66ccb85cbb6565368bca":[3,0,27],
 "d4/dc8/group__Fisica.html#ga5d5d9ebd12cd3a7d268bc98a3fc7bf97":[3,0,75],
-"d4/dc8/group__Fisica.html#ga647cfd1cd57886bfa56bb3d25b064dd8":[3,0,35]
+"d4/dc8/group__Fisica.html#ga647cfd1cd57886bfa56bb3d25b064dd8":[3,0,35],
+"d4/dc8/group__Fisica.html#ga66eafb6eb3dadc3e0ca4b6a019618c44":[3,0,57]
 };
