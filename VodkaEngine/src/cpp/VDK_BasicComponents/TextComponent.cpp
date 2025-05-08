@@ -54,14 +54,17 @@ void vdk_basic_components::TextComponent::awake()
 	_panel->addChild(_label);
 	
 	_label->setFont(_font);
-	_label->setPosition(_posX,_posY);
-	_label->setDimensions(_width, _height);
+	_label->setPosition(0,0);
+	_label->setDimensions(1, 1);
+
+	_panel->setPosition(_posX, _posY);
+	_panel->setDimensions(_width, _height);
 }
 
 void vdk_basic_components::TextComponent::update()
 {
-	_label->setPosition(_posX, _posY);
-	_label->setDimensions(_width, _height);
+	_panel->setPosition(_posX, _posY);
+	_panel->setDimensions(_width, _height);
 }
 
 void vdk_basic_components::TextComponent::onDestroy()
