@@ -97,8 +97,18 @@ public:
         return _currentWindow->getWindowInfo().height;
     }
 
-    VDK_API void addPanel(VDK_Panel* p) {
-        _mPanels.push_back(p);
+    VDK_API void addPanelToFunnySliders(VDK_Panel* p) {
+        _funnySliderPanels.push_back(p);
+    }
+
+    VDK_API void deleteFunnySliders() {
+        for (VDK_Panel* p : _funnySliderPanels) {
+            if (p != nullptr) {
+                delete p;
+                p = nullptr;
+            }
+        }
+        _funnySliderPanels.clear();
     }
 
 private:
@@ -144,6 +154,11 @@ private:
      * @brief Void al que se llama para eliminar todos los elementos de UI generados
      */
     void deleteAllElements();
+
+    /**
+     * @brief Vector creado para ayudar con la destruccion del componente de slider
+     */
+    std::vector<VDK_Panel*> _funnySliderPanels;
 };
 }
 
