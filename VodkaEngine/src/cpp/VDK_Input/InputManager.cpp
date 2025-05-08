@@ -164,7 +164,7 @@ vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
 void vdk_input::InputManager::addUIAction()
 {
     addAction(vdk_input::Action::eActionType::BUTTON, "UIMouseButton");
-    bindAction(0, "UIMouseButton");
+    bindAction(SDL_BUTTON_LEFT, "UIMouseButton");
 }
 
 VDK_API void vdk_input::InputManager::lockMouse(bool lock)
