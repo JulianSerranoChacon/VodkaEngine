@@ -86,6 +86,16 @@ void vdk_basic_components::SliderComponent::update()
 	_slider->updateValue(_value);
 }
 
+void vdk_basic_components::SliderComponent::onEnable()
+{
+	_slider->show();
+}
+
+void vdk_basic_components::SliderComponent::onDisable()
+{
+	_slider->hide();
+}
+
 
 void vdk_basic_components::SliderComponent::onDestroy()
 {

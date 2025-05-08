@@ -98,11 +98,13 @@ void vdk_basic_components::ButtonComponent::update()
 void vdk_basic_components::ButtonComponent::onEnable()
 {
 	bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
+	_button->show();
 }
 
 void vdk_basic_components::ButtonComponent::onDisable()
 {
 	unbindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
+	_button->hide();
 }
 
 void vdk_basic_components::ButtonComponent::onDestroy()

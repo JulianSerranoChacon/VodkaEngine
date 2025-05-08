@@ -52,6 +52,16 @@ void vdk_basic_components::ImageComponent::update()
 	_panel->setDimensions(_width, _height);
 }
 
+void vdk_basic_components::ImageComponent::onEnable()
+{
+	_panel->show();
+}
+
+void vdk_basic_components::ImageComponent::onDisable()
+{
+	_panel->hide();
+}
+
 
 void vdk_basic_components::ImageComponent::onDestroy()
 {

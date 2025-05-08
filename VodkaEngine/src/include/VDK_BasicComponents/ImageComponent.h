@@ -53,9 +53,9 @@ namespace vdk_basic_components
 		
 		void update() override;
 
-		//void onEnable() override;
+		void onEnable() override;
 
-		//void onDisable() override;
+		void onDisable() override;
 
 		void onDestroy() override;
 

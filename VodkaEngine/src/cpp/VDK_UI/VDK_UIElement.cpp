@@ -51,4 +51,8 @@ void VDK_UIElement::setMaterialName(std::string name)
 {
     elem->setMaterialName(name);
 }
+VDK_API void VDK_UIElement::hide()
+{
+    elem->hide();
+}
 } // namespace vdk_UI

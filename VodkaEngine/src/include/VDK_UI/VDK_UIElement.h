@@ -85,6 +85,13 @@ public:
     VDK_API virtual void setMaterialName(std::string name);
 
 
+    /**
+     * @brief Metodo para ocultar un elemento
+     y mostrarlo en vez del elemento.
+     */
+    VDK_API virtual void hide();
+
+
 protected:
 
     Ogre::OverlayElement *elem = nullptr;
