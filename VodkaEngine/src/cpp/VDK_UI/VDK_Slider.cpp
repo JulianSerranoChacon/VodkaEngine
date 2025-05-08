@@ -4,8 +4,6 @@
 #include "VDK_Panel.h"
 #include <OgreOverlayContainer.h>
 #include <OgreOverlayElement.h>
-#include <OgreTextureManager.h>
-#include <OgreOverlaySystem.h> 
 #include <OgreMath.h>
 
 
@@ -27,10 +25,11 @@ vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, fl
 }
 
 vdk_UI::VDK_Slider::~VDK_Slider()
-{
+{    
     if (_front != nullptr) {
-        delete _front;
-    }
+        //delete _front;
+        UIManager::getInstance()->addPanel(_front);
+    }    
 }
 
 VDK_API void vdk_UI::VDK_Slider::setFillabletMaterialName(std::string materialName)

@@ -3,7 +3,6 @@
 #define PHYSIC_DEFS_H
 
 #include "Vektor.h"
-#include "Katernion.h"
 
 /** \addtogroup Fisica
 *  @{

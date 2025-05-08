@@ -7,7 +7,11 @@
 #include <string>
 #include <source_location>
 
-#include "VDK_Channel.h"
+namespace vdk_sound
+{
+class VDK_Channel;
+}
+#include "Vektor.h"
 //#include "checkML.h"
 
 //Macros para importar/exportar funciones, muy importante usarlas en las funciones/clases que queramos exportar 

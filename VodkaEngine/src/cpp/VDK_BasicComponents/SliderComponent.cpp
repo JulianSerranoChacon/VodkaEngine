@@ -86,6 +86,7 @@ void vdk_basic_components::SliderComponent::update()
 	_slider->updateValue(_value);
 }
 
+
 void vdk_basic_components::SliderComponent::onDestroy()
 {
 	if (_slider != nullptr) {

@@ -52,6 +52,7 @@ void vdk_basic_components::ImageComponent::update()
 	_panel->setDimensions(_width, _height);
 }
 
+
 void vdk_basic_components::ImageComponent::onDestroy()
 {
 	if (_panel != nullptr) {

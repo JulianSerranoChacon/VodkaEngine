@@ -7,7 +7,6 @@
 
 #include <list>
 
-#include "../VDK_Utils/Vektor.h"
 #include "../VDK_Utils/Katernion.h"
 
 
@@ -130,6 +129,11 @@ public:
     VDK_API void awake() override;
 
     VDK_API Component* clone() const override { return new Transform(*this); }
+
+    VDK_API std::list<Transform*> getAllChildren()
+    {
+        return _children;
+    }
 
 protected:
 

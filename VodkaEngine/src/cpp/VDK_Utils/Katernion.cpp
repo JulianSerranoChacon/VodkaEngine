@@ -1,5 +1,4 @@
 #include "Katernion.h"
-#include "Vektor.h"
 #include <cmath>
 
 namespace vdk_Utils

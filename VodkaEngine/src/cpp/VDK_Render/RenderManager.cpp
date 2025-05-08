@@ -1,7 +1,6 @@
 #include "RenderManager.h"
 
 #include <filesystem>
-#include <iostream>
 #include <vector>
 
 #include "OgreSGTechniqueResolverListener.h"
@@ -13,7 +12,6 @@
 #include <OgreRenderWindow.h>
 #include <OgreRoot.h>
 #include <OgreSceneManager.h>
-#include <OgreSceneNode.h>
 #include <OgreShaderGenerator.h>
 #include <OgreOverlaySystem.h> 
 #include <OgreColourValue.h>

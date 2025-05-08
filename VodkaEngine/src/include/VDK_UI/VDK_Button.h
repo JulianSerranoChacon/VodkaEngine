@@ -13,7 +13,7 @@
 
 #include "VDK_Panel.h"
 #include "VDK_Label.h"
-#include "VDK_UIContainer.h"
+
 #include <functional> 
 #include <list>
 
