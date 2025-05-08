@@ -2,11 +2,13 @@
 [Documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/)
 # Arquitectura
 
-El motor se compone de varios módulos (*dll implicitas*), 
-el motor carga la *.dll* donde está el código del juego. 
-Cada módulo se encargará de un apartado referente a la ejecución del
-juego o contendrán código auxiliar para facilitar el desarrollo
- a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI o Scripts.** Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
+El motor se compone de varios módulos (*dll implicitas*), el motor carga la *.dll* donde está el código del juego. 
+Cada módulo se encargará de un apartado referente a la ejecución del juego o contendrán código auxiliar para 
+facilitar el desarrollo a los programadores del motor. Los módulos con relación directa al juego son: **Render, Physics, Input, Sound, UI** Además de los módulos antes mencionados habrá otros módulos que sirvan
+de apoyo para el desarrollo y la estructuración del código como son: **Debug, Utils, Window**.
+
+**MODULOS QUE NO SE COMO CLASIFICAR EN LO DE ARRIBA AYUDA POR FAVOR:**
+BasicComponents, Core, EC, Main, SceneLoader
 
 ## Estructura de la solución
 

@@ -65,7 +65,7 @@ public:
 	* componentes de la escena (misma filosofia que al ejecutar Instantatie), sin embargo la ejecucion del update
 	* comenzara en el frame siguiente (misma filosifia que con instantiate)
 	*/
-	VDK_API static void activeScene(const std::string& sceneName, bool useLoaded = false);
+	VDK_API static void activeScene(const std::string& sceneName);
 
 
 	/**
