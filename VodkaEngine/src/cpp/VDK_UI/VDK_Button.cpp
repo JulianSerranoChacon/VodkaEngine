@@ -116,7 +116,7 @@ VDK_API bool VDK_Button::isMouseInBox(float x, float y)
     if(aux)
     {
         aux = y > cont->getTop() * UIManager::getInstance()->getWindowHeight() &&
-              x < (cont->getTop() + cont->getHeight()) * UIManager::getInstance()->getWindowHeight();
+              y < (cont->getTop() + cont->getHeight()) * UIManager::getInstance()->getWindowHeight();
     }
         
     return aux;
