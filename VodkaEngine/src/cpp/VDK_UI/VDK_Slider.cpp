@@ -18,7 +18,7 @@ vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, fl
 
     _front = UIManager::getInstance()->createPanel(name + "frontSlider");    
     
-    addChild(_front);
+    //addChild(_front);
     //Por defecto el metodo de relleno es por resize. En un futuro puede que se proponga la
     //opcion de tambien hacerlo por el metodo FILL
     _fillMode = FILL_MODE::RESIZE;
