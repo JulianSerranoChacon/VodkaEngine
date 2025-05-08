@@ -130,8 +130,10 @@ public:
 
     VDK_API Component* clone() const override { return new Transform(*this); }
 
-    template<typename T>
-    VDK_API T* getComponentOnChildren();
+    VDK_API std::list<Transform*> getComponentOnChildren()
+    {
+        return _children;
+    }
 
 protected:
 
@@ -169,21 +171,6 @@ public:
 
 };
 
-
-template<typename T>
-inline VDK_API T* Transform::getComponentOnChildren()
-{
-    std::list<Transform*>::iterator it;
-    for (it = _children.begin(); it != _children.end(); ++it)
-    {
-        if ((*it)->hasComponent<T>())
-        {
-            return (*it)->getComponent<T>();
-        }
-    }
-
-    return nullptr;
-}
 
 } // namespace vdk_EC
 #endif
