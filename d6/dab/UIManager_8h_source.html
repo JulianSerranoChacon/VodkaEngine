@@ -161,40 +161,41 @@ $(document).ready(function(){initNavTree('d6/dab/UIManager_8h_source.html','../.
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="../../dc/d93/classvdk__UI_1_1UIManager.html#aa6601f95f592918d90f5c592f7ac558b">  104</a></span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d93/classvdk__UI_1_1UIManager.html#aa6601f95f592918d90f5c592f7ac558b">deleteFunnySliders</a>() {</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">for</span> (<a class="code hl_class" href="../../df/d96/classvdk__UI_1_1VDK__Panel.html">VDK_Panel</a>* p : _funnySliderPanels) {</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <span class="keywordflow">if</span> (p != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                <span class="keyword">delete</span> p;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                p = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            }</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        }</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        _funnySliderPanels.clear();</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    }</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <a class="code hl_class" href="../../dc/d93/classvdk__UI_1_1UIManager.html">UIManager</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <a class="code hl_class" href="../../dc/d93/classvdk__UI_1_1UIManager.html">~UIManager</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keyword">static</span> <a class="code hl_class" href="../../dc/d93/classvdk__UI_1_1UIManager.html">UIManager</a> *_instance;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keyword">static</span> Ogre::Overlay *_overlay;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <a class="code hl_class" href="../../d1/df0/classvdk__render_1_1Window.html">vdk_render::Window</a>* _currentWindow;</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    std::vector&lt;VDK_Panel*&gt; _mPanels;</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    std::vector&lt;VDK_Label*&gt; _mLabels;</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    std::vector&lt;VDK_Slider*&gt; _mSliders;</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    std::vector&lt;VDK_Button*&gt; _mButtons;</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordtype">void</span> deleteAllElements();</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    std::vector&lt;VDK_Panel*&gt; _funnySliderPanels;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>};</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>}</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        _overlay-&gt;clear();</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="keywordflow">for</span> (<a class="code hl_class" href="../../df/d96/classvdk__UI_1_1VDK__Panel.html">VDK_Panel</a>* p : _funnySliderPanels) {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            <span class="keywordflow">if</span> (p != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                <span class="keyword">delete</span> p;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                p = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        _funnySliderPanels.clear();</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    }</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <a class="code hl_class" href="../../dc/d93/classvdk__UI_1_1UIManager.html">UIManager</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_class" href="../../dc/d93/classvdk__UI_1_1UIManager.html">~UIManager</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keyword">static</span> <a class="code hl_class" href="../../dc/d93/classvdk__UI_1_1UIManager.html">UIManager</a> *_instance;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keyword">static</span> Ogre::Overlay *_overlay;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <a class="code hl_class" href="../../d1/df0/classvdk__render_1_1Window.html">vdk_render::Window</a>* _currentWindow;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    std::vector&lt;VDK_Panel*&gt; _mPanels;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    std::vector&lt;VDK_Label*&gt; _mLabels;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    std::vector&lt;VDK_Slider*&gt; _mSliders;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    std::vector&lt;VDK_Button*&gt; _mButtons;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">void</span> deleteAllElements();</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    std::vector&lt;VDK_Panel*&gt; _funnySliderPanels;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>};</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>}</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassvdk__UI_1_1UIManager_html"><div class="ttname"><a href="../../dc/d93/classvdk__UI_1_1UIManager.html">vdk_UI::UIManager</a></div><div class="ttdef"><b>Definition:</b> UIManager.h:34</div></div>
 <div class="ttc" id="aclassvdk__UI_1_1UIManager_html_a12050cb841867234033348f19deecfb8"><div class="ttname"><a href="../../dc/d93/classvdk__UI_1_1UIManager.html#a12050cb841867234033348f19deecfb8">vdk_UI::UIManager::addPanelToFunnySliders</a></div><div class="ttdeci">VDK_API void addPanelToFunnySliders(VDK_Panel *p)</div><div class="ttdef"><b>Definition:</b> UIManager.h:100</div></div>
 <div class="ttc" id="aclassvdk__UI_1_1UIManager_html_a234942a236679b27d6a468d0af396dc7"><div class="ttname"><a href="../../dc/d93/classvdk__UI_1_1UIManager.html#a234942a236679b27d6a468d0af396dc7">vdk_UI::UIManager::getInstance</a></div><div class="ttdeci">static VDK_API UIManager * getInstance()</div><div class="ttdoc">crea la instancia y los recursos que necesite el singleton</div><div class="ttdef"><b>Definition:</b> UIManager.cpp:87</div></div>
