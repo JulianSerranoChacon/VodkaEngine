@@ -111,6 +111,7 @@ void vdk_basic_components::ButtonComponent::onDestroy()
 {
 	if (_button != nullptr) {
 		delete _button;
+		_button = nullptr;
 	}
 }
 

@@ -101,6 +101,7 @@ void vdk_basic_components::SliderComponent::onDestroy()
 {
 	if (_slider != nullptr) {
 		delete _slider;
+		_slider = nullptr;
 	}
 }
 
