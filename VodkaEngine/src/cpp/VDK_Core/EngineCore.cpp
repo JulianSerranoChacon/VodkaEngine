@@ -40,6 +40,9 @@
 #include <VDK_EC/ComponentFactory.h>
 
 
+#include <VDK_Utils/VDK_Time.h>
+
+
 
 using namespace vdk_scene_loader;
 using namespace vdk_debug;
@@ -347,7 +350,7 @@ void EngineCore::runMainLoop()
 				currFixedTime = std::chrono::high_resolution_clock::now();
 
 				//calcular el fixed delta time
-				_fixedDeltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currFixedTime - lastFixedTime)).count();
+				_fixedDeltaTime = (std::chrono::duration<float>(currFixedTime - lastFixedTime)).count();
 
 				vdk_Utils::Time::getInstance()->setFixedDeltaTime( _fixedDeltaTime );
 
@@ -776,8 +779,9 @@ void EngineCore::fixedUpdate()
 		//sincronizar posiciones entre escena de VDK y escena de Physx
 		updatePositionsBeforeFixedUpdate();
 
+
 		//llamar al tick del motor de fisicas
-		vdk_physics::PhysicsManager::getInstance()->UpdatePhysics( true, FIXED_DELTA_TIME );
+		vdk_physics::PhysicsManager::getInstance()->UpdatePhysics( true, vdk_Utils::Time::getInstance()->getFixedDeltaTime());
 
 		//sincronizar posiciones entre escena de VDK y escena de Physx
 		updatePositionsAfterFixedUpdate();
