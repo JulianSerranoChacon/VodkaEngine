@@ -71,8 +71,9 @@ var NAVTREEINDEX2 =
 "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md105":[2,1,13,0],
 "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md106":[2,1,13,1],
 "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md107":[2,1,14],
-"da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md108":[2,2],
-"da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md109":[2,3],
+"da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md108":[2,1,15],
+"da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md109":[2,2],
+"da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md110":[2,3],
 "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md71":[2,0],
 "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md72":[2,0,0],
 "da/d4b/md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_docs_Pipeline_Contenido.html#autotoc_md73":[2,0,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "dd/dbc/classvdk__main_1_1EngineLauncher.html#a974ac0d1281379a78023ff4b1243ae71":[5,0,4,0,2],
 "dd/dbc/classvdk__main_1_1EngineLauncher.html#ade4daad4382b222868c9da4a96558c92":[5,0,4,0,1],
 "de/d0b/classPlayerMovement.html":[5,0,13],
-"de/d0b/classPlayerMovement.html#a288be8465af3056cc42a3500c66dd6ce":[5,0,13,2],
-"de/d0b/classPlayerMovement.html#a2992e4007d8d98088d435881998a51b6":[5,0,13,8]
+"de/d0b/classPlayerMovement.html#a288be8465af3056cc42a3500c66dd6ce":[5,0,13,2]
 };

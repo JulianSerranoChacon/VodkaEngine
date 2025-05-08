@@ -597,7 +597,12 @@ Suscripcion a acciones</h3>
 <p>Hacer click en Generar.</p>
 <p>Para probar la escena, cambiar de carpeta a build/Assets/scenes y cambiarle el nombre.</p>
 <p>En la carpeta build, abre vdk_engine.cfg y cambia el valor del parametro <code>firstSceneName:</code> al nombre de la escena de prueba que has creado.</p>
-<h1><a class="anchor" id="autotoc_md108"></a>
+<h2><a class="anchor" id="autotoc_md108"></a>
+2.15 Añadir Música y Sonidos usando SoundEmiter</h2>
+<p>Al añadir sonidos es MUY importante que el AudioID (que puede ser texto) sea diferente entre sonidos diferentes. Es decir, si en dos escenas usas la misma música lo pudes poner con la misma ID, pero dos músicas diferntes tendrán que estar si o sí con IDs distintas.</p>
+<p>Muy importantes también las rutas relativas.</p>
+<p>El resto de la información se encuentra en la documentación del propio SoundEmiter.</p>
+<h1><a class="anchor" id="autotoc_md109"></a>
 &lt;strong&gt;3-Deployment&lt;/strong&gt;</h1>
 <p>Platform-Specific Builds: Windows.</p>
 <p>Version Control: Git</p>
@@ -608,7 +613,7 @@ Suscripcion a acciones</h3>
 <p>Dependencias de sonido: <a class="el" href="../../d9/dc6/namespaceFMOD.html">FMOD</a></p>
 <p>Project Management: GitHub Proyects, Discord.</p>
 <p>Documentación: Doxygen (Automatizada através de github actions)</p>
-<h1><a class="anchor" id="autotoc_md109"></a>
+<h1><a class="anchor" id="autotoc_md110"></a>
 &lt;strong&gt;4-Modulo gameTest&lt;/strong&gt;</h1>
 <p>El modulo gameTest es un modulo provisional para agilizar y facilitar el testeo del motor en la propia solucion de VS del motor.</p>
 <p>En este modulo estarán todos los componentes de testeo que necesiten usar todas las ramas, con lo cual no debería haber conflictos ya que cada rama tiene sus clases que tienen nombres distintos.</p>
