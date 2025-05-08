@@ -107,11 +107,23 @@ $(document).ready(function(){initNavTree('d0/d70/classvdk__Utils_1_1Time.html','
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:a26f7149bd6d23b404e6bea7143ac92a4"><td class="memItemLeft" align="right" valign="top">VDK_API double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d70/classvdk__Utils_1_1Time.html#a26f7149bd6d23b404e6bea7143ac92a4">getDeltaTime</a> ()</td></tr>
-<tr class="memdesc:a26f7149bd6d23b404e6bea7143ac92a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el delta time del frame actual  <br /></td></tr>
+<tr class="memdesc:a26f7149bd6d23b404e6bea7143ac92a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el delta time del frame actual, teniendo en cuenta el timeScale  <br /></td></tr>
 <tr class="separator:a26f7149bd6d23b404e6bea7143ac92a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a937da222a60dc699013b2482439a478a"><td class="memItemLeft" align="right" valign="top">VDK_API double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d70/classvdk__Utils_1_1Time.html#a937da222a60dc699013b2482439a478a">getFixedDeltaTime</a> ()</td></tr>
-<tr class="memdesc:a937da222a60dc699013b2482439a478a"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el fixed delta time del frame actual  <br /></td></tr>
+<tr class="memdesc:a937da222a60dc699013b2482439a478a"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el fixed delta time del frame actual, teniendo en cuenta el timeScale  <br /></td></tr>
 <tr class="separator:a937da222a60dc699013b2482439a478a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8aa084174fa0b2689458d9b5f7ef9d6"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d70/classvdk__Utils_1_1Time.html#ab8aa084174fa0b2689458d9b5f7ef9d6">setTimeScale</a> (double scale)</td></tr>
+<tr class="memdesc:ab8aa084174fa0b2689458d9b5f7ef9d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">establece el timeScale, scale debe ser un valor positivo o 0  <br /></td></tr>
+<tr class="separator:ab8aa084174fa0b2689458d9b5f7ef9d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23e56048e6e80fda0bcb37bb1f838e85"><td class="memItemLeft" align="right" valign="top">VDK_API double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d70/classvdk__Utils_1_1Time.html#a23e56048e6e80fda0bcb37bb1f838e85">getTimeScale</a> ()</td></tr>
+<tr class="memdesc:a23e56048e6e80fda0bcb37bb1f838e85"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el timeScale  <br /></td></tr>
+<tr class="separator:a23e56048e6e80fda0bcb37bb1f838e85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad11702319e102233e47c3aca2f2bf052"><td class="memItemLeft" align="right" valign="top">VDK_API double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d70/classvdk__Utils_1_1Time.html#ad11702319e102233e47c3aca2f2bf052">getRealDeltaTime</a> ()</td></tr>
+<tr class="memdesc:ad11702319e102233e47c3aca2f2bf052"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el verdadero delta time del frame actual, sin tener en cuenta el deltaTime  <br /></td></tr>
+<tr class="separator:ad11702319e102233e47c3aca2f2bf052"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb7e58ff069cf2f43afd331a52053360"><td class="memItemLeft" align="right" valign="top">VDK_API double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d0/d70/classvdk__Utils_1_1Time.html#acb7e58ff069cf2f43afd331a52053360">getRealFixedDeltaTime</a> ()</td></tr>
+<tr class="memdesc:acb7e58ff069cf2f43afd331a52053360"><td class="mdescLeft">&#160;</td><td class="mdescRight">devuelve el verdadero fixed delta time del frame actual, sin tener en cuenta el deltaTime  <br /></td></tr>
+<tr class="separator:acb7e58ff069cf2f43afd331a52053360"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Métodos públicos estáticos</h2></td></tr>
@@ -165,7 +177,7 @@ Métodos públicos estáticos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>devuelve el delta time del frame actual </p>
+<p>devuelve el delta time del frame actual, teniendo en cuenta el timeScale </p>
 
 </div>
 </div>
@@ -184,7 +196,7 @@ Métodos públicos estáticos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>devuelve el fixed delta time del frame actual </p>
+<p>devuelve el fixed delta time del frame actual, teniendo en cuenta el timeScale </p>
 
 </div>
 </div>
@@ -213,6 +225,63 @@ Métodos públicos estáticos</h2></td></tr>
 
 </div>
 </div>
+<a id="ad11702319e102233e47c3aca2f2bf052" name="ad11702319e102233e47c3aca2f2bf052"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad11702319e102233e47c3aca2f2bf052">&#9670;&#160;</a></span>getRealDeltaTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double getRealDeltaTime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>devuelve el verdadero delta time del frame actual, sin tener en cuenta el deltaTime </p>
+
+</div>
+</div>
+<a id="acb7e58ff069cf2f43afd331a52053360" name="acb7e58ff069cf2f43afd331a52053360"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb7e58ff069cf2f43afd331a52053360">&#9670;&#160;</a></span>getRealFixedDeltaTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double getRealFixedDeltaTime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>devuelve el verdadero fixed delta time del frame actual, sin tener en cuenta el deltaTime </p>
+
+</div>
+</div>
+<a id="a23e56048e6e80fda0bcb37bb1f838e85" name="a23e56048e6e80fda0bcb37bb1f838e85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23e56048e6e80fda0bcb37bb1f838e85">&#9670;&#160;</a></span>getTimeScale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double getTimeScale </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>devuelve el timeScale </p>
+
+</div>
+</div>
 <a id="a02fd73d861ef2e4aabb38c0c9ff82947" name="a02fd73d861ef2e4aabb38c0c9ff82947"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a02fd73d861ef2e4aabb38c0c9ff82947">&#9670;&#160;</a></span>init()</h2>
 
@@ -235,6 +304,26 @@ Métodos públicos estáticos</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab8aa084174fa0b2689458d9b5f7ef9d6" name="ab8aa084174fa0b2689458d9b5f7ef9d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8aa084174fa0b2689458d9b5f7ef9d6">&#9670;&#160;</a></span>setTimeScale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setTimeScale </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>scale</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>establece el timeScale, scale debe ser un valor positivo o 0 </p>
 
 </div>
 </div>
