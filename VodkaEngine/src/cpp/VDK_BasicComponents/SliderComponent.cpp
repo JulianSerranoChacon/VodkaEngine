@@ -80,9 +80,6 @@ void vdk_basic_components::SliderComponent::awake()
 	_slider->setDimensions(_width, _height);
 }
 
-void vdk_basic_components::SliderComponent::update()
-{
-}
 
 void vdk_basic_components::SliderComponent::onEnable()
 {
