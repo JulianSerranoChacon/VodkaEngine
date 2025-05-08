@@ -51,6 +51,7 @@ void vdk_basic_components::TextComponent::awake()
 	_uiManager = vdk_UI::UIManager::getInstance();
 	_label = _uiManager->createLabel(_name);
 	_panel = _uiManager->createPanel(_name + "Panel");
+	_panel->addChild(_label);
 	
 	_label->setFont(_font);
 	_label->setPosition(_posX,_posY);
