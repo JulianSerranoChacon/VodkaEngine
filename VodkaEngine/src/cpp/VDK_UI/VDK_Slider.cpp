@@ -26,9 +26,12 @@ vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, fl
 
 vdk_UI::VDK_Slider::~VDK_Slider()
 {
+    /*
+    * Esto no hace falta, el propio UIManager lo borra
     if (_front != nullptr) {
         delete _front;
     }
+    */
 }
 
 VDK_API void vdk_UI::VDK_Slider::setFillabletMaterialName(std::string materialName)

@@ -117,7 +117,7 @@ namespace vdk_basic_components
 
 		void onDisable() override;
 
-		void onDestroy() override;
+		void onDestroy() {};
 
 		void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
 

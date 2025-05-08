@@ -52,12 +52,14 @@ void vdk_basic_components::ImageComponent::update()
 	_panel->setDimensions(_width, _height);
 }
 
+/*
 void vdk_basic_components::ImageComponent::onDestroy()
 {
 	if (_panel != nullptr) {
 		delete _panel;
 	}
 }
+*/
 
 void vdk_basic_components::ImageComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
