@@ -14,25 +14,33 @@ vdk_basic_components::ImageComponent::ImageComponent(const ImageComponent& other
 
 	_material = other._material;
 
-	_uiManager = vdk_UI::UIManager::getInstance();
 	_panel = other._panel;
+
+
+	_uiManager = vdk_UI::UIManager::getInstance();
 }
 
 void vdk_basic_components::ImageComponent::changePos(float x, float y)
 {
 	_posX = x;
 	_posY = y;
+	_panel->setPosition(_posX, _posY);
+
 }
 
 void vdk_basic_components::ImageComponent::changeSize(float width, float height)
 {
 	_width = width;
 	_height = height;
+	_panel->setDimensions(_width, _height);
+
 }
 
 void vdk_basic_components::ImageComponent::changeMaterial(std::string mat)
 {
 	_material = mat;
+
+
 	_panel->setMaterialName(_material);
 }
 
@@ -46,20 +54,16 @@ void vdk_basic_components::ImageComponent::awake()
 	_panel->setDimensions(_width, _height);	
 }
 
-void vdk_basic_components::ImageComponent::update()
-{
-	_panel->setPosition(_posX, _posY);
-	_panel->setDimensions(_width, _height);
-}
+
 
 void vdk_basic_components::ImageComponent::onEnable()
 {
-	_panel->show();
+	if(_panel != nullptr) _panel->show();
 }
 
 void vdk_basic_components::ImageComponent::onDisable()
 {
-	_panel->hide();
+	if (_panel != nullptr) _panel->hide();
 }
 
 

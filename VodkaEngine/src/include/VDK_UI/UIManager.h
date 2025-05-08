@@ -97,10 +97,6 @@ public:
         return _currentWindow->getWindowInfo().height;
     }
 
-    VDK_API void addPanel(VDK_Panel* p) {
-        _mPanels.push_back(p);
-    }
-
 private:
     UIManager() = default;
     ~UIManager() = default;

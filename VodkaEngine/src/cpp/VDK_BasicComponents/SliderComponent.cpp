@@ -88,12 +88,12 @@ void vdk_basic_components::SliderComponent::update()
 
 void vdk_basic_components::SliderComponent::onEnable()
 {
-	_slider->show();
+	if (_slider != nullptr)_slider->show();
 }
 
 void vdk_basic_components::SliderComponent::onDisable()
 {
-	_slider->hide();
+	if (_slider != nullptr)_slider->hide();
 }
 
 

@@ -79,7 +79,7 @@ public:
     VDK_API void setDimensions(float widht, float height) override;
 
 private:
-    VDK_Panel *_front;    
+    VDK_Panel *_front;
 
     float _maxValue;
     float _minValue;

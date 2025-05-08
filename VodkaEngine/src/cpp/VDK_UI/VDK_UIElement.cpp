@@ -49,6 +49,8 @@ void VDK_UIElement::show()
 
 void VDK_UIElement::setMaterialName(std::string name)
 {
+    //TODO: try catch
+
     elem->setMaterialName(name);
 }
 VDK_API void VDK_UIElement::hide()

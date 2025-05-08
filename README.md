@@ -29,7 +29,7 @@ juego o contendrán código auxiliar para facilitar el desarrollo
   - tmp
     - (Nombre de cada módulo)
       - (Plataforma)
-        - (Configuraición)
+        - (Configuración)
  
 
 Cada punto representa un directorio, si está entre parentesis se debe interpretar como una macro ya que siguen un patrón.
@@ -38,11 +38,25 @@ Cada punto representa un directorio, si está entre parentesis se debe interpret
 
  Todos los módulos que tengan dependencias en una librería externa tendrán una clase wrapper, que facilitará el cambio de una librería a otra distinta esto hace que el motor sea escalable en un futuro hasta cierto punto y además de así poder garantizar ciertos invariantes en el comportamiento de los métodos de los wrappers de las librerías.
 
+---
+
 ### Render 📷
 
 Este módulo se encargará de gestionar tanto la **ventana** como de gestionar el pintado de los **modelos 3D y Texturas** que necesite el juego, así como también del procesado de la imagen (**shaders**).
 #### Diseño del módulo
 La clase principal de este módulo es **`RenderManager`**, que es un singleton. Esta clase se encarga de guardar el sceneManager, esencial para crear cualquier objeto renderizable, y de renderizar en pantalla. Adicionalmente, existen las clases *RenderObject, LightComponent y cameraComponent, que son cada uno un wrapper. El **`RenderObject`** permite crear un objeto renderizable a partir del nombre de su malla. Será necesario para crear este objeto la existencia de un objeto transform, para poder actualizar la posción, rotación y escala del objeto en cada frame. **`LightComponent`** permite crear luces de manera igual de sencilla. Adicionalmente, al ser un componente, puede atacharse a un gameObject que ya tenga render, haciéndolo brillar. **`cameraComponent`** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla.
+
+---
+
+### UI 📲
+
+Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como botones y texto en pantalla son competencia de este módulo.
+
+---
+
+### Window
+
+Módulo encargado de gestionar la ventana
 
 ---
 
@@ -127,6 +141,13 @@ sequenceDiagram
 El ``PhysicsManager`` se encarga también de gestionar los Raycasts mediante un wrapper, permitiendo lanzarlos en cualquier escena de simulación física sobre cualquier capa y devolviendo un struct de datos llamado ``RaycastHitData``.
 
 ---
+
+### Sonido 🎧
+
+Este módulo se encagará de gestionar todo lo referente al sonido, tanto su emisión como la forma en la que lo recibe el jugador. Además, gestionará la presencia de los recursos de audio en memoria pudiendo descartarlos si es necesario.
+
+---
+
 ### EC 👾
 
 Sobre este módulo se fundamenta el paradigma sobre el que se
@@ -167,21 +188,10 @@ la cual puede contener o un valor basico, o un map(nombreVariable/`SerializedObj
 con el objetivo de poder serializar structs propios y acceder a ellos en cascada.
 
 ---
-### UI 📲
 
-Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como botones y texto en pantalla son competencia de este módulo.
+### Basic Components
 
----
-
-### Sonido 🎧
-
-Este módulo se encagará de gestionar todo lo referente al sonido, tanto su emisión como la forma en la que lo recibe el jugador. Además, gestionará la presencia de los recursos de audio en memoria pudiendo descartarlos si es necesario.
-
----
-
-### Scripting 📜
-
-Para poder facilitar el uso del motor a otros usuarios este motor dará soporte para que se puedan desarrollar juegos usando el lenguaje de alto nivel LUA.
+Módulo que contiene los componentes básicos del motor y se encarga de registrarlos
 
 ---
 
@@ -251,17 +261,40 @@ Scene = {
 2. SceneCreator
 - SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador y finalmente llamar a su awake, start y onEnable de cada entidad. 
 
+#### Scripting 📜
+
+Para poder facilitar el uso del motor a otros usuarios este motor dará soporte para que se puedan desarrollar juegos usando el lenguaje de alto nivel LUA.
+
 ---
 
 ### Utils 🔨
 
 Dentro de este módulo se generarán clases y métodos para el apoyo del desarrollador. Sus clases principales son vdk_time, Vektor y Katernion. **`vdk_time`** guarda una variable estática con el tiempo que ha pasado desde el último frame, accesible mediante métodos estáticos. vektor es un vector de tres dimensiones, pensado para poder usar un formato uniforme entre los módulos de Render, Sonido, Físicas y UI. Cada módulo tiene sus propis métodos para transformar de Vektor a el formato correspondiente. Katernion, por su parte, es un quaternión pensado para lo mismo que vektor. 
 
+---
+
+### Debug
+
+Módulo usado para facilitar la vida de los desarrolladores
+
+---
+
 ### Main 💡
 
 Módulo donde se ejecuta el bucle principal del motor. Además de ser el módulo desde donde se inicializan y se desactivan el resto.
 
 El bucle del motor llamará a las actualizaciones de los módulos pertinentes estos son: **Físicas, Render, EC, Input y UI**.
+
+---
+
+### Core
+Módulo encargado de la gestión de escenas y demás
+
+---
+
+### GameTest
+
+Módulo completamente separado del resto que actúa exactamente igual que un juego para testeos rápidos desde el repositorio del motor. Se compila aparte del motor al ser igual que un juego.
 
 ---
 
@@ -279,7 +312,7 @@ cmake 3.31.5
 | Física 🚀   | Physx              |                     5.5.1                                  |
 | Sonido 🎧    | FMOD              |  2.03.06                                                      |
 | Scripting 📜 | LUABridge, LUA    |                                                        |
-| UI 📲        | cegui               |         v0-8-7                           |
+| UI 📲        | OgreOverlay               |         Sorpresa                           |
 | Test          | (Este módulo es para pruebas antes de que haya soluciones de los juegos) |      |
 | SceneLoader   | LUA       |                                                                |
 | EC 👾        | -         |                                                                |

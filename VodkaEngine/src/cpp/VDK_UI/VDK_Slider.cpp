@@ -16,7 +16,8 @@ vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, fl
 
     elem = cont;
 
-    _front = UIManager::getInstance()->createPanel(name + "frontSlider");    
+    //_front = UIManager::getInstance()->createPanel(name + "frontSlider");    
+    _front = new VDK_Panel(name + "frontSlider");
     
     addChild(_front);
     //Por defecto el metodo de relleno es por resize. En un futuro puede que se proponga la
@@ -27,9 +28,8 @@ vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, fl
 vdk_UI::VDK_Slider::~VDK_Slider()
 {    
     if (_front != nullptr) {
-        //delete _front;
-        UIManager::getInstance()->addPanel(_front);
-    }    
+        delete _front;
+    }
 }
 
 VDK_API void vdk_UI::VDK_Slider::setFillabletMaterialName(std::string materialName)
