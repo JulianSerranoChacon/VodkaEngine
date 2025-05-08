@@ -14,6 +14,5 @@ var classvdk__basic__components_1_1SliderComponent =
     [ "onEnable", "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a2992e4007d8d98088d435881998a51b6", null ],
     [ "setMaxValue", "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a89170b91d05e463d09212ad92b17a170", null ],
     [ "setMinValue", "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a8e198d489fa78ff5bbd35dcd259f1107", null ],
-    [ "setValue", "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a06bf62da9ba043bcf1b4c26bb2bf357b", null ],
-    [ "update", "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a44137bb65de2396875934e48a6ee5099", null ]
+    [ "setValue", "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a06bf62da9ba043bcf1b4c26bb2bf357b", null ]
 ];
