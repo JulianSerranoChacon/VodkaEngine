@@ -221,12 +221,19 @@ con el objetivo de poder serializar structs propios y acceder a ellos en cascada
 
 ### Basic Components
 Este módulo contiene los componentes básicos que puedes agregar a tu game object, excluyendo el Transform.
+Está formado por la clase `BasicComponentsMain`, encargada de registrar los componentes básicos, la clase `BasicComponentsDefs`, que contiene algunas definiciones que pueden necesitar los componentes, y por los siguientes componentes (cada uno con su propia página dedicada en la [documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/)):
 
-El **`RenderObject`** permite crear un objeto renderizable a partir del nombre de su malla. Será necesario para crear este objeto la existencia de un objeto transform, para poder actualizar la posción, rotación y escala del objeto en cada frame. Este objeto tiene los métodos play y pause animation, para reproducir o pausar animaciones. Adicionalmente, se podrán crear animaciones, a través del struct **keyframe**, setteando valores de posición, escala, rotación y tiempo. Cabe destacar que las actualizaciones de posición, rotación y escala de los keyframes NO influirá a la posición, rotación y escala real del objeto: será solo un efecto visual, y ningun otro componente será afectado.
-
-**`LightComponent`** permite crear luces de manera igual de sencilla. Adicionalmente, al ser un componente, puede atacharse a un gameObject que ya tenga render, haciéndolo brillar. 
-
-**`cameraComponent`** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla. Se le puede añadir un color de fondo a partir de tres valores RGB 0-1. La gestión del tamaño y orden del viewport no son parametrizables.
+- [AudioListener](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/dc/d22/classvdk__basic__components_1_1AudioListener.html)
+- [ButtonComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d7/d88/classvdk__basic__components_1_1ButtonComponent.html)
+- [CameraComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/db/d27/classvdk__basic__components_1_1CameraComponent.html)
+- [Collider](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/db/dde/classvdk__physics_1_1Collider.html)
+- [ImageComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d4/d60/classvdk__basic__components_1_1ImageComponent.html)
+- [LightComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d7/db6/classvdk__basic__components_1_1LightComponent.html)
+- [RenderObject](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/df/dd6/classvdk__basic__components_1_1RenderObject.html)
+- [RigidBody](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d9/da3/classvdk__physics_1_1RigidBody.html)
+- [SliderComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d8/db8/classvdk__basic__components_1_1SliderComponent.html)
+- [SoundEmitter](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d1/da1/classvdk__basic__components_1_1SoundEmitter.html)
+- [TextComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d2/d33/classvdk__basic__components_1_1TextComponent.html)
 
 ---
 
@@ -310,7 +317,7 @@ Dentro de este módulo se generarán clases y métodos para el apoyo del desarro
 
 ### Debug
 
-Módulo usado para facilitar la vida de los desarrolladores
+Módulo usado para facilitar la vida de los desarrolladores a la hora de hacer debugs lanzando `logs`, `warnings` y `errores` a través de la consola y permitiendo añadir información extra a estos mensajes como el archivo y la línea donde se lanzan, además de poder personalizarlos con colores.
 
 ---
 
