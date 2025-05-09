@@ -257,6 +257,7 @@ Sonido 🎧</h3>
 <h3><a class="anchor" id="autotoc_md26"></a>
 EC 👾</h3>
 <p>Sobre este módulo se fundamenta el paradigma sobre el que se desarrollarán los juegos, cada objeto de la escena será una <b>entidad</b> a la cual se le atribuirán propieades através de <b>componentes</b>. Se dispondrá de una serie de <b>componentes</b> básicos que facilitarán la labor del desarrollador y servirán de interfaz de cara a interacturar con partes de los módulos del motor. El resto de componentes que se quieran crear se harán heredando de la clase <code>Component</code> en c++.</p>
+<p>Las escenas, por su parte , son contenedores de GameObjects y de Componentes, y se gestionan desde el EngineCore</p>
 <h4><a class="anchor" id="autotoc_md27"></a>
 Detalles del modulo</h4>
 <p>La actualizacion de los componentes se hara <b>recorriendo directamente los componentes</b> (en lugar de recorrer las entidades y despues los componentes), por lo tanto la escena tendrá los <b>componentes agrupados en listas segun su tipo</b> (update,render,physics,UI...).</p>
@@ -266,6 +267,9 @@ Detalles del modulo</h4>
 <p>Los componentes tienen <b>3 metodos de actualizacion</b> (<code>update</code>,<code>lateUpdate</code>,<code>fixedUpdate</code>) que se llaman constantemente en el bucle principal de juego si el componente esta activado. <code>Update</code> y <code>lateUpdate</code> son llamados todos los frames mientras que fixedUpdate es llamado cada una cantidad fija de tiempo (FIXED_DELTA_TIME)</p>
 <p>La clase component hereda de <code>Serializable</code>, una interfaz que implementa un metodo de inicializacion para los datos serializados. Dicho metodo tendra que ser <b>programado por el usuario</b> para cada componente y se llamara unicamente cuando se carga la escena. El metodo recibe un map(nombreVariable/<code>SerializedObject</code>) con los datos de inicializacion para cada variable</p>
 <p>Los datos de inicializacion estan dentro de un objeto de la clase <code>SerializedObject</code>, la cual puede contener o un valor basico, o un map(nombreVariable/<code>SerializedObject</code>), con el objetivo de poder serializar structs propios y acceder a ellos en cascada.</p>
+<p>Tanto la clase GameObject como la clase Component heredan de una clase VDK_Object, la cual tiene entre otras cosas el UID de los objetos, necesario para la gestion interna de dichos objetos.</p>
+<p>La clase Component, implementa una clase wrapper para referencias a VDK_Objects, con el objetivo de permitir la clonacion de objetos durante runTime, copiando su estado y reasignando automaticamente las referencias a otros VDK_Objects, dependiendo de si son internas o externas</p>
+<p>En este modulo también se implementa el componente Transform, ya que es necesario para algunas operaciones sobre la gestión de la jerarquia de objetos</p>
 <hr  />
 <h3><a class="anchor" id="autotoc_md29"></a>
 Basic Components</h3>
@@ -349,7 +353,7 @@ Especificaciones de las clases</h4>
 <li>SceneCreator</li>
 </ol>
 <ul>
-<li>SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador y finalmente llamar a su awake, start y onEnable de cada entidad.</li>
+<li>SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador.</li>
 </ul>
 <h4><a class="anchor" id="autotoc_md34"></a>
 Scripting 📜</h4>
