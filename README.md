@@ -6,7 +6,7 @@ El motor se compone de varios módulos (*dll implicitas*),
 el motor carga la *.dll* donde está el código del juego. 
 Cada módulo se encargará de un apartado referente a la ejecución del
 juego o contendrán código auxiliar para facilitar el desarrollo
- a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI o Scripts.** Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
+ a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI**, entre otros. Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
 
 ## Estructura de la solución
 
@@ -188,7 +188,7 @@ básicos que facilitarán la labor del desarrollador y servirán
 de interfaz de cara a interacturar con partes de 
 los módulos del motor. El resto de componentes que 
 se quieran crear se harán heredando de la clase `Component` en 
-c++ y también se podra usar LUA como lenguaje de scripting.
+c++.
 
 #### Detalles del modulo
 
@@ -323,20 +323,41 @@ Módulo usado para facilitar la vida de los desarrolladores a la hora de hacer d
 
 ### Main 💡
 
-Módulo donde se ejecuta el bucle principal del motor. Además de ser el módulo desde donde se inicializan y se desactivan el resto.
+Módulo donde se ejecuta el bucle principal del motor, es el punto de entrada del .exe del motor, y el unico modulo que no es una dll, lo unico que contiene es la clase EngineLauncher, la cual se encarga de crear y lanzar el motor y mostrar la ventana de error en caso de errores. 
 
-El bucle del motor llamará a las actualizaciones de los módulos pertinentes estos son: **Físicas, Render, EC, Input y UI**.
+Este módulo al ser un .exe no puede exportar ninguna clase ni funcionalidad al usuario, por ello es lo mas sencillo posible.
+
+Usamos la clase EngineLauncher, para "esconder" las funciones de gestion del bucle de juego al usuario, para que no las pueda llamar por error.
 
 ---
 
 ### Core
-Módulo encargado de la gestión de escenas y demás
+
+Modulo que se encarga de la gestion completa del bucle principal del juego , actualizacion de entidades, actualizacion del resto de modulos, gestion de destruccion de escenas y entidades...
+Depende de todos los modulos de tecnologia y del modulo de componentes basicos
+
+Lo componen la clase EngineCore y SceneManager
+
+
+La clase EngineCore, es la que se encarga de todo el ciclo de ejecucion del motor, cargando el motor, los modulos, el juego y todo lo necesario para ejecutar. 
+
+Se encarga tambien de la gestion de escenas, pudiendo distinguir entre precarga y activacion de escena, uso de varias escenas simultaneamente, y con una escena persistente que no se elimina hasta el cierre del motor. Llama a la actualizacion de todas las escenas y todos sus componentes. 
+
+
+Tambien se encarga de toda la gestion de memoria, eliminando objetos, escenas, actualizando listas, y llamando a la limpieza de los distintos modulos cuando es necesario.
+
+Al encargarse del bucle principal, tambien se encarga de gestionar el deltaTime y fixedDeltaTime.
+
+La clase SceneManager es una clase que expone varias funciones de gestion de escenas y cambios de objetos entre escenas al usuario.
+
 
 ---
 
 ### GameTest
 
 Módulo completamente separado del resto que actúa exactamente igual que un juego para testeos rápidos desde el repositorio del motor. Se compila aparte del motor al ser igual que un juego.
+
+El objetivo del modulo es facilitar el desarrollo a los desarrolladores del motor. 
 
 ---
 
