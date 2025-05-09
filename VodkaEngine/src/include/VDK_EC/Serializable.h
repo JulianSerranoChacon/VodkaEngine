@@ -7,6 +7,8 @@
 #include "SerializedObject.h"
 
 #include <stdexcept>
+#include <type_traits>
+#include <typeinfo>
 //#include "../VDK_Utils/checkML.h"
 
 #include "VDK_Utils/Katernion.h"
