@@ -190,6 +190,9 @@ los módulos del motor. El resto de componentes que
 se quieran crear se harán heredando de la clase `Component` en 
 c++.
 
+Las escenas, por su parte , son contenedores de GameObjects y de Componentes, y se gestionan desde el EngineCore
+
+
 #### Detalles del modulo
 
 La actualizacion de los componentes se hara 
@@ -216,6 +219,14 @@ con los datos de inicializacion para cada variable
 Los datos de inicializacion estan dentro de un objeto de la clase `SerializedObject`, 
 la cual puede contener o un valor basico, o un map(nombreVariable/`SerializedObject`),
 con el objetivo de poder serializar structs propios y acceder a ellos en cascada.
+
+Tanto la clase GameObject como la clase Component heredan de una clase VDK_Object, la cual tiene entre otras cosas el UID de los objetos, necesario para la gestion interna de dichos objetos.
+
+La clase Component, implementa una clase wrapper para referencias a VDK_Objects, con el objetivo de permitir la clonacion de objetos durante runTime, copiando su estado y reasignando automaticamente las referencias a otros VDK_Objects, dependiendo de si son internas o externas
+
+En este modulo también se implementa el componente Transform, ya que es necesario para algunas operaciones sobre la gestión de la jerarquia de objetos
+
+
 
 ---
 
@@ -300,12 +311,13 @@ Scene = {
   - Otra tabla con los values a castear, esta para tipos basicos seria propiamente la var["values"], sin embargo, en casos como los structs esto cambiaria, debiendo ser los values mas especificos para cada variable del propio struct. (value)
 
 2. SceneCreator
-- SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador y finalmente llamar a su awake, start y onEnable de cada entidad. 
+- SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador.
+
 
 #### Scripting 📜
 
 En los .lua de las escenas , es posible especificar una tabla "Scripts" en la cual, añadir las rutas a los scripts que se quieran ejecutar en el momento de carga de la escena. El objetivo de estos scrips es principalmente agregar entradas a la tabla de  GameObjects de la escena, generando procedimentalmente objetos. El motor no expone ninguna funcion de c++ a lua.
- 
+
 
 ---
 
