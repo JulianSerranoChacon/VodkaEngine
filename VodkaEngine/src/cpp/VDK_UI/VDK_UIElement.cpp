@@ -21,7 +21,7 @@ namespace vdk_UI
 
 void vdk_UI::VDK_UIElement::setDimensions(float widht, float height)
 {
-    assert(widht > 0 && height > 0 && "Las dimensiones del boton deben ser de valor positivas");
+    assert(widht >= 0 && height >= 0 && "Las dimensiones del boton deben ser de valor positivas");
     if (widht < 0 || height < 0) {
         throw vdk_Utils::VdkException("Las dimensiones del boton deben ser de valor positivas");
     }
