@@ -9,9 +9,9 @@
 #endif
 
 #include "VDK_EC/Component.h"
-#include "../VDK_Utils/Vektor.h"
-#include "../VDK_Sound/SoundManager.h"
-#include "../VDK_Sound/VDK_Channel.h"
+#include "VDK_Utils/Vektor.h"
+#include "VDK_Sound/SoundManager.h"
+#include "VDK_Sound/VDK_Channel.h"
 
 
 namespace vdk_EC
@@ -115,6 +115,11 @@ public:
      * @return 
      */
     VDK_API float getVolume();
+
+    /**
+    * @brief Metodo que retorna si el sonido hace loop.
+    */
+    VDK_API bool getLoop();
 
 private:
     float _minDistance;

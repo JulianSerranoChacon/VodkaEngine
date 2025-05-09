@@ -300,7 +300,10 @@ private:
 			//de esta manera es consciente de cuando se esta eliminando un componente 
 			// y tambien responsable de llamadas a OnDestroy
 
-			vdk_debug::warning("No es posible agregar componente, ya existe un componente " + typeid(T).name() + " asociado al objeto");
+			vdk_debug::warning(std::string( "No es posible agregar componente, ya existe un componente ") +
+				std::string(typeid(T).name()) +
+				std::string(" asociado al objeto")
+			);
 
 
 			return nullptr;
@@ -328,7 +331,7 @@ private:
 
 		//agregar el componente a lista de new components
 
-		CompTypeData& compData = getCompTypeData(compType, newComponent);
+		CompTypeData& compData = getCompTypeData(compType);
 
 		compData.newComponents.insert({ newComponent->getUID() , newComponent});
 
@@ -356,7 +359,7 @@ private:
 			CompType compType = getCompType<T>();
 			uid_t compUID = comp->second->_uid;
 
-			CompTypeData& compData = getCompTypeData(compType, comp->second);
+			CompTypeData& compData = getCompTypeData(compType);
 
 			compData.toBeDeleted.push_back({ compUID, typeName });
 			
@@ -375,7 +378,10 @@ private:
 		}
 		else {
 			//si el componente no esta en la lista, no hacemos nada
-			vdk_debug::warning("No es posible quitar componente, no existe un componente " + typeName + " asociado al objeto");
+			vdk_debug::warning(
+				std::string( "No es posible quitar componente, no existe un componente ") +
+				typeName +
+				std::string(" asociado al objeto"));
 
 		}
 	}
@@ -421,7 +427,7 @@ private:
 	}
 
 	//obtener el tipo/grupo de componente al que pertence, a partir de un string
-	CompType getCompType(std::string name);
+	VDK_API CompType getCompType(std::string name);
 
 	VDK_API CompTypeData& getCompTypeData(CompType compType);
 

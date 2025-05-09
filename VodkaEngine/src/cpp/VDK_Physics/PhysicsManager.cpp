@@ -17,16 +17,12 @@
 #include <PxPhysics.h>
 #include <PxScene.h>
 #include <PxSceneDesc.h>
-#include <pvd/PxPvd.h>
 
-// Esto es para crear objetos en la escena y luego ver su comportamiento, a futuro no estara aqui
 #include <PxActor.h>
 #include <PxRigidDynamic.h>
 #include <PxRigidStatic.h>
 
 #include <filesystem>
-
-#include <ctype.h>
 
 #include <vector>
 

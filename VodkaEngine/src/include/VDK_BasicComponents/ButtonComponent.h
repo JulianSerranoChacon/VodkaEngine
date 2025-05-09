@@ -12,7 +12,7 @@
 #include <functional>
 #include <list>
 
-#include "../VDK_Input/InputManager.h"
+#include "VDK_Input/InputManager.h"
 
 using CallbackClickeable = std::function<void(void)>;
 

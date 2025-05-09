@@ -77,12 +77,10 @@ namespace vdk_basic_components
 		void awake() override;
 
 		//void start() override;
-		
-		void update() override;
 
-		//void onEnable() override;
+		void onEnable() override;
 
-		//void onDisable() override;
+		void onDisable() override;
 
 		void onDestroy() override;
 

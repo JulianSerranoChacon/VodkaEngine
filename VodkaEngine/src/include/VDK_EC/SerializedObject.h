@@ -8,7 +8,7 @@
 #include <unordered_map>
 #include <optional>
 
-#include "../VDK_Utils/VdkException.h"
+#include "VDK_Utils/VdkException.h"
 
 
 namespace vdk_scene_loader {

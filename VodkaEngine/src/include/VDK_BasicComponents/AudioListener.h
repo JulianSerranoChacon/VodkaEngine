@@ -10,7 +10,6 @@
 #endif
 
 #include "VDK_EC/Component.h"
-#include "../VDK_Sound/SoundManager.h"
 
 namespace vdk_EC
 {
@@ -61,8 +60,6 @@ public:
 
 private:
     vdk_EC::Transform *_transform;
-
-    vdk_sound::SoundManager *_soundManager;
 
     vdk_Utils::Vektor3 _lastPos;
     int _index;

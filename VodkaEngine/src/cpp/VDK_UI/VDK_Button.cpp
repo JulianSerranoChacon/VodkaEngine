@@ -1,14 +1,12 @@
 #include "VDK_Button.h"
 #include <Ogre.h>
 #include <OgreOverlayManager.h>
-#include <OgreOverlay.h>
 #include <OgreOverlayContainer.h>
-#include <OgreTextureManager.h>
-#include <OgreOverlaySystem.h> 
 #include <OgreOverlayElement.h>
 #include <UIManager.h>
 
-#include "../VDK_Debug/DebugMain.h"
+#include "VdkException.h"
+#include "DebugMain.h"
 
 namespace vdk_UI
 {
@@ -27,7 +25,7 @@ VDK_Button::VDK_Button(std::string name, std::string text,std::string font)//: _
 }
 
 VDK_Button::~VDK_Button()
-{
+{    
     delete _text;
     _callbacksClickEnterList.clear();
     _callbacksClickExitList.clear();
@@ -107,7 +105,12 @@ VDK_API void VDK_Button::CenterText()
 
 VDK_API void VDK_Button::setMaterialName(std::string name)
 {
-    cont->setMaterialName(name);
+    try {
+        cont->setMaterialName(name);
+    }
+    catch (Ogre::Exception e) {
+        throw vdk_Utils::VdkException(e.getDescription().c_str());
+    }
 }
 
 
@@ -119,7 +122,7 @@ VDK_API bool VDK_Button::isMouseInBox(float x, float y)
     if(aux)
     {
         aux = y > cont->getTop() * UIManager::getInstance()->getWindowHeight() &&
-              x < (cont->getTop() + cont->getHeight()) * UIManager::getInstance()->getWindowHeight();
+              y < (cont->getTop() + cont->getHeight()) * UIManager::getInstance()->getWindowHeight();
     }
         
     return aux;

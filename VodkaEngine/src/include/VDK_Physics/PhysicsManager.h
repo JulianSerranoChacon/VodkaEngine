@@ -15,7 +15,6 @@
 
 #include "Katernion.h"
 #include "PhysicDefs.h"
-#include "Vektor.h"
 
 #ifdef EXPORTING_LIB // Si estamos compilando la DLL (vamos a exportar sus funciones)
 #define VDK_API __declspec(dllexport) // Exporta las funciones

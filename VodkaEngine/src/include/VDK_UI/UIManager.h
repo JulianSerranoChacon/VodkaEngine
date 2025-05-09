@@ -17,9 +17,9 @@ class Overlay;
 class OverlaySystem;
 }
 
-#include "../VDK_Window/Window.h"
 #include <string>
 #include <vector>
+#include "VDK_Window/Window.h"
 
 
 namespace vdk_UI

@@ -40,6 +40,9 @@
 #include <VDK_EC/ComponentFactory.h>
 
 
+#include <VDK_Utils/VDK_Time.h>
+
+
 
 using namespace vdk_scene_loader;
 using namespace vdk_debug;
@@ -347,7 +350,7 @@ void EngineCore::runMainLoop()
 				currFixedTime = std::chrono::high_resolution_clock::now();
 
 				//calcular el fixed delta time
-				_fixedDeltaTime = (std::chrono::duration_cast<std::chrono::milliseconds>(currFixedTime - lastFixedTime)).count();
+				_fixedDeltaTime = (std::chrono::duration<float>(currFixedTime - lastFixedTime)).count();
 
 				vdk_Utils::Time::getInstance()->setFixedDeltaTime( _fixedDeltaTime );
 
@@ -490,7 +493,6 @@ void EngineCore::loadScene(const std::string& sceneName)
 	
 		//obtener rutas de escenas y prefabs
 		string sceneFile = _configData["scenesPath"] + sceneName;
-		string prefabsFile = _configData["prefabsPath"] + _configData["prefabsFileName"];
 	
 		//crear un scene creator con las rutas
 		SceneCreator sceneCreator =  SceneCreator(sceneFile.c_str());
@@ -776,8 +778,9 @@ void EngineCore::fixedUpdate()
 		//sincronizar posiciones entre escena de VDK y escena de Physx
 		updatePositionsBeforeFixedUpdate();
 
+
 		//llamar al tick del motor de fisicas
-		vdk_physics::PhysicsManager::getInstance()->UpdatePhysics( true, FIXED_DELTA_TIME );
+		vdk_physics::PhysicsManager::getInstance()->UpdatePhysics( true, vdk_Utils::Time::getInstance()->getFixedDeltaTime());
 
 		//sincronizar posiciones entre escena de VDK y escena de Physx
 		updatePositionsAfterFixedUpdate();
@@ -1445,11 +1448,13 @@ void EngineCore::refreshDeleteScenes()
 
 			Scene* scene = it->second;
 
-			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene((*it).second->_name.value(), false);
+			//vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene((*it).second->_name.value(), false);
+			std:: string name = scene->_name.value();
 			//la quitamos de la lista de escenas activas
 			_activeScenes.erase(it);
 			//borramos la escena
 			delete scene;
+			vdk_physics::PhysicsManager::getInstance()->freePhysicScene(name);
 		}
 	}
 

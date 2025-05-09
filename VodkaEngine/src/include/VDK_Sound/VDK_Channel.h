@@ -33,6 +33,8 @@ public:
     VDK_API VDK_Channel(FMOD::Channel *ch);
 
     VDK_API ~VDK_Channel();
+
+    VDK_API bool validChannel();
     
     /**
      * @brief Pausa o reanuda el canal, no libera la memoria y se puede reactivar
@@ -67,6 +69,8 @@ public:
     VDK_API void set3DAtributes(vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel);
 
 private:
+    bool channelPlaying();
+
     FMOD::Channel *_ch = nullptr;
 };
 

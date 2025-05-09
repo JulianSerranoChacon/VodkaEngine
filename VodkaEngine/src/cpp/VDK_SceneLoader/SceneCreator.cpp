@@ -1,9 +1,8 @@
 #include "SceneCreator.h"
+
 #include "SerializerLua.h"
 #include "VDK_Debug/DebugMain.h"
-#include "VDK_EC/Component.h"
 #include "VDK_EC/ComponentFactory.h"
-#include "VDK_EC/GameObject.h"
 #include "VDK_EC/Scene.h"
 
 #include "VDK_Utils/checkML.h"

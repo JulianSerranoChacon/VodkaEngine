@@ -1,8 +1,8 @@
 #include "TextComponent.h"
-#include "../VDK_UI/UIManager.h"
-#include "../VDK_UI/VDK_Label.h"
+#include "VDK_UI/UIManager.h"
+#include "VDK_UI/VDK_Label.h"
 #include <OgreOverlayElement.h>
-#include <../VDK_UI/VDK_Panel.h>
+#include <VDK_UI/VDK_Panel.h>
 
 vdk_basic_components::TextComponent::TextComponent(const TextComponent& other)
 {
@@ -48,29 +48,35 @@ void vdk_basic_components::TextComponent::changeText(std::string txt)
 
 void vdk_basic_components::TextComponent::awake()
 {
+
 	_uiManager = vdk_UI::UIManager::getInstance();
-	_label = _uiManager->createLabel(_name);
+	_label = _uiManager->createLabel(_name + std::to_string(getUID()));
+	_panel = _uiManager->createPanel(_name + "Panel" + std::to_string(getUID()));
+	_panel->addChild(_label);
 	
 	_label->setFont(_font);
-	_label->setPosition(_posX,_posY);
-	_label->setDimensions(_width, _height);
+	_label->setPosition(0,0);
+	_label->setDimensions(1, 1);
+
+	_panel->setPosition(_posX, _posY);
+	_panel->setDimensions(_width, _height);
 }
 
 void vdk_basic_components::TextComponent::update()
 {
-	_label->setPosition(_posX, _posY);
-	_label->setDimensions(_width, _height);
+	_panel->setPosition(_posX, _posY);
+	_panel->setDimensions(_width, _height);
 }
 
 void vdk_basic_components::TextComponent::onDestroy()
-{
+{	
 	if(_panel != nullptr)
 		delete _panel;
 	_panel = nullptr;
 
 	if (_label != nullptr)
 		delete _label;
-	_label = nullptr;
+	_label = nullptr;	
 }
 
 void vdk_basic_components::TextComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)

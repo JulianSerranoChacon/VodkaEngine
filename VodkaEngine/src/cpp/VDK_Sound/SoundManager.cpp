@@ -7,7 +7,6 @@
 #include <fmod_common.h>
 
 #include "VDK_Channel.h"
-#include "Vektor.h"
 #include "VdkException.h"
 #include "DebugMain.h"
 
@@ -93,7 +92,7 @@ void SoundManager::addSound(const char *fileName, std::string soundId, SOUNDMODE
     FMOD_RESULT result;
     FMOD::Sound *sound;
     result = _system->createSound(fileName, translateSoundMode(soundMode), 0, &sound);
-    errorCheck(result, false,fileName);
+    errorCheck(result, true,fileName);
 
     if(loop)
         sound->setMode(FMOD_LOOP_NORMAL);
@@ -241,6 +240,8 @@ VDK_API void SoundManager::updateListenerPosition(int index, vdk_Utils::Vektor3 
                                                   vdk_Utils::Vektor3 forward,
                                                   vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel)
 {
+    up.normalize();
+    forward.normalize();
     FMOD_VECTOR upp = toFmodVector(up);
     FMOD_VECTOR forw = toFmodVector(forward);
     FMOD_VECTOR poss = toFmodVector(pos);

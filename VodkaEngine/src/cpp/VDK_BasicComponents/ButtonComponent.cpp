@@ -1,7 +1,7 @@
 #include "ButtonComponent.h"
 
-#include "../VDK_UI/UIManager.h"
-#include "../VDK_UI/VDK_Button.h"
+#include "VDK_UI/UIManager.h"
+#include "VDK_UI/VDK_Button.h"
 #include <OgreOverlayElement.h>
 
 vdk_basic_components::ButtonComponent::ButtonComponent(const ButtonComponent& other)
@@ -77,7 +77,7 @@ void vdk_basic_components::ButtonComponent::deRegisterOnClickExitCallback(std::l
 void vdk_basic_components::ButtonComponent::awake()
 {
 	_uiManager = vdk_UI::UIManager::getInstance();
-	_button = _uiManager->createButton(_name);
+	_button = _uiManager->createButton(_name + std::to_string(getUID()));
 	
 	_button->setMaterialName(_material);
 	_button->setPosition(_posX,_posY);
@@ -98,17 +98,20 @@ void vdk_basic_components::ButtonComponent::update()
 void vdk_basic_components::ButtonComponent::onEnable()
 {
 	bindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
+	if (_button != nullptr)_button->show();
 }
 
 void vdk_basic_components::ButtonComponent::onDisable()
 {
 	unbindInputActionToFunc("UIMouseButton", &vdk_basic_components::ButtonComponent::inputLogic, this);
+	if (_button != nullptr)_button->hide();
 }
 
 void vdk_basic_components::ButtonComponent::onDestroy()
 {
 	if (_button != nullptr) {
 		delete _button;
+		_button = nullptr;
 	}
 }
 

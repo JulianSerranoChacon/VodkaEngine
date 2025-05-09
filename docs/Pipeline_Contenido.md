@@ -542,6 +542,14 @@ Para probar la escena, cambiar de carpeta a build/Assets/scenes y cambiarle el n
 
 En la carpeta build, abre vdk_engine.cfg y cambia el valor del parametro `firstSceneName:` al nombre de la escena de prueba que has creado.
 
+### 2.15 Añadir Música y Sonidos usando SoundEmiter
+
+Al añadir sonidos es MUY importante que el AudioID (que puede ser texto) sea diferente entre sonidos diferentes. Es decir, si en dos escenas usas la misma música lo pudes poner con la misma ID, pero dos músicas diferntes tendrán que estar si o sí con IDs distintas.
+
+Muy importantes también las rutas relativas.
+
+El resto de la información se encuentra en la documentación del propio SoundEmiter.
+
 
 ## **3-Deployment**
 

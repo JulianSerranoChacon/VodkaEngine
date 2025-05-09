@@ -249,6 +249,8 @@ private:
      */
     VDK_API Action *getAction(const std::string &name);
 
+    void addUIAction();
+
     InputManager() = default;
     ~InputManager() = default;
 

@@ -2,11 +2,23 @@
 
 #include "VDK_Time.h"
 
+#include "VDK_Debug/DebugMain.h"
+
+
+
+using namespace vdk_debug;
+
+
 namespace vdk_Utils {
 
 	double Time::_deltaTime = 0;
 	double Time::_fixedDeltaTime = 0;
+
+	//inicializamos el timeScale a 1 
+	double Time::_timeScale = 1;
+
 	Time* Time::_instance = nullptr;
+
 
 	Time* Time::getInstance() {
 		return _instance;
@@ -36,10 +48,36 @@ namespace vdk_Utils {
 	}
 
 	double Time::getDeltaTime() {
-		return _deltaTime;
+		return _deltaTime * _timeScale;
 	}
 
 	double Time::getFixedDeltaTime() {
+		return _fixedDeltaTime * _timeScale;
+	}
+
+	void Time::setTimeScale(double scale)
+	{
+		if (scale >= 0) {
+			_timeScale = scale;
+		}
+		else {
+			warning("No puedes establecer un timeScale negativo");
+		}
+
+	}
+
+	double Time::getTimeScale()
+	{
+		return _timeScale;
+	}
+
+	double Time::getRealDeltaTime()
+	{
+		return _deltaTime;
+	}
+
+	double Time::getRealFixedDeltaTime()
+	{
 		return _fixedDeltaTime;
 	}
 

@@ -30,15 +30,42 @@ namespace vdk_Utils {
 
 		VDK_API static void close();
 
+
+
 		/**
-		* @brief devuelve el delta time del frame actual
+		* @brief devuelve el delta time del frame actual, teniendo en cuenta el timeScale
 		*/
 		VDK_API double getDeltaTime();
 
 		/**
-		* @brief devuelve el fixed delta time del frame actual
+		* @brief devuelve el fixed delta time del frame actual, teniendo en cuenta el timeScale
 		*/
 		VDK_API double getFixedDeltaTime();
+
+
+
+
+		/**
+		* @brief establece el timeScale, scale debe ser un valor positivo o 0
+		*/
+		VDK_API void setTimeScale(double scale);
+
+		/**
+		* @brief devuelve el timeScale
+		*/
+		VDK_API double getTimeScale();
+
+
+
+		/**
+		* @brief devuelve el verdadero delta time del frame actual, sin tener en cuenta el deltaTime
+		*/
+		VDK_API double getRealDeltaTime();
+
+		/**
+		* @brief devuelve el verdadero fixed delta time del frame actual, sin tener en cuenta el deltaTime
+		*/
+		VDK_API double getRealFixedDeltaTime();
 
 	private:
 
@@ -48,10 +75,14 @@ namespace vdk_Utils {
 		//solo lo llama el EngineCore
 		VDK_API void setFixedDeltaTime(double t);
 
+		
+
 
 		static double _deltaTime;
 
 		static double _fixedDeltaTime;
+
+		static double _timeScale;
 
 		//TODO: timeScale, realDeltaTime...
 		static Time* _instance;

@@ -25,15 +25,17 @@ void vdk_basic_components::SoundEmitter::onSceneChange(const vdk_EC::Scene* scen
 
 void vdk_basic_components::SoundEmitter::awake()
 {
-    _soundManager = vdk_sound::SoundManager::getInstance();
-    _soundManager->addSound(_soundPath.c_str(), _soundID, vdk_sound::SOUNDMODE::TRIDIMENSIONAL, _loop);
-    _soundManager->setMinMax3D(_minDistance, _maxDistance, _soundID);
+    vdk_sound::SoundManager::getInstance()->addSound(_soundPath.c_str(), _soundID, vdk_sound::SOUNDMODE::TRIDIMENSIONAL, _loop);
+    vdk_sound::SoundManager::getInstance()->setMinMax3D(_minDistance, _maxDistance, _soundID);
     _soundChannel = nullptr;
 }
 
 void vdk_basic_components::SoundEmitter::start()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+    if (_transform == nullptr) {
+        throw vdk_Utils::VdkException("Intentando agnadir un sound emitter a un componente sin transform");
+    }
 
     if (_playOnAwake)
         play();
@@ -41,9 +43,8 @@ void vdk_basic_components::SoundEmitter::start()
 
 void vdk_basic_components::SoundEmitter::update()
 {
-    if (_soundChannel)
+    if (_soundChannel != nullptr)
     {
-        //TODO comprobar que el sonido es 2d o 3d para lanzar esta funcion
         _soundChannel->set3DAtributes(_transform->getAbsolutePosition(),
             _lastPos - _transform->getAbsolutePosition());
         _lastPos = _transform->getAbsolutePosition();
@@ -100,7 +101,10 @@ VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
 void vdk_basic_components::SoundEmitter::play()
 {
     stop();
-    _soundChannel = _soundManager->playSound(_soundID, _soundGroup);
+    if (_soundChannel != nullptr) {
+        delete _soundChannel;
+    }
+    _soundChannel = vdk_sound::SoundManager::getInstance()->playSound(_soundID, _soundGroup);
     _paused = false;
 
     //Actualiza la posición antes de que empiece a sonar porque si no 
@@ -114,29 +118,36 @@ void vdk_basic_components::SoundEmitter::pause(bool paused)
 {
     _paused = paused;
 
-    if(_soundChannel != nullptr)
+    if(_soundChannel != nullptr && _soundChannel->validChannel())
         _soundChannel->pauseChannel(paused);
 }
 
 void vdk_basic_components::SoundEmitter::stop()
 {
-    if(_soundChannel != nullptr)
+    _paused = true;
+
+    if(_soundChannel != nullptr && _soundChannel->validChannel())
         _soundChannel->stopChannel();
 }
 
 void vdk_basic_components::SoundEmitter::setVolume(float vol)
 {
-    if(_soundChannel != nullptr)
+    if(_soundChannel != nullptr && _soundChannel->validChannel())
         _soundChannel->setChannelVolume(vol);
 }
 
 float vdk_basic_components::SoundEmitter::getVolume()
 {
-    if(_soundChannel != nullptr)
+    if(_soundChannel != nullptr && _soundChannel->validChannel())
     {
         return _soundChannel->getChannelVolume();
     } else
     {
         return -1;
     }
+}
+
+VDK_API bool vdk_basic_components::SoundEmitter::getLoop()
+{
+    return _loop;
 }

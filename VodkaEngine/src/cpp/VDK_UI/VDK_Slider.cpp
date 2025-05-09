@@ -4,10 +4,11 @@
 #include "VDK_Panel.h"
 #include <OgreOverlayContainer.h>
 #include <OgreOverlayElement.h>
-#include <OgreTextureManager.h>
-#include <OgreOverlaySystem.h> 
 #include <OgreMath.h>
 
+
+#include "VdkException.h"
+#include "DebugMain.h"
 
 vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, float maxValue,
     DIRECTION direction /*, FILL_MODE fillMode*/) :
@@ -18,7 +19,8 @@ vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, fl
 
     elem = cont;
 
-    _front = UIManager::getInstance()->createPanel(name + "frontSlider");    
+    //_front = UIManager::getInstance()->createPanel(name + "frontSlider");    
+    _front = new VDK_Panel(name + "frontSlider");
     
     addChild(_front);
     //Por defecto el metodo de relleno es por resize. En un futuro puede que se proponga la
@@ -27,7 +29,7 @@ vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, fl
 }
 
 vdk_UI::VDK_Slider::~VDK_Slider()
-{
+{    
     if (_front != nullptr) {
         delete _front;
     }
@@ -35,7 +37,12 @@ vdk_UI::VDK_Slider::~VDK_Slider()
 
 VDK_API void vdk_UI::VDK_Slider::setFillabletMaterialName(std::string materialName)
 {
-    _front->setMaterialName(materialName);
+    try {
+        _front->setMaterialName(materialName);
+    }
+    catch (Ogre::Exception e) {
+        throw vdk_Utils::VdkException(e.getDescription().c_str());
+    }
 }
 
 VDK_API void vdk_UI::VDK_Slider::updateValue(float value)
@@ -69,7 +76,16 @@ VDK_API void vdk_UI::VDK_Slider::setDimensions(float widht, float height)
     Ogre::Math::Clamp(value, _minValue, _maxValue);
 
     // Calcular el porcentaje del valor respecto al rango
-    float ratio = (_value - _minValue) / (_maxValue - _minValue);
+    float ratio = 0;
+	if ((_value - _minValue) == 0 && (_maxValue -_minValue) == 0)
+	{
+		vdk_debug::warning("VDK_UI (Slider): _ratio = 0/0! seteando ratio a 0...");
+	}
+    else 
+    {
+        ratio = (_value - _minValue) / (_maxValue - _minValue);
+    }
+	// Actualizar la UI
     updateUI(ratio);
 }
 

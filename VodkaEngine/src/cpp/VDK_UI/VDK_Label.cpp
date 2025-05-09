@@ -23,6 +23,7 @@ VDK_API void VDK_Label::setMssg(std::string mssg)
 {
     _mssg = mssg;
     elem->setCaption(mssg);
+    elem->setParameter("char_height", "0.04");
 }
 
 VDK_API void VDK_Label::setFont(std::string font)

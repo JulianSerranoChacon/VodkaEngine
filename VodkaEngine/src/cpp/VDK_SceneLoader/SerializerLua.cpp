@@ -1,13 +1,11 @@
+#include "SerializerLua.h"
 
-#include <variant>
-#include <map>
 #include <unordered_map>
 
-#include "SerializerLua.h"
 #include "lua.hpp"
 #include "LuaBridge.h"
+#include "Vector.h"
 
-#include "SceneCreator.h"
 //#include "VDK_Utils/checkML.h"
 #include "VDK_Debug/DebugMain.h"
 #include "VDK_Utils/VdkException.h"
@@ -15,6 +13,8 @@
 
 //usamos std::string, para facilitar la macro
 using std::string;
+
+const char* vdk_scene_loader::SerializerLua::_scriptsTableName = "Scripts";
 
 
 //macro para el casting de tipos
@@ -84,20 +84,24 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 			/*delete data;
 			lua_close(L);*/
 
-			throw vdk_Utils::BadLuaFormat(error.c_str());
+		throw vdk_Utils::BadLuaFormat(error.c_str());
 		}
 		else {
-
 			//Se toma la tabla de scene
 			luabridge::LuaRef tableScene = luabridge::getGlobal(L, "Scene");
 
-			if (!tableScene.isTable()) {
-				/*delete data;
-				lua_close(L);*/
 
-				throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de escena en archivo lua");
+			if (!tableScene.isTable()) {
+				delete data;
+				lua_close(L);
+
+					throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de escena en archivo lua");
 			}
 			else {
+
+
+				//ejecutamos los scripts que esten indicados en la escena
+				executeScripts(L);
 
 				//Tomamos de la tabla de escena la tabla de entidades
 				luabridge::LuaRef tableGameObjects = tableScene["GameObjects"];
@@ -118,8 +122,8 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					//Al tener keys en palabras hay que usar iterator en la tabla, no se puede poner el index
 					for (luabridge::Iterator it(tableGameObjects); !it.isNil(); ++it) {
 
-						gameObjects.push_back(loadEntity(it.value()));
-						vdk_debug::log( "objeto cargado: " + gameObjects.back().name);
+					gameObjects.push_back(loadEntity(it.value()));
+					vdk_debug::log("objeto cargado: " + gameObjects.back().name);
 
 					}
 
@@ -155,7 +159,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 
 vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(luabridge::LuaRef tableEntity){
 
-
+	
 	GameObjectData data;
 
 	if (!tableEntity.isTable()) {
@@ -452,6 +456,35 @@ bool vdk_scene_loader::SerializerLua::isBasic(std::string type){
 
 	return basic;
 
+}
+void vdk_scene_loader::SerializerLua::executeScripts(lua_State* L)
+{
+	//Se toma la tabla de scene
+	luabridge::LuaRef scriptsList = luabridge::getGlobal(L, _scriptsTableName);
+
+
+	if (scriptsList.isNil()) {
+		vdk_debug::warning("No se encontro ningun script que ejecutar");
+	}
+	else {
+
+		for (luabridge::Iterator it(scriptsList); !it.isNil(); ++it) {
+
+			vdk_debug::log("Ejecutando " + it.value().tostring());
+			
+			if (luaL_dofile(L, it.value().tostring().c_str()) != LUA_OK) {
+				
+				const char* error_msg = lua_tostring(L, -1);
+
+				std::string error = std::string("Error al ejecutal el script , archivo con nombre: ").
+					append(it.value().tostring().c_str()) +
+					std::string("\nLua error: ").append(error_msg);
+
+				vdk_debug::error(error);
+			}
+		}
+
+	}
 }
 #pragma endregion
 

@@ -1,7 +1,7 @@
 #include "SliderComponent.h"
 
-#include "../VDK_UI/UIManager.h"
-#include "../VDK_UI/VDK_Slider.h"
+#include "VDK_UI/UIManager.h"
+#include "VDK_UI/VDK_Slider.h"
 #include <OgreOverlayContainer.h>
 #include <OgreOverlayElement.h>
 
@@ -29,12 +29,14 @@ void vdk_basic_components::SliderComponent::changePos(float x, float y)
 {
 	_posX = x;
 	_posY = y;
+	_slider->setPosition(_posX, _posY);
 }
 
 void vdk_basic_components::SliderComponent::changeSize(float width, float height)
 {
 	_width = width;
 	_height = height;
+	_slider->setDimensions(_width, _height);
 }
 
 void vdk_basic_components::SliderComponent::changeMaterial(std::string mat)
@@ -69,8 +71,9 @@ void vdk_basic_components::SliderComponent::setValue(float val)
 
 void vdk_basic_components::SliderComponent::awake()
 {
+
 	_uiManager = vdk_UI::UIManager::getInstance();
-	_slider = _uiManager->createSlider(_name, _value, _minValue, _maxValue);
+	_slider = _uiManager->createSlider(_name + std::to_string(getUID()), _value, _minValue, _maxValue);
 	
 	_slider->setMaterialName(_material);
 	_slider->setFillabletMaterialName(_materialFront);
@@ -78,18 +81,23 @@ void vdk_basic_components::SliderComponent::awake()
 	_slider->setDimensions(_width, _height);
 }
 
-void vdk_basic_components::SliderComponent::update()
-{
-	_slider->setPosition(_posX, _posY);
-	_slider->setDimensions(_width, _height);
 
-	_slider->updateValue(_value);
+void vdk_basic_components::SliderComponent::onEnable()
+{
+	if (_slider != nullptr)_slider->show();
 }
+
+void vdk_basic_components::SliderComponent::onDisable()
+{
+	if (_slider != nullptr)_slider->hide();
+}
+
 
 void vdk_basic_components::SliderComponent::onDestroy()
 {
 	if (_slider != nullptr) {
 		delete _slider;
+		_slider = nullptr;
 	}
 }
 

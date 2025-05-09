@@ -1,7 +1,8 @@
 #include "VDK_UIElement.h"
-#include <OgreOverlay.h>
 #include <OgreOverlayElement.h>
 #include "OgreOverlayManager.h"
+#include "VdkException.h"
+#include "assert.h"
 
 namespace vdk_UI
 {
@@ -20,6 +21,10 @@ namespace vdk_UI
 
 void vdk_UI::VDK_UIElement::setDimensions(float widht, float height)
 {
+    assert(widht >= 0 && height >= 0 && "Las dimensiones del boton deben ser de valor positivas");
+    if (widht < 0 || height < 0) {
+        throw vdk_Utils::VdkException("Las dimensiones del boton deben ser de valor positivas");
+    }
     elem->setDimensions(widht, height);
 }
 
@@ -50,6 +55,16 @@ void VDK_UIElement::show()
 
 void VDK_UIElement::setMaterialName(std::string name)
 {
-    elem->setMaterialName(name);
+    //TODO: try catch
+    try {
+        elem->setMaterialName(name);
+    }
+    catch (Ogre::Exception e) {
+        throw vdk_Utils::VdkException(e.getDescription().c_str());
+    }
+}
+VDK_API void VDK_UIElement::hide()
+{
+    elem->hide();
 }
 } // namespace vdk_UI

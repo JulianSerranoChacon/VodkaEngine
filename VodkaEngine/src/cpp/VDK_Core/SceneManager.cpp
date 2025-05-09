@@ -25,7 +25,7 @@ void SceneManager::loadScene(const std::string& sceneName)
 	_engineCore->loadScene(sceneName);
 }
 
-void SceneManager::activeScene(const std::string& sceneName, bool useLoaded)
+void SceneManager::activeScene(const std::string& sceneName)
 {
 	_engineCore->activeScene(sceneName);
 }

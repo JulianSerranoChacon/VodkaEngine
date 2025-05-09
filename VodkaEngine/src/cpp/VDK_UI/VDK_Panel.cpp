@@ -1,10 +1,7 @@
 #include "VDK_Panel.h"
 #include <Ogre.h>
 #include <OgreOverlayManager.h>
-#include <OgreOverlay.h>
 #include <OgreOverlayContainer.h>
-#include <OgreTextureManager.h>
-#include <OgreOverlaySystem.h> 
 #include <OgreOverlayElement.h>
 
 #include "VdkException.h"

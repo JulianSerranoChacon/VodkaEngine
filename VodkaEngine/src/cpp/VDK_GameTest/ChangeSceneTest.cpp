@@ -38,7 +38,8 @@ void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_E
     prefabGameObject.setVDK_Object(getPrefabReference(map, "prefabReference"));
 
 
-
+    //addComponent<vdk_EC::Transform>();
+    //removeComponent<vdk_EC::Transform>();
     
 
 

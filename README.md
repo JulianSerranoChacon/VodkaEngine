@@ -1,12 +1,31 @@
 # VodkaEngine
-[Documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/)
+
+Antes de proceder con cualquiera de los siguientes pasos se recomienda **encarecidamente** primero **leer este documento por completo**, el documento de `Pipeline_Contenido.md` (ubicado en la carpeta /docs) y la [documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/).
+
+# Setup del motor
+
+## Requisitos
+
+- Es necesario tener el SDK Windows 10 10.0.22621.0, Visual Studio 2022 y cmake versión 3.31.5.
+- El repositorio debe encontrarse en una ruta de archivos sin espacios.
+
+## Primeros pasos
+
+Para usar el motor por si mismo, tras descargar el repositorio para compilar las dependencias del motor se debe ejecutar al archivo .bat correspondiente a la configuración que se vaya a usar del motor (`compilarDependenciasDebug.bat` o `compilarDependenciasRelease.bat`, ubicados en la ruta `\VodkaEngine\bats`) mediante la **consola de desarrollador de Visual Studio y ubicándote en el directorio en el que se encuentran dichos .bat** .
+Después de esto se debe **establecer el directorio de trabajo** del proyecto `VDK_Main` de la solución del motor **al directorio donde se genere el ejecutable del motor**.
+
+
+En el caso de cualquiera de los dos juegos, tras descargar el repositorio del juego se debe abrir la solución del juego y compilarla en la configuración deseada (Debug o Release), lo que compilará el motor y sus dependencias automáticamente al ser la primera vez que se compila dicha solución.
+
+Si desde el repositorio de uno de los juegos se quiere ejecutar el motor de forma individual desde Visual Studio también se debe **establecer el directorio de trabajo** del proyecto `VDK_Main` de la solución del motor **al directorio donde se genere el ejecutable del motor**.
+
 # Arquitectura
 
 El motor se compone de varios módulos (*dll implicitas*), 
 el motor carga la *.dll* donde está el código del juego. 
 Cada módulo se encargará de un apartado referente a la ejecución del
 juego o contendrán código auxiliar para facilitar el desarrollo
- a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI o Scripts.** Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
+ a los programadores del motor. Los módulos con relación directa al juego son: **Render, Sonido, Física, Input, UI**, entre otros. Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: **EC, Utils o Test**.
 
 ## Estructura de la solución
 
@@ -29,7 +48,7 @@ juego o contendrán código auxiliar para facilitar el desarrollo
   - tmp
     - (Nombre de cada módulo)
       - (Plataforma)
-        - (Configuraición)
+        - (Configuración)
  
 
 Cada punto representa un directorio, si está entre parentesis se debe interpretar como una macro ya que siguen un patrón.
@@ -38,11 +57,55 @@ Cada punto representa un directorio, si está entre parentesis se debe interpret
 
  Todos los módulos que tengan dependencias en una librería externa tendrán una clase wrapper, que facilitará el cambio de una librería a otra distinta esto hace que el motor sea escalable en un futuro hasta cierto punto y además de así poder garantizar ciertos invariantes en el comportamiento de los métodos de los wrappers de las librerías.
 
+---
+
 ### Render 📷
 
 Este módulo se encargará de gestionar tanto la **ventana** como de gestionar el pintado de los **modelos 3D y Texturas** que necesite el juego, así como también del procesado de la imagen (**shaders**).
+
+Para el correcto funcionamiento de este módulo, se necesetirán los archivos resources.cfg y plugins.cfg. El resources.cfg debe estar localizado en la carpeta assets, dentro de la carpeta build, y debe contener las siguientes entradas:
+
+[General]
+FileSystem=../build/OgreMainAssets
+FileSystem=../build/RTShaderLib
+
+Ambas carpetas corresponden a las carpetas encontradas en ogre/src/Media/Main y ogre/src/Media/RTShaderLib respectivamente, y deberán encontrarse dentro de la carpeta build, al lado de la carpeta assets. 
+
+El plugins.cfg debe estar también incluido en la carpeta assets, y contener las sigueintes entradas:
+PluginFolder=../
+
+Plugin=RenderSystem_Direct3D11
+Plugin=RenderSystem_GL3Plus
+Plugin=Plugin_OctreeSceneManager
+Plugin=Codec_STBI
+
+Este módulo generará la carpeta tmp. Esta carpeta y todo su contenido puede borrarse sin ninguna clase de problema fuera de la ejecución del juego. En esta carpeta se guardan todos los shaders generados para objetos que no los tengan asignados.
+
+
 #### Diseño del módulo
-La clase principal de este módulo es **`RenderManager`**, que es un singleton. Esta clase se encarga de guardar el sceneManager, esencial para crear cualquier objeto renderizable, y de renderizar en pantalla. Adicionalmente, existen las clases *RenderObject, LightComponent y cameraComponent, que son cada uno un wrapper. El **`RenderObject`** permite crear un objeto renderizable a partir del nombre de su malla. Será necesario para crear este objeto la existencia de un objeto transform, para poder actualizar la posción, rotación y escala del objeto en cada frame. **`LightComponent`** permite crear luces de manera igual de sencilla. Adicionalmente, al ser un componente, puede atacharse a un gameObject que ya tenga render, haciéndolo brillar. **`cameraComponent`** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla.
+La clase principal de este módulo es **`RenderManager`**, que es un singleton. Esta clase se encarga de guardar el sceneManager, esencial para crear cualquier objeto renderizable, y de renderizar en pantalla. Adicionalmente, existen las clases **RenderObject**, **LightComponent** y **cameraComponent**, que son cada uno un wrapper. 
+
+Los siguientes componentes son definidos en el módulo y el namespace vdk_basic_components, pero son explicados aqui por su relevancia:
+
+El **`RenderObject`** permite crear un objeto renderizable a partir del nombre de su malla. Será necesario para crear este objeto la existencia de un objeto transform, para poder actualizar la posción, rotación y escala del objeto en cada frame. Este objeto tiene los métodos play y pause animation, para reproducir o pausar animaciones. Adicionalmente, se podrán crear animaciones, a través del struct **keyframe**, setteando valores de posición, escala, rotación y tiempo. Cabe destacar que las actualizaciones de posición, rotación y escala de los keyframes NO influirá a la posición, rotación y escala real del objeto: será solo un efecto visual, y ningun otro componente será afectado.
+
+**`LightComponent`** permite crear luces de manera igual de sencilla. Adicionalmente, al ser un componente, puede atacharse a un gameObject que ya tenga render, haciéndolo brillar. 
+
+**`cameraComponent`** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla. Se le puede añadir un color de fondo a partir de tres valores RGB 0-1. La gestión del tamaño y orden del viewport no son parametrizables.
+
+A través del RenderManager se podrán acceder a métodos para convertir entre vectores y quaterniones de Ogre y vektores y katerniones. También se podrá acceder a setAmbientLight y setSkyPlane, para añadir ambiente a la escena.
+
+---
+
+### UI 📲
+
+Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como botones y texto en pantalla son competencia de este módulo.
+
+---
+
+### Window
+
+Módulo encargado de gestionar la ventana. Este modulo actua de puente entre la ventana generada por SDL y la ventana que tiene Ogre. De esta forma se evita la dependencia de render con el modulo de Input en general. Además la clase `Window` procesa los eventos de redimension de ventana y movimiento de la ventana. 
 
 ---
 
@@ -127,6 +190,13 @@ sequenceDiagram
 El ``PhysicsManager`` se encarga también de gestionar los Raycasts mediante un wrapper, permitiendo lanzarlos en cualquier escena de simulación física sobre cualquier capa y devolviendo un struct de datos llamado ``RaycastHitData``.
 
 ---
+
+### Sonido 🎧
+
+Este módulo se encagará de gestionar todo lo referente al sonido, tanto su emisión como la forma en la que lo recibe el jugador. Además, gestionará la presencia de los recursos de audio en memoria pudiendo descartarlos si es necesario.
+
+---
+
 ### EC 👾
 
 Sobre este módulo se fundamenta el paradigma sobre el que se
@@ -137,7 +207,10 @@ básicos que facilitarán la labor del desarrollador y servirán
 de interfaz de cara a interacturar con partes de 
 los módulos del motor. El resto de componentes que 
 se quieran crear se harán heredando de la clase `Component` en 
-c++ y también se podra usar LUA como lenguaje de scripting.
+c++.
+
+Las escenas, por su parte , son contenedores de GameObjects y de Componentes, y se gestionan desde el EngineCore
+
 
 #### Detalles del modulo
 
@@ -166,32 +239,40 @@ Los datos de inicializacion estan dentro de un objeto de la clase `SerializedObj
 la cual puede contener o un valor basico, o un map(nombreVariable/`SerializedObject`),
 con el objetivo de poder serializar structs propios y acceder a ellos en cascada.
 
----
-### UI 📲
+Tanto la clase GameObject como la clase Component heredan de una clase VDK_Object, la cual tiene entre otras cosas el UID de los objetos, necesario para la gestion interna de dichos objetos.
 
-Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como botones y texto en pantalla son competencia de este módulo.
+La clase Component, implementa una clase wrapper para referencias a VDK_Objects, con el objetivo de permitir la clonacion de objetos durante runTime, copiando su estado y reasignando automaticamente las referencias a otros VDK_Objects, dependiendo de si son internas o externas
 
----
+En este modulo también se implementa el componente Transform, ya que es necesario para algunas operaciones sobre la gestión de la jerarquia de objetos
 
-### Sonido 🎧
 
-Este módulo se encagará de gestionar todo lo referente al sonido, tanto su emisión como la forma en la que lo recibe el jugador. Además, gestionará la presencia de los recursos de audio en memoria pudiendo descartarlos si es necesario.
 
 ---
 
-### Scripting 📜
+### Basic Components
+Este módulo contiene los componentes básicos que puedes agregar a tu game object, excluyendo el Transform.
+Está formado por la clase `BasicComponentsMain`, encargada de registrar los componentes básicos, la clase `BasicComponentsDefs`, que contiene algunas definiciones que pueden necesitar los componentes, y por los siguientes componentes (cada uno con su propia página dedicada en la [documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/)):
 
-Para poder facilitar el uso del motor a otros usuarios este motor dará soporte para que se puedan desarrollar juegos usando el lenguaje de alto nivel LUA.
+- [AudioListener](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/dc/d22/classvdk__basic__components_1_1AudioListener.html)
+- [ButtonComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d7/d88/classvdk__basic__components_1_1ButtonComponent.html)
+- [CameraComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/db/d27/classvdk__basic__components_1_1CameraComponent.html)
+- [Collider](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/db/dde/classvdk__physics_1_1Collider.html)
+- [ImageComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d4/d60/classvdk__basic__components_1_1ImageComponent.html)
+- [LightComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d7/db6/classvdk__basic__components_1_1LightComponent.html)
+- [RenderObject](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/df/dd6/classvdk__basic__components_1_1RenderObject.html)
+- [RigidBody](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d9/da3/classvdk__physics_1_1RigidBody.html)
+- [SliderComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d8/db8/classvdk__basic__components_1_1SliderComponent.html)
+- [SoundEmitter](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d1/da1/classvdk__basic__components_1_1SoundEmitter.html)
+- [TextComponent](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d2/d33/classvdk__basic__components_1_1TextComponent.html)
 
 ---
 
 ### Cargador de escenas
 
-Este módulo procesará los ficheros de escena (representados en formato LUA) y con su información generará los niveles con todas sus entidades y componentes correspondientes.
+Este módulo procesa los ficheros de escena (representados en formato LUA) y con su información genera los niveles con todas sus entidades y componentes correspondientes.
 
 #### Formato fichero LUA
 
-Cabe destacar que este formato esta abierto a futuros cambios
 
 ```LUA 
 
@@ -249,19 +330,72 @@ Scene = {
   - Otra tabla con los values a castear, esta para tipos basicos seria propiamente la var["values"], sin embargo, en casos como los structs esto cambiaria, debiendo ser los values mas especificos para cada variable del propio struct. (value)
 
 2. SceneCreator
-- SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador y finalmente llamar a su awake, start y onEnable de cada entidad. 
+- SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador.
+
+
+#### Scripting 📜
+
+En los .lua de las escenas , es posible especificar una tabla "Scripts" en la cual, añadir las rutas a los scripts que se quieran ejecutar en el momento de carga de la escena. El objetivo de estos scrips es principalmente agregar entradas a la tabla de  GameObjects de la escena, generando procedimentalmente objetos. El motor no expone ninguna funcion de c++ a lua.
+
 
 ---
 
 ### Utils 🔨
 
-Dentro de este módulo se generarán clases y métodos para el apoyo del desarrollador. Sus clases principales son vdk_time, Vektor y Katernion. **`vdk_time`** guarda una variable estática con el tiempo que ha pasado desde el último frame, accesible mediante métodos estáticos. vektor es un vector de tres dimensiones, pensado para poder usar un formato uniforme entre los módulos de Render, Sonido, Físicas y UI. Cada módulo tiene sus propis métodos para transformar de Vektor a el formato correspondiente. Katernion, por su parte, es un quaternión pensado para lo mismo que vektor. 
+Dentro de este módulo se generarán clases y métodos para el apoyo del desarrollador. Sus clases principales son vdk_time, Vektor y Katernion.
+
+**`vdk_time`** guarda tanto el deltaTime como el fixedDeltaTime y el timeScale, con metodos publicos para su acceso y gestion.
+
+vektor es un vector de tres dimensiones, pensado para poder usar un formato uniforme entre los módulos de Render, Sonido, Físicas y UI. Cada módulo tiene sus propios métodos para transformar de Vektor a el formato correspondiente. 
+
+
+Katernion, por su parte, es un quaternión pensado para lo mismo que vektor. 
+
+---
+
+### Debug
+
+Módulo usado para facilitar la vida de los desarrolladores a la hora de hacer debugs lanzando `logs`, `warnings` y `errores` a través de la consola y permitiendo añadir información extra a estos mensajes como el archivo y la línea donde se lanzan, además de poder personalizarlos con colores.
+
+---
 
 ### Main 💡
 
-Módulo donde se ejecuta el bucle principal del motor. Además de ser el módulo desde donde se inicializan y se desactivan el resto.
+Módulo donde se ejecuta el bucle principal del motor, es el punto de entrada del .exe del motor, y el unico modulo que no es una dll, lo unico que contiene es la clase EngineLauncher, la cual se encarga de crear y lanzar el motor y mostrar la ventana de error en caso de errores. 
 
-El bucle del motor llamará a las actualizaciones de los módulos pertinentes estos son: **Físicas, Render, EC, Input y UI**.
+Este módulo al ser un .exe no puede exportar ninguna clase ni funcionalidad al usuario, por ello es lo mas sencillo posible.
+
+Usamos la clase EngineLauncher, para "esconder" las funciones de gestion del bucle de juego al usuario, para que no las pueda llamar por error.
+
+---
+
+### Core
+
+Modulo que se encarga de la gestion completa del bucle principal del juego , actualizacion de entidades, actualizacion del resto de modulos, gestion de destruccion de escenas y entidades...
+Depende de todos los modulos de tecnologia y del modulo de componentes basicos
+
+Lo componen la clase EngineCore y SceneManager
+
+
+La clase EngineCore, es la que se encarga de todo el ciclo de ejecucion del motor, cargando el motor, los modulos, el juego y todo lo necesario para ejecutar. 
+
+Se encarga tambien de la gestion de escenas, pudiendo distinguir entre precarga y activacion de escena, uso de varias escenas simultaneamente, y con una escena persistente que no se elimina hasta el cierre del motor. Llama a la actualizacion de todas las escenas y todos sus componentes. 
+
+
+Tambien se encarga de toda la gestion de memoria, eliminando objetos, escenas, actualizando listas, y llamando a la limpieza de los distintos modulos cuando es necesario.
+
+Al encargarse del bucle principal, tambien se encarga de gestionar el deltaTime y fixedDeltaTime.
+
+La clase SceneManager es una clase que expone varias funciones de gestion de escenas y cambios de objetos entre escenas al usuario.
+
+
+---
+
+### GameTest
+
+Módulo completamente separado del resto que actúa exactamente igual que un juego para testeos rápidos desde el repositorio del motor. Se compila aparte del motor al ser igual que un juego.
+
+El objetivo del modulo es facilitar el desarrollo a los desarrolladores del motor. 
 
 ---
 
@@ -279,7 +413,7 @@ cmake 3.31.5
 | Física 🚀   | Physx              |                     5.5.1                                  |
 | Sonido 🎧    | FMOD              |  2.03.06                                                      |
 | Scripting 📜 | LUABridge, LUA    |                                                        |
-| UI 📲        | cegui               |         v0-8-7                           |
+| UI 📲        | OgreOverlay               |         Sorpresa                           |
 | Test          | (Este módulo es para pruebas antes de que haya soluciones de los juegos) |      |
 | SceneLoader   | LUA       |                                                                |
 | EC 👾        | -         |                                                                |
