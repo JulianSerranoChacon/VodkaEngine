@@ -1,5 +1,24 @@
 # VodkaEngine
-[Documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/)
+
+Antes de proceder con cualquiera de los siguientes pasos se recomienda **encarecidamente** primero **leer este documento por completo**, el documento de `Pipeline_Contenido.md` (ubicado en la carpeta /docs) y la [documentación del código](https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/).
+
+# Setup del motor
+
+## Requisitos
+
+- Es necesario tener el SDK Windows 10 10.0.22621.0, Visual Studio 2022 y cmake versión 3.31.5.
+- El repositorio debe encontrarse en una ruta de archivos sin espacios.
+
+## Primeros pasos
+
+Para usar el motor por si mismo, tras descargar el repositorio para compilar las dependencias del motor se debe ejecutar al archivo .bat correspondiente a la configuración que se vaya a usar del motor (`compilarDependenciasDebug.bat` o `compilarDependenciasRelease.bat`, ubicados en la ruta `\VodkaEngine\bats`) mediante la **consola de desarrollador de Visual Studio y ubicándote en el directorio en el que se encuentran dichos .bat** .
+Después de esto se debe **establecer el directorio de trabajo** del proyecto `VDK_Main` de la solución del motor **al directorio donde se genere el ejecutable del motor**.
+
+
+En el caso de cualquiera de los dos juegos, tras descargar el repositorio del juego se debe abrir la solución del juego y compilarla en la configuración deseada (Debug o Release), lo que compilará el motor y sus dependencias automáticamente al ser la primera vez que se compila dicha solución.
+
+Si desde el repositorio de uno de los juegos se quiere ejecutar el motor de forma individual desde Visual Studio también se debe **establecer el directorio de trabajo** del proyecto `VDK_Main` de la solución del motor **al directorio donde se genere el ejecutable del motor**.
+
 # Arquitectura
 
 El motor se compone de varios módulos (*dll implicitas*), 
