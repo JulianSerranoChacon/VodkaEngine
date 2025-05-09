@@ -6,6 +6,7 @@
 #include <OgreOverlayElement.h>
 #include <OgreMath.h>
 
+#include "VdkException.h"
 
 vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, float maxValue,
     DIRECTION direction /*, FILL_MODE fillMode*/) :
@@ -34,7 +35,12 @@ vdk_UI::VDK_Slider::~VDK_Slider()
 
 VDK_API void vdk_UI::VDK_Slider::setFillabletMaterialName(std::string materialName)
 {
-    _front->setMaterialName(materialName);
+    try {
+        _front->setMaterialName(materialName);
+    }
+    catch (Ogre::Exception e) {
+        throw vdk_Utils::VdkException(e.getDescription().c_str());
+    }
 }
 
 VDK_API void vdk_UI::VDK_Slider::updateValue(float value)

@@ -1,7 +1,7 @@
 #include "SliderComponent.h"
 
-#include "../VDK_UI/UIManager.h"
-#include "../VDK_UI/VDK_Slider.h"
+#include "VDK_UI/UIManager.h"
+#include "VDK_UI/VDK_Slider.h"
 #include <OgreOverlayContainer.h>
 #include <OgreOverlayElement.h>
 

@@ -1,8 +1,8 @@
 #include "TextComponent.h"
-#include "../VDK_UI/UIManager.h"
-#include "../VDK_UI/VDK_Label.h"
+#include "VDK_UI/UIManager.h"
+#include "VDK_UI/VDK_Label.h"
 #include <OgreOverlayElement.h>
-#include <../VDK_UI/VDK_Panel.h>
+#include <VDK_UI/VDK_Panel.h>
 
 vdk_basic_components::TextComponent::TextComponent(const TextComponent& other)
 {

@@ -2,7 +2,7 @@
 #include "GameObject.h"
 #include "Scene.h"
 #include <cmath>
-#include "../VDK_Debug/DebugMain.h"
+#include "VDK_Debug/DebugMain.h"
 
 namespace vdk_EC
 {

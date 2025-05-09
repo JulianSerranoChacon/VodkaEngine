@@ -1,6 +1,7 @@
 #include "VDK_UIElement.h"
 #include <OgreOverlayElement.h>
 #include "OgreOverlayManager.h"
+#include "VdkException.h"
 
 namespace vdk_UI
 {
@@ -50,8 +51,12 @@ void VDK_UIElement::show()
 void VDK_UIElement::setMaterialName(std::string name)
 {
     //TODO: try catch
-
-    elem->setMaterialName(name);
+    try {
+        elem->setMaterialName(name);
+    }
+    catch (Ogre::Exception e) {
+        throw vdk_Utils::VdkException(e.getDescription().c_str());
+    }
 }
 VDK_API void VDK_UIElement::hide()
 {

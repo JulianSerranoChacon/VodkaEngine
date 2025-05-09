@@ -7,7 +7,7 @@
 
 #include <list>
 
-#include "../VDK_Utils/Katernion.h"
+#include "VDK_Utils/Katernion.h"
 
 
 namespace vdk_EC

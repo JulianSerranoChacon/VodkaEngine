@@ -10,7 +10,7 @@
 #include "VDK_Slider.h"
 
 
-#include "../VDK_Debug/DebugMain.h"
+#include "DebugMain.h"
 namespace vdk_UI
 {
 UIManager *UIManager::_instance = nullptr;

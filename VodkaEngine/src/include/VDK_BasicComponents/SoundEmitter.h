@@ -9,9 +9,9 @@
 #endif
 
 #include "VDK_EC/Component.h"
-#include "../VDK_Utils/Vektor.h"
-#include "../VDK_Sound/SoundManager.h"
-#include "../VDK_Sound/VDK_Channel.h"
+#include "VDK_Utils/Vektor.h"
+#include "VDK_Sound/SoundManager.h"
+#include "VDK_Sound/VDK_Channel.h"
 
 
 namespace vdk_EC

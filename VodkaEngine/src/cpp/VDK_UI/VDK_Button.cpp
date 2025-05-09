@@ -5,7 +5,8 @@
 #include <OgreOverlayElement.h>
 #include <UIManager.h>
 
-#include "../VDK_Debug/DebugMain.h"
+#include "VdkException.h"
+#include "DebugMain.h"
 
 namespace vdk_UI
 {
@@ -104,7 +105,12 @@ VDK_API void VDK_Button::CenterText()
 
 VDK_API void VDK_Button::setMaterialName(std::string name)
 {
-    cont->setMaterialName(name);
+    try {
+        cont->setMaterialName(name);
+    }
+    catch (Ogre::Exception e) {
+        throw vdk_Utils::VdkException(e.getDescription().c_str());
+    }
 }
 
 
