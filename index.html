@@ -94,11 +94,24 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
   <div class="headertitle"><div class="title">VodkaEngine </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_README"></a><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/">Documentación del código</a> </p>
+<div class="textblock"><p><a class="anchor" id="md__home_runner_work_2425_Grupo03_VodkaEngine_2425_Grupo03_VodkaEngine_README"></a> Antes de proceder con cualquiera de los siguientes pasos se recomienda <b>encarecidamente</b> primero <b>leer este documento por completo</b>, el documento de <code>Pipeline_Contenido.md</code> (ubicado en la carpeta /docs) y la <a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/">documentación del código</a>.</p>
 <h1><a class="anchor" id="autotoc_md1"></a>
+Setup del motor</h1>
+<h2><a class="anchor" id="autotoc_md2"></a>
+Requisitos</h2>
+<ul>
+<li>Es necesario tener el SDK Windows 10 10.0.22621.0, Visual Studio 2022 y cmake versión 3.31.5.</li>
+<li>El repositorio debe encontrarse en una ruta de archivos sin espacios.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md3"></a>
+Primeros pasos</h2>
+<p>Para usar el motor por si mismo, tras descargar el repositorio para compilar las dependencias del motor se debe ejecutar al archivo .bat correspondiente a la configuración que se vaya a usar del motor (<code>compilarDependenciasDebug.bat</code> o <code>compilarDependenciasRelease.bat</code>, ubicados en la ruta <code>\VodkaEngine\bats</code>) mediante la <b>consola de desarrollador de Visual Studio y ubicándote en el directorio en el que se encuentran dichos .bat</b> . Después de esto se debe <b>establecer el directorio de trabajo</b> del proyecto <code>VDK_Main</code> de la solución del motor <b>al directorio donde se genere el ejecutable del motor</b>.</p>
+<p>En el caso de cualquiera de los dos juegos, tras descargar el repositorio del juego se debe abrir la solución del juego y compilarla en la configuración deseada (Debug o Release), lo que compilará el motor y sus dependencias automáticamente al ser la primera vez que se compila dicha solución.</p>
+<p>Si desde el repositorio de uno de los juegos se quiere ejecutar el motor de forma individual desde Visual Studio también se debe <b>establecer el directorio de trabajo</b> del proyecto <code>VDK_Main</code> de la solución del motor <b>al directorio donde se genere el ejecutable del motor</b>.</p>
+<h1><a class="anchor" id="autotoc_md4"></a>
 Arquitectura</h1>
 <p>El motor se compone de varios módulos (<em>dll implicitas</em>), el motor carga la *.dll* donde está el código del juego. Cada módulo se encargará de un apartado referente a la ejecución del juego o contendrán código auxiliar para facilitar el desarrollo a los programadores del motor. Los módulos con relación directa al juego son: <b>Render, Sonido, Física, Input, UI</b>, entre otros. Además de los módulos antes mencionados habrá otros módulos que sirvan de apoyo para el desarrollo y la estructuración del código como son: <b>EC, Utils o Test</b>.</p>
-<h2><a class="anchor" id="autotoc_md2"></a>
+<h2><a class="anchor" id="autotoc_md5"></a>
 Estructura de la solución</h2>
 <ul>
 <li>raiz<ul>
@@ -147,11 +160,11 @@ Estructura de la solución</h2>
 </li>
 </ul>
 <p>Cada punto representa un directorio, si está entre parentesis se debe interpretar como una macro ya que siguen un patrón.</p>
-<h2><a class="anchor" id="autotoc_md3"></a>
+<h2><a class="anchor" id="autotoc_md6"></a>
 Estructura de los módulos</h2>
 <p>Todos los módulos que tengan dependencias en una librería externa tendrán una clase wrapper, que facilitará el cambio de una librería a otra distinta esto hace que el motor sea escalable en un futuro hasta cierto punto y además de así poder garantizar ciertos invariantes en el comportamiento de los métodos de los wrappers de las librerías.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md5"></a>
+<h3><a class="anchor" id="autotoc_md8"></a>
 Render 📷</h3>
 <p>Este módulo se encargará de gestionar tanto la <b>ventana</b> como de gestionar el pintado de los <b>modelos 3D y Texturas</b> que necesite el juego, así como también del procesado de la imagen (<b>shaders</b>).</p>
 <p>Para el correcto funcionamiento de este módulo, se necesetirán los archivos resources.cfg y plugins.cfg. El resources.cfg debe estar localizado en la carpeta assets, dentro de la carpeta build, y debe contener las siguientes entradas:</p>
@@ -160,7 +173,7 @@ Render 📷</h3>
 <p>El plugins.cfg debe estar también incluido en la carpeta assets, y contener las sigueintes entradas: PluginFolder=../</p>
 <p>Plugin=RenderSystem_Direct3D11 Plugin=RenderSystem_GL3Plus Plugin=Plugin_OctreeSceneManager Plugin=Codec_STBI</p>
 <p>Este módulo generará la carpeta tmp. Esta carpeta y todo su contenido puede borrarse sin ninguna clase de problema fuera de la ejecución del juego. En esta carpeta se guardan todos los shaders generados para objetos que no los tengan asignados.</p>
-<h4><a class="anchor" id="autotoc_md6"></a>
+<h4><a class="anchor" id="autotoc_md9"></a>
 Diseño del módulo</h4>
 <p>La clase principal de este módulo es **<code>RenderManager</code>**, que es un singleton. Esta clase se encarga de guardar el sceneManager, esencial para crear cualquier objeto renderizable, y de renderizar en pantalla. Adicionalmente, existen las clases <b>RenderObject</b>, <b>LightComponent</b> y <b>cameraComponent</b>, que son cada uno un wrapper.</p>
 <p>Los siguientes componentes son definidos en el módulo y el namespace <a class="el" href="d3/d18/namespacevdk__basic__components.html">vdk_basic_components</a>, pero son explicados aqui por su relevancia:</p>
@@ -169,18 +182,18 @@ Diseño del módulo</h4>
 <p>**<code>cameraComponent</code>** es un componente especialmente importante, pues es la cámara desde la que se renderizará la escena. Se pueden tener varios componentes cámara, pero si están activos al mismo tiempo se superpondrá todo lo que rendericen, ocupando toda la pantalla. Se le puede añadir un color de fondo a partir de tres valores RGB 0-1. La gestión del tamaño y orden del viewport no son parametrizables.</p>
 <p>A través del RenderManager se podrán acceder a métodos para convertir entre vectores y quaterniones de <a class="el" href="d1/ddd/namespaceOgre.html">Ogre</a> y vektores y katerniones. También se podrá acceder a setAmbientLight y setSkyPlane, para añadir ambiente a la escena.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md8"></a>
+<h3><a class="anchor" id="autotoc_md11"></a>
 UI 📲</h3>
 <p>Este módulo se encarga del renderizado y gestión de eventos del HUI cosas como botones y texto en pantalla son competencia de este módulo.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md10"></a>
+<h3><a class="anchor" id="autotoc_md13"></a>
 Window</h3>
 <p>Módulo encargado de gestionar la ventana. Este modulo actua de puente entre la ventana generada por SDL y la ventana que tiene <a class="el" href="d1/ddd/namespaceOgre.html">Ogre</a>. De esta forma se evita la dependencia de render con el modulo de Input en general. Además la clase <code>Window</code> procesa los eventos de redimension de ventana y movimiento de la ventana.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md12"></a>
+<h3><a class="anchor" id="autotoc_md15"></a>
 Input 🎮</h3>
 <p>Este módulo se encargará de gestionar la entrada para la interacción en los juegos. Idealmente este módulo permitirá crear eventos que lanzarán funciones asociadas, se podrá leer la entrada tanto de teclado como de ratón como (idealmente) de mando.</p>
-<h4><a class="anchor" id="autotoc_md13"></a>
+<h4><a class="anchor" id="autotoc_md16"></a>
 Diseño del módulo</h4>
 <p>El modulo se compondrá de varias clases: Input Manager, Action, ActionMap. La clase **<code>InputManager</code>** se encargará de captar los eventos de SDL através de <code>SDL_PollEvents</code> para comprobar si deben ser procesados através del **<code>ActionMap</code>** o se delegará su procesado a otro módulo como sucedería en el caso de un <b>evento de ventana</b>. El **<code>ActionMap</code>** relacionará los botones con las **<code>Action</code>** através de varios mapas, que varían según el tipo de interaccion (botones del ratón, botones del mando, teclas, etc.).</p>
 <p>Las **<code>Action</code>** se encargan de conservar el estado del input del que van a informar, existen 3 modalidades de informacion <b>BUTTON</b>, <b>VALUE</b> y <b>AXIS</b>:</p><ul>
@@ -190,13 +203,13 @@ Diseño del módulo</h4>
 </ul>
 <p>La clase **<code>Action</code>** contiene tambien una esctructura especial para el estado del raton que se actualiza en su movimiento y en las pulsaciones de sus botones</p>
 <p>Tras haber consumido todos los eventos que ha captado <code>SDL_PollEvents</code> indicará as **<code>Action</code>** que actualicen su estado a las **<code>ActionCall</code>** asociadas y que estén marcadas como pendientes de actualizar</p>
-<p><a class="anchor" id="autotoc_md14"></a> </p><h5>Flujo de datos del Input</h5>
+<p><a class="anchor" id="autotoc_md17"></a> </p><h5>Flujo de datos del Input</h5>
 <div class="fragment"><div class="line">sequenceDiagram</div>
 <div class="line">    SDL_Poll--&gt;&gt;ActionMap: SDL_Event, Binding</div>
 <div class="line">    ActionMap--&gt;&gt;Action: Event Data</div>
 <div class="line">    Action--&gt;&gt;ActionCall: ActionContext</div>
 </div><!-- fragment --> <hr  />
- <h3><a class="anchor" id="autotoc_md16"></a>
+ <h3><a class="anchor" id="autotoc_md19"></a>
 Física 🚀</h3>
 <p>Este módulo gestionará la <b>simulación</b> en caso de que un juego lo requiera y hará la gestión de <b>colisiones</b>. El modulo estará formado por tres clases principales <code>PhysicsManager</code> , <code>Rigidbody</code> y <code>Collider</code>.</p>
 <ul>
@@ -204,9 +217,9 @@ Física 🚀</h3>
 <li>La clase <code>Rigidbody</code> es un wrapper de los propios rigidbodies de <b>Physx</b>, permitiendo al usuario manipularlos mediante la aplicación de fuerzas, los cambios de velocidades, etc. Cabe destacar que no permite manipular de forma directa la posición del RigidBody en la simulación ya que eso se hará de forma automatica atraves del collider antes de cada paso de siulación.</li>
 <li>La clase <code>Collider</code> se encargará de mantener la cohesion entre simulación física y lógica de juego, además de estar encargada de comunicar a los componentes de su objeto cuando se detecten colisiones con su objeto.</li>
 </ul>
-<h4><a class="anchor" id="autotoc_md17"></a>
+<h4><a class="anchor" id="autotoc_md20"></a>
 Gestión de colisiones</h4>
-<p>Las colisiones en el motor van a basarse en una cadena de responsabilidad donde en cada fase se obtendrá todos los datos necesarios para procesar la colisión. <a class="anchor" id="autotoc_md18"></a> </p><h5>Capas de colisiones</h5>
+<p>Las colisiones en el motor van a basarse en una cadena de responsabilidad donde en cada fase se obtendrá todos los datos necesarios para procesar la colisión. <a class="anchor" id="autotoc_md21"></a> </p><h5>Capas de colisiones</h5>
 <p>Para la gestión de las capas de colisiones se utilizan máscaras de 32 bits en las que cada bit representa una capa, con el bit más a la izquierda siendo la capa 31 y el de más a la derecha la capa 0. Estas máscaras se almacenan en una matriz de 32x32 y para modificarlas se modifica un archivo .txt (collisionLayers.txt) que se especifica en el .cfg de configuración del motor. El formato del archivo de capas funciona mediante etiquetas y es el siguiente:</p><ul>
 <li>"DEFAULT: n": Esta etiqueta sirve para especificar el valor por defecto de todas las capas, con n pudiendo tener los valores 0 o 1, para que por defecto ninguna capa colisione con ninguna (ni siquiera consigo misma, lo que sería necesario añadir manualmente usando una operación de capas, descritas más adelante) o para que colisione con todas las demás.</li>
 <li>"EXCEPTIONS:": Esta etiqueta sirve para hacer operaciones entre capas. Las siguientes líneas a esta etiqueta tienen el formato "n op m", con "n" y "m" siendo índices de capas (dento del rango 0-31) y "op" siendo un código de operación (con "+" sirviendo para añadir colisión entre las capas n y m y "-" sirviendo para quitarla). Por ejemplo, para crear un archivo en el que solo las capas 0 y 7 tienen colisión cada una consigo misma y con la otra capa, el formato del archivo sería el siguiente (con las operaciones entre capas pudiendo estar en cualquier orden): <div class="fragment"><div class="line">DEFAULT: 0</div>
@@ -233,18 +246,18 @@ Gestión de colisiones</h4>
 <div class="line">    PhysicsManager --&gt;&gt;PhysicsManager: CollisionData</div>
 <div class="line">    PhysicsManager--&gt;&gt;Collider: CollisionData</div>
 <div class="line">    Collider--&gt;&gt;On__Enter/Exit: Collision</div>
-</div><!-- fragment --> <h4><a class="anchor" id="autotoc_md19"></a>
+</div><!-- fragment --> <h4><a class="anchor" id="autotoc_md22"></a>
 Raycast</h4>
 <p>El <code>PhysicsManager</code> se encarga también de gestionar los Raycasts mediante un wrapper, permitiendo lanzarlos en cualquier escena de simulación física sobre cualquier capa y devolviendo un struct de datos llamado <code>RaycastHitData</code>.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md21"></a>
+<h3><a class="anchor" id="autotoc_md24"></a>
 Sonido 🎧</h3>
 <p>Este módulo se encagará de gestionar todo lo referente al sonido, tanto su emisión como la forma en la que lo recibe el jugador. Además, gestionará la presencia de los recursos de audio en memoria pudiendo descartarlos si es necesario.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md23"></a>
+<h3><a class="anchor" id="autotoc_md26"></a>
 EC 👾</h3>
 <p>Sobre este módulo se fundamenta el paradigma sobre el que se desarrollarán los juegos, cada objeto de la escena será una <b>entidad</b> a la cual se le atribuirán propieades através de <b>componentes</b>. Se dispondrá de una serie de <b>componentes</b> básicos que facilitarán la labor del desarrollador y servirán de interfaz de cara a interacturar con partes de los módulos del motor. El resto de componentes que se quieran crear se harán heredando de la clase <code>Component</code> en c++.</p>
-<h4><a class="anchor" id="autotoc_md24"></a>
+<h4><a class="anchor" id="autotoc_md27"></a>
 Detalles del modulo</h4>
 <p>La actualizacion de los componentes se hara <b>recorriendo directamente los componentes</b> (en lugar de recorrer las entidades y despues los componentes), por lo tanto la escena tendrá los <b>componentes agrupados en listas segun su tipo</b> (update,render,physics,UI...).</p>
 <p>Los componentes tienen <b>2 metodos de inicializacion</b> (<code>awake</code> y <code>start</code>) que se llaman inmediatamente al crear el componentes</p>
@@ -254,7 +267,7 @@ Detalles del modulo</h4>
 <p>La clase component hereda de <code>Serializable</code>, una interfaz que implementa un metodo de inicializacion para los datos serializados. Dicho metodo tendra que ser <b>programado por el usuario</b> para cada componente y se llamara unicamente cuando se carga la escena. El metodo recibe un map(nombreVariable/<code>SerializedObject</code>) con los datos de inicializacion para cada variable</p>
 <p>Los datos de inicializacion estan dentro de un objeto de la clase <code>SerializedObject</code>, la cual puede contener o un valor basico, o un map(nombreVariable/<code>SerializedObject</code>), con el objetivo de poder serializar structs propios y acceder a ellos en cascada.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md26"></a>
+<h3><a class="anchor" id="autotoc_md29"></a>
 Basic Components</h3>
 <p>Este módulo contiene los componentes básicos que puedes agregar a tu game object, excluyendo el Transform. Está formado por la clase <code>BasicComponentsMain</code>, encargada de registrar los componentes básicos, la clase <code>BasicComponentsDefs</code>, que contiene algunas definiciones que pueden necesitar los componentes, y por los siguientes componentes (cada uno con su propia página dedicada en la <a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/">documentación del código</a>):</p>
 <ul>
@@ -271,10 +284,10 @@ Basic Components</h3>
 <li><a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo03-VodkaEngine/d2/d33/classvdk__basic__components_1_1TextComponent.html">TextComponent</a></li>
 </ul>
 <hr  />
-<h3><a class="anchor" id="autotoc_md28"></a>
+<h3><a class="anchor" id="autotoc_md31"></a>
 Cargador de escenas</h3>
 <p>Este módulo procesa los ficheros de escena (representados en formato LUA) y con su información genera los niveles con todas sus entidades y componentes correspondientes.</p>
-<h4><a class="anchor" id="autotoc_md29"></a>
+<h4><a class="anchor" id="autotoc_md32"></a>
 Formato fichero LUA</h4>
 <div class="fragment"><div class="line">Scene = {</div>
 <div class="line"> </div>
@@ -317,7 +330,7 @@ Formato fichero LUA</h4>
 <div class="line">    </div>
 <div class="line"> </div>
 <div class="line">}</div>
-</div><!-- fragment --><h4><a class="anchor" id="autotoc_md30"></a>
+</div><!-- fragment --><h4><a class="anchor" id="autotoc_md33"></a>
 Especificaciones de las clases</h4>
 <ol type="1">
 <li>SerializerLua:</li>
@@ -338,28 +351,28 @@ Especificaciones de las clases</h4>
 <ul>
 <li>SceneCreator se encarga de crear instancias vacias de los elementos de la escena y luego de inicializarlos mediante el uso de los datos que recibe del serializador y finalmente llamar a su awake, start y onEnable de cada entidad.</li>
 </ul>
-<h4><a class="anchor" id="autotoc_md31"></a>
+<h4><a class="anchor" id="autotoc_md34"></a>
 Scripting 📜</h4>
 <p>En los .lua de las escenas , es posible especificar una tabla "Scripts" en la cual, añadir las rutas a los scripts que se quieran ejecutar en el momento de carga de la escena. El objetivo de estos scrips es principalmente agregar entradas a la tabla de GameObjects de la escena, generando procedimentalmente objetos. El motor no expone ninguna funcion de c++ a lua.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md33"></a>
+<h3><a class="anchor" id="autotoc_md36"></a>
 Utils 🔨</h3>
 <p>Dentro de este módulo se generarán clases y métodos para el apoyo del desarrollador. Sus clases principales son vdk_time, Vektor y Katernion.</p>
 <p>**<code>vdk_time</code>** guarda tanto el deltaTime como el fixedDeltaTime y el timeScale, con metodos publicos para su acceso y gestion.</p>
 <p>vektor es un vector de tres dimensiones, pensado para poder usar un formato uniforme entre los módulos de Render, Sonido, Físicas y UI. Cada módulo tiene sus propios métodos para transformar de Vektor a el formato correspondiente.</p>
 <p>Katernion, por su parte, es un quaternión pensado para lo mismo que vektor.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md35"></a>
+<h3><a class="anchor" id="autotoc_md38"></a>
 Debug</h3>
 <p>Módulo usado para facilitar la vida de los desarrolladores a la hora de hacer debugs lanzando <code>logs</code>, <code>warnings</code> y <code>errores</code> a través de la consola y permitiendo añadir información extra a estos mensajes como el archivo y la línea donde se lanzan, además de poder personalizarlos con colores.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md37"></a>
+<h3><a class="anchor" id="autotoc_md40"></a>
 Main 💡</h3>
 <p>Módulo donde se ejecuta el bucle principal del motor, es el punto de entrada del .exe del motor, y el unico modulo que no es una dll, lo unico que contiene es la clase EngineLauncher, la cual se encarga de crear y lanzar el motor y mostrar la ventana de error en caso de errores.</p>
 <p>Este módulo al ser un .exe no puede exportar ninguna clase ni funcionalidad al usuario, por ello es lo mas sencillo posible.</p>
 <p>Usamos la clase EngineLauncher, para "esconder" las funciones de gestion del bucle de juego al usuario, para que no las pueda llamar por error.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md39"></a>
+<h3><a class="anchor" id="autotoc_md42"></a>
 Core</h3>
 <p>Modulo que se encarga de la gestion completa del bucle principal del juego , actualizacion de entidades, actualizacion del resto de modulos, gestion de destruccion de escenas y entidades... Depende de todos los modulos de tecnologia y del modulo de componentes basicos</p>
 <p>Lo componen la clase EngineCore y SceneManager</p>
@@ -369,15 +382,15 @@ Core</h3>
 <p>Al encargarse del bucle principal, tambien se encarga de gestionar el deltaTime y fixedDeltaTime.</p>
 <p>La clase SceneManager es una clase que expone varias funciones de gestion de escenas y cambios de objetos entre escenas al usuario.</p>
 <hr  />
-<h3><a class="anchor" id="autotoc_md41"></a>
+<h3><a class="anchor" id="autotoc_md44"></a>
 GameTest</h3>
 <p>Módulo completamente separado del resto que actúa exactamente igual que un juego para testeos rápidos desde el repositorio del motor. Se compila aparte del motor al ser igual que un juego.</p>
 <p>El objetivo del modulo es facilitar el desarrollo a los desarrolladores del motor.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md43"></a>
+<h2><a class="anchor" id="autotoc_md46"></a>
 Software necesario</h2>
 <p>SDK Windows 10 10.0.22621.0 cmake 3.31.5</p>
-<h2><a class="anchor" id="autotoc_md44"></a>
+<h2><a class="anchor" id="autotoc_md47"></a>
 Tabla de dependencias con librerías externas</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
