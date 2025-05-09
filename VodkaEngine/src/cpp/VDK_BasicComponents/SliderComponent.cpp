@@ -71,6 +71,7 @@ void vdk_basic_components::SliderComponent::setValue(float val)
 
 void vdk_basic_components::SliderComponent::awake()
 {
+
 	_uiManager = vdk_UI::UIManager::getInstance();
 	_slider = _uiManager->createSlider(_name + std::to_string(getUID()), _value, _minValue, _maxValue);
 	

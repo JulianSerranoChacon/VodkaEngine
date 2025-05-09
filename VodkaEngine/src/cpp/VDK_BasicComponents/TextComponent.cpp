@@ -48,6 +48,7 @@ void vdk_basic_components::TextComponent::changeText(std::string txt)
 
 void vdk_basic_components::TextComponent::awake()
 {
+
 	_uiManager = vdk_UI::UIManager::getInstance();
 	_label = _uiManager->createLabel(_name + std::to_string(getUID()));
 	_panel = _uiManager->createPanel(_name + "Panel" + std::to_string(getUID()));
