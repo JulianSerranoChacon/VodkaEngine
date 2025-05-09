@@ -273,10 +273,9 @@ Basic Components</h3>
 <hr  />
 <h3><a class="anchor" id="autotoc_md28"></a>
 Cargador de escenas</h3>
-<p>Este módulo procesará los ficheros de escena (representados en formato LUA) y con su información generará los niveles con todas sus entidades y componentes correspondientes.</p>
+<p>Este módulo procesa los ficheros de escena (representados en formato LUA) y con su información genera los niveles con todas sus entidades y componentes correspondientes.</p>
 <h4><a class="anchor" id="autotoc_md29"></a>
 Formato fichero LUA</h4>
-<p>Cabe destacar que este formato esta abierto a futuros cambios</p>
 <div class="fragment"><div class="line">Scene = {</div>
 <div class="line"> </div>
 <div class="line">    GameObjects = {</div>
@@ -341,11 +340,14 @@ Especificaciones de las clases</h4>
 </ul>
 <h4><a class="anchor" id="autotoc_md31"></a>
 Scripting 📜</h4>
-<p>Para poder facilitar el uso del motor a otros usuarios este motor dará soporte para que se puedan desarrollar juegos usando el lenguaje de alto nivel LUA.</p>
+<p>En los .lua de las escenas , es posible especificar una tabla "Scripts" en la cual, añadir las rutas a los scripts que se quieran ejecutar en el momento de carga de la escena. El objetivo de estos scrips es principalmente agregar entradas a la tabla de GameObjects de la escena, generando procedimentalmente objetos. El motor no expone ninguna funcion de c++ a lua.</p>
 <hr  />
 <h3><a class="anchor" id="autotoc_md33"></a>
 Utils 🔨</h3>
-<p>Dentro de este módulo se generarán clases y métodos para el apoyo del desarrollador. Sus clases principales son vdk_time, Vektor y Katernion. **<code>vdk_time</code>** guarda una variable estática con el tiempo que ha pasado desde el último frame, accesible mediante métodos estáticos. vektor es un vector de tres dimensiones, pensado para poder usar un formato uniforme entre los módulos de Render, Sonido, Físicas y UI. Cada módulo tiene sus propis métodos para transformar de Vektor a el formato correspondiente. Katernion, por su parte, es un quaternión pensado para lo mismo que vektor.</p>
+<p>Dentro de este módulo se generarán clases y métodos para el apoyo del desarrollador. Sus clases principales son vdk_time, Vektor y Katernion.</p>
+<p>**<code>vdk_time</code>** guarda tanto el deltaTime como el fixedDeltaTime y el timeScale, con metodos publicos para su acceso y gestion.</p>
+<p>vektor es un vector de tres dimensiones, pensado para poder usar un formato uniforme entre los módulos de Render, Sonido, Físicas y UI. Cada módulo tiene sus propios métodos para transformar de Vektor a el formato correspondiente.</p>
+<p>Katernion, por su parte, es un quaternión pensado para lo mismo que vektor.</p>
 <hr  />
 <h3><a class="anchor" id="autotoc_md35"></a>
 Debug</h3>
