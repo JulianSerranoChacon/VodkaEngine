@@ -6,7 +6,9 @@
 #include <OgreOverlayElement.h>
 #include <OgreMath.h>
 
+
 #include "VdkException.h"
+#include "DebugMain.h"
 
 vdk_UI::VDK_Slider::VDK_Slider(std::string name, float value, float minValue, float maxValue,
     DIRECTION direction /*, FILL_MODE fillMode*/) :
@@ -74,7 +76,16 @@ VDK_API void vdk_UI::VDK_Slider::setDimensions(float widht, float height)
     Ogre::Math::Clamp(value, _minValue, _maxValue);
 
     // Calcular el porcentaje del valor respecto al rango
-    float ratio = (_value - _minValue) / (_maxValue - _minValue);
+    float ratio = 0;
+	if ((_value - _minValue) == 0 && (_maxValue -_minValue) == 0)
+	{
+		vdk_debug::warning("VDK_UI (Slider): _ratio = 0/0! seteando ratio a 0...");
+	}
+    else 
+    {
+        ratio = (_value - _minValue) / (_maxValue - _minValue);
+    }
+	// Actualizar la UI
     updateUI(ratio);
 }
 
