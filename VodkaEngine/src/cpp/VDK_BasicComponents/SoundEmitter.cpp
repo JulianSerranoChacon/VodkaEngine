@@ -33,6 +33,9 @@ void vdk_basic_components::SoundEmitter::awake()
 void vdk_basic_components::SoundEmitter::start()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+    if (_transform == nullptr) {
+        throw vdk_Utils::VdkException("Intentando agnadir un sound emitter a un componente sin transform");
+    }
 
     if (_playOnAwake)
         play();
