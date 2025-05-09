@@ -239,11 +239,10 @@ Está formado por la clase `BasicComponentsMain`, encargada de registrar los com
 
 ### Cargador de escenas
 
-Este módulo procesará los ficheros de escena (representados en formato LUA) y con su información generará los niveles con todas sus entidades y componentes correspondientes.
+Este módulo procesa los ficheros de escena (representados en formato LUA) y con su información genera los niveles con todas sus entidades y componentes correspondientes.
 
 #### Formato fichero LUA
 
-Cabe destacar que este formato esta abierto a futuros cambios
 
 ```LUA 
 
@@ -305,13 +304,21 @@ Scene = {
 
 #### Scripting 📜
 
-Para poder facilitar el uso del motor a otros usuarios este motor dará soporte para que se puedan desarrollar juegos usando el lenguaje de alto nivel LUA.
+En los .lua de las escenas , es posible especificar una tabla "Scripts" en la cual, añadir las rutas a los scripts que se quieran ejecutar en el momento de carga de la escena. El objetivo de estos scrips es principalmente agregar entradas a la tabla de  GameObjects de la escena, generando procedimentalmente objetos. El motor no expone ninguna funcion de c++ a lua.
+ 
 
 ---
 
 ### Utils 🔨
 
-Dentro de este módulo se generarán clases y métodos para el apoyo del desarrollador. Sus clases principales son vdk_time, Vektor y Katernion. **`vdk_time`** guarda una variable estática con el tiempo que ha pasado desde el último frame, accesible mediante métodos estáticos. vektor es un vector de tres dimensiones, pensado para poder usar un formato uniforme entre los módulos de Render, Sonido, Físicas y UI. Cada módulo tiene sus propis métodos para transformar de Vektor a el formato correspondiente. Katernion, por su parte, es un quaternión pensado para lo mismo que vektor. 
+Dentro de este módulo se generarán clases y métodos para el apoyo del desarrollador. Sus clases principales son vdk_time, Vektor y Katernion.
+
+**`vdk_time`** guarda tanto el deltaTime como el fixedDeltaTime y el timeScale, con metodos publicos para su acceso y gestion.
+
+vektor es un vector de tres dimensiones, pensado para poder usar un formato uniforme entre los módulos de Render, Sonido, Físicas y UI. Cada módulo tiene sus propios métodos para transformar de Vektor a el formato correspondiente. 
+
+
+Katernion, por su parte, es un quaternión pensado para lo mismo que vektor. 
 
 ---
 
