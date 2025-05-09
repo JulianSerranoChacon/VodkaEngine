@@ -22,6 +22,9 @@ void vdk_basic_components::AudioListener::awake()
 void vdk_basic_components::AudioListener::start()
 {
     _transform = getGameObject()->getComponent<vdk_EC::Transform>();
+    if (_transform == nullptr) {
+        throw vdk_Utils::VdkException("Intentando agnadir un listener a un componente sin transform");
+    }
 }
 
 void vdk_basic_components::AudioListener::update()
