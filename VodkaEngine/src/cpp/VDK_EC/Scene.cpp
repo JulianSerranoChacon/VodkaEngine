@@ -186,8 +186,8 @@ Scene* Scene::_instantiateScene = nullptr;
 				if (s == name) return (CompType)i;
 			}
 		}
-		//si no coincide con ninguno es update
-		return CompType::UPDATE;
+		//si no coincide con ninguno es GAMEPLAY
+		return CompType::GAMEPLAY;
 	}
 
 	Scene::CompTypeData& Scene::getCompTypeData(CompType compType)

@@ -520,7 +520,7 @@ private:
 	bool _alive = true;
 
 	//por defecto update, pero se debe asignar desde fuera al crear el componente
-	CompType _myType = CompType::UPDATE;
+	CompType _myType = CompType::GAMEPLAY;
 
 
 	//lista de referencias en este script
