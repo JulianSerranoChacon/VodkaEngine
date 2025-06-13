@@ -174,7 +174,7 @@ $(document).ready(function(){initNavTree('d5/d2d/Scene_8h_source.html','../../')
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment">        conocer que elementos tienen render</span></div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">        los elementos de render tendran que llamar al render una sola vez y en un momento determinado</span></div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment"></span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment">    UPDATE</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment">    GAMEPLAY</span></div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment">        el resto de componentes, llama a su update,lateupdate, fixed update... constantemente (en el bucle de juego)</span></div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="comment">    */</span></div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
@@ -194,7 +194,7 @@ $(document).ready(function(){initNavTree('d5/d2d/Scene_8h_source.html','../../')
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        {<span class="stringliteral">&quot;class vdk_physics::RigidBody&quot;</span>, <span class="stringliteral">&quot;class vdk_physics::Collider&quot;</span>},<span class="comment">//PHYSICS</span></div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        {<span class="stringliteral">&quot;class vdk_render::RenderObject&quot;</span>,<span class="stringliteral">&quot;class vdk_render::LightComponent&quot;</span>, <span class="stringliteral">&quot;class vdk_render::CameraComponent&quot;</span>},<span class="comment">//RENDER</span></div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        {<span class="stringliteral">&quot;class vdk_UI::Button&quot;</span>},<span class="comment">//UI</span></div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="comment">//else : UPDATE</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="comment">//else : GAMEPLAY</span></div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    };</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    VDK_API <span class="keyword">struct </span>CompTypeData {</div>
@@ -498,7 +498,7 @@ $(document).ready(function(){initNavTree('d5/d2d/Scene_8h_source.html','../../')
 <div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span> </div>
 <div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span><span class="preprocessor">#pragma region Variables </span></div>
 <div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span> </div>
-<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>    <span class="comment">//lista para componentes PHYSICS,RENDER,UI,UPDATE</span></div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>    <span class="comment">//lista para componentes PHYSICS,RENDER,UI,GAMEPLAY</span></div>
 <div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>    std::vector&lt;CompTypeData&gt; _compTypeDataList;</div>
 <div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span> </div>
 <div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>    <span class="comment">//lista de gameObjects actuales (necesaria para find(name) entre otros )</span></div>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['y_0',['Y',['../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a57cec4137b614c87cb4e24a3d003a3e0',1,'vdk_physics']]]
+  ['x_0',['X',['../d4/dc8/group__Fisica.html#gga2d8d4ed60be3df58c10c1355ba5eac40a02129bb861061d1a052c592e2dc6b383',1,'vdk_physics']]]
 ];
