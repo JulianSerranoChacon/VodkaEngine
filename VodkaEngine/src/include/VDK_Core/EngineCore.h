@@ -323,13 +323,7 @@ private:
 	//lista de objetos que van a ser cambiados de escena
 	// _uid(GameObject) -> originalSceneName/newSceneName (nombres optional, std::nullopt significa que es _persistentScene)
 	std::unordered_map<vdk_EC::uid_t,std::pair<std::optional<std::string>, std::optional<std::string>>> _toChangeSceneObjects;
-
-
-
-
-	//GESTION DEL BUCLE PRINCIPAL
-
-	bool _running = false;
+	
 	
 	//se guarda tambien en Time, para permitir al usuario acceder a ella
 	double _deltaTime = 0;

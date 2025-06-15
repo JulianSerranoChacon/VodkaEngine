@@ -319,12 +319,10 @@ void EngineCore::runMainLoop()
 		currFixedTime = std::chrono::high_resolution_clock::now();
 
 
-		double fixedUpdateDelay = 0;
-
-		_running = true;
+		double fixedUpdateDelay = 0;		
 
 		// bucle principal
-		while (_running && !vdk_input::InputManager::getInstance()->getQuit())
+		while (!vdk_input::InputManager::getInstance()->getQuit())
 		{
 
 			lastTime = currTime;
