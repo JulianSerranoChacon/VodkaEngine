@@ -552,6 +552,7 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
         //la nueva escena que va a ser activada
         Scene* newScene;
 
+		auto t0 = std::chrono::high_resolution_clock::now();
         //si se ha indicado que se use la escena cargada, usamos directamente la cargada
         if (useLoaded) {
 
@@ -561,12 +562,13 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
             _loadedScenes.erase(it);
         }
         else { // si no,  se hace una copia de la escena cargada
-
             Scene* originalScene = it->second;
 
             //llamamos al constructor por copia de la escena
             newScene = new Scene(*originalScene);
         }
+		auto t1 = std::chrono::high_resolution_clock::now();
+		log("Tiempo en copiar escena: " + std::to_string(std::chrono::duration<double>(t1 - t0).count()) + "s");
 
         //en cualquier caso, inicializamos los componentes e insertamos la escena 
 		
@@ -580,8 +582,17 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 
         //llamar al awake/start/onEnable de todos los componentes de la escena
         awakeComponentsInScene(newScene);
+		auto t2 = std::chrono::high_resolution_clock::now();
+		log("Tiempo en awake: " + std::to_string(std::chrono::duration<double>(t2 - t1).count()) + "s");
+
         startComponentsInScene(newScene);
+		auto t3 = std::chrono::high_resolution_clock::now();
+		log("Tiempo en start: " + std::to_string(std::chrono::duration<double>(t3 - t2).count()) + "s");
+
         enableComponentsInScene(newScene);
+		auto t4 = std::chrono::high_resolution_clock::now();
+		log("Tiempo en onEnable: " + std::to_string(std::chrono::duration<double>(t4 - t3).count()) + "s");
+		log("Tiempo total activar escena: " + std::to_string(std::chrono::duration<double>(t4 - t0).count()) + "s");
 
     }
     else { // si la escena no estaba cargada 

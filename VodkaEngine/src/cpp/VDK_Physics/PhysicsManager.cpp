@@ -408,7 +408,9 @@ VDK_API void vdk_physics::PhysicsManager::setActivePhysicScene(const SceneId& id
 VDK_API void vdk_physics::PhysicsManager::addActorToScene(const SceneId& id,physx::PxActor& actor)
 {
 	try {
-		_scenes[id].first->addActor(actor);
+		if (actor.getScene() == nullptr) {
+			_scenes.at(id).first->addActor(actor);
+		}
 	}
 	catch (std::out_of_range e) {
 		vdk_debug::warning("La escena " + id.value() + " no se encuentra en la lista de escenas fisicas");
