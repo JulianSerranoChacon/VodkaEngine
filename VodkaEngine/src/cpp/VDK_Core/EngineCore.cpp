@@ -206,19 +206,29 @@ void EngineCore::loadConfig()
 	vdk_physics::PhysicsManager::getInstance()->configCollisionLayers( _configData["collisionLayersPath"] );
 
     // Acceder a los valores leidos
-    log("gameDllName: " + _configData["gameDllName"] + "\nfirstSceneName: " +
+
+	#ifdef _DEBUG
+    log("gameDllNameDebug: " + _configData["gameDllNameDebug"] + "\nfirstSceneName: " +
                    _configData["firstSceneName"] + "\nscenesPath: " + _configData["scenesPath"] +
                    "\nprefabsPath: " + _configData["prefabsPath"]);
+	#else
+	log("gameDllNameRelease: " + _configData["gameDllNameRelease"] + "\nfirstSceneName: " +
+		_configData["firstSceneName"] + "\nscenesPath: " + _configData["scenesPath"] +
+		"\nprefabsPath: " + _configData["prefabsPath"]);
+	#endif
 }
 
 void EngineCore::loadDll()
 {
-	_hModule = LoadLibraryA( _configData["gameDllName"].c_str() );
-
+	#ifdef _DEBUG
+	_hModule = LoadLibraryA( _configData["gameDllNameDebug"].c_str() );
+	#else
+	_hModule = LoadLibraryA( _configData["gameDllNameRelease"].c_str() );
+	#endif
 	if (!_hModule)
 	{
 		std::string error = "Error al cargar la dll del juego con nombre: " +
-			_configData["gameDllName"] + " CodigoError: " + std::to_string( GetLastError() );
+			_configData["gameDllNameDebug"] + " CodigoError: " + std::to_string( GetLastError() );
 
 		throw vdk_Utils::FatalVdkError( error.c_str() );
 	}
