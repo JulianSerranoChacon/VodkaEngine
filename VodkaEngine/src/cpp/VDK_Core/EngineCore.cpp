@@ -319,12 +319,10 @@ void EngineCore::runMainLoop()
 		currFixedTime = std::chrono::high_resolution_clock::now();
 
 
-		double fixedUpdateDelay = 0;
-
-		_running = true;
+		double fixedUpdateDelay = 0;		
 
 		// bucle principal
-		while (_running && !vdk_input::InputManager::getInstance()->getQuit())
+		while (!vdk_input::InputManager::getInstance()->getQuit())
 		{
 
 			lastTime = currTime;
@@ -862,12 +860,12 @@ void EngineCore::refresh()
 
 
 
-// llama al update de los componentes UPDATE
+// llama al update de los componentes GAMEPLAY
 void EngineCore::updateScene( vdk_EC::Scene* scene )
 {
-	// obtener la lista de componentes activos de tipo UPDATE
+	// obtener la lista de componentes activos de tipo GAMEPLAY
 	auto& enabledComponents =
-		scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+		scene->_compTypeDataList[(int)vdk_EC::CompType::GAMEPLAY].enabledComponents;
 
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
@@ -879,12 +877,12 @@ void EngineCore::updateScene( vdk_EC::Scene* scene )
 	}
 }
 
-// llama al lateUpdate de los componentes UPDATE
+// llama al lateUpdate de los componentes GAMEPLAY
 void EngineCore::lateUpdateScene( vdk_EC::Scene* scene )
 {
-	// obtener la lista de componentes activos de tipo UPDATE
+	// obtener la lista de componentes activos de tipo GAMEPLAY
 	auto& enabledComponents =
-		scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+		scene->_compTypeDataList[(int)vdk_EC::CompType::GAMEPLAY].enabledComponents;
 
 	// ejecutar el update de todos los componentes activos
 	for (auto& it : enabledComponents)
@@ -896,12 +894,12 @@ void EngineCore::lateUpdateScene( vdk_EC::Scene* scene )
 	}
 }
 
-// llama al fixedUpdate de los componentes UPDATE
+// llama al fixedUpdate de los componentes GAMEPLAY
 void EngineCore::fixedUpdateScene( vdk_EC::Scene* scene )
 {
-	// obtener la lista de componentes activos de tipo UPDATE
+	// obtener la lista de componentes activos de tipo GAMEPLAY
 	auto& enabledComponents =
-		scene->_compTypeDataList[(int)vdk_EC::CompType::UPDATE].enabledComponents;
+		scene->_compTypeDataList[(int)vdk_EC::CompType::GAMEPLAY].enabledComponents;
 
 	// ejecutar el fixedUpdate de todos los componentes activos
 	for (auto& it : enabledComponents)

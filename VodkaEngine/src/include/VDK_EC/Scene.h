@@ -90,7 +90,7 @@ private:
 		conocer que elementos tienen render
 		los elementos de render tendran que llamar al render una sola vez y en un momento determinado
 
-	UPDATE
+	GAMEPLAY
 		el resto de componentes, llama a su update,lateupdate, fixed update... constantemente (en el bucle de juego)
 	*/
 
@@ -107,7 +107,7 @@ private:
 	
 	
 	/**
-	* @brief nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a UPDATE
+	* @brief nombres especificos de los componentes, si no es cualquiera de estos, se considera que pertenece a GAMEPLAY
 	* 
 	* Esta lista debe ser rellenada con los nombres exactos devueltos por typeid(T).name() de los componentes
 	* de los modulos correspondientes del motor
@@ -116,7 +116,7 @@ private:
 		{"class vdk_physics::RigidBody", "class vdk_physics::Collider"},//PHYSICS
 		{"class vdk_render::RenderObject","class vdk_render::LightComponent", "class vdk_render::CameraComponent"},//RENDER
 		{"class vdk_UI::Button"},//UI
-		//else : UPDATE
+		//else : GAMEPLAY
 	};
 
 	/**
@@ -453,7 +453,7 @@ private:
 
 #pragma region Variables 
 
-	//lista para componentes PHYSICS,RENDER,UI,UPDATE
+	//lista para componentes PHYSICS,RENDER,UI,GAMEPLAY
 	std::vector<CompTypeData> _compTypeDataList;
 
 	//lista de gameObjects actuales (necesaria para find(name) entre otros )
