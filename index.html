@@ -390,7 +390,17 @@ Core</h3>
 GameTest</h3>
 <p>Módulo completamente separado del resto que actúa exactamente igual que un juego para testeos rápidos desde el repositorio del motor. Se compila aparte del motor al ser igual que un juego.</p>
 <p>El objetivo del modulo es facilitar el desarrollo a los desarrolladores del motor.</p>
-<hr  />
+<h2><a class="anchor" id="autotoc_md45"></a>
+Editor</h2>
+<p>Para la creacion de escenas de cualquier juego creado mediante VodkaEngine se hara uso de Unity junto a un plugin desarrollado por el equipo. La version de Unity debera ser la 2022.3 y posteriores para asegurar un funcionamiento completamente correcto del plugin, no obstante este se puede usar en versiones anteriores bajo el propio riesgo del usuario.</p>
+<p>El plugin consta de scripts para las distintas funciones:</p><ul>
+<li>Scripts que representan los distintos componentes creados ya en el propio motor</li>
+<li>Scripts que permiten una representacion visual de los componentes del motor en el propio editor de Unity</li>
+<li>Scripts de clases abstractos que facilitan la creacion de nuevos componentes por los usuarios.</li>
+<li>Un ejemplo de componente para los propios usuarios.</li>
+<li>Scripts encargados de almacenar la informacion.</li>
+</ul>
+<p>Como se puede apreciar el plugin es una herramienta para facilitar el guardado y montado de escenas, pudiendo ser usado en multiples versiones pero sin necesidad de ser obligatorio para la creacion de escenas. Es por esto último que los usuarios en el momento de crear componentes deberan crearlos y registrarlos en la solucion de su juego, declarandolos unicamente en el editor de unity para poder reusarlos en distintos GameObjects con mayor facilidad.</p>
 <h2><a class="anchor" id="autotoc_md46"></a>
 Software necesario</h2>
 <p>SDK Windows 10 10.0.22621.0 cmake 3.31.5</p>

@@ -60,6 +60,7 @@ var NAVTREE =
         [ "Core", "index.html#autotoc_md42", null ],
         [ "GameTest", "index.html#autotoc_md44", null ]
       ] ],
+      [ "Editor", "index.html#autotoc_md45", null ],
       [ "Software necesario", "index.html#autotoc_md46", null ],
       [ "Tabla de dependencias con librerías externas", "index.html#autotoc_md47", null ]
     ] ],
