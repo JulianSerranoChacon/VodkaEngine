@@ -397,7 +397,19 @@ Módulo completamente separado del resto que actúa exactamente igual que un jue
 
 El objetivo del modulo es facilitar el desarrollo a los desarrolladores del motor. 
 
----
+## Editor
+
+Para la creacion de escenas de cualquier juego creado mediante VodkaEngine se hara uso de Unity junto a un plugin desarrollado por el equipo. La version de Unity debera ser la 2022.3 y posteriores para asegurar un funcionamiento completamente correcto del plugin, no obstante este se puede usar en versiones anteriores bajo el propio riesgo del usuario.
+
+El plugin consta de scripts para las distintas funciones:
+- Scripts que representan los distintos componentes creados ya en el propio motor
+- Scripts que permiten una representacion visual de los componentes del motor en el propio editor de Unity
+- Scripts de clases abstractos que facilitan la creacion de nuevos componentes por los usuarios.
+- Un ejemplo de componente para los propios usuarios.
+- Scripts encargados de almacenar la informacion.
+
+Como se puede apreciar el plugin es una herramienta para facilitar el guardado y montado de escenas, pudiendo ser usado en multiples versiones pero sin necesidad de ser obligatorio para la creacion de escenas. Es por esto último que los usuarios en el momento de crear componentes deberan crearlos y registrarlos en la solucion de su juego, declarandolos unicamente en el editor de unity para poder reusarlos en distintos GameObjects con mayor facilidad.
+
 
 ## Software necesario
 
