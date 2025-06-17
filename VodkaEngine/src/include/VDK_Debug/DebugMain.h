@@ -35,6 +35,25 @@ inline void log(const std::string &msg,
               << consColor(0) << msg << "\n";
 #endif // _DEBUG
 }
+ 
+inline std::source_location getLoc(const std::source_location& location = std::source_location::current()){
+
+    return location;
+
+}
+
+template <typename... Args>
+inline void testLog(const std::source_location& location,
+        std::format_string<Args...> format_msg, Args&&... args) {
+
+#ifdef _DEBUG
+    std::string msg = std::format(format_msg, std::forward<Args>(args)...);
+
+    std::cout << consColor(94) << "[TEST LOG]" << location.file_name() << " line(" << location.line()
+        << "): \n"
+        << consColor(0) << msg << "\n";
+#endif // _DEBUG
+}
 
 inline void warning(const std::string &msg,
              const std::source_location &location = std::source_location::current())
@@ -48,6 +67,8 @@ inline void warning(const std::string &msg,
 inline void error(const std::string &msg,
            const std::source_location &location = std::source_location::current())
 {
+    std::string waluigi = std::format("Hello    {}", "world");
+
     std::cout << consColor(91) << "[ERROR]"<<location.file_name() <<" (" << location.line() << "): " << consColor(0)
               << msg << "\n";
 }

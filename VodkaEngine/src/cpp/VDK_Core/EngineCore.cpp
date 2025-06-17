@@ -211,6 +211,9 @@ void EngineCore::loadConfig()
     log("gameDllNameDebug: " + _configData["gameDllNameDebug"] + "\nfirstSceneName: " +
                    _configData["firstSceneName"] + "\nscenesPath: " + _configData["scenesPath"] +
                    "\nprefabsPath: " + _configData["prefabsPath"]);
+
+	testLog(getLoc(), "gameDllNameDebug: {}\nfirstSceneName: {}\nscenesPath: {}\nprefabsPath: {}",
+		_configData["gameDllNameDebug"], _configData["firstSceneName"], _configData["scenesPath"], _configData["prefabsPath"]);
 	#else
 	log("gameDllNameRelease: " + _configData["gameDllNameRelease"] + "\nfirstSceneName: " +
 		_configData["firstSceneName"] + "\nscenesPath: " + _configData["scenesPath"] +
