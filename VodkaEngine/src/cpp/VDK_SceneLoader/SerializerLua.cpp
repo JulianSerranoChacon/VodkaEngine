@@ -123,7 +123,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 					for (luabridge::Iterator it(tableGameObjects); !it.isNil(); ++it) {
 
 					gameObjects.push_back(loadEntity(it.value()));
-					vdk_debug::log("objeto cargado: " + gameObjects.back().name);
+					vdk_debug::log(vdk_debug::getLoc(), "objeto cargado: {}", gameObjects.back().name);
 
 					}
 
@@ -148,7 +148,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 	lua_close(L);
 
 
-	vdk_debug::log("escena deserializada");
+	vdk_debug::log(vdk_debug::getLoc(), "escena deserializada");
 
 	return data;
 	
@@ -470,7 +470,7 @@ void vdk_scene_loader::SerializerLua::executeScripts(lua_State* L)
 
 		for (luabridge::Iterator it(scriptsList); !it.isNil(); ++it) {
 
-			vdk_debug::log("Ejecutando " + it.value().tostring());
+			vdk_debug::log(vdk_debug::getLoc(), "Ejecutando {}", it.value().tostring());
 			
 			if (luaL_dofile(L, it.value().tostring().c_str()) != LUA_OK) {
 				

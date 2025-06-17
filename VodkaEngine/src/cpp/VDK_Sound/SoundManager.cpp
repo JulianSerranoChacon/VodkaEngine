@@ -27,7 +27,7 @@ void SoundManager::init()
 {
     if(_instance == nullptr)
     {
-        vdk_debug::log( "Inicializando Modulo de Sonido..." );
+        vdk_debug::log(vdk_debug::getLoc(), "Inicializando Modulo de Sonido..." );
         _instance = new SoundManager();
 
         FMOD_RESULT result;
@@ -40,7 +40,7 @@ void SoundManager::init()
         _instance->_listeners = std::vector<bool>(FMOD_MAX_LISTENERS, false);
 
         _instance->defaultChannelSetup();
-        vdk_debug::log( "Modulo de Sonido inicializado" );
+        vdk_debug::log(vdk_debug::getLoc(), "Modulo de Sonido inicializado" );
     }
 }
 
@@ -49,7 +49,7 @@ void SoundManager::close()
 
     if(_instance != nullptr)
     {
-        vdk_debug::log( "Cerrando Modulo de Sonido..." );
+        vdk_debug::log(vdk_debug::getLoc(), "Cerrando Modulo de Sonido..." );
         FMOD_RESULT result;
         result = _instance->_system->release();
 
@@ -62,7 +62,7 @@ void SoundManager::close()
 
             delete _instance;
             _instance = nullptr;
-            vdk_debug::log("Modulo de Sonido cerrado");
+            vdk_debug::log(vdk_debug::getLoc(), "Modulo de Sonido cerrado");
             
             throw e;
 
@@ -70,7 +70,7 @@ void SoundManager::close()
 
         delete _instance;
         _instance = nullptr;
-        vdk_debug::log( "Modulo de Sonido cerrado" );
+        vdk_debug::log(vdk_debug::getLoc(), "Modulo de Sonido cerrado" );
     }
 }
 
@@ -343,7 +343,7 @@ void SoundManager::defaultChannelSetup()
     _channelGroupList.push_back(sfx);
 
 #ifdef _DEBUG
-    vdk_debug::log(std::to_string(_channelGroupList.size()));
+    vdk_debug::log(vdk_debug::getLoc(), "{}", _channelGroupList.size());
 #endif // !_DEBUG
 }
 

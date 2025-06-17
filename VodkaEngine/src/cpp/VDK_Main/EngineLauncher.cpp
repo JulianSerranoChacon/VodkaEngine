@@ -17,10 +17,10 @@ namespace vdk_main {
         try
         {
             engineCore.initEngine();
-            vdk_debug::log("Engine Inicializado");
+            vdk_debug::log(vdk_debug::getLoc(), "Engine Inicializado");
 
             engineCore.loadGame();
-            vdk_debug::log("Juego Cargado");
+            vdk_debug::log(vdk_debug::getLoc(), "Juego Cargado");
 
             engineCore.runEngine();
 

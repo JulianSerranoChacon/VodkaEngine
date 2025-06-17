@@ -16,7 +16,7 @@ using namespace vdk_debug;
 
 void ChangeSceneTest::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
-	vdk_debug::log("Created changeSceneTest");
+	vdk_debug::log(vdk_debug::getLoc(), "Created changeSceneTest");
 
     GameObject* gameObj = getGameObject();
 
@@ -53,7 +53,7 @@ void ChangeSceneTest::awake()
 
         initialY = (myTr->getAbsolutePosition().getY());
 
-        vdk_debug::log(std::to_string(initialY));
+        vdk_debug::log(vdk_debug::getLoc(), "{}", std::to_string(initialY));
 
     }
 
@@ -62,7 +62,7 @@ void ChangeSceneTest::awake()
         auto tr = prefabGameObject->getComponent<Transform>();
 
         if (tr != nullptr) {
-            vdk_debug::log(std::to_string(tr->getAbsolutePosition().getY()));
+            vdk_debug::log(vdk_debug::getLoc(), "{}", std::to_string(tr->getAbsolutePosition().getY()));
 
 
            //GameObject* copy = instantiate(prefabGameObject);
@@ -71,7 +71,7 @@ void ChangeSceneTest::awake()
 
            //copyTr->setAbsolutePosition(vdk_Utils::Vektor3(-1, -1, -1));
 
-           vdk_debug::log(std::to_string(tr->getAbsolutePosition().getY()));
+           vdk_debug::log(vdk_debug::getLoc(), "{}", std::to_string(tr->getAbsolutePosition().getY()));
 
         }
 
@@ -101,7 +101,7 @@ void ChangeSceneTest::changeScene(const vdk_input::Action::ActionContext& contex
 {
     if (std::get<bool>(context.pressed)) {
 
-        vdk_debug::log("C pulsado");
+        vdk_debug::log(vdk_debug::getLoc(), "C pulsado");
 
         vdk_core::SceneManager::desactiveScene("SamuTest.lua");
         vdk_core::SceneManager::activeScene("AdrianTest.lua");

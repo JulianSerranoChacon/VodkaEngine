@@ -69,14 +69,14 @@ void PlayerMovement::update()
 
 void PlayerMovement::onDestroy()
 {
-    vdk_debug::log("PlayerMovement destroyed\n");
+    vdk_debug::log(vdk_debug::getLoc(), "PlayerMovement destroyed\n");
 }
 
 void PlayerMovement::onCollisionEnter(const vdk_physics::Collision* collision) 
 {
     //if (collision->other->getComponent<vdk_physics::Collider>().)
     int a = 0;
-    vdk_debug::log("PRUEBA");
+    vdk_debug::log(vdk_debug::getLoc(), "PRUEBA");
 }
 
 void PlayerMovement::onCollisionExit(const vdk_physics::Collision* collision) 

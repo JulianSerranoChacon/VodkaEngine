@@ -28,23 +28,23 @@ namespace vdk_Utils {
 
 		if (_instance == nullptr)
 		{
-			vdk_debug::log("Inicializando Time...");
+			log(getLoc(), "Inicializando Time...");
 
 			_instance = new Time();
 			_deltaTime = 0;
 			_fixedDeltaTime = 0;
 
-			vdk_debug::log("Time inicializado");
+			log(getLoc(), "Time inicializado");
 		}
 	}
 
 	void Time::close() {
-		vdk_debug::log("Cerrando Time...");
+		log(getLoc(), "Cerrando Time...");
 
 		delete _instance;
 		_instance = nullptr;
 
-		vdk_debug::log("Time cerrado");
+		log(getLoc(), "Time cerrado");
 	}
 
 	double Time::getDeltaTime() {

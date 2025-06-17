@@ -73,7 +73,7 @@ void vdk_physics::Collider::initSerializedFields(
 	
 	try
 	{
-		vdk_debug::log("Inicializando Campos de Collider");
+		vdk_debug::log(vdk_debug::getLoc(), "Inicializando Campos de Collider");
 
 
 		ShapeData shapeData;

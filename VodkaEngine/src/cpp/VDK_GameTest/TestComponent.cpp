@@ -11,7 +11,7 @@
 
 void TestComponent::initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map)
 {
-    vdk_debug::log("Se llama a initSerializedFiedls");
+    vdk_debug::log(vdk_debug::getLoc(), "Se llama a initSerializedFiedls");
 }
 
 void TestComponent::onEnable()
@@ -39,7 +39,7 @@ void TestComponent::testRaycast(const vdk_input::Action::ActionContext& context)
         vdk_physics::RaycastHitData* hit = new vdk_physics::RaycastHitData;
         if (vdk_physics::PhysicsManager::getInstance()->raycast(getGameObject()->getScene()->getName(), vdk_Utils::Vektor3(0, 10, 0), vdk_Utils::Vektor3(0, -5, 0), 100, hit))
         {
-            vdk_debug::log("Hit at: " + std::to_string(hit->distance));
+            vdk_debug::log(vdk_debug::getLoc(), "Hit at: {}", std::to_string(hit->distance));
         }
     }
 
@@ -49,5 +49,5 @@ void TestComponent::getAction(const vdk_input::Action::ActionContext& context)
 {
     auto s = std::get<vdk_input::Action::StickStatus>(context.stick);
 
-    vdk_debug::log(std::to_string(s.x)+ " "+ std::to_string(s.y));
+    vdk_debug::log(vdk_debug::getLoc(), "{} {}", std::to_string(s.x), std::to_string(s.y));
 }

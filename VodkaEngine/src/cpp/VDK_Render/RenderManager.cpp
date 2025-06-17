@@ -41,9 +41,9 @@ VDK_API void RenderManager::init()
 	{
 		try {
 
-			vdk_debug::log("Inicializando Modulo de Render...");
+			vdk_debug::log(vdk_debug::getLoc(), "Inicializando Modulo de Render...");
 			instance = new RenderManager();
-			vdk_debug::log("Modulo de Render inicializado");
+			vdk_debug::log(vdk_debug::getLoc(), "Modulo de Render inicializado");
 		}
 		catch (vdk_Utils::VdkException& e) {
 			throw;
@@ -56,10 +56,10 @@ VDK_API void RenderManager::close()
 	if (instance != nullptr)
 	{
 		instance->deleteOgreOverlay();
-		vdk_debug::log("cerrando Render Manager...");
+		vdk_debug::log(vdk_debug::getLoc(), "cerrando Render Manager...");
 		delete instance;
 		instance = nullptr;
-		vdk_debug::log("Render Manager cerrado");
+		vdk_debug::log(vdk_debug::getLoc(), "Render Manager cerrado");
 	}
 }
 

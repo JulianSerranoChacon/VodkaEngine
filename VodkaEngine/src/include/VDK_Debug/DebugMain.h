@@ -25,16 +25,6 @@ inline std::string consColor(int id)
 {
     return std::format("\033[{}m", id);
 }
-
-inline void log(const std::string &msg,
-         const std::source_location &location = std::source_location::current())
-{
-#ifdef _DEBUG
-    std::cout << consColor(94) << "[LOG]" << location.file_name() << " line(" << location.line()
-              << "): \n"
-              << consColor(0) << msg << "\n";
-#endif // _DEBUG
-}
  
 inline std::source_location getLoc(const std::source_location& location = std::source_location::current()){
 
@@ -43,13 +33,13 @@ inline std::source_location getLoc(const std::source_location& location = std::s
 }
 
 template <typename... Args>
-inline void testLog(const std::source_location& location,
+inline void log(const std::source_location& location,
         std::format_string<Args...> format_msg, Args&&... args) {
 
 #ifdef _DEBUG
     std::string msg = std::format(format_msg, std::forward<Args>(args)...);
 
-    std::cout << consColor(94) << "[TEST LOG]" << location.file_name() << " line(" << location.line()
+    std::cout << consColor(94) << "[LOG]" << location.file_name() << " line(" << location.line()
         << "): \n"
         << consColor(0) << msg << "\n";
 #endif // _DEBUG

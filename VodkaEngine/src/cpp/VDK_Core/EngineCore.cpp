@@ -208,16 +208,8 @@ void EngineCore::loadConfig()
     // Acceder a los valores leidos
 
 	#ifdef _DEBUG
-    log("gameDllNameDebug: " + _configData["gameDllNameDebug"] + "\nfirstSceneName: " +
-                   _configData["firstSceneName"] + "\nscenesPath: " + _configData["scenesPath"] +
-                   "\nprefabsPath: " + _configData["prefabsPath"]);
-
-	testLog(getLoc(), "gameDllNameDebug: {}\nfirstSceneName: {}\nscenesPath: {}\nprefabsPath: {}",
+	log(getLoc(), "gameDllNameDebug: {}\nfirstSceneName: {}\nscenesPath: {}\nprefabsPath: {}",
 		_configData["gameDllNameDebug"], _configData["firstSceneName"], _configData["scenesPath"], _configData["prefabsPath"]);
-	#else
-	log("gameDllNameRelease: " + _configData["gameDllNameRelease"] + "\nfirstSceneName: " +
-		_configData["firstSceneName"] + "\nscenesPath: " + _configData["scenesPath"] +
-		"\nprefabsPath: " + _configData["prefabsPath"]);
 	#endif
 }
 
@@ -429,15 +421,15 @@ void EngineCore::freeModules()
 
 void EngineCore::freeScenes()
 {
-	log("deleting scenes about to be activated...");
+	log(getLoc(), "deleting scenes about to be activated...");
 	for (auto& it : _toActiveScenes) 
 	{
 		auto e = it.second;
 
-		log("deleting scene" + e->_name.value());
+		log(getLoc(), "deleting scene {}", e->_name.value());
 		delete e;
 	}
-	log("deleting scenes about to be deactivated...");
+	log(getLoc(), "deleting scenes about to be deactivated...");
 	for (auto& it : _toDesactiveScenes)
 	{
 		auto e = it.second;
@@ -445,42 +437,42 @@ void EngineCore::freeScenes()
 		if (ae != _activeScenes.end())
 			_activeScenes.erase(ae);
 
-		log("deleting scene" + e->_name.value());
+		log(getLoc(), "deleting scene {}", e->_name.value());
 		delete e;
 	}
 
-    log("deleting loaded scenes...");
+    log(getLoc(), "deleting loaded scenes...");
     for (auto& e : _loadedScenes) {
 
-        log("deleting scene" + e.second->_name.value());
+        log(getLoc(), "deleting scene {}", e.second->_name.value());
         delete e.second; // Libera el objeto en memoria
     }
-    log("loaded scenes deleted\n");
+    log(getLoc(), "loaded scenes deleted\n");
 
 
-    log("deleting active scenes...");
+    log(getLoc(), "deleting active scenes...");
     for(auto &e : _activeScenes)
     {
-        log("deleting scene" + e.second->_name.value());
+        log(getLoc(), "deleting scene {}", e.second->_name.value());
         delete e.second; // Libera el objeto en memoria
     }
     _activeScenes.clear();
-    log("active scenes deleted\n");
+    log(getLoc(), "active scenes deleted\n");
 
 
-	log("deleting persistentScene...");
+	log(getLoc(), "deleting persistentScene...");
 	delete _persistentScene;
 	_persistentScene = nullptr;
-	log("persistent scene deleted \n");
+	log(getLoc(), "persistent scene deleted \n");
 
 
 
-	log("deleting prefabs...");
+	log(getLoc(), "deleting prefabs...");
 	if (Scene::getPrefabsScene()) {
 		delete Scene::getPrefabsScene();
 	}
 	Scene::setPrefabsScene(nullptr);
-	log("prefabs deleted \n");
+	log(getLoc(), "prefabs deleted \n");
 
 }
 
@@ -581,7 +573,7 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
             newScene = new Scene(*originalScene);
         }
 		auto t1 = std::chrono::high_resolution_clock::now();
-		log("Tiempo en copiar escena: " + std::to_string(std::chrono::duration<double>(t1 - t0).count()) + "s");
+		log(getLoc(), "Tiempo en copiar escena: {}s", std::to_string(std::chrono::duration<double>(t1 - t0).count()));
 
         //en cualquier caso, inicializamos los componentes e insertamos la escena 
 		
@@ -596,16 +588,16 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
         //llamar al awake/start/onEnable de todos los componentes de la escena
         awakeComponentsInScene(newScene);
 		auto t2 = std::chrono::high_resolution_clock::now();
-		log("Tiempo en awake: " + std::to_string(std::chrono::duration<double>(t2 - t1).count()) + "s");
+		log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
 
         startComponentsInScene(newScene);
 		auto t3 = std::chrono::high_resolution_clock::now();
-		log("Tiempo en start: " + std::to_string(std::chrono::duration<double>(t3 - t2).count()) + "s");
+		log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
 
         enableComponentsInScene(newScene);
 		auto t4 = std::chrono::high_resolution_clock::now();
-		log("Tiempo en onEnable: " + std::to_string(std::chrono::duration<double>(t4 - t3).count()) + "s");
-		log("Tiempo total activar escena: " + std::to_string(std::chrono::duration<double>(t4 - t0).count()) + "s");
+		log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
+		log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t4 - t0).count()));
 
     }
     else { // si la escena no estaba cargada 

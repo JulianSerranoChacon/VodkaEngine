@@ -81,7 +81,7 @@ void vdk_scene_loader::SceneCreator::setUIDs()
 
       
 
-        vdk_debug::log("asignacion de UIDs terminada");
+        vdk_debug::log(vdk_debug::getLoc(), "Asignacion de UIDs terminada");
     }
     catch (vdk_Utils::VdkException& e)
     {
@@ -154,7 +154,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 
     }
 
-    vdk_debug::log("Creacion sin problemas");
+    vdk_debug::log(vdk_debug::getLoc(), "Creacion sin problemas");
 }
 
 void vdk_scene_loader::SceneCreator::componetsInitialitation()
@@ -171,7 +171,7 @@ void vdk_scene_loader::SceneCreator::componetsInitialitation()
             _currentScene->initComponent(initMap,compPtr);
         }
 
-        vdk_debug::log("inicializacion sin problemas");
+        vdk_debug::log(vdk_debug::getLoc(), "inicializacion sin problemas");
     }
     catch (vdk_Utils::VdkException& e)
     {

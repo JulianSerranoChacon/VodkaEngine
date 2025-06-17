@@ -129,7 +129,7 @@ void vdk_physics::RigidBody::initSerializedFields(
 {
 	try
 	{
-		vdk_debug::log("Inicializando Campos de RigidBody");
+		vdk_debug::log(vdk_debug::getLoc(), "Inicializando Campos de RigidBody");
 
 		mass = getValue<float>(map, "mass");
 
