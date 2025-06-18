@@ -1,39 +1,53 @@
 @echo off
 
-: Llamar a vswhere.exe para sacar la ubicacion de instalacion de Visual Studio 2022
-if exist "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" (
-    for /f "usebackq tokens=*" %%i in (`"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set InstallDir=%%i
-) else (
-    echo "Error: vswhere.exe not found."
-    exit /b 1
-)
+:: Limpiar log anterior
+if exist compilacion_release.log del compilacion_release.log
+
+echo Iniciando proceso de compilacion Release...
+echo Iniciando proceso de compilacion Release... >> compilacion_release.log
+echo %date% %time%
+echo %date% %time% >> compilacion_release.log
 
 set BUILD_DIR=%~dp0\..\build
 set LIB_DIR=%~dp0\..\lib
 
 if not exist "%BUILD_DIR%" (
+    echo Creando directorio build: %BUILD_DIR%
+    echo Creando directorio build: %BUILD_DIR% >> compilacion_release.log
     mkdir "%BUILD_DIR%"
 )
 
 if not exist "%LIB_DIR%" (
+    echo Creando directorio lib: %LIB_DIR%
+    echo Creando directorio lib: %LIB_DIR% >> compilacion_release.log
     mkdir "%LIB_DIR%"
 )
 
-:: La ubicacion de la developer cmd de visual studio
-set VsDevCmd="%InstallDir%\Common7\Tools\VsDevCmd.bat"
+:: Llamar a todos los .bat con redirección de salida
+echo Ejecutando AutoCompileLua.bat...
+echo Ejecutando AutoCompileLua.bat... >> compilacion_release.log
+call AutoCompileLua.bat Release x64 >> compilacion_release.log 2>&1
 
-:: (en caso de no encontrarla deberiamos saltar un error diciendo que ejecutes el .bat con ventana developer)
-:: y cuando detecte que se ejecuta desde developer funcione pero eso lo añadiremos en un futuro
+echo Ejecutando AutoCompileSDL.bat...
+echo Ejecutando AutoCompileSDL.bat... >> compilacion_release.log
+call AutoCompileSDL.bat Release x64 >> compilacion_release.log 2>&1
 
-:: Llamamos a todos los .bat
-(
-start cmd /c "call %VsDevCmd% && AutoCompileLua.bat Release x64"
-start cmd /c "call %VsDevCmd% && AutoCompileSDL.bat Release x64"
-start cmd /c "call %VsDevCmd% && AutoCompileOgre.bat Release x64"
-start cmd /c "call %VsDevCmd% && call AutoCompilePhysx.bat Release"
-start cmd /c "call %VsDevCmd% && call AutoCompileSonido.bat Release x64"
-) | set /P "="
+echo Ejecutando AutoCompileOgre.bat...
+echo Ejecutando AutoCompileOgre.bat... >> compilacion_release.log
+call AutoCompileOgre.bat Release x64 >> compilacion_release.log 2>&1
 
-echo fin de la compilacion de dependencias
+echo Ejecutando AutoCompilePhysx.bat...
+echo Ejecutando AutoCompilePhysx.bat... >> compilacion_release.log
+call AutoCompilePhysx.bat Release >> compilacion_release.log 2>&1
 
-type NUL > ReleaseCompiled.txt
+echo Ejecutando AutoCompileSonido.bat...
+echo Ejecutando AutoCompileSonido.bat... >> compilacion_release.log
+call AutoCompileSonido.bat Release x64 >> compilacion_release.log 2>&1
+
+echo fin de la compilacion de dependencias Release
+echo fin de la compilacion de dependencias Release >> compilacion_release.log
+echo %date% %time%
+echo %date% %time% >> compilacion_release.log
+
+echo Proceso de compilacion Release completado. Revisa compilacion_release.log para ver los detalles.
+echo Proceso de compilacion Release completado. Revisa compilacion_release.log para ver los detalles. >> compilacion_release.log
