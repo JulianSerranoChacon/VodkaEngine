@@ -89,6 +89,23 @@ public:
 
     }
 
+    /**
+    * @brief quita del registro la constructora y destructora del componente
+    */
+    template <typename T>
+    void unregisterComponent() {
+
+        //verificar que el tipo hereda de component
+        static_assert(std::is_base_of<Component, T>::value,
+            "T debe heredar de Component");
+
+
+        constructorMap.erase(typeid(T).name());
+        destructorMap.erase(typeid(T).name());
+
+    }
+
+
     //crea un componente a partir de un string
     inline Component* createComponent(const std::string& typeName) {
         auto it = constructorMap.find(typeName);

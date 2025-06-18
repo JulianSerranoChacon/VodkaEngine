@@ -179,6 +179,19 @@ void EngineCore::registerEngineComponents()
 	vdk_basic_components::registerEngineComponents();
 }
 
+void EngineCore::unregisterEngineComponents()
+{
+	vdk_basic_components::unregisterEngineComponents();
+}
+
+void EngineCore::unregisterProjectComponents()
+{
+	auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(_hModule, "unregisterComponents"));
+
+	// No hace falta hacer comprobacion de la existencia de "unregisterComponents", pues esta se hizo en loadDll()
+	miFuncion();
+}
+
 void EngineCore::loadConfig()
 {
 	std::ifstream file( CONFIG_FILE );
@@ -230,7 +243,9 @@ void EngineCore::loadDll()
 
 	auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress( _hModule, "registerComponents" ));
 
-	if (!miFuncion)
+	auto miFuncion2 = reinterpret_cast<void (*)()>(GetProcAddress(_hModule, "unregisterComponents"));
+
+	if (!miFuncion || !miFuncion2)
 	{
 		std::string error2 = "Error al obtener la funcion. Codigo: " + std::to_string( GetLastError() );
 		FreeLibrary( _hModule );
@@ -392,6 +407,12 @@ void EngineCore::runMainLoop()
 
 void EngineCore::freeComponentFactory()
 {
+	// se quita el registro de los componentes del ju
+	unregisterProjectComponents();
+
+	// se quita el registro de los componentes del motor
+	unregisterEngineComponents();
+
 	// borrar el singleton de ComponentFactory
 	// IMPORTANTE: debe hacerse antes de liberar la dll
 	vdk_EC::ComponentFactory::close();

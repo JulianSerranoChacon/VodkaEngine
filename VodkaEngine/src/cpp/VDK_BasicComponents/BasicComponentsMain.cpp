@@ -44,5 +44,30 @@ namespace vdk_basic_components
         vdk_EC::ComponentFactory::getInstance()->registerComponent<vdk_basic_components::TextComponent>();
         
     }
+    void unregisterEngineComponents()
+    {
+        //componentes de EC
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_EC::Transform>();
+
+        //componentes de render
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_basic_components::RenderObject>();
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_basic_components::CameraComponent>();
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_basic_components::LightComponent>();
+
+        //componentes de sonido
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_basic_components::SoundEmitter>();
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_basic_components::AudioListener>();
+
+        //componentes de fisica
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_physics::Collider>();
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_physics::RigidBody>();
+
+        //componentes de UI
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_basic_components::ImageComponent>();
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_basic_components::ButtonComponent>();
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_basic_components::SliderComponent>();
+        vdk_EC::ComponentFactory::getInstance()->unregisterComponent<vdk_basic_components::TextComponent>();
+
+    }
 }
 

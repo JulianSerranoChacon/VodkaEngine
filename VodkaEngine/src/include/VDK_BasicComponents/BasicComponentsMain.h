@@ -20,6 +20,11 @@ namespace vdk_basic_components {
     * @brief esta funcion se encarga de registrar todos los componentes basicos del motor
     */
     VDK_API void registerEngineComponents();
+
+    /**
+    * @brief esta funcion se encarga de quitar el registro de todos los componentes basicos del motor
+    */
+    VDK_API void unregisterEngineComponents();
 }
 
 

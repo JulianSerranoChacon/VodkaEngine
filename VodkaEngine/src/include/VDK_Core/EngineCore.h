@@ -109,6 +109,12 @@ private:
 	//registra los modulos del motor a la factoria
 	void registerEngineComponents();
 
+	//quita el registro de los modulos del motor a la factoria
+	void unregisterEngineComponents();
+
+	//quita el registro de los modulos del proyecto a la factoria
+	void unregisterProjectComponents();
+
 	//cargar la configuracion del fichero .cfg (nombre dllJuego, escena inicial...)
 	void loadConfig();
 
