@@ -25,6 +25,6 @@ var classvdk__input_1_1InputManager =
     [ "unbindActionToFunc", "da/d0a/classvdk__input_1_1InputManager.html#aadedd535e630e6281c11376ffbc6dbd2", null ],
     [ "unbindFunctionToWindowsFocusGained", "da/d0a/classvdk__input_1_1InputManager.html#a7405543dae7bbeb6582b4c6e17870b25", null ],
     [ "unbindFunctionToWindowsFocusLost", "da/d0a/classvdk__input_1_1InputManager.html#ae333ca493040e35fed50fa51b4ddde2f", null ],
-    [ "unbindKeyAxis", "da/d0a/classvdk__input_1_1InputManager.html#a5ecc4f3bda5466d0aba98e6e0ec37c66", null ],
+    [ "unbindKeyAxis", "da/d0a/classvdk__input_1_1InputManager.html#a2490147f73c521cfdd8bc34b071e2d01", null ],
     [ "unregisterWindowFocusEvents", "da/d0a/classvdk__input_1_1InputManager.html#a364b1825e120f67b41eab968a842896b", null ]
 ];
