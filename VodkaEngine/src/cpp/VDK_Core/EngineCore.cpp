@@ -161,6 +161,9 @@ void EngineCore::initModules()
 		
 		// INIT TIME
 		vdk_Utils::Time::init();
+
+		// INIT SCENE MANAGER
+		vdk_core::SceneManager::init();
 	}
 	catch (vdk_Utils::VdkException& e)
 	{

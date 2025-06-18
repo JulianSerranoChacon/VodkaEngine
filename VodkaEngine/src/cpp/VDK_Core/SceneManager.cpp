@@ -3,6 +3,7 @@
 
 namespace vdk_core {
 
+SceneManager* SceneManager::_instance = nullptr;
 
 //inicializacion de la instancia del engine core, lo inicializamos en nullptr
 EngineCore* SceneManager::_engineCore = nullptr;
@@ -19,6 +20,19 @@ void SceneManager::setEngineCore(EngineCore* engineCore)
 
 #pragma region metodos carga y descarga de escenas
 
+
+VDK_API SceneManager* SceneManager::getInstance()
+{
+	return _instance;
+}
+
+VDK_API void SceneManager::init()
+{
+	if (_instance == nullptr)
+	{
+		_instance = new SceneManager();
+	}
+}
 
 void SceneManager::loadScene(const std::string& sceneName)
 {

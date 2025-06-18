@@ -30,7 +30,14 @@ class EngineCore;
 VDK_API class SceneManager {
 
 public:
+	/**
+	 * @brief Devuelve la instancia del singleton, si no hay, devuelve nullptr
+	 * @return Instancia de singeltone, si no hay, devuelve nullptr
+	 */
+	VDK_API static SceneManager* getInstance();
 
+	
+	VDK_API static void init();
 #pragma region Metodos carga y descarga de escenas
 
 	/**
@@ -126,6 +133,7 @@ public:
 
 private:
 
+	static SceneManager* _instance;
 
 	static void setEngineCore(EngineCore* engineCore);
 	
