@@ -134,6 +134,8 @@ public:
     VDK_API void unbindActionToFunc(const std::string &name,
                                     const vdk_input::Action::ActionCall &func, void* ins);
 
+    VDK_API void unbindAction(const std::string& name);
+
     /**
      * @brief Determina y enlaza las teclas que se usaran para procesar el teclado como si fuera un
      * joystick2D
@@ -145,6 +147,13 @@ public:
      */
     VDK_API void setKeyAxis(const std::string & name,SDL_Scancode up, SDL_Scancode down,
                                                SDL_Scancode left, SDL_Scancode right);
+    
+    /**
+     * @brief Desregistra los eventos de keyaxis
+     */
+    VDK_API void unbindKeyAxis(const std::string& name, SDL_Scancode up, SDL_Scancode down, 
+                                               SDL_Scancode left,SDL_Scancode right));
+    
     /**
      * @brief Devuelve la altura de la ventana
      * @return Altura de la ventana
@@ -191,18 +200,18 @@ public:
      * 
      * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter 
      */
-    VDK_API void bindFunctionToWindowsFocusGained(std::string funcName, std::function<void()> func);
+    VDK_API void bindFunctionToWindowsFocusGained(const std::string& funcName, std::function<void()> func);
 
-    VDK_API void unbindFunctionToWindowsFocusGained(std::string funcName);
+    VDK_API void unbindFunctionToWindowsFocusGained(const std::string& funcName);
 
     /**
     * @brief Vincula unas funcion void() para ejecutarse al perder el foco de la ventana de juego
     *
     * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter
     */
-    VDK_API void bindFunctionToWindowsFocusLost(std::string funcName, std::function<void()> func);
+    VDK_API void bindFunctionToWindowsFocusLost(const std::string& funcName, std::function<void()> func);
 
-    VDK_API void unbindFunctionToWindowsFocusLost(std::string funcName);
+    VDK_API void unbindFunctionToWindowsFocusLost(const std::string& funcName);
 
     /**
      * @brief Indica si la ventana tiene el foco
@@ -217,6 +226,9 @@ public:
      */
     VDK_API inline void unregisterWindowFocusEvents() { _focusGainedEvent.clear(); _focusLostEvent.clear(); };
 
+    VDK_API void addUIAction();
+
+    VDK_API void removeUIAction();
 private:
 
 
@@ -253,7 +265,7 @@ private:
      */
     VDK_API Action *getAction(const std::string &name);
 
-    void addUIAction();
+
 
     InputManager() = default;
     ~InputManager() = default;

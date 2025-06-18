@@ -24,6 +24,16 @@ void vdk_input::ActionMap::bindAction(SDL_Scancode key, Action &action)
     (*it).second.insert(ref.first);
 }
 
+void vdk_input::ActionMap::unbindAction(SDL_Scancode key, Action& action) {
+    auto ref = getAction(action._actionName);
+    if (ref != nullptr)
+    {
+        auto it = _keyboard.find(key);
+        if (it != _keyboard.end())
+            _keyboard.erase(it);
+    }   
+}
+
 void vdk_input::ActionMap::bindAction(SDL_GameControllerButton button, Action &action)
 {
     auto ref = addAction(std::move(action));
@@ -38,6 +48,17 @@ void vdk_input::ActionMap::bindAction(SDL_GameControllerButton button, Action &a
     (*it).second.insert(ref.first);
 
 }
+
+void vdk_input::ActionMap::unbindAction(SDL_GameControllerButton button, Action& action) {
+    auto ref = getAction(action._actionName);
+    if (ref != nullptr)
+    {
+        auto it = _gamepadButtons.find(button);
+        if (it != _gamepadButtons.end())
+            _gamepadButtons.erase(it);
+    }
+}
+
 
 void vdk_input::ActionMap::bindAction(uint8_t button, Action &action)
 {
@@ -54,6 +75,17 @@ void vdk_input::ActionMap::bindAction(uint8_t button, Action &action)
     (*it).second.insert(ref.first);
 }
 
+void vdk_input::ActionMap::unbindAction(uint8_t button, Action& action) {
+    auto ref = getAction(action._actionName);
+    if (ref != nullptr)
+    {
+        auto it = _mouseButtons.find(button);
+        if (it != _mouseButtons.end())
+            _mouseButtons.erase(it);
+    }
+}
+
+
 void vdk_input::ActionMap::bindAction(SDL_GameControllerAxis axis, Action &action)
 {
     // anyade la accion a la lista de acciones
@@ -69,6 +101,17 @@ void vdk_input::ActionMap::bindAction(SDL_GameControllerAxis axis, Action &actio
     (*it).second.insert(ref.first);
 }
 
+void vdk_input::ActionMap::unbindAction(SDL_GameControllerAxis axis, Action& action) {
+    auto ref = getAction(action._actionName);
+    if (ref != nullptr)
+    {
+        auto it = _gamepadAxis.find(axis);
+        if (it != _gamepadAxis.end())
+            _gamepadAxis.erase(it);
+    }
+}
+
+
 void vdk_input::ActionMap::bindAction(Action &action)
 {
     // anyade la accion a la lista de acciones
@@ -76,7 +119,7 @@ void vdk_input::ActionMap::bindAction(Action &action)
     _mouseMotion.insert(ref.first);
 }
 
-void vdk_input::ActionMap::removeAction(const std::string &name)
+void vdk_input::ActionMap::unbindAction(const std::string &name)
 {
     if(_actionList.count(name)>0)
     {

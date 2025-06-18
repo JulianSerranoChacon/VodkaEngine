@@ -83,6 +83,11 @@ void vdk_input::Action::unsuscribe( ActionCall call, void* ins ) {
     }
 }
 
+VDK_API void vdk_input::Action::unsuscribeAll() {
+    
+    _suscribedFunctions.clear();
+}
+
 VDK_API void vdk_input::Action::setKeyAxis(SDL_Scancode up, SDL_Scancode down, SDL_Scancode left,
                                            SDL_Scancode right)
 {

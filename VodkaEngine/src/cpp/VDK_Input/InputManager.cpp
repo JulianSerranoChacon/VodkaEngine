@@ -52,6 +52,9 @@ void vdk_input::InputManager::close()
     if(_instance != nullptr)
     {
         vdk_debug::log(vdk_debug::getLoc(), "Cerrando Modulo de Input..." );
+
+        getInstance()->removeUIAction();
+
         getInstance()->_currentWindow = nullptr;
         if(getInstance()->_gamePad != nullptr)
         {
@@ -161,10 +164,15 @@ vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
     }
 }
 
-void vdk_input::InputManager::addUIAction()
+VDK_API void vdk_input::InputManager::addUIAction()
 {
     addAction(vdk_input::Action::eActionType::BUTTON, "UIMouseButton");
     bindAction(SDL_BUTTON_LEFT, "UIMouseButton");
+}
+
+VDK_API void vdk_input::InputManager::removeUIAction() 
+{
+    unbindAction("UIMouseButton");
 }
 
 VDK_API void vdk_input::InputManager::lockMouse(bool lock)
@@ -174,23 +182,23 @@ VDK_API void vdk_input::InputManager::lockMouse(bool lock)
     SDL_SetRelativeMouseMode(_mouseLocked ? SDL_TRUE : SDL_FALSE);
 }
 
-VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusGained(std::string funcName, std::function<void()> func)
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusGained(const std::string& funcName, std::function<void()> func)
 {
     _focusGainedEvent.emplace(funcName, func);
 }
 
-VDK_API void vdk_input::InputManager::unbindFunctionToWindowsFocusGained(std::string funcName) 
+VDK_API void vdk_input::InputManager::unbindFunctionToWindowsFocusGained(const std::string& funcName) 
 {
     if (_focusGainedEvent.find(funcName) != _focusGainedEvent.end())
         _focusGainedEvent.erase(funcName);
 }
 
-VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusLost(std::string funcName, std::function<void()> func)
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusLost(const std::string& funcName, std::function<void()> func)
 {
     _focusLostEvent.emplace(funcName, func);
 }
 
-VDK_API void vdk_input::InputManager::unbindFunctionToWindowsFocusLost(std::string funcName) 
+VDK_API void vdk_input::InputManager::unbindFunctionToWindowsFocusLost(const std::string& funcName) 
 {
     if (_focusLostEvent.find(funcName) != _focusLostEvent.end())
         _focusLostEvent.erase(funcName);
@@ -285,6 +293,19 @@ VDK_API void vdk_input::InputManager::unbindActionToFunc(const std::string &name
     }
 }
 
+VDK_API void vdk_input::InputManager::unbindAction(const std::string& name) {
+    vdk_input::Action* act = getAction(name);
+    if (act != nullptr)
+    {
+        act->unsuscribeAll();
+        _actionMap.unbindAction(name);
+    }
+    else
+    {
+        vdk_debug::warning(vdk_debug::getLoc(), "Accion no encontrada no nay nada que desvincular");
+    }
+}
+
 VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Scancode up,
                                                  SDL_Scancode down, SDL_Scancode left,
                                                  SDL_Scancode right)
@@ -299,6 +320,26 @@ VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Sc
         _actionMap.bindAction(left,*act);
         _actionMap.bindAction(right,*act);
     } else
+    {
+        vdk_debug::warning(vdk_debug::getLoc(), "Accion no encontrada no nay nada que desvincular");
+    }
+}
+
+VDK_API void vdk_input::InputManager::unbindKeyAxis(const std::string& name, SDL_Scancode up,
+    SDL_Scancode down, SDL_Scancode left,
+    SDL_Scancode right) {
+    vdk_input::Action* act = getAction(name);
+
+    if (act != nullptr)
+    {
+        _actionMap.unbindAction(up, *act);
+        _actionMap.unbindAction(down, *act);
+        _actionMap.unbindAction(left, *act);
+        _actionMap.unbindAction(right, *act);
+
+        unbindAction(name);
+    }
+    else
     {
         vdk_debug::warning(vdk_debug::getLoc(), "Accion no encontrada no nay nada que desvincular");
     }

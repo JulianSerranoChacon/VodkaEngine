@@ -72,11 +72,21 @@ public:
     void bindAction(SDL_Scancode key, Action &action);
 
     /**
+     * @brief desenlaza una tecla SDL a una accion
+     */
+    void unbindAction(SDL_Scancode key, Action &action);
+
+    /**
      * @brief enlaza un boton con la accion inidcada (emplear constructora de movimiento)
      * @param button SDL_GameControllerButton que llamara al evento
      * @param action accion a vincular
      */
     void bindAction(SDL_GameControllerButton button, Action &action);
+
+    /**
+     * @brief desenlaza una tecla SDL_GAMECONTROLLER a una accion
+     */
+    void unbindAction(SDL_GameControllerButton button, Action &action);
 
     /**
      * @brief enlaza un boton del raton con la accion indicada (emplear constructora de movimiento)
@@ -86,11 +96,20 @@ public:
     void bindAction(uint8_t button, Action &action);
 
     /**
+     * @brief desenlaza un boton del ratón a una accion
+     */
+    void unbindAction(uint8_t button, Action& action);
+    /**
      * @brief enlaza un eje del mando con la accion indicada (emplear constructora de movimiento)
      * @param axis identificador de los ejes disponobles en el mando
      * @param action accion a vincular
      */
     void bindAction(SDL_GameControllerAxis axis, Action &action);
+
+    /**
+     * @brief desenlaza un SDL_GameControllerAxis a una accion
+     */
+    void unbindAction(SDL_GameControllerAxis axis, Action& action);
 
     /**
      * @brief enlaza la accion indicada con el movimiento del raton (emplear constructora de
@@ -103,7 +122,7 @@ public:
      * @brief elimina la accion indicada por name del mapa de acciones
      * @param name nombre de la accion
      */
-    void removeAction(const std::string &name);
+    void unbindAction(const std::string &name);
 
     /**
      * @brief recibe el evento de SDL y procesa la informacion
