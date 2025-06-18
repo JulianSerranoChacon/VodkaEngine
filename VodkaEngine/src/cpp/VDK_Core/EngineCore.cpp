@@ -164,6 +164,8 @@ void EngineCore::initModules()
 
 		// INIT SCENE MANAGER
 		vdk_core::SceneManager::init();
+
+		_sceneManager = vdk_core::SceneManager::getInstance();
 	}
 	catch (vdk_Utils::VdkException& e)
 	{
@@ -261,7 +263,8 @@ void EngineCore::loadFirstScene()
 {
 	try {
 		//asignar el engine core al scene manager
-		SceneManager::setEngineCore(this);
+		_sceneManager->setEngineCore(this);
+		//SceneManager::setEngineCore(this);
 
 
 		//creamos la escena _persistentScene

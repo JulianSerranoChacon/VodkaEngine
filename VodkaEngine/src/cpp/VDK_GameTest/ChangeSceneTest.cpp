@@ -103,11 +103,11 @@ void ChangeSceneTest::changeScene(const vdk_input::Action::ActionContext& contex
 
         vdk_debug::log(vdk_debug::getLoc(), "C pulsado");
 
-        vdk_core::SceneManager::desactiveScene("SamuTest.lua");
-        vdk_core::SceneManager::activeScene("AdrianTest.lua");
+        vdk_core::SceneManager::getInstance()->desactiveScene("SamuTest.lua");
+        vdk_core::SceneManager::getInstance()->activeScene("AdrianTest.lua");
 
 
-        vdk_core::SceneManager::changeGameObjectScene(getGameObject());
+        vdk_core::SceneManager::getInstance()->changeGameObjectScene(getGameObject());
         changedScene = true;
 
     }
