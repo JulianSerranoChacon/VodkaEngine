@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"de/d0b/classPlayerMovement.html#a288be8465af3056cc42a3500c66dd6ce":[6,0,13,2],
+"de/d0b/classPlayerMovement.html#a2992e4007d8d98088d435881998a51b6":[6,0,13,8],
 "de/d0b/classPlayerMovement.html#a358b714fc9cff2461bd5a58bb04c44cb":[6,0,13,3],
 "de/d0b/classPlayerMovement.html#a44137bb65de2396875934e48a6ee5099":[6,0,13,9],
 "de/d0b/classPlayerMovement.html#a576175f76e03f3500424c9cf5e319bf4":[6,0,13,0],
@@ -99,8 +101,8 @@ var NAVTREEINDEX3 =
 "df/dd6/classvdk__basic__components_1_1RenderObject.html#aee7be93617a6078496df31830d454990":[6,0,0,8,8],
 "df/dd6/classvdk__basic__components_1_1RenderObject.html#af041e206014834233cfef8eaa793530b":[6,0,0,8,9],
 "df/dd6/classvdk__basic__components_1_1RenderObject.html#aff16a4e7803b4bef6cc2c78cd0ac9cfd":[6,0,0,8,2],
-"functions.html":[6,2,0,0],
 "functions.html":[6,2,0],
+"functions.html":[6,2,0,0],
 "functions_b.html":[6,2,0,1],
 "functions_c.html":[6,2,0,2],
 "functions_d.html":[6,2,0,3],

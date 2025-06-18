@@ -7,9 +7,8 @@ var classvdk__input_1_1InputManager =
     [ "bindAction", "da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271", null ],
     [ "bindAction", "da/d0a/classvdk__input_1_1InputManager.html#aa0ffda62001a5f9b18a9ba988b5a08fb", null ],
     [ "bindActionToFunc", "da/d0a/classvdk__input_1_1InputManager.html#a4f92f40e4e3fbd39b1d0a79210a7bde3", null ],
-    [ "bindFunctionToWindowsFocusGained", "da/d0a/classvdk__input_1_1InputManager.html#a58f24e403bf7a60a4086eb78d28896d8", null ],
-    [ "bindFunctionToWindowsFocusLost", "da/d0a/classvdk__input_1_1InputManager.html#adfa3583f4f7f9f7f9847ccbed87d4d90", null ],
-    [ "clearWindowEvents", "da/d0a/classvdk__input_1_1InputManager.html#a1911bc02f04fc5a064aa503d0cf6984a", null ],
+    [ "bindFunctionToWindowsFocusGained", "da/d0a/classvdk__input_1_1InputManager.html#a84acf685dab7def018c0dea94b62f8f1", null ],
+    [ "bindFunctionToWindowsFocusLost", "da/d0a/classvdk__input_1_1InputManager.html#aa8376e012c167d3e9886a7b39d55e8ed", null ],
     [ "getInstance", "da/d0a/classvdk__input_1_1InputManager.html#aaca81bb89a566c857472822060188ae2", null ],
     [ "getMouseSense", "da/d0a/classvdk__input_1_1InputManager.html#af729c61c6ccf0df14a2feb87ba8ebdbb", null ],
     [ "getQuit", "da/d0a/classvdk__input_1_1InputManager.html#a09c6333fd293240b2a7b6d556c4e1d7a", null ],
@@ -20,5 +19,8 @@ var classvdk__input_1_1InputManager =
     [ "lockMouse", "da/d0a/classvdk__input_1_1InputManager.html#ac01c591abb73a9d768cb412e88c689e1", null ],
     [ "setKeyAxis", "da/d0a/classvdk__input_1_1InputManager.html#acc24738c9a4ae2036813e213430266c8", null ],
     [ "setMouseSense", "da/d0a/classvdk__input_1_1InputManager.html#aa6dce611f65cc12413b3110718e83345", null ],
-    [ "unbindActionToFunc", "da/d0a/classvdk__input_1_1InputManager.html#aadedd535e630e6281c11376ffbc6dbd2", null ]
+    [ "unbindActionToFunc", "da/d0a/classvdk__input_1_1InputManager.html#aadedd535e630e6281c11376ffbc6dbd2", null ],
+    [ "unbindFunctionToWindowsFocusGained", "da/d0a/classvdk__input_1_1InputManager.html#a92619a3b77b73438019a412cddb3998a", null ],
+    [ "unbindFunctionToWindowsFocusLost", "da/d0a/classvdk__input_1_1InputManager.html#a509a8361982caa1d0043207bfc563707", null ],
+    [ "unregisterWindowFocusEvents", "da/d0a/classvdk__input_1_1InputManager.html#a364b1825e120f67b41eab968a842896b", null ]
 ];
