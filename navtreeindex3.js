@@ -1,5 +1,9 @@
 var NAVTREEINDEX3 =
 {
+"dd/d7b/classvdk__render_1_1RenderManager.html#af6ced5290693f1a6569b6d4dd9c6a382":[6,0,6,0,9],
+"dd/d7f/structvdk__basic__components_1_1RectLightParams.html":[6,0,0,7],
+"dd/d7f/structvdk__basic__components_1_1RectLightParams.html#a48083b65ac9a863566dc3e3fff09a5b4":[6,0,0,7,0],
+"dd/d7f/structvdk__basic__components_1_1RectLightParams.html#ae426f00e82704fa09578f5446e22d915":[6,0,0,7,1],
 "dd/dbc/classvdk__main_1_1EngineLauncher.html":[6,0,4,0],
 "dd/dbc/classvdk__main_1_1EngineLauncher.html#a120f345d18e86204618ad929e96bd1d6":[6,0,4,0,0],
 "dd/dbc/classvdk__main_1_1EngineLauncher.html#a974ac0d1281379a78023ff4b1243ae71":[6,0,4,0,2],
