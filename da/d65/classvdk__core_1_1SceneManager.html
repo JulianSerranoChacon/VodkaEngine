@@ -105,6 +105,11 @@ $(document).ready(function(){initNavTree('da/d65/classvdk__core_1_1SceneManager.
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Métodos públicos estáticos</h2></td></tr>
+<tr class="memitem:a003fd6ef2a8934ab86dd54dfa3804fb3"><td class="memItemLeft" align="right" valign="top">static VDK_API <a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html">SceneManager</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a003fd6ef2a8934ab86dd54dfa3804fb3">getInstance</a> ()</td></tr>
+<tr class="memdesc:a003fd6ef2a8934ab86dd54dfa3804fb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve la instancia del singleton, si no hay, devuelve nullptr.  <br /></td></tr>
+<tr class="separator:a003fd6ef2a8934ab86dd54dfa3804fb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a071fb4caceada334524a99cb0c6462"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a2a071fb4caceada334524a99cb0c6462">init</a> ()</td></tr>
+<tr class="separator:a2a071fb4caceada334524a99cb0c6462"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad7a8ddc5b254280821b00fcf96f71e74"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#ad7a8ddc5b254280821b00fcf96f71e74">loadScene</a> (const std::string &amp;sceneName)</td></tr>
 <tr class="memdesc:ad7a8ddc5b254280821b00fcf96f71e74"><td class="mdescLeft">&#160;</td><td class="mdescRight">carga la escena en memoria, sin activarla ni lanzarla a ejecucion  <br /></td></tr>
 <tr class="separator:ad7a8ddc5b254280821b00fcf96f71e74"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -232,6 +237,59 @@ Métodos públicos estáticos</h2></td></tr>
 <p>si la escena estaba activa, la desactiva y la elimina </p>
 <p>Solo desactiva la escena, si estaba activada (ejecutando su update) previamente y no estaba marcada para ser reiniciada, no tiene en cuenta escenas que vayan a ser activadas</p>
 <p>Si la escena figuraba como cargada, no la descarga, solo se encarga de la escena que estaba ejecutandose Tanto la desactivacion como la destruccion ocurren al final del frame </p>
+
+</div>
+</div>
+<a id="a003fd6ef2a8934ab86dd54dfa3804fb3" name="a003fd6ef2a8934ab86dd54dfa3804fb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a003fd6ef2a8934ab86dd54dfa3804fb3">&#9670;&#160;</a></span>getInstance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API <a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html">SceneManager</a> * getInstance </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Devuelve la instancia del singleton, si no hay, devuelve nullptr. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Instancia de singeltone, si no hay, devuelve nullptr </dd></dl>
+
+</div>
+</div>
+<a id="a2a071fb4caceada334524a99cb0c6462" name="a2a071fb4caceada334524a99cb0c6462"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a071fb4caceada334524a99cb0c6462">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">VDK_API void init </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
