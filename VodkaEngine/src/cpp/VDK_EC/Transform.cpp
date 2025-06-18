@@ -166,11 +166,11 @@ void Transform::addChild(GameObject *g)
         }
         else
         {
-            vdk_debug::warning("Transform::addChild, the transform in this object is not valid. Check wheater it exists, is already a child, or is trying to adopt itself");
+            vdk_debug::warning(vdk_debug::getLoc(), "Transform::addChild, the transform in this object is not valid. Check wheater it exists, is already a child, or is trying to adopt itself");
         }
     }
     else
-		vdk_debug::warning("Transform::addChild, Trying to add a null gameobject as child");
+		vdk_debug::warning(vdk_debug::getLoc(), "Transform::addChild, Trying to add a null gameobject as child");
 }
 
   bool Transform::derregisterChild(GameObject *g)

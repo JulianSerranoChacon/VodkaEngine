@@ -341,7 +341,7 @@ VDK_API physx::PxShape* vdk_physics::PhysicsManager::createShape( const ShapeDat
 		shape->setQueryFilterData( queryFilterData );
 	}
 	else {
-		vdk_debug::warning( "No se pudo crear la shape correspondiente" );
+		vdk_debug::warning(vdk_debug::getLoc(), "No se pudo crear la shape correspondiente" );
 		return nullptr;
 	}
 
@@ -413,7 +413,7 @@ VDK_API void vdk_physics::PhysicsManager::addActorToScene(const SceneId& id,phys
 		}
 	}
 	catch (std::out_of_range e) {
-		vdk_debug::warning("La escena " + id.value() + " no se encuentra en la lista de escenas fisicas");
+		vdk_debug::warning(vdk_debug::getLoc(), "La escena {} no se encuentra en la lista de escenas fisicas", id.value());
 	}
 }
 

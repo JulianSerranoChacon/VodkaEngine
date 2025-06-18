@@ -123,9 +123,9 @@ VDK_API VDK_Channel* SoundManager::playSound(std::string soundId, int chanGroup)
                 _system->playSound(_soundMap[soundId], _channelGroupList[chanGroup], false, &fChannel);
         }
         catch (...) {
-            vdk_debug::warning(
-                std::format("Error de sonido: El canal por el que querias reproducir el sonido {} no existe.\n"
-                    "Reproduciendo por el canal por defecto.", soundId));
+            vdk_debug::warning(vdk_debug::getLoc(),
+                "Error de sonido: El canal por el que querias reproducir el sonido {} no existe.\n"
+                "Reproduciendo por el canal por defecto.", soundId);
             result =
                 _system->playSound(_soundMap[soundId], _defaultGroup, false, &fChannel);
         }
@@ -154,9 +154,9 @@ VDK_API void SoundManager::addChannelGroup(const char *name, int parentChannel)
             _channelGroupList[parentChannel]->addGroup(newChannel);
         }
         catch (...) {
-            vdk_debug::warning(
-                std::format("Error de sonido: El canal al cual querias añadir el hijo {} no existe.\n"
-                    "Heredando del canal por defecto.", name));
+            vdk_debug::warning(vdk_debug::getLoc(),
+                "Error de sonido: El canal al cual querias añadir el hijo {} no existe.\n"
+                "Heredando del canal por defecto.", name);
             _defaultGroup->addGroup(newChannel);
         }
     }
@@ -181,7 +181,7 @@ VDK_API void SoundManager::channelGroupVolume(float newVol, int channelGroup)
             result = _channelGroupList[channelGroup]->setVolume(newVol);
         }
         catch (...) {
-            vdk_debug::warning("El canal al cual querias cambiar el volumen no existe.");
+            vdk_debug::warning(vdk_debug::getLoc(), "El canal al cual querias cambiar el volumen no existe.");
         }
     }
 
@@ -203,7 +203,7 @@ VDK_API void SoundManager::pauseGroup(bool pause, int channelGroup)
             result = _channelGroupList[channelGroup]->setPaused(pause);
         }
         catch (...) {
-            vdk_debug::warning("El canal al cual querias pausar no existe.");
+            vdk_debug::warning(vdk_debug::getLoc(), "El canal al cual querias pausar no existe.");
         }
     }
 

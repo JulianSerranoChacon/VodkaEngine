@@ -256,7 +256,7 @@ void vdk_input::InputManager::bindActionToFunc(const std::string &name,
         act->suscribe(func,ins);
     } else
     {
-        vdk_debug::warning("Accion no encontrada no se pudo vincular");
+        vdk_debug::warning(vdk_debug::getLoc(), "Accion no encontrada no se pudo vincular");
     }
 }
 
@@ -269,7 +269,7 @@ VDK_API void vdk_input::InputManager::unbindActionToFunc(const std::string &name
         act->unsuscribe(func,ins);
     } else
     {
-        vdk_debug::warning("Accion no encontrada no nay nada que desvincular");
+        vdk_debug::warning(vdk_debug::getLoc(), "Accion no encontrada no nay nada que desvincular");
     }
 }
 
@@ -288,7 +288,7 @@ VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Sc
         _actionMap.bindAction(right,*act);
     } else
     {
-        vdk_debug::warning("Accion no encontrada no nay nada que desvincular");
+        vdk_debug::warning(vdk_debug::getLoc(), "Accion no encontrada no nay nada que desvincular");
     }
 }
 

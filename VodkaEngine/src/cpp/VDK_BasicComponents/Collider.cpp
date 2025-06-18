@@ -115,7 +115,7 @@ void vdk_physics::Collider::initSerializedFields(
 		int collisionLayer = getValue<int>(map, "collisionLayer");
 		if (collisionLayer < 0 || collisionLayer > MAX_NUM_COLLISION_LAYERS)
 		{
-			vdk_debug::warning("Layer de colisiones fuera de rango (0-31), moviendo a la capa por defecto (0)");
+			vdk_debug::warning(vdk_debug::getLoc(), "Layer de colisiones fuera de rango (0-31), moviendo a la capa por defecto (0)");
 			collisionLayer = 0; //En caso de error que sea la capa por defecto
 		}
 		_mLayer = collisionLayer;

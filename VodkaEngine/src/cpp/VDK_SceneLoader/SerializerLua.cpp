@@ -66,7 +66,7 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 	try {
 		if (!L) {
 			//TODO: lanzar excepcion?
-			vdk_debug::warning("No hay suficiente memoria para el estado de lua ");
+			vdk_debug::warning(vdk_debug::getLoc(), "No hay suficiente memoria para el estado de lua ");
 			/*lua_close(L);
 			return data;*/
 		}
@@ -464,7 +464,7 @@ void vdk_scene_loader::SerializerLua::executeScripts(lua_State* L)
 
 
 	if (scriptsList.isNil()) {
-		vdk_debug::warning("No se encontro ningun script que ejecutar");
+		vdk_debug::warning(vdk_debug::getLoc(), "No se encontro ningun script que ejecutar");
 	}
 	else {
 

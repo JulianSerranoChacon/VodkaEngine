@@ -57,7 +57,7 @@ void vdk_input::Action::suscribe(ActionCall call,void* ins)
     //Si ya esta la funcion suscrita a la accion
     if(!_suscribedFunctions.empty() && it != _suscribedFunctions.end())
     {
-        vdk_debug::warning("Funcion "+ std::string((*it).first.target_type().name()) + " ya suscrita a esta accion");
+        vdk_debug::warning(vdk_debug::getLoc(), "Funcion {} ya suscrita a esta accion", std::string((*it).first.target_type().name()));
     }
     else {
         _suscribedFunctions.push_back({call,ins});
@@ -79,7 +79,7 @@ void vdk_input::Action::unsuscribe( ActionCall call, void* ins ) {
         _suscribedFunctions.erase(it);
     }
     else {
-        vdk_debug::warning("No se vinculo una funcion asi a esta accion");
+        vdk_debug::warning(vdk_debug::getLoc(), "No se vinculo una funcion asi a esta accion");
     }
 }
 

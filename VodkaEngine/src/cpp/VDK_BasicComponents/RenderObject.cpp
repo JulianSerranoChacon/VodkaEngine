@@ -126,13 +126,13 @@ void RenderObject::awake()
         if (Ogre::MaterialManager::getSingleton().resourceExists(_materialName))
             _OgreEnt->setMaterialName(_materialName);
         else
-            vdk_debug::warning("material no asignado/encontrado, asignando material por defecto de la mesh");
+            vdk_debug::warning(vdk_debug::getLoc(), "Material no asignado/encontrado, asignando material por defecto de la mesh");
 
         _node->setVisible(getGameObject()->isActive() && getGameObject()->isActiveInHierarchy());
     }
     catch (Ogre::Exception e)
     {
-        throw vdk_Utils::VdkException(("error creando el renderObject. La excepci�n de Ogre dice:", e.getDescription()).c_str());
+        throw vdk_Utils::VdkException(("Error creando el renderObject. La excepcion de Ogre dice:", e.getDescription()).c_str());
     }
     catch (vdk_Utils::VdkException& e)
     {
@@ -230,7 +230,7 @@ VDK_API void RenderObject::changeMesh(std::string mesh)
     }
     else
     {
-            vdk_debug::warning("malla con nombre: " + mesh + " no encontrada para el cambio de malla");
+            vdk_debug::warning(vdk_debug::getLoc(), "Malla con nombre: {} no encontrada para el cambio de malla", mesh);
     }
         
     

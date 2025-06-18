@@ -61,7 +61,7 @@ namespace vdk_Utils {
 			_timeScale = scale;
 		}
 		else {
-			warning("No puedes establecer un timeScale negativo");
+			warning(getLoc(), "No puedes establecer un timeScale negativo");
 		}
 
 	}

@@ -45,10 +45,13 @@ inline void log(const std::source_location& location,
 #endif // _DEBUG
 }
 
-inline void warning(const std::string &msg,
-             const std::source_location &location = std::source_location::current())
+template <typename... Args>
+inline void warning(const std::source_location& location,
+        std::format_string<Args...> format_msg, Args&&... args)
 {
 #ifdef _DEBUG
+    std::string msg = std::format(format_msg, std::forward<Args>(args)...);
+
     std::cout << consColor(93) << "[WARNING]" << location.file_name() << " line(" << location.line()
               << "): " << consColor(0) << msg << "\n";
 #endif // _DEBUG

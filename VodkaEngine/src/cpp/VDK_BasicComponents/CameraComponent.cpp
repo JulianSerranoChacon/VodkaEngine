@@ -62,7 +62,7 @@ void CameraComponent::initSerializedFields(
         }
         else
         {
-            vdk_debug::warning("Error creando camara, no hay valor de nearClipDistance. Usando valor predeterminado (0.5).");
+            vdk_debug::warning(vdk_debug::getLoc(), "Error creando camara, no hay valor de nearClipDistance. Usando valor predeterminado (0.5).");
 			nearCliptDistance = 0.5;
         }
 
@@ -77,7 +77,7 @@ void CameraComponent::initSerializedFields(
         }
         else
         {
-            vdk_debug::warning("Error creando camara, no hay valor de farClipDistance. Usando valor predeterminado (1000).");
+            vdk_debug::warning(vdk_debug::getLoc(), "Error creando camara, no hay valor de farClipDistance. Usando valor predeterminado (1000).");
 			farClipDistance = 1000;
         }
 			
@@ -86,7 +86,7 @@ void CameraComponent::initSerializedFields(
 			fieldOfView = iterator->second.getCastedBasicValue<float>();
         else
         {
-            vdk_debug::warning("Error creando camara, no hay valor de fieldOfView. Usando valor predeterminado (60).");
+            vdk_debug::warning(vdk_debug::getLoc(), "Error creando camara, no hay valor de fieldOfView. Usando valor predeterminado (60).");
             fieldOfView = 60;
         }
 
@@ -96,7 +96,7 @@ void CameraComponent::initSerializedFields(
         }
         catch (...)
         {
-            vdk_debug::warning("Error creando camara, no hay valor de color de fondo. Usando valor predeterminado (azul claro).");
+            vdk_debug::warning(vdk_debug::getLoc(), "Error creando camara, no hay valor de color de fondo. Usando valor predeterminado (azul claro).");
             backgroundColor = vdk_Utils::Vektor3(0.4, 0.4, 0.8);
         }
 

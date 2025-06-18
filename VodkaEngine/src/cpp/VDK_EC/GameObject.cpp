@@ -13,7 +13,7 @@ namespace vdk_EC
 			return _scene->_gameObjectList.at(id);
 		}
 		catch (std::exception& e) {
-			vdk_debug::warning("No se encontro el objeto");
+			vdk_debug::warning(vdk_debug::getLoc(), "No se encontro el objeto");
 		}
 		//este metodo es totalmente auxiliar para poder ir desarrollando (Luis)
 	}

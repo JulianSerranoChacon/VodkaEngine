@@ -79,7 +79,7 @@ VDK_API void vdk_UI::VDK_Slider::setDimensions(float widht, float height)
     float ratio = 0;
 	if ((_value - _minValue) == 0 && (_maxValue -_minValue) == 0)
 	{
-		vdk_debug::warning("VDK_UI (Slider): _ratio = 0/0! seteando ratio a 0...");
+		vdk_debug::warning(vdk_debug::getLoc(), "VDK_UI (Slider): _ratio = 0/0! seteando ratio a 0...");
 	}
     else 
     {

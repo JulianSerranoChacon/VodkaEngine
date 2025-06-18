@@ -265,7 +265,7 @@ VDK_API void RenderManager::initResourceGroups()
 			if (std::filesystem::exists(route))
 				Ogre::ResourceGroupManager::getSingleton().addResourceLocation(route, type, section);
 			else
-				vdk_debug::warning("la ruta " + route + " no ha sido econtrada. Revisa el resources.cfg");
+				vdk_debug::warning(vdk_debug::getLoc(), "La ruta {} no ha sido econtrada. Revisa el resources.cfg", route);
 		}
 	}
 	Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();

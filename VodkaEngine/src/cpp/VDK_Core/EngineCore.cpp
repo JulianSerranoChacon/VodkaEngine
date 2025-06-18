@@ -1520,7 +1520,7 @@ void EngineCore::refreshRestartScenes()
 		}
 		else {
 
-			warning("No se encontro escena con el nombre: " + e.second->_name.value());
+			warning(vdk_debug::getLoc(), "No se encontro escena con el nombre: {}", e.second->_name.value());
 		}
 
 

@@ -1008,7 +1008,7 @@ Scene* Scene::_instantiateScene = nullptr;
 			//de esta manera es consciente de cuando se esta eliminando un componente 
 			// y tambien responsable de llamadas a OnDestroy
 
-			vdk_debug::warning("No es posible agregar componente, ya existe un componente "+ typeName + " asociado al objeto");
+			vdk_debug::warning(vdk_debug::getLoc(), "No es posible agregar componente, ya existe un componente {} asociado al objeto", typeName);
 
 			return nullptr;
 		}
@@ -1080,7 +1080,7 @@ Scene* Scene::_instantiateScene = nullptr;
 		}
 		else {
 			//si el componente no esta en la lista, no hacemos nada
-			vdk_debug::warning("No es posible quitar componente, no existe un componente " + typeName + " asociado al objeto");
+			vdk_debug::warning(vdk_debug::getLoc(), "No es posible quitar componente, no existe un componente {} asociado al objeto", typeName);
 
 		}
 	}

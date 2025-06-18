@@ -35,11 +35,11 @@ namespace vdk_basic_components
                 if (lightTyp >= 0 && lightTyp <= 3)
                     _lightType = static_cast<Ogre::Light::LightTypes>(lightTyp);
                 else {
-                    vdk_debug::warning("Error creando luz, valor de lightType no válido. Usando valor predeterminado POINT.");
+                    vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, valor de lightType no válido. Usando valor predeterminado POINT.");
                 }
             }
             else {
-                vdk_debug::warning("Error creando luz, no hay valor de lightType. Usando valor predeterminado POINT.");
+                vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, no hay valor de lightType. Usando valor predeterminado POINT.");
             }
 
 
@@ -58,7 +58,7 @@ namespace vdk_basic_components
                 _direction = vdk_Utils::Vektor3(x, y, z);
             }
             else {
-                vdk_debug::warning("Error creando luz, no hay valor de direction. Usando valor predeterminado.");
+                vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, no hay valor de direction. Usando valor predeterminado.");
             }
 
             // Obtener el estado de la luz
@@ -66,7 +66,7 @@ namespace vdk_basic_components
             if (iteratorActive != map.end())
                 _active = iteratorActive->second.getCastedBasicValue<bool>();
             else {
-                vdk_debug::warning("Error creando luz, no hay valor de active. Usando valor predeterminado.");
+                vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, no hay valor de active. Usando valor predeterminado.");
             }
 
             // Obtener el estado de las sombras
@@ -74,7 +74,7 @@ namespace vdk_basic_components
             if (iteratorCastShadows != map.end())
                 _castShadows = iteratorCastShadows->second.getCastedBasicValue<bool>();
             else {
-                vdk_debug::warning("Error creando luz, no hay valor de castShadows. Usando valor predeterminado.");
+                vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, no hay valor de castShadows. Usando valor predeterminado.");
             }
 
             // Obtener la atenuación de la luz
@@ -92,7 +92,7 @@ namespace vdk_basic_components
                 _attenuation.quadratic = it->second.getCastedBasicValue<float>();
             }
             else {
-                vdk_debug::warning("Error creando luz, no hay valor de attenuation. Usando valor predeterminado.");
+                vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, no hay valor de attenuation. Usando valor predeterminado.");
             }
 
             // Obtener diffuseColor (struct RGBColor)
@@ -108,7 +108,7 @@ namespace vdk_basic_components
                 _diffuseColor.blue = it->second.getCastedBasicValue<float>();
             }
             else {
-                vdk_debug::warning("Error creando luz, no hay valor de diffuseColor. Usando valor predeterminado.");
+                vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, no hay valor de diffuseColor. Usando valor predeterminado.");
             }
 
             // Obtener specularColor (struct RGBColor)
@@ -124,7 +124,7 @@ namespace vdk_basic_components
                 _specularColor.blue = it->second.getCastedBasicValue<float>();
             }
             else {
-                vdk_debug::warning("Error creando luz, no hay valor de specularColor. Usando valor predeterminado.");
+                vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, no hay valor de specularColor. Usando valor predeterminado.");
             }
 
             // Obtener parametros de spotlight (struct SpotLightParams). Solo si _lightType es LT_SPOTLIGHT
@@ -142,8 +142,8 @@ namespace vdk_basic_components
                     _spotLightParams.falloff = it->second.getCastedBasicValue<float>();
                 }
                 else {
-                    vdk_debug::warning("Error creando luz, no hay valor de spotLightParams. Usando valor "
-                        "predeterminado.");
+                    vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, no hay valor de spotLightParams. "
+                        "Usando valor predeterminado.");
                 }
             }
 
@@ -160,8 +160,8 @@ namespace vdk_basic_components
                     _rectLightParams.height = it->second.getCastedBasicValue<float>();
                 }
                 else {
-                    vdk_debug::warning("Error creando luz, no hay valor de rectLightParams. Usando valor "
-                        "predeterminado.");
+                    vdk_debug::warning(vdk_debug::getLoc(), "Error creando luz, no hay valor de rectLightParams. "
+                        "Usando valor predeterminado.");
 
                 }
             }
