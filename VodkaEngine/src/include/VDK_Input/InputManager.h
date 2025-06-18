@@ -152,7 +152,7 @@ public:
      * @brief Desregistra los eventos de keyaxis
      */
     VDK_API void unbindKeyAxis(const std::string& name, SDL_Scancode up, SDL_Scancode down, 
-                                               SDL_Scancode left,SDL_Scancode right));
+                                               SDL_Scancode left,SDL_Scancode right);
     
     /**
      * @brief Devuelve la altura de la ventana
