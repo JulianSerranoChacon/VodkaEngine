@@ -1,14 +1,15 @@
 var classvdk__input_1_1InputManager =
 [
     [ "addAction", "da/d0a/classvdk__input_1_1InputManager.html#aeda61530565721a16a5c90c474a7ae81", null ],
+    [ "addUIAction", "da/d0a/classvdk__input_1_1InputManager.html#aef9b32b431b5c80b1b719cacf475cde1", null ],
     [ "bindAction", "da/d0a/classvdk__input_1_1InputManager.html#a4f9d4ae8e24ff4f8a2016d511c334e8f", null ],
     [ "bindAction", "da/d0a/classvdk__input_1_1InputManager.html#a60fe5971d01250e9200e40337990ac94", null ],
     [ "bindAction", "da/d0a/classvdk__input_1_1InputManager.html#a3824404f9935fd3e578633c862431c87", null ],
     [ "bindAction", "da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271", null ],
     [ "bindAction", "da/d0a/classvdk__input_1_1InputManager.html#aa0ffda62001a5f9b18a9ba988b5a08fb", null ],
     [ "bindActionToFunc", "da/d0a/classvdk__input_1_1InputManager.html#a4f92f40e4e3fbd39b1d0a79210a7bde3", null ],
-    [ "bindFunctionToWindowsFocusGained", "da/d0a/classvdk__input_1_1InputManager.html#a84acf685dab7def018c0dea94b62f8f1", null ],
-    [ "bindFunctionToWindowsFocusLost", "da/d0a/classvdk__input_1_1InputManager.html#aa8376e012c167d3e9886a7b39d55e8ed", null ],
+    [ "bindFunctionToWindowsFocusGained", "da/d0a/classvdk__input_1_1InputManager.html#a1ea87e85f8556f45388c773004df2b4f", null ],
+    [ "bindFunctionToWindowsFocusLost", "da/d0a/classvdk__input_1_1InputManager.html#a17dcbc114b2cc0dd75ffe67ff8052d3a", null ],
     [ "getInstance", "da/d0a/classvdk__input_1_1InputManager.html#aaca81bb89a566c857472822060188ae2", null ],
     [ "getMouseSense", "da/d0a/classvdk__input_1_1InputManager.html#af729c61c6ccf0df14a2feb87ba8ebdbb", null ],
     [ "getQuit", "da/d0a/classvdk__input_1_1InputManager.html#a09c6333fd293240b2a7b6d556c4e1d7a", null ],
@@ -17,10 +18,13 @@ var classvdk__input_1_1InputManager =
     [ "isMouseLocked", "da/d0a/classvdk__input_1_1InputManager.html#a71026ca19a5fd02f78725606252cd7d5", null ],
     [ "isWindowFocused", "da/d0a/classvdk__input_1_1InputManager.html#a56fd9fbe8367237189bff52eb7b1b650", null ],
     [ "lockMouse", "da/d0a/classvdk__input_1_1InputManager.html#ac01c591abb73a9d768cb412e88c689e1", null ],
+    [ "removeUIAction", "da/d0a/classvdk__input_1_1InputManager.html#adf1521ce3a438376c5b727cd96624388", null ],
     [ "setKeyAxis", "da/d0a/classvdk__input_1_1InputManager.html#acc24738c9a4ae2036813e213430266c8", null ],
     [ "setMouseSense", "da/d0a/classvdk__input_1_1InputManager.html#aa6dce611f65cc12413b3110718e83345", null ],
+    [ "unbindAction", "da/d0a/classvdk__input_1_1InputManager.html#a75e61615e7a433ffdcf5fce36a4168f9", null ],
     [ "unbindActionToFunc", "da/d0a/classvdk__input_1_1InputManager.html#aadedd535e630e6281c11376ffbc6dbd2", null ],
-    [ "unbindFunctionToWindowsFocusGained", "da/d0a/classvdk__input_1_1InputManager.html#a92619a3b77b73438019a412cddb3998a", null ],
-    [ "unbindFunctionToWindowsFocusLost", "da/d0a/classvdk__input_1_1InputManager.html#a509a8361982caa1d0043207bfc563707", null ],
+    [ "unbindFunctionToWindowsFocusGained", "da/d0a/classvdk__input_1_1InputManager.html#a7405543dae7bbeb6582b4c6e17870b25", null ],
+    [ "unbindFunctionToWindowsFocusLost", "da/d0a/classvdk__input_1_1InputManager.html#ae333ca493040e35fed50fa51b4ddde2f", null ],
+    [ "unbindKeyAxis", "da/d0a/classvdk__input_1_1InputManager.html#a5ecc4f3bda5466d0aba98e6e0ec37c66", null ],
     [ "unregisterWindowFocusEvents", "da/d0a/classvdk__input_1_1InputManager.html#a364b1825e120f67b41eab968a842896b", null ]
 ];

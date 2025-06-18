@@ -19,5 +19,6 @@ var classvdk__input_1_1Action =
     [ "setKeyAxis", "db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b", null ],
     [ "suscribe", "db/d8e/classvdk__input_1_1Action.html#a2883742ea7fd3137be899ad6a81ed5aa", null ],
     [ "unsuscribe", "db/d8e/classvdk__input_1_1Action.html#ab0b8e42c066c26e29db87024e603d75a", null ],
+    [ "unsuscribeAll", "db/d8e/classvdk__input_1_1Action.html#a3951209bf96ce9d3a24cd5bf37413c44", null ],
     [ "updateCalls", "db/d8e/classvdk__input_1_1Action.html#ab13ddd9c625d76de0a2b19d600907328", null ]
 ];
