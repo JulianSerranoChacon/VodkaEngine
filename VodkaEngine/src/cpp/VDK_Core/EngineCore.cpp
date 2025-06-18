@@ -611,20 +611,22 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 
 		//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
 		addComponentsInScene(newScene);
+		auto t2 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en poner compnentes: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
 
         //llamar al awake/start/onEnable de todos los componentes de la escena
         awakeComponentsInScene(newScene);
-		auto t2 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
+		auto t3 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
 
         startComponentsInScene(newScene);
-		auto t3 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
+		auto t4 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
 
         enableComponentsInScene(newScene);
-		auto t4 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
-		log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t4 - t0).count()));
+		auto t5 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t5 - t4).count()));
+		log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t5 - t0).count()));
 
     }
     else { // si la escena no estaba cargada 
