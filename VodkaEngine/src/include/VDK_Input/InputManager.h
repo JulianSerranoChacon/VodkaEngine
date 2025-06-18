@@ -191,14 +191,18 @@ public:
      * 
      * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter 
      */
-    VDK_API void bindFunctionToWindowsFocusGained(std::function<void()> func);
+    VDK_API void bindFunctionToWindowsFocusGained(std::string funcName, std::function<void()> func);
+
+    VDK_API void unbindFunctionToWindowsFocusGained(std::string funcName);
 
     /**
     * @brief Vincula unas funcion void() para ejecutarse al perder el foco de la ventana de juego
     *
     * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter
     */
-    VDK_API void bindFunctionToWindowsFocusLost(std::function<void()> func);
+    VDK_API void bindFunctionToWindowsFocusLost(std::string funcName, std::function<void()> func);
+
+    VDK_API void unbindFunctionToWindowsFocusLost(std::string funcName);
 
     /**
      * @brief Indica si la ventana tiene el foco
@@ -211,7 +215,7 @@ public:
      *  
      * Esta funcion se llama previo a cerra el juego para evitar referencias a memoria invalida
      */
-    VDK_API inline void clearWindowEvents() { _focusGainedEvent.clear(); _focusLostEvent.clear(); };
+    VDK_API inline void unregisterWindowFocusEvents() { _focusGainedEvent.clear(); _focusLostEvent.clear(); };
 
 private:
 
@@ -284,14 +288,14 @@ private:
      * 
      * Esta lista no se abstrae como accion ya que es un caso particular muy especifico
      */
-    std::vector<std::function<void()>> _focusGainedEvent;
+    std::unordered_map<std::string, std::function<void()>> _focusGainedEvent;
 
     /**
      * @brief Vector de acciones que se lanzaran cuando la ventana sea seleccionada
      *
      * Esta lista no se abstrae como accion ya que es un caso particular muy especifico
      */
-    std::vector<std::function<void()>> _focusLostEvent;
+    std::unordered_map<std::string, std::function<void()>> _focusLostEvent;
 
     float _mouseSenese = 50.0;
 

@@ -122,15 +122,15 @@ void vdk_input::InputManager::update()
                     
                     if (ev.window.event == SDL_WINDOWEVENT_FOCUS_GAINED) {
                         _windowFocused = true;
-                        for (auto func : _focusGainedEvent) {
-                            func();
+                        for (auto pair : _focusGainedEvent) {
+                            pair.second();
                         }
                     }
 
                     if (ev.window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
                         _windowFocused = false;
-                        for (auto func : _focusLostEvent) {
-                            func();
+                        for (auto pair : _focusLostEvent) {
+                            pair.second();
                         }
                     }
 
@@ -174,14 +174,26 @@ VDK_API void vdk_input::InputManager::lockMouse(bool lock)
     SDL_SetRelativeMouseMode(_mouseLocked ? SDL_TRUE : SDL_FALSE);
 }
 
-VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusGained(std::function<void()> func)
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusGained(std::string funcName, std::function<void()> func)
 {
-    _focusGainedEvent.push_back(func);
+    _focusGainedEvent.emplace(funcName, func);
 }
 
-VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusLost(std::function<void()> func)
+VDK_API void vdk_input::InputManager::unbindFunctionToWindowsFocusGained(std::string funcName) 
 {
-    _focusLostEvent.push_back(func);
+    if (_focusGainedEvent.find(funcName) != _focusGainedEvent.end())
+        _focusGainedEvent.erase(funcName);
+}
+
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusLost(std::string funcName, std::function<void()> func)
+{
+    _focusLostEvent.emplace(funcName, func);
+}
+
+VDK_API void vdk_input::InputManager::unbindFunctionToWindowsFocusLost(std::string funcName) 
+{
+    if (_focusLostEvent.find(funcName) != _focusLostEvent.end())
+        _focusLostEvent.erase(funcName);
 }
 
 bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &name)

@@ -91,7 +91,7 @@ void EngineCore::loadGame()
 
 		//Limpiamos el mapa de acciones por si no se ha eliminado alguna
 		vdk_input::InputManager::getInstance()->_actionMap.freeActions();
-		vdk_input::InputManager::getInstance()->clearWindowEvents();
+		vdk_input::InputManager::getInstance()->unregisterWindowFocusEvents();
 		freeScenes();
 		freeComponentFactory();
 
@@ -119,7 +119,7 @@ void EngineCore::freeGame()
 {
 	//Limpiamos el mapa de acciones por si no se ha eliminado alguna
 	vdk_input::InputManager::getInstance()->_actionMap.freeActions();
-	vdk_input::InputManager::getInstance()->clearWindowEvents();
+	vdk_input::InputManager::getInstance()->unregisterWindowFocusEvents();
 	freeScenes();
 	freeComponentFactory();
 	freeDll();
