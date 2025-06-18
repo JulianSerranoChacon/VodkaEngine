@@ -215,6 +215,17 @@ bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &na
     return true;
 }
 
+bool vdk_input::InputManager::unbindAction(SDL_Scancode key, const std::string& name)
+{
+    Action* ac = _actionMap.getAction(name);
+    if (ac == nullptr)
+        return false;
+
+    _actionMap.unbindAction(key, *ac);
+
+    return true;
+}
+
 bool vdk_input::InputManager::bindAction(SDL_GameControllerButton button, const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
@@ -222,6 +233,17 @@ bool vdk_input::InputManager::bindAction(SDL_GameControllerButton button, const 
         return false;
 
     _actionMap.bindAction(button, *ac);
+
+    return true;
+}
+
+bool vdk_input::InputManager::unbindAction(SDL_GameControllerButton button, const std::string& name)
+{
+    Action* ac = _actionMap.getAction(name);
+    if (ac == nullptr)
+        return false;
+
+    _actionMap.unbindAction(button, *ac);
 
     return true;
 }
@@ -238,6 +260,18 @@ bool vdk_input::InputManager::bindAction(uint8_t button, const std::string &name
     return true;
 }
 
+bool vdk_input::InputManager::unbindAction(uint8_t button, const std::string& name)
+{
+    assert(button > 0 && button < 4 && "Los valores del procesado de raton deben ser entre (1 y 3)");
+    Action* ac = _actionMap.getAction(name);
+    if (ac == nullptr)
+        return false;
+
+    _actionMap.unbindAction(button, *ac);
+
+    return true;
+}
+
 bool vdk_input::InputManager::bindAction(SDL_GameControllerAxis axis, const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
@@ -248,6 +282,18 @@ bool vdk_input::InputManager::bindAction(SDL_GameControllerAxis axis, const std:
 
     return true;
 }
+
+bool vdk_input::InputManager::unbindAction(SDL_GameControllerAxis axis, const std::string& name)
+{
+    Action* ac = _actionMap.getAction(name);
+    if (ac == nullptr)
+        return false;
+
+    _actionMap.unbindAction(axis, *ac);
+
+    return true;
+}
+
 
 bool vdk_input::InputManager::bindAction(const std::string &name)
 {
@@ -336,8 +382,6 @@ VDK_API void vdk_input::InputManager::unbindKeyAxis(const std::string& name, SDL
         _actionMap.unbindAction(down, *act);
         _actionMap.unbindAction(left, *act);
         _actionMap.unbindAction(right, *act);
-
-        unbindAction(name);
     }
     else
     {

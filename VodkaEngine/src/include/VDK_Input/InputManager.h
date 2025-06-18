@@ -77,12 +77,29 @@ public:
     VDK_API bool bindAction(SDL_Scancode key, const std::string &name);
 
     /**
+     * @brief Desenlaza una accion a una tecla indicado por key
+     * @param key Tecla a desenlazar
+     * @param name Nombre de la accion
+     * @return true si ha sido posible desenlazar
+     */
+    VDK_API bool unbindAction(SDL_Scancode key, const std::string& name);
+
+    /**
      * @brief Enlaza una accion a un boton del mando indicado por button
      * @param button Boton del mando a enlazar
      * @param name Nombre de la accion
      * @return true si ha sido posible enlazar
      */
     VDK_API bool bindAction(SDL_GameControllerButton button, const std::string &name);
+
+    /**
+     * @brief Desenlaza una accion a un boton del mando indicado por button
+     * @param button Boton del mando a desenlazar
+     * @param name Nombre de la accion
+     * @return true si ha sido posible desenlazar
+     */
+    VDK_API bool unbindAction(SDL_GameControllerButton button, const std::string& name);
+
 
     /**
      * @brief Enlaza una accion a un boton del raton indicado por button
@@ -93,6 +110,14 @@ public:
     VDK_API bool bindAction(uint8_t button, const std::string &name);
 
     /**
+     * @brief Desenlaza una accion a un boton del raton indicado por button
+     * @param button Boton del raton a desenlazar (SDL_BUTTON_LEFT (1), SDL_BUTTON_RIGHT (3) o SDL_BUTTON_MIDDLE (2))
+     * @param name Nombre de la accion
+     * @return true si ha sido posible desenlazar
+     */
+    VDK_API bool unbindAction(uint8_t button, const std::string& name);
+
+    /**
      * @brief Enlaza una accion a un eje del mando indicado por axis
      * @param axis Eje al que asociar la accion
      * @param name Nombre de la accion
@@ -101,11 +126,25 @@ public:
     VDK_API bool bindAction(SDL_GameControllerAxis axis, const std::string &name);
 
     /**
+     * @brief Desenlaza una accion a un eje del mando indicado por axis
+     * @param axis Eje al que asociar la accion
+     * @param name Nombre de la accion
+     * @return true si ha sido posible desenlazar
+     */
+    VDK_API bool unbindAction(SDL_GameControllerAxis axis, const std::string& name);
+
+    /**
      * @brief Enlaza una accion al movimiento del raton
      * @param name Nombre de la accion
      * @return true si ha sido posible enlazar
      */
     VDK_API bool bindAction(const std::string &name);
+
+    /**
+     * @brief Desenlaza una acción de todos sus acciones
+     * @param name Nombre de la accion
+     */
+    VDK_API void unbindAction(const std::string& name);
 
     /**
      * @brief Crea en el mapa de acciones una accion con el tipo y nombre indicado
@@ -126,7 +165,7 @@ public:
                                   const vdk_input::Action::ActionCall &func, void* ins);
 
     /**
-     * @brief Vincula una funcion a una accion para que la accion deje de llamar a la funcion
+     * @brief Desvincula una funcion a una accion para que la accion deje de llamar a la funcion
      * @param name Nombre de la accion
      * @param func Encapsulacion de la funcion que se quiere desvincular
      * @return 
@@ -134,7 +173,7 @@ public:
     VDK_API void unbindActionToFunc(const std::string &name,
                                     const vdk_input::Action::ActionCall &func, void* ins);
 
-    VDK_API void unbindAction(const std::string& name);
+    
 
     /**
      * @brief Determina y enlaza las teclas que se usaran para procesar el teclado como si fuera un
