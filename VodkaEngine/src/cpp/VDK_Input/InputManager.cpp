@@ -295,7 +295,7 @@ bool vdk_input::InputManager::unbindAction(SDL_GameControllerAxis axis, const st
 }
 
 
-bool vdk_input::InputManager::bindAction(const std::string &name)
+bool vdk_input::InputManager::removeAction(const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
     if(ac == nullptr)
@@ -339,7 +339,7 @@ VDK_API void vdk_input::InputManager::unbindActionToFunc(const std::string &name
     }
 }
 
-VDK_API void vdk_input::InputManager::unbindAction(const std::string& name) {
+VDK_API void vdk_input::InputManager::removeAction(const std::string& name) {
     vdk_input::Action* act = getAction(name);
     if (act != nullptr)
     {

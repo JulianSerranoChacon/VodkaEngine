@@ -144,7 +144,7 @@ public:
      * @brief Desenlaza una acción de todos sus acciones
      * @param name Nombre de la accion
      */
-    VDK_API void unbindAction(const std::string& name);
+    VDK_API void removeAction(const std::string& name);
 
     /**
      * @brief Crea en el mapa de acciones una accion con el tipo y nombre indicado
@@ -165,7 +165,7 @@ public:
                                   const vdk_input::Action::ActionCall &func, void* ins);
 
     /**
-     * @brief Desvincula una funcion a una accion para que la accion deje de llamar a la funcion
+     * @briefincula una funcion a una accion para que la accion deje de llamar a la funcion
      * @param name Nombre de la accion
      * @param func Encapsulacion de la funcion que se quiere desvincular
      * @return 
