@@ -5,5 +5,6 @@ var classvdk__EC_1_1ComponentFactory =
     [ "destroyComponent", "d2/d39/classvdk__EC_1_1ComponentFactory.html#a91b97188aa234b1d4e51e726369621d1", null ],
     [ "getInstance", "d2/d39/classvdk__EC_1_1ComponentFactory.html#af267b118397b0b92e4d95e013a72e23b", null ],
     [ "init", "d2/d39/classvdk__EC_1_1ComponentFactory.html#a02fd73d861ef2e4aabb38c0c9ff82947", null ],
-    [ "registerComponent", "d2/d39/classvdk__EC_1_1ComponentFactory.html#aa5c250a1d583a309287af21ccd991346", null ]
+    [ "registerComponent", "d2/d39/classvdk__EC_1_1ComponentFactory.html#aa5c250a1d583a309287af21ccd991346", null ],
+    [ "unregisterComponent", "d2/d39/classvdk__EC_1_1ComponentFactory.html#a32b3ad36904b77e21ab6eb16e07b9b1b", null ]
 ];
