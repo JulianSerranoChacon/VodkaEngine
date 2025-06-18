@@ -172,7 +172,7 @@ VDK_API void vdk_input::InputManager::addUIAction()
 
 VDK_API void vdk_input::InputManager::removeUIAction() 
 {
-    unbindAction("UIMouseButton");
+    removeAction("UIMouseButton");
 }
 
 VDK_API void vdk_input::InputManager::lockMouse(bool lock)
@@ -295,7 +295,7 @@ bool vdk_input::InputManager::unbindAction(SDL_GameControllerAxis axis, const st
 }
 
 
-bool vdk_input::InputManager::removeAction(const std::string &name)
+bool vdk_input::InputManager::bindAction(const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
     if(ac == nullptr)
