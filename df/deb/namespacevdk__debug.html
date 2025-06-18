@@ -106,8 +106,9 @@ Funciones</h2></td></tr>
 <tr class="memitem:ac7123482c9d4be14f70649ee468777d9"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:ac7123482c9d4be14f70649ee468777d9"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../df/deb/namespacevdk__debug.html#ac7123482c9d4be14f70649ee468777d9">log</a> (const std::source_location &amp;location, std::format_string&lt; Args... &gt; format_msg, Args &amp;&amp;... args)</td></tr>
 <tr class="separator:ac7123482c9d4be14f70649ee468777d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a592fd79175508bd303e9fe52d24d675a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/deb/namespacevdk__debug.html#a592fd79175508bd303e9fe52d24d675a">warning</a> (const std::string &amp;msg, const std::source_location &amp;location=std::source_location::current())</td></tr>
-<tr class="separator:a592fd79175508bd303e9fe52d24d675a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3a8eb4ad21a455ad93121945e8f3f74"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:ad3a8eb4ad21a455ad93121945e8f3f74"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../df/deb/namespacevdk__debug.html#ad3a8eb4ad21a455ad93121945e8f3f74">warning</a> (const std::source_location &amp;location, std::format_string&lt; Args... &gt; format_msg, Args &amp;&amp;... args)</td></tr>
+<tr class="separator:ad3a8eb4ad21a455ad93121945e8f3f74"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a40c4f636d55f36c895e7f035edcafc48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/deb/namespacevdk__debug.html#a40c4f636d55f36c895e7f035edcafc48">error</a> (const std::string &amp;msg, const std::source_location &amp;location=std::source_location::current())</td></tr>
 <tr class="separator:a40c4f636d55f36c895e7f035edcafc48"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -242,8 +243,8 @@ Funciones</h2></td></tr>
 
 </div>
 </div>
-<a id="a592fd79175508bd303e9fe52d24d675a" name="a592fd79175508bd303e9fe52d24d675a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a592fd79175508bd303e9fe52d24d675a">&#9670;&#160;</a></span>warning()</h2>
+<a id="ad3a8eb4ad21a455ad93121945e8f3f74" name="ad3a8eb4ad21a455ad93121945e8f3f74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3a8eb4ad21a455ad93121945e8f3f74">&#9670;&#160;</a></span>warning()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -254,14 +255,20 @@ Funciones</h2></td></tr>
         <tr>
           <td class="memname">void warning </td>
           <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>msg</em>, </td>
+          <td class="paramtype">const std::source_location &amp;&#160;</td>
+          <td class="paramname"><em>location</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::source_location &amp;&#160;</td>
-          <td class="paramname"><em>location</em> = <code>std::source_location::current()</code>&#160;</td>
+          <td class="paramtype">std::format_string&lt; Args... &gt;&#160;</td>
+          <td class="paramname"><em>format_msg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
         </tr>
         <tr>
           <td></td>

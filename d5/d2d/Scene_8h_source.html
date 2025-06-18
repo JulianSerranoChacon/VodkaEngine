@@ -345,7 +345,7 @@ $(document).ready(function(){initNavTree('d5/d2d/Scene_8h_source.html','../../')
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>            <span class="comment">//de esta manera es consciente de cuando se esta eliminando un componente </span></div>
 <div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>            <span class="comment">// y tambien responsable de llamadas a OnDestroy</span></div>
 <div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span> </div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>            <a class="code hl_function" href="../../df/deb/namespacevdk__debug.html#a592fd79175508bd303e9fe52d24d675a">vdk_debug::warning</a>(std::string( <span class="stringliteral">&quot;No es posible agregar componente, ya existe un componente &quot;</span>) +</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>            <a class="code hl_function" href="../../df/deb/namespacevdk__debug.html#ad3a8eb4ad21a455ad93121945e8f3f74">vdk_debug::warning</a>(std::string( <span class="stringliteral">&quot;No es posible agregar componente, ya existe un componente &quot;</span>) +</div>
 <div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>                std::string(<span class="keyword">typeid</span>(T).name()) +</div>
 <div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>                std::string(<span class="stringliteral">&quot; asociado al objeto&quot;</span>)</div>
 <div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>            );</div>
@@ -423,7 +423,7 @@ $(document).ready(function(){initNavTree('d5/d2d/Scene_8h_source.html','../../')
 <div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        }</div>
 <div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        <span class="keywordflow">else</span> {</div>
 <div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>            <span class="comment">//si el componente no esta en la lista, no hacemos nada</span></div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>            <a class="code hl_function" href="../../df/deb/namespacevdk__debug.html#a592fd79175508bd303e9fe52d24d675a">vdk_debug::warning</a>(</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>            <a class="code hl_function" href="../../df/deb/namespacevdk__debug.html#ad3a8eb4ad21a455ad93121945e8f3f74">vdk_debug::warning</a>(</div>
 <div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>                std::string( <span class="stringliteral">&quot;No es posible quitar componente, no existe un componente &quot;</span>) +</div>
 <div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>                typeName +</div>
 <div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>                std::string(<span class="stringliteral">&quot; asociado al objeto&quot;</span>));</div>
@@ -776,7 +776,7 @@ $(document).ready(function(){initNavTree('d5/d2d/Scene_8h_source.html','../../')
 <div class="ttc" id="anamespacevdk__EC_html_a6eeab206b440f088c314eb3e039f0942"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html#a6eeab206b440f088c314eb3e039f0942">vdk_EC::uid_t</a></div><div class="ttdeci">uint32_t uid_t</div><div class="ttdef"><b>Definition:</b> Defs.h:27</div></div>
 <div class="ttc" id="anamespacevdk__EC_html_a77b7b3d2b23480b5378dbd65c7af9178"><div class="ttname"><a href="../../d9/de8/namespacevdk__EC.html#a77b7b3d2b23480b5378dbd65c7af9178">vdk_EC::CompType</a></div><div class="ttdeci">CompType</div><div class="ttdef"><b>Definition:</b> Defs.h:34</div></div>
 <div class="ttc" id="anamespacevdk__core_html"><div class="ttname"><a href="../../d5/d66/namespacevdk__core.html">vdk_core</a></div><div class="ttdef"><b>Definition:</b> Collider.h:29</div></div>
-<div class="ttc" id="anamespacevdk__debug_html_a592fd79175508bd303e9fe52d24d675a"><div class="ttname"><a href="../../df/deb/namespacevdk__debug.html#a592fd79175508bd303e9fe52d24d675a">vdk_debug::warning</a></div><div class="ttdeci">void warning(const std::string &amp;msg, const std::source_location &amp;location=std::source_location::current())</div><div class="ttdef"><b>Definition:</b> DebugMain.h:48</div></div>
+<div class="ttc" id="anamespacevdk__debug_html_ad3a8eb4ad21a455ad93121945e8f3f74"><div class="ttname"><a href="../../df/deb/namespacevdk__debug.html#ad3a8eb4ad21a455ad93121945e8f3f74">vdk_debug::warning</a></div><div class="ttdeci">void warning(const std::source_location &amp;location, std::format_string&lt; Args... &gt; format_msg, Args &amp;&amp;... args)</div><div class="ttdef"><b>Definition:</b> DebugMain.h:49</div></div>
 <div class="ttc" id="anamespacevdk__scene__loader_html"><div class="ttname"><a href="../../da/db6/namespacevdk__scene__loader.html">vdk_scene_loader</a></div><div class="ttdef"><b>Definition:</b> EngineCore.h:23</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
