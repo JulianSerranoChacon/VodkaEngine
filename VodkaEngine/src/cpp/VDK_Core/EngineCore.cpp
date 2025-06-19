@@ -121,8 +121,8 @@ void EngineCore::freeGame()
 	vdk_input::InputManager::getInstance()->_actionMap.freeActions();
 	vdk_input::InputManager::getInstance()->unregisterWindowFocusEvents();
 	freeScenes();
-	freeDll();
 	freeComponentFactory();
+	freeDll();
 }
 
 void EngineCore::freeEngine()
