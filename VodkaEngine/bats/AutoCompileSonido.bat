@@ -1,13 +1,7 @@
 
 set SON_DESTINO=%~dp0\..\build
 
-if "%2"=="" (
-    set CONFIG=x64
-) else (
-    set CONFIG=%2
-)
-
-set SON_ORIGEN=%~dp0\..\dependencies\FMOD\fmod_core\lib\%CONFIG%
+set SON_ORIGEN=%~dp0\..\dependencies\FMOD\fmod_core\lib\x64
 
 :: Se necesita tanto para Debug como para Release
 copy /Y "%SON_ORIGEN%\fmod.dll" "%SON_DESTINO%"

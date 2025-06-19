@@ -10,12 +10,6 @@ if "%1"=="" (
     set CONFIGURATION=%1
 )
 
-if "%2"=="" (
-    set PLATFORM=x64
-) else (
-    set PLATFORM=%2
-)
-
 :: Configurar paths
 set BAT_DIR=%~dp0
 cd "%BAT_DIR%"
@@ -27,7 +21,7 @@ set BAT_DIR=%CD%
 set BIN_DIR=%BAT_DIR%\build
 set OGRE_DIR=%BAT_DIR%\Dependencies\ogre
 set OGRE_SOURCE_DIR=%BAT_DIR%\Dependencies\ogre\src
-set OGRE_BUILD_DIR=%BAT_DIR%\Dependencies\ogre\out\%PLATFORM%
+set OGRE_BUILD_DIR=%BAT_DIR%\Dependencies\ogre\out\x64
 cd "%BAT_DIR%"
 
 echo ==============================================
@@ -42,7 +36,7 @@ if not exist "%OGRE_BUILD_DIR%" (
 
 :: Ejecutar CMake
 echo Ejecutando CMake...
-set PRESET=%CONFIGURATION%-%PLATFORM%
+set PRESET=%CONFIGURATION%-x64
 echo cmake ""%OGRE_SOURCE_DIR%"" -B "%OGRE_BUILD_DIR%" --preset=%PRESET%
 cmake "%OGRE_SOURCE_DIR%" -B "%OGRE_BUILD_DIR%" --preset=%PRESET%
 

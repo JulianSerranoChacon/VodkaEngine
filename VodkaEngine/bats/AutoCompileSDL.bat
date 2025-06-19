@@ -8,18 +8,12 @@ if "%1"=="" (
     set CONFIGURATION=%1
 )
 
-if "%2"=="" (
-    set PLATFORM=x64
-) else (
-    set PLATFORM=%2
-)
-
 :: Si queremos hacer esto super seguro, se puede comprobar si Visual Studio 2022 está instalado
 set MSBUILD_PATH=MSBuild
 set BAT_DIR=%~dp0
 set SDL_DIR=%BAT_DIR%\..\Dependencies\SDL
 set SOLUTION_DIR=%BAT_DIR%\..\Dependencies\SDL\VisualC\SDL\SDL.vcxproj
-set BUILD_DIR=%BAT_DIR%\..\Dependencies\SDL\out\%PLATFORM%\%CONFIGURATION%
+set BUILD_DIR=%BAT_DIR%\..\Dependencies\SDL\out\x64\%CONFIGURATION%
 set LIB_DEST=%BAT_DIR%\..\lib\SDL\
 set BIN_DEST=%BAT_DIR%\..\build\
 
@@ -31,8 +25,8 @@ if not exist "%BUILD_DIR%" (
 echo Comenzando a compilar SDL...
 
 :: Dejamos aquí las dos opciones para decidir si queremos más o menos información en la compilación
-:: %MSBUILD_PATH% /v:q -p:Configuration=%CONFIG% -p:Platform=%PLATFORM% -p:OutDir="%DEST_DIR%" "%PROJECT_PATH%" 
-%MSBUILD_PATH% "%SOLUTION_DIR%" -p:Configuration=%CONFIGURATION% -p:Platform=%PLATFORM% -p:OutDir="%BUILD_DIR%"
+:: %MSBUILD_PATH% /v:q -p:Configuration=%CONFIG% -p:Platform=x64 -p:OutDir="%DEST_DIR%" "%PROJECT_PATH%" 
+%MSBUILD_PATH% "%SOLUTION_DIR%" -p:Configuration=%CONFIGURATION% -p:Platform=x64 -p:OutDir="%BUILD_DIR%"
 
 
 if %ERRORLEVEL% NEQ 0 (
