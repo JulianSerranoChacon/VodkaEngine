@@ -194,6 +194,15 @@ void EngineCore::unregisterProjectComponents()
 	auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(_hModule, "unregisterComponents"));
 
 	// No hace falta hacer comprobacion de la existencia de "unregisterComponents", pues esta se hizo en loadDll()
+	//Sin embargo, vamos a hacerla para evitar excepciones descontroladas
+
+	if (!miFuncion)
+	{
+		std::string error2 = "Error al obtener la funcion. Codigo: " + std::to_string(GetLastError());
+		FreeLibrary(_hModule);
+		throw vdk_Utils::FatalVdkError(error2.c_str());
+	}
+
 	miFuncion();
 }
 
