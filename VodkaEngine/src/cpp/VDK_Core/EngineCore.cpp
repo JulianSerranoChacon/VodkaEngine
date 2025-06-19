@@ -122,9 +122,9 @@ void EngineCore::freeGame()
 	vdk_input::InputManager::getInstance()->unregisterWindowFocusEvents();
 	freeScenes();
 	vdk_debug::log(vdk_debug::getLoc(), "Preparando el cierre de DLL");
-		freeDll();
-		vdk_debug::log(vdk_debug::getLoc(), "Preparando el cierre de juego");
-		freeComponentFactory();
+	freeDll();
+	vdk_debug::log(vdk_debug::getLoc(), "Preparando el cierre de juego");
+	freeComponentFactory();
 }
 
 void EngineCore::freeEngine()
