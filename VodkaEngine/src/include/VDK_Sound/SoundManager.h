@@ -82,6 +82,8 @@ namespace vdk_sound {
          */
         VDK_API static void init();
 
+        VDK_API void initPriv();
+
         /**
          * @brief Metodo que libera el sistema de audio del motor
          * @return

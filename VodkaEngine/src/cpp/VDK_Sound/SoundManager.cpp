@@ -28,20 +28,32 @@ void SoundManager::init()
     if(_instance == nullptr)
     {
         vdk_debug::log(vdk_debug::getLoc(), "Inicializando Modulo de Sonido..." );
-        _instance = new SoundManager();
+        SoundManager* temp = new SoundManager();
 
-        FMOD_RESULT result;
-        result = FMOD::System_Create(&_instance->_system);
-        errorCheck(result, true);
-
-        result = _instance->_system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
-        errorCheck(result, true);
-
-        _instance->_listeners = std::vector<bool>(FMOD_MAX_LISTENERS, false);
-
-        _instance->defaultChannelSetup();
+        try {
+            temp->initPriv();
+        }
+        catch (...) {
+            delete temp;
+            throw;
+        }
+        
+        _instance = temp;
         vdk_debug::log(vdk_debug::getLoc(), "Modulo de Sonido inicializado" );
     }
+}
+
+void SoundManager::initPriv() {
+    FMOD_RESULT result;
+    result = FMOD::System_Create(&_system);
+    errorCheck(result, true);
+
+    result = _system->init(DEFAULT_CHANNELS, FMOD_INIT_NORMAL, 0);
+    errorCheck(result, true);
+
+    _listeners = std::vector<bool>(FMOD_MAX_LISTENERS, false);
+
+    defaultChannelSetup();
 }
 
 void SoundManager::close()
