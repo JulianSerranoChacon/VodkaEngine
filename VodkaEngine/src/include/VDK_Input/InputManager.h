@@ -279,6 +279,8 @@ private:
      */
     VDK_API static void init(vdk_render::Window* win);
 
+    VDK_API void initPriv(vdk_render::Window* win);
+
     /**
      * @brief Cierra el sistema de Input
      */

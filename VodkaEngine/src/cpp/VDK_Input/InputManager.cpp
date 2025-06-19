@@ -19,32 +19,42 @@ vdk_input::InputManager *vdk_input::InputManager::getInstance()
     return _instance;
 }
 
-void vdk_input::InputManager::init(vdk_render::Window *win)
+void vdk_input::InputManager::init(vdk_render::Window* win)
 {
-    if(_instance == nullptr)
+    if (_instance == nullptr)
     {
         vdk_debug::log(vdk_debug::getLoc(), "Inicializando Modulo de Input...");
-        _instance = new InputManager();
+        InputManager* temp = new InputManager();
 
-        // inicializaciones necesarias...
-        getInstance()->_currentWindow = win;
-        // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hara una
-        // ventana temporal para poder hacer pruebas luego se delegar este trabajo en Ogre
-        if(SDL_Init(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
-        {
-            throw vdk_Utils::VdkException(SDL_GetError());
+        try {
+            temp->initPriv(win); // La instancia se configura internamente
+        }
+        catch (...) {
+            delete temp; // Si falla la inicialización, la instancia no queda colgando
+            throw;
         }
 
-        // Comprobacion y conexion de los mandos conectados al ordenador
-        if(SDL_NumJoysticks() > 0)
-        {
-            getInstance()->_gamePad = SDL_GameControllerOpen(0);
-        }
-
-        getInstance()->addUIAction();
-
-        vdk_debug::log(vdk_debug::getLoc(), "Modulo de input inicializado" );
+        _instance = temp; // Solo ahora se guarda como instancia válida
+        vdk_debug::log(vdk_debug::getLoc(), "Modulo de input inicializado");
     }
+}
+
+VDK_API void vdk_input::InputManager::initPriv(vdk_render::Window* win)
+{
+    // inicializaciones necesarias...
+    this->_currentWindow = win;
+    // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hara una
+    // ventana temporal para poder hacer pruebas luego se delegar este trabajo en Ogre
+    if (SDL_Init(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0) {
+        throw vdk_Utils::VdkException(SDL_GetError());
+    }
+    
+    // Comprobacion y conexion de los mandos conectados al ordenador
+    if (SDL_NumJoysticks() > 0) {
+        this->_gamePad = SDL_GameControllerOpen(0);
+    }
+
+    this->addUIAction();
 }
 
 void vdk_input::InputManager::close()
