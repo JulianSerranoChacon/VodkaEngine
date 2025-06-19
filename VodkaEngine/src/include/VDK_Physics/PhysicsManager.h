@@ -177,6 +177,12 @@ private:
     PhysicsManager() = default;
     ~PhysicsManager() = default;
 
+
+    /**
+     * @brief inicializa los recursos que necesite el singleton
+     */
+    VDK_API void initPriv();
+
     /**
      * @brief genera los datos de la colison que seran procesados
      * @param object objeto base
