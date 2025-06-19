@@ -11,6 +11,8 @@
 
 
 #include "DebugMain.h"
+#include "VdkException.h"
+
 namespace vdk_UI
 {
 UIManager *UIManager::_instance = nullptr;
@@ -22,56 +24,75 @@ VDK_API void UIManager::init(vdk_render::Window* win)
 {
     if(_instance == nullptr)
     {
-        _instance = new UIManager();
+        vdk_debug::log(vdk_debug::getLoc(), "Inicializando Modulo de UI...");
+        UIManager* temp = new UIManager();
 
-        getInstance()->_currentWindow = win;
-         /* // Crea el OverlaySystem para la UI
-        _overlaySystem = new Ogre::OverlaySystem();
+        try {
+            temp->initPriv(win);
+        }
+        catch (...) {
+            delete temp;
+            throw;
+        }
 
-        Ogre::Root *root = Ogre::Root::getSingletonPtr();
-        Ogre::SceneManager *sceneManager;
-        sceneManager = root->getSceneManager("SceneManagerInstance1"); //SceneManger de Ogre
-        sceneManager->addRenderQueueListener(_overlaySystem);*/
-        _overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
-
-        //Para probar
-
-        /*        
-        VDK_Panel* panel;
-        panel = new VDK_Panel("panel");
-
-        panel->setPosition(0.0, 0.0);
-        panel->setDimensions(0.1f, 0.1f);
-        panel->setMaterialName("Shrek");
-
-        VDK_Label *label = new VDK_Label("texto", "Hola");
-        label->setPosition(0, 0);
-        label->setDimensions(1, 1);
-        //label->setMaterialName("Shrek");
-        panel->addChild(label);
-
-        panel->registerInOverlay(_overlay);
-
-
-        VDK_Button *boton;
-        boton = new VDK_Button("boton", "Haz clic aqui");
-        boton->setDimensions(0.15f, 0.15f);
-        boton->setPosition(0.5f, 0.5f);
-        boton->setMaterialName("MinionMat");
-        boton->getText()->setPosition(0.075f, 0.075f);        
-        boton->registerInOverlay(_overlay);
-
-        VDK_Slider* slider;
-        slider = new VDK_Slider("mySlider",0.5f,0,1,vdk_UI::DIRECTION::UPTODOWN);
-        slider->setDimensions(0.10f, 0.10f);        
-        slider->setPosition(0.2f, 0.75f);
-        slider->setMaterialName("MinionMat");
-        slider->setFillabletMaterialName("Shrek");
-        slider->registerInOverlay(_overlay);
-
-        //*/
-        _overlay->show();
+        _instance = temp;
+        vdk_debug::log(vdk_debug::getLoc(), "Modulo de UI inicializado");
     }
+}
+
+VDK_API void UIManager::initPriv(vdk_render::Window* win)
+{
+    _currentWindow = win;
+
+    if (!_currentWindow)
+    {
+        throw vdk_Utils::VdkException("Fallo al inicializar currentWindow");
+    }
+
+    _overlay = Ogre::OverlayManager::getSingletonPtr()->create("myOverlay");
+
+    if (!_overlay)
+    {
+        throw vdk_Utils::VdkException("Fallo al inicializar overlay");
+    }
+
+    //Para probar
+
+    /*
+    VDK_Panel* panel;
+    panel = new VDK_Panel("panel");
+
+    panel->setPosition(0.0, 0.0);
+    panel->setDimensions(0.1f, 0.1f);
+    panel->setMaterialName("Shrek");
+
+    VDK_Label *label = new VDK_Label("texto", "Hola");
+    label->setPosition(0, 0);
+    label->setDimensions(1, 1);
+    //label->setMaterialName("Shrek");
+    panel->addChild(label);
+
+    panel->registerInOverlay(_overlay);
+
+
+    VDK_Button *boton;
+    boton = new VDK_Button("boton", "Haz clic aqui");
+    boton->setDimensions(0.15f, 0.15f);
+    boton->setPosition(0.5f, 0.5f);
+    boton->setMaterialName("MinionMat");
+    boton->getText()->setPosition(0.075f, 0.075f);
+    boton->registerInOverlay(_overlay);
+
+    VDK_Slider* slider;
+    slider = new VDK_Slider("mySlider",0.5f,0,1,vdk_UI::DIRECTION::UPTODOWN);
+    slider->setDimensions(0.10f, 0.10f);
+    slider->setPosition(0.2f, 0.75f);
+    slider->setMaterialName("MinionMat");
+    slider->setFillabletMaterialName("Shrek");
+    slider->registerInOverlay(_overlay);
+
+    //*/
+    _overlay->show();
 }
 
 VDK_API void UIManager::close()

@@ -101,6 +101,8 @@ private:
     UIManager() = default;
     ~UIManager() = default;
 
+    VDK_API void initPriv(vdk_render::Window* win);
+
     /**
      * @brief Instancia del singleton de UIManager
      */
