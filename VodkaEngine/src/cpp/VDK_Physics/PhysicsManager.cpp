@@ -50,7 +50,7 @@ void vdk_physics::PhysicsManager::init()
 		PhysicsManager* temp = new PhysicsManager();
 
 		try {
-
+			temp->initPriv();
 		}
 		catch (...) {
 			delete temp;
