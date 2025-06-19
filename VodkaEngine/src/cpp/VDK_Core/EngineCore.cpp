@@ -121,8 +121,8 @@ void EngineCore::freeGame()
 	vdk_input::InputManager::getInstance()->_actionMap.freeActions();
 	vdk_input::InputManager::getInstance()->unregisterWindowFocusEvents();
 	freeScenes();
-	freeComponentFactory();
 	freeDll();
+	freeComponentFactory();
 }
 
 void EngineCore::freeEngine()
@@ -420,7 +420,7 @@ void EngineCore::freeComponentFactory()
 	unregisterEngineComponents();
 
 	// borrar el singleton de ComponentFactory
-	// IMPORTANTE: debe hacerse antes de liberar la dll
+	// IMPORTANTE: debe hacerse DESPUES de liberar la dll
 	vdk_EC::ComponentFactory::close();
 }
 
