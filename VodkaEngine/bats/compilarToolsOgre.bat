@@ -1,18 +1,6 @@
 @echo off
 setlocal
 
-if exist "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" (
-    for /f "usebackq tokens=*" %%i in (`"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set InstallDir=%%i
-) else (
-    echo "Error: vswhere.exe not found."
-    exit /b 1
-)
-
-:: La ubicacion de la developer cmd de visual studio
-set VsDevCmd="%InstallDir%\Common7\Tools\VsDevCmd.bat"
-:: Llamar a developer build winddow
-call %VsDevCmd%
-
 :: Configurar paths
 set BAT_DIR=%~dp0
 set BIN_DIR=%BAT_DIR%\..\Dependencies\ogre\out\x64\bin\tools
