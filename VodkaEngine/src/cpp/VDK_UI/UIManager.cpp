@@ -40,7 +40,7 @@ VDK_API void UIManager::init(vdk_render::Window* win)
     }
 }
 
-void UIManager::initPriv(vdk_render::Window* win)
+VDK_API void UIManager::initPriv(vdk_render::Window* win)
 {
     _currentWindow = win;
 
