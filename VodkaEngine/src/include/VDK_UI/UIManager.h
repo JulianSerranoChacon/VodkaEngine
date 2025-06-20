@@ -30,7 +30,7 @@ class VDK_Label;
 class VDK_Button;
 class VDK_Slider;
 
-class UIManager
+VDK_API class UIManager
 {
 public:
     // METODOS BASICOS DE CLASE

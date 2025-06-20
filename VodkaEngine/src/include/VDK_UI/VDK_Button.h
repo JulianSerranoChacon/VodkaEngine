@@ -21,7 +21,7 @@ namespace vdk_UI
 {
 using CallbackClickeable = std::function<void(void)>;
 
-class VDK_Button: public VDK_UIContainer
+VDK_API class VDK_Button: public VDK_UIContainer
 {
 public:
     /**
