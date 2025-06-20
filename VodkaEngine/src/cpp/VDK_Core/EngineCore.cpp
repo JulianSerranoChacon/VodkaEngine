@@ -121,8 +121,10 @@ void EngineCore::freeGame()
 	vdk_input::InputManager::getInstance()->_actionMap.freeActions();
 	vdk_input::InputManager::getInstance()->unregisterWindowFocusEvents();
 	freeScenes();
-	freeComponentFactory();
+	// se quita el registro de los componentes del juego
+	unregisterProjectComponents();
 	freeDll();
+	freeComponentFactory();
 }
 
 void EngineCore::freeEngine()
@@ -422,14 +424,11 @@ void EngineCore::runMainLoop()
 
 void EngineCore::freeComponentFactory()
 {
-	// se quita el registro de los componentes del ju
-	unregisterProjectComponents();
-
+	// IMPORTANTE: debe hacerse DESPUES de quitar el registro de los componentes de los juegos y liberar la dll
 	// se quita el registro de los componentes del motor
 	unregisterEngineComponents();
 
 	// borrar el singleton de ComponentFactory
-	// IMPORTANTE: debe hacerse DESPUES de liberar la dll
 	vdk_EC::ComponentFactory::close();
 }
 
