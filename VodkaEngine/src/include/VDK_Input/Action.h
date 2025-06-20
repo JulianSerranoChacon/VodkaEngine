@@ -192,6 +192,8 @@ public:
      */
     VDK_API void unsuscribe(ActionCall call, void* ins);
 
+    VDK_API void unsuscribeAll();
+
     /**
      * @brief Determina las teclas que se usaran para procesar el teclado como si fuera un joystick2D
      * @param up 

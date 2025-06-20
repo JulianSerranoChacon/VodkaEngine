@@ -91,7 +91,7 @@ void EngineCore::loadGame()
 
 		//Limpiamos el mapa de acciones por si no se ha eliminado alguna
 		vdk_input::InputManager::getInstance()->_actionMap.freeActions();
-		vdk_input::InputManager::getInstance()->clearWindowEvents();
+		vdk_input::InputManager::getInstance()->unregisterWindowFocusEvents();
 		freeScenes();
 		freeComponentFactory();
 
@@ -119,10 +119,13 @@ void EngineCore::freeGame()
 {
 	//Limpiamos el mapa de acciones por si no se ha eliminado alguna
 	vdk_input::InputManager::getInstance()->_actionMap.freeActions();
-	vdk_input::InputManager::getInstance()->clearWindowEvents();
+	vdk_input::InputManager::getInstance()->unregisterWindowFocusEvents();
 	freeScenes();
-	freeComponentFactory();
+	// se quita el registro de los componentes del juego
+	unregisterProjectComponents();
+	// se quita la dll y despues el registro de los componentes del motor
 	freeDll();
+	freeComponentFactory();
 }
 
 void EngineCore::freeEngine()
@@ -161,6 +164,11 @@ void EngineCore::initModules()
 		
 		// INIT TIME
 		vdk_Utils::Time::init();
+
+		// INIT SCENE MANAGER
+		vdk_core::SceneManager::init();
+
+		_sceneManager = vdk_core::SceneManager::getInstance();
 	}
 	catch (vdk_Utils::VdkException& e)
 	{
@@ -189,6 +197,15 @@ void EngineCore::unregisterProjectComponents()
 	auto miFuncion = reinterpret_cast<void (*)()>(GetProcAddress(_hModule, "unregisterComponents"));
 
 	// No hace falta hacer comprobacion de la existencia de "unregisterComponents", pues esta se hizo en loadDll()
+	//Sin embargo, vamos a hacerla para evitar excepciones descontroladas
+
+	if (!miFuncion)
+	{
+		std::string error2 = "Error al obtener la funcion. Codigo: " + std::to_string(GetLastError());
+		FreeLibrary(_hModule);
+		throw vdk_Utils::FatalVdkError(error2.c_str());
+	}
+
 	miFuncion();
 }
 
@@ -258,7 +275,8 @@ void EngineCore::loadFirstScene()
 {
 	try {
 		//asignar el engine core al scene manager
-		SceneManager::setEngineCore(this);
+		_sceneManager->setEngineCore(this);
+		//SceneManager::setEngineCore(this);
 
 
 		//creamos la escena _persistentScene
@@ -407,14 +425,11 @@ void EngineCore::runMainLoop()
 
 void EngineCore::freeComponentFactory()
 {
-	// se quita el registro de los componentes del ju
-	unregisterProjectComponents();
-
+	// IMPORTANTE: debe hacerse DESPUES de quitar el registro de los componentes de los juegos y liberar la dll
 	// se quita el registro de los componentes del motor
 	unregisterEngineComponents();
 
 	// borrar el singleton de ComponentFactory
-	// IMPORTANTE: debe hacerse antes de liberar la dll
 	vdk_EC::ComponentFactory::close();
 }
 
@@ -605,20 +620,22 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 
 		//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
 		addComponentsInScene(newScene);
+		auto t2 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en poner compnentes: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
 
         //llamar al awake/start/onEnable de todos los componentes de la escena
         awakeComponentsInScene(newScene);
-		auto t2 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
+		auto t3 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
 
         startComponentsInScene(newScene);
-		auto t3 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
+		auto t4 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
 
         enableComponentsInScene(newScene);
-		auto t4 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
-		log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t4 - t0).count()));
+		auto t5 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t5 - t4).count()));
+		log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t5 - t0).count()));
 
     }
     else { // si la escena no estaba cargada 

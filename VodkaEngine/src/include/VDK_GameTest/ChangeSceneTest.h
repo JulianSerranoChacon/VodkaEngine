@@ -32,7 +32,6 @@ public:
 
 
 private:
-
 	vdk_input::Action::ActionCallList::iterator changeSceneActionIt;
 
 	bool changedScene = false;

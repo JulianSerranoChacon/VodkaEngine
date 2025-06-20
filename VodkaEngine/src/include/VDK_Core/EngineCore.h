@@ -345,6 +345,7 @@ private:
 
 	// modulos 
 	vdk_render::RenderManager *_renderManager = nullptr;
+	vdk_core::SceneManager* _sceneManager = nullptr;
 #pragma endregion
 
 

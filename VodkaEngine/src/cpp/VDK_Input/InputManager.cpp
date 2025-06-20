@@ -19,32 +19,42 @@ vdk_input::InputManager *vdk_input::InputManager::getInstance()
     return _instance;
 }
 
-void vdk_input::InputManager::init(vdk_render::Window *win)
+void vdk_input::InputManager::init(vdk_render::Window* win)
 {
-    if(_instance == nullptr)
+    if (_instance == nullptr)
     {
         vdk_debug::log(vdk_debug::getLoc(), "Inicializando Modulo de Input...");
-        _instance = new InputManager();
+        InputManager* temp = new InputManager();
 
-        // inicializaciones necesarias...
-        getInstance()->_currentWindow = win;
-        // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hara una
-        // ventana temporal para poder hacer pruebas luego se delegar este trabajo en Ogre
-        if(SDL_Init(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
-        {
-            throw vdk_Utils::VdkException(SDL_GetError());
+        try {
+            temp->initPriv(win); // La instancia se configura internamente
+        }
+        catch (...) {
+            delete temp; // Si falla la inicialización, la instancia no queda colgando
+            throw;
         }
 
-        // Comprobacion y conexion de los mandos conectados al ordenador
-        if(SDL_NumJoysticks() > 0)
-        {
-            getInstance()->_gamePad = SDL_GameControllerOpen(0);
-        }
-
-        getInstance()->addUIAction();
-
-        vdk_debug::log(vdk_debug::getLoc(), "Modulo de input inicializado" );
+        _instance = temp; // Solo ahora se guarda como instancia válida
+        vdk_debug::log(vdk_debug::getLoc(), "Modulo de input inicializado");
     }
+}
+
+VDK_API void vdk_input::InputManager::initPriv(vdk_render::Window* win)
+{
+    // inicializaciones necesarias...
+    this->_currentWindow = win;
+    // IMPORTANTE el input de sdl necesita de una ventana para funcionar, por ahora se hara una
+    // ventana temporal para poder hacer pruebas luego se delegar este trabajo en Ogre
+    if (SDL_Init(SDL_INIT_EVENTS | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0) {
+        throw vdk_Utils::VdkException(SDL_GetError());
+    }
+    
+    // Comprobacion y conexion de los mandos conectados al ordenador
+    if (SDL_NumJoysticks() > 0) {
+        this->_gamePad = SDL_GameControllerOpen(0);
+    }
+
+    this->addUIAction();
 }
 
 void vdk_input::InputManager::close()
@@ -52,6 +62,9 @@ void vdk_input::InputManager::close()
     if(_instance != nullptr)
     {
         vdk_debug::log(vdk_debug::getLoc(), "Cerrando Modulo de Input..." );
+
+        getInstance()->removeUIAction();
+
         getInstance()->_currentWindow = nullptr;
         if(getInstance()->_gamePad != nullptr)
         {
@@ -122,15 +135,15 @@ void vdk_input::InputManager::update()
                     
                     if (ev.window.event == SDL_WINDOWEVENT_FOCUS_GAINED) {
                         _windowFocused = true;
-                        for (auto func : _focusGainedEvent) {
-                            func();
+                        for (auto pair : _focusGainedEvent) {
+                            pair.second();
                         }
                     }
 
                     if (ev.window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
                         _windowFocused = false;
-                        for (auto func : _focusLostEvent) {
-                            func();
+                        for (auto pair : _focusLostEvent) {
+                            pair.second();
                         }
                     }
 
@@ -161,10 +174,15 @@ vdk_input::Action *vdk_input::InputManager::getAction(const std::string &name)
     }
 }
 
-void vdk_input::InputManager::addUIAction()
+VDK_API void vdk_input::InputManager::addUIAction()
 {
     addAction(vdk_input::Action::eActionType::BUTTON, "UIMouseButton");
     bindAction(SDL_BUTTON_LEFT, "UIMouseButton");
+}
+
+VDK_API void vdk_input::InputManager::removeUIAction() 
+{
+    removeAction("UIMouseButton");
 }
 
 VDK_API void vdk_input::InputManager::lockMouse(bool lock)
@@ -174,14 +192,26 @@ VDK_API void vdk_input::InputManager::lockMouse(bool lock)
     SDL_SetRelativeMouseMode(_mouseLocked ? SDL_TRUE : SDL_FALSE);
 }
 
-VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusGained(std::function<void()> func)
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusGained(const std::string& funcName, std::function<void()> func)
 {
-    _focusGainedEvent.push_back(func);
+    _focusGainedEvent.emplace(funcName, func);
 }
 
-VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusLost(std::function<void()> func)
+VDK_API void vdk_input::InputManager::unbindFunctionToWindowsFocusGained(const std::string& funcName) 
 {
-    _focusLostEvent.push_back(func);
+    if (_focusGainedEvent.find(funcName) != _focusGainedEvent.end())
+        _focusGainedEvent.erase(funcName);
+}
+
+VDK_API void vdk_input::InputManager::bindFunctionToWindowsFocusLost(const std::string& funcName, std::function<void()> func)
+{
+    _focusLostEvent.emplace(funcName, func);
+}
+
+VDK_API void vdk_input::InputManager::unbindFunctionToWindowsFocusLost(const std::string& funcName) 
+{
+    if (_focusLostEvent.find(funcName) != _focusLostEvent.end())
+        _focusLostEvent.erase(funcName);
 }
 
 bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &name)
@@ -195,6 +225,17 @@ bool vdk_input::InputManager::bindAction(SDL_Scancode key, const std::string &na
     return true;
 }
 
+bool vdk_input::InputManager::unbindAction(SDL_Scancode key, const std::string& name)
+{
+    Action* ac = _actionMap.getAction(name);
+    if (ac == nullptr)
+        return false;
+
+    _actionMap.unbindAction(key, *ac);
+
+    return true;
+}
+
 bool vdk_input::InputManager::bindAction(SDL_GameControllerButton button, const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
@@ -202,6 +243,17 @@ bool vdk_input::InputManager::bindAction(SDL_GameControllerButton button, const 
         return false;
 
     _actionMap.bindAction(button, *ac);
+
+    return true;
+}
+
+bool vdk_input::InputManager::unbindAction(SDL_GameControllerButton button, const std::string& name)
+{
+    Action* ac = _actionMap.getAction(name);
+    if (ac == nullptr)
+        return false;
+
+    _actionMap.unbindAction(button, *ac);
 
     return true;
 }
@@ -218,6 +270,18 @@ bool vdk_input::InputManager::bindAction(uint8_t button, const std::string &name
     return true;
 }
 
+bool vdk_input::InputManager::unbindAction(uint8_t button, const std::string& name)
+{
+    assert(button > 0 && button < 4 && "Los valores del procesado de raton deben ser entre (1 y 3)");
+    Action* ac = _actionMap.getAction(name);
+    if (ac == nullptr)
+        return false;
+
+    _actionMap.unbindAction(button, *ac);
+
+    return true;
+}
+
 bool vdk_input::InputManager::bindAction(SDL_GameControllerAxis axis, const std::string &name)
 {
     Action *ac = _actionMap.getAction(name);
@@ -228,6 +292,18 @@ bool vdk_input::InputManager::bindAction(SDL_GameControllerAxis axis, const std:
 
     return true;
 }
+
+bool vdk_input::InputManager::unbindAction(SDL_GameControllerAxis axis, const std::string& name)
+{
+    Action* ac = _actionMap.getAction(name);
+    if (ac == nullptr)
+        return false;
+
+    _actionMap.unbindAction(axis, *ac);
+
+    return true;
+}
+
 
 bool vdk_input::InputManager::bindAction(const std::string &name)
 {
@@ -273,6 +349,19 @@ VDK_API void vdk_input::InputManager::unbindActionToFunc(const std::string &name
     }
 }
 
+VDK_API void vdk_input::InputManager::removeAction(const std::string& name) {
+    vdk_input::Action* act = getAction(name);
+    if (act != nullptr)
+    {
+        act->unsuscribeAll();
+        _actionMap.unbindAction(name);
+    }
+    else
+    {
+        vdk_debug::warning(vdk_debug::getLoc(), "Accion no encontrada no nay nada que desvincular");
+    }
+}
+
 VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Scancode up,
                                                  SDL_Scancode down, SDL_Scancode left,
                                                  SDL_Scancode right)
@@ -287,6 +376,24 @@ VDK_API void vdk_input::InputManager::setKeyAxis(const std::string &name, SDL_Sc
         _actionMap.bindAction(left,*act);
         _actionMap.bindAction(right,*act);
     } else
+    {
+        vdk_debug::warning(vdk_debug::getLoc(), "Accion no encontrada no nay nada que desvincular");
+    }
+}
+
+VDK_API void vdk_input::InputManager::unbindKeyAxis(const std::string& name, SDL_Scancode up,
+    SDL_Scancode down, SDL_Scancode left,
+    SDL_Scancode right) {
+    vdk_input::Action* act = getAction(name);
+
+    if (act != nullptr)
+    {
+        _actionMap.unbindAction(up, *act);
+        _actionMap.unbindAction(down, *act);
+        _actionMap.unbindAction(left, *act);
+        _actionMap.unbindAction(right, *act);
+    }
+    else
     {
         vdk_debug::warning(vdk_debug::getLoc(), "Accion no encontrada no nay nada que desvincular");
     }

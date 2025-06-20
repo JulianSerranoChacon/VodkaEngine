@@ -46,27 +46,41 @@ void vdk_physics::PhysicsManager::init()
 	if (_instance == nullptr)
 	{
 		vdk_debug::log(vdk_debug::getLoc(), "Inicalizando Modulo de fisica..." );
-		_instance = new PhysicsManager();
+		//_instance = new PhysicsManager();
+		PhysicsManager* temp = new PhysicsManager();
 
-		PX_UNUSED( true );
-
-		_instance->_foundation = PxCreateFoundation( PX_PHYSICS_VERSION, gAllocator, gErrorCallback );
-		if (!_instance->_foundation)
-		{
-			throw vdk_Utils::VdkException( "Fallo al inicializar foundation" );
+		try {
+			temp->initPriv();
+		}
+		catch (...) {
+			delete temp;
+			throw;
 		}
 
-		_instance->_physics = PxCreatePhysics( PX_PHYSICS_VERSION, *_instance->_foundation,
-											   physx::PxTolerancesScale(), true );
-		if (!_instance->_physics)
-		{
-			throw vdk_Utils::VdkException( "Fallo al inicializar Physx" );
-		}
-
-		_instance->_dispatcher = physx::PxDefaultCpuDispatcherCreate( 2 );
-		// inicializaciones necesarias...
+		_instance = temp;
 		vdk_debug::log(vdk_debug::getLoc(), "Modulo de fisica inicializado" );
 	}
+}
+
+VDK_API void vdk_physics::PhysicsManager::initPriv()
+{
+	// inicializaciones necesarias...
+	PX_UNUSED(true);
+
+	_foundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
+	if (!_foundation)
+	{
+		throw vdk_Utils::VdkException("Fallo al inicializar foundation");
+	}
+
+	_physics = PxCreatePhysics(PX_PHYSICS_VERSION, *_foundation,
+		physx::PxTolerancesScale(), true);
+	if (!_physics)
+	{
+		throw vdk_Utils::VdkException("Fallo al inicializar Physx");
+	}
+
+	_dispatcher = physx::PxDefaultCpuDispatcherCreate(2);
 }
 
 void vdk_physics::PhysicsManager::close()

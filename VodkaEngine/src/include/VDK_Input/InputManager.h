@@ -77,12 +77,29 @@ public:
     VDK_API bool bindAction(SDL_Scancode key, const std::string &name);
 
     /**
+     * @brief Desenlaza una accion a una tecla indicado por key
+     * @param key Tecla a desenlazar
+     * @param name Nombre de la accion
+     * @return true si ha sido posible desenlazar
+     */
+    VDK_API bool unbindAction(SDL_Scancode key, const std::string& name);
+
+    /**
      * @brief Enlaza una accion a un boton del mando indicado por button
      * @param button Boton del mando a enlazar
      * @param name Nombre de la accion
      * @return true si ha sido posible enlazar
      */
     VDK_API bool bindAction(SDL_GameControllerButton button, const std::string &name);
+
+    /**
+     * @brief Desenlaza una accion a un boton del mando indicado por button
+     * @param button Boton del mando a desenlazar
+     * @param name Nombre de la accion
+     * @return true si ha sido posible desenlazar
+     */
+    VDK_API bool unbindAction(SDL_GameControllerButton button, const std::string& name);
+
 
     /**
      * @brief Enlaza una accion a un boton del raton indicado por button
@@ -93,6 +110,14 @@ public:
     VDK_API bool bindAction(uint8_t button, const std::string &name);
 
     /**
+     * @brief Desenlaza una accion a un boton del raton indicado por button
+     * @param button Boton del raton a desenlazar (SDL_BUTTON_LEFT (1), SDL_BUTTON_RIGHT (3) o SDL_BUTTON_MIDDLE (2))
+     * @param name Nombre de la accion
+     * @return true si ha sido posible desenlazar
+     */
+    VDK_API bool unbindAction(uint8_t button, const std::string& name);
+
+    /**
      * @brief Enlaza una accion a un eje del mando indicado por axis
      * @param axis Eje al que asociar la accion
      * @param name Nombre de la accion
@@ -101,11 +126,25 @@ public:
     VDK_API bool bindAction(SDL_GameControllerAxis axis, const std::string &name);
 
     /**
+     * @brief Desenlaza una accion a un eje del mando indicado por axis
+     * @param axis Eje al que asociar la accion
+     * @param name Nombre de la accion
+     * @return true si ha sido posible desenlazar
+     */
+    VDK_API bool unbindAction(SDL_GameControllerAxis axis, const std::string& name);
+
+    /**
      * @brief Enlaza una accion al movimiento del raton
      * @param name Nombre de la accion
      * @return true si ha sido posible enlazar
      */
     VDK_API bool bindAction(const std::string &name);
+
+    /**
+     * @brief Desenlaza una acción de todos sus acciones
+     * @param name Nombre de la accion
+     */
+    VDK_API void removeAction(const std::string& name);
 
     /**
      * @brief Crea en el mapa de acciones una accion con el tipo y nombre indicado
@@ -126,13 +165,15 @@ public:
                                   const vdk_input::Action::ActionCall &func, void* ins);
 
     /**
-     * @brief Vincula una funcion a una accion para que la accion deje de llamar a la funcion
+     * @briefincula una funcion a una accion para que la accion deje de llamar a la funcion
      * @param name Nombre de la accion
      * @param func Encapsulacion de la funcion que se quiere desvincular
      * @return 
      */
     VDK_API void unbindActionToFunc(const std::string &name,
                                     const vdk_input::Action::ActionCall &func, void* ins);
+
+    
 
     /**
      * @brief Determina y enlaza las teclas que se usaran para procesar el teclado como si fuera un
@@ -145,6 +186,13 @@ public:
      */
     VDK_API void setKeyAxis(const std::string & name,SDL_Scancode up, SDL_Scancode down,
                                                SDL_Scancode left, SDL_Scancode right);
+    
+    /**
+     * @brief Desregistra los eventos de keyaxis
+     */
+    VDK_API void unbindKeyAxis(const std::string& name, SDL_Scancode up, SDL_Scancode down, 
+                                               SDL_Scancode left,SDL_Scancode right);
+    
     /**
      * @brief Devuelve la altura de la ventana
      * @return Altura de la ventana
@@ -191,14 +239,18 @@ public:
      * 
      * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter 
      */
-    VDK_API void bindFunctionToWindowsFocusGained(std::function<void()> func);
+    VDK_API void bindFunctionToWindowsFocusGained(const std::string& funcName, std::function<void()> func);
+
+    VDK_API void unbindFunctionToWindowsFocusGained(const std::string& funcName);
 
     /**
     * @brief Vincula unas funcion void() para ejecutarse al perder el foco de la ventana de juego
     *
     * Ideal para bloquear el cursor a la pantalla o hacerlo invisible en el caso de un shooter
     */
-    VDK_API void bindFunctionToWindowsFocusLost(std::function<void()> func);
+    VDK_API void bindFunctionToWindowsFocusLost(const std::string& funcName, std::function<void()> func);
+
+    VDK_API void unbindFunctionToWindowsFocusLost(const std::string& funcName);
 
     /**
      * @brief Indica si la ventana tiene el foco
@@ -211,8 +263,11 @@ public:
      *  
      * Esta funcion se llama previo a cerra el juego para evitar referencias a memoria invalida
      */
-    VDK_API inline void clearWindowEvents() { _focusGainedEvent.clear(); _focusLostEvent.clear(); };
+    VDK_API inline void unregisterWindowFocusEvents() { _focusGainedEvent.clear(); _focusLostEvent.clear(); };
 
+    VDK_API void addUIAction();
+
+    VDK_API void removeUIAction();
 private:
 
 
@@ -223,6 +278,8 @@ private:
      * @param win Puntero a Window que observar
      */
     VDK_API static void init(vdk_render::Window* win);
+
+    VDK_API void initPriv(vdk_render::Window* win);
 
     /**
      * @brief Cierra el sistema de Input
@@ -249,7 +306,7 @@ private:
      */
     VDK_API Action *getAction(const std::string &name);
 
-    void addUIAction();
+
 
     InputManager() = default;
     ~InputManager() = default;
@@ -284,14 +341,14 @@ private:
      * 
      * Esta lista no se abstrae como accion ya que es un caso particular muy especifico
      */
-    std::vector<std::function<void()>> _focusGainedEvent;
+    std::unordered_map<std::string, std::function<void()>> _focusGainedEvent;
 
     /**
      * @brief Vector de acciones que se lanzaran cuando la ventana sea seleccionada
      *
      * Esta lista no se abstrae como accion ya que es un caso particular muy especifico
      */
-    std::vector<std::function<void()>> _focusLostEvent;
+    std::unordered_map<std::string, std::function<void()>> _focusLostEvent;
 
     float _mouseSenese = 50.0;
 
