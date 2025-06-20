@@ -6,7 +6,7 @@ var classvdk__UI_1_1UIManager =
     [ "createPanel", "dc/d93/classvdk__UI_1_1UIManager.html#a52d52bb4602722111f7390faff8b9ca5", null ],
     [ "createSlider", "dc/d93/classvdk__UI_1_1UIManager.html#a25aa0552ca4d1bc13ff8f4853c4d517b", null ],
     [ "getInstance", "dc/d93/classvdk__UI_1_1UIManager.html#a234942a236679b27d6a468d0af396dc7", null ],
-    [ "getWindowHeight", "dc/d93/classvdk__UI_1_1UIManager.html#a5b689506805390048e8e56ea37e10d64", null ],
-    [ "getWindowWidth", "dc/d93/classvdk__UI_1_1UIManager.html#a5b4587ce1904063f652d1838fc9b6508", null ],
+    [ "getWindowHeight", "dc/d93/classvdk__UI_1_1UIManager.html#a99ddb0d34f49a866c1ad66968e7aceb8", null ],
+    [ "getWindowWidth", "dc/d93/classvdk__UI_1_1UIManager.html#aca5ceb2866e91da574210e51f3cfd8c0", null ],
     [ "init", "dc/d93/classvdk__UI_1_1UIManager.html#a2ee8bdcec898166bd363fac6ef5f8d63", null ]
 ];
