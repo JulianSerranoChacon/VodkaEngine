@@ -16,7 +16,7 @@
 namespace vdk_UI
 {
 
-VDK_API class VDK_Panel : public VDK_UIContainer
+class VDK_Panel : public VDK_UIContainer
 {
 public:
     /**

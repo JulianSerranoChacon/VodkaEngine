@@ -16,7 +16,7 @@
 namespace vdk_UI
 {
 
-VDK_API class VDK_Label : public VDK_UIElement
+class VDK_Label : public VDK_UIElement
 {
 public:
     /**

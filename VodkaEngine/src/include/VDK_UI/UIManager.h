@@ -30,7 +30,7 @@ class VDK_Label;
 class VDK_Button;
 class VDK_Slider;
 
-VDK_API class UIManager
+class UIManager
 {
 public:
     // METODOS BASICOS DE CLASE
@@ -89,11 +89,11 @@ public:
     VDK_API VDK_Slider *createSlider(std::string name, float value, float minValue = 0,
                                      float maxValue = 1);
 
-    VDK_API float getWindowWidth() {
+    VDK_API int getWindowWidth() {
         return _currentWindow->getWindowInfo().width;
     }
 
-    VDK_API float getWindowHeight() {
+    VDK_API int getWindowHeight() {
         return _currentWindow->getWindowInfo().height;
     }
 
@@ -101,7 +101,7 @@ private:
     UIManager() = default;
     ~UIManager() = default;
 
-    VDK_API void initPriv(vdk_render::Window* win);
+    void initPriv(vdk_render::Window* win);
 
     /**
      * @brief Instancia del singleton de UIManager

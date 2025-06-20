@@ -21,7 +21,7 @@ namespace Ogre {
 namespace vdk_UI
 {
 
-VDK_API class VDK_UIContainer : public VDK_UIElement
+class VDK_UIContainer : public VDK_UIElement
 {
 public:
     virtual ~VDK_UIContainer();

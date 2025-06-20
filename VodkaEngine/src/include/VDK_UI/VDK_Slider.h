@@ -21,7 +21,7 @@ class VDK_Panel;
 VDK_API enum class FILL_MODE { FILL, RESIZE};
 VDK_API enum class DIRECTION { RIGHTTOLEFT, LEFTTORIGHT, DOWNTOUP, UPTODOWN };
 
-VDK_API class VDK_Slider : public VDK_UIContainer
+class VDK_Slider : public VDK_UIContainer
 {
 public:
     /**

@@ -23,7 +23,7 @@ namespace vdk_UI
 /**
  * @brief Clase base de la que heredan los principales elementos de UI
  */
-VDK_API class VDK_UIElement
+class VDK_UIElement
 {
 public:
 
