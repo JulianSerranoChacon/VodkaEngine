@@ -1,4 +1,3 @@
-#pragma once
 #include "TestComponent.h"
 #include <iostream>
 

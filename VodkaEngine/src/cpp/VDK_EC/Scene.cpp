@@ -1,7 +1,3 @@
-#pragma once
-
-
-
 #include "Scene.h"
 #include "ComponentFactory.h"
 

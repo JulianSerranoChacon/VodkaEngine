@@ -1,5 +1,3 @@
-#pragma once
-
 #include "VDK_Time.h"
 
 #include "VDK_Debug/DebugMain.h"

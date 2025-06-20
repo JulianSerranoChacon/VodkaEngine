@@ -1,5 +1,3 @@
-#pragma once
-
 #include "UID_Manager.h"
 
 namespace vdk_EC {

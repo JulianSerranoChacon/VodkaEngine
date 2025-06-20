@@ -1,5 +1,3 @@
-#pragma once
-
 #include "GameObject.h"
 #include "Scene.h"
 #include "DebugMain.h"
