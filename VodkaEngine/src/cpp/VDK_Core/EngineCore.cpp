@@ -123,6 +123,7 @@ void EngineCore::freeGame()
 	freeScenes();
 	// se quita el registro de los componentes del juego
 	unregisterProjectComponents();
+	// se quita la dll y despues el registro de los componentes del motor
 	freeDll();
 	freeComponentFactory();
 }
