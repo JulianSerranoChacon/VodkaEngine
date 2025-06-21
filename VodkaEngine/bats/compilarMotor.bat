@@ -8,7 +8,6 @@ set PLATFORM=x64
 
 ::cambiar config y platform por los argumentos (se usara en un futuro con un script que compile todo)
 if not "%1"=="" set CONFIG=%1
-if not "%2"=="" set PLATFORM=%2
 
 :: Obtener la ruta del script y usarla como base
 set BASE_DIR=%~dp0
