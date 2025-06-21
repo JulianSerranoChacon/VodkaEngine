@@ -73,8 +73,10 @@ void EngineCore::initEngine()
 		loadConfig();
 	}
 	catch (vdk_Utils::VdkException& e) {
-
-		freeComponentFactory();
+		//Chequear si hay un componentFactory creado, si es asi, liberarlo
+		if (ComponentFactory::getInstance()) {
+			freeComponentFactory();
+		}
 		freeEngine();
 
 		throw vdk_Utils::FatalVdkError(e.what(),e.getLocation());

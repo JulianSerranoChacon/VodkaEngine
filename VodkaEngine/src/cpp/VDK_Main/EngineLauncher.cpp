@@ -7,6 +7,14 @@
 #include "VDK_Utils/VdkException.h"
 #include <SDL_messagebox.h>
 
+//Si estamos en release, escondemos la consola y usamos el entry point de Windows
+#ifdef NDEBUG
+#pragma comment(linker, "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
+#else
+//Si estamos en debug, mostramos la consola y usamos el entry point de consola
+#pragma comment(linker, "/SUBSYSTEM:CONSOLE")
+#endif
+
 namespace vdk_main {
 
 
@@ -16,6 +24,9 @@ namespace vdk_main {
 
         try
         {
+
+
+
             engineCore.initEngine();
             vdk_debug::log(vdk_debug::getLoc(), "Engine Inicializado");
 

@@ -99,7 +99,6 @@ public:
         static_assert(std::is_base_of<Component, T>::value,
             "T debe heredar de Component");
 
-
         constructorMap.erase(typeid(T).name());
         destructorMap.erase(typeid(T).name());
 
