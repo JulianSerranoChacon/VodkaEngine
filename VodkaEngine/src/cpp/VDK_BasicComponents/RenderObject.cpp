@@ -92,11 +92,7 @@ void RenderObject::awake()
             _rdrManager = vdk_render::RenderManager::getInstance();
             Ogre::SceneManager* sM = _rdrManager->getSceneManager();
 
-            // cargamos la malla si no está en memoria, si no existe, excepcion
-            if (!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
-            {
-                throw vdk_Utils::VdkException("Malla no existente");
-            }
+            
 
             _OgreEnt = sM->createEntity(_meshName);
             _node = sM->getRootSceneNode()->createChildSceneNode();
