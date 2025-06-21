@@ -95,14 +95,7 @@ void RenderObject::awake()
             // cargamos la malla si no está en memoria, si no existe, excepcion
             if (!Ogre::MeshManager::getSingleton().resourceExists(_meshName))
             {
-                try
-                {
-                    Ogre::MeshManager::getSingleton().load(_meshName, "General");
-                }
-                catch (const Ogre::Exception& e)
-                {
-                    throw vdk_Utils::VdkException(e.getDescription().c_str());
-                }
+                throw vdk_Utils::VdkException("Malla no existente");
             }
 
             _OgreEnt = sM->createEntity(_meshName);
