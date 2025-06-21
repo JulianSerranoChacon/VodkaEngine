@@ -18,6 +18,7 @@ vdk_physics::RigidBody::RigidBody() : Component()
 	mass = 0.0f;
 	damping = 0.0f;
 	useDamping = false;
+	CCDEnabled = false;
 }
 
 vdk_physics::RigidBody::~RigidBody()
@@ -27,7 +28,7 @@ vdk_physics::RigidBody::~RigidBody()
 void vdk_physics::RigidBody::awake()
 {
 	try {
-		createRigidBody(_bodyType, mass, useDamping, damping);
+		createRigidBody(_bodyType, mass, useDamping, damping, CCDEnabled);
 	}
 	catch (...) {
 		throw;
@@ -78,7 +79,7 @@ void vdk_physics::RigidBody::onSceneChange(const vdk_EC::Scene* newScene)
 		getComponent<Collider>()->_mActor = _mActor;
 }
 
-void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD)
+void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD, bool CCDEnabled)
 {
 	vdk_physics::PhysicsManager* phMan = vdk_physics::PhysicsManager::getInstance();
 
@@ -103,7 +104,9 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 		_mActor = coll->_mActor;
 		setMass(mass);
 		physx::PxRigidBodyExt::updateMassAndInertia( *static_cast<physx::PxRigidDynamic*>(_mActor), 0.15 );
-		static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
+
+		if (CCDEnabled)
+			static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
 
 		if (useDamping)
 			static_cast<physx::PxRigidDynamic*>(_mActor)->setLinearDamping(dampingD);
@@ -140,6 +143,8 @@ void vdk_physics::RigidBody::initSerializedFields(
 		damping = getValue<float>(map, "damping");
 
 		_bodyType = (RigidBodyType)type;
+
+		CCDEnabled = getValue<bool>(map, "ccdEnabled");
 	}
 	catch (vdk_Utils::VdkException& e)
 	{

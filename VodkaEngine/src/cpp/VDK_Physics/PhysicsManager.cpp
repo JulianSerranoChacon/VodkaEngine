@@ -219,7 +219,7 @@ physx::PxFilterFlags customFilterShader( physx::PxFilterObjectAttributes attribu
 		return physx::PxFilterFlag::eDEFAULT;
 	}
 
-	pairFlags = physx::PxPairFlag::eCONTACT_DEFAULT | physx::PxPairFlag::eNOTIFY_TOUCH_FOUND | physx::PxPairFlag::eNOTIFY_TOUCH_LOST;
+	pairFlags = physx::PxPairFlag::eCONTACT_DEFAULT | physx::PxPairFlag::eNOTIFY_TOUCH_FOUND | physx::PxPairFlag::eNOTIFY_TOUCH_LOST | physx::PxPairFlag::eDETECT_CCD_CONTACT | physx::PxPairFlag::eNOTIFY_TOUCH_CCD;
 	return physx::PxFilterFlag::eDEFAULT;
 }
 
@@ -230,7 +230,7 @@ VDK_API void vdk_physics::PhysicsManager::createPhysicScene( const SceneId& id )
 	sceneDesc.cpuDispatcher = _dispatcher;
 	//sceneDesc.filterShader = physx::PxDefaultSimulationFilterShader;
 	sceneDesc.filterShader = customFilterShader;
-	//sceneDesc.flags |= physx::PxSceneFlag::eENABLE_CCD;
+	sceneDesc.flags |= physx::PxSceneFlag::eENABLE_CCD;
 	// sceneDesc.simulationEventCallback = &gContactReportCallback;
 	physx::PxScene* scene = _physics->createScene( sceneDesc );
 	scene->setSimulationEventCallback( this );

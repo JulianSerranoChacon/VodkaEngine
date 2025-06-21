@@ -61,7 +61,7 @@ public:
      * @param useDamping Valor que determinara si aplicar o no el damping, cuando el RigidBody vaya a ser DYNAMIC
      * @param dampingD Valor del damping que será aplicado si el RigidBody va a ser DYNAMIC para controlar mejor la velocidad a gusto
      */
-    void createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD);
+    void createRigidBody(RigidBodyType type, float mass, bool useDamping, float dampingD, bool CCDEnabled);
 
     void initSerializedFields(
         std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
@@ -153,7 +153,8 @@ private:
     float mass;
     float damping;
     bool useDamping;
-
+    //Deteccion de colisiones continua
+    bool CCDEnabled;
 };
 
 } // namespace vdk_physics
