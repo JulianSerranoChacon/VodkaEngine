@@ -462,6 +462,11 @@ void EngineCore::freeModules()
 
 void EngineCore::freeScenes()
 {
+
+	log(getLoc(), "deleting scenes about to be loaded...");
+	_loadedScenes.clear();
+	log(getLoc(), "deleting scenes about to be activated...");
+	_toActiveScenes.clear();
 	log(getLoc(), "deleting scenes about to be deactivated...");
 	for (auto& it : _toDesactiveScenes)
 	{
