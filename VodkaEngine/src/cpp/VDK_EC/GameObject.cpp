@@ -10,8 +10,9 @@ namespace vdk_EC
 		try {
 			return _scene->_gameObjectList.at(id);
 		}
-		catch (std::exception& e) {
+		catch (std::exception e) {
 			vdk_debug::warning(vdk_debug::getLoc(), "No se encontro el objeto");
+			return nullptr;
 		}
 		//este metodo es totalmente auxiliar para poder ir desarrollando (Luis)
 	}

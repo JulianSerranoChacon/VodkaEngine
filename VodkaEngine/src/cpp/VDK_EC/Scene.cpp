@@ -608,7 +608,7 @@ Scene* Scene::_instantiateScene = nullptr;
 		std::vector<Component*>& newComponentsList) {
 		 
 
-		assert(original != nullptr, "no se puede instanciar un GameObject que sea nullptr");
+		assert(original != nullptr && "no se puede instanciar un GameObject que sea nullptr");
 
 		//copiar el GameObject
 		GameObject* copy = new GameObject(*original);
@@ -950,7 +950,7 @@ Scene* Scene::_instantiateScene = nullptr;
 		{
 			component->initSerializedFields(map);
 		}
-		catch (vdk_Utils::VdkException& e)
+		catch (vdk_Utils::VdkException e)
 		{
 			throw;
 		}
