@@ -1,7 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"d8/db8/classvdk__basic__components_1_1SliderComponent.html#a576175f76e03f3500424c9cf5e319bf4":[6,0,0,10,2],
-"d8/db8/classvdk__basic__components_1_1SliderComponent.html#a89170b91d05e463d09212ad92b17a170":[6,0,0,10,12],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a8e198d489fa78ff5bbd35dcd259f1107":[6,0,0,10,13],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a914730d3e7cbdf9e02f435d715a58c04":[6,0,0,10,1],
 "d8/db8/classvdk__basic__components_1_1SliderComponent.html#a956db6d6bcf9f91f526f556f0c788276":[6,0,0,10,3],
@@ -242,12 +240,14 @@ var NAVTREEINDEX2 =
 "dc/df0/classvdk__scene__loader_1_1SceneCreator.html#ae30cd4286e9369eae7d08f27dd9a911c":[6,0,7,2,4],
 "dd/d2d/namespacevdk__physics.html":[4,0,2],
 "dd/d7b/classvdk__render_1_1RenderManager.html":[6,0,6,0],
+"dd/d7b/classvdk__render_1_1RenderManager.html#a17f5626f96ac142c7e587dd69033160f":[6,0,6,0,7],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a238fa50631689cd0a698e7aa0fd0b84a":[6,0,6,0,3],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a450443b645664eb94d572ecb1ce55259":[6,0,6,0,1],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a46f8028086d0aa64320e9f166003f3d1":[6,0,6,0,8],
-"dd/d7b/classvdk__render_1_1RenderManager.html#a54dd57df982263330a9a0bd714d77e1f":[6,0,6,0,7],
+"dd/d7b/classvdk__render_1_1RenderManager.html#a5352193f4217e3f357baa794e6360bac":[6,0,6,0,10],
+"dd/d7b/classvdk__render_1_1RenderManager.html#a61bea04483dbeb444eaa3ced676f42b9":[6,0,6,0,5],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a67c43ce254f38617dc66daa08a1fd2ef":[6,0,6,0,0],
 "dd/d7b/classvdk__render_1_1RenderManager.html#a808246843a95dca63a4f005458c90f09":[6,0,6,0,2],
-"dd/d7b/classvdk__render_1_1RenderManager.html#a98db81ad72523b934354a99b8865cf17":[6,0,6,0,5],
-"dd/d7b/classvdk__render_1_1RenderManager.html#aa436e8fb61f460b95f60df6af92155ba":[6,0,6,0,6]
+"dd/d7b/classvdk__render_1_1RenderManager.html#aca07628805e13fe3e0aa669c95f78c8d":[6,0,6,0,4],
+"dd/d7b/classvdk__render_1_1RenderManager.html#ae2a78f6e45fdb75a5c7e5fad020fe5e5":[6,0,6,0,6]
 };
