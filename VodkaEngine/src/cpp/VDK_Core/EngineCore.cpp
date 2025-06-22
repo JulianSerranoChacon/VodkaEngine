@@ -324,6 +324,9 @@ void EngineCore::loadFirstScene()
 
 
 		//REFRESH SCENES
+		refreshLoadScenes();
+
+		refreshAddScenes();
 
 		refreshChangeEnableState();
 
@@ -331,7 +334,7 @@ void EngineCore::loadFirstScene()
 
 		refreshDeleteScenes();
 
-		refreshAddScenes();
+		
 
 	}
 	catch (vdk_Utils::VdkException& e) {
