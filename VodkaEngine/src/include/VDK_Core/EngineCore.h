@@ -143,8 +143,6 @@ private:
 
 	VDK_API void activeScene(const std::string& sceneName, bool useLoaded = true);
 
-
-
 	VDK_API void unloadScene(const std::string& sceneName);
 
 	VDK_API void desactiveScene(const std::string& sceneName);

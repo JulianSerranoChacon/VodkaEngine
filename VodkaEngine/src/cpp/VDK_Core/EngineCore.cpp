@@ -1490,6 +1490,7 @@ void EngineCore::refreshAddScenes()
 		else
 		{
 			newScene = loaded->second;
+			_loadedScenes.erase(loaded);
 		}
 
 		//activamos todo
