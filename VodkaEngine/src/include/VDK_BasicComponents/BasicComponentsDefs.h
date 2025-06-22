@@ -20,9 +20,9 @@ namespace vdk_physics {
 		/**
 		 * @brief
 		 */
-		vdk_EC::GameObject* other;
-		vdk_EC::Transform* transform;
-		vdk_physics::RigidBody* rigidBody;
+		vdk_EC::GameObject* other = nullptr;
+		vdk_EC::Transform* transform = nullptr;
+		vdk_physics::RigidBody* rigidBody = nullptr;
 		vdk_Utils::Vektor3 linearVelocity;
 		vdk_Utils::Vektor3 angularVelocity;
 	};

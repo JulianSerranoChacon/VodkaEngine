@@ -18,7 +18,7 @@ public:
     void onEnable() override;
 
 private:
-    vdk_basic_components::RenderObject* _renderObject;
+    vdk_basic_components::RenderObject* _renderObject = nullptr;
 };
 
 #endif // !SINBAD_TEST_DANCE_H

@@ -130,7 +130,7 @@ void vdk_basic_components::ButtonComponent::initSerializedFields(std::unordered_
 		_font = getValue<std::string>(map, "font");
 		_text = getValue<std::string>(map, "text");
 	}
-	catch (vdk_Utils::VdkException& e)
+	catch (vdk_Utils::VdkException e)
 	{
 		throw;
 	}

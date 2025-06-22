@@ -138,9 +138,10 @@ vdk_scene_loader::SceneData* vdk_scene_loader::SerializerLua::loadScene(const ch
 	//con los refs y todo, tenemos q esperar a salir de ambito para q se destruyan
 	//asiq si da alguna clase de excepci�n, la gesti�n de memoria se tiene q hacer aqui
 	//para no dejar memory leaks ni dar errores en ejecuci�n
-	catch (vdk_Utils::VdkException& e) {
+	catch (vdk_Utils::VdkException e) {
 		lua_close(L);
-		delete data;
+		if(data != nullptr)
+			delete data;
 		throw;
 	}
 
@@ -275,7 +276,7 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 
 			initVariables[name].getBasicValue();
 			}
-			catch (std::exception& e) {
+			catch (std::exception e) {
 				throw vdk_Utils::BadLuaFormat( ("Formato de un atributo de " + className.value() + " invalido").c_str() );
 			}
 		}
@@ -432,7 +433,7 @@ vdk_EC::SerializedObject vdk_scene_loader::SerializerLua::castTypes(luabridge::L
 
 	}
 	}
-	catch (luabridge::BadExpectedAccess<void>& e) {
+	catch (luabridge::BadExpectedAccess<void> e) {
 		throw vdk_Utils::BadLuaFormat("Se intento acceder a un valor no valido");
 	}
 

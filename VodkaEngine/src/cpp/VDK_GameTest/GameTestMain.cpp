@@ -46,7 +46,7 @@ void registerComponents()
     input->bindAction(SDL_CONTROLLER_AXIS_RIGHTY, "Look");
     // Disparar
     input->addAction(vdk_input::Action::eActionType::BUTTON, "Shoot");
-    input->bindAction(SDL_MOUSEBUTTONDOWN, "Shoot");
+    input->bindAction((uint8_t)SDL_MOUSEBUTTONDOWN, "Shoot");
     // Escape
     input->addAction(vdk_input::Action::eActionType::BUTTON, "Esc");
     input->bindAction(SDL_SCANCODE_ESCAPE, "Esc");

@@ -63,6 +63,6 @@ void PlayerCamera::esc(const vdk_input::Action::ActionContext &context)
 {
     if (std::get<bool>(context.pressed)) {
         vdk_input::InputManager::getInstance()->lockMouse(!locked);
-        locked != locked;
+        //locked != locked;
     }
 }

@@ -29,8 +29,8 @@ namespace vdk_scene_loader {
 	struct ComponentData {
 
 		std::string className;
-		bool isEnable;
-		int id;
+		bool isEnable = false;
+		int id = 0;
 
 		//Aqui se escribiran las variables que se deban pasar al init del componente para su correcta creacion
 		std::unordered_map<std::string, vdk_EC::SerializedObject> initVariables;
@@ -47,8 +47,8 @@ namespace vdk_scene_loader {
 	struct GameObjectData {
 
 		std::string name;
-		bool isActive;
-		int id;
+		bool isActive = false;
+		int id = 0;
 
 		std::vector<ComponentData> components;
 

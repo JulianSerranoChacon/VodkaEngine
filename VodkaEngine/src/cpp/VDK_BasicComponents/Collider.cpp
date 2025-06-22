@@ -198,7 +198,7 @@ void vdk_physics::Collider::setTrigger(bool trigger)
 	physx::PxShape* shapes;
 	_mActor->getShapes(&shapes, _mActor->getNbShapes());
 
-	for (int i = 0; i < _mActor->getNbShapes(); i++)
+	for (unsigned int i = 0; i < _mActor->getNbShapes(); i++)
 	{
 		// establecemos si es un trigger o no
 		shapes[i].setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, !trigger);

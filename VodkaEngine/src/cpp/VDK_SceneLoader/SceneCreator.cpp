@@ -31,7 +31,7 @@ vdk_EC::Scene *vdk_scene_loader::SceneCreator::createScene()
         
         return _currentScene;
     }
-    catch (vdk_Utils::VdkException& e) {
+    catch (vdk_Utils::VdkException e) {
         delete _currentScene;
         throw;
     }
@@ -43,7 +43,7 @@ void vdk_scene_loader::SceneCreator::initializeScene()
     {
         componetsInitialitation();
     }
-    catch (vdk_Utils::VdkException& e)
+    catch (vdk_Utils::VdkException e)
     {
         throw;
     }
@@ -83,7 +83,7 @@ void vdk_scene_loader::SceneCreator::setUIDs()
 
         vdk_debug::log(vdk_debug::getLoc(), "Asignacion de UIDs terminada");
     }
-    catch (vdk_Utils::VdkException& e)
+    catch (vdk_Utils::VdkException e)
     {
         delete _currentScene;
         throw;
@@ -143,7 +143,7 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
                     _initInfoComponentsMap.insert( { (unsigned int)compData.id, {compData.initVariables, auxComp}});
                 }
 
-            } catch (vdk_Utils::VdkException& e)
+            } catch (vdk_Utils::VdkException e)
             {
                 throw;
             } 
@@ -173,7 +173,7 @@ void vdk_scene_loader::SceneCreator::componetsInitialitation()
 
         vdk_debug::log(vdk_debug::getLoc(), "inicializacion sin problemas");
     }
-    catch (vdk_Utils::VdkException& e)
+    catch (vdk_Utils::VdkException e)
     {
         delete _currentScene;
         throw;

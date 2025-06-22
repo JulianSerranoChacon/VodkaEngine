@@ -180,7 +180,7 @@ void vdk_physics::PhysicsManager::UpdatePhysics( bool interactive, double t )
 	{
 		if (sc.second.second) {
 			sc.second.first->flushSimulation();
-			sc.second.first->simulate( t );
+			sc.second.first->simulate( (physx::PxReal)t );
 			sc.second.first->fetchResults( true );
 		}
 	}
@@ -275,7 +275,7 @@ VDK_API void vdk_physics::PhysicsManager::setStaticBody( physx::PxRigidActor*& a
 	actor->getShapes( buffer, actor->getNbShapes() );
 
 	if (buffer != nullptr) {
-		for (int i = 0; i < actor->getNbShapes(); i++)
+		for (unsigned int i = 0; i < actor->getNbShapes(); i++)
 		{
 			rigStatic->attachShape( *buffer[i] );
 			actor->detachShape( *buffer[i] );
@@ -304,7 +304,7 @@ VDK_API void vdk_physics::PhysicsManager::setDynamicBody( physx::PxRigidActor*& 
 	actor->getShapes( buffer, actor->getNbShapes() );
 
 	if (buffer != nullptr) {
-		for (int i = 0; i < actor->getNbShapes(); i++)
+		for (unsigned int i = 0; i < actor->getNbShapes(); i++)
 		{
 			rigDyn->attachShape( *buffer[i] );
 			actor->detachShape( *buffer[i] );
@@ -524,7 +524,7 @@ void vdk_physics::PhysicsManager::onContact( const physx::PxContactPairHeader& p
 {
 	physx::PxActor* actorA = pairHeader.actors[0];
 	physx::PxActor* actorB = pairHeader.actors[1];
-	for (int i = 0; i < nbPairs; i++)
+	for (unsigned int i = 0; i < nbPairs; i++)
 	{
 		if ((pairs[i].events & physx::PxPairFlag::eNOTIFY_TOUCH_FOUND) ||
 			 (pairs[i].events & physx::PxPairFlag::eNOTIFY_TOUCH_LOST))
@@ -542,7 +542,7 @@ void vdk_physics::PhysicsManager::onContact( const physx::PxContactPairHeader& p
 void vdk_physics::PhysicsManager::onTrigger( physx::PxTriggerPair* pairs, physx::PxU32 count )
 {
 
-	for (int i = 0; i < count; i++)
+	for (unsigned int i = 0; i < count; i++)
 	{
 		CollisionData dataA =
 			generateTriggerData( pairs[i].triggerActor, pairs[i].otherActor, pairs[i].status );

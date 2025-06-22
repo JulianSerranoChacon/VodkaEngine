@@ -41,9 +41,9 @@ public:
 
     void esc(const vdk_input::Action::ActionContext &context);
 private:
-    vdk_EC::Transform *_transform;
+    vdk_EC::Transform *_transform = nullptr;
 
-    float _sensitivityX;
+    float _sensitivityX = 0.0f;
 
     vdk_input::Action::ActionCallList::iterator lookActionIt;
     vdk_input::Action::ActionCallList::iterator escActionIt;

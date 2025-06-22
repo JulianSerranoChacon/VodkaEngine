@@ -42,7 +42,7 @@ private:
 	
 
 
-	float initialY;
+	float initialY = 0.0f;
 };
 
 

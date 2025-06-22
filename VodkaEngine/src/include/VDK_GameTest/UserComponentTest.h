@@ -30,7 +30,7 @@ public:
 
 private:
 
-	Reference<vdk_EC::GameObject>* _testReference;
+	Reference<vdk_EC::GameObject>* _testReference = nullptr;
 
 	std::map<std::string, int> _mapExample;
 

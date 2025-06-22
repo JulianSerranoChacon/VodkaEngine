@@ -30,7 +30,7 @@ void vdk_input::Action::processEvent(const SDL_Event &ev)
 void vdk_input::Action::updateCalls()
 {
     auto it = _suscribedFunctions.begin();
-    int size = _suscribedFunctions.size();
+    int size = (int)_suscribedFunctions.size();
     int i = 0;
     for(i;i<size;i++)
     {
@@ -166,8 +166,8 @@ void vdk_input::Action::processMouseButtonEv(SDL_MouseButtonEvent &ev)
     {
         case vdk_input::Action::eActionType::BUTTON:
             _status.pressed = ev.state == SDL_PRESSED;
-            _status.mouse.x = ev.x;
-            _status.mouse.y = ev.y;
+            _status.mouse.x = (float)ev.x;
+            _status.mouse.y = (float)ev.y;
             
             _status.mouse.relX = 0;
             _status.mouse.relY = 0;
@@ -181,8 +181,8 @@ void vdk_input::Action::processMouseButtonEv(SDL_MouseButtonEvent &ev)
             {
                 _status.value = 0.0f;
             }
-            _status.mouse.x = ev.x;
-            _status.mouse.y = ev.y;
+            _status.mouse.x = (float)ev.x;
+            _status.mouse.y = (float)ev.y;
             _status.mouse.relY = 0;
             _status.mouse.relX = 0;
             break;
@@ -198,8 +198,8 @@ void vdk_input::Action::processMouseMotion(SDL_MouseMotionEvent &ev)
         case vdk_input::Action::eActionType::VALUE:
         case vdk_input::Action::eActionType::AXIS: {
 
-            _status.mouse.x = ev.x;
-            _status.mouse.y = ev.y;
+            _status.mouse.x = (float)ev.x;
+            _status.mouse.y = (float)ev.y;
             _status.mouse.relX = ev.xrel*
                 vdk_input::InputManager::getInstance()->getMouseSense() / 
                 vdk_input::InputManager::getInstance()->getWindowWidth();

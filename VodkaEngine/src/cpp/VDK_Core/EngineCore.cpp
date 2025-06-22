@@ -172,7 +172,7 @@ void EngineCore::initModules()
 
 		_sceneManager = vdk_core::SceneManager::getInstance();
 	}
-	catch (vdk_Utils::VdkException& e)
+	catch (vdk_Utils::VdkException e)
 	{
 		throw;
 	}
@@ -337,7 +337,7 @@ void EngineCore::loadFirstScene()
 		
 
 	}
-	catch (vdk_Utils::VdkException& e) {
+	catch (vdk_Utils::VdkException e) {
 		throw;
 	}
 }
@@ -561,7 +561,7 @@ void EngineCore::loadScene(const std::string& sceneName)
 
 		
 	}
-	catch (vdk_Utils::VdkException& e) {
+	catch (vdk_Utils::VdkException e) {
 
 		throw;
 	}
@@ -839,7 +839,7 @@ void EngineCore::render()
 
 		// TODO: Conexion UI-RENDER ?
 	}
-	catch (vdk_Utils::VdkException& e)
+	catch (vdk_Utils::VdkException e)
 	{
 		throw;
 	}
@@ -1486,7 +1486,7 @@ void EngineCore::refreshAddScenes()
 			auto loaded = _loadedScenes.find(it.first);
 			if (loaded == _loadedScenes.end())
 			{
-				vdk_Utils::FatalVdkError("algo ha pasado! la escena no se ha encontrado cargada!");
+				vdk_Utils::FatalVdkError error("algo ha pasado! la escena no se ha encontrado cargada!");
 			}
 
 			if (!it.second)	//no usamos la escena, es decir, hacemos copia
