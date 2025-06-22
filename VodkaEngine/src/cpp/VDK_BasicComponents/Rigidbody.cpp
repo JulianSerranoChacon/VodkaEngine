@@ -65,7 +65,7 @@ void vdk_physics::RigidBody::onSceneChange(const vdk_EC::Scene* newScene)
 		_mActor->getShapes(shapes, _mActor->getNbShapes());
 
 		if (shapes != nullptr) {
-			for (int i = 0; i < _mActor->getNbShapes(); i++)
+			for (unsigned int i = 0; i < _mActor->getNbShapes(); i++)
 			{
 				newActor->attachShape(*shapes[i]);
 			}
@@ -103,7 +103,7 @@ void vdk_physics::RigidBody::createRigidBody(RigidBodyType type, float mass, boo
 		phMan->setDynamicBody( coll->_mActor );
 		_mActor = coll->_mActor;
 		setMass(mass);
-		physx::PxRigidBodyExt::updateMassAndInertia( *static_cast<physx::PxRigidDynamic*>(_mActor), 0.15 );
+		physx::PxRigidBodyExt::updateMassAndInertia( *static_cast<physx::PxRigidDynamic*>(_mActor), (physx::PxReal)0.15 );
 
 		if (CCDEnabled)
 			static_cast<physx::PxRigidDynamic*>(_mActor)->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);

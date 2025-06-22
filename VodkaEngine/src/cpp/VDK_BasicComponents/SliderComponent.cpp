@@ -119,7 +119,7 @@ void vdk_basic_components::SliderComponent::initSerializedFields(std::unordered_
 		_material = getValue<std::string>(map, "material");
 		_materialFront = getValue<std::string>(map, "materialFillable");
 	}
-	catch (vdk_Utils::VdkException& e)
+	catch (vdk_Utils::VdkException e)
 	{
 		throw;
 	}

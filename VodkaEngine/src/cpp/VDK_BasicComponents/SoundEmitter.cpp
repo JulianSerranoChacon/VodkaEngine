@@ -17,6 +17,9 @@ vdk_basic_components::SoundEmitter::SoundEmitter(const SoundEmitter& other) {
     _loop = other._loop;
     _playOnAwake = other._loop;
     _lastPos = other._lastPos;
+    _soundChannel = other._soundChannel;
+    _soundManager = other._soundManager;
+    _transform = new vdk_EC::Transform(*other._transform);
 }
 
 void vdk_basic_components::SoundEmitter::onSceneChange(const vdk_EC::Scene* scene)
@@ -92,7 +95,7 @@ VDK_API void vdk_basic_components::SoundEmitter::initSerializedFields(
         _loop = getValue<bool>(map, "loop");
         _playOnAwake = getValue<bool>(map, "playOnAwake");
     }
-	catch (vdk_Utils::VdkException& e)
+	catch (vdk_Utils::VdkException e)
 	{
 		throw;
 	}

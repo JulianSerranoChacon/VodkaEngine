@@ -18,6 +18,7 @@ vdk_basic_components::TextComponent::TextComponent(const TextComponent& other)
 
 	_uiManager = vdk_UI::UIManager::getInstance();
 	_label = other._label;
+	_panel = other._panel;
 }
 
 void vdk_basic_components::TextComponent::changePos(float x, float y)
@@ -93,7 +94,7 @@ void vdk_basic_components::TextComponent::initSerializedFields(std::unordered_ma
 		_font = getValue<std::string>(map, "font");
 		_text = getValue<std::string>(map, "text");
 	}
-	catch (vdk_Utils::VdkException& e)
+	catch (vdk_Utils::VdkException e)
 	{
 		throw;
 	}

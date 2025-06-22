@@ -80,15 +80,15 @@ public:
  
 
 private:
-    vdk_EC::Transform *_transform;
+    vdk_EC::Transform *_transform = nullptr;
 
     Ogre::Camera *_cam = nullptr;
     Ogre::SceneNode *_camSceneNode = nullptr;
     Ogre::Viewport *_viewport = nullptr;
 
-    float nearCliptDistance;
-	float farClipDistance;
-    float fieldOfView;
+    float nearCliptDistance = 0;
+	float farClipDistance = 0;
+    float fieldOfView = 0;
     vdk_Utils::Vektor3 backgroundColor;
 };
 

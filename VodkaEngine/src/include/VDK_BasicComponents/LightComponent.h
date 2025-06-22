@@ -212,7 +212,7 @@ private:
     VDK_API void refreshLight();
 
     // Variables de la clase
-    vdk_EC::Transform *_transform;
+    vdk_EC::Transform *_transform = nullptr;
 
     Ogre::Light *_light = nullptr;
     Ogre::SceneNode *_lightSceneNode = nullptr;

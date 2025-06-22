@@ -191,7 +191,7 @@ struct RaycastHitData
     /**
     * @brief Distancia al punto en el que el raycast ha hecho hit
     */
-    float distance;
+    float distance = 1.0f;
     /**
      * @brief Identificador del objeto con el que el raycast ha hecho hit
      */

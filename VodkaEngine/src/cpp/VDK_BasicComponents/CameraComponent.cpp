@@ -34,7 +34,10 @@ CameraComponent::CameraComponent(const CameraComponent& other)
     _camSceneNode->attachObject(_cam);
 
     _viewport = vdk_render::RenderManager::getInstance()->getOgreWindow()->addViewport(_cam);
-    _viewport->setBackgroundColour(Ogre::ColourValue(0.4, 0.4, 0.8));
+    _viewport->setBackgroundColour(Ogre::ColourValue(0.4f, 0.4f, 0.8f));
+    farClipDistance = other.farClipDistance;
+    fieldOfView = other.fieldOfView;
+    nearCliptDistance = other.nearCliptDistance;
 }
 
 void CameraComponent::onSceneChange(const vdk_EC::Scene* scene) 
@@ -97,7 +100,7 @@ void CameraComponent::initSerializedFields(
         catch (...)
         {
             vdk_debug::warning(vdk_debug::getLoc(), "Error creando camara, no hay valor de color de fondo. Usando valor predeterminado (azul claro).");
-            backgroundColor = vdk_Utils::Vektor3(0.4, 0.4, 0.8);
+            backgroundColor = vdk_Utils::Vektor3(0.4f, 0.4f, 0.8f);
         }
 
         

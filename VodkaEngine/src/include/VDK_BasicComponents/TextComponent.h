@@ -69,19 +69,19 @@ namespace vdk_basic_components
 		void initSerializedFields(std::unordered_map<std::string, vdk_EC::SerializedObject> const& map) override;
 	private:
 		//De 0 a 1
-		float _posX;
-		float _posY;
-		float _width;
-		float _height;
+		float _posX = 0;
+		float _posY = 0;
+		float _width = 0;
+		float _height = 0;
 
 		std::string _name;
 
 		std::string _font;
 		std::string _text;
 
-		vdk_UI::UIManager* _uiManager;
-		vdk_UI::VDK_Label* _label;
-		vdk_UI::VDK_Panel* _panel;
+		vdk_UI::UIManager* _uiManager = nullptr;
+		vdk_UI::VDK_Label* _label = nullptr;
+		vdk_UI::VDK_Panel* _panel = nullptr;
 	};
 }
 #endif

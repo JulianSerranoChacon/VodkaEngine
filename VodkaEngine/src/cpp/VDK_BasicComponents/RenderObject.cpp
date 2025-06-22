@@ -48,7 +48,7 @@ void RenderObject::initSerializedFields(std::unordered_map<std::string, vdk_EC::
             _materialName = iterator->second.getCastedBasicValue<std::string>();
         }
 	}
-    catch (vdk_Utils::VdkException& e)
+    catch (vdk_Utils::VdkException e)
     {
         throw;
     }    
@@ -79,7 +79,7 @@ void RenderObject::update()
     }
 
     double deltaTime = vdk_Utils::Time::getInstance()->getDeltaTime(); // operacion de conseguir el deltatime
-    UpdateAnimations(deltaTime);
+    UpdateAnimations((float)deltaTime);
     
 }
 
@@ -123,7 +123,7 @@ void RenderObject::awake()
     {
         throw vdk_Utils::VdkException(("Error creando el renderObject. La excepcion de Ogre dice:", e.getDescription()).c_str());
     }
-    catch (vdk_Utils::VdkException& e)
+    catch (vdk_Utils::VdkException e)
     {
         throw;
     }

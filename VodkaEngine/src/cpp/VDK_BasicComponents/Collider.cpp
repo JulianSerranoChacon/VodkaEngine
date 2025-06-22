@@ -139,7 +139,7 @@ void vdk_physics::Collider::onSceneChange(const vdk_EC::Scene* newScene)
 		_mActor->getShapes(shapes, _mActor->getNbShapes());
 
 		if (shapes != nullptr) {
-			for (int i = 0; i < _mActor->getNbShapes(); i++)
+			for (unsigned int i = 0; i < _mActor->getNbShapes(); i++)
 			{
 				newActor->attachShape(*shapes[i]);
 			}
@@ -160,7 +160,7 @@ void vdk_physics::Collider::setMaterial(physx::PxMaterial* material)
 
 	if (shapes != nullptr) {
 
-		for (int i = 0; i < _mActor->getNbShapes(); i++)
+		for (unsigned int i = 0; i < _mActor->getNbShapes(); i++)
 		{
 			shapes[i]->setMaterials(&material, 1);
 		}
@@ -181,7 +181,7 @@ void vdk_physics::Collider::scale(vdk_Utils::Vektor3 scale)
 	scaleConversor.setZ(1/scaleConversor.getZ());
 
 	if (shapes != nullptr) {
-		for (int i = 0; i < _mActor->getNbShapes(); i++)
+		for (unsigned int i = 0; i < _mActor->getNbShapes(); i++)
 		{
 			// escala 1
 			vdk_physics::PhysicsManager::getInstance()->scaleShape(*shapes[i], scaleConversor);

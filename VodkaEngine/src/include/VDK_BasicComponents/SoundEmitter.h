@@ -122,20 +122,20 @@ public:
     VDK_API bool getLoop();
 
 private:
-    float _minDistance;
-    float _maxDistance;
-    vdk_EC::Transform *_transform;
+    float _minDistance = 0;
+    float _maxDistance = 0;
+    vdk_EC::Transform *_transform = nullptr;
     vdk_Utils::Vektor3 _lastPos;
 
-    vdk_sound::VDK_Channel* _soundChannel;
-    int _soundGroup;
+    vdk_sound::VDK_Channel* _soundChannel = nullptr;
+    int _soundGroup = 0;
     std::string _soundPath;
     std::string _soundID;
-    bool _paused;
-    bool _loop;
-    bool _playOnAwake;
+    bool _paused = false;
+    bool _loop = false;
+    bool _playOnAwake = false;
 
-    vdk_sound::SoundManager *_soundManager;
+    vdk_sound::SoundManager *_soundManager = nullptr;;
 };
 
 

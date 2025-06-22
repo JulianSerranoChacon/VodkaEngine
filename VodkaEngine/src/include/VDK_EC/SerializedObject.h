@@ -81,10 +81,13 @@ public:
 			if (basic) {
 				return std::get<T>(_value.value());
 			}
+			else
+				return 0;
 		}
-		catch (std::bad_variant_access& e) 
+		catch (std::bad_variant_access e) 
 		{
 			throw vdk_Utils::VdkException(("Error al castear el valor al tipo "  + std::string(e.what())).c_str());
+			return 0;
 		}
 		
 	}

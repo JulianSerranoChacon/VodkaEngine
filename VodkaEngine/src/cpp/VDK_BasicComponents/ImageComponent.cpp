@@ -90,7 +90,7 @@ void vdk_basic_components::ImageComponent::initSerializedFields(std::unordered_m
 
 		_material = getValue<std::string>(map, "material");		
 	}
-	catch (vdk_Utils::VdkException& e)
+	catch (vdk_Utils::VdkException e)
 	{
 		throw;
 	}
