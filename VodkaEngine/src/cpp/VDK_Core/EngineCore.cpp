@@ -1471,61 +1471,67 @@ void EngineCore::refreshLoadScenes()
 void EngineCore::refreshAddScenes()
 {
 	//agregar escenas al bucle de ejecucion
-	for (auto& it : _toActiveScenes) {
+	try
+	{
 
-		auto t0 = std::chrono::high_resolution_clock::now();
-		Scene* newScene;
-		auto loaded = _loadedScenes.find(it.first);
-		if (loaded == _loadedScenes.end())
-		{
-			vdk_Utils::FatalVdkError("algo ha pasado! la escena no se ha encontrado cargada!");
+		for (auto& it : _toActiveScenes) {
+
+			auto t0 = std::chrono::high_resolution_clock::now();
+			Scene* newScene;
+			auto loaded = _loadedScenes.find(it.first);
+			if (loaded == _loadedScenes.end())
+			{
+				vdk_Utils::FatalVdkError("algo ha pasado! la escena no se ha encontrado cargada!");
+			}
+
+			if (!it.second)	//no usamos la escena, es decir, hacemos copia
+			{
+				Scene* originalScene = loaded->second;
+				//llamamos al constructor por copia de la escena
+				newScene = new Scene(*originalScene);
+			}
+			else
+			{
+				newScene = loaded->second;
+				_loadedScenes.erase(loaded);
+			}
+
+			//activamos todo
+			auto t1 = std::chrono::high_resolution_clock::now();
+			log(getLoc(), "Tiempo en copiar escena: {}s", std::to_string(std::chrono::duration<double>(t1 - t0).count()));
+
+
+			//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
+			addComponentsInScene(newScene);
+			auto t2 = std::chrono::high_resolution_clock::now();
+			log(getLoc(), "Tiempo en poner compnentes: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
+
+			//llamar al awake/start/onEnable de todos los componentes de la escena
+			awakeComponentsInScene(newScene);
+			auto t3 = std::chrono::high_resolution_clock::now();
+			log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
+
+			startComponentsInScene(newScene);
+			auto t4 = std::chrono::high_resolution_clock::now();
+			log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
+
+			enableComponentsInScene(newScene);
+			auto t5 = std::chrono::high_resolution_clock::now();
+			log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t5 - t4).count()));
+			log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t5 - t0).count()));
+
+
+			//agregar la escena a la lista de escenas activas
+			_activeScenes.insert({newScene->_name.value(), newScene});
+			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(newScene->_name.value(), true);
 		}
 
-		if (!it.second)	//no usamos la escena, es decir, hacemos copia
-		{
-			Scene* originalScene = loaded->second;
-			//llamamos al constructor por copia de la escena
-			newScene = new Scene(*originalScene);
-		}
-		else
-		{
-			newScene = loaded->second;
-			_loadedScenes.erase(loaded);
-		}
-
-		//activamos todo
-		auto t1 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en copiar escena: {}s", std::to_string(std::chrono::duration<double>(t1 - t0).count()));
-
-
-		//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
-		addComponentsInScene(newScene);
-		auto t2 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en poner compnentes: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
-
-		//llamar al awake/start/onEnable de todos los componentes de la escena
-		awakeComponentsInScene(newScene);
-		auto t3 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
-
-		startComponentsInScene(newScene);
-		auto t4 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
-
-		enableComponentsInScene(newScene);
-		auto t5 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t5 - t4).count()));
-		log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t5 - t0).count()));
-
-
-		//agregar la escena a la lista de escenas activas
-		_activeScenes.insert({newScene->_name.value(), newScene});
-		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(newScene->_name.value(), true);
+		_toActiveScenes.clear();
 	}
-
-
-
-	_toActiveScenes.clear();
+	catch (...)
+	{
+		throw;
+	}
 }
 
 void EngineCore::refreshRestartScenes()
