@@ -23,8 +23,6 @@ public:
                  const std::source_location &location = std::source_location::current());
 
     VdkException( VdkException& e );
-    VDK_API std::string file();
-    VDK_API int line();
     const std::source_location& getLocation() {
         return _location;
     }

@@ -45,7 +45,7 @@ VDK_API void RenderManager::init()
 			instance = new RenderManager();
 			vdk_debug::log(vdk_debug::getLoc(), "Modulo de Render inicializado");
 		}
-		catch (vdk_Utils::VdkException& e) {
+		catch (vdk_Utils::VdkException e) {
 			throw;
 		}
 	}
@@ -69,7 +69,7 @@ RenderManager::RenderManager()
 	{
 		initRender();
 	}
-	catch (vdk_Utils::VdkException& e)
+	catch (vdk_Utils::VdkException e)
 	{
 		freeRender();
 		throw;

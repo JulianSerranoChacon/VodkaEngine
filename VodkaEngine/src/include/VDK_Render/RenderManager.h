@@ -77,24 +77,24 @@ public:
 
     //@brief pasa de vektor a vector de ogre
     //@param v vektor a convertir
-    VDK_API inline static const Ogre::Vector3& vektorToOgre(vdk_Utils::Vektor3 v)
+    VDK_API inline static const Ogre::Vector3 vektorToOgre(vdk_Utils::Vektor3 v)
     {
         return Ogre::Vector3(v.getX(), v.getY(), v.getZ());
     }
 
     //@brief pasa de vector de ogre a vektor
     //@param v vector a convertir
-    VDK_API inline static const vdk_Utils::Vektor3& ogreToVektor(Ogre::Vector3 v)
+    VDK_API inline static const vdk_Utils::Vektor3 ogreToVektor(Ogre::Vector3 v)
     {
         return vdk_Utils::Vektor3(v.x, v.y, v.z);
     }
 
-    VDK_API inline static const vdk_Utils::Katernion& ogreToKaternion(Ogre::Quaternion q)
+    VDK_API inline static const vdk_Utils::Katernion ogreToKaternion(Ogre::Quaternion q)
     {
         return vdk_Utils::Katernion(q.w, q.x, q.y, q.z);
     }
 
-    VDK_API inline static const Ogre::Quaternion& katernionToOgre(vdk_Utils::Katernion q)
+    VDK_API inline static const Ogre::Quaternion katernionToOgre(vdk_Utils::Katernion q)
     {
         return Ogre::Quaternion(q.getW(), q.getX(), q.getY(), q.getZ());
     }
