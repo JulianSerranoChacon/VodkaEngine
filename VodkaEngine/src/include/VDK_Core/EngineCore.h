@@ -14,7 +14,7 @@
 
 //definiciones como uid_t
 #include "VDK_EC/Defs.h"
-
+#include <unordered_set>
 
 
 //#include <VDK_Utils/checkML.h>
@@ -240,6 +240,7 @@ private:
 
 	void refreshDeleteScenes();
 
+	void refreshLoadScenes();
 	void refreshAddScenes();	
 
 	void refreshRestartScenes();
@@ -321,14 +322,17 @@ private:
 	//map para evitar repeticiones, map : sceneName -> Scene*
 	//solo guardamos el puntero a scene porque la escenas ya tienen el nombre
 	std::map<std::string, vdk_EC::Scene*> _toDesactiveScenes;
-	std::map<std::string, vdk_EC::Scene*> _toActiveScenes;
 	std::map<std::string, vdk_EC::Scene*> _toRestartScenes;
+	//nombres de escenas que deben ser cargadas al final del frame
+	std::unordered_set<std::string> _toLoadScenes;
 
 
 
 	//lista de objetos que van a ser cambiados de escena
 	// _uid(GameObject) -> originalSceneName/newSceneName (nombres optional, std::nullopt significa que es _persistentScene)
 	std::unordered_map<vdk_EC::uid_t,std::pair<std::optional<std::string>, std::optional<std::string>>> _toChangeSceneObjects;
+	//la mayoría de escenas no estan cargadas.
+	std::map<std::string, bool> _toActiveScenes;
 	
 	
 	//se guarda tambien en Time, para permitir al usuario acceder a ella

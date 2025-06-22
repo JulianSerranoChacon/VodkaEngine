@@ -459,14 +459,6 @@ void EngineCore::freeModules()
 
 void EngineCore::freeScenes()
 {
-	log(getLoc(), "deleting scenes about to be activated...");
-	for (auto& it : _toActiveScenes) 
-	{
-		auto e = it.second;
-
-		log(getLoc(), "deleting scene {}", e->_name.value());
-		delete e;
-	}
 	log(getLoc(), "deleting scenes about to be deactivated...");
 	for (auto& it : _toDesactiveScenes)
 	{
@@ -572,6 +564,12 @@ void EngineCore::loadScene(const std::string& sceneName)
 
 void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 {
+	//si la escena se iba a desactivar, se cancela
+	auto des = _toDesactiveScenes.find(sceneName);
+	if (des != _toDesactiveScenes.end())
+	{
+		_toDesactiveScenes.erase(des);
+	}
 
     //si la escena ya estaba activa ,  no hacemos nada
     if (_activeScenes.find(sceneName) != _activeScenes.end()) {
@@ -590,66 +588,11 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
     auto it = _loadedScenes.find(sceneName);
 
     //si la escena ya estaba cargada
-    if (it != _loadedScenes.end()) {
+    if (it == _loadedScenes.end()) {
 
-        //la nueva escena que va a ser activada
-        Scene* newScene;
-
-		auto t0 = std::chrono::high_resolution_clock::now();
-        //si se ha indicado que se use la escena cargada, usamos directamente la cargada
-        if (useLoaded) {
-
-            newScene = it->second;
-
-            //la escena deja de figurar como cargada
-            _loadedScenes.erase(it);
-        }
-        else { // si no,  se hace una copia de la escena cargada
-            Scene* originalScene = it->second;
-
-            //llamamos al constructor por copia de la escena
-            newScene = new Scene(*originalScene);
-        }
-		auto t1 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en copiar escena: {}s", std::to_string(std::chrono::duration<double>(t1 - t0).count()));
-
-        //en cualquier caso, inicializamos los componentes e insertamos la escena 
-		
-
-        //agregamos la escena a la lista de escenas que tienen que ser activadas
-        _toActiveScenes.insert({sceneName, newScene });
-
-
-		//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
-		addComponentsInScene(newScene);
-		auto t2 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en poner compnentes: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
-
-        //llamar al awake/start/onEnable de todos los componentes de la escena
-        awakeComponentsInScene(newScene);
-		auto t3 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
-
-        startComponentsInScene(newScene);
-		auto t4 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
-
-        enableComponentsInScene(newScene);
-		auto t5 = std::chrono::high_resolution_clock::now();
-		log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t5 - t4).count()));
-		log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t5 - t0).count()));
-
+		_toLoadScenes.insert(sceneName);	//como es un set, si ya la habían mandado cargar no pasa nada
     }
-    else { // si la escena no estaba cargada 
-
-        //llamamos a loadScene para que cargue la escena en memoria
-        loadScene(sceneName);
-
-        //TODO: CUIDADO, esto puede causar recursion infinita si no se manejan bien los errores 
-
-        //llamamos a este mismo metodo con useLoaded = true, para que active la escena
-        activeScene(sceneName, true);
-    }
+	_toActiveScenes.insert({ sceneName, useLoaded });
 
 }
 
@@ -668,8 +611,6 @@ void EngineCore::unloadScene(const std::string& sceneName)
 
     //eliminar la escena como cargada
     _loadedScenes.erase(it);
-    
-    //TODO: asegurarse de que el destructor de la escena elimina correctamente las escenas cargadas, posible memory leak
 
     //liberar memoria de la escena
     delete scene;
@@ -678,6 +619,16 @@ void EngineCore::unloadScene(const std::string& sceneName)
 
 void EngineCore::desactiveScene(const std::string& sceneName)
 {
+	//si está a punto de ser activada, ahora ya no
+	auto act = _toActiveScenes.find(sceneName);
+	if (act != _toActiveScenes.end())
+	{
+		_toActiveScenes.erase(act);
+		if (_toLoadScenes.find(sceneName) != _toLoadScenes.end())	//y si se iba a cargar, ahora ya no
+		{
+			_toLoadScenes.erase(_toLoadScenes.find(sceneName));
+		}
+	}
 
     auto it = _activeScenes.find(sceneName);
 
@@ -686,17 +637,14 @@ void EngineCore::desactiveScene(const std::string& sceneName)
         return;
     }
 
-	//si la escena estaba marcada para ser reiniciada, no hacemos nada
+	//si la escena estaba marcada para ser reiniciada, no la reiniciamos
 	if (_toRestartScenes.find(sceneName) != _toRestartScenes.end()) {
+		_toRestartScenes.erase(_toRestartScenes.find(sceneName));
 		return;
 	}
 
 
 	//si la escena ya estaba marcada para desactivar, no hacemos nada (el insert se ignora)
-
-
-
-
     //agregamos la escena a la lista de escenas a desactivar
     _toDesactiveScenes.insert({sceneName,it->second });
 }
@@ -714,6 +662,12 @@ void EngineCore::restartScene(const std::string& sceneName)
 	//si la escena estaba marcada para ser desactivada no hacemos nada
 	if (_toRestartScenes.find(sceneName) != _toRestartScenes.end()) {
 		return;
+	}
+
+	if (_loadedScenes.find(sceneName) == _loadedScenes.end())	//si no está cargada
+	{
+		//la cargamos
+		_toLoadScenes.insert(sceneName);
 	}
 
 	//agregamos la escena a la lista de escenas a reiniciar
@@ -900,6 +854,8 @@ void EngineCore::refresh()
 	refreshDeleteGameObjects();
 
 	refreshDeleteScenes();
+
+	refreshLoadScenes();
 
 	refreshAddScenes();
 
@@ -1394,22 +1350,15 @@ void EngineCore::refreshChangeSceneObjects()
 			if (sceneIt != _activeScenes.end()) {
 				originalScene = sceneIt->second;
 			}
-			else { // buscar en las que se van a cargar
+			else { // buscar en las que se van a reiniciar
 
-				auto it = _toActiveScenes.find(originalSceneName.value());
+				auto it = _toRestartScenes.find(originalSceneName.value());
 
-				if (it != _toActiveScenes.end()) {
+				if (it != _toRestartScenes.end()) {
 					originalScene = it->second;
 				}
-				else {//buscar en las que se van a reiniciar
 
-					it = _toRestartScenes.find(originalSceneName.value());
 
-					if (it != _toRestartScenes.end()) {
-						originalScene = it->second;
-					}
-
-				}
 
 			}
 
@@ -1435,19 +1384,10 @@ void EngineCore::refreshChangeSceneObjects()
 			}
 			else { // buscar en las que se van a cargar
 
-				auto it = _toActiveScenes.find(newSceneName.value());
+				auto it = _toRestartScenes.find(newSceneName.value());
 
-				if (it != _toActiveScenes.end()) {
+				if (it != _toRestartScenes.end()) {
 					newScene = it->second;
-				}
-				else {//buscar en las que se van a reiniciar
-
-					it = _toRestartScenes.find(newSceneName.value());
-
-					if (it != _toRestartScenes.end()) {
-						newScene = it->second;
-					}
-
 				}
 
 			}
@@ -1488,6 +1428,7 @@ void EngineCore::refreshChangeSceneObjects()
 	_toChangeSceneObjects.clear();
 }
 
+
 void EngineCore::refreshDeleteScenes()
 {
 
@@ -1515,16 +1456,67 @@ void EngineCore::refreshDeleteScenes()
 	_toDesactiveScenes.clear();
 }
 
+void EngineCore::refreshLoadScenes()
+{
+	for (auto& it : _toLoadScenes)
+	{
+		loadScene(it);
+	}
+	_toLoadScenes.clear();
+}
+
 void EngineCore::refreshAddScenes()
 {
 	//agregar escenas al bucle de ejecucion
 	for (auto& it : _toActiveScenes) {
 
-		auto e = it.second;
+		auto t0 = std::chrono::high_resolution_clock::now();
+		Scene* newScene;
+		auto loaded = _loadedScenes.find(it.first);
+		if (loaded == _loadedScenes.end())
+		{
+			vdk_Utils::FatalVdkError("algo ha pasado! la escena no se ha encontrado cargada!");
+		}
+
+		if (!it.second)	//no usamos la escena, es decir, hacemos copia
+		{
+			Scene* originalScene = loaded->second;
+			//llamamos al constructor por copia de la escena
+			newScene = new Scene(*originalScene);
+		}
+		else
+		{
+			newScene = loaded->second;
+		}
+
+		//activamos todo
+		auto t1 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en copiar escena: {}s", std::to_string(std::chrono::duration<double>(t1 - t0).count()));
+
+
+		//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
+		addComponentsInScene(newScene);
+		auto t2 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en poner compnentes: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
+
+		//llamar al awake/start/onEnable de todos los componentes de la escena
+		awakeComponentsInScene(newScene);
+		auto t3 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
+
+		startComponentsInScene(newScene);
+		auto t4 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
+
+		enableComponentsInScene(newScene);
+		auto t5 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t5 - t4).count()));
+		log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t5 - t0).count()));
+
 
 		//agregar la escena a la lista de escenas activas
-		_activeScenes.insert({ e->_name.value(),e });
-		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(e->_name.value(), true);
+		_activeScenes.insert({newScene->_name.value(), newScene});
+		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(newScene->_name.value(), true);
 	}
 
 
@@ -1544,7 +1536,6 @@ void EngineCore::refreshRestartScenes()
 
 		//buscar la escena en la lista de escenas activas
 		auto it = _activeScenes.find(e.second->_name.value());
-
 		//si la encontramos (deberiamos encontrarla siempre)
 		if (it != _activeScenes.end()) {
 
@@ -1564,12 +1555,30 @@ void EngineCore::refreshRestartScenes()
 		}
 
 
-		//VOLVER A ACTIVAR LA ESCENA
+		//VOLVER A ACTIVAR LA ESCENA (ya cargada)
+		Scene* newScene = _loadedScenes.find(e.first)->second;
 
-		activeScene(e.first);
 
-		auto queueIt = _toActiveScenes.find(e.first);
-		auto newScene = queueIt->second;
+		auto t1 = std::chrono::high_resolution_clock::now();
+		//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
+		addComponentsInScene(newScene);
+		auto t2 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en poner compnentes: {}s", std::to_string(std::chrono::duration<double>(t2 - t1).count()));
+
+		//llamar al awake/start/onEnable de todos los componentes de la escena
+		awakeComponentsInScene(newScene);
+		auto t3 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en awake: {}s", std::to_string(std::chrono::duration<double>(t3 - t2).count()));
+
+		startComponentsInScene(newScene);
+		auto t4 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en start: {}s", std::to_string(std::chrono::duration<double>(t4 - t3).count()));
+
+		enableComponentsInScene(newScene);
+		auto t5 = std::chrono::high_resolution_clock::now();
+		log(getLoc(), "Tiempo en onEnable: {}s", std::to_string(std::chrono::duration<double>(t5 - t4).count()));
+		log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t5 - t1).count()));
+
 
 		//agregar la escena a la lista de escenas activas
 		_activeScenes.insert({ newScene->_name.value(),newScene });
