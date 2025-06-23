@@ -2,14 +2,18 @@
 
 ## Corrección de los bats
 1. __Respetar la plataforma como parámetro:__
-    Hemos quitado la opción de concretar la plataforma, ya que en la compilación no se usaba. Esto se debe a incompatibilidades de plataformas distintas a x64 con algunos submódulos.
+    Hemos quitado la opción de concretar la plataforma, ya que en la compilación no se usaba. Esto se debe a incompatibilidades de plataformas distintas a x64 con algunos submódulos (concretamente Physx).
 2. __Se vuelve al directorio original tras ejecutarse__
 3. __No buscar vsDevCmd.bat:__
     Ya no se busca el _Developer Command Prompt Visual studio 2022_ al ejecutarse los bats: se cuenta con que el usuario los ejecuta desde ahí/su entorno cuenta con lo necesario para compilar.
 4. __Mostrar la salida completa de las compilaciones:__
     La salida está unificada en una única ventana, y la compilación de dependencias se guarda en un archivo .log para tener un historial de su compilación.
-5. __Separación de la compilación de motor/juego y dependencias/submódulos:__
-    La compilación del motor/juego y dependencias/submódulos es separada: según los parámetros pasados al bat correspondiente se compilarán las dependencias/submódulos o no, además de poder actualizar el motor desde el mismo si así se desea (desde los bats de los juegos).
+5. __Separación de la compilación de motor y dependencias/submódulos:__
+    La compilación del motor y dependencias/submódulos es separada: según los parámetros pasados al bat correspondiente se compilarán las dependencias/submódulos o no, además de poder actualizar el motor desde el mismo si así se desea (desde CompilarMotor.bat).
+6.__Bat de compilacion de los juegos__
+    Se ha añadido un .bat que sirve únicamente para compilar los juegos en la configuración deseada.
+6. __Bat de setup en los repositorios de los juegos:__
+    Se ha añadido un .bat que actualiza el submódulo del motor, compila las dependencias, compila el motor y compila el juego en la configuración que se desee para simplificar la primera bajada del repositorio.
 
 ## Corrección del desarrollo en los juegos:
 1. __Evitar recompilar si no hay cambios:__ 
@@ -25,6 +29,8 @@ Era un bug con las killzone que hacen daño progresivo que al morir un enemigo e
 
 ## Arreglar colisiones 
 El movimiento de Wolfenspein no usaba el fixeddeltatime sino el deltatime, se ha ajustado a que lo use además de el tamaño de las paredes.
+
+Además se ha implementado también la posibilidad de que los Rigidbodies ahora usen la detección de colisiones continua (CCD) en la simulación de Physx.
 
 ## Física demasiado irrealista
 Ahora no derrapa el jugador y los enemigos al añadir más fricción.
