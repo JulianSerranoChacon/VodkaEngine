@@ -595,7 +595,7 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
 
     auto it = _loadedScenes.find(sceneName);
 
-    //si la escena ya estaba cargada
+    //si la escena no estaba cargada, la agregamos a la lista de escenas a cargar
     if (it == _loadedScenes.end()) {
 
 		_toLoadScenes.insert(sceneName);	//como es un set, si ya la habían mandado cargar no pasa nada

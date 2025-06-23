@@ -122,3 +122,13 @@ Para hacer algo mas realista el movimiento y diferenciarlo del de Wolfespain se 
 - Arreglos en el giro maximo que se puede tener.
 
 Por último en cuanto a la fisica poco realista de los conos, se ha tomado la decisión de cambiar los modelos de los conos por rocas para evitar la confusión en los jugadores.
+
+
+## Sobre necesidad del destroyComponent en la ComponentFactory  
+
+Aunque el destructor de la clase Component es virtual, y en teoría no debería haber problemas por usar un delete con los componentes del juego, creamos la funcion destroyComponent en la ComponentFactory para asegurarnos de que la misma dll que crea la memoria de dichos componentes, es la que la libera, para evitar posibles errores en caso de que las diferentes dll usen estandares distintos de c++ o usen implementaciones distintas del "new" y "delete"
+
+
+
+
+
