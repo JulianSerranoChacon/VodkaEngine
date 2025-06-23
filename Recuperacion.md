@@ -112,4 +112,13 @@ Aún así, preferimos usar c++20 porque [patat].
 ## Sobre el posicionamiento del editor
 
 Se ha tomado la decision de no incluir el editor en el propio motor debido a que este no es una parte fundamental de este. Obviando el hecho de que se podria incluso construir escenas sin su uso, la principal razón para no incluirlo es la propia naturaleza de su creacion y uso.
+
 El editor es simplemente el de Unity, lo que nosotros aportamos es un Plugin el cual se puede usar en distintas versiones del propio Unity para asegurar y facilitar la correcta construccion de las escenas a partir de lo contruido en Unity. Por lo tanto, debido a que no hay una sola version en la que usar el plugin, que este puede ser descargado directamente desde el repositorio y que cada juego puede tener su propio proyecto unity sobre el cual trabajar nos hemos decidido por mantener dichos proyectos de Unity externos al directorio del motor.
+
+## Sobre ajustes en movimiento del coche y obstaculos en formula parkour
+Para hacer algo mas realista el movimiento y diferenciarlo del de Wolfespain se han tomado las siguientes medidas:
+- Impedir el giro si el coche no esta en movimiento.
+- Reducir el giro del coche poco a poco para que se vaya centrando.
+- Arreglos en el giro maximo que se puede tener.
+
+Por último en cuanto a la fisica poco realista de los conos, se ha tomado la decisión de cambiar los modelos de los conos por rocas para evitar la confusión en los jugadores.
