@@ -18,6 +18,20 @@ Ahora no derrapa el jugador y los enemigos al añadir más fricción.
 
 La pantalla de loading hecha y sale al cambiar escenas en los dos juegos, renombrado compType::UPDATE a compType::GAMEPLAY, reducción del tiempo de carga de escenas con el renderobject ya que cargaban otra vez la textura cuando ya estaba cargada y varios arreglos de bugs y errores.
 
+# Tareas de Javier Alonso Ruiz
+
+## Calificar el uso de EngineCore::_running
+Después de una investigación, se comprobó que la variable _running no estaba siendo utilizada, y por lo tanto se decidió eliminarla
+
+## Crea distintos archivos de configuración según Debug o Release/Crear distintas dll para juegos release y debug
+Dos tareas que una vez aplicadas resultaron estar muy relacionadas entre ambas. El proyecto ahora crea en la carpeta build un game_d.dll si se ejecuta en Debug, o un game_r.dll si se ejecuta en Release. Aunque este nombre puede ser cambiado configurando el proyecto en Visual Studio, y cambiando igualmente los ajustes en vdk_engine.cfg. Se hizo que el motor cree y cargue estos archivos automáticamente, dependiendo de la configuración
+
+## Solucionar la pérdida de foco en Wolfespain
+Configurado tanto el InputManager como el código de Wolfespain para que una vez te salgas del juego con ESC, haciendo volver a aparecer el ratón, que puedas posteriormente volver al estado inicial al respecto. Ahora, tanto pulsando de nuevo la tecla ESC como haciendo clic de nuevo a la pantalla, se recuperará el foco
+
+## Implementación de unregisterComponent para evitar fugas al descargar la dll
+ComponentFactory ahora tiene un método que deregistra todos los componentes, al que se llama antes de descargar las dll. Además, igual que previamente se debían registrar todos los componentes propios de los juegos con un método en GameEntryPoint, también se deberán quitar del registro en otro método unregisterComponents, el cual es llamado automáticamente
+
 
 # Tareas de José Antonio Carmona Alfonsel
 
