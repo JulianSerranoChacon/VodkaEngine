@@ -1,5 +1,35 @@
 # RECUPERACIÓN
 
+# Tareas de José Antonio Carmona Alfonsel
+
+## Sobre convertir SceneManager en sigleton.
+
+En el motor ya está puesto el SceneManager como singleton, y en las llamadas al SceneManager en el motor y en los juegos se llama a la instancia en vez de a la propia clase.
+
+## Sobre reescribir inir() de singeltons para que la instancia se configure desde dentro (initPriv()).
+
+En las clases donde se configuran más cosas además de la instancia, como en PhysicsManager, UIManager, SoundManager o InputManager, se ha añadido un método privado donde se crea un puntero temporal de la clase y se configuran diversas cosas para cada clase. Y si falla algo, tira excepción, se borra el puntero de la clase donde se estaban configurando las cosas y la instancia no se inicializa, solo se inicializa la instancia si todo se configura bien.
+
+## Sobre borrar la instancia si init() falla (por ejemplo en SDL_init()).
+
+Este punto se solucionó mientras se hacía la corrección mencionada justo arriba. Si algo falla, la instancia no se inicializa y se queda en nullptr, pero si todo va bien, la instancia se inicializa.
+
+## Sobre usar macros en registerComponents.
+
+Tanto en el motor como en los juegos ahora se usan macros para registrar los componentes en el motor y hacerlo más legible. También se han usado macros para el unregisterComponents al haberse añadido dicha funcionalidad durante la extraordinaria.
+
+## Sobre asegurarse de que al cerrar el juego se descargue la DLL del juego y después los componentes del motor.
+
+Ahora cuando cierras el juego primero se quitan los registros de los componentes del juego, porque necesitamos de la DLL del juego, luego descargamos la DLL del juego, y ya al final se quita el registro de los componentes del motor y se cierra la factoría de los componentes, como se nos pedía.
+
+## Sobre optimizar el cambio de escenas en el Wolfenspain porque tardaba mucho en cargar.
+
+Además de la pantalla de carga que se ha añadido, hemos tenido que hacer cierta optimización en el juego. Al cargar la escena en activeScenes, lo que más tardaba era en ejecutar el awake de los componentes, principalmente por el RenderObject, que tardaba en cargar los modelos de los enemigos y armas al tener más polígonos, y también por la creación de muchas entidades en Ogre.
+
+Como faltaba poco tiempo para implementar nuevos modelos para los enemigos (y porque no me funcionaba el plugin de blender2ogre para exportar modelos), decidimos tan solo reducir la cantidad de entidades en los niveles. Ahora el juego tarda menos en cargar y no da la sensación de haberse congelado.
+
+También tardaba en cargar porque en algún punto se imprimían muchos mensajes, concretamente en el PhysicsManager, donde se ha añadido en addActorToScene una condicion para que solo se añada el actor a la escena fisica si este no tiene una escena atachada, y ya dejó de imprimir y la simulación física seguía funcionando. También si se quitaran más mensajes de debug a imprimir iría más rápido, pero eso es solo en debug, por que en release al no imprimir cosas de debug no habría diferencia.
+
 ## Sobre (x)
 
 ### Subproblema 1
