@@ -104,3 +104,8 @@ La razón por la que hemos usado format_string en vez de const char* es simpleme
 Source_location como tal no es enteramente imprescindible, ya que podemos usar las macros que existen en c++17 y c++14 (`__FILE__`, `__LINE__` y `__func__`). Además, aunque format_string mencionado en el apartado anterior no está en la librería std en c++17, si que hay una librería, `fmt`, que se puede usar en c++17. 
 
 Aún así, preferimos usar c++20 porque [patat]. 
+
+## Sobre el posicionamiento del editor
+
+Se ha tomado la decision de no incluir el editor en el propio motor debido a que este no es una parte fundamental de este. Obviando el hecho de que se podria incluso construir escenas sin su uso, la principal razón para no incluirlo es la propia naturaleza de su creacion y uso.
+El editor es simplemente el de Unity, lo que nosotros aportamos es un Plugin el cual se puede usar en distintas versiones del propio Unity para asegurar y facilitar la correcta construccion de las escenas a partir de lo contruido en Unity. Por lo tanto, debido a que no hay una sola version en la que usar el plugin, que este puede ser descargado directamente desde el repositorio y que cada juego puede tener su propio proyecto unity sobre el cual trabajar nos hemos decidido por mantener dichos proyectos de Unity externos al directorio del motor.
