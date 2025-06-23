@@ -1,61 +1,83 @@
 # RECUPERACIÓN
 
-# Tareas de Miguel Norberto Pérez Ballester
+## Tareas de Enrique juan Gamboa
 
-## Desregistro de lambdas eventos/observers
+### Corrección de los bats
+1. __Respetar la plataforma como parámetro:__
+    Hemos quitado la opción de concretar la plataforma, ya que en la compilación no se usaba. Esto se debe a incompatibilidades de plataformas distintas a x64 con algunos submódulos.
+2. __Se vuelve al directorio original tras ejecutarse__
+3. __No buscar vsDevCmd.bat:__
+    Ya no se busca el _Developer Command Prompt Visual studio 2022_ al ejecutarse los bats: se cuenta con que el usuario los ejecuta desde ahí/su entorno cuenta con lo necesario para compilar.
+4. __Mostrar la salida completa de las compilaciones:__
+    La salida está unificada en una única ventana, y la compilación de dependencias se guarda en un archivo .log para tener un historial de su compilación.
+5. __Separación de la compilación de motor/juego y dependencias/submódulos:__
+    La compilación del motor/juego y dependencias/submódulos es separada: según los parámetros pasados al bat correspondiente se compilarán las dependencias/submódulos o no, además de poder actualizar el motor desde el mismo si así se desea (desde los bats de los juegos).
+
+### Corrección del desarrollo en los juegos:
+1. __Evitar recompilar si no hay cambios:__ 
+    Compilar el juego ya no implica compilar y actualizar el motor. Se ha delegado esa tarea inicial a un bat específico (realizado por David), que se ejecutará al inicio del desarrollo y más adelante si así se desea.
+2. __Ocultar la ventana de consola en compilaciones release:__
+    Desde el motor se detecta el tipo de compilación, escondiendo la ventana de consola dependiendo de si es _Debug_ o _Release_.
+
+### Otros
+Arreglos generales: excepciones sin controlar a la hora de salir del juego, errores de compilación de dependencias de Ogre, debugging y testeo. Mejora de copia de assets al motor usando _robocopy_.
+
+## Tareas de Miguel Norberto Pérez Ballester
+
+### Desregistro de lambdas eventos/observers
 Añadido desregistro de todos los eventos de input que no tenian. Ahora en los juegos en el entryGamePoint se registra y desregistra todo el input.
 
-## El juego a veces se cuelga o crashea sin razón
+### El juego a veces se cuelga o crashea sin razón
 Era un bug con las killzone que hacen daño progresivo que al morir un enemigo en ellas petaba por una referencia nula, arreglado.
 
-## Arreglar colisiones 
+### Arreglar colisiones 
 El movimiento de Wolfenspein no usaba el fixeddeltatime sino el deltatime, se ha ajustado a que lo use además de el tamaño de las paredes.
 
-## Física demasiado irrealista
+### Física demasiado irrealista
 Ahora no derrapa el jugador y los enemigos al añadir más fricción.
 
-## Resto
+### Resto
 
 La pantalla de loading hecha y sale al cambiar escenas en los dos juegos, renombrado compType::UPDATE a compType::GAMEPLAY, reducción del tiempo de carga de escenas con el renderobject ya que cargaban otra vez la textura cuando ya estaba cargada y varios arreglos de bugs y errores.
 
-# Tareas de Javier Alonso Ruiz
+## Tareas de Javier Alonso Ruiz
 
-## Calificar el uso de EngineCore::_running
+### Calificar el uso de EngineCore::_running
 Después de una investigación, se comprobó que la variable _running no estaba siendo utilizada, y por lo tanto se decidió eliminarla
 
-## Crea distintos archivos de configuración según Debug o Release/Crear distintas dll para juegos release y debug
+### Crea distintos archivos de configuración según Debug o Release/Crear distintas dll para juegos release y debug
 Dos tareas que una vez aplicadas resultaron estar muy relacionadas entre ambas. El proyecto ahora crea en la carpeta build un game_d.dll si se ejecuta en Debug, o un game_r.dll si se ejecuta en Release. Aunque este nombre puede ser cambiado configurando el proyecto en Visual Studio, y cambiando igualmente los ajustes en vdk_engine.cfg. Se hizo que el motor cree y cargue estos archivos automáticamente, dependiendo de la configuración
 
-## Solucionar la pérdida de foco en Wolfespain
+### Solucionar la pérdida de foco en Wolfespain
 Configurado tanto el InputManager como el código de Wolfespain para que una vez te salgas del juego con ESC, haciendo volver a aparecer el ratón, que puedas posteriormente volver al estado inicial al respecto. Ahora, tanto pulsando de nuevo la tecla ESC como haciendo clic de nuevo a la pantalla, se recuperará el foco
 
-## Implementación de unregisterComponent para evitar fugas al descargar la dll
+### Implementación de unregisterComponent para evitar fugas al descargar la dll
 ComponentFactory ahora tiene un método que deregistra todos los componentes, al que se llama antes de descargar las dll. Además, igual que previamente se debían registrar todos los componentes propios de los juegos con un método en GameEntryPoint, también se deberán quitar del registro en otro método unregisterComponents, el cual es llamado automáticamente
 
 
-# Tareas de José Antonio Carmona Alfonsel
+## Tareas de José Antonio Carmona Alfonsel
 
-## Sobre convertir SceneManager en sigleton.
+### Sobre convertir SceneManager en sigleton.
 
 En el motor ya está puesto el SceneManager como singleton, y en las llamadas al SceneManager en el motor y en los juegos se llama a la instancia en vez de a la propia clase.
 
-## Sobre reescribir inir() de singeltons para que la instancia se configure desde dentro (initPriv()).
+### Sobre reescribir inir() de singeltons para que la instancia se configure desde dentro (initPriv()).
 
 En las clases donde se configuran más cosas además de la instancia, como en PhysicsManager, UIManager, SoundManager o InputManager, se ha añadido un método privado donde se crea un puntero temporal de la clase y se configuran diversas cosas para cada clase. Y si falla algo, tira excepción, se borra el puntero de la clase donde se estaban configurando las cosas y la instancia no se inicializa, solo se inicializa la instancia si todo se configura bien.
 
-## Sobre borrar la instancia si init() falla (por ejemplo en SDL_init()).
+### Sobre borrar la instancia si init() falla (por ejemplo en SDL_init()).
 
 Este punto se solucionó mientras se hacía la corrección mencionada justo arriba. Si algo falla, la instancia no se inicializa y se queda en nullptr, pero si todo va bien, la instancia se inicializa.
 
-## Sobre usar macros en registerComponents.
+### Sobre usar macros en registerComponents.
 
 Tanto en el motor como en los juegos ahora se usan macros para registrar los componentes en el motor y hacerlo más legible. También se han usado macros para el unregisterComponents al haberse añadido dicha funcionalidad durante la extraordinaria.
 
-## Sobre asegurarse de que al cerrar el juego se descargue la DLL del juego y después los componentes del motor.
+### Sobre asegurarse de que al cerrar el juego se descargue la DLL del juego y después los componentes del motor.
 
 Ahora cuando cierras el juego primero se quitan los registros de los componentes del juego, porque necesitamos de la DLL del juego, luego descargamos la DLL del juego, y ya al final se quita el registro de los componentes del motor y se cierra la factoría de los componentes, como se nos pedía.
 
-## Sobre optimizar el cambio de escenas en el Wolfenspain porque tardaba mucho en cargar.
+### Sobre optimizar el cambio de escenas en el Wolfenspain porque tardaba mucho en cargar.
 
 Además de la pantalla de carga que se ha añadido, hemos tenido que hacer cierta optimización en el juego. Al cargar la escena en activeScenes, lo que más tardaba era en ejecutar el awake de los componentes, principalmente por el RenderObject, que tardaba en cargar los modelos de los enemigos y armas al tener más polígonos, y también por la creación de muchas entidades en Ogre.
 
