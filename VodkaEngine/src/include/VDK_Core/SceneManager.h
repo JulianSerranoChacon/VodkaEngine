@@ -38,6 +38,8 @@ public:
 
 	
 	VDK_API static void init();
+
+	VDK_API static void close();
 #pragma region Metodos carga y descarga de escenas
 
 	/**

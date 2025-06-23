@@ -447,6 +447,8 @@ void EngineCore::freeDll()
 
 void EngineCore::freeModules()
 {
+	SceneManager::close();
+
 	vdk_input::InputManager::close();
 
 	vdk_UI::UIManager::close();
