@@ -50,7 +50,7 @@ public:
 	*
 	* Ocurre en el mismo instante en el que se llama
 	*/
-	VDK_API static void loadScene(const std::string& sceneName);
+	VDK_API void loadScene(const std::string& sceneName);
 
 	/**
 	* @brief activa una escena, agregandola al bucle principal de ejecucion
@@ -72,7 +72,7 @@ public:
 	* componentes de la escena (misma filosofia que al ejecutar Instantatie), sin embargo la ejecucion del update
 	* comenzara en el frame siguiente (misma filosifia que con instantiate)
 	*/
-	VDK_API static void activeScene(const std::string& sceneName);
+	VDK_API void activeScene(const std::string& sceneName);
 
 
 	/**
@@ -81,7 +81,7 @@ public:
 	* Si la escena no estaba cargada no hace nada, independientemenente de si este activa o no
 	* Ocurre en el instante en el que se llama
 	*/
-	VDK_API static void unloadScene(const std::string& sceneName);
+	VDK_API void unloadScene(const std::string& sceneName);
 
 	/**
 	* @brief si la escena estaba activa, la desactiva y la elimina
@@ -91,7 +91,7 @@ public:
 	* Si la escena figuraba como cargada, no la descarga, solo se encarga de la escena que estaba ejecutandose
 	* Tanto la desactivacion como la destruccion ocurren al final del frame
 	*/
-	VDK_API static void desactiveScene(const std::string& sceneName);
+	VDK_API void desactiveScene(const std::string& sceneName);
 
 
 	/**
@@ -101,7 +101,7 @@ public:
 	* 
 	* La desactivacion y eliminacion de la escena, asi como la creacion de la nueva escena ocurren al final del frame
 	*/
-	VDK_API static void restartScene(const std::string& sceneName);
+	VDK_API void restartScene(const std::string& sceneName);
 
 
 #pragma endregion
@@ -117,7 +117,7 @@ public:
 	* 
 	* El cambio sucede al final del frame
 	*/
-	VDK_API static void changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::optional<std::string>& newSceneName = std::nullopt);
+	VDK_API void changeGameObjectScene(vdk_EC::GameObject* gameObject, const std::optional<std::string>& newSceneName = std::nullopt);
 
 
 	/**
@@ -125,7 +125,7 @@ public:
 	* 
 	* El cambio sucede al final del frame
 	*/
-	VDK_API static void setPersistent(vdk_EC::GameObject* gameObject);
+	VDK_API void setPersistent(vdk_EC::GameObject* gameObject);
 
 
 #pragma endregion
@@ -135,7 +135,7 @@ private:
 
 	static SceneManager* _instance;
 
-	static void setEngineCore(EngineCore* engineCore);
+	void setEngineCore(EngineCore* engineCore);
 	
 	static EngineCore* _engineCore;
 

@@ -59,7 +59,7 @@ ComponentFactory ahora tiene un método que deregistra todos los componentes, al
 
 ### Sobre convertir SceneManager en sigleton.
 
-En el motor ya está puesto el SceneManager como singleton, y en las llamadas al SceneManager en el motor y en los juegos se llama a la instancia en vez de a la propia clase.
+En el motor ya está puesto el SceneManager como singleton, y en las llamadas al SceneManager en el motor y en los juegos se llama a la instancia en vez de a la propia clase. Además de que los únicos métodos estáticos ahora son el init() y el getInstance(), principalmente.
 
 ### Sobre reescribir inir() de singeltons para que la instancia se configure desde dentro (initPriv()).
 
