@@ -1573,6 +1573,8 @@ void EngineCore::refreshRestartScenes()
 		//VOLVER A ACTIVAR LA ESCENA (ya cargada)
 		Scene* newScene = _loadedScenes.find(e.first)->second;
 
+		//crear la escena fisica 
+		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(newScene->_name);
 
 		auto t1 = std::chrono::high_resolution_clock::now();
 		//sacamos los componentes de la lista de newComponents para poder instanciar objetos en el awake,start,onEnable ...
