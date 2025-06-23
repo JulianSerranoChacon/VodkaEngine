@@ -92,6 +92,7 @@ $(document).ready(function(){initNavTree('da/d65/classvdk__core_1_1SceneManager.
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Métodos públicos</a> &#124;
 <a href="#pub-static-methods">Métodos públicos estáticos</a> &#124;
 <a href="../../dc/d13/classvdk__core_1_1SceneManager-members.html">Lista de todos los miembros</a>  </div>
   <div class="headertitle"><div class="title">Referencia de la Clase SceneManager</div></div>
@@ -103,6 +104,30 @@ $(document).ready(function(){initNavTree('da/d65/classvdk__core_1_1SceneManager.
 
 <p><code>#include &lt;<a class="el" href="../../d2/d35/SceneManager_8h_source.html">SceneManager.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Métodos públicos</h2></td></tr>
+<tr class="memitem:ad7a8ddc5b254280821b00fcf96f71e74"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#ad7a8ddc5b254280821b00fcf96f71e74">loadScene</a> (const std::string &amp;sceneName)</td></tr>
+<tr class="memdesc:ad7a8ddc5b254280821b00fcf96f71e74"><td class="mdescLeft">&#160;</td><td class="mdescRight">carga la escena en memoria, sin activarla ni lanzarla a ejecucion  <br /></td></tr>
+<tr class="separator:ad7a8ddc5b254280821b00fcf96f71e74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a0a8c36c5834cc4e81e4606c20e2aac"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a0a0a8c36c5834cc4e81e4606c20e2aac">activeScene</a> (const std::string &amp;sceneName)</td></tr>
+<tr class="memdesc:a0a0a8c36c5834cc4e81e4606c20e2aac"><td class="mdescLeft">&#160;</td><td class="mdescRight">activa una escena, agregandola al bucle principal de ejecucion  <br /></td></tr>
+<tr class="separator:a0a0a8c36c5834cc4e81e4606c20e2aac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20eb525a3464afb8b8f9d9975bcfa043"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a20eb525a3464afb8b8f9d9975bcfa043">unloadScene</a> (const std::string &amp;sceneName)</td></tr>
+<tr class="memdesc:a20eb525a3464afb8b8f9d9975bcfa043"><td class="mdescLeft">&#160;</td><td class="mdescRight">descarga la escena de memoria  <br /></td></tr>
+<tr class="separator:a20eb525a3464afb8b8f9d9975bcfa043"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2cf73088d42e5b38deb50797cef77df"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#ab2cf73088d42e5b38deb50797cef77df">desactiveScene</a> (const std::string &amp;sceneName)</td></tr>
+<tr class="memdesc:ab2cf73088d42e5b38deb50797cef77df"><td class="mdescLeft">&#160;</td><td class="mdescRight">si la escena estaba activa, la desactiva y la elimina  <br /></td></tr>
+<tr class="separator:ab2cf73088d42e5b38deb50797cef77df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a633e61cf5022383264e87184cd9e7242"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a633e61cf5022383264e87184cd9e7242">restartScene</a> (const std::string &amp;sceneName)</td></tr>
+<tr class="memdesc:a633e61cf5022383264e87184cd9e7242"><td class="mdescLeft">&#160;</td><td class="mdescRight">si la escena estaba activa, la desactiva y vuelve a cargarla  <br /></td></tr>
+<tr class="separator:a633e61cf5022383264e87184cd9e7242"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39a9df09c55121695fecf99581c65750"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a39a9df09c55121695fecf99581c65750">changeGameObjectScene</a> (<a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">vdk_EC::GameObject</a> *gameObject, const std::optional&lt; std::string &gt; &amp;newSceneName=std::nullopt)</td></tr>
+<tr class="memdesc:a39a9df09c55121695fecf99581c65750"><td class="mdescLeft">&#160;</td><td class="mdescRight">cambia el objeto a la escena indicada  <br /></td></tr>
+<tr class="separator:a39a9df09c55121695fecf99581c65750"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c7b7cbfad04b66157461fdc06c8f86a"><td class="memItemLeft" align="right" valign="top">VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a6c7b7cbfad04b66157461fdc06c8f86a">setPersistent</a> (<a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">vdk_EC::GameObject</a> *gameObject)</td></tr>
+<tr class="memdesc:a6c7b7cbfad04b66157461fdc06c8f86a"><td class="mdescLeft">&#160;</td><td class="mdescRight">cambia el objeto a la escena _persistentScene  <br /></td></tr>
+<tr class="separator:a6c7b7cbfad04b66157461fdc06c8f86a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Métodos públicos estáticos</h2></td></tr>
 <tr class="memitem:a003fd6ef2a8934ab86dd54dfa3804fb3"><td class="memItemLeft" align="right" valign="top">static VDK_API <a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html">SceneManager</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a003fd6ef2a8934ab86dd54dfa3804fb3">getInstance</a> ()</td></tr>
@@ -110,27 +135,6 @@ Métodos públicos estáticos</h2></td></tr>
 <tr class="separator:a003fd6ef2a8934ab86dd54dfa3804fb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a071fb4caceada334524a99cb0c6462"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a2a071fb4caceada334524a99cb0c6462">init</a> ()</td></tr>
 <tr class="separator:a2a071fb4caceada334524a99cb0c6462"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad7a8ddc5b254280821b00fcf96f71e74"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#ad7a8ddc5b254280821b00fcf96f71e74">loadScene</a> (const std::string &amp;sceneName)</td></tr>
-<tr class="memdesc:ad7a8ddc5b254280821b00fcf96f71e74"><td class="mdescLeft">&#160;</td><td class="mdescRight">carga la escena en memoria, sin activarla ni lanzarla a ejecucion  <br /></td></tr>
-<tr class="separator:ad7a8ddc5b254280821b00fcf96f71e74"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0a0a8c36c5834cc4e81e4606c20e2aac"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a0a0a8c36c5834cc4e81e4606c20e2aac">activeScene</a> (const std::string &amp;sceneName)</td></tr>
-<tr class="memdesc:a0a0a8c36c5834cc4e81e4606c20e2aac"><td class="mdescLeft">&#160;</td><td class="mdescRight">activa una escena, agregandola al bucle principal de ejecucion  <br /></td></tr>
-<tr class="separator:a0a0a8c36c5834cc4e81e4606c20e2aac"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a20eb525a3464afb8b8f9d9975bcfa043"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a20eb525a3464afb8b8f9d9975bcfa043">unloadScene</a> (const std::string &amp;sceneName)</td></tr>
-<tr class="memdesc:a20eb525a3464afb8b8f9d9975bcfa043"><td class="mdescLeft">&#160;</td><td class="mdescRight">descarga la escena de memoria  <br /></td></tr>
-<tr class="separator:a20eb525a3464afb8b8f9d9975bcfa043"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab2cf73088d42e5b38deb50797cef77df"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#ab2cf73088d42e5b38deb50797cef77df">desactiveScene</a> (const std::string &amp;sceneName)</td></tr>
-<tr class="memdesc:ab2cf73088d42e5b38deb50797cef77df"><td class="mdescLeft">&#160;</td><td class="mdescRight">si la escena estaba activa, la desactiva y la elimina  <br /></td></tr>
-<tr class="separator:ab2cf73088d42e5b38deb50797cef77df"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a633e61cf5022383264e87184cd9e7242"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a633e61cf5022383264e87184cd9e7242">restartScene</a> (const std::string &amp;sceneName)</td></tr>
-<tr class="memdesc:a633e61cf5022383264e87184cd9e7242"><td class="mdescLeft">&#160;</td><td class="mdescRight">si la escena estaba activa, la desactiva y vuelve a cargarla  <br /></td></tr>
-<tr class="separator:a633e61cf5022383264e87184cd9e7242"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a39a9df09c55121695fecf99581c65750"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a39a9df09c55121695fecf99581c65750">changeGameObjectScene</a> (<a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">vdk_EC::GameObject</a> *gameObject, const std::optional&lt; std::string &gt; &amp;newSceneName=std::nullopt)</td></tr>
-<tr class="memdesc:a39a9df09c55121695fecf99581c65750"><td class="mdescLeft">&#160;</td><td class="mdescRight">cambia el objeto a la escena indicada  <br /></td></tr>
-<tr class="separator:a39a9df09c55121695fecf99581c65750"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6c7b7cbfad04b66157461fdc06c8f86a"><td class="memItemLeft" align="right" valign="top">static VDK_API void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d65/classvdk__core_1_1SceneManager.html#a6c7b7cbfad04b66157461fdc06c8f86a">setPersistent</a> (<a class="el" href="../../df/db3/classvdk__EC_1_1GameObject.html">vdk_EC::GameObject</a> *gameObject)</td></tr>
-<tr class="memdesc:a6c7b7cbfad04b66157461fdc06c8f86a"><td class="mdescLeft">&#160;</td><td class="mdescRight">cambia el objeto a la escena _persistentScene  <br /></td></tr>
-<tr class="separator:a6c7b7cbfad04b66157461fdc06c8f86a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>clase que se encarga de proporcionar al usuario metodos para la gestion de escenas </p>
@@ -141,9 +145,6 @@ Métodos públicos estáticos</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void activeScene </td>
@@ -153,11 +154,6 @@ Métodos públicos estáticos</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>activa una escena, agregandola al bucle principal de ejecucion </p>
@@ -175,9 +171,6 @@ Métodos públicos estáticos</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void changeGameObjectScene </td>
@@ -197,11 +190,6 @@ Métodos públicos estáticos</h2></td></tr>
           <td></td><td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>cambia el objeto a la escena indicada </p>
@@ -215,9 +203,6 @@ Métodos públicos estáticos</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void desactiveScene </td>
@@ -227,11 +212,6 @@ Métodos públicos estáticos</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>si la escena estaba activa, la desactiva y la elimina </p>
@@ -298,9 +278,6 @@ Métodos públicos estáticos</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void loadScene </td>
@@ -310,11 +287,6 @@ Métodos públicos estáticos</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>carga la escena en memoria, sin activarla ni lanzarla a ejecucion </p>
@@ -329,9 +301,6 @@ Métodos públicos estáticos</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void restartScene </td>
@@ -341,11 +310,6 @@ Métodos públicos estáticos</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>si la escena estaba activa, la desactiva y vuelve a cargarla </p>
@@ -359,9 +323,6 @@ Métodos públicos estáticos</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void setPersistent </td>
@@ -371,11 +332,6 @@ Métodos públicos estáticos</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>cambia el objeto a la escena _persistentScene </p>
@@ -388,9 +344,6 @@ Métodos públicos estáticos</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void unloadScene </td>
@@ -400,11 +353,6 @@ Métodos públicos estáticos</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>descarga la escena de memoria </p>
