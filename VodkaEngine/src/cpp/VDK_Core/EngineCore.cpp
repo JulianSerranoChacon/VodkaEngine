@@ -585,6 +585,7 @@ void EngineCore::activeScene(const std::string& sceneName, bool useLoaded)
         return;
     }
 
+
 	//si la escena esta encolada para activar, tampoco hacemos nada
 	
 	if (_toActiveScenes.find(sceneName) != _toActiveScenes.end()) {
@@ -1546,7 +1547,6 @@ void EngineCore::refreshRestartScenes()
 	//reiniciar escenas
 	for (auto& e : _toRestartScenes) {
 
-
 		//ELIMINAR LA ESCENA
 
 		//buscar la escena en la lista de escenas activas
@@ -1599,6 +1599,8 @@ void EngineCore::refreshRestartScenes()
 
 		//agregar la escena a la lista de escenas activas
 		_activeScenes.insert({ newScene->_name.value(),newScene });
+		_loadedScenes.erase(_loadedScenes.find(e.first));
+
 		vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(newScene->_name.value(), true);
 	}
 
