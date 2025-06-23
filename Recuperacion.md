@@ -85,6 +85,10 @@ Como faltaba poco tiempo para implementar nuevos modelos para los enemigos (y po
 
 También tardaba en cargar porque en algún punto se imprimían muchos mensajes, concretamente en el PhysicsManager, donde se ha añadido en addActorToScene una condicion para que solo se añada el actor a la escena fisica si este no tiene una escena atachada, y ya dejó de imprimir y la simulación física seguía funcionando. También si se quitaran más mensajes de debug a imprimir iría más rápido, pero eso es solo en debug, por que en release al no imprimir cosas de debug no habría diferencia.
 
+## Sobre la activación y desactivación de escenas.
+
+Tanto la carga como la activación de las escenas se ha movido al final del frame. Para ello, se ha creado el set _toLoadScenes para llevar la cuenta de las escenas que se tienen que cargar, y el mapa de escenas _toActiveScenes se ha cambiado por un mapa de booleanos, que llevan la cuenta de si tienen q hacerse copias de las escenas o usar la escena cargada en memoria. Adicionalmente, se ha considerado que tanto la activación como desactivación de escenas cancelase una activación o desactivación anterior. Es decir, antes, si activabas y luego desactivabas la misma escena en un solo frame, la escena se activaba y no se desactivaba. Ahora, si al activar una escena encuentra que ya está encolada para desactivar, la quita de la lista _toDeactiveScene y viceversa. Esto se ha tenido en cuenta también con las escenas a recargar.
+
 ## Sobre (x)
 
 ### Subproblema 1
