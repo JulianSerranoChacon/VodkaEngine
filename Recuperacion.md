@@ -1,5 +1,24 @@
 # RECUPERACIÓN
 
+# Tareas de Miguel Norberto Pérez Ballester
+
+## Desregistro de lambdas eventos/observers
+Añadido desregistro de todos los eventos de input que no tenian. Ahora en los juegos en el entryGamePoint se registra y desregistra todo el input.
+
+## El juego a veces se cuelga o crashea sin razón
+Era un bug con las killzone que hacen daño progresivo que al morir un enemigo en ellas petaba por una referencia nula, arreglado.
+
+## Arreglar colisiones 
+El movimiento de Wolfenspein no usaba el fixeddeltatime sino el deltatime, se ha ajustado a que lo use además de el tamaño de las paredes.
+
+## Física demasiado irrealista
+Ahora no derrapa el jugador y los enemigos al añadir más fricción.
+
+## Resto
+
+La pantalla de loading hecha y sale al cambiar escenas en los dos juegos, renombrado compType::UPDATE a compType::GAMEPLAY, reducción del tiempo de carga de escenas con el renderobject ya que cargaban otra vez la textura cuando ya estaba cargada y varios arreglos de bugs y errores.
+
+
 # Tareas de José Antonio Carmona Alfonsel
 
 ## Sobre convertir SceneManager en sigleton.
