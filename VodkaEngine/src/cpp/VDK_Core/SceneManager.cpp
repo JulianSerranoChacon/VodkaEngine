@@ -36,7 +36,7 @@ VDK_API void SceneManager::init()
 
 VDK_API void SceneManager::close()
 {
-	if (_instance == nullptr)
+	if (_instance != nullptr)
 	{
 		delete _instance;
 	}
