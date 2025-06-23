@@ -154,8 +154,8 @@ void RenderManager::initRender()
 		Ogre::RTShader::ShaderGenerator* shadergen = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
 
 		// Si no hay carpeta para los shaders, se crea (el m�todo hace el check solo)
-		std::filesystem::create_directories("../tmp/ShaderCache");
-		shadergen->setShaderCachePath("../tmp/ShaderCache");
+		std::filesystem::create_directories("./tmp/ShaderCache");
+		shadergen->setShaderCachePath("./tmp/ShaderCache");
 		shadergen->addSceneManager(_sceneManager);
 
 		// Listener para los shaders. Se encarga de resolver los shaders al no especificarlos

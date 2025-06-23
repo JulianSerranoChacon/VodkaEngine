@@ -1469,11 +1469,18 @@ void EngineCore::refreshDeleteScenes()
 
 void EngineCore::refreshLoadScenes()
 {
-	for (auto& it : _toLoadScenes)
+	try
 	{
-		loadScene(it);
+		for (auto& it : _toLoadScenes)
+		{
+			loadScene(it);
+		}
+		_toLoadScenes.clear();
 	}
-	_toLoadScenes.clear();
+	catch (...)
+	{
+		throw;
+	}
 }
 
 void EngineCore::refreshAddScenes()
