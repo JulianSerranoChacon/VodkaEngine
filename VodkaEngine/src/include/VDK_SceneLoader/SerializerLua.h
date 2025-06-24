@@ -2,6 +2,7 @@
 #ifndef SERIALIZER_LUA_H
 #define SERIALIZER_LUA_H
 
+#include <map>
 
 #include "lua.hpp"
 #include "LuaBridge.h"
@@ -85,6 +86,9 @@ namespace vdk_scene_loader {
 
 
 		const static char* _scriptsTableName;
+
+		std::map<int, bool> _componentIds;
+		std::map<int, bool> _entityIds;
 
 	};
 

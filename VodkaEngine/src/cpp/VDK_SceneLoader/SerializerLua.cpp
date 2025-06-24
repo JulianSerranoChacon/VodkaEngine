@@ -185,23 +185,29 @@ vdk_scene_loader::GameObjectData vdk_scene_loader::SerializerLua::loadEntity(lua
 			data.isActive = *isActive;
 		}
 		else {
-			throw vdk_Utils::BadLuaFormat( "el valor isActive de la entidad no pudo castearse a bool" );
+			throw vdk_Utils::BadLuaFormat( "El valor isActive de la entidad no pudo castearse a bool" );
 		}
 
 		auto id = tableEntity["id"].cast<int>();
 
 		if (id) {
-			data.id = *id;
+			if (_entityIds.count(*id) == 0) {
+				data.id = *id;
+				_entityIds[*id] = true;
+			}
+			else{
+				throw vdk_Utils::BadLuaFormat("El id de la entidad esta repetido");
+			}
 		}
 		else {
-			throw vdk_Utils::BadLuaFormat( "el id de la entidad no pudo castearse a int" );
+			throw vdk_Utils::BadLuaFormat("El id de la entidad no pudo castearse a int" );
 		}
 
 		//se crea la tabla de componentes
 		luabridge::LuaRef tableComponents = tableEntity["Components"];
 
 		if (!tableComponents.isTable()) {
-			throw vdk_Utils::BadLuaFormat( "Formato incorrecto en tabla de componentes en archivo lua, debe ser una tabla" );
+			throw vdk_Utils::BadLuaFormat("Formato incorrecto en tabla de componentes en archivo lua, debe ser una tabla" );
 		}
 		else {
 
@@ -239,7 +245,7 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 			data.className = *className;
 		}
 		else {
-			throw vdk_Utils::BadLuaFormat( "el nombre de la clase de la entidad no pudo castearse a string" );
+			throw vdk_Utils::BadLuaFormat( "El nombre de la clase del componente no pudo castearse a string" );
 		}
 
 		auto isEnable = tableComponent["isEnable"].cast<bool>();
@@ -248,16 +254,22 @@ vdk_scene_loader::ComponentData vdk_scene_loader::SerializerLua::loadComponent(l
 			data.isEnable = *isEnable;
 		}
 		else {
-			throw vdk_Utils::BadLuaFormat( "el valor isEnable de la entidad no pudo castearse a bool" );
+			throw vdk_Utils::BadLuaFormat( "El valor isEnable del componente no pudo castearse a bool" );
 		}
 
 		auto id = tableComponent["id"].cast<int>();
 
 		if (id) {
-			data.id = *id;
+			if (_componentIds.count(*id) == 0) {
+				data.id = *id;
+				_componentIds[*id] = true;
+			}
+			else {
+				throw vdk_Utils::BadLuaFormat("El id del componente esta repetido");
+			}
 		}
 		else {
-			throw vdk_Utils::BadLuaFormat( "el id de la entidad no pudo castearse a int" );
+			throw vdk_Utils::BadLuaFormat( "El id del componente no pudo castearse a int" );
 		}
 
 		//se crea una tabla para las variables de inicializacion del componente
