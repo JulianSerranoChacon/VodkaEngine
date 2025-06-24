@@ -1511,6 +1511,11 @@ void EngineCore::refreshAddScenes()
 				_loadedScenes.erase(loaded);
 			}
 
+			//agregar la escena a la lista de escenas activas
+			_activeScenes.insert({ newScene->_name.value(), newScene });
+			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(newScene->_name.value(), true);
+
+
 			//activamos todo
 			auto t1 = std::chrono::high_resolution_clock::now();
 			log(getLoc(), "Tiempo en copiar escena: {}s", std::to_string(std::chrono::duration<double>(t1 - t0).count()));
@@ -1536,9 +1541,7 @@ void EngineCore::refreshAddScenes()
 			log(getLoc(), "Tiempo total activar escena: {}s", std::to_string(std::chrono::duration<double>(t5 - t0).count()));
 
 
-			//agregar la escena a la lista de escenas activas
-			_activeScenes.insert({newScene->_name.value(), newScene});
-			vdk_physics::PhysicsManager::getInstance()->setActivePhysicScene(newScene->_name.value(), true);
+		
 		}
 
 		_toActiveScenes.clear();
