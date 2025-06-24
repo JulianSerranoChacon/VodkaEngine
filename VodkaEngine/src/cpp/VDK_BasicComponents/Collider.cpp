@@ -30,12 +30,15 @@ void vdk_physics::Collider::awake()
 	// actualizar transform
 	vdk_EC::Transform* tr = object->getComponent<vdk_EC::Transform>();
 
-	_mActor->setGlobalPose(physx::PxTransform(
-		toPxVec(tr->getAbsolutePosition()),
-		toPxQuat(tr->getAbsoluteRotation())
-	));
-
-
+	if(tr != nullptr) {
+		_mActor->setGlobalPose(physx::PxTransform(
+			toPxVec(tr->getAbsolutePosition()),
+			toPxQuat(tr->getAbsoluteRotation())
+		));
+	}
+	else {
+		throw vdk_Utils::VdkException("El objeto no tiene transform o no es valido");
+	}
 }
 
 void vdk_physics::Collider::createCollider(const vdk_physics::ShapeData& form,
