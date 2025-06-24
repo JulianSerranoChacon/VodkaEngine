@@ -1,8 +1,8 @@
 var searchData=
 [
   ['validchannel_0',['validChannel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#a9c30522fd673f904cd2151392e12a6c1',1,'vdk_sound::VDK_Channel']]],
-  ['value_1',['value',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#ac5136e896c8cb4a20e41b62572325553',1,'vdk_input::Action::ActionContext']]],
-  ['value_2',['VALUE',['../db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74aecc2e9c313faddb07e7da223c1dc5c3f',1,'vdk_input::Action']]],
+  ['value_1',['VALUE',['../db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74aecc2e9c313faddb07e7da223c1dc5c3f',1,'vdk_input::Action']]],
+  ['value_2',['value',['../da/da3/structvdk__input_1_1Action_1_1ActionContext.html#ac5136e896c8cb4a20e41b62572325553',1,'vdk_input::Action::ActionContext']]],
   ['vdk_5fbasic_5fcomponents_3',['vdk_basic_components',['../d3/d18/namespacevdk__basic__components.html',1,'']]],
   ['vdk_5fbutton_4',['VDK_Button',['../d6/d98/classvdk__UI_1_1VDK__Button.html#a75368e292b6e65dea161625a1509d946',1,'vdk_UI::VDK_Button::VDK_Button()'],['../d6/d98/classvdk__UI_1_1VDK__Button.html',1,'VDK_Button']]],
   ['vdk_5fchannel_5',['VDK_Channel',['../d9/d71/classvdk__sound_1_1VDK__Channel.html#aadef592792549afbee740725a215fe0e',1,'vdk_sound::VDK_Channel::VDK_Channel(FMOD::Channel *ch)'],['../d9/d71/classvdk__sound_1_1VDK__Channel.html#a522e229c97d572036534b7aaf633a637',1,'vdk_sound::VDK_Channel::VDK_Channel()'],['../d9/d71/classvdk__sound_1_1VDK__Channel.html',1,'VDK_Channel']]],
