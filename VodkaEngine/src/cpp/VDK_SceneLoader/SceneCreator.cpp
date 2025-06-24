@@ -140,7 +140,13 @@ void vdk_scene_loader::SceneCreator::objectsAndComponentsCreation()
 
 
                     //insertamos el componente con su initData en el map, para luego recorrerlos mas facilmente
-                    _initInfoComponentsMap.insert( { (unsigned int)compData.id, {compData.initVariables, auxComp}});
+                    auto result = _initInfoComponentsMap.insert( { (unsigned int)compData.id, {compData.initVariables, auxComp}});
+                    
+                    if (!result.second) {
+
+                        throw vdk_Utils::FatalVdkError("Error al settear el id de un Component, ya existia un Component con el mismo id");
+                    }
+                    
                 }
 
             } catch (vdk_Utils::VdkException e)
