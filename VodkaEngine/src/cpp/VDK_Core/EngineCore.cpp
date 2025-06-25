@@ -254,9 +254,13 @@ void EngineCore::loadDll()
 	#endif
 	if (!_hModule)
 	{
+#ifdef _DEBUG
 		std::string error = "Error al cargar la dll del juego con nombre: " +
 			_configData["gameDllNameDebug"] + " CodigoError: " + std::to_string( GetLastError() );
-
+#else
+		std::string error = "Error al cargar la dll del juego con nombre: " +
+			_configData["gameDllNameRelease"] + " CodigoError: " + std::to_string(GetLastError());
+#endif
 		throw vdk_Utils::FatalVdkError( error.c_str() );
 	}
 
