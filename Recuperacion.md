@@ -110,10 +110,19 @@ Por último en cuanto a la fisica poco realista de los conos, se ha tomado la de
 
 Aunque el destructor de la clase Component es virtual, y en teoría no debería haber problemas por usar un delete con los componentes del juego, creamos la funcion destroyComponent en la ComponentFactory para asegurarnos de que la misma dll que crea la memoria de dichos componentes, es la que la libera, para evitar posibles errores en caso de que las diferentes dll usen estandares distintos de c++ o usen implementaciones distintas del "new" y "delete"
 
+## Sobre desacoplar RenderManager::initRender() del renderer hardcodeado
+Al final se ha decidido dejar así, ya que no incluimos el fichhero ogre.cfg para la configuración de ogre y el renderer.
+
+##  Sobre eliminar los warnings de compilación
+Se han eliminado muchos warnings automáticos que tenían que ves con la inicialización de valores de variables y truncamiento de valores por parseos. Los warnings automáticos que genera
+la exportación de las librerias se han terminado dejando.
+
 ## Otros
 Arreglos generales: excepciones sin controlar a la hora de salir del juego, errores de compilación de dependencias de Ogre, debugging y testeo. Mejora de copia de assets al motor usando _robocopy_.
 
 La pantalla de loading hecha y sale al cambiar escenas en los dos juegos, renombrado compType::UPDATE a compType::GAMEPLAY, reducción del tiempo de carga de escenas con el renderobject ya que cargaban otra vez la textura cuando ya estaba cargada y varios arreglos de bugs y errores.
+
+Se han eliminado los #pragma once de los ficeros cpp que lo tenían.
 
 
 
