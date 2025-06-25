@@ -283,17 +283,19 @@ VDK_API void RenderManager::setAmbientLight(vdk_Utils::Vektor3 v) {
 }
 VDK_API void RenderManager::setSkyPlane(const std::string& text)
 {
-	try {
+	Ogre::MaterialPtr mat = Ogre::MaterialManager::getSingleton().getByName(text);
+
+	if(mat != nullptr)
+	{
 		Ogre::Plane plane;
 		plane.d = 5000;
 		plane.normal = Ogre::Vector3::NEGATIVE_UNIT_Y;
 
-
-
 		_sceneManager->setSkyPlane(true, plane, text, 1500, 50, true, 1.5, 50, 50);
 	}
-	catch (Ogre::Exception e) {
-		throw vdk_Utils::VdkException(e.getDescription().c_str());
+	else
+	{
+		throw vdk_Utils::VdkException("No se ha encontrado el material del Skyplane");
 	}
 }
 } // namespace vdk_render
