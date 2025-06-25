@@ -305,6 +305,9 @@ void EngineCore::loadFirstScene()
 		Scene* prefabsScene = sceneCreator.createScene();
 		prefabsScene->_name = prefabsSceneName;
 
+
+		//nada mas crear la escena, la agregamos a prefabsScene por si ocurren excepciones
+
 		//settear la escena como la escena de prefabs (para poder asignar las referencias de los prefabs)
 		Scene::setPrefabsScene(prefabsScene);
 
@@ -540,6 +543,11 @@ void EngineCore::loadScene(const std::string& sceneName)
 		Scene* scene = sceneCreator.createScene();
 		scene->_name = sceneName;
 	
+
+		//nada mas crear la escena, la agregamos a la lista por si ocurren excepciones
+
+		//agregamos la escena como cargada
+		_loadedScenes.insert({ sceneName, scene });
 	
 		vdk_physics::PhysicsManager::getInstance()->createPhysicScene(scene->_name);
 	
@@ -553,9 +561,7 @@ void EngineCore::loadScene(const std::string& sceneName)
 		
 
 		
-	
-		//agregamos la escena como cargada
-		_loadedScenes.insert({ sceneName, scene });
+
 
 		
 	}

@@ -181,7 +181,9 @@ void vdk_scene_loader::SceneCreator::componetsInitialitation()
     }
     catch (vdk_Utils::VdkException e)
     {
-        delete _currentScene;
+        //IMPORTANTE: no hacemos delete, asumimos que la escena ya esta en alguna lista y que freeScenes se encargara de borrarla
+        //delete _currentScene;
+        
         throw;
     }
 }
