@@ -56,6 +56,10 @@ echo Copiando dlls al bin...
 copy /Y "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\*.dll" "%BIN_DIR%"
 copy /Y "%OGRE_BUILD_DIR%\bin\%CONFIGURATION%\*.pdb" "%BIN_DIR%"
 
+echo "%OGRE_SOURCE_DIR%\Media\Main"
+xcopy /E /I /Y "%OGRE_SOURCE_DIR%\Media\Main" "%BIN_DIR%\OgreMainAssets\"
+xcopy /E /I /Y "%OGRE_SOURCE_DIR%\Media\RTShaderLib" "%BIN_DIR%\RTShaderLib\"
+
 echo ==============================================
 echo OGRE Compilado y Listo
 echo ==============================================
