@@ -305,15 +305,14 @@ void EngineCore::loadFirstScene()
 		Scene* prefabsScene = sceneCreator.createScene();
 		prefabsScene->_name = prefabsSceneName;
 
+		//settear la escena como la escena de prefabs (para poder asignar las referencias de los prefabs)
+		Scene::setPrefabsScene(prefabsScene);
+
 		//la escena de prefabs no necesita escena de fisicas
 
 		//llamamos al initSerialized fields de los componentes
 		sceneCreator.initializeScene();
-
-		//settear la escena como la escena de prefabs (para poder asignar las referencias de los prefabs)
-		Scene::setPrefabsScene(prefabsScene);
-
-
+		
 
 		//TODO: parametros en el fichero .cfg para decicdir si mantener cargada la primera escena
 		activeScene(_configData["firstSceneName"]);
