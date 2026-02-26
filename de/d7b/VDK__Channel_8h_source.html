@@ -1,0 +1,173 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VodkaEngine: Fichero Fuente VDK_Channel.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../vke.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">VodkaEngine
+   </div>
+   <div id="projectbrief">Vodka Engine: Motor de videojuegos desarrollado como parte de la asignatura Proyectos III en el grado de Desarrollo de Videojuegos de la UCM 24/25</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('../../',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('de/d7b/VDK__Channel_8h_source.html','../../'); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">VDK_Channel.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#ifndef VDK_CHANNEL_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#define VDK_CHANNEL_H</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor"> #ifdef EXPORTING_LIB </span><span class="comment">// Si estamos compilando la DLL (vamos a exportar sus funciones)</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define VDK_API __declspec(dllexport) </span><span class="comment">// Exporta las funciones</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#else                                 </span><span class="comment">// Si estamos usando la DLL (vamos a importar sus funciones)</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define VDK_API __declspec(dllimport) </span><span class="comment">// Importa las funciones</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d9/dc6/namespaceFMOD.html">FMOD</a></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>{</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">class </span>Channel;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>}; <span class="comment">// namespace FMOD</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">class </span>Vektor3;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>};</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d3/d43/namespacevdk__sound.html">vdk_sound</a></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">   27</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">VDK_Channel</a></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>{</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="comment">//friend class SoundManager;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    VDK_API <a class="code hl_function" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a522e229c97d572036534b7aaf633a637">VDK_Channel</a>();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    VDK_API <a class="code hl_function" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a522e229c97d572036534b7aaf633a637">VDK_Channel</a>(FMOD::Channel *ch);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    VDK_API <a class="code hl_function" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#afba055e8080cb2fa83b13b09c36f3a79">~VDK_Channel</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    VDK_API <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a9c30522fd673f904cd2151392e12a6c1">validChannel</a>();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a615d3df591d7039c767f056b54b864d9">pauseChannel</a>(<span class="keywordtype">bool</span> paused);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a5c83bf0f30fa224a892e526537b41142">setChannelVolume</a>(<span class="keywordtype">float</span> newVol);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    VDK_API <span class="keywordtype">float</span> <a class="code hl_function" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#aef7176b7db92c03f4a2d4ae7c9354ace">getChannelVolume</a>();</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a">stopChannel</a>();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    VDK_API <span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a40bfe88a41b60f40d7dd2ffbdaed0d15">set3DAtributes</a>(<a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> pos, <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a> vel);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordtype">bool</span> channelPlaying();</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    FMOD::Channel *_ch = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>};</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>} <span class="comment">// namespace vdk_sound</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a></div><div class="ttdef"><b>Definition:</b> Vektor.h:16</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html">vdk_sound::VDK_Channel</a></div><div class="ttdoc">Clase wrapper de canales que permite directamente pausar y cambiar volumen.</div><div class="ttdef"><b>Definition:</b> VDK_Channel.h:28</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html_a40bfe88a41b60f40d7dd2ffbdaed0d15"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a40bfe88a41b60f40d7dd2ffbdaed0d15">vdk_sound::VDK_Channel::set3DAtributes</a></div><div class="ttdeci">VDK_API void set3DAtributes(vdk_Utils::Vektor3 pos, vdk_Utils::Vektor3 vel)</div><div class="ttdoc">Metodo que setea los valores necesarios para que fmod reproduzca un sonido tridimensional a partir de...</div><div class="ttdef"><b>Definition:</b> VDK_Channel.cpp:76</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html_a522e229c97d572036534b7aaf633a637"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a522e229c97d572036534b7aaf633a637">vdk_sound::VDK_Channel::VDK_Channel</a></div><div class="ttdeci">VDK_API VDK_Channel()</div><div class="ttdef"><b>Definition:</b> VDK_Channel.cpp:7</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html_a5c83bf0f30fa224a892e526537b41142"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a5c83bf0f30fa224a892e526537b41142">vdk_sound::VDK_Channel::setChannelVolume</a></div><div class="ttdeci">VDK_API void setChannelVolume(float newVol)</div><div class="ttdoc">Cambia el volumen del canal.</div><div class="ttdef"><b>Definition:</b> VDK_Channel.cpp:38</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html_a615d3df591d7039c767f056b54b864d9"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a615d3df591d7039c767f056b54b864d9">vdk_sound::VDK_Channel::pauseChannel</a></div><div class="ttdeci">VDK_API void pauseChannel(bool paused)</div><div class="ttdoc">Pausa o reanuda el canal, no libera la memoria y se puede reactivar.</div><div class="ttdef"><b>Definition:</b> VDK_Channel.cpp:26</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html_a9c30522fd673f904cd2151392e12a6c1"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#a9c30522fd673f904cd2151392e12a6c1">vdk_sound::VDK_Channel::validChannel</a></div><div class="ttdeci">VDK_API bool validChannel()</div><div class="ttdef"><b>Definition:</b> VDK_Channel.cpp:21</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html_ae78c8c68d7d57ea47443fbcc7f433c8a"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#ae78c8c68d7d57ea47443fbcc7f433c8a">vdk_sound::VDK_Channel::stopChannel</a></div><div class="ttdeci">VDK_API void stopChannel()</div><div class="ttdoc">Metodo que detiene la ejecución de un sonido y libera la memoria que utilizaba.</div><div class="ttdef"><b>Definition:</b> VDK_Channel.cpp:65</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html_aef7176b7db92c03f4a2d4ae7c9354ace"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#aef7176b7db92c03f4a2d4ae7c9354ace">vdk_sound::VDK_Channel::getChannelVolume</a></div><div class="ttdeci">VDK_API float getChannelVolume()</div><div class="ttdoc">Devuelve el volumen del canal.</div><div class="ttdef"><b>Definition:</b> VDK_Channel.cpp:49</div></div>
+<div class="ttc" id="aclassvdk__sound_1_1VDK__Channel_html_afba055e8080cb2fa83b13b09c36f3a79"><div class="ttname"><a href="../../d9/d71/classvdk__sound_1_1VDK__Channel.html#afba055e8080cb2fa83b13b09c36f3a79">vdk_sound::VDK_Channel::~VDK_Channel</a></div><div class="ttdeci">VDK_API ~VDK_Channel()</div><div class="ttdef"><b>Definition:</b> VDK_Channel.cpp:16</div></div>
+<div class="ttc" id="anamespaceFMOD_html"><div class="ttname"><a href="../../d9/dc6/namespaceFMOD.html">FMOD</a></div><div class="ttdef"><b>Definition:</b> SoundManager.h:37</div></div>
+<div class="ttc" id="anamespacevdk__Utils_html"><div class="ttname"><a href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div><div class="ttdef"><b>Definition:</b> PlayerMovement.h:11</div></div>
+<div class="ttc" id="anamespacevdk__sound_html"><div class="ttname"><a href="../../d3/d43/namespacevdk__sound.html">vdk_sound</a></div><div class="ttdef"><b>Definition:</b> SoundManager.h:11</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_43e0a1f539e00dcfa1a6bc4d4fee4fc2.html">home</a></li><li class="navelem"><a class="el" href="../../dir_1036706e55c22cab35bc1c58ee689f1d.html">runner</a></li><li class="navelem"><a class="el" href="../../dir_629f8151d55d307162ff2d619fb1783d.html">work</a></li><li class="navelem"><a class="el" href="../../dir_ba4cae6ffa38cbea3dab38da452916cf.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_f05ac0a4d9405837c3ba74289873cc51.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_65c38ae801fef4c67d69923e403fccd8.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_2a8939ce1d92c0fe7d9f73c7a51e644a.html">src</a></li><li class="navelem"><a class="el" href="../../dir_b6e89cdce2583210977f606fbf177b07.html">include</a></li><li class="navelem"><a class="el" href="../../dir_a0fa56aab6293ec654932a3a692be3d7.html">VDK_Sound</a></li><li class="navelem"><b>VDK_Channel.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>

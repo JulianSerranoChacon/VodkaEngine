@@ -1,0 +1,28 @@
+var classvdk__physics_1_1RigidBody =
+[
+    [ "RigidBody", "d4/dc8/group__Fisica.html#ga36274a8235a13285aa368da1e937d8aa", null ],
+    [ "RigidBody", "d4/dc8/group__Fisica.html#gae0ad6895f88367c4d969dfb186f100a7", null ],
+    [ "~RigidBody", "d4/dc8/group__Fisica.html#gadc72913bb4b23bc6043605df6218c41a", null ],
+    [ "addForce", "d4/dc8/group__Fisica.html#ga685321b30676fa1a34ed5c03a33eba01", null ],
+    [ "addTorque", "d4/dc8/group__Fisica.html#gafe340e55fafea21bc5bc27cf4850eb67", null ],
+    [ "awake", "d4/dc8/group__Fisica.html#ga576175f76e03f3500424c9cf5e319bf4", null ],
+    [ "clone", "d4/dc8/group__Fisica.html#gab94d0ebee0f560d7f9f4cd7a8fca17e0", null ],
+    [ "createRigidBody", "d4/dc8/group__Fisica.html#ga2cd461ff795c7a60c5d0b60b2822d9b4", null ],
+    [ "freezeMovement", "d4/dc8/group__Fisica.html#gabd1ae9dd5074db89f157975efdc842e3", null ],
+    [ "freezeRotation", "d4/dc8/group__Fisica.html#ga3e9791d92f73f3e65a635cce2dd7c29d", null ],
+    [ "getActor", "d4/dc8/group__Fisica.html#ga52b26423e17f5d6e1a4e5d4872c1f190", null ],
+    [ "getAngularVelocity", "d4/dc8/group__Fisica.html#gabedd66786b5118964e3f99bdb2b85e39", null ],
+    [ "getBodyType", "d4/dc8/group__Fisica.html#ga3e5bea609dc05655cf373de4ec9e7845", null ],
+    [ "getMass", "d4/dc8/group__Fisica.html#gaf0de0486587f51b022592f91ede28ea8", null ],
+    [ "getVelocity", "d4/dc8/group__Fisica.html#ga0ca21eba3a23ff34803f1313d00f4015", null ],
+    [ "initSerializedFields", "d4/dc8/group__Fisica.html#gaed1db928b427056b0ce4b3c51a0df3b1", null ],
+    [ "onDestroy", "d4/dc8/group__Fisica.html#gaee7be93617a6078496df31830d454990", null ],
+    [ "onSceneChange", "d4/dc8/group__Fisica.html#ga01068a644efb77659ea35b42262a6b71", null ],
+    [ "setAngularVelocity", "d4/dc8/group__Fisica.html#gaed3d1220d5520cfceb98ad20e89123d4", null ],
+    [ "setBodyType", "d4/dc8/group__Fisica.html#gabd62e0f6de9657dcb193a5ca18390fd0", null ],
+    [ "setGravityEnabled", "d4/dc8/group__Fisica.html#gafb29a3fd1c5a38876e82c92aa88056a6", null ],
+    [ "setMass", "d4/dc8/group__Fisica.html#ga139f2a0ac50e9561cfb542e0b9a8b1d6", null ],
+    [ "setVelocity", "d4/dc8/group__Fisica.html#gaef96ddfadd73b1273d65fc8534cdc65e", null ],
+    [ "start", "d4/dc8/group__Fisica.html#ga5d5d9ebd12cd3a7d268bc98a3fc7bf97", null ],
+    [ "update", "d4/dc8/group__Fisica.html#ga44137bb65de2396875934e48a6ee5099", null ]
+];

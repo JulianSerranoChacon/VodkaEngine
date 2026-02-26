@@ -1,0 +1,302 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VodkaEngine: Fichero Fuente Vektor.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../vke.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">VodkaEngine
+   </div>
+   <div id="projectbrief">Vodka Engine: Motor de videojuegos desarrollado como parte de la asignatura Proyectos III en el grado de Desarrollo de Videojuegos de la UCM 24/25</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('../../',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('d1/d3b/Vektor_8h_source.html','../../'); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Vektor.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#define _USE_MATH_DEFINES</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#ifndef VEKTOR_H</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#define VEKTOR_H</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#ifdef EXPORTING_LIB </span><span class="comment">// Si estamos compilando la DLL (vamos a exportar sus funciones)</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define VDK_API __declspec(dllexport) </span><span class="comment">// Exporta las funciones</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#else </span><span class="comment">// Si estamos usando la DLL (vamos a importar sus funciones)</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define VDK_API __declspec(dllimport) </span><span class="comment">// Importa las funciones</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>{</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">   15</a></span>VDK_API <span class="keyword">class </span><a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>{</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="comment">// Constructores y destructores</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="comment">//@brief Constructor por defecto de Vektor3. </span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="comment">// Inicializa los valores de x, y, z a 0.</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181">Vektor3</a>();</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="comment">//@brief Constructor de Vektor3.</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="comment">// Inicializa los valores de x, y, z a los valores pasados como argumento.</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="comment">//@param x Valor de x.</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="comment">//@param y Valor de y.</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="comment">//@param z Valor de z.</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181">Vektor3</a>(<span class="keywordtype">float</span> x, <span class="keywordtype">float</span> y, <span class="keywordtype">float</span> z);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="comment">//@brief Destructor de Vektor3.</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">    #pragma region getters y setters</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="comment">// @brief Obtiene el valor de x.</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a1da8aa3a43aa06db29c286dc0a87987a">   37</a></span>    <span class="keyword">inline</span> <span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a1da8aa3a43aa06db29c286dc0a87987a">getX</a>()<span class="keyword"> const </span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">    </span>{ </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordflow">return</span> _x; </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="comment">// @brief Obtiene el valor de y.</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a0a3f71b2c1cfb1387019fc4c32f9994c">   42</a></span>    <span class="keyword">inline</span> <span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a0a3f71b2c1cfb1387019fc4c32f9994c">getY</a>()<span class="keyword"> const </span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">    </span>{ </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">return</span> _y; </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="comment">// @brief Obtiene el valor de z.</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a2edb8bc9da8833de796803d1463951af">   47</a></span>    <span class="keyword">inline</span> <span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a2edb8bc9da8833de796803d1463951af">getZ</a>()<span class="keyword"> const </span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">    </span>{ </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">return</span> _z; </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="comment">// @brief Establece el valor de x.</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="comment">// @param x Valor de x.</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aa81471deead2614fe7cd120071a03683">   53</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aa81471deead2614fe7cd120071a03683">setX</a>(<span class="keywordtype">float</span> x) </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    { </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        _x = x; </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="comment">// @brief Establece el valor de y.</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="comment">// @param y Valor de y.</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a13358a3eda5f348a4e7c5c06299f787c">   59</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a13358a3eda5f348a4e7c5c06299f787c">setY</a>(<span class="keywordtype">float</span> y) </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    { </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        _y = y; </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="comment">// @brief Establece el valor de z.</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="comment">// @param z Valor de z.</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aab42d4a84f982a8e2eec6718c55c80b3">   65</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aab42d4a84f982a8e2eec6718c55c80b3">setZ</a>(<span class="keywordtype">float</span> z) </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        _z = z; </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }   </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="preprocessor">    #pragma endregion</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="comment">// Metodos</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="comment">//@brief Obtiene la magnitud del vector.</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a42a1792b903690f68aac055ea6a6bdf3">magnitude</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="comment">//@brief Obtiene el producto punto entre dos vectores.</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="comment">//@param other Vector con el que se va a realizar el producto punto.</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#ac8c61bb27601b2e93e963319043d01ef">dot</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="comment">//@brief Normaliza el vector.</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#ab5068053e7758f065a8725c40ab39194">normalize</a>();    </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="comment">//@brief Obtiene el producto cruz entre dos vectores.</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="comment">//@param other Vector con el que se va a realizar el producto cruz.</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#ab197cf34e474e6b983245d9cc2cc0b13">cross</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="comment">//@brief Obtiene el angulo entre dos vectores, en grados.</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="comment">//@param other Vector con el que se va a obtener el angulo.</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aba5eff6f9ca7028c02d8955b5aee00a3">angle</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a1cd0102b20b16b65351f4e987d43165c">lerp</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;finalVector, <span class="keywordtype">float</span> timeStep) <span class="keyword">const</span>;      </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="comment">//@brief Obtiene el vector interpolado entre dos vectores en un paso determinado de tiempo.</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="comment">//@param startVector Vector inicial.</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="comment">//@param finalVector Vector final.</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="comment">//@param timeStep Paso de tiempo.</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a499ebf63eb65c2045c51a2049ffee043">   92</a></span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a499ebf63eb65c2045c51a2049ffee043">lerp</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;startVector, <span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;finalVector, <span class="keywordtype">float</span> timeStep)<span class="keyword"> const</span>{} <span class="comment">//POR IMPLEMENTAR</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="comment">//@brief Rota el vector alrededor de un eje en un angulo determinado, en grados.</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="comment">//@param axis Eje con el que se va a rotar el vector.</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="comment">//@param angle �ngulo de rotaci�n.</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a">   96</a></span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a">rotate</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;axis, <span class="keywordtype">double</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aba5eff6f9ca7028c02d8955b5aee00a3">angle</a>)<span class="keyword"> const</span>{} <span class="comment">// POR IMPLENTAR</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="comment">//@brief Rota el vector alrededor de un punto en un eje en un angulo determinado, en grados.</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="comment">//@param point Punto alrededor del cual se va a rotar el vector.</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="comment">//@param axis Eje con el que se va a rotar el vector.</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="comment">//@param angle Angulo de rotaci�n.</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515">  101</a></span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515">rotateAround</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;point, <span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;axis, <span class="keywordtype">double</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aba5eff6f9ca7028c02d8955b5aee00a3">angle</a>)<span class="keyword"> const </span>{} <span class="comment">// POR IMPLEMENTAR</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="comment">//@brief Obtiene el vector perpendicular a dos vectores.</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="comment">//@param other Vector con el que se va a obtener el vector perpendicular.</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#adfb6e1a5601540912005138683197a04">perpendicular</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="comment">// Operadores</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="comment">// @brief Operador de asignacion de vectores.</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a7247be9648915391a0228038a1972681">  111</a></span>    <span class="keyword">inline</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;<a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a7247be9648915391a0228038a1972681">operator=</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other)</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        _x = other.<a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a1da8aa3a43aa06db29c286dc0a87987a">getX</a>();</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        _y = other.<a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a0a3f71b2c1cfb1387019fc4c32f9994c">getY</a>();</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        _z = other.<a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a2edb8bc9da8833de796803d1463951af">getZ</a>();</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="comment">// @brief Operador de suma de vectores.</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a56c3b1d5e0f79e3e6f289757047077e9">  122</a></span>    <span class="keyword">inline</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a56c3b1d5e0f79e3e6f289757047077e9">operator+</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181">Vektor3</a>(_x + other._x, _y + other._y, _z + other._z);</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="comment">// @brief Operador de resta de vectores.</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aa6c68eeb2807a840fdc2f9f0a9580135">  128</a></span>    <span class="keyword">inline</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aa6c68eeb2807a840fdc2f9f0a9580135">operator-</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181">Vektor3</a>(_x - other._x, _y - other._y, _z - other._z);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    }</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="preprocessor">    #pragma region operadores de multiplicacion</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="comment">// @brief Operador de multiplicaci�n de vectores.</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a5e8d71e5d0ac3c411606d01eee09624f">  135</a></span>    <span class="keyword">inline</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a5e8d71e5d0ac3c411606d01eee09624f">operator*</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181">Vektor3</a>(_y * other._z - _z * other._y, -_x * other._z - _z * other._x,</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>                        _x * other._y - _y * other._x);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    }</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="comment">// @brief Operador de multiplicaci�n de un vector por un escalar.</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a0df4292414016f95aa9d6d7740d5319f">  142</a></span>    <span class="keyword">inline</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a0df4292414016f95aa9d6d7740d5319f">operator*</a>(<span class="keywordtype">float</span> scalar)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181">Vektor3</a>(_x * scalar, _y * scalar, _z * scalar);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    }</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="comment">// @brief Operador de divisi�n de un vector por un escalar.</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="preprocessor">    #pragma endregion</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a81fceb5413d52fead32415975430bc92">  148</a></span>    <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a81fceb5413d52fead32415975430bc92">operator/</a>(<span class="keywordtype">float</span> scalar)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181">Vektor3</a>(_x / scalar, _y / scalar, _z / scalar);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="comment">// @brief Operador de igualdad de vectores.</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#afc175d2b3374e503dbae9a3cd67dc21a">  154</a></span>    <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#afc175d2b3374e503dbae9a3cd67dc21a">operator==</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">return</span> _x == other._x &amp;&amp; _y == other._y &amp;&amp; _z == other._z;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    }</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="comment">// @brief Operador de desigualdad de vectores.</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aea9cb6eb9028edda0fdc836e1c759d4f">  159</a></span>    <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aea9cb6eb9028edda0fdc836e1c759d4f">operator!=</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">Vektor3</a> &amp;other)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> !(*<span class="keyword">this</span> == other); }</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keywordtype">float</span> _x;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordtype">float</span> _y;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordtype">float</span> _z;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>};</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>} <span class="comment">// namespace vdk_Utils</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html">vdk_Utils::Vektor3</a></div><div class="ttdef"><b>Definition:</b> Vektor.h:16</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a0a3f71b2c1cfb1387019fc4c32f9994c"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a0a3f71b2c1cfb1387019fc4c32f9994c">vdk_Utils::Vektor3::getY</a></div><div class="ttdeci">float getY() const</div><div class="ttdef"><b>Definition:</b> Vektor.h:42</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a0df4292414016f95aa9d6d7740d5319f"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a0df4292414016f95aa9d6d7740d5319f">vdk_Utils::Vektor3::operator*</a></div><div class="ttdeci">Vektor3 operator*(float scalar) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:142</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a13358a3eda5f348a4e7c5c06299f787c"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a13358a3eda5f348a4e7c5c06299f787c">vdk_Utils::Vektor3::setY</a></div><div class="ttdeci">void setY(float y)</div><div class="ttdef"><b>Definition:</b> Vektor.h:59</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a1cd0102b20b16b65351f4e987d43165c"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a1cd0102b20b16b65351f4e987d43165c">vdk_Utils::Vektor3::lerp</a></div><div class="ttdeci">Vektor3 lerp(const Vektor3 &amp;finalVector, float timeStep) const</div><div class="ttdef"><b>Definition:</b> Vektor.cpp:56</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a1da8aa3a43aa06db29c286dc0a87987a"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a1da8aa3a43aa06db29c286dc0a87987a">vdk_Utils::Vektor3::getX</a></div><div class="ttdeci">float getX() const</div><div class="ttdef"><b>Definition:</b> Vektor.h:37</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a2edb8bc9da8833de796803d1463951af"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a2edb8bc9da8833de796803d1463951af">vdk_Utils::Vektor3::getZ</a></div><div class="ttdeci">float getZ() const</div><div class="ttdef"><b>Definition:</b> Vektor.h:47</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a42a1792b903690f68aac055ea6a6bdf3"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a42a1792b903690f68aac055ea6a6bdf3">vdk_Utils::Vektor3::magnitude</a></div><div class="ttdeci">float magnitude() const</div><div class="ttdef"><b>Definition:</b> Vektor.cpp:20</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a499ebf63eb65c2045c51a2049ffee043"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a499ebf63eb65c2045c51a2049ffee043">vdk_Utils::Vektor3::lerp</a></div><div class="ttdeci">Vektor3 lerp(const Vektor3 &amp;startVector, const Vektor3 &amp;finalVector, float timeStep) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:92</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a56c3b1d5e0f79e3e6f289757047077e9"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a56c3b1d5e0f79e3e6f289757047077e9">vdk_Utils::Vektor3::operator+</a></div><div class="ttdeci">Vektor3 operator+(const Vektor3 &amp;other) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:122</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a5e8d71e5d0ac3c411606d01eee09624f"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a5e8d71e5d0ac3c411606d01eee09624f">vdk_Utils::Vektor3::operator*</a></div><div class="ttdeci">Vektor3 operator*(const Vektor3 &amp;other) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:135</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a695b30d5410405227957aafe14378181"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a695b30d5410405227957aafe14378181">vdk_Utils::Vektor3::Vektor3</a></div><div class="ttdeci">Vektor3()</div><div class="ttdef"><b>Definition:</b> Vektor.cpp:8</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a7247be9648915391a0228038a1972681"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a7247be9648915391a0228038a1972681">vdk_Utils::Vektor3::operator=</a></div><div class="ttdeci">Vektor3 &amp; operator=(const Vektor3 &amp;other)</div><div class="ttdef"><b>Definition:</b> Vektor.h:111</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a81fceb5413d52fead32415975430bc92"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a81fceb5413d52fead32415975430bc92">vdk_Utils::Vektor3::operator/</a></div><div class="ttdeci">Vektor3 operator/(float scalar) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:148</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_a9a364f6e75b656fde858a4414b4e2515"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#a9a364f6e75b656fde858a4414b4e2515">vdk_Utils::Vektor3::rotateAround</a></div><div class="ttdeci">Vektor3 rotateAround(const Vektor3 &amp;point, const Vektor3 &amp;axis, double angle) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:101</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_aa6c68eeb2807a840fdc2f9f0a9580135"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aa6c68eeb2807a840fdc2f9f0a9580135">vdk_Utils::Vektor3::operator-</a></div><div class="ttdeci">Vektor3 operator-(const Vektor3 &amp;other) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:128</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_aa81471deead2614fe7cd120071a03683"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aa81471deead2614fe7cd120071a03683">vdk_Utils::Vektor3::setX</a></div><div class="ttdeci">void setX(float x)</div><div class="ttdef"><b>Definition:</b> Vektor.h:53</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_aab42d4a84f982a8e2eec6718c55c80b3"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aab42d4a84f982a8e2eec6718c55c80b3">vdk_Utils::Vektor3::setZ</a></div><div class="ttdeci">void setZ(float z)</div><div class="ttdef"><b>Definition:</b> Vektor.h:65</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_ab197cf34e474e6b983245d9cc2cc0b13"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#ab197cf34e474e6b983245d9cc2cc0b13">vdk_Utils::Vektor3::cross</a></div><div class="ttdeci">Vektor3 cross(const Vektor3 &amp;other) const</div><div class="ttdef"><b>Definition:</b> Vektor.cpp:42</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_ab5068053e7758f065a8725c40ab39194"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#ab5068053e7758f065a8725c40ab39194">vdk_Utils::Vektor3::normalize</a></div><div class="ttdeci">float normalize()</div><div class="ttdef"><b>Definition:</b> Vektor.cpp:30</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_aba5eff6f9ca7028c02d8955b5aee00a3"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aba5eff6f9ca7028c02d8955b5aee00a3">vdk_Utils::Vektor3::angle</a></div><div class="ttdeci">double angle(const Vektor3 &amp;other) const</div><div class="ttdef"><b>Definition:</b> Vektor.cpp:49</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_ac8c61bb27601b2e93e963319043d01ef"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#ac8c61bb27601b2e93e963319043d01ef">vdk_Utils::Vektor3::dot</a></div><div class="ttdeci">float dot(const Vektor3 &amp;other) const</div><div class="ttdef"><b>Definition:</b> Vektor.cpp:25</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_acc90fae9fbcb8e1bf4f76e0bca19b44a"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#acc90fae9fbcb8e1bf4f76e0bca19b44a">vdk_Utils::Vektor3::rotate</a></div><div class="ttdeci">Vektor3 rotate(const Vektor3 &amp;axis, double angle) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:96</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_adfb6e1a5601540912005138683197a04"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#adfb6e1a5601540912005138683197a04">vdk_Utils::Vektor3::perpendicular</a></div><div class="ttdeci">Vektor3 perpendicular(const Vektor3 &amp;other) const</div><div class="ttdef"><b>Definition:</b> Vektor.cpp:62</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_aea9cb6eb9028edda0fdc836e1c759d4f"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#aea9cb6eb9028edda0fdc836e1c759d4f">vdk_Utils::Vektor3::operator!=</a></div><div class="ttdeci">bool operator!=(const Vektor3 &amp;other) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:159</div></div>
+<div class="ttc" id="aclassvdk__Utils_1_1Vektor3_html_afc175d2b3374e503dbae9a3cd67dc21a"><div class="ttname"><a href="../../d7/d49/classvdk__Utils_1_1Vektor3.html#afc175d2b3374e503dbae9a3cd67dc21a">vdk_Utils::Vektor3::operator==</a></div><div class="ttdeci">bool operator==(const Vektor3 &amp;other) const</div><div class="ttdef"><b>Definition:</b> Vektor.h:154</div></div>
+<div class="ttc" id="anamespacevdk__Utils_html"><div class="ttname"><a href="../../d6/df8/namespacevdk__Utils.html">vdk_Utils</a></div><div class="ttdef"><b>Definition:</b> PlayerMovement.h:11</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_43e0a1f539e00dcfa1a6bc4d4fee4fc2.html">home</a></li><li class="navelem"><a class="el" href="../../dir_1036706e55c22cab35bc1c58ee689f1d.html">runner</a></li><li class="navelem"><a class="el" href="../../dir_629f8151d55d307162ff2d619fb1783d.html">work</a></li><li class="navelem"><a class="el" href="../../dir_ba4cae6ffa38cbea3dab38da452916cf.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_f05ac0a4d9405837c3ba74289873cc51.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_65c38ae801fef4c67d69923e403fccd8.html">VodkaEngine</a></li><li class="navelem"><a class="el" href="../../dir_2a8939ce1d92c0fe7d9f73c7a51e644a.html">src</a></li><li class="navelem"><a class="el" href="../../dir_b6e89cdce2583210977f606fbf177b07.html">include</a></li><li class="navelem"><a class="el" href="../../dir_c416ac46b0325bd0b0b368306f4d2e3f.html">VDK_Utils</a></li><li class="navelem"><b>Vektor.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>

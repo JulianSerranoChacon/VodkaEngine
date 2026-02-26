@@ -1,0 +1,634 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VodkaEngine: Pipeline de generación de contenido</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../vke.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">VodkaEngine
+   </div>
+   <div id="projectbrief">Vodka Engine: Motor de videojuegos desarrollado como parte de la asignatura Proyectos III en el grado de Desarrollo de Videojuegos de la UCM 24/25</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('../../',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('d5/dd4/md__home_runner_work_VodkaEngine_VodkaEngine_docs_Pipeline_Contenido.html','../../'); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Pipeline de generación de contenido </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><em>Tabla resumen del pipeline para juegos, organizado por tipo de contenido y fase</em></p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"><b>FASE</b>   </th><th class="markdownTableHeadNone"><b>ARTE 2D</b>   </th><th class="markdownTableHeadNone"><b>MODELADO/</b><code>&lt;br&gt;&lt;br&gt;</code>**ANIMACIÓN**   </th><th class="markdownTableHeadNone"><b>SCRIPTING</b>   </th><th class="markdownTableHeadNone"><b>DOCUMENTACIÓN</b>    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Preproducción</b>   </td><td class="markdownTableBodyNone">Definición del estilo visual en el GDD. Bocetos de texturas y elementos 2D.   </td><td class="markdownTableBodyNone">Diseño de modelos 3D y animaciones en el GDD.   </td><td class="markdownTableBodyNone">Definición de mecánicas y comportamientos en el GDD.   </td><td class="markdownTableBodyNone">Estructura inicial de la documentación en el GDD.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Creación</b>   </td><td class="markdownTableBodyNone">Creación manual con Photoshop o recursos de internet (OpenGameArt, etc.).   </td><td class="markdownTableBodyNone">Modelado en Blender o descarga de Sketchfab. Animaciones en Mixamo.   </td><td class="markdownTableBodyNone">Escritura de scripts en Lua usando un IDE compatible.   </td><td class="markdownTableBodyNone">Redacción de documentación técnica y de diseño.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Formato de salida</b>   </td><td class="markdownTableBodyNone">Texturas en formato .png.   </td><td class="markdownTableBodyNone">Modelos en .mesh, animaciones en .mesh o .skeleton.   </td><td class="markdownTableBodyNone">Scripts en archivos .lua.   </td><td class="markdownTableBodyNone">Documentación en formato Doxygen.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Integración</b>   </td><td class="markdownTableBodyNone">Importación al módulo de renderizado (OGRE).   </td><td class="markdownTableBodyNone">Importación al motor para renderizado y animación (OGRE).   </td><td class="markdownTableBodyNone">Procesamiento por el módulo de scripting y traducción a C + +.   </td><td class="markdownTableBodyNone">Automatización de la generación de documentación mediante GitHub Actions.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Herramientas</b>   </td><td class="markdownTableBodyNone">Photoshop, Polyhaven, OpenGameArt.   </td><td class="markdownTableBodyNone">Blender, Mixamo, Sketchfab.   </td><td class="markdownTableBodyNone">IDE compatible con Lua (Visual Studio Code, etc.).   </td><td class="markdownTableBodyNone">Doxygen, GitHub Actions.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Control de calidad</b>   </td><td class="markdownTableBodyNone">Revisión de coherencia visual con el estilo definido.   </td><td class="markdownTableBodyNone">Verificación de animaciones y modelos en el motor.   </td><td class="markdownTableBodyNone">Pruebas de funcionalidad y depuración de scripts.   </td><td class="markdownTableBodyNone">Revisión de la documentación generada y actualización constante.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Automatización</b>   </td><td class="markdownTableBodyNone">No aplica.   </td><td class="markdownTableBodyNone">No aplica.   </td><td class="markdownTableBodyNone">No aplica.   </td><td class="markdownTableBodyNone">Automatización de la generación de documentación con Doxygen y GitHub Actions.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Notas adicionales</b>   </td><td class="markdownTableBodyNone">Texturas pueden ser reutilizadas o modificadas según necesidades del juego.   </td><td class="markdownTableBodyNone">Animaciones y modelos pueden requerir ajustes para optimización.   </td><td class="markdownTableBodyNone">Los scripts deben ser compatibles con el módulo de scripting del motor.   </td><td class="markdownTableBodyNone">La documentación debe ser clara y estar vinculada a una página web para consulta.   </td></tr>
+</table>
+<p><em>Tabla resumen del pipeline para el motor, organizado por tipo de contenido y fase</em></p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"><b>FASE</b>   </th><th class="markdownTableHeadNone"><b>PREPRODUCCIÓN</b>   </th><th class="markdownTableHeadNone"><b>ORG. DEL GRUPO</b>   </th><th class="markdownTableHeadNone"><b>ORG. DEL PROYECTO</b>   </th><th class="markdownTableHeadNone"><b>DOCUMENTACIÓN</b>    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Descripción</b>   </td><td class="markdownTableBodyNone">Diseño de la arquitectura del motor, división de módulos y componentes.   </td><td class="markdownTableBodyNone">División en equipos de 2-4 personas para desarrollar módulos específicos del motor.   </td><td class="markdownTableBodyNone">Estructura de directorios y automatización de la organización del proyecto.   </td><td class="markdownTableBodyNone">Generación de documentación automática y vinculación a una página web.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Actividades clave</b>   </td><td class="markdownTableBodyNone">- Diseño de módulos (Render, Física, UI, Sonido, Scripting, EC).<code>&lt;br&gt;&lt;br&gt;</code>- Definición de wrappers y componentes.   </td><td class="markdownTableBodyNone">- Weekly meetings para revisar avances.<code>&lt;br&gt;&lt;br&gt;</code>- División de trabajo en sprints.   </td><td class="markdownTableBodyNone">- Creación de directorios (Dependencias, Src, Tmp, Projects, Bin, Libs).<code>&lt;br&gt;&lt;br&gt;</code>- Automatización de organización de carpetas mediante scripts.   </td><td class="markdownTableBodyNone">- Uso de Doxygen para documentación automática.<code>&lt;br&gt;&lt;br&gt;</code>- Vinculación de la documentación a una página web.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Herramientas</b>   </td><td class="markdownTableBodyNone">- Diseño de arquitectura en documentos o diagramas.   </td><td class="markdownTableBodyNone">- GitHub para control de versiones.<code>&lt;br&gt;&lt;br&gt;</code>- GitHub Actions para verificación de compilación.   </td><td class="markdownTableBodyNone">- Scripts para automatización de carpetas y compilación.<code>&lt;br&gt;&lt;br&gt;</code>- Visual Studio para gestión de proyectos.   </td><td class="markdownTableBodyNone">- Doxygen para generación de documentación.<code>&lt;br&gt;&lt;br&gt;</code>- GitHub Actions para automatización de la documentación.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Resultados</b>   </td><td class="markdownTableBodyNone">- Arquitectura inicial del motor con módulos definidos.   </td><td class="markdownTableBodyNone">- Equipos organizados y trabajo distribuido eficientemente.   </td><td class="markdownTableBodyNone">- Estructura de directorios clara y automatizada.   </td><td class="markdownTableBodyNone">- Documentación técnica actualizada y accesible en línea.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Notas adicionales</b>   </td><td class="markdownTableBodyNone">- La arquitectura está sujeta a cambios durante el desarrollo.   </td><td class="markdownTableBodyNone">- Cada equipo es responsable de documentar su código y explicar avances en reuniones.   </td><td class="markdownTableBodyNone">- Los directorios Bin y Libs contienen ejecutables y bibliotecas necesarias para el motor.   </td><td class="markdownTableBodyNone">- La documentación debe ser clara y mantenerse actualizada durante todo el desarrollo.   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md85"></a>
+&lt;strong&gt;1-Motor&lt;/strong&gt;</h1>
+<h2><a class="anchor" id="autotoc_md86"></a>
+&lt;strong&gt;1.1-Preproducción:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Diseño de arquitectura</b></li>
+</ul>
+<p>Antes de comenzar el desarrollo se hará un diseño de la arquitectura del propio motor, dividiendo los módulos necesarios y planteando distintos componentes y wrappers necesarios para el funcionamiento del motor, todo ello estando abierto al cambio una vez iniciado el desarrollo.</p>
+<h2><a class="anchor" id="autotoc_md87"></a>
+&lt;strong&gt;1.2-Organización del grupo&lt;/strong&gt;</h2>
+<ul>
+<li><b>División en equipos</b></li>
+</ul>
+<p>En el grupo se harán equipos de entre 2 y 4 personas los cuales desarrollarán e implementarán los distintos módulos, wrappers y componentes relacionados a cada apartado del motor (Render, Física, UI, Interfaz, Sonido, Scripting, EC).</p>
+<p>Cabe destacar que no todos estos elementos se desarrollarán al mismo tiempo, ni tampoco tendrán el mismo peso, por lo que un equipo puede que desarrolle dos de ellos en distintas fechas. Estos grupos iran cambiando de integrantes en fución de las necesidades del equipo y de los módulos.</p>
+<ul>
+<li><b>Weekly meetings y división de trabajo dentro del equipo</b></li>
+</ul>
+<p>Cada equipo deberá repartir el trabajo entre sus miembros durante sprints. Está división del trabajo es individual en cada equipo y externa al resto de equipos. Se define la unidad del sprint en 1 semana por sprint.</p>
+<p>No obstante un día a la semana los equipos deberán explicar al resto de integrantes del grupo las implementaciones que hayan realizado durante esa semana, tanto diciendo que han desarrollado como explicando su funcionamiento por encima si fuese necesario para la comprensión del resto del equipo. A esto le acompañará una correcta documentación del código que deberá ser observada por los integrantes del equipo.</p>
+<ul>
+<li><b>Organización global y GitHub</b></li>
+</ul>
+<p>Se utilizará GitHub como sistema de control de versiones, dividiendo el trabajo del grupo en ramas que representarán cada uno de los módulos anteriormente mencionados. Sin embargo, cabe la posibilidad de usar más de una rama por módulo.</p>
+<p>Por otro lado se usará github actions para automatizar algunos controles sobre la subida de código en todas las ramas, como por ejemplo verificar la compilación exitosa en todas las configuraciones</p>
+<h2><a class="anchor" id="autotoc_md88"></a>
+&lt;strong&gt;1.3-Organización del proyecto&lt;/strong&gt;</h2>
+<ul>
+<li><b>Directorios</b></li>
+</ul>
+<p>Para el motor se crearán distintos Directorios con objetivos específicos. Dichas Directorios son:</p>
+<ul>
+<li>Dependencias: en este directorio se encontrará el código fuente de los distintos deployments que utilicemos para el desarrollo de los módulos del motor.</li>
+<li>Src: directorio donde se crearan los distintos .cpp y .h referentes al proyecto.</li>
+<li>Tmp: directorio donde se enviaran los archivos generados por VS los cuales deban ser eliminados para el lanzamiento final del motor y los juegos.</li>
+<li>Projects: directorio que contendrá los datos de la solución de VS, siendo estos el .vcxproj, el .filters y el .user.</li>
+<li>Bin: directorio donde se encontrarán los ejecutables en los distintos sistemas y configuraciones, en él también se podrá encontrar una subcarpeta de assets que serán utilizados en los distintos juegos.</li>
+<li>Libs: directorio en el cual se localizaron las libs necesarias para los distintos módulos del motor. Cabe destacar que están libs no son las creadas por el equipo, por lo que la carpeta internamente no estará subdividida al no ser consultada por los miembros del equipo.</li>
+<li>Bats: directorio que contiene todos los .bat de compilación automática tanto de dependencias como del motor.</li>
+<li><b>Automatización</b></li>
+</ul>
+<p>Más adelante se usará un script automatizado para la organización de carpetas del juego, incluyendo en la carpeta correspondiente los .h que sean necesarios del motor, así como los .lib, y generando una carpeta con el ejecutable del motor,las dll del motor y la dll del juego para poder ejecutar correctamente el juego.</p>
+<h2><a class="anchor" id="autotoc_md89"></a>
+&lt;strong&gt;1.4-Documentación del código&lt;/strong&gt;</h2>
+<p>Para la documentación del código, se usará <b>doxygen</b>, una herramienta mediante la cual siguiendo unos criterios en los comentarios se puede obtener una documentación de calidad y automática del motor al mismo tiempo que se van desarrollando los elementos del mismo. Es posible que también se vincule la documentación a una página web para poder consultar la documentación desde internet.</p>
+<h1><a class="anchor" id="autotoc_md90"></a>
+&lt;strong&gt;2-Juegos&lt;/strong&gt;</h1>
+<h2><a class="anchor" id="autotoc_md91"></a>
+&lt;strong&gt;2.1-Preproducción:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Diseño de juego</b></li>
+</ul>
+<p>Creación del GDD donde se definan todas las mecánicas que se quieran implementar dentro del juego (sujeto a cambios durante el desarrollo), y donde se defina el tipo de estilo visual que tendrá junto con qué historia se va a contar (si es que la tiene y es primordial para el arte).</p>
+<ul>
+<li><b>Diseño de niveles</b></li>
+</ul>
+<p>Creación de bocetos de la estructura de los niveles sobre cómo el jugador los puede recorrer, qué enemigos se posicionan en qué parte del mapa, y qué ítems se posicionan en el mapa del nivel. Además de definir en estos las condiciones de victoria y derrota para ver cómo el jugador se puede pasar el juego.</p>
+<p><a href="https://app.dungeonscrawl.com/">https://app.dungeonscrawl.com/</a></p>
+<h2><a class="anchor" id="autotoc_md92"></a>
+&lt;strong&gt;2.2-Organización:&lt;/strong&gt;</h2>
+<p>El <b>equipo se dividirá en dos grupos</b>, cada uno de ellos <b>encargado</b> de desarrollar <b>uno de los juegos</b>.</p>
+<p><b>Entre dichos equipos</b> se asegurará la presencia de <b>al menos uno</b> de los <b>integrantes</b> que hayan <b>desarrollado cada módulo del motor</b>, para así asegurar un <b>mayor pulido</b> en cada característica <b>independientemente</b> de los <b>conocimientos generales</b> que tendrá el propio equipo de todos los módulos.</p>
+<p>(Quizá hacer esto?)A pesar de esto se intentará enfocar cada miembro del equipo en implementar en el juego características haciendo uso de los módulos y componentes que no haya hecho el mismo, esto sirviendo como un test final para el motor.</p>
+<h2><a class="anchor" id="autotoc_md93"></a>
+&lt;strong&gt;2.2-Creación de Assets:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Modelos 3D</b></li>
+</ul>
+<p>Se crea el modelo en blender o sacados de internet (mediante páginas como Sketchfab), se exporta en **_.mesh_**, se incluye en la carpeta Assets y <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a> carga la malla en el juego.</p>
+<ul>
+<li><b>Texturas 2D / Imágenes</b></li>
+</ul>
+<p>Se utilizarán recursos sacados de internet, además de crearse manualmente con programas como photoshop, Polyheaven, luego se exportan en formato **_.png,_** y se carga en el módulo correspondiente del motor (UI/Render)</p>
+<ul>
+<li><b>Animaciones</b></li>
+</ul>
+<p>Las animaciones serán sacadas de Internet(p.e : Mixamo) o creadas en blender, se exportan en formato **.mesh** / **.skeleton** y <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a> se encarga de cargarlas</p>
+<ul>
+<li><b>Sonidos</b></li>
+</ul>
+<p>Internet/ sonidos propios que se exportan en formato **_.mp3, .ogg_** y los carga el módulo de sonido (<a class="el" href="../../d9/dc6/namespaceFMOD.html">FMOD</a>)</p>
+<ul>
+<li><b>Webs de donde sacar assets</b></li>
+</ul>
+<p><a href="https://opengameart.org/">https://opengameart.org/</a></p>
+<p><a href="https://free3d.com/3d-models/blender">https://free3d.com/3d-models/blender</a></p>
+<p><a href="https://sketchfab.com/feed">https://sketchfab.com/feed</a></p>
+<h2><a class="anchor" id="autotoc_md94"></a>
+&lt;strong&gt;2.3-Integración con el motor:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Importación de assets</b></li>
+</ul>
+<p>Dependiendo del módulo del motor a usar (renderizado, sonido, etc), los assets se importarán al formato que el módulo pueda usar, una vez esté el módulo del motor terminado.</p>
+<h2><a class="anchor" id="autotoc_md95"></a>
+&lt;strong&gt;2.4-Programación de gameplay:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Scripting</b></li>
+</ul>
+<p>Se crean los script en cualquier IDE que soporte lua, serán procesados por el módulo de scripting y traducidos a código en c++</p>
+<h2><a class="anchor" id="autotoc_md96"></a>
+&lt;strong&gt;2.5-Edición/Creación de escenas:&lt;/strong&gt;</h2>
+<p>Las escenas del juego se editaran usando el editor de unity (versión por definir) colocando objetos 3D con un componente que guardará la información que nos interese para el motor (componentes, datos de dichos componentes…), luego un script se ocupará de parsear la información para adaptarla a un formato propio, a partir del cual el propio motor ya será capaz de cargar la escena.</p>
+<h2><a class="anchor" id="autotoc_md97"></a>
+&lt;strong&gt;2.6-Creación de build/instalador:&lt;/strong&gt;</h2>
+<ul>
+<li><b>Debug y Release:</b></li>
+</ul>
+<p>Tendremos dos carpetas para almacenar las build de debug y release, y dentro de cada una la versión 32 bits y 64 bits.</p>
+<h2><a class="anchor" id="autotoc_md98"></a>
+&lt;strong&gt;2.7-Otros apuntes&lt;/strong&gt;</h2>
+<p>El motor estará preparado para poder usar carga en “caliente” de los juegos, evitando la carga innecesaria de las .dll del motor entre varias ejecuciones del juego, recompilando solo el código del juego.</p>
+<p>Para la compilación automática , se subirán todos los archivos de código fuente tanto del motor como de las dependencias del motor al repositorio. El script se encargará de compilar primero todas las dependencias y después los módulos del motor, en sus correspondientes carpetas para dejar la configuración lista para el programador.</p>
+<h2><a class="anchor" id="autotoc_md99"></a>
+&lt;strong&gt;2.8-Creacion y cargado de Componentes (proyecto)&lt;/strong&gt;</h2>
+<p>En este punto vamos a ver como crear, guardar y cargar un componente en el motor de VodkaEngine.</p>
+<h3><a class="anchor" id="autotoc_md100"></a>
+Creacion del componente</h3>
+<div class="fragment"><div class="line"><span class="preprocessor">#ifndef TEST_COMPONENT_H</span></div>
+<div class="line"><span class="preprocessor">#define TEST_COMPONENT_H</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &quot;VDK_EC/Component.h&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">class </span><a class="code hl_class" href="../../d6/d0b/classTestComponent.html">TestComponent</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a> {</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> initSerializedFields(std::unordered_map&lt;std::string, vd_EC::SerializedObject&gt; <span class="keyword">const</span>&amp; map) <span class="keyword">override</span>;</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> update() <span class="keyword">override</span>;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#endif </span><span class="comment">// !TEST_COMPONENT_H</span></div>
+<div class="ttc" id="aclassTestComponent_html"><div class="ttname"><a href="../../d6/d0b/classTestComponent.html">TestComponent</a></div><div class="ttdef"><b>Definition:</b> TestComponent.h:11</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1Component_html"><div class="ttname"><a href="../../d1/d2e/classvdk__EC_1_1Component.html">vdk_EC::Component</a></div><div class="ttdoc">clase principal de la que heredaran todos los componentes</div><div class="ttdef"><b>Definition:</b> Component.h:43</div></div>
+</div><!-- fragment --><p>Un Componente debe tener las siguientes caracteristicas obligatoriamente.</p>
+<p>La primera es heredar de <a class="el" href="../../d1/d2e/classvdk__EC_1_1Component.html" title="clase principal de la que heredaran todos los componentes">vdk_EC::Component</a></p>
+<p>La segunda es hacer un override de initSerializedFields, en donde se debe declarar la inicializacion, pasando de un unorderedmap que tiene los nombres de la variable y la variable en formato SerializedObject a las variables del componente, ya con los datos casteados. Para hacer dicho casteo es necesario llamar al siguiente metodo, el cual comprueba que la variable exista en el mapa y sea del tipo correcto, implementando control de errores y lanzando una excepción si algo falla. Dicho metodo esta definido en Serializable</p>
+<div class="fragment"><div class="line"><span class="comment">//Serializable.h</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line">T getValue(std::unordered_map&lt;std::string, SerializedObject&gt; map, std::string variableName) {}</div>
+</div><!-- fragment --><p>Ejemplo de uso :</p>
+<div class="fragment"><div class="line">_meshName = getValue&lt;std::string&gt;(map, <span class="stringliteral">&quot;mesh&quot;</span>);</div>
+</div><!-- fragment --><p>Tambien existe otro metodo definido en el propio SerializedObject, que es el que se muestra a continuación, no se recomienda su uso ya que no tiene control de errores (aunque lanzara una excepcion si el tipo es invalido, del tipo std::bad_variant_access)</p>
+<div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><span class="keyword">inline</span> T getCastedBasicValue() {</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (basic) {</div>
+<div class="line">        <span class="keywordflow">return</span> std::get&lt;T&gt;(value.value())</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">}</div>
+</div><!-- fragment --><p>En caso de ser un valor basico (Ej: int, string, bool...) o bien haciendo tu mismo el casteo en el inicializador en caso de los tipos complejos (vector, stack, list, map, struct...). Para los tipos complejos es necesario saber que en lugar de recibir un SerializableObject se recibira un unorderMap de tipo string SerilizeObject sobre el cual se debera iterar o en su defecto buscar las variables especificas.</p>
+<p>Ademas hay que hacer un override del metodo clone(), para que las copias de objetos funcionen correctamente:</p>
+<div class="fragment"><div class="line"><span class="comment">//T es el nombre del componente creado</span></div>
+<div class="line"><span class="keyword">virtual</span> Component* clone()<span class="keyword"> const override </span>{</div>
+<div class="line">    <span class="keywordflow">return</span> <span class="keyword">new</span> T(*<span class="keyword">this</span>);</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>La tercera es hacer un override del metodo update, ya implementando lo necesario en dicho metodo.</p>
+<h3><a class="anchor" id="autotoc_md101"></a>
+Declaracion en el bucle principal</h3>
+<p>Una vez tienes tu componente montado debes registrarlo para el correcto funcionamiento.</p>
+<p>Para ello dentro de la clase BasicComponentsMain.cpp en el metodo registerEngineComponents() añade la siguiente linea de codigo con tu componente concreto.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> registerEngineComponents() {</div>
+<div class="line">    <a class="code hl_function" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#af267b118397b0b92e4d95e013a72e23b">vdk_EC::ComponentFactory::getInstance</a>()-&gt;<a class="code hl_function" href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#aa5c250a1d583a309287af21ccd991346">registerComponent</a>&lt;vdk_EC::MyComponent&gt;();</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassvdk__EC_1_1ComponentFactory_html_aa5c250a1d583a309287af21ccd991346"><div class="ttname"><a href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#aa5c250a1d583a309287af21ccd991346">vdk_EC::ComponentFactory::registerComponent</a></div><div class="ttdeci">void registerComponent()</div><div class="ttdoc">registra la constructora y destructora del componente</div><div class="ttdef"><b>Definition:</b> ComponentFactory.h:75</div></div>
+<div class="ttc" id="aclassvdk__EC_1_1ComponentFactory_html_af267b118397b0b92e4d95e013a72e23b"><div class="ttname"><a href="../../d2/d39/classvdk__EC_1_1ComponentFactory.html#af267b118397b0b92e4d95e013a72e23b">vdk_EC::ComponentFactory::getInstance</a></div><div class="ttdeci">static VDK_API ComponentFactory * getInstance()</div><div class="ttdoc">devuelve la instancia del singleton, si no hay, devuelve nullptr</div><div class="ttdef"><b>Definition:</b> ComponentFactory.cpp:10</div></div>
+</div><!-- fragment --><p>Es importante que no borres el registro del resto de componentes o fallaran. (Ese es el error que sale del gameObject, <a class="el" href="../../d6/d0b/classTestComponent.html">TestComponent</a> no estaba declarado ahi y por tanto aparecia ese error al no reconocerse el componente.)</p>
+<p><img src="../../img\errorFaltaDeRegistro.png" alt="alt text" class="inline"/></p>
+<h3><a class="anchor" id="autotoc_md102"></a>
+'Momentaneo' Harcodear el componente en la escena de prueba</h3>
+<p>Ahora mismo no esta implementado el guardado de escenas, por lo tanto se debe harcodear la informacion del componente y las entidades en el fichero .lua. Para ello lo primero es entender cada uno de los campos del fichero:</p>
+<div class="fragment"><div class="line">Scene = {</div>
+<div class="line"> </div>
+<div class="line">    GameObjects = {</div>
+<div class="line"> </div>
+<div class="line">        {</div>
+<div class="line"> </div>
+<div class="line">            name = &quot;GameObjectX&quot;, --Nombre del GameObject</div>
+<div class="line">            isActive = true, --Indica si el gameObject esta activo o no</div>
+<div class="line">            id = 0, --Identificador unico entidad</div>
+<div class="line">  </div>
+<div class="line">            Components = {</div>
+<div class="line">  </div>
+<div class="line">                {</div>
+<div class="line">  </div>
+<div class="line">                    className = &quot;class vdk_EC::MyComponent&quot;, -- Nombre del componente, es importante añadir el class vdk_X:: o no funcionara correctamente el cargado, en un futuro esto se facilitara</div>
+<div class="line">                    isEnable = true, --Indica si el componente debe estar activado al inicio</div>
+<div class="line">                    id = 0, --Identificador unico componente</div>
+<div class="line">  </div>
+<div class="line">                    --Todas las variables las cuales se necesiten para inicializar el componente, esto incluye referencias que por ahora se escribiran en formato string.</div>
+<div class="line"> </div>
+<div class="line">                    --name es el nombre de la variable que se buscara, sirve para diferenciar variables de un mismo tipo pero que representen datos distintos</div>
+<div class="line">                    --value, es el valor con el que se inicializa dicha variable en el componente</div>
+<div class="line">                    --typeX, es el tipo del componente al que se casteara Una vez se cargue. El numero de X se utiliza para los valores complejos, indicando asi el tipo de los datos internos en el, por ejemplo un vector de enteros seria type0=vector type1=int.</div>
+<div class="line"> </div>
+<div class="line">                    --Condiciones especiales</div>
+<div class="line">                        --Los vectores tendran en value una tabla con valores en lugar de un valor</div>
+<div class="line">                        --Los map y unorderedMap tendran en value una tabla en la que se indique esplicitamente el name (key) y el value</div>
+<div class="line">                        --Los structs deben definir para cada valor en el value su name, value y type, casi como si se declarara todo desde 0</div>
+<div class="line">                    initializationVariables = {</div>
+<div class="line">  </div>
+<div class="line">                        {name = &quot;velocity&quot;, value = 22.432, type0 = &quot;float&quot; }, </div>
+<div class="line">                        {name = &quot;name&quot;, value = &quot;nombreCosa&quot;, type0 = &quot;string&quot;},</div>
+<div class="line">                        {name = &quot;isReady&quot;, value = false, type0 = &quot;bool&quot;},</div>
+<div class="line">                        {name = &quot;jumpForce&quot;, value = 3, type0 = &quot;int&quot;},</div>
+<div class="line">                        {name = &quot;position&quot;, value = {12, 45, 67}, type0 = &quot;vector&quot;, type1 = &quot;int&quot;},</div>
+<div class="line">                        {name = &quot;test&quot;, value = {{4, 6, 7}, {5, 7}, {67}}, type0 = &quot;vector&quot;, type1 = &quot;vector&quot;, type2 = &quot;int&quot;},</div>
+<div class="line">                        {name = &quot;mapTest&quot;, value = {{name = &quot;As&quot;, value = 7}, {name = &quot;Bs&quot;, value = 8}}, type0 = &quot;map&quot;, type1 = &quot;int&quot;},</div>
+<div class="line">                        {name = &quot;characteristics&quot;, value = { {name = &quot;high&quot;, value = 5, type0 = &quot;int&quot;},{name = &quot;armPosition&quot;, value = {4, 6, 7}, type0 = &quot;vector&quot;, type1 = &quot;int&quot;}}, type0 = &quot;struct&quot;}</div>
+<div class="line">  </div>
+<div class="line">                    }</div>
+<div class="line">  </div>
+<div class="line">                }</div>
+<div class="line">  </div>
+<div class="line">            }</div>
+<div class="line">  </div>
+<div class="line">        }</div>
+<div class="line"> </div>
+<div class="line">    }</div>
+<div class="line">  </div>
+<div class="line"> </div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Una vez entendemos el funcionamiento del fichero ya solo queda crear una nueva instancia y hardcodear los valores segun lo necesitemos. Una vez acabado este paso deberia funcionar perfectamente el cargado del componente establecido. Si no funcionase revisar la consola en busca de errores comunes (Fallo al escribir un nombre, tipo a castear no implementado en el casteo, ruta erronea del archivo, Componente no registrado...).</p>
+<p>Si no se es capaz de detectar el bug contactar con Adrian o Samuel en su defecto.</p>
+<p>Para mas informacion revisar el MyComponent en la clase EC_Main.h en donde esta declarado.</p>
+<h2><a class="anchor" id="autotoc_md103"></a>
+&lt;strong&gt;2.9-Creacion y cargado de Componentes (Unity)&lt;/strong&gt;</h2>
+<p>En este punto vamos a ver como declarar GameObjects y Componentes en Unity para la exportacion de su informacio en un archivo .lua.</p>
+<h3><a class="anchor" id="autotoc_md104"></a>
+Declaracion de GameObjects</h3>
+<ul>
+<li>Nos creamos un GameObject en la scene de unity, dicho GameObject se le debe asignar el nombre por el que se le quiere guardar y asegurarse que la casilla de isActive este marcada o desmarcada segun como se desee.</li>
+</ul>
+<p><img src="../../img\nombreActiveGameObject.png" alt="alt text" class="inline"/></p>
+<ul>
+<li>Despues a dicho GameObject se debe asignar el script <b>GameObjectInfo</b>. Dicho script cuenta con tres apartados los cuales seran asignados automaticamente, por lo que con asignarlo sera suficiente.</li>
+</ul>
+<p><img src="../../img\gameObjectInfo.png" alt="alt text" class="inline"/></p>
+<h3><a class="anchor" id="autotoc_md105"></a>
+Declaracion de Componentes</h3>
+<p>La declaracion de los componentes es compleja y presenta distintos apartados, por lo tanto vamos a dividir esta seccion en tres subsecciones: creacion de un componente, uso de un componente y variables de un componente.</p>
+<h3><a class="anchor" id="autotoc_md106"></a>
+Creacion de un Componente</h3>
+<p>Primero que nada, cabe destacar que como usuario solo debes crear los componentes de funcionalidades propias que hayas creado. Todos los componentes internos del motor ya estan incluidos dentro del PlugIn.</p>
+<ul>
+<li>Para crear un componente primero crea un script con el siguiente nombre: VDK_{Nombre del componente}. Por ejemplo VDK_Transform.</li>
+<li>Una vez este el script creado metete dentro y haz que este herede de ComponentBase en lugar de MonoBehaviour. <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">class </span>VDK_TestComponent : ComponenteBase</div>
+</div><!-- fragment --></li>
+<li>Al heredar de ComponentBase el trato del nombre, id y isEnable del componente se hara automaticamente. Simplemente debes asegurarte de tener el componente activado o no segun como se desee. De la misma forma el nombre del componente debe estar construido como se indica anteriormente.</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md107"></a>
+Variables de un Componente</h3>
+<p>El trato a las variables de inicializacion que puede tener un componente se divide en cuatro subgrupos. Independientemente de esto, hay varios puntos globales que deben tener todas la variables:</p>
+<ul>
+<li>El nombre con el que se declaren sera el nombre por que el que se debera buscar en el serializableObject al cargar la escena del archivo .lua.</li>
+<li>Cualquier referencia a otros GameObject o Componentes se hara mediante integers que correspondan con el id de dichos elementos.</li>
+<li>Todas las variables deben ser declaradas como publicas.</li>
+<li>Hay una variable dentro de ComponentBase llamada Vdk_type, en ella se debe especificar el modulo en el que se encuentra el componente. Por defecto esta puesto vdk_basic_component.</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md108"></a>
+Variables de Tipo Basico</h3>
+<ul>
+<li>Estas son las declaraciones mas simples, tan solo se escoge el tipo deseado y se hace una referencia a el en el script.</li>
+<li>Su valor se inicializara desde el editor puesto que al ser publico aparecera en el inspector. No obstante se pueden poner algunos valores por defecto en la declaracion de la variable.</li>
+<li>Aqui hay algunos ejemplos de declaraciones: <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">class </span>VDK_TestComponent : ComponentBase </div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">float</span> position;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">double</span> scale;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">string</span> hola = <span class="stringliteral">&quot;Hola&quot;</span>;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">bool</span> isReady = <span class="keyword">true</span>;</div>
+</div><!-- fragment --><ul>
+<li><img src="../../img\ejemplosEditorTiposBasicos.png" alt="alt text" class="inline"/></li>
+</ul>
+</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md109"></a>
+Variables de Tipos Indexados (vector, list, stack...)</h3>
+<ul>
+<li>Estas variables tiene dos formatos, los unidimensionales y los multidimensionales.</li>
+<li>Para declarar una variable de estos tipos el usuario debe crear una variable array del subtipo deseado.</li>
+<li>En el caso de los unidimensionales sera posible inicializar mediante el editor los distintos apartados del array, por lo que no sera necesario especificarlos por medio del script, aunque es posible poner un valor por defecto.</li>
+<li>En el caso de los arrays multidimensionales, estos deberan declararse siguiendo el estilo de c++ ([ ][ ]) en lugar de el de c# ([ , ]).</li>
+<li>Ademas los arrays multidimensionales solo podran ser inicializados dentro del script del componente.</li>
+<li>El formato para crear los arrays es el siguiente: <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keywordtype">float</span>[] testStack;</div>
+<div class="line"><span class="keyword">public</span> <span class="keywordtype">float</span>[][] testVector = {<span class="keyword">new</span> <span class="keywordtype">float</span>[] {10, 15}, <span class="keyword">new</span> <span class="keywordtype">float</span>[] {45, 50}, <span class="keyword">new</span> <span class="keywordtype">float</span>[] {6, 11}};</div>
+</div><!-- fragment --><ul>
+<li><img src="../../img\ejemplosEditorTiposIndexados.png" alt="alt text" class="inline"/></li>
+</ul>
+</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md110"></a>
+Variables de Tipos Key/Value (map, unordered_map)</h3>
+<ul>
+<li>Para declarar una variable de este tipo se debera hacer uso de la clase SerializableDictionary, en la cual mediante templates se declarara el tipo de valor para las keys y el tipo de valor para las variables.</li>
+<li>Este tipo de variable es perfectamente serializable desde el editor.</li>
+<li>No obstante, si quisieramos poner valores por defecto seria necesario completar el SerializableDictionary con una instancia de una Lista que sea del tipo de la clase propia PairKeyValue.</li>
+<li>El formato para ambas declaraciones es el siguiente: <div class="fragment"><div class="line"><span class="keyword">public</span> SerializableDictionary&lt;string, float&gt; testMap;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">public</span> SerializableDictionary&lt;string, float&gt; testMap2 = <span class="keyword">new</span> SerializableDictionary&lt;string, float&gt;(<span class="keyword">new</span> List&lt;PairKeyValue&lt;string, float&gt;&gt;) </div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">new</span> PairKeyValue&lt;string, float&gt;(<span class="stringliteral">&quot;uno&quot;</span>, 1),</div>
+<div class="line">    <span class="keyword">new</span> PairKeyValue&lt;string, float&gt;(<span class="stringliteral">&quot;dos&quot;</span>, 2)</div>
+<div class="line">}</div>
+</div><!-- fragment --><ul>
+<li><img src="../../img\ejemplosEditorTiposKeyValue.png" alt="alt text" class="inline"/></li>
+</ul>
+</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md111"></a>
+Variables de Tipos Struct</h3>
+<ul>
+<li>Para declarar una variable de este tipo simplemente dentro del componente debes declarar el struct y despues tener una instancia de este como una variable en dicho componente.</li>
+<li>Las variables dentro del struct siguen el mismo formato que hemos visto anteriormente.</li>
+<li>El struct se inicializara desde el editor. Para ello el struct que te crees debe incluir la linea [System.Serializable]. En caso de querer establecer unos valores por defecto, sera necesario declarar un constructor en el struct para despues inicializarlo con un MyStruct x = new MyStruct()</li>
+<li>El formato para la declaracion es el siguiente: <div class="fragment"><div class="line">[System.Serializable]</div>
+<div class="line"><span class="keyword">public</span> truct MyStruct</div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">int</span> myInt;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">float</span> myFloat;</div>
+<div class="line">    <span class="keyword">public</span> <span class="keywordtype">string</span> myString;</div>
+<div class="line">}</div>
+<div class="line"><span class="keyword">public</span> MyStruct myStructInstance;</div>
+</div><!-- fragment --><ul>
+<li><img src="../../img\ejemplosEditorStructs.png" alt="alt text" class="inline"/></li>
+</ul>
+</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md112"></a>
+Variables de Tipo Enum</h3>
+<ul>
+<li>Para declarar una variable de tipo enum, dentro de la propia clase se definira el enum, tras lo cual se hara una instancia publica con el valor especifico del enum que debera de tomar.</li>
+<li>Sera necesario escribir [Serializable] por encima de la declaracion del enum para que este aparezca en el editor.</li>
+<li>El formato para la declaracion es el siguiente: <div class="fragment"><div class="line">{c#}</div>
+<div class="line">   [Serializable]</div>
+<div class="line">   public enum RigidbodyType</div>
+<div class="line">   {</div>
+<div class="line">       Dynamic, </div>
+<div class="line">       Static</div>
+<div class="line">   }</div>
+<div class="line"> </div>
+<div class="line">   [Tooltip(&quot;Tipo de Rigidbody&quot;)]</div>
+<div class="line">   [Header(&quot;Tipo de Rigidbody&quot;)]</div>
+<div class="line">   public RigidbodyType rigidbodyType = RigidbodyType.Dynamic;</div>
+</div><!-- fragment --><ul>
+<li><img src="../../img\ejemplosEditorTipoEnum.png" alt="alt text" class="inline"/></li>
+</ul>
+</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md113"></a>
+Variables Referencia</h3>
+<ul>
+<li>Las variables referencia solo pueden ser para GameObjects o Componentes que hereden de ComponentBase, no pudiendo tener referencias de ningun otro tipo.</li>
+<li>Dichas referencias deben de hacerse teniendo la variable publica, no mediante el uso de SerializeField.</li>
+<li>El formato para la declaracion es el siguiente: <div class="fragment"><div class="line"><span class="keyword">public</span> GameObject myGOReference;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">public</span> VDK_LightComponent myComponentReference;</div>
+</div><!-- fragment --><ul>
+<li><img src="../../img\ejemplosEditorTiposReferencia.png" alt="alt text" class="inline"/></li>
+</ul>
+</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md114"></a>
+Uso de un componente</h3>
+<ul>
+<li>Para usar un componente simplemente ubicalo en la seccion de scripts. Una vez ubicado solamente tienes que arrastrarlo al GameObject especifico y ya estara listo.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md115"></a>
+2.10 Guardado de Prefabs</h2>
+<ul>
+<li>Para que un prefab del proyecto sea almacenado dentro del respectivo prefabs.lua sera necesario tener la declaracion del prefab dentro de una carpeta llamada <b>Prefabs</b> obligatoriamente.</li>
+<li>Dentro de dicha carpeta se pueden generar las subcarpetas y organizacion que se desee. Además cualquiero otro elemento dentro de dicha carpeta que no sea un prefab sera totalmente ignorado en el archivo de guardado.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md116"></a>
+2.11 Cómo exportar de Blender a Ogre</h2>
+<ul>
+<li>1- Primero bajarse el siguiente repo de github: <a href="https://github.com/OGRECave/blender2ogre">https://github.com/OGRECave/blender2ogre</a></li>
+<li>2- Coger la carpeta io_ogre del repo y ponerla en el directorio de tu instalación de <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a> en <code>/scripts/addons_core</code></li>
+<li>3- Hacer doble clic en el .bat compilarToolsOgre.bat y copiar el XMLConverter.exe que ha sacado y moverlo a un lugar seguro. Además necesitas el OgreMain.dll en version release en la misma ubicacion que el XMLConverter.</li>
+<li>4- En blender, entrar a <code>Edit &gt; Preferences &gt; Add-Ons</code> y activar el addon de <a class="el" href="../../d1/ddd/namespaceOgre.html">Ogre</a>. Además en su configuración en la sección <code>OGRETOOLS_XML_CONVERTER</code> ponemos la ubicación de nuestro XMLConverter.exe</li>
+<li>5- Ahora queda exportar, importante notar que si son varios meshes exportará como varios meshes por lo que se debe hacer varios CTRL-J para unirlo todo a un solo mesh antes.Al hacer CTRL-J es importante que compartan nombre de UV MAP, sino se rompen los UV de textura y salen mal, se puede comprobar el nombre en la sección UV maps en el símbolo del triangulo verde al seleccionar objeto. Para las animaciones, en la pestaña actionEditor del DopeSheet se pueden ver la cantidad de animaciones que se van a exportar y darles un nombre, para cada animación hay que ponerla en fake user (darle al escudo) y luego darle al botón stash para cada una.</li>
+<li>6- Ahora meter los materiales, texturas, .mesh y .skeleton a el sitio de los assets.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md117"></a>
+2.12 Cómo exportar de Unity a Ogre</h2>
+<ul>
+<li>1- En el package manager de unity bajarse el paquete <code>fbx exporter</code></li>
+<li>2- Meter todo el modelo en un GameObject padre, hacer doble clic en él y darle a export as fbx. En el ajuste de <code>export format</code> poner binary en vez de ascii.</li>
+<li>3- Arrastrar el fbx a blender y hacer el mismo procedimiento que arriba.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md118"></a>
+2.13 Como gestionar el input</h2>
+<p>La gestion del input necesita que se definan una serie de acciones que representaran cosas como <em>saltar</em>, <em>moverse</em>, <em>mirar</em>. Una vez creadas las acciones se tienen que asociar a los inputs que haran que sus datos varien. Por ultimo se debe conectar a las acciones funciones atraves de las cuales procesaremos el estado de una accion.</p>
+<blockquote class="doxtable">
+<p>&zwj;Toda la gestion de las acciones se realiza buscando las acciones por su nombre, por lo que es importante no cometer errores de escritura </p>
+</blockquote>
+<h3><a class="anchor" id="autotoc_md119"></a>
+Registro de aciones y asociacion a botones</h3>
+<div class="fragment"><div class="line"><span class="comment">//Por ahora se hara la creacion y enlazado con botones en el resgister components</span></div>
+<div class="line"><span class="comment">//Idealmente se dara soporte para cargar los mapas de un fichero</span></div>
+<div class="line"><span class="keywordtype">void</span> registerComponents()</div>
+<div class="line">{</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">//Registro de componentes ...</span></div>
+<div class="line"> </div>
+<div class="line">    <a class="code hl_class" href="../../da/d0a/classvdk__input_1_1InputManager.html">vdk_input::InputManager</a>* input = <a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#aaca81bb89a566c857472822060188ae2">vdk_input::InputManager::getInstance</a>();</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">//Se crea una accion que generara datos de ejes xy</span></div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#aeda61530565721a16a5c90c474a7ae81">addAction</a>(<a class="code hl_enumvalue" href="../../db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74a9e388340c6d15a821c4f93dfb9f1bd9c">vdk_input::Action::eActionType::AXIS</a>, <span class="stringliteral">&quot;Move&quot;</span>);</div>
+<div class="line">    <span class="comment">//Establece el comportamiento de ejes para teclas</span></div>
+<div class="line">    input-&gt;getAction(<span class="stringliteral">&quot;Move&quot;</span>)-&gt;<a class="code hl_function" href="../../db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b">setKeyAxis</a>(</div>
+<div class="line">        SDL_SCANCODE_W, SDL_SCANCODE_S, SDL_SCANCODE_A, SDL_SCANCODE_D);</div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a>(SDL_SCANCODE_W, <span class="stringliteral">&quot;Move&quot;</span>);</div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a>(SDL_SCANCODE_S, <span class="stringliteral">&quot;Move&quot;</span>);</div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a>(SDL_SCANCODE_A, <span class="stringliteral">&quot;Move&quot;</span>);</div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a>(SDL_SCANCODE_D, <span class="stringliteral">&quot;Move&quot;</span>);</div>
+<div class="line">    <span class="comment">//Los sticks del mando tienen que enlazarse por una parte con el eje X y por otra con el eje Y</span></div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a>(SDL_CONTROLLER_AXIS_LEFTX, <span class="stringliteral">&quot;Move&quot;</span>);</div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a>(SDL_CONTROLLER_AXIS_LEFTY, <span class="stringliteral">&quot;Move&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">//Se crea una accion que respoondera ante la interaccion con un &quot;boton&quot; ya sea Teclado, mando o del raton</span></div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#aeda61530565721a16a5c90c474a7ae81">addAction</a>(<a class="code hl_enumvalue" href="../../db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74a57b35198356d373bcd2a6e08abcb3795">vdk_input::Action::eActionType::BUTTON</a>, <span class="stringliteral">&quot;Jump&quot;</span>);</div>
+<div class="line">    <span class="comment">//enlazado con una tecla del teclado</span></div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a>(SDL_SCANCODE_SPACE, <span class="stringliteral">&quot;Jump&quot;</span>);</div>
+<div class="line">    <span class="comment">//enlazado con un boton del mando</span></div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a>(SDL_CONTROLLER_BUTTON_A, <span class="stringliteral">&quot;Jump&quot;</span>);</div>
+<div class="line">    <span class="comment">//enlazado con un boton del raton</span></div>
+<div class="line">    input-&gt;<a class="code hl_function" href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">bindAction</a>(0, <span class="stringliteral">&quot;Jump&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">}</div>
+<div class="ttc" id="aclassvdk__input_1_1Action_html_a5de1bb8762007f9387ee51e6d8aede74a57b35198356d373bcd2a6e08abcb3795"><div class="ttname"><a href="../../db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74a57b35198356d373bcd2a6e08abcb3795">vdk_input::Action::eActionType::BUTTON</a></div><div class="ttdeci">@ BUTTON</div><div class="ttdoc">solo detecta el estado pulsado o no pulsado</div></div>
+<div class="ttc" id="aclassvdk__input_1_1Action_html_a5de1bb8762007f9387ee51e6d8aede74a9e388340c6d15a821c4f93dfb9f1bd9c"><div class="ttname"><a href="../../db/d8e/classvdk__input_1_1Action.html#a5de1bb8762007f9387ee51e6d8aede74a9e388340c6d15a821c4f93dfb9f1bd9c">vdk_input::Action::eActionType::AXIS</a></div><div class="ttdeci">@ AXIS</div><div class="ttdoc">acutializa la informacion segun ejes x e y</div></div>
+<div class="ttc" id="aclassvdk__input_1_1Action_html_ae237612ada35adccdbc5f746f8f90d2b"><div class="ttname"><a href="../../db/d8e/classvdk__input_1_1Action.html#ae237612ada35adccdbc5f746f8f90d2b">vdk_input::Action::setKeyAxis</a></div><div class="ttdeci">VDK_API void setKeyAxis(SDL_Scancode up, SDL_Scancode down, SDL_Scancode left, SDL_Scancode right)</div><div class="ttdoc">Determina las teclas que se usaran para procesar el teclado como si fuera un joystick2D.</div><div class="ttdef"><b>Definition:</b> Action.cpp:91</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html">vdk_input::InputManager</a></div><div class="ttdoc">Clase encargada de gestionar todos los eventos de input.</div><div class="ttdef"><b>Definition:</b> InputManager.h:55</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html_aaca81bb89a566c857472822060188ae2"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#aaca81bb89a566c857472822060188ae2">vdk_input::InputManager::getInstance</a></div><div class="ttdeci">static VDK_API vdk_input::InputManager * getInstance()</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:17</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html_ab62772b0ab6fa395b96b7ba7d5988271"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#ab62772b0ab6fa395b96b7ba7d5988271">vdk_input::InputManager::bindAction</a></div><div class="ttdeci">VDK_API bool bindAction(SDL_Scancode key, const std::string &amp;name)</div><div class="ttdoc">Enlaza una accion a una tecla indicado por key.</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:217</div></div>
+<div class="ttc" id="aclassvdk__input_1_1InputManager_html_aeda61530565721a16a5c90c474a7ae81"><div class="ttname"><a href="../../da/d0a/classvdk__input_1_1InputManager.html#aeda61530565721a16a5c90c474a7ae81">vdk_input::InputManager::addAction</a></div><div class="ttdeci">VDK_API vdk_input::Action * addAction(vdk_input::Action::eActionType type, const std::string &amp;name)</div><div class="ttdoc">Crea en el mapa de acciones una accion con el tipo y nombre indicado.</div><div class="ttdef"><b>Definition:</b> InputManager.cpp:319</div></div>
+</div><!-- fragment --><blockquote class="doxtable">
+<p>&zwj;Se recomienda Mirar las opciones de cada tipo de binding </p>
+</blockquote>
+<h3><a class="anchor" id="autotoc_md120"></a>
+Suscripcion a acciones</h3>
+<p>Las acciones solo se asociaran con funciones que sean de al forma <code>void (const ActionContext &amp;)</code> para poder informar del estado de la accion. Para ello se empleara una macro para realizar la suscripcion a esa accion y la desuscripcion en los metodos <code>onEnable</code> y <code>onDisable</code> de los componentes</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> MyClass::onEnable()</div>
+<div class="line">{</div>
+<div class="line">    <span class="comment">//...</span></div>
+<div class="line">    bindInputActionToFunc(<span class="stringliteral">&quot;PlayerMove&quot;</span>, &amp;<a class="code hl_function" href="../../de/d0b/classPlayerMovement.html#a358b714fc9cff2461bd5a58bb04c44cb">PlayerMovement::move</a>, <span class="keyword">this</span>);</div>
+<div class="line">    <span class="comment">//...</span></div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d0b/classPlayerMovement.html#af041e206014834233cfef8eaa793530b">PlayerMovement::onDisable</a>()</div>
+<div class="line">{</div>
+<div class="line">    <span class="comment">//...</span></div>
+<div class="line">    unbindInputActionToFunc(<span class="stringliteral">&quot;PlayerMove&quot;</span>, &amp;<a class="code hl_function" href="../../de/d0b/classPlayerMovement.html#a358b714fc9cff2461bd5a58bb04c44cb">PlayerMovement::move</a>, <span class="keyword">this</span>);</div>
+<div class="line">    <span class="comment">//...</span></div>
+<div class="line">}</div>
+<div class="ttc" id="aclassPlayerMovement_html_a358b714fc9cff2461bd5a58bb04c44cb"><div class="ttname"><a href="../../de/d0b/classPlayerMovement.html#a358b714fc9cff2461bd5a58bb04c44cb">PlayerMovement::move</a></div><div class="ttdeci">void move(const vdk_input::Action::ActionContext &amp;context)</div><div class="ttdef"><b>Definition:</b> PlayerMovement.cpp:88</div></div>
+<div class="ttc" id="aclassPlayerMovement_html_af041e206014834233cfef8eaa793530b"><div class="ttname"><a href="../../de/d0b/classPlayerMovement.html#af041e206014834233cfef8eaa793530b">PlayerMovement::onDisable</a></div><div class="ttdeci">void onDisable() override</div><div class="ttdoc">se llama cuando el componente pasa a la lista de componentes que no se ejecutan (las veces que ocurra...</div><div class="ttdef"><b>Definition:</b> PlayerMovement.cpp:39</div></div>
+</div><!-- fragment --><blockquote class="doxtable">
+<p>&zwj;Es importante que la suscripcion y la desuscripcion se realicen sobre la misma funcion con el mismo nombre de accion </p>
+</blockquote>
+<h2><a class="anchor" id="autotoc_md121"></a>
+2.14 Exportar escena y prefabs de Unity a lua para escenas de testing</h2>
+<p>Desde Unity, con la escena abierta. En la barra de acciones superior, hacer click en VodkaEngine - Exportar escena a Lua</p>
+<p><img src="../../image.png" alt="alt text" class="inline"/></p>
+<p>Hacer click en Generar.</p>
+<p>Para probar la escena, cambiar de carpeta a build/Assets/scenes y cambiarle el nombre.</p>
+<p>En la carpeta build, abre vdk_engine.cfg y cambia el valor del parametro <code>firstSceneName:</code> al nombre de la escena de prueba que has creado.</p>
+<h2><a class="anchor" id="autotoc_md122"></a>
+2.15 Añadir Música y Sonidos usando SoundEmiter</h2>
+<p>Al añadir sonidos es MUY importante que el AudioID (que puede ser texto) sea diferente entre sonidos diferentes. Es decir, si en dos escenas usas la misma música lo pudes poner con la misma ID, pero dos músicas diferntes tendrán que estar si o sí con IDs distintas.</p>
+<p>Muy importantes también las rutas relativas.</p>
+<p>El resto de la información se encuentra en la documentación del propio SoundEmiter.</p>
+<h1><a class="anchor" id="autotoc_md123"></a>
+&lt;strong&gt;3-Deployment&lt;/strong&gt;</h1>
+<p>Platform-Specific Builds: Windows.</p>
+<p>Version Control: Git</p>
+<p>Dependencias de render: OGRE</p>
+<p>Dependencias de input: SDL2</p>
+<p>Dependencias de interfaz: SDL2</p>
+<p>Dependencias de físicas: PHYSX</p>
+<p>Dependencias de sonido: <a class="el" href="../../d9/dc6/namespaceFMOD.html">FMOD</a></p>
+<p>Project Management: GitHub Proyects, Discord.</p>
+<p>Documentación: Doxygen (Automatizada através de github actions)</p>
+<h1><a class="anchor" id="autotoc_md124"></a>
+&lt;strong&gt;4-Modulo gameTest&lt;/strong&gt;</h1>
+<p>El modulo gameTest es un modulo provisional para agilizar y facilitar el testeo del motor en la propia solucion de VS del motor.</p>
+<p>En este modulo estarán todos los componentes de testeo que necesiten usar todas las ramas, con lo cual no debería haber conflictos ya que cada rama tiene sus clases que tienen nombres distintos.</p>
+<p>En el main del modulo, tiene que haber un metodo register component (implementado en el cpp), el cual incluye todos los componentes de testeo y llama al correspondiente registerComponent, para registrar cada componente en la componentFactory</p>
+<p>Ademas en la carpeta assets/scenes/ estarán todas las escenas de testing, siguiendo el formato especificado en el sceneLoader, la idea es que cada rama tenga una escena distinta</p>
+<p>Con respecto al formato del scene loader, cabe destacar que el nombre del tipo de componente especificado en los ficheros .lua, debe ser exactamente el devuelto por "typeid(T).name()", donde T es el tipo de componente</p>
+<p>En la carpeta build hay un archivo vdk_engine.cfg , el cual tiene variables de configuracion del motor, entre las cuales se encuentra el nombre de la escena inicial, cada rama tendra que indicar el nombre de su escena en este fichero </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>
